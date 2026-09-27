@@ -1,5 +1,6 @@
 import {
   AuditAction,
+  DeliverySpeed,
   LanguageCode,
   NotificationLogType,
   OrderSource,
@@ -939,6 +940,11 @@ interface CreateBridgedSalesOrderInput {
   // Optional: absent on pushes from a NearCart deployment that predates it. See
   // utils/orderPayment.ts.
   payment?: BridgedOrderPaymentInput | null;
+  delivery?: {
+    checkoutGroupId?: string | null;
+    combinedDelivery?: boolean;
+    deliverySpeed?: "STANDARD" | "SAVER";
+  } | null;
 }
 
 function summarizeSalesOrder(order: {
@@ -1215,6 +1221,9 @@ export async function createBridgedSalesOrder(
           // as (see status above).
           confirmationDeadlineAt: new Date(Date.now() + env.ORDER_CONFIRMATION_TIMEOUT_MINUTES * 60_000),
           deliveryAddress: toNullableJsonValue(deliveryAddress),
+          checkoutGroupId: input.delivery?.checkoutGroupId ?? null,
+          combinedDelivery: Boolean(input.delivery?.combinedDelivery && input.delivery?.checkoutGroupId),
+          deliverySpeed: input.delivery?.deliverySpeed === "SAVER" ? DeliverySpeed.SAVER : DeliverySpeed.STANDARD,
           paymentStatus,
           subtotal,
           taxTotal: toDecimal(0),

@@ -9,6 +9,7 @@ import {
   getDriverPerformanceSummary,
   listDriverOrderHistory,
   listDriverOrders,
+  getCurrentDriverTrip,
   pickupDriverOrder,
   registerDriverDeviceTokenForDriver,
   updateDriverAvailability,
@@ -27,6 +28,11 @@ function parseEarningsRange(value: unknown): DriverEarningsRange {
 export async function listDriverOrdersController(req: Request, res: Response) {
   const data = await listDriverOrders(req.driverAuth!.driverId);
   return sendSuccess(res, 200, "Assigned orders fetched successfully", data);
+}
+
+export async function getCurrentDriverTripController(req: Request, res: Response) {
+  const data = await getCurrentDriverTrip(req.driverAuth!.driverId);
+  return sendSuccess(res, 200, "Current trip fetched successfully", data);
 }
 
 export async function pickupDriverOrderController(req: Request, res: Response) {

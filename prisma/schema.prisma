@@ -1203,6 +1203,17 @@ model SalesOrder {
   declinedByDriverIds    Json?
   // Chosen when the order is marked ready — see DriverDispatchMode.
   driverDispatchMode     DriverDispatchMode?
+  // Delivery batching (2026-09-26, see modules/dispatch). `checkoutGroupId` ties together the
+  // per-shop orders of ONE NearCart checkout; `combinedDelivery` = NearCart priced this order as
+  // part of one shared trip with its group siblings, so dispatch must keep them on one driver and
+  // the shop may not pick its own driver. `deliverySpeed` SAVER = the customer opted in to being
+  // stacked with other customers' orders for a cheaper fee. `deliveryTripId` = the driver trip
+  // (one driver, ordered pickups/drops) this order is on.
+  checkoutGroupId        String?
+  combinedDelivery       Boolean             @default(false)
+  deliverySpeed          DeliverySpeed       @default(STANDARD)
+  deliveryTripId         String?
+  deliveryTrip           DeliveryTrip?       @relation(fields: [deliveryTripId], references: [id], onDelete: SetNull)
   createdAt              DateTime            @default(now())
   updatedAt              DateTime            @updatedAt
   organization           Organization        @relation(fields: [organizationId], references: [id])
@@ -1236,6 +1247,41 @@ model SalesOrder {
   // findNearestUnassignedOrderForDriver (sales-orders.service.ts) looks for READY orders with no
   // driver, capped by age, every time a driver comes online.
   @@index([status, assignedDriverId, createdAt])
+  @@index([checkoutGroupId])
+  @@index([deliveryTripId])
+}
+
+enum DeliverySpeed {
+  STANDARD
+  SAVER
+}
+
+enum DeliveryTripStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+// One driver's run: an ordered list of pickups and drops covering one or more SalesOrders (a
+// multi-shop basket, stacked Saver orders, or just one order). Planned by modules/dispatch.
+// `stops` is the remaining plan, JSON array of { kind: "PICKUP" | "DROP", orderIds, branchId?,
+// latitude, longitude }. `routeKm` runs from the first pickup to the last drop (no approach leg,
+// same as the single-order fare), and `driverFare` = DRIVER_FARE_BASE + PER_KM x routeKm +
+// DRIVER_FARE_EXTRA_STOP per extra stop; it is split across the orders' driverDeliveryFee.
+model DeliveryTrip {
+  id          String             @id @default(cuid())
+  driverId    String
+  status      DeliveryTripStatus @default(ACTIVE)
+  stops       Json
+  routeKm     Float
+  driverFare  Decimal
+  completedAt DateTime?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  driver      Driver             @relation(fields: [driverId], references: [id])
+  orders      SalesOrder[]
+
+  @@index([driverId, status])
 }
 
 // Drivers are a platform-wide pool, independent of User/OrganizationMembership (not tied to any
@@ -1299,6 +1345,7 @@ model Driver {
   shopJoinedAt                 DateTime?
   shopBranch                   Branch?                  @relation("BranchShopDrivers", fields: [shopBranchId], references: [id], onDelete: SetNull)
   assignedOrders               SalesOrder[]             @relation("SalesOrderAssignedDriver")
+  deliveryTrips                DeliveryTrip[]
   refreshTokens                DriverRefreshToken[]
 
   @@index([status])

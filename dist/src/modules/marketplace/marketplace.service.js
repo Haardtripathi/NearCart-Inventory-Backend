@@ -886,6 +886,9 @@ async function createBridgedSalesOrder(organizationId, input) {
                     // as (see status above).
                     confirmationDeadlineAt: new Date(Date.now() + env_1.env.ORDER_CONFIRMATION_TIMEOUT_MINUTES * 60_000),
                     deliveryAddress: (0, json_1.toNullableJsonValue)(deliveryAddress),
+                    checkoutGroupId: input.delivery?.checkoutGroupId ?? null,
+                    combinedDelivery: Boolean(input.delivery?.combinedDelivery && input.delivery?.checkoutGroupId),
+                    deliverySpeed: input.delivery?.deliverySpeed === "SAVER" ? client_1.DeliverySpeed.SAVER : client_1.DeliverySpeed.STANDARD,
                     paymentStatus,
                     subtotal,
                     taxTotal: (0, decimal_1.toDecimal)(0),

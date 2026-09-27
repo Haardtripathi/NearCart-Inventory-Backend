@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.listDriverOrdersController = listDriverOrdersController;
+exports.getCurrentDriverTripController = getCurrentDriverTripController;
 exports.pickupDriverOrderController = pickupDriverOrderController;
 exports.arriveDriverOrderController = arriveDriverOrderController;
 exports.declineDriverOrderController = declineDriverOrderController;
@@ -22,6 +23,10 @@ function parseEarningsRange(value) {
 async function listDriverOrdersController(req, res) {
     const data = await (0, driver_orders_service_1.listDriverOrders)(req.driverAuth.driverId);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Assigned orders fetched successfully", data);
+}
+async function getCurrentDriverTripController(req, res) {
+    const data = await (0, driver_orders_service_1.getCurrentDriverTrip)(req.driverAuth.driverId);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Current trip fetched successfully", data);
 }
 async function pickupDriverOrderController(req, res) {
     const data = await (0, driver_orders_service_1.pickupDriverOrder)(req.driverAuth.driverId, req.params.id);

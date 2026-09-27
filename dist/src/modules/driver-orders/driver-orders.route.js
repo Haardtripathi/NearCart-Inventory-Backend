@@ -49,6 +49,7 @@ function handleOptionalDeliveryProofUpload(req, res, next) {
 }
 exports.driverOrdersRouter.get("/orders", (0, asyncHandler_1.asyncHandler)(driver_orders_controller_1.listDriverOrdersController));
 exports.driverOrdersRouter.get("/orders/history", (0, asyncHandler_1.asyncHandler)(driver_orders_controller_1.listDriverOrderHistoryController));
+exports.driverOrdersRouter.get("/orders/trip", (0, asyncHandler_1.asyncHandler)(driver_orders_controller_1.getCurrentDriverTripController));
 exports.driverOrdersRouter.post("/orders/:id/arrived", (0, asyncHandler_1.asyncHandler)(driver_orders_controller_1.arriveDriverOrderController));
 exports.driverOrdersRouter.post("/orders/:id/pickup", (0, asyncHandler_1.asyncHandler)(driver_orders_controller_1.pickupDriverOrderController));
 exports.driverOrdersRouter.post("/orders/:id/decline", (0, asyncHandler_1.asyncHandler)(driver_orders_controller_1.declineDriverOrderController));

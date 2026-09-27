@@ -90,6 +90,18 @@ exports.createBridgedSalesOrderSchema = zod_1.z.object({
     // send a literal `null` when no notes were given, which optionalTrimmedString would reject.
     notes: validation_1.nullableTrimmedString,
     payment: bridgedSalesOrderPaymentSchema.nullable().optional(),
+    // Delivery batching (2026-09-26). All optional so older NearCart builds keep working:
+    // checkoutGroupId = one checkout's per-shop orders; combinedDelivery = NearCart priced this
+    // order as part of one shared trip with its group siblings; deliverySpeed SAVER = the customer
+    // opted in to sharing the driver with other customers for a cheaper fee.
+    delivery: zod_1.z
+        .object({
+        checkoutGroupId: zod_1.z.string().trim().min(1).max(64).nullable().optional(),
+        combinedDelivery: zod_1.z.boolean().optional(),
+        deliverySpeed: zod_1.z.enum(["STANDARD", "SAVER"]).optional(),
+    })
+        .nullable()
+        .optional(),
 });
 exports.externalOrderIdParamSchema = zod_1.z.object({
     externalOrderId: validation_1.trimmedString,

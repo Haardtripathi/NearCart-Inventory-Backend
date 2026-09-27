@@ -237,7 +237,10 @@ describe("partial fulfilment: propose", () => {
 });
 
 describe("partial fulfilment: customer accepts", () => {
-  it("applies the reduced order, confirms it, and moves stock exactly once for the final quantities", async () => {
+  // Since ca82402 the customer's yes no longer confirms: it records CUSTOMER_ACCEPTED, and only the
+  // shop's own confirm applies the revised lines and moves stock (a walk-in may have bought the
+  // promised stock while the customer was deciding).
+  it("records the customer's yes without committing; the shop's confirm then applies the reduced order and moves stock once", async () => {
     const scenario = await setupBridgedOrder();
     const keptItem = scenario.items[0]!;
     const droppedItem = scenario.items[1]!;
@@ -250,9 +253,13 @@ describe("partial fulfilment: customer accepts", () => {
     const response = await respondToProposal(scenario, true);
     expect(response.status).toBe(200);
     expect(response.body.data.applied).toBe(true);
-    expect(response.body.data.status).toBe("CONFIRMED");
-    expect(response.body.data.partialFulfilment.state).toBe("ACCEPTED");
+    expect(response.body.data.status).toBe("PENDING");
+    expect(response.body.data.partialFulfilment.state).toBe("CUSTOMER_ACCEPTED");
     expect(response.body.data.partialFulfilment.respondedAt).not.toBeNull();
+    // Nothing is committed by the customer's answer alone.
+    expect(await countSaleMovements(scenario.orderId)).toBe(0);
+
+    await confirmSalesOrder(scenario.token, scenario.organizationId, scenario.orderId);
 
     const stored = await prisma.salesOrder.findUniqueOrThrow({
       where: { id: scenario.orderId },
@@ -261,8 +268,8 @@ describe("partial fulfilment: customer accepts", () => {
 
     expect(stored.status).toBe("CONFIRMED");
     expect(stored.confirmedAt).not.toBeNull();
-    // Nobody on the shop's staff confirmed this — the customer's approval did.
-    expect(stored.confirmedById).toBeNull();
+    // The shop's staff confirmed it.
+    expect(stored.confirmedById).not.toBeNull();
 
     // The unsuppliable line is gone, the reduced line is at its new quantity.
     expect(stored.items).toHaveLength(1);
@@ -316,6 +323,7 @@ describe("partial fulfilment: customer accepts", () => {
       couponCode: null,
       amountPayable: 115,
     }).expect(200);
+    await confirmSalesOrder(scenario.token, scenario.organizationId, scenario.orderId);
 
     const detail = await getOrderDetail(scenario);
     expect(detail.body.data.payment).toMatchObject({ discountTotal: 0, amountPayable: 115 });
@@ -338,13 +346,15 @@ describe("partial fulfilment: customer accepts", () => {
     const replay = await respondToProposal(scenario, true);
     expect(replay.status).toBe(200);
     expect(replay.body.data.applied).toBe(false);
-    expect(replay.body.data.status).toBe("CONFIRMED");
+    expect(replay.body.data.status).toBe("PENDING");
 
     // A declining replay must not cancel an order the customer already accepted either.
     const contradictoryReplay = await respondToProposal(scenario, false);
     expect(contradictoryReplay.status).toBe(200);
     expect(contradictoryReplay.body.data.applied).toBe(false);
-    expect(contradictoryReplay.body.data.status).toBe("CONFIRMED");
+    expect(contradictoryReplay.body.data.status).toBe("PENDING");
+
+    await confirmSalesOrder(scenario.token, scenario.organizationId, scenario.orderId);
 
     expect(await countSaleMovements(scenario.orderId)).toBe(1);
     const stored = await prisma.salesOrder.findUniqueOrThrow({ where: { id: scenario.orderId } });

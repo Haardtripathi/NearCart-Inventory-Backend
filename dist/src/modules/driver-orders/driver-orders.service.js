@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.listDriverOrders = listDriverOrders;
+exports.getCurrentDriverTrip = getCurrentDriverTrip;
 exports.arriveDriverOrder = arriveDriverOrder;
 exports.pickupDriverOrder = pickupDriverOrder;
 exports.deliverDriverOrder = deliverDriverOrder;
@@ -24,6 +25,7 @@ const device_tokens_service_1 = require("../../services/device-tokens.service");
 const uploads_service_1 = require("../uploads/uploads.service");
 const notifications_service_1 = require("../notifications/notifications.service");
 const orderPayment_1 = require("../../utils/orderPayment");
+const dispatch_service_1 = require("../dispatch/dispatch.service");
 const sales_orders_service_1 = require("../sales-orders/sales-orders.service");
 const DRIVER_VISIBLE_STATUSES = [client_1.SalesOrderStatus.READY, client_1.SalesOrderStatus.OUT_FOR_DELIVERY];
 function serializeDriverOrder(order) {
@@ -98,6 +100,11 @@ function serializeDriverOrder(order) {
         pickedUpAt: order.pickedUpAt,
         deliveredAt: order.deliveredAt,
         deliveryProofPhotoUrl: order.deliveryProofPhotoUrl,
+        // Delivery batching (2026-09-26). Orders sharing a deliveryTripId are one multi-stop trip —
+        // see GET /driver/orders/trip for the ordered stop list. SAVER = customer accepted a slower,
+        // shared delivery.
+        deliveryTripId: order.deliveryTripId,
+        deliverySpeed: order.deliverySpeed,
     };
 }
 async function findAssignedOrder(driverId, orderId) {
@@ -129,12 +136,105 @@ async function listDriverOrders(driverId) {
             branch: true,
             customer: true,
             organization: true,
+            deliveryTrip: { select: { stops: true } },
         },
         orderBy: {
             assignedAt: "asc",
         },
     });
-    return orders.map((order) => serializeDriverOrder(order));
+    // On a multi-stop trip, list orders in the order the driver should act on them (position of the
+    // order's next stop in the plan), so a client that shows "the first order" shows the right one.
+    const nextStopIndex = (order) => {
+        const stops = parseTripStops(order.deliveryTrip?.stops);
+        const wanted = order.status === client_1.SalesOrderStatus.READY ? "PICKUP" : "DROP";
+        const index = stops.findIndex((stop) => stop.kind === wanted && stop.orderIds.includes(order.id));
+        return index === -1 ? Number.MAX_SAFE_INTEGER : index;
+    };
+    const ranked = orders
+        .map((order, arrival) => ({ order, rank: nextStopIndex(order), arrival }))
+        .sort((a, b) => a.rank - b.rank || a.arrival - b.arrival);
+    return ranked.map(({ order, rank }) => ({
+        ...serializeDriverOrder(order),
+        tripStopIndex: rank === Number.MAX_SAFE_INTEGER ? null : rank,
+    }));
+}
+/** DeliveryTrip.stops may come back as a JSON string through the libSQL adapter (see
+ *  parseDeclinedDriverIds) — tolerate both, and anything malformed as "no plan". */
+function parseTripStops(value) {
+    let parsed = value;
+    if (typeof parsed === "string") {
+        try {
+            parsed = JSON.parse(parsed);
+        }
+        catch {
+            return [];
+        }
+    }
+    if (!Array.isArray(parsed))
+        return [];
+    return parsed.filter((stop) => typeof stop === "object" &&
+        stop !== null &&
+        (stop.kind === "PICKUP" || stop.kind === "DROP") &&
+        Array.isArray(stop.orderIds));
+}
+/**
+ * GET /driver/orders/trip — the driver's current trip as an ordered list of stops, each with what
+ * to do there (which orders to collect or hand over, where, whom to call). `null` when the driver
+ * has no trip (no active orders, or only an order assigned by hand outside the trip system).
+ */
+async function getCurrentDriverTrip(driverId) {
+    const trip = await prisma_1.prisma.deliveryTrip.findFirst({
+        where: { driverId, status: "ACTIVE" },
+        orderBy: { createdAt: "desc" },
+        include: {
+            orders: {
+                where: { status: { in: DRIVER_VISIBLE_STATUSES }, assignedDriverId: driverId },
+                include: { items: true, branch: true, customer: true, organization: true },
+            },
+        },
+    });
+    if (!trip || trip.orders.length === 0)
+        return null;
+    const byId = new Map(trip.orders.map((order) => [order.id, order]));
+    const stops = parseTripStops(trip.stops)
+        .map((stop) => {
+        // A pickup stop only lists orders still waiting to be collected there; a drop only those
+        // still to hand over. Orders that left the trip (cancelled/declined) are gone from both.
+        const orders = stop.orderIds
+            .map((id) => byId.get(id))
+            .filter((order) => Boolean(order))
+            .filter((order) => (stop.kind === "PICKUP" ? order.status === client_1.SalesOrderStatus.READY : true));
+        if (orders.length === 0)
+            return null;
+        const first = orders[0];
+        const address = first.deliveryAddress;
+        const addressLine = typeof address === "object" && address !== null ? address.addressLine ?? null : null;
+        return {
+            kind: stop.kind,
+            latitude: stop.latitude,
+            longitude: stop.longitude,
+            orderIds: orders.map((order) => order.id),
+            orderNumbers: orders.map((order) => order.orderNumber),
+            title: stop.kind === "PICKUP" ? first.branch.name : first.customer?.name ?? "Customer",
+            phone: stop.kind === "PICKUP" ? first.branch.phone : first.customer?.phone ?? null,
+            address: stop.kind === "PICKUP"
+                ? [first.branch.addressLine1, first.branch.addressLine2, first.branch.city].filter(Boolean).join(", ")
+                : addressLine,
+            // Cash to collect at this drop, summed over its orders (0 when prepaid).
+            amountToCollect: stop.kind === "DROP"
+                ? orders.reduce((sum, order) => sum + Number((0, orderPayment_1.buildOrderPaymentView)(order).amountToCollect ?? 0), 0)
+                : 0,
+        };
+    })
+        .filter((stop) => stop !== null);
+    return {
+        id: trip.id,
+        routeKm: Math.round(trip.routeKm * 10) / 10,
+        driverFare: Number(trip.driverFare),
+        orderCount: trip.orders.length,
+        stops,
+        orders: trip.orders.map((order) => serializeDriverOrder(order)),
+    };
 }
 /**
  * POST /driver/orders/:id/arrived — new feature (2026-08-07 cross-app fix round, contract locked
@@ -266,6 +366,7 @@ async function pickupDriverOrder(driverId, orderId) {
             eventType: "OUT_FOR_DELIVERY",
         });
     }
+    void (0, dispatch_service_1.refreshTrip)(updated.deliveryTripId);
     return serializeDriverOrder(updated);
 }
 /**
@@ -337,6 +438,10 @@ async function deliverDriverOrder(driverId, orderId, photo) {
             deliveryProofPhotoUrl: updated.deliveryProofPhotoUrl,
         });
     }
+    // Audit fix 2026-09-26: a driver finishing a delivery never triggered any matching, so an order
+    // that went READY while every driver was busy sat unassigned until someone toggled online. Close
+    // or re-plan the trip, then let the dispatcher use the freed capacity.
+    void (0, dispatch_service_1.refreshTrip)(updated.deliveryTripId).then(() => (0, dispatch_service_1.runDispatch)("driver-delivered"));
     return serializeDriverOrder(updated);
 }
 /**
@@ -377,6 +482,7 @@ async function declineDriverOrder(driverId, orderId) {
                 // arrival was swallowed by markArrivedForPickup's already-arrived no-op (found on-device
                 // 2026-09-20).
                 arrivedForPickupAt: null,
+                deliveryTripId: null,
                 declinedByDriverIds,
             },
         });
@@ -411,23 +517,17 @@ async function declineDriverOrder(driverId, orderId) {
         void (0, sales_orders_service_1.notifyStaffOwnDriverNeeded)(updated.organizationId, updated, "DECLINED", decliner?.fullName);
         return serializeDriverOrder(updated);
     }
-    try {
-        const nearestDriver = await (0, sales_orders_service_1.findNearestFreeDriver)(updated.branchId, (0, sales_orders_service_1.parseDeclinedDriverIds)(updated.declinedByDriverIds));
-        if (nearestDriver) {
-            await (0, sales_orders_service_1.assignDriverToSalesOrder)(updated.organizationId, updated.id, null, nearestDriver.id);
-            // assignDriverToSalesOrder's own return shape doesn't include `organization`, which
-            // serializeDriverOrder requires — re-fetch with the same include set the rest of this
-            // file uses (see pickupDriverOrder/deliverDriverOrder) rather than widening that
-            // function's include just for this one caller.
-            const reassigned = await prisma_1.prisma.salesOrder.findUniqueOrThrow({
-                where: { id: updated.id },
-                include: { items: true, branch: true, customer: true, organization: true },
-            });
-            return serializeDriverOrder(reassigned);
-        }
-    }
-    catch (error) {
-        console.warn(`[driver-orders] Re-assignment after decline failed for order ${updated.id}`, error);
+    // Delivery batching: declining one stop of a trip nothing has been collected on gives up the
+    // whole trip (a basket must not end up split between this driver and another). Then the
+    // dispatcher re-plans everything that is now waiting, this driver excluded via decline history.
+    await (0, dispatch_service_1.releaseTripSiblings)(order.deliveryTripId, driverId, "DECLINED");
+    await (0, dispatch_service_1.runDispatch)("driver-declined");
+    const afterDispatch = await prisma_1.prisma.salesOrder.findUniqueOrThrow({
+        where: { id: updated.id },
+        include: { items: true, branch: true, customer: true, organization: true },
+    });
+    if (afterDispatch.assignedDriverId || afterDispatch.status !== client_1.SalesOrderStatus.READY) {
+        return serializeDriverOrder(afterDispatch);
     }
     // No replacement driver found (or re-assignment attempt failed) — the order is back to
     // unassigned READY. Without this, NearCart never learns the assignment was reversed and keeps
@@ -490,24 +590,9 @@ async function updateDriverAvailability(driverId, isAvailableForAssignment) {
         isLocationFresh &&
         updated.lastKnownLatitude != null &&
         updated.lastKnownLongitude != null) {
-        try {
-            const nearestOrder = await (0, sales_orders_service_1.findNearestUnassignedOrderForDriver)(driverId, {
-                latitude: updated.lastKnownLatitude,
-                longitude: updated.lastKnownLongitude,
-            });
-            if (nearestOrder) {
-                const order = await prisma_1.prisma.salesOrder.findUnique({
-                    where: { id: nearestOrder.id },
-                    select: { organizationId: true },
-                });
-                if (order) {
-                    await (0, sales_orders_service_1.assignDriverToSalesOrder)(order.organizationId, nearestOrder.id, null, driverId);
-                }
-            }
-        }
-        catch (error) {
-            console.warn(`[driver-orders] Auto-match on driver ${driverId} coming back online failed`, error);
-        }
+        // The dispatcher considers every waiting order (not just the nearest one) and may give this
+        // driver a basket or stacked trip. Fire-and-forget: never fails the toggle itself.
+        void (0, dispatch_service_1.runDispatch)("driver-online");
     }
     return { id: updated.id, isAvailableForAssignment: updated.isAvailableForAssignment };
 }
@@ -850,6 +935,7 @@ async function sweepStaleDriverAssignments() {
                 assignedDriverId: true,
                 declinedByDriverIds: true,
                 externalOrderId: true,
+                deliveryTripId: true,
             },
             // Longest-stale first: those are the customers who have been waiting on a no-show driver
             // the longest, so they are the ones to rematch first if a backlog ever forms.
@@ -868,6 +954,22 @@ async function sweepStaleDriverAssignments() {
             continue;
         }
         try {
+            // Delivery batching: on a multi-stop trip the driver may be at (or past) another stop while
+            // this one waits its turn — that driver is working, not a no-show. Only a trip nothing has
+            // happened on yet can time out.
+            if (order.deliveryTripId) {
+                const tripActivity = await prisma_1.prisma.salesOrder.count({
+                    where: {
+                        deliveryTripId: order.deliveryTripId,
+                        OR: [
+                            { arrivedForPickupAt: { not: null } },
+                            { status: { in: [client_1.SalesOrderStatus.OUT_FOR_DELIVERY, client_1.SalesOrderStatus.DELIVERED] } },
+                        ],
+                    },
+                });
+                if (tripActivity > 0)
+                    continue;
+            }
             const declinedByDriverIds = Array.from(new Set([...(0, sales_orders_service_1.parseDeclinedDriverIds)(order.declinedByDriverIds), staleDriverId]));
             const updated = await prisma_1.prisma.$transaction(async (tx) => {
                 // Same atomic guard shape as declineDriverOrder above: only unassign if this exact
@@ -881,6 +983,7 @@ async function sweepStaleDriverAssignments() {
                         assignedAt: null,
                         // See declineDriverOrder — a timed-out driver's arrival must not outlive them.
                         arrivedForPickupAt: null,
+                        deliveryTripId: null,
                         declinedByDriverIds,
                     },
                 });
@@ -923,9 +1026,14 @@ async function sweepStaleDriverAssignments() {
                 continue;
             }
             try {
-                const nearestDriver = await (0, sales_orders_service_1.findNearestFreeDriver)(updated.branchId, (0, sales_orders_service_1.parseDeclinedDriverIds)(updated.declinedByDriverIds));
-                if (nearestDriver) {
-                    await (0, sales_orders_service_1.assignDriverToSalesOrder)(updated.organizationId, updated.id, null, nearestDriver.id);
+                // The no-show driver's other stops on the same trip go back to the pool with this one.
+                await (0, dispatch_service_1.releaseTripSiblings)(order.deliveryTripId, staleDriverId, "WATCHDOG_TIMEOUT");
+                await (0, dispatch_service_1.runDispatch)("watchdog-timeout");
+                const current = await prisma_1.prisma.salesOrder.findUnique({
+                    where: { id: updated.id },
+                    select: { assignedDriverId: true },
+                });
+                if (current?.assignedDriverId) {
                     reassigned += 1;
                     continue;
                 }

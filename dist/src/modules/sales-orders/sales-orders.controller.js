@@ -16,6 +16,7 @@ const branchAccess_1 = require("../../utils/branchAccess");
 const ApiResponse_1 = require("../../utils/ApiResponse");
 const orderPayment_1 = require("../../utils/orderPayment");
 const partialFulfilment_1 = require("../../utils/partialFulfilment");
+const dispatch_service_1 = require("../dispatch/dispatch.service");
 const sales_orders_service_1 = require("./sales-orders.service");
 // Every order this controller returns (list rows, detail, and the order echoed back by each
 // lifecycle action — the Partner app replaces its cached detail with those) gets three explicit
@@ -30,7 +31,15 @@ const sales_orders_service_1 = require("./sales-orders.service");
 // Renamed from `withPaymentView` when partial fulfilment was added — it is no longer only about
 // money.
 function withOrderView(order) {
-    return { ...order, ...(0, orderPayment_1.buildOrderPaymentView)(order), ...(0, partialFulfilment_1.buildPartialFulfilmentView)(order) };
+    return {
+        ...order,
+        ...(0, orderPayment_1.buildOrderPaymentView)(order),
+        ...(0, partialFulfilment_1.buildPartialFulfilmentView)(order),
+        // Delivery batching: non-null while the dispatcher is deliberately holding this packed order
+        // to combine it (the customer's other shop isn't ready yet, or a Saver order waiting for a
+        // partner) — so the shop sees "waiting to combine" rather than "no driver found".
+        dispatchHold: (0, dispatch_service_1.getDispatchHold)(order.id),
+    };
 }
 // The order's branchId isn't known until it's loaded (route params only carry the order id), so
 // every action below that mutates/reads a single order first loads it and checks branch access

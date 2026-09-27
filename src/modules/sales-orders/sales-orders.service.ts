@@ -36,8 +36,9 @@ import { applyStockMovement } from "../inventory/inventory.service";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
+import { getDispatchHold, refreshTrip, runDispatch } from "../dispatch/dispatch.service";
 
-const STALE_READY_ORDER_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+export const STALE_READY_ORDER_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 interface SalesOrderItemInput {
   productId: string;
@@ -752,6 +753,24 @@ export async function cancelSalesOrder(organizationId: string, orderId: string, 
     return updated;
   }, INTERACTIVE_TRANSACTION_OPTIONS);
 
+  // Audit fix 2026-09-26: a shop cancelling an order that already had a driver used to tell the
+  // driver nothing — the order just vanished from their list (or not, if they were mid-ride with
+  // it). Tell them, drop the stop from their trip, and let the freed capacity be used.
+  if (order.assignedDriverId) {
+    void sendPushToDriver(order.assignedDriverId, {
+      title: "Order cancelled",
+      body:
+        order.status === SalesOrderStatus.OUT_FOR_DELIVERY
+          ? `Order #${order.orderNumber} was cancelled by the shop. Please return it to the shop.`
+          : `Order #${order.orderNumber} was cancelled by the shop — skip that pickup.`,
+      data: { salesOrderId: order.id },
+      channelId: "order_alert",
+    }).catch((error) => {
+      console.warn(`[sales-orders] Failed to tell driver about cancelled order ${order.id}`, error);
+    });
+    void refreshTrip(order.deliveryTripId).then(() => runDispatch("order-cancelled"));
+  }
+
   // Only staff-initiated cancels need to be echoed back — a bridge-initiated cancel (actorUserId
   // null, "Cancelled via NearCart customer app") originated from NearCart itself, which already
   // knows its own order was cancelled and doesn't need to be told about it again.
@@ -824,7 +843,7 @@ export async function deliverSalesOrder(organizationId: string, orderId: string,
   return updated;
 }
 
-const ACTIVE_DRIVER_ORDER_STATUSES: SalesOrderStatus[] = [
+export const ACTIVE_DRIVER_ORDER_STATUSES: SalesOrderStatus[] = [
   SalesOrderStatus.READY,
   SalesOrderStatus.OUT_FOR_DELIVERY,
 ];
@@ -860,7 +879,7 @@ function haversineDistanceKm(
  * `findNearestFreeDriver` computes (branch↔candidate-driver, for matching purposes only). Rounded
  * to 2 decimal places since this feeds a `Decimal` money column (`SalesOrder.driverDeliveryFee`).
  */
-function computeDriverFare(distanceKm: number): number {
+export function computeDriverFare(distanceKm: number): number {
   const raw = env.DRIVER_FARE_BASE + env.DRIVER_FARE_PER_KM * distanceKm;
   const clamped = Math.min(Math.max(raw, env.DRIVER_FARE_MIN), env.DRIVER_FARE_MAX);
   return Math.round(clamped * 100) / 100;
@@ -882,7 +901,7 @@ function computeDriverFare(distanceKm: number): number {
  * fully pinned down, so this now handles the string case defensively via JSON.parse rather than
  * assuming Prisma always deserializes `Json?` columns before this function sees them.
  */
-function parseDeliveryAddressCoords(
+export function parseDeliveryAddressCoords(
   deliveryAddress: unknown,
 ): { latitude: number; longitude: number } | null {
   let value = deliveryAddress;
@@ -1267,6 +1286,50 @@ async function assertOwnDriverAvailable(branchId: string, driverId: string) {
   }
 }
 
+/**
+ * Delivery batching (owner decision 2026-09-26): an order NearCart priced as one combined trip
+ * with another shop's order must stay on NearCart's driver, so the shop cannot pick its own —
+ * the customer was charged one trip. Only while a sibling is still alive; if every other shop of
+ * the checkout was rejected/cancelled the order is an ordinary one again.
+ */
+async function assertNotCombinedDelivery(order: { id: string; combinedDelivery: boolean; checkoutGroupId: string | null }) {
+  if (!order.combinedDelivery || !order.checkoutGroupId) return;
+  const liveSiblings = await prisma.salesOrder.count({
+    where: {
+      checkoutGroupId: order.checkoutGroupId,
+      id: { not: order.id },
+      status: { notIn: [SalesOrderStatus.CANCELLED, SalesOrderStatus.REJECTED] },
+    },
+  });
+  if (liveSiblings > 0) {
+    throw ApiError.badRequest(
+      "This order is delivered together with the customer's order from another shop, so NearCart's driver will collect it.",
+    );
+  }
+}
+
+/**
+ * Runs the batching dispatcher and reports what happened to ONE order: assigned (returns the fresh
+ * row), held on purpose (waiting to combine — not a failure), or left without a driver.
+ */
+async function dispatchAndReport(organizationId: string, orderId: string, reason: string) {
+  await runDispatch(reason);
+  const current = await prisma.salesOrder.findFirst({
+    where: { id: orderId, organizationId },
+    include: {
+      items: true,
+      branch: true,
+      customer: true,
+      assignedDriver: { select: { id: true, fullName: true, phone: true, vehicleType: true } },
+    },
+  });
+  return {
+    order: current,
+    assigned: Boolean(current?.assignedDriverId),
+    held: getDispatchHold(orderId) !== null,
+  };
+}
+
 export interface DispatchChoice {
   mode?: DriverDispatchMode;
   driverId?: string;
@@ -1299,6 +1362,7 @@ export async function markSalesOrderReady(
     if (!dispatch.driverId) {
       throw ApiError.badRequest("Pick one of your drivers.");
     }
+    await assertNotCombinedDelivery(order);
     await assertOwnDriverAvailable(order.branchId, dispatch.driverId);
   }
 
@@ -1373,34 +1437,19 @@ export async function markSalesOrderReady(
     }
   }
 
-  // Nearest-free-driver auto-assignment: fires right after the READY transition commits, on a
-  // best-effort basis. A failure here must never turn a successful mark-ready into an error
-  // response — the order simply stays READY and unassigned, same as if no driver had ever been
-  // free, and the existing manual assign-driver dropdown in the Inventory frontend remains the
-  // fallback path.
-  //
-  // Bug fixed 2026-07-27 (found via live end-to-end test): this used to unconditionally
-  // `return updated`, the pre-auto-assign snapshot — so a caller that got a driver auto-assigned
-  // would see `assignedDriverId: null` in THIS response, only seeing the real assignment on a
-  // subsequent GET. The driver was correctly assigned in the DB the whole time; only the
-  // response body was stale. Now returns the post-assignment row when assignment succeeds.
+  // Dispatch (2026-09-26): the batching dispatcher decides — assign now (alone, with the rest of the
+  // customer's basket, or stacked for Saver), or hold briefly to combine. Best-effort: a failure
+  // leaves the order READY and unassigned, and the dispatch tick retries every few seconds.
   try {
-    const nearestDriver = await findNearestFreeDriver(updated.branchId);
-
-    if (nearestDriver) {
-      return await assignDriverToSalesOrder(organizationId, updated.id, null, nearestDriver.id);
-    }
+    const outcome = await dispatchAndReport(organizationId, updated.id, "mark-ready");
+    if (outcome.assigned && outcome.order) return outcome.order;
+    if (outcome.held) return outcome.order ?? updated;
   } catch (error) {
-    console.warn(
-      `[sales-orders] Nearest-free-driver auto-assignment failed for order ${updated.id}`,
-      error,
-    );
+    console.warn(`[sales-orders] Dispatch after mark-ready failed for order ${updated.id}`, error);
   }
 
-  // No driver got assigned — either findNearestFreeDriver came back empty (no branch coordinates
-  // or no free driver in range) or assignDriverToSalesOrder itself threw (e.g. a race against
-  // another concurrent assignment). Either way the order is READY-and-unassigned with nothing
-  // else pointing a human at it — see notifyStaffOfAutoAssignFailure's doc comment.
+  // Neither assigned nor deliberately held: nobody is free right now. Tell the shop; the dispatch
+  // tick keeps trying and assigns as soon as a driver frees up.
   void notifyStaffOfAutoAssignFailure(organizationId, updated);
 
   return updated;
@@ -1430,6 +1479,7 @@ export async function dispatchSalesOrder(
     if (!dispatch.driverId) {
       throw ApiError.badRequest("Pick one of your drivers.");
     }
+    await assertNotCombinedDelivery(order);
     await assertOwnDriverAvailable(order.branchId, dispatch.driverId);
   }
 
@@ -1443,15 +1493,10 @@ export async function dispatchSalesOrder(
   }
 
   try {
-    const nearestDriver = await findNearestFreeDriver(
-      order.branchId,
-      parseDeclinedDriverIds(order.declinedByDriverIds),
-    );
-    if (nearestDriver) {
-      return await assignDriverToSalesOrder(organizationId, orderId, null, nearestDriver.id);
-    }
+    const outcome = await dispatchAndReport(organizationId, orderId, "re-dispatch");
+    if ((outcome.assigned || outcome.held) && outcome.order) return outcome.order;
   } catch (error) {
-    console.warn(`[sales-orders] Nearest-free-driver match on re-dispatch failed for order ${orderId}`, error);
+    console.warn(`[sales-orders] Dispatch on re-dispatch failed for order ${orderId}`, error);
   }
 
   const current = await getSalesOrderById(organizationId, orderId);

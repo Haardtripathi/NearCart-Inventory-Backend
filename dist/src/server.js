@@ -6,6 +6,7 @@ const prisma_1 = require("./config/prisma");
 const redis_1 = require("./config/redis");
 const order_confirmation_sweep_1 = require("./jobs/order-confirmation-sweep");
 const driver_assignment_watchdog_1 = require("./jobs/driver-assignment-watchdog");
+const dispatch_tick_1 = require("./jobs/dispatch-tick");
 void (0, redis_1.connectRedis)().catch((error) => {
     console.error("Redis connection failed, running without Redis", error);
 });
@@ -13,6 +14,7 @@ const server = app_1.app.listen(env_1.env.PORT, () => {
     console.log(`NearCart Inventory backend running on port ${env_1.env.PORT}`);
     (0, order_confirmation_sweep_1.registerOrderConfirmationSweep)();
     (0, driver_assignment_watchdog_1.registerDriverAssignmentWatchdog)();
+    (0, dispatch_tick_1.registerDispatchTick)();
 });
 server.on("error", (error) => {
     if (error.code === "EADDRINUSE") {

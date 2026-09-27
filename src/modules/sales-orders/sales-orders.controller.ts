@@ -4,6 +4,7 @@ import { assertBranchAccessOrThrow, resolveBranchFilter } from "../../utils/bran
 import { sendSuccess } from "../../utils/ApiResponse";
 import { buildOrderPaymentView } from "../../utils/orderPayment";
 import { buildPartialFulfilmentView } from "../../utils/partialFulfilment";
+import { getDispatchHold } from "../dispatch/dispatch.service";
 import {
   assignDriverToSalesOrder,
   cancelSalesOrder,
@@ -31,8 +32,16 @@ import {
 //
 // Renamed from `withPaymentView` when partial fulfilment was added — it is no longer only about
 // money.
-function withOrderView<T extends { total: unknown; paymentStatus: unknown; deliveryAddress?: unknown }>(order: T) {
-  return { ...order, ...buildOrderPaymentView(order), ...buildPartialFulfilmentView(order) };
+function withOrderView<T extends { id: string; total: unknown; paymentStatus: unknown; deliveryAddress?: unknown }>(order: T) {
+  return {
+    ...order,
+    ...buildOrderPaymentView(order),
+    ...buildPartialFulfilmentView(order),
+    // Delivery batching: non-null while the dispatcher is deliberately holding this packed order
+    // to combine it (the customer's other shop isn't ready yet, or a Saver order waiting for a
+    // partner) — so the shop sees "waiting to combine" rather than "no driver found".
+    dispatchHold: getDispatchHold(order.id),
+  };
 }
 
 // The order's branchId isn't known until it's loaded (route params only carry the order id), so

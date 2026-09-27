@@ -1,0 +1,263 @@
+/**
+ * Delivery batching end to end (modules/dispatch), through the real HTTP API and database:
+ * bridged NearCart orders → shop confirms → mark-ready → dispatcher → driver endpoints.
+ */
+import { describe, expect, it } from "vitest";
+import request from "supertest";
+
+import { app } from "../../src/app";
+import { prisma } from "../../src/config/prisma";
+import { getSuperAdminToken } from "../helpers/auth";
+import { confirmSalesOrder, createOrgWithGeoBranch, createTestVariant, markSalesOrderReady } from "../helpers/catalog";
+import { setupVerifiedDriver } from "../helpers/driver";
+import { offsetCoords, type LatLng } from "../helpers/geo";
+import { uniqueSuffix } from "../helpers/ids";
+
+// Pune — dedicated to this file (see driver-auto-assignment.spec.ts for why every geo spec gets
+// its own far-apart city). Each test below shifts 40 km further east so tests in this file can't
+// see each other's drivers either (DRIVER_MATCH_RADIUS_KM defaults to 15).
+const CITY = { lat: 18.5204, lng: 73.8567 };
+const INTERNAL_TOKEN = process.env.MARKETPLACE_INTERNAL_TOKEN!;
+let area = 0;
+function nextArea(): LatLng {
+  area += 1;
+  return offsetCoords(CITY, { north: 0, east: area * 40 });
+}
+
+interface Shop {
+  token: string;
+  organizationId: string;
+  branchId: string;
+  productId: string;
+}
+
+async function createShop(at: LatLng): Promise<Shop> {
+  const token = await getSuperAdminToken();
+  const { organizationId, branchId } = await createOrgWithGeoBranch(token, { latitude: at.lat, longitude: at.lng });
+  const { productId } = await createTestVariant(token, organizationId);
+  return { token, organizationId, branchId, productId };
+}
+
+async function pushOrder(
+  shop: Shop,
+  opts: { drop: LatLng; phone: string; groupId?: string; combined?: boolean; speed?: "STANDARD" | "SAVER" },
+): Promise<string> {
+  const externalOrderId = `nc-batch-${uniqueSuffix()}`;
+  const response = await request(app)
+    .post(`/api/internal/marketplace/organizations/${shop.organizationId}/sales-orders`)
+    .set("x-internal-service-token", INTERNAL_TOKEN)
+    .send({
+      branchId: shop.branchId,
+      externalOrderId,
+      externalOrderNumber: `NC-${externalOrderId}`,
+      customer: { name: "Batch Customer", phone: opts.phone, addressLine: "1 Batch Road", latitude: opts.drop.lat, longitude: opts.drop.lng },
+      items: [{ inventoryProductId: shop.productId, inventoryVariantId: null, quantity: 1, unitPrice: 50 }],
+      notes: null,
+      payment: { method: "COD", status: "PENDING", itemTotal: 50, deliveryFee: 30, discountTotal: 0, amountPayable: 80, currency: "INR" },
+      delivery: { checkoutGroupId: opts.groupId ?? null, combinedDelivery: opts.combined ?? false, deliverySpeed: opts.speed ?? "STANDARD" },
+    });
+  expect(response.status).toBe(201);
+  const orderId = response.body.data.salesOrderId as string;
+  await confirmSalesOrder(shop.token, shop.organizationId, orderId);
+  return orderId;
+}
+
+function phone() {
+  return `9${Math.floor(100000000 + Math.random() * 899999999)}`;
+}
+
+async function orderRow(id: string) {
+  return prisma.salesOrder.findUniqueOrThrow({ where: { id } });
+}
+
+async function orderDetail(shop: Shop, id: string) {
+  const response = await request(app)
+    .get(`/api/sales-orders/${id}`)
+    .set("Authorization", `Bearer ${shop.token}`)
+    .set("x-organization-id", shop.organizationId);
+  expect(response.status).toBe(200);
+  return response.body.data;
+}
+
+describe("delivery batching", () => {
+  it("a combined two-shop basket waits for both shops, then rides with ONE driver on one trip", async () => {
+    const origin = nextArea();
+    const shopA = await createShop(origin);
+    const shopB = await createShop(offsetCoords(origin, { north: 0.4, east: 0 }));
+    const drop = offsetCoords(origin, { north: 2.5, east: 0 });
+    const groupId = `grp-${uniqueSuffix()}`;
+    const customerPhone = phone();
+
+    const orderA = await pushOrder(shopA, { drop, phone: customerPhone, groupId, combined: true });
+    const orderB = await pushOrder(shopB, { drop, phone: customerPhone, groupId, combined: true });
+
+    const near = offsetCoords(origin, { north: -0.5, east: 0 });
+    const driver1 = await setupVerifiedDriver(shopA.token, { latitude: near.lat, longitude: near.lng });
+    const far = offsetCoords(origin, { north: -1.5, east: 0 });
+    await setupVerifiedDriver(shopA.token, { latitude: far.lat, longitude: far.lng });
+
+    // Shop A is packed first: held for shop B, not "no driver".
+    const readyA = await markSalesOrderReady(shopA.token, shopA.organizationId, orderA);
+    expect(readyA.assignedDriverId).toBeNull();
+    const detailA = await orderDetail(shopA, orderA);
+    expect(detailA.dispatchHold?.reason).toBe("WAITING_FOR_BASKET_SHOPS");
+    expect(detailA.combinedDelivery).toBe(true);
+
+    // The shop cannot take the order to its own driver — the customer paid for one shared trip.
+    const ownDriver = await request(app)
+      .patch(`/api/sales-orders/${orderB}/mark-ready`)
+      .set("Authorization", `Bearer ${shopB.token}`)
+      .set("x-organization-id", shopB.organizationId)
+      .send({ dispatchMode: "OWN_DRIVER", driverId: driver1.driverId });
+    expect(ownDriver.status).toBe(400);
+    expect(ownDriver.body.message).toMatch(/delivered together/i);
+
+    // Shop B packed: both go together to the nearest driver.
+    await markSalesOrderReady(shopB.token, shopB.organizationId, orderB);
+    const [a, b] = await Promise.all([orderRow(orderA), orderRow(orderB)]);
+    expect(a.assignedDriverId).toBe(driver1.driverId);
+    expect(b.assignedDriverId).toBe(driver1.driverId);
+    expect(a.deliveryTripId).not.toBeNull();
+    expect(a.deliveryTripId).toBe(b.deliveryTripId);
+
+    // Driver sees one trip: pickup, pickup, one drop — in a sensible order.
+    const trip = await request(app).get("/api/driver/orders/trip").set("Authorization", `Bearer ${driver1.token}`);
+    expect(trip.status).toBe(200);
+    const kinds = trip.body.data.stops.map((stop: { kind: string }) => stop.kind);
+    expect(kinds).toEqual(["PICKUP", "PICKUP", "DROP"]);
+    expect(trip.body.data.stops[2].orderIds.sort()).toEqual([orderA, orderB].sort());
+    expect(trip.body.data.stops[2].amountToCollect).toBe(160);
+
+    // Per-trip pay: cheaper than two separate trips, dearer than the dearest one; split exactly.
+    const fare = trip.body.data.driverFare as number;
+    const standalone = [Number(a.estimatedDistanceKm), Number(b.estimatedDistanceKm)].map((km) => Math.min(Math.max(20 + 8 * km, 20), 150));
+    expect(fare).toBeLessThan(standalone[0]! + standalone[1]!);
+    expect(fare).toBeGreaterThanOrEqual(Math.max(...standalone) - 0.01);
+    expect(Number(a.driverDeliveryFee) + Number(b.driverDeliveryFee)).toBeCloseTo(fare, 2);
+
+    const list = await request(app).get("/api/driver/orders").set("Authorization", `Bearer ${driver1.token}`);
+    expect(list.body.data).toHaveLength(2);
+    expect(list.body.data[0].tripStopIndex).toBe(0);
+  });
+
+  it("declining one stop of an untouched trip hands the WHOLE basket to one other driver", async () => {
+    const origin = nextArea();
+    const shopA = await createShop(origin);
+    const shopB = await createShop(offsetCoords(origin, { north: 0.3, east: 0.1 }));
+    const drop = offsetCoords(origin, { north: 2, east: 0 });
+    const groupId = `grp-${uniqueSuffix()}`;
+    const customerPhone = phone();
+    const orderA = await pushOrder(shopA, { drop, phone: customerPhone, groupId, combined: true });
+    const orderB = await pushOrder(shopB, { drop, phone: customerPhone, groupId, combined: true });
+
+    const p1 = offsetCoords(origin, { north: -0.3, east: 0 });
+    const p2 = offsetCoords(origin, { north: -2, east: 0 });
+    const first = await setupVerifiedDriver(shopA.token, { latitude: p1.lat, longitude: p1.lng });
+    const second = await setupVerifiedDriver(shopA.token, { latitude: p2.lat, longitude: p2.lng });
+
+    await markSalesOrderReady(shopA.token, shopA.organizationId, orderA);
+    await markSalesOrderReady(shopB.token, shopB.organizationId, orderB);
+    expect((await orderRow(orderA)).assignedDriverId).toBe(first.driverId);
+    const oldTrip = (await orderRow(orderA)).deliveryTripId;
+
+    const decline = await request(app)
+      .post(`/api/driver/orders/${orderA}/decline`)
+      .set("Authorization", `Bearer ${first.token}`);
+    expect(decline.status).toBe(200);
+
+    const [a, b] = await Promise.all([orderRow(orderA), orderRow(orderB)]);
+    expect(a.assignedDriverId).toBe(second.driverId);
+    expect(b.assignedDriverId).toBe(second.driverId);
+    expect(a.deliveryTripId).toBe(b.deliveryTripId);
+    expect(a.deliveryTripId).not.toBe(oldTrip);
+    const closed = await prisma.deliveryTrip.findUniqueOrThrow({ where: { id: oldTrip! } });
+    expect(closed.status).toBe("CANCELLED");
+  });
+
+  it("two SAVER customers of one shop going the same way share a driver; STANDARD ones never do", async () => {
+    const origin = nextArea();
+    const shop = await createShop(origin);
+    const d1 = offsetCoords(origin, { north: 0.2, east: 0 });
+    const d2 = offsetCoords(origin, { north: 0.3, east: 0 });
+    const driverA = await setupVerifiedDriver(shop.token, { latitude: d1.lat, longitude: d1.lng });
+    const driverB = await setupVerifiedDriver(shop.token, { latitude: d2.lat, longitude: d2.lng });
+
+    const saver1 = await pushOrder(shop, { drop: offsetCoords(origin, { north: 2, east: 0 }), phone: phone(), speed: "SAVER" });
+    const saver2 = await pushOrder(shop, { drop: offsetCoords(origin, { north: 2.4, east: 0.3 }), phone: phone(), speed: "SAVER" });
+
+    await markSalesOrderReady(shop.token, shop.organizationId, saver1);
+    expect((await orderRow(saver1)).assignedDriverId).toBeNull();
+    expect((await orderDetail(shop, saver1)).dispatchHold?.reason).toBe("WAITING_FOR_SAVER_PARTNER");
+
+    await markSalesOrderReady(shop.token, shop.organizationId, saver2);
+    const [s1, s2] = await Promise.all([orderRow(saver1), orderRow(saver2)]);
+    expect(s1.assignedDriverId).not.toBeNull();
+    expect(s1.assignedDriverId).toBe(s2.assignedDriverId);
+    expect(s1.deliveryTripId).toBe(s2.deliveryTripId);
+
+    // Two STANDARD customers of the same shop, same direction: separate drivers.
+    const busyDriver = s1.assignedDriverId!;
+    const idleDriver = busyDriver === driverA.driverId ? driverB : driverA;
+    const extra = offsetCoords(origin, { north: 0.25, east: 0.05 });
+    const third = await setupVerifiedDriver(shop.token, { latitude: extra.lat, longitude: extra.lng });
+    const std1 = await pushOrder(shop, { drop: offsetCoords(origin, { north: 2, east: 0 }), phone: phone() });
+    const std2 = await pushOrder(shop, { drop: offsetCoords(origin, { north: 2.2, east: 0 }), phone: phone() });
+    await markSalesOrderReady(shop.token, shop.organizationId, std1);
+    await markSalesOrderReady(shop.token, shop.organizationId, std2);
+    const [t1, t2] = await Promise.all([orderRow(std1), orderRow(std2)]);
+    expect(new Set([t1.assignedDriverId, t2.assignedDriverId])).toEqual(new Set([idleDriver.driverId, third.driverId]));
+  });
+
+  it("an order waiting because every driver was busy is assigned as soon as a driver delivers", async () => {
+    const origin = nextArea();
+    const shop = await createShop(origin);
+    const at = offsetCoords(origin, { north: 0.2, east: 0 });
+    const driver = await setupVerifiedDriver(shop.token, { latitude: at.lat, longitude: at.lng });
+
+    const first = await pushOrder(shop, { drop: offsetCoords(origin, { north: 2, east: 0 }), phone: phone() });
+    const second = await pushOrder(shop, { drop: offsetCoords(origin, { north: -2, east: 0 }), phone: phone() });
+    await markSalesOrderReady(shop.token, shop.organizationId, first);
+    await markSalesOrderReady(shop.token, shop.organizationId, second);
+    expect((await orderRow(first)).assignedDriverId).toBe(driver.driverId);
+    expect((await orderRow(second)).assignedDriverId).toBeNull();
+
+    const auth = { Authorization: `Bearer ${driver.token}` };
+    expect((await request(app).post(`/api/driver/orders/${first}/pickup`).set(auth)).status).toBe(200);
+    expect((await request(app).post(`/api/driver/orders/${first}/deliver`).set(auth)).status).toBe(200);
+
+    // Trip closes and the waiting order is picked up by the now-free driver (fire-and-forget,
+    // so poll briefly).
+    let assigned: string | null = null;
+    for (let attempt = 0; attempt < 40 && !assigned; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      assigned = (await orderRow(second)).assignedDriverId;
+    }
+    expect(assigned).toBe(driver.driverId);
+    const firstTrip = (await orderRow(first)).deliveryTripId!;
+    expect((await prisma.deliveryTrip.findUniqueOrThrow({ where: { id: firstTrip } })).status).toBe("COMPLETED");
+  });
+
+  it("a shop cancelling an assigned order closes that driver's trip and frees the driver", async () => {
+    const origin = nextArea();
+    const shop = await createShop(origin);
+    const at = offsetCoords(origin, { north: 0.2, east: 0 });
+    await setupVerifiedDriver(shop.token, { latitude: at.lat, longitude: at.lng });
+    const orderId = await pushOrder(shop, { drop: offsetCoords(origin, { north: 2, east: 0 }), phone: phone() });
+    await markSalesOrderReady(shop.token, shop.organizationId, orderId);
+    const tripId = (await orderRow(orderId)).deliveryTripId!;
+    expect(tripId).toBeTruthy();
+
+    const cancel = await request(app)
+      .post(`/api/sales-orders/${orderId}/cancel`)
+      .set("Authorization", `Bearer ${shop.token}`)
+      .set("x-organization-id", shop.organizationId);
+    expect(cancel.status).toBe(200);
+
+    let status = "ACTIVE";
+    for (let attempt = 0; attempt < 40 && status === "ACTIVE"; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      status = (await prisma.deliveryTrip.findUniqueOrThrow({ where: { id: tripId } })).status;
+    }
+    expect(status).toBe("CANCELLED");
+  });
+});

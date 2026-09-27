@@ -148,6 +148,25 @@ const envSchema = zod_1.z
     DRIVER_FARE_PER_KM: zod_1.z.coerce.number().nonnegative().default(8),
     DRIVER_FARE_MIN: zod_1.z.coerce.number().nonnegative().default(20),
     DRIVER_FARE_MAX: zod_1.z.coerce.number().positive().default(150),
+    // Delivery batching (2026-09-26, modules/dispatch). Per-trip driver pay adds this for every
+    // stop beyond one pickup + one drop. DISPATCH_BATCHING_ENABLED=false is the kill switch: every
+    // assignment goes back to the old one-order-per-driver nearest-free-driver path.
+    DRIVER_FARE_EXTRA_STOP: zod_1.z.coerce.number().nonnegative().default(10),
+    DISPATCH_BATCHING_ENABLED: zod_1.z
+        .enum(["true", "false"])
+        .default("true")
+        .transform((value) => value === "true"),
+    DISPATCH_TICK_SECONDS: zod_1.z.coerce.number().int().min(5).max(59).default(20),
+    DISPATCH_HOLD_MINUTES: zod_1.z.coerce.number().nonnegative().default(8),
+    DISPATCH_RUSH_EXTRA_HOLD_MINUTES: zod_1.z.coerce.number().nonnegative().default(3),
+    DISPATCH_SAVER_MAX_EXTRA_MINUTES: zod_1.z.coerce.number().nonnegative().default(10),
+    DISPATCH_STANDARD_MAX_EXTRA_MINUTES: zod_1.z.coerce.number().nonnegative().default(1),
+    DISPATCH_SAME_CUSTOMER_MAX_EXTRA_MINUTES: zod_1.z.coerce.number().nonnegative().default(15),
+    DISPATCH_MIN_SAVING_RATIO: zod_1.z.coerce.number().min(0).max(0.9).default(0.25),
+    DISPATCH_SPEED_KMH: zod_1.z.coerce.number().positive().default(18),
+    DISPATCH_ROAD_FACTOR: zod_1.z.coerce.number().min(1).default(1.3),
+    DISPATCH_PICKUP_DWELL_MINUTES: zod_1.z.coerce.number().nonnegative().default(3),
+    DISPATCH_DROP_DWELL_MINUTES: zod_1.z.coerce.number().nonnegative().default(2),
     // Driver access-token lifetime is deliberately short (unlike JWT_EXPIRES_IN's 7d default for
     // org staff) now that DriverRefreshToken (see utils/driverRefreshToken.ts) provides real
     // months-long session longevity via rotation — the access token only needs to bridge the gap

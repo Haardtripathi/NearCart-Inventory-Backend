@@ -96,6 +96,24 @@ describe("scenario table", () => {
     expect(result.assignments[0]!.addOrderIds.sort()).toEqual([a.id, b.id].sort());
   });
 
+  it("3. same customer, shops in OPPOSITE directions (not priced as one trip) → two drivers", () => {
+    const north = order({ branchId: "N", customerKey: "cust", pickup: at(1.5, 0), drop: at(0, 0) });
+    const south = order({ branchId: "S", customerKey: "cust", pickup: at(-1.5, 0), drop: at(0, 0) });
+    const result = plan([north, south], [driver("d1", at(1.2, 0)), driver("d2", at(-1.2, 0))]);
+    expect(result.assignments).toHaveLength(2);
+    const byOrder = Object.fromEntries(result.assignments.map((a) => [a.addOrderIds[0], a.driverId]));
+    expect(byOrder[north.id]).toBe("d1");
+    expect(byOrder[south.id]).toBe("d2");
+  });
+
+  it("3b. same customer, shops on the same street but not flagged combined → still one driver", () => {
+    const a = order({ branchId: "A", customerKey: "cust2", pickup: at(2, 0), drop: at(0, 0) });
+    const b = order({ branchId: "B", customerKey: "cust2", pickup: at(2.1, 0), drop: at(0, 0) });
+    const result = plan([a, b], [driver("d1", at(2.2, 0)), driver("d2", at(2.3, 0))]);
+    expect(result.assignments).toHaveLength(1);
+    expect(result.assignments[0]!.addOrderIds.sort()).toEqual([a.id, b.id].sort());
+  });
+
   it("5. a combined basket waits for its other shop, then goes without it after the hold", () => {
     const a = order({ branchId: "A", customerKey: "cust", groupId: "g2", pickup: at(0, 0), drop: at(2, 0), readyAgoMin: 2 });
     const waiting = plan([a], [driver("d1", at(0.2, 0))], { g2: 1 });

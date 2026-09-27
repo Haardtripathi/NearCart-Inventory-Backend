@@ -1530,6 +1530,12 @@ export async function assignDriverToSalesOrder(
     throw ApiError.badRequest("Only orders that are READY can be assigned to a driver");
   }
 
+  // A person hand-picking a driver for one part of a combined basket would split a trip the
+  // customer was charged as one; only the dispatcher (actorUserId null) assigns those.
+  if (actorUserId) {
+    await assertNotCombinedDelivery(order);
+  }
+
   const driver = await prisma.driver.findUnique({
     where: { id: driverId },
     select: { id: true, status: true, shopBranchId: true },

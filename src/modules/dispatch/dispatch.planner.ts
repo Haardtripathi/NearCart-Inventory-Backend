@@ -437,6 +437,27 @@ function mixedLimits(job: Job, config: PlannerConfig): Record<string, OrderLimit
   return limits;
 }
 
+/** Same customer, not priced as one trip: start from one job per order and merge pairs only
+ *  while the shared route is at least `minSavingRatio` shorter than separate ones. */
+function mergeSameCustomer(orders: PlannerOrder[], config: PlannerConfig): Job[] {
+  const jobs = orders.map((order) => makeCustomerJob([order], config)).filter((job): job is Job => job !== null);
+  let merged = true;
+  while (merged && jobs.length > 1) {
+    merged = false;
+    for (let i = 0; i < jobs.length && !merged; i += 1) {
+      for (let j = i + 1; j < jobs.length && !merged; j += 1) {
+        const combined = makeCustomerJob([...jobs[i]!.orders, ...jobs[j]!.orders], config);
+        if (combined && combined.ownRouteKm <= (1 - config.minSavingRatio) * (jobs[i]!.ownRouteKm + jobs[j]!.ownRouteKm)) {
+          jobs.splice(j, 1);
+          jobs.splice(i, 1, combined);
+          merged = true;
+        }
+      }
+    }
+  }
+  return jobs;
+}
+
 function mergeJobs(a: Job, b: Job, maxOrders: number, config: PlannerConfig): Job | null {
   const orders = [...a.orders, ...b.orders];
   if (orders.length > maxOrders) return null;
@@ -581,9 +602,17 @@ export function planDispatch(input: PlannerInput): PlannerResult {
         continue;
       }
     }
-    const job = makeCustomerJob(orders, config);
-    if (job) jobs.push(job);
-    else orders.forEach((order) => jobs.push(makeCustomerJob([order], config) as Job));
+    // A combined basket was PRICED as one trip, so it rides as one. Anything else from the same
+    // customer (shops too far apart to be combined — e.g. opposite directions — or a repeat
+    // order) was charged separately, so it only shares a driver when that genuinely saves
+    // distance (rule 4); otherwise each shop gets its own driver and nobody waits on a detour.
+    if (key.startsWith("g:")) {
+      const job = makeCustomerJob(orders, config);
+      if (job) jobs.push(job);
+      else orders.forEach((order) => jobs.push(makeCustomerJob([order], config) as Job));
+    } else {
+      jobs.push(...mergeSameCustomer(orders, config));
+    }
   }
 
   // 2. Clarke–Wright: merge SAVER jobs of different customers, biggest saving first.

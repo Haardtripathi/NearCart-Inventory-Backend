@@ -146,6 +146,17 @@ const envSchema = z
     // DRIVER_MATCH_RADIUS_KM away, and an accepted driver riding with the phone locked sends no
     // location — they used to lose the order (and be switched offline) on the way.
     DRIVER_ACCEPTED_STALE_MINUTES: z.coerce.number().positive().default(45),
+    // Offer expiry (2026-12-09): an assignment the driver hasn't accepted within this many seconds
+    // is released and re-dispatched (checked on every dispatch tick, see jobs/dispatch-tick.ts).
+    // ONLY for drivers whose app has declared it sends accepts (X-Driver-Client-Caps: accept, see
+    // driver-orders/driver-client-caps.ts) — older app builds never call accept, so their drivers
+    // keep the DRIVER_ASSIGNMENT_STALE_MINUTES window above.
+    DRIVER_OFFER_TIMEOUT_SECONDS: z.coerce.number().int().min(30).default(90),
+    // A driver who lets this many offers expire (or auto-declines them by the in-app countdown)
+    // within DRIVER_MISSED_OFFER_WINDOW_MINUTES is switched offline — they're not looking at the
+    // phone, and every missed offer delays a customer's order. Manual declines don't count.
+    DRIVER_MISSED_OFFER_LIMIT: z.coerce.number().int().positive().default(3),
+    DRIVER_MISSED_OFFER_WINDOW_MINUTES: z.coerce.number().positive().default(30),
     // Fallback/legacy flat per-delivery payout — no longer the primary pricing mechanism. Now that
     // `SalesOrder.driverDeliveryFee` is computed and persisted per order at mark-ready time (see
     // computeDriverFare in sales-orders.service.ts), this rate is only used for orders whose

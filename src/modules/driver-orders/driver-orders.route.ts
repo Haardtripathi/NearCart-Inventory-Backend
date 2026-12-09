@@ -31,10 +31,14 @@ import {
   leaveDriverShopController,
 } from "../drivers/driver-shop.controller";
 import { joinDriverShopSchema } from "../drivers/drivers.validation";
+import { trackDriverClientCaps } from "./driver-client-caps";
 
 export const driverOrdersRouter = Router();
 
 driverOrdersRouter.use(authenticateDriver);
+// Remembers what the driver's app supports (X-Driver-Client-Caps) — e.g. only apps that send
+// accepts get the short server-side offer timeout. See driver-client-caps.ts.
+driverOrdersRouter.use(trackDriverClientCaps);
 
 // Same memoryStorage + image-only multer pattern as driver-verification.route.ts's photoUpload —
 // delivery-proof photos go through the same size limit and get streamed straight to Cloudinary,

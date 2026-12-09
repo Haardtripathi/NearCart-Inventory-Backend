@@ -439,7 +439,7 @@ export async function refreshTrip(tripId: string | null | undefined): Promise<vo
 export async function releaseTripSiblings(
   tripId: string | null | undefined,
   driverId: string,
-  reason: "DECLINED" | "WATCHDOG_TIMEOUT",
+  reason: "DECLINED" | "WATCHDOG_TIMEOUT" | "OFFER_EXPIRED",
 ): Promise<string[]> {
   if (!tripId) return [];
   const siblings = await prisma.salesOrder.findMany({

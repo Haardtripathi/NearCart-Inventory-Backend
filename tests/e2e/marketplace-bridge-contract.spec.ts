@@ -249,6 +249,8 @@ describe("marketplace bridge: availability-check with a stale variant", () => {
       quantityAccepted: 0,
       price: null,
     });
+    // The product still exists, so the line carries it (NearCart names the dropped item).
+    expect(stale.product.id).toBe(scenario.productId);
     // No variant named = the default variant, as before.
     expect(defaulted.variantId).toBe(scenario.variantId);
     expect(defaulted.status).not.toBe("NOT_FOUND");

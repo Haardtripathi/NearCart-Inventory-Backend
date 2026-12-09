@@ -790,6 +790,13 @@ export async function checkMarketplaceAvailability(
     // the customer picked, at a different price, without telling anyone (audit 2026-12-09). Only
     // a line with no variantId at all means "whatever the default is".
     if (item.variantId && !product.variants.some((variant) => variant.id === item.variantId)) {
+      let staleLineProduct = serializedProductCache.get(product.id);
+
+      if (staleLineProduct === undefined) {
+        staleLineProduct = serializeMarketplaceProduct(product, localeContext, metadata);
+        serializedProductCache.set(product.id, staleLineProduct);
+      }
+
       return {
         productId: item.productId,
         variantId: item.variantId,
@@ -802,6 +809,8 @@ export async function checkMarketplaceAvailability(
         status: "NOT_FOUND",
         code: "VARIANT_UNAVAILABLE",
         reason: "The option you picked for this item is no longer available. Please remove it and add it again.",
+        // The product itself still exists — sent so NearCart can name the line it is dropping.
+        product: staleLineProduct,
       };
     }
 

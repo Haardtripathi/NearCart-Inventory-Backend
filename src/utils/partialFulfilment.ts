@@ -1,3 +1,5 @@
+import type { Prisma } from "@prisma/client";
+
 /**
  * Shop-side PARTIAL FULFILMENT with customer approval.
  *
@@ -332,4 +334,46 @@ export function withPaymentBlock(
     ...(parseDeliveryAddressObject(deliveryAddress) ?? {}),
     payment,
   };
+}
+
+/**
+ * True while the proposal still asks something of someone (the customer, or the shop's second
+ * confirmation). These are the states a reject/cancel must clear — once the order is closed the
+ * question is moot, and leaving it in place kept NearCart showing "waiting for your approval" on
+ * an order the shop had already rejected (audit 2026-12-09).
+ */
+export function isOpenPartialFulfilmentState(state: PartialFulfilmentState): boolean {
+  return state === "AWAITING_CUSTOMER" || state === "CUSTOMER_ACCEPTED";
+}
+
+/**
+ * `deliveryAddress` with an OPEN proposal (see isOpenPartialFulfilmentState) removed, or `null`
+ * when there is nothing to clear — the caller then skips the write. Settled proposals
+ * (ACCEPTED/DECLINED/EXPIRED) are history and stay. Every other key is carried over as-is.
+ */
+export function withoutOpenPartialFulfilment(deliveryAddress: unknown): Record<string, unknown> | null {
+  const proposal = parsePartialFulfilment(deliveryAddress);
+
+  if (!proposal || !isOpenPartialFulfilmentState(proposal.state)) {
+    return null;
+  }
+
+  const { partialFulfilment: _cleared, ...rest } = parseDeliveryAddressObject(deliveryAddress) ?? {};
+  return rest;
+}
+
+/**
+ * Clears an open proposal from a just-rejected/cancelled order, inside the caller's transaction
+ * (or with the plain client). Re-reads the row so it never writes back a stale `deliveryAddress`.
+ */
+export async function clearOpenPartialFulfilment(
+  client: { salesOrder: Pick<Prisma.TransactionClient["salesOrder"], "findUnique" | "update"> },
+  orderId: string,
+): Promise<void> {
+  const current = await client.salesOrder.findUnique({ where: { id: orderId }, select: { deliveryAddress: true } });
+  const cleared = current ? withoutOpenPartialFulfilment(current.deliveryAddress) : null;
+
+  if (cleared) {
+    await client.salesOrder.update({ where: { id: orderId }, data: { deliveryAddress: cleared as Prisma.InputJsonValue } });
+  }
 }

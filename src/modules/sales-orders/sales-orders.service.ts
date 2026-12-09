@@ -24,6 +24,7 @@ import { buildPagination, getPagination } from "../../utils/pagination";
 import { parseOrderPayment, type OrderPaymentInfo } from "../../utils/orderPayment";
 import {
   parseDeliveryAddressObject,
+  clearOpenPartialFulfilment,
   parsePartialFulfilment,
   withPartialFulfilment,
   withPaymentBlock,
@@ -621,6 +622,10 @@ export async function rejectSalesOrder(
     throw ApiError.conflict("Order is no longer draft/pending — it may have already been confirmed or rejected");
   }
 
+  // A rejected order's open partial-fulfilment question is moot — clear it so NearCart stops
+  // showing the customer "waiting for your approval" (audit 2026-12-09).
+  await clearOpenPartialFulfilment(prisma, orderId);
+
   const updated = await prisma.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
 
   await syncEntityFieldTranslations(prisma, {
@@ -710,6 +715,9 @@ export async function cancelSalesOrder(organizationId: string, orderId: string, 
         throw ApiError.conflict("Order can no longer be cancelled — its status changed concurrently");
       }
     }
+
+    // Same as reject: a cancelled order's open partial-fulfilment question is moot.
+    await clearOpenPartialFulfilment(tx, orderId);
 
     // Bug fix: re-read current items (with variant costPrice) inside the tx, AFTER whichever claim
     // above succeeded, instead of the pre-transaction `order.items` snapshot — see

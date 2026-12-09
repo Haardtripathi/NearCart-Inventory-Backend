@@ -17,7 +17,11 @@ import { assertBranchInOrg, assertOrganizationExists } from "../../utils/guards"
 import { toDecimal } from "../../utils/decimal";
 import { toNullableJsonValue } from "../../utils/json";
 import { buildBridgedDeliveryAddress, isPrepaidOnline, type BridgedOrderPaymentInput } from "../../utils/orderPayment";
-import { parsePartialFulfilment } from "../../utils/partialFulfilment";
+import {
+  clearOpenPartialFulfilment,
+  isOpenPartialFulfilmentState,
+  parsePartialFulfilment,
+} from "../../utils/partialFulfilment";
 import {
   createLocaleContext,
   type LocaleContext,
@@ -780,6 +784,27 @@ export async function checkMarketplaceAvailability(
       };
     }
 
+    // A cart line that names a variant must get THAT variant or be reported as unavailable. This
+    // used to fall back to the default variant when the id was stale (the shop deleted/deactivated
+    // that size or pack), so NearCart validated — and charged — a different product option than
+    // the customer picked, at a different price, without telling anyone (audit 2026-12-09). Only
+    // a line with no variantId at all means "whatever the default is".
+    if (item.variantId && !product.variants.some((variant) => variant.id === item.variantId)) {
+      return {
+        productId: item.productId,
+        variantId: item.variantId,
+        requestedQuantity: item.quantity,
+        quantityAccepted: 0,
+        availableQuantity: 0,
+        price: null,
+        mrp: null,
+        stockStatus: "OUT_OF_STOCK",
+        status: "NOT_FOUND",
+        code: "VARIANT_UNAVAILABLE",
+        reason: "The option you picked for this item is no longer available. Please remove it and add it again.",
+      };
+    }
+
     const resolvedVariant =
       (item.variantId
         ? product.variants.find((variant) => variant.id === item.variantId)
@@ -1004,8 +1029,26 @@ function summarizeSalesOrder(order: {
     // `null` (not `undefined`) when there is no proposal: NearCart treats a missing key as "this
     // bridge deployment is too old to know about partial fulfilment" and an explicit null as
     // "there is genuinely nothing to review", which are meaningfully different on its side.
-    partialFulfilment: parsePartialFulfilment(order.deliveryAddress),
+    partialFulfilment: visiblePartialFulfilment(order.status, order.deliveryAddress),
   };
+}
+
+const PROPOSAL_ANSWERABLE_STATUSES: SalesOrderStatus[] = [SalesOrderStatus.DRAFT, SalesOrderStatus.PENDING];
+
+/**
+ * The proposal as NearCart should see it. An OPEN proposal on an order that is no longer pending
+ * (rejected/cancelled before the customer answered — rows from before reject/cancel cleared it)
+ * is reported as `null`: there is nothing left for the customer to answer, and showing it kept
+ * the order on "waiting for your approval" forever (audit 2026-12-09).
+ */
+function visiblePartialFulfilment(status: SalesOrderStatus, deliveryAddress: unknown) {
+  const proposal = parsePartialFulfilment(deliveryAddress);
+
+  if (proposal && isOpenPartialFulfilmentState(proposal.state) && !PROPOSAL_ANSWERABLE_STATUSES.includes(status)) {
+    return null;
+  }
+
+  return proposal;
 }
 
 async function findOrCreateBridgeCustomer(
@@ -1156,7 +1199,12 @@ export async function createBridgedSalesOrder(
     // accepted on the request shape for backward compatibility and logged below when it disagrees
     // meaningfully with the real price, purely as a signal that NearCart's own cart snapshot may
     // be out of sync — it is never used to compute totals.
-    const unitPrice = variant.sellingPrice;
+    //
+    // Rounded to whole rupees exactly like every customer-facing price this bridge serves
+    // (toRoundedPrice — catalog, product detail and availability-check all go through it). The
+    // customer is charged that rounded figure, so storing the raw decimal here made the shop's
+    // goods total differ from the customer's by paise on any 12.50-style price (audit 2026-12-09).
+    const unitPrice = toDecimal(toRoundedPrice(variant.sellingPrice));
 
     if (quantity.lessThanOrEqualTo(0)) {
       throw ApiError.badRequest("Sales quantities must be positive");
@@ -1330,14 +1378,40 @@ export async function getSalesOrderByExternalId(externalOrderId: string) {
 }
 
 /**
- * Cancels a bridged SalesOrder on behalf of a NearCart customer-app cancel, looked up by
- * externalOrderId (same lookup pattern as getSalesOrderByExternalId above). Routes through the
- * existing staff-facing cancelSalesOrder in sales-orders.service.ts rather than duplicating its
- * stock-reversal/audit logic — passing `actorUserId: null` since this is a service-to-service
- * call, not an authenticated staff user (see the doc comment on cancelSalesOrder itself for why
- * null rather than a fabricated actor id).
+ * Why NearCart is cancelling. `CUSTOMER` (the default, and what an older NearCart that sends no
+ * body gets) is a customer pressing "cancel" — allowed only while the order is still pending.
+ * `SYNC_RETRY` is NearCart's retry sweep re-sending a customer cancel that was accepted on its
+ * side while the order WAS pending but whose bridge call failed; the customer has already been
+ * told the order is cancelled, so it must land even if the shop confirmed in the meantime.
  */
-export async function cancelBridgedSalesOrder(organizationId: string, externalOrderId: string) {
+export type BridgedCancelReason = "CUSTOMER" | "SYNC_RETRY";
+
+const CUSTOMER_CANCELLABLE_STATUSES: SalesOrderStatus[] = [SalesOrderStatus.DRAFT, SalesOrderStatus.PENDING];
+
+function cancelConflict(message: string, order: { id: string; orderNumber: string; status: SalesOrderStatus }) {
+  // `errors` carries the real current status so NearCart can show the customer what actually
+  // happened ("the shop has already confirmed it") without a second round trip.
+  return ApiError.conflict(message, { salesOrderId: order.id, orderNumber: order.orderNumber, status: order.status });
+}
+
+/**
+ * Cancels a bridged SalesOrder on behalf of NearCart, looked up by externalOrderId (same lookup
+ * pattern as getSalesOrderByExternalId above).
+ *
+ * Customer cancels (audit 2026-12-09): customers may cancel only while the order is pending. This
+ * used to route every cancel through the staff cancelSalesOrder, which also cancels
+ * CONFIRMED/READY orders and reverses their stock — so a customer cancel racing a shop confirm
+ * cancelled an order the shop had just committed to. Now the status is claimed atomically from
+ * DRAFT/PENDING only, and anything later is a 409 carrying the current status.
+ *
+ * `SYNC_RETRY` still goes through cancelSalesOrder (stock reversal, driver notice, audit), see
+ * BridgedCancelReason.
+ */
+export async function cancelBridgedSalesOrder(
+  organizationId: string,
+  externalOrderId: string,
+  options: { reason?: BridgedCancelReason } = {},
+) {
   const order = await prisma.salesOrder.findUnique({
     where: { externalOrderId },
   });
@@ -1347,20 +1421,57 @@ export async function cancelBridgedSalesOrder(organizationId: string, externalOr
   }
 
   let cancelled;
-  try {
-    cancelled = await cancelSalesOrder(order.organizationId, order.id, null);
-  } catch (error) {
-    // cancelSalesOrder throws ApiError.badRequest (400) for its two "already closed" /
-    // "delivered or returned" guards — appropriate for a staff UI showing a form validation-style
-    // error, but not for this bridge endpoint, which the contract specifies should respond 409 on
-    // a blocked cancel (a state conflict, not a malformed request). Remap here rather than
-    // touching cancelSalesOrder's own status codes, since that would also change the
-    // staff-facing /:id/cancel endpoint's behavior.
-    if (error instanceof ApiError && error.statusCode === 400) {
-      throw ApiError.conflict(error.message);
+
+  if ((options.reason ?? "CUSTOMER") === "CUSTOMER") {
+    if (!CUSTOMER_CANCELLABLE_STATUSES.includes(order.status)) {
+      throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${order.status}`, order);
     }
 
-    throw error;
+    cancelled = await prisma.$transaction(async (tx) => {
+      // Atomic compare-and-swap: a shop confirm landing between the read above and this write
+      // makes this match nothing instead of cancelling the confirmed order.
+      const claim = await tx.salesOrder.updateMany({
+        where: { id: order.id, organizationId, status: { in: CUSTOMER_CANCELLABLE_STATUSES } },
+        data: { status: SalesOrderStatus.CANCELLED },
+      });
+
+      if (claim.count === 0) {
+        const current = await tx.salesOrder.findUniqueOrThrow({ where: { id: order.id } });
+        throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${current.status}`, current);
+      }
+
+      await clearOpenPartialFulfilment(tx, order.id);
+      const updated = await tx.salesOrder.findUniqueOrThrow({ where: { id: order.id } });
+
+      // Nothing to reverse: stock only moves at confirm. Same audit shape as cancelSalesOrder's
+      // bridge branch.
+      await createAuditLog(tx, {
+        organizationId,
+        actorUserId: null,
+        action: AuditAction.ORDER_CANCEL_BRIDGE,
+        entityType: "SalesOrder",
+        entityId: order.id,
+        before: order,
+        after: updated,
+        meta: { source: "marketplace_bridge", note: "Cancelled via NearCart customer app" },
+      });
+
+      return updated;
+    });
+  } else {
+    try {
+      cancelled = await cancelSalesOrder(order.organizationId, order.id, null);
+    } catch (error) {
+      // cancelSalesOrder throws ApiError.badRequest (400) for its two "already closed" /
+      // "delivered or returned" guards — appropriate for a staff UI, but this bridge endpoint's
+      // contract is 409 for a blocked cancel (a state conflict, not a malformed request).
+      if (error instanceof ApiError && (error.statusCode === 400 || error.statusCode === 409)) {
+        const current = await prisma.salesOrder.findUnique({ where: { id: order.id } });
+        throw cancelConflict(error.message, current ?? order);
+      }
+
+      throw error;
+    }
   }
 
   return {
@@ -1426,6 +1537,17 @@ export async function respondToPartialFulfilment(
 
   const proposal = parsePartialFulfilment(order.deliveryAddress);
 
+  // The shop rejected/cancelled (or otherwise moved) the order before the customer answered. The
+  // answer has nothing left to act on: a quiet no-op that reports the real status, not a 409 that
+  // left the customer stuck on "waiting for your approval" (audit 2026-12-09). Also covers rows
+  // whose open proposal predates reject/cancel clearing it.
+  if (!PROPOSAL_ANSWERABLE_STATUSES.includes(order.status)) {
+    return {
+      ...summarizeSalesOrder(order),
+      applied: false as const,
+    };
+  }
+
   if (!proposal) {
     throw ApiError.conflict("This order has no revised order awaiting a response");
   }
@@ -1439,9 +1561,25 @@ export async function respondToPartialFulfilment(
     };
   }
 
-  const updated = input.accepted
-    ? await acceptPartialFulfilment(organizationId, order.id, input.revisedPayment)
-    : await declinePartialFulfilment(organizationId, order.id);
+  let updated;
+
+  try {
+    updated = input.accepted
+      ? await acceptPartialFulfilment(organizationId, order.id, input.revisedPayment)
+      : await declinePartialFulfilment(organizationId, order.id);
+  } catch (error) {
+    // Lost a race with the shop (reject/cancel/confirm landed between the read above and the
+    // write): same quiet no-op as the closed-order branch, with the status as it now stands.
+    if (error instanceof ApiError && error.statusCode === 409) {
+      const current = await prisma.salesOrder.findUniqueOrThrow({ where: { id: order.id } });
+
+      if (!PROPOSAL_ANSWERABLE_STATUSES.includes(current.status)) {
+        return { ...summarizeSalesOrder(current), applied: false as const };
+      }
+    }
+
+    throw error;
+  }
 
   return {
     ...summarizeSalesOrder(updated),

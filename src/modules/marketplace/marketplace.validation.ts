@@ -165,3 +165,13 @@ export const shopOpenReminderBodySchema = z
   })
   .optional()
   .default({});
+
+// Optional body of the bridge cancel. No body / no reason = a customer cancel, allowed only while
+// the order is pending (what an older NearCart, which sends nothing, gets). SYNC_RETRY = NearCart's
+// retry sweep re-sending a customer cancel it had already accepted — see cancelBridgedSalesOrder.
+export const cancelBridgedSalesOrderBodySchema = z
+  .object({
+    reason: z.enum(["CUSTOMER", "SYNC_RETRY"]).optional(),
+  })
+  .optional()
+  .default({});

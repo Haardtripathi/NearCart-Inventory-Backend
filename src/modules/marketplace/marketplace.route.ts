@@ -18,6 +18,7 @@ import {
   sendShopOpenReminderController,
 } from "./marketplace.controller";
 import {
+  cancelBridgedSalesOrderBodySchema,
   createBridgedSalesOrderSchema,
   externalOrderIdParamSchema,
   marketplaceAvailabilitySchema,
@@ -101,7 +102,7 @@ marketplaceRouter.get(
 // cancelBridgedSalesOrder 404s if the externalOrderId resolves to a different organization.
 marketplaceRouter.patch(
   "/organizations/:organizationId/sales-orders/by-external/:externalOrderId/cancel",
-  validateRequest({ params: organizationExternalOrderIdParamSchema }),
+  validateRequest({ params: organizationExternalOrderIdParamSchema, body: cancelBridgedSalesOrderBodySchema }),
   asyncHandler(cancelBridgedSalesOrderController),
 );
 

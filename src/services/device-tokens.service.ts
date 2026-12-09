@@ -7,12 +7,22 @@ import { prisma } from "../config/prisma";
  * Idempotent: re-registering the same (ownerType, ownerId, expoPushToken) tuple just refreshes
  * `platform`/`updatedAt` rather than erroring, since a device may re-register its token on every
  * app launch.
+ *
+ * A physical device belongs to whoever registered it LAST: any row holding the same token for a
+ * different owner of the same type is dropped first. Without this, a phone that had ever been
+ * signed into several shop accounts (or several drivers) kept receiving every one of those
+ * accounts' pushes — found on-device 2026-12-09 as one phone getting every demo shop's morning
+ * "confirm you're open" reminder, and it would equally route another driver's job offers there.
  */
 export async function upsertDeviceToken(
   ownerType: "USER" | "DRIVER",
   ownerId: string,
   input: { expoPushToken: string; platform?: string },
 ) {
+  await prisma.deviceToken.deleteMany({
+    where: { ownerType, expoPushToken: input.expoPushToken, ownerId: { not: ownerId } },
+  });
+
   return prisma.deviceToken.upsert({
     where: {
       ownerType_ownerId_expoPushToken: {

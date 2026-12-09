@@ -1473,7 +1473,7 @@ export async function sendShopOpenReminder(organizationId: string) {
   }
 
   void sendPushToOrgStaff(organizationId, {
-    title: "Confirm you're open today",
+    title: `${organization.name}: confirm you're open today`,
     body: "Customers can't order from you until you confirm today's opening hours in the Partner app.",
     data: { type: "SHOP_OPEN_REMINDER", organizationId },
     channelId: "order_alert",

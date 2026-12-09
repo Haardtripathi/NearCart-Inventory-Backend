@@ -695,6 +695,91 @@ export async function updateDriverLocation(driverId: string, latitude: number, l
   });
 }
 
+/**
+ * The server's view of this driver's online state. The app used to trust only its own cached copy
+ * from login, so a driver switched offline server-side (logout elsewhere, a missed order, a long
+ * silence — see sweepUnreachableOnlineDrivers) still saw "You're online" and waited for nothing.
+ */
+export async function getDriverAvailability(driverId: string) {
+  const driver = await prisma.driver.findUniqueOrThrow({
+    where: { id: driverId },
+    select: { isAvailableForAssignment: true, lastLocationAt: true },
+  });
+  const isLocationFresh =
+    driver.lastLocationAt != null &&
+    driver.lastLocationAt.getTime() >= Date.now() - env.DRIVER_LOCATION_STALE_MINUTES * 60_000;
+
+  return {
+    isAvailableForAssignment: driver.isAvailableForAssignment,
+    lastLocationAt: driver.lastLocationAt,
+    // Online but not matchable: dispatch skips drivers without a fresh location.
+    isMatchable: driver.isAvailableForAssignment && isLocationFresh,
+  };
+}
+
+/**
+ * Takes a driver offline on the server's initiative and tells them why. Only flips a driver who
+ * is still online, so a repeat call (or a driver who already went offline) sends nothing.
+ */
+async function forceDriverOffline(driverId: string, body: string): Promise<boolean> {
+  const { count } = await prisma.driver.updateMany({
+    where: { id: driverId, isAvailableForAssignment: true },
+    data: { isAvailableForAssignment: false },
+  });
+  if (count === 0) return false;
+
+  void sendPushToDriver(driverId, {
+    title: "You're offline now",
+    body,
+    data: { type: "DRIVER_SET_OFFLINE" },
+    channelId: "order_alert",
+  }).catch(() => undefined);
+  return true;
+}
+
+/**
+ * Online drivers whose phone has gone quiet are switched offline. The app only reports location
+ * while it is open, so a locked/killed phone stops pinging; dispatch then skips the driver after
+ * DRIVER_LOCATION_STALE_MINUTES while their app still says "online" — found on-device 2026-12-09.
+ * Drivers with an order in hand are left alone: they are working, and going offline would not
+ * release the order anyway.
+ */
+export async function sweepUnreachableOnlineDrivers(): Promise<{ wentOffline: number }> {
+  const cutoff = new Date(Date.now() - env.DRIVER_AUTO_OFFLINE_MINUTES * 60_000);
+  let wentOffline = 0;
+
+  try {
+    const quiet = await prisma.driver.findMany({
+      where: {
+        isAvailableForAssignment: true,
+        // No location at all since going online: the toggle itself bumped updatedAt.
+        OR: [{ lastLocationAt: { lt: cutoff } }, { lastLocationAt: null, updatedAt: { lt: cutoff } }],
+        assignedOrders: { none: { status: { in: DRIVER_VISIBLE_STATUSES } } },
+      },
+      select: { id: true },
+      take: 200,
+    });
+
+    for (const driver of quiet) {
+      if (
+        await forceDriverOffline(
+          driver.id,
+          "We haven't heard from your phone for a while, so we stopped sending you orders. Open the app and go online when you're ready.",
+        )
+      ) {
+        wentOffline += 1;
+      }
+    }
+  } catch (error) {
+    console.warn("[driver-assignment-watchdog] Failed to sweep unreachable online drivers", error);
+  }
+
+  if (wentOffline > 0) {
+    console.log(`[driver-assignment-watchdog] Switched ${wentOffline} unreachable driver(s) offline.`);
+  }
+  return { wentOffline };
+}
+
 export async function registerDriverDeviceTokenForDriver(
   driverId: string,
   input: { expoPushToken: string; platform?: string },
@@ -1158,6 +1243,13 @@ export async function sweepStaleDriverAssignments(): Promise<{
         // detected.
         continue;
       }
+
+      // A no-show driver left online is simply the first pick for the next order too, which then
+      // waits out another full timeout. Take them offline before re-dispatching.
+      await forceDriverOffline(
+        staleDriverId,
+        `Order #${updated.orderNumber} went to another driver because it wasn't picked up in time. Go online again when you're ready.`,
+      );
 
       // Own-driver orders go back to the shop to pick again, never to the pool.
       if (updated.driverDispatchMode === DriverDispatchMode.OWN_DRIVER) {

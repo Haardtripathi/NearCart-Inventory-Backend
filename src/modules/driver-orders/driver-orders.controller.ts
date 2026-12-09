@@ -10,6 +10,7 @@ import {
   listDriverOrderHistory,
   listDriverOrders,
   getCurrentDriverTrip,
+  getDriverAvailability,
   pickupDriverOrder,
   registerDriverDeviceTokenForDriver,
   updateDriverAvailability,
@@ -72,6 +73,11 @@ export async function getDriverPerformanceSummaryController(req: Request, res: R
   const range = parseEarningsRange(req.query.range);
   const data = await getDriverPerformanceSummary(req.driverAuth!.driverId, range);
   return sendSuccess(res, 200, "Performance summary fetched successfully", data);
+}
+
+export async function getDriverAvailabilityController(req: Request, res: Response) {
+  const data = await getDriverAvailability(req.driverAuth!.driverId);
+  return sendSuccess(res, 200, "Availability fetched successfully", data);
 }
 
 export async function updateDriverAvailabilityController(req: Request, res: Response) {

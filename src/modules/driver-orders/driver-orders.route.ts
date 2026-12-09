@@ -19,6 +19,7 @@ import {
   listDriverOrdersController,
   pickupDriverOrderController,
   registerDriverDeviceTokenController,
+  getDriverAvailabilityController,
   updateDriverAvailabilityController,
   updateDriverLocationController,
 } from "./driver-orders.controller";
@@ -85,6 +86,7 @@ driverOrdersRouter.post("/shop/join", validateRequest({ body: joinDriverShopSche
 driverOrdersRouter.post("/shop/leave", asyncHandler(leaveDriverShopController));
 driverOrdersRouter.get("/performance/summary", asyncHandler(getDriverPerformanceSummaryController));
 
+driverOrdersRouter.get("/availability", asyncHandler(getDriverAvailabilityController));
 driverOrdersRouter.patch(
   "/availability",
   validateRequest({ body: updateDriverAvailabilitySchema }),

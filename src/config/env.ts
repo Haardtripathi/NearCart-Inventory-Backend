@@ -128,6 +128,10 @@ const envSchema = z
     // dispatch/the customer see, and should it auto-flag or auto-reassign?) intentionally left
     // unaddressed here.
     DRIVER_LOCATION_STALE_MINUTES: z.coerce.number().positive().default(10),
+    // An "online" driver whose phone hasn't reported a location for this long (app killed, phone
+    // off, screen locked for ages) is switched offline by the watchdog and told so by push —
+    // otherwise they believe they're waiting for orders while dispatch silently skips them.
+    DRIVER_AUTO_OFFLINE_MINUTES: z.coerce.number().positive().default(30),
     // How long a SalesOrder may sit READY with the same assignedDriverId before the
     // driver-assignment watchdog sweep (jobs/driver-assignment-watchdog.ts) treats the driver as
     // non-responsive and reassigns — see registerDriverAssignmentWatchdog's doc comment for the

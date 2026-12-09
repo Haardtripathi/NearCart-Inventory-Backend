@@ -265,7 +265,13 @@ export async function refreshDriverSession(rawRefreshToken: string) {
 /** Revokes a single refresh session (logout). Access tokens are short-lived (1d default) and not
  * separately blocklisted — same tradeoff NearCart's own refresh design already accepts. */
 export async function logoutDriver(rawRefreshToken: string) {
-  await revokeDriverRefreshSession(rawRefreshToken);
+  const driverId = await revokeDriverRefreshSession(rawRefreshToken);
+
+  // A driver who logs out while toggled online used to stay matchable: the next order could be
+  // assigned to a phone nobody was signed in on, and sat there until the watchdog timed it out.
+  if (driverId) {
+    await prisma.driver.update({ where: { id: driverId }, data: { isAvailableForAssignment: false } });
+  }
 }
 
 const DRIVER_EMAIL_VERIFY_OTP_PURPOSE = "driver-email-verify";

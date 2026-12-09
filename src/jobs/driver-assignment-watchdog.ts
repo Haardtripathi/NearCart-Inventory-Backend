@@ -3,6 +3,7 @@ import { schedule } from "node-cron";
 import {
   sendNearTimeoutReminders,
   sweepStaleDriverAssignments,
+  sweepUnreachableOnlineDrivers,
 } from "../modules/driver-orders/driver-orders.service";
 
 /**
@@ -22,6 +23,7 @@ import {
 // see below).
 let staleSweepInFlight = false;
 let reminderSweepInFlight = false;
+let offlineSweepInFlight = false;
 
 export function registerDriverAssignmentWatchdog(): void {
   schedule("*/2 * * * *", () => {
@@ -41,6 +43,20 @@ export function registerDriverAssignmentWatchdog(): void {
         })
         .finally(() => {
           staleSweepInFlight = false;
+        });
+    }
+
+    if (offlineSweepInFlight) {
+      console.warn("[driver-assignment-watchdog] Previous unreachable-driver sweep still running — skipping.");
+    } else {
+      offlineSweepInFlight = true;
+
+      sweepUnreachableOnlineDrivers()
+        .catch((error) => {
+          console.warn("[driver-assignment-watchdog] Unexpected error during unreachable-driver tick", error);
+        })
+        .finally(() => {
+          offlineSweepInFlight = false;
         });
     }
 

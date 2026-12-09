@@ -77,11 +77,21 @@ export async function rotateDriverRefreshSession(
 }
 
 /** Revokes a single refresh token (logout). No-ops silently on an already-invalid token. */
-export async function revokeDriverRefreshSession(rawToken: string): Promise<void> {
+/** Returns the session's driver id when this call actually revoked a live session, else null. */
+export async function revokeDriverRefreshSession(rawToken: string): Promise<string | null> {
   const tokenHash = hashToken(rawToken);
 
-  await prisma.driverRefreshToken.updateMany({
+  const session = await prisma.driverRefreshToken.findUnique({
+    where: { tokenHash },
+    select: { driverId: true, revokedAt: true },
+  });
+  if (!session || session.revokedAt) {
+    return null;
+  }
+
+  const { count } = await prisma.driverRefreshToken.updateMany({
     where: { tokenHash, revokedAt: null },
     data: { revokedAt: new Date() },
   });
+  return count > 0 ? session.driverId : null;
 }

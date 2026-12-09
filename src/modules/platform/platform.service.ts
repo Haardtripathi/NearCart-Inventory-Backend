@@ -10,6 +10,7 @@ import { enrichWithAutoTranslations } from "../../utils/autoTranslate";
 import { ApiError } from "../../utils/ApiError";
 import { buildPagination, getPagination } from "../../utils/pagination";
 import { createAuditLog } from "../audit/audit.service";
+import { releaseDriverPrePickupOrders } from "../driver-orders/driver-orders.service";
 
 interface IndustryTranslationInput {
   language: LanguageCode;
@@ -340,8 +341,11 @@ export async function suspendPlatformDriver(actorUserId: string, driverId: strin
 
   const updated = await prisma.driver.update({
     where: { id: driverId },
-    data: { status: DriverStatus.SUSPENDED },
+    data: { status: DriverStatus.SUSPENDED, isAvailableForAssignment: false },
   });
+
+  // Their app is locked out from here on, so orders they haven't collected go back to dispatch.
+  await releaseDriverPrePickupOrders(driverId);
 
   await createAuditLog(prisma, {
     actorUserId,

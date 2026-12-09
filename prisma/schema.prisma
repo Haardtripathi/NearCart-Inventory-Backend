@@ -186,6 +186,10 @@ enum AuditAction {
   // POST /driver/orders/:id/arrived (driver-orders.service.ts) — driver confirms they've reached
   // the branch/pickup point, before pickup.
   ORDER_DRIVER_ARRIVED
+  // POST /driver/orders/:id/accept (2026-12-09) — the driver took the offer ("I'm on my way").
+  // Stored only as this audit row (no SalesOrder column, so no DDL): the no-show watchdog reads it
+  // to give an accepted assignment time to ride to the shop. Same no-migration rule as below.
+  ORDER_DRIVER_ACCEPT
   // Shop-side partial fulfilment with customer approval (see utils/partialFulfilment.ts). The
   // shop proposes a reduced order on a still-unconfirmed order (PROPOSE), and the customer then
   // accepts it (ACCEPT — this is also where stock finally moves, for the FINAL quantities only),

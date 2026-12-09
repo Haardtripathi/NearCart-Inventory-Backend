@@ -1536,9 +1536,13 @@ export async function assignDriverToSalesOrder(
     await assertNotCombinedDelivery(order);
   }
 
+  if (order.assignedDriverId) {
+    throw ApiError.conflict("This order already has a driver");
+  }
+
   const driver = await prisma.driver.findUnique({
     where: { id: driverId },
-    select: { id: true, status: true, shopBranchId: true },
+    select: { id: true, fullName: true, status: true, shopBranchId: true, isAvailableForAssignment: true, lastLocationAt: true },
   });
 
   if (!driver) {
@@ -1558,6 +1562,18 @@ export async function assignDriverToSalesOrder(
     throw ApiError.badRequest("This order is set to use your own drivers. Pick one of them or let NearCart choose.");
   }
 
+  // Audit fix 2026-12-09: a person could hand an order to a driver who was offline (or whose phone
+  // had gone quiet) — the staff picker lists every verified driver — and the order then sat with
+  // nobody until the no-show watchdog released it. Same rule the own-driver picker already had.
+  if (actorUserId) {
+    const isFresh =
+      driver.lastLocationAt != null &&
+      driver.lastLocationAt.getTime() >= Date.now() - env.DRIVER_LOCATION_STALE_MINUTES * 60_000;
+    if (!driver.isAvailableForAssignment || !isFresh) {
+      throw ApiError.conflict(`${driver.fullName} is offline right now. Pick an online driver or let NearCart choose.`);
+    }
+  }
+
   const updated = await prisma.$transaction(async (tx) => {
     // Bug fixed 2026-07-28: this previously took a Postgres row lock via
     // `tx.$queryRaw\`SELECT id FROM "Driver" WHERE id = ${driverId} FOR UPDATE\`` to serialize
@@ -1572,6 +1588,9 @@ export async function assignDriverToSalesOrder(
     // statement is atomic on SQLite/libSQL regardless of isolation level, so the check-then-set race
     // is closed by the statement itself rather than by a preceding lock. Verified this exact
     // UPDATE...NOT EXISTS shape parses and executes against the live Turso DB.
+    // `"assignedDriverId" IS NULL` (audit fix 2026-12-09): without it an assign that raced the
+    // dispatcher (or a second staff member) silently took the order off the driver who already had
+    // it — that driver was never told, and their trip kept a stop for an order no longer theirs.
     const affected = await tx.$executeRaw`
       UPDATE "SalesOrder"
       SET "assignedDriverId" = ${driverId},
@@ -1580,6 +1599,7 @@ export async function assignDriverToSalesOrder(
       WHERE "id" = ${orderId}
         AND "organizationId" = ${organizationId}
         AND "status" = ${SalesOrderStatus.READY}
+        AND "assignedDriverId" IS NULL
         AND NOT EXISTS (
           SELECT 1 FROM "SalesOrder" AS "other"
           WHERE "other"."assignedDriverId" = ${driverId}
@@ -1595,11 +1615,15 @@ export async function assignDriverToSalesOrder(
       // an incorrect assignment through).
       const stillReady = await tx.salesOrder.findFirst({
         where: { id: orderId, organizationId, status: SalesOrderStatus.READY },
-        select: { id: true },
+        select: { id: true, assignedDriverId: true },
       });
 
       if (!stillReady) {
         throw ApiError.conflict("Order is no longer READY — it may have already been assigned or its state changed");
+      }
+
+      if (stillReady.assignedDriverId) {
+        throw ApiError.conflict("This order already has a driver");
       }
 
       throw ApiError.conflict("Driver already has another active delivery assigned");

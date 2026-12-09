@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 
 import { sendSuccess } from "../../utils/ApiResponse";
 import {
+  acceptDriverOrder,
   arriveDriverOrder,
   declineDriverOrder,
   deliverDriverOrder,
@@ -93,4 +94,9 @@ export async function updateDriverLocationController(req: Request, res: Response
 export async function registerDriverDeviceTokenController(req: Request, res: Response) {
   const data = await registerDriverDeviceTokenForDriver(req.driverAuth!.driverId, req.body);
   return sendSuccess(res, 200, "Device token registered successfully", data);
+}
+
+export async function acceptDriverOrderController(req: Request, res: Response) {
+  const data = await acceptDriverOrder(req.driverAuth!.driverId, req.params.id!);
+  return sendSuccess(res, 200, "Order accepted", data);
 }

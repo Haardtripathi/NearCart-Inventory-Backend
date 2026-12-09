@@ -149,10 +149,13 @@ export async function listDriverOrders(driverId: string) {
   const ranked = orders
     .map((order, arrival) => ({ order, rank: nextStopIndex(order), arrival }))
     .sort((a, b) => a.rank - b.rank || a.arrival - b.arrival);
+  const accepted = await findAcceptedAssignments(orders);
 
   return ranked.map(({ order, rank }) => ({
     ...serializeDriverOrder(order),
     tripStopIndex: rank === Number.MAX_SAFE_INTEGER ? null : rank,
+    // When the driver accepted this assignment (null = not yet / accepted before this existed).
+    acceptedAt: accepted.get(order.id) ?? null,
   }));
 }
 
@@ -349,6 +352,91 @@ export async function arriveDriverOrder(driverId: string, orderId: string) {
   });
 
   return serializeDriverOrder(updated);
+}
+
+/**
+ * Which of these assignments the driver has accepted — an ORDER_DRIVER_ACCEPT audit row by that
+ * driver written after the order's current `assignedAt` (an older row belongs to an earlier
+ * assignment of the same order, e.g. before a decline and re-dispatch).
+ */
+export async function findAcceptedAssignments(
+  orders: Array<{ id: string; assignedDriverId: string | null; assignedAt: Date | null }>,
+): Promise<Map<string, Date>> {
+  const accepted = new Map<string, Date>();
+  const assigned = orders.filter((order) => order.assignedDriverId && order.assignedAt);
+  if (assigned.length === 0) return accepted;
+
+  const earliest = new Date(Math.min(...assigned.map((order) => order.assignedAt!.getTime())));
+  const rows = await prisma.auditLog.findMany({
+    where: {
+      action: AuditAction.ORDER_DRIVER_ACCEPT,
+      entityType: "SalesOrder",
+      entityId: { in: assigned.map((order) => order.id) },
+      createdAt: { gte: earliest },
+    },
+    select: { entityId: true, meta: true, createdAt: true },
+  });
+
+  const byId = new Map(assigned.map((order) => [order.id, order]));
+  for (const row of rows) {
+    const order = row.entityId ? byId.get(row.entityId) : undefined;
+    if (!order || row.createdAt < order.assignedAt!) continue;
+    let meta: unknown = row.meta;
+    if (typeof meta === "string") {
+      try {
+        meta = JSON.parse(meta);
+      } catch {
+        meta = null;
+      }
+    }
+    const driverId = meta && typeof meta === "object" ? (meta as Record<string, unknown>).driverId : null;
+    if (driverId !== order.assignedDriverId) continue;
+    const previous = accepted.get(order.id);
+    if (!previous || row.createdAt < previous) accepted.set(order.id, row.createdAt);
+  }
+  return accepted;
+}
+
+/**
+ * POST /driver/orders/:id/accept — the driver took the offer ("I'm on my way"). Until 2026-12-09
+ * accepting was purely client-side, so the server could not tell a driver riding to the shop from
+ * one who never saw the order: the no-show watchdog took every assignment away after
+ * DRIVER_ASSIGNMENT_STALE_MINUTES unless the driver had already reached the shop, and switched the
+ * driver offline too. An accepted assignment now gets DRIVER_ACCEPTED_STALE_MINUTES instead.
+ * Accepting one order of a multi-stop trip accepts the whole trip (the offer card shows the trip
+ * as one). Idempotent.
+ */
+export async function acceptDriverOrder(driverId: string, orderId: string) {
+  const order = await findAssignedOrder(driverId, orderId);
+
+  if (order.status !== SalesOrderStatus.READY) {
+    throw ApiError.badRequest("Only orders waiting for pickup can be accepted");
+  }
+
+  const orders = order.deliveryTripId
+    ? await prisma.salesOrder.findMany({
+        where: { deliveryTripId: order.deliveryTripId, assignedDriverId: driverId, status: SalesOrderStatus.READY },
+        select: { id: true, organizationId: true, assignedDriverId: true, assignedAt: true },
+      })
+    : [{ id: order.id, organizationId: order.organizationId, assignedDriverId: order.assignedDriverId, assignedAt: order.assignedAt }];
+
+  const already = await findAcceptedAssignments(orders);
+  const now = new Date();
+  for (const item of orders) {
+    if (already.has(item.id)) continue;
+    await createAuditLog(prisma, {
+      organizationId: item.organizationId,
+      action: AuditAction.ORDER_DRIVER_ACCEPT,
+      entityType: "SalesOrder",
+      entityId: item.id,
+      meta: { driverId, tripId: order.deliveryTripId },
+    });
+  }
+
+  return {
+    acceptedOrderIds: orders.map((item) => item.id),
+    acceptedAt: already.get(order.id) ?? now,
+  };
 }
 
 export async function pickupDriverOrder(driverId: string, orderId: string) {
@@ -780,6 +868,37 @@ export async function sweepUnreachableOnlineDrivers(): Promise<{ wentOffline: nu
   return { wentOffline };
 }
 
+/**
+ * A driver who can no longer work (suspended by an admin) must not keep orders they haven't
+ * collected: their app is locked out, so they can't decline, and an order whose pickup they had
+ * already marked "arrived" is exempt from the no-show watchdog — it sat with them forever. Each
+ * READY order goes through the normal decline path (OWN_DRIVER → back to the shop, otherwise
+ * re-dispatched, trip siblings released with it). Orders already in their hands are left for the
+ * shop/admin to resolve in person. Never throws.
+ */
+export async function releaseDriverPrePickupOrders(driverId: string): Promise<{ released: number }> {
+  let released = 0;
+  try {
+    await prisma.driver.update({ where: { id: driverId }, data: { isAvailableForAssignment: false } });
+    const orders = await prisma.salesOrder.findMany({
+      where: { assignedDriverId: driverId, status: SalesOrderStatus.READY },
+      select: { id: true },
+      orderBy: { assignedAt: "asc" },
+    });
+    for (const order of orders) {
+      try {
+        await declineDriverOrder(driverId, order.id);
+        released += 1;
+      } catch {
+        // Already released with a trip sibling, or its state changed meanwhile.
+      }
+    }
+  } catch (error) {
+    console.warn(`[driver-orders] Failed to release orders of driver ${driverId}`, error);
+  }
+  return { released };
+}
+
 export async function registerDriverDeviceTokenForDriver(
   driverId: string,
   input: { expoPushToken: string; platform?: string },
@@ -1127,10 +1246,12 @@ export async function sweepStaleDriverAssignments(): Promise<{
     branchId: string;
     orderNumber: string;
     assignedDriverId: string | null;
+    assignedAt: Date | null;
     declinedByDriverIds: Prisma.JsonValue;
     externalOrderId: string | null;
     deliveryTripId: string | null;
   }>;
+  let acceptedAt = new Map<string, Date>();
 
   try {
     // A DB error here must never crash the process — this job runs unattended on a schedule,
@@ -1152,6 +1273,7 @@ export async function sweepStaleDriverAssignments(): Promise<{
         branchId: true,
         orderNumber: true,
         assignedDriverId: true,
+        assignedAt: true,
         declinedByDriverIds: true,
         externalOrderId: true,
         deliveryTripId: true,
@@ -1161,6 +1283,7 @@ export async function sweepStaleDriverAssignments(): Promise<{
       orderBy: { assignedAt: "asc" },
       take: STALE_ASSIGNMENT_SWEEP_BATCH_SIZE,
     });
+    acceptedAt = await findAcceptedAssignments(staleOrders);
   } catch (error) {
     console.warn(
       "[driver-assignment-watchdog] Failed to query stale assignments — skipping this tick",
@@ -1174,6 +1297,12 @@ export async function sweepStaleDriverAssignments(): Promise<{
 
     if (!staleDriverId) {
       // Can't happen given the WHERE clause above — defensive only.
+      continue;
+    }
+
+    // Accepted ("on my way"): the driver is riding to the shop — allow for that ride.
+    const acceptedCutoff = Date.now() - env.DRIVER_ACCEPTED_STALE_MINUTES * 60_000;
+    if (acceptedAt.has(order.id) && order.assignedAt && order.assignedAt.getTime() >= acceptedCutoff) {
       continue;
     }
 
@@ -1246,10 +1375,21 @@ export async function sweepStaleDriverAssignments(): Promise<{
 
       // A no-show driver left online is simply the first pick for the next order too, which then
       // waits out another full timeout. Take them offline before re-dispatching.
-      await forceDriverOffline(
+      const tookOffline = await forceDriverOffline(
         staleDriverId,
         `Order #${updated.orderNumber} went to another driver because it wasn't picked up in time. Go online again when you're ready.`,
       );
+      if (!tookOffline) {
+        // Already offline (they switched off after accepting, e.g. "no new orders, I'll finish
+        // this one"): the order still vanished from their app, so say why instead of silently.
+        // No `salesOrderId` in data on purpose — the apps treat that key as "new assignment".
+        void sendPushToDriver(staleDriverId, {
+          title: "Order given to another driver",
+          body: `Order #${updated.orderNumber} went to another driver because it wasn't picked up in time.`,
+          data: { type: "ORDER_UNASSIGNED", orderId: updated.id },
+          channelId: "order_alert",
+        }).catch(() => undefined);
+      }
 
       // Own-driver orders go back to the shop to pick again, never to the pool.
       if (updated.driverDispatchMode === DriverDispatchMode.OWN_DRIVER) {
@@ -1343,7 +1483,7 @@ export async function sendNearTimeoutReminders(): Promise<{ reminded: number }> 
   const windowStart = new Date(Date.now() - (halfwayMinutes + windowMinutes) * 60_000);
   const windowEnd = new Date(Date.now() - halfwayMinutes * 60_000);
 
-  let candidates: Array<{ id: string; orderNumber: string; assignedDriverId: string | null }>;
+  let candidates: Array<{ id: string; orderNumber: string; assignedDriverId: string | null; assignedAt: Date | null }>;
 
   try {
     candidates = await prisma.salesOrder.findMany({
@@ -1355,10 +1495,13 @@ export async function sendNearTimeoutReminders(): Promise<{ reminded: number }> 
         // for a driver already standing at the shop.
         arrivedForPickupAt: null,
       },
-      select: { id: true, orderNumber: true, assignedDriverId: true },
+      select: { id: true, orderNumber: true, assignedDriverId: true, assignedAt: true },
       orderBy: { assignedAt: "asc" },
       take: NEAR_TIMEOUT_REMINDER_BATCH_SIZE,
     });
+    // A driver who already accepted is on the way; "confirm you're on your way" would be noise.
+    const accepted = await findAcceptedAssignments(candidates);
+    candidates = candidates.filter((order) => !accepted.has(order.id));
   } catch (error) {
     console.warn(
       "[driver-assignment-watchdog] Failed to query near-timeout reminders — skipping this tick",
@@ -1377,7 +1520,7 @@ export async function sendNearTimeoutReminders(): Promise<{ reminded: number }> 
     try {
       await sendPushToDriver(order.assignedDriverId, {
         title: "Don't forget this pickup",
-        body: `Order #${order.orderNumber} is still waiting for pickup — confirm you're on your way, or decline so someone else can take it.`,
+        body: `Order #${order.orderNumber} is still waiting for pickup — open it and accept if you're on your way, or decline so someone else can take it.`,
         data: { salesOrderId: order.id },
         channelId: "order_alert",
       });

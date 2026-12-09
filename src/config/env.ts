@@ -141,6 +141,11 @@ const envSchema = z
     // in-app flow, so it needs enough slack for a genuinely-busy driver who simply hasn't opened
     // the app yet or is still en route to pickup.
     DRIVER_ASSIGNMENT_STALE_MINUTES: z.coerce.number().positive().default(10),
+    // Same backstop, for an assignment the driver ACCEPTED (POST /driver/orders/:id/accept) but
+    // hasn't reached the shop for yet. 10 minutes is not enough to ride to a shop up to
+    // DRIVER_MATCH_RADIUS_KM away, and an accepted driver riding with the phone locked sends no
+    // location — they used to lose the order (and be switched offline) on the way.
+    DRIVER_ACCEPTED_STALE_MINUTES: z.coerce.number().positive().default(45),
     // Fallback/legacy flat per-delivery payout — no longer the primary pricing mechanism. Now that
     // `SalesOrder.driverDeliveryFee` is computed and persisted per order at mark-ready time (see
     // computeDriverFare in sales-orders.service.ts), this rate is only used for orders whose

@@ -853,9 +853,12 @@ async function forceDriverOffline(driverId: string, body: string): Promise<boole
 }
 
 /**
- * Online drivers whose phone has gone quiet are switched offline. The app only reports location
- * while it is open, so a locked/killed phone stops pinging; dispatch then skips the driver after
+ * Online drivers whose phone has gone quiet are switched offline. Older app builds only report
+ * location while open, so a locked/killed phone stops pinging; dispatch then skips the driver after
  * DRIVER_LOCATION_STALE_MINUTES while their app still says "online" — found on-device 2026-12-09.
+ * Newer builds keep reporting in the background while online (NearCart-Driver
+ * lib/background-location.ts); this sweep stays as the safety net for phones that go quiet anyway
+ * (permission denied, phone off, OS killed the service).
  * Drivers with an order in hand are left alone: they are working, and going offline would not
  * release the order anyway.
  */

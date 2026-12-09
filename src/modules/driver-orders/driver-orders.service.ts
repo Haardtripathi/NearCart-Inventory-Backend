@@ -151,12 +151,27 @@ export async function listDriverOrders(driverId: string) {
     .map((order, arrival) => ({ order, rank: nextStopIndex(order), arrival }))
     .sort((a, b) => a.rank - b.rank || a.arrival - b.arrival);
   const accepted = await findAcceptedAssignments(orders);
+  // Offer expiry only applies to apps that send accepts (see expireUnacceptedOffers).
+  const supportsAccept = await driverSupportsAccept(driverId);
+  const acceptedTrips = supportsAccept ? await findAcceptedTripIds(orders) : new Set<string>();
+  const offerExpiresAt = (order: (typeof orders)[number]) =>
+    supportsAccept &&
+    order.status === SalesOrderStatus.READY &&
+    order.assignedAt &&
+    !order.arrivedForPickupAt &&
+    !accepted.has(order.id) &&
+    !(order.deliveryTripId && acceptedTrips.has(order.deliveryTripId))
+      ? new Date(order.assignedAt.getTime() + env.DRIVER_OFFER_TIMEOUT_SECONDS * 1000)
+      : null;
 
   return ranked.map(({ order, rank }) => ({
     ...serializeDriverOrder(order),
     tripStopIndex: rank === Number.MAX_SAFE_INTEGER ? null : rank,
     // When the driver accepted this assignment (null = not yet / accepted before this existed).
     acceptedAt: accepted.get(order.id) ?? null,
+    // When this unaccepted offer will be given to another driver; null = no deadline (accepted,
+    // part of an accepted trip, already at the shop, or an app that doesn't send accepts).
+    offerExpiresAt: offerExpiresAt(order),
   }));
 }
 

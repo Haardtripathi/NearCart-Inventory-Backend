@@ -89,6 +89,12 @@ describe("driver offer expiry", () => {
     expect(assignedDriverId).toBe(first.driverId);
     const backup = await setupVerifiedDriver(adminToken, { latitude: shop.origin.lat, longitude: shop.origin.lng });
 
+    // The app is told when the offer runs out.
+    const list = await request(app).get("/api/driver/orders").set("Authorization", `Bearer ${first.token}`);
+    const deadline = new Date(list.body.data[0].offerExpiresAt).getTime();
+    expect(deadline).toBeGreaterThan(Date.now() + 60_000);
+    expect(deadline).toBeLessThanOrEqual(Date.now() + 90_000);
+
     // Not yet 90 s: nothing happens.
     await ageAssignment(orderId, 60);
     await expireUnacceptedOffers();
@@ -127,6 +133,8 @@ describe("driver offer expiry", () => {
     await sweepStaleDriverAssignments();
     expect((await orderRow(orderId)).assignedDriverId).toBe(oldApp.driverId);
     expect(await isOnline(oldApp.driverId)).toBe(true);
+    const list = await request(app).get("/api/driver/orders").set("Authorization", `Bearer ${oldApp.token}`);
+    expect(list.body.data[0].offerExpiresAt).toBeNull();
 
     await cancelQuietly(orderId);
   });
@@ -149,6 +157,8 @@ describe("driver offer expiry", () => {
 
     await expireUnacceptedOffers();
     expect((await orderRow(orderId)).assignedDriverId).toBe(driver.driverId);
+    const list = await request(app).get("/api/driver/orders").set("Authorization", `Bearer ${driver.token}`);
+    expect(list.body.data[0].offerExpiresAt).toBeNull();
 
     await cancelQuietly(orderId);
   });

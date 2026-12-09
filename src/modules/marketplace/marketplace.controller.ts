@@ -117,7 +117,7 @@ export async function getBranchActiveOrderCountController(req: Request, res: Res
 }
 
 export async function sendShopOpenReminderController(req: Request, res: Response) {
-  const data = await sendShopOpenReminder(req.params.organizationId!);
+  const data = await sendShopOpenReminder(req.params.organizationId!, req.body ?? {});
   return sendSuccess(res, 200, "Shop-open reminder sent", data);
 }
 

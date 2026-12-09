@@ -12,6 +12,7 @@ import {
   generateOrganizationUserAccessLinkController,
   listOrganizationUsersController,
   registerUserDeviceTokenController,
+  removeUserDeviceTokenController,
   searchUsersDirectoryController,
   updateOrganizationUserController,
 } from "./users.controller";
@@ -33,6 +34,12 @@ usersRouter.post(
   "/device-token",
   validateRequest({ body: deviceTokenSchema }),
   asyncHandler(registerUserDeviceTokenController),
+);
+// Sign-out: this device stops receiving this account's pushes.
+usersRouter.delete(
+  "/device-token",
+  validateRequest({ body: deviceTokenSchema.pick({ expoPushToken: true }) }),
+  asyncHandler(removeUserDeviceTokenController),
 );
 
 usersRouter.get(

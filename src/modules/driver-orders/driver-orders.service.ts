@@ -326,12 +326,11 @@ export async function arriveDriverOrder(driverId: string, orderId: string) {
   const body = `Driver has arrived for pickup — Order #${updated.orderNumber}.`;
   const notificationData = { salesOrderId: updated.id, driverId };
 
-  void sendPushToOrgStaff(updated.organizationId, {
-    title,
-    body,
-    data: notificationData,
-    channelId: "order_alert",
-  }).catch((error) => {
+  void sendPushToOrgStaff(
+    updated.organizationId,
+    { title, body, data: notificationData, channelId: "order_alert" },
+    { branchId: updated.branchId },
+  ).catch((error) => {
     console.warn(
       `[driver-orders] Failed to push driver-arrived alert to org staff for order ${updated.id}`,
       error,

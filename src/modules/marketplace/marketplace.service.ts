@@ -35,7 +35,9 @@ import {
 } from "../sales-orders/sales-orders.service";
 import { cancelSalesOrder } from "../sales-orders/sales-orders.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
-import { sendPushToOrgStaff } from "../../services/push-notification.service";
+import { sendPushToOrgStaff, sendPushToTokens } from "../../services/push-notification.service";
+import { MANAGER_ROLES } from "../../constants/roles";
+import { hasBranchAccess } from "../../utils/branchAccess";
 import { selectCatalogCandidates, type CatalogSort } from "./marketplace-catalog.query";
 import {
   ensureCatalogMetadataCoverage,
@@ -1267,12 +1269,11 @@ export async function createBridgedSalesOrder(
         : `Order #${created.orderNumber} — ${preparedItems.length} item(s), ${created.total.toString()} total.`;
     const pushData = { salesOrderId: created.id };
 
-    void sendPushToOrgStaff(organizationId, {
-      title: pushTitle,
-      body: pushBody,
-      data: pushData,
-      channelId: "order_alert",
-    }).catch((error) => {
+    void sendPushToOrgStaff(
+      organizationId,
+      { title: pushTitle, body: pushBody, data: pushData, channelId: "order_alert" },
+      { branchId: input.branchId },
+    ).catch((error) => {
       console.warn(`[marketplace] Failed to notify org staff of new order ${created.id}`, error);
     });
 
@@ -1450,7 +1451,7 @@ export async function respondToPartialFulfilment(
 
 
 /**
- * Nudges this organization's staff to confirm, in the Partner app, that the shop is open today.
+ * Nudges this organization's managers to confirm, in the Partner app, that the shop is open today.
  *
  * NearCart owns the "open today" flag (see modules/shop-status), and until it is confirmed each
  * day the storefront shows "Hours not confirmed yet" and every cart-validate/checkout for that
@@ -1458,11 +1459,18 @@ export async function respondToPartialFulfilment(
  * NearCart runs the daily sweep because it is the side that can find the unconfirmed shops in one
  * indexed query; it calls here because the staff device tokens live in THIS database.
  *
+ * Who hears it (audit 2026-12-09): only members who can actually flip the switch (MANAGER_ROLES —
+ * plain STAFF see it read-only), and, when NearCart names the unconfirmed branches
+ * (`branchIds`), only members with access to at least one of them. Everyone gets ONE push per
+ * call naming the branches that concern them: previously a multi-branch org got one identical
+ * org-wide push per listed shop, every hour, on every staff phone. No `branchIds` (an older
+ * NearCart, or a shop linked to the org as a whole) keeps the org-wide audience.
+ *
  * Deliberately takes no message body: the copy is fixed here so this endpoint can never be used
  * to push arbitrary text to a shop's staff. Fire-and-forget, like every other push in this repo —
  * a failed nudge must not fail the caller's sweep.
  */
-export async function sendShopOpenReminder(organizationId: string) {
+export async function sendShopOpenReminder(organizationId: string, input: { branchIds?: string[] } = {}) {
   const organization = await prisma.organization.findUnique({
     where: { id: organizationId },
     select: { id: true, name: true, status: true },
@@ -1472,12 +1480,51 @@ export async function sendShopOpenReminder(organizationId: string) {
     throw ApiError.notFound("No active organization found for this id");
   }
 
-  void sendPushToOrgStaff(organizationId, {
-    title: `${organization.name}: confirm you're open today`,
-    body: "Customers can't order from you until you confirm today's opening hours in the Partner app.",
-    data: { type: "SHOP_OPEN_REMINDER", organizationId },
-    channelId: "order_alert",
+  const requestedBranchIds = input.branchIds?.length ? [...new Set(input.branchIds)] : null;
+  const branches = requestedBranchIds
+    ? await prisma.branch.findMany({
+        where: { organizationId, id: { in: requestedBranchIds }, deletedAt: null },
+        select: { id: true, name: true },
+      })
+    : [];
+  const branchCount = requestedBranchIds ? await prisma.branch.count({ where: { organizationId, deletedAt: null } }) : 0;
+
+  const memberships = await prisma.organizationMembership.findMany({
+    where: { organizationId, status: "ACTIVE", role: { in: [...MANAGER_ROLES] } },
+    select: { userId: true, branchAccess: true },
   });
 
-  return { organizationId, notified: true as const };
+  // Group recipients by the exact set of unconfirmed branches they can see, so each person gets
+  // one push that names only their own branches.
+  const groups = new Map<string, { branchNames: string[]; userIds: string[] }>();
+  for (const membership of memberships) {
+    const visible = requestedBranchIds ? branches.filter((branch) => hasBranchAccess(membership.branchAccess, branch.id)) : [];
+    if (requestedBranchIds && visible.length === 0) continue;
+    const key = visible.map((branch) => branch.id).sort().join(",");
+    const group = groups.get(key) ?? { branchNames: visible.map((branch) => branch.name), userIds: [] };
+    group.userIds.push(membership.userId);
+    groups.set(key, group);
+  }
+
+  let recipients = 0;
+  for (const group of groups.values()) {
+    const tokens = await prisma.deviceToken.findMany({
+      where: { ownerType: "USER", ownerId: { in: group.userIds } },
+      select: { expoPushToken: true },
+    });
+    if (tokens.length === 0) continue;
+    recipients += group.userIds.length;
+
+    // Branch names only help when the org has more than one branch.
+    const where = branchCount > 1 && group.branchNames.length > 0 ? ` (${group.branchNames.join(", ")})` : "";
+    void sendPushToTokens({
+      tokens: tokens.map((row) => row.expoPushToken),
+      title: `${organization.name}: confirm you're open today`,
+      body: `Customers can't order from you${where} until you confirm today's opening hours in the Partner app.`,
+      data: { type: "SHOP_OPEN_REMINDER", organizationId },
+      channelId: "order_alert",
+    });
+  }
+
+  return { organizationId, notified: true as const, recipients };
 }

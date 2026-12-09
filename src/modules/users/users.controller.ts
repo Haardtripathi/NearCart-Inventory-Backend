@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 
 import { sendSuccess } from "../../utils/ApiResponse";
-import { upsertDeviceToken } from "../../services/device-tokens.service";
+import { removeDeviceToken, upsertDeviceToken } from "../../services/device-tokens.service";
 import {
   createOrganizationUser,
   generateOrganizationUserAccessLink,
@@ -56,4 +56,9 @@ export async function generateOrganizationUserAccessLinkController(req: Request,
 export async function registerUserDeviceTokenController(req: Request, res: Response) {
   const data = await upsertDeviceToken("USER", req.auth!.userId, req.body);
   return sendSuccess(res, 200, "Device token registered successfully", data);
+}
+
+export async function removeUserDeviceTokenController(req: Request, res: Response) {
+  const data = await removeDeviceToken("USER", req.auth!.userId, req.body.expoPushToken);
+  return sendSuccess(res, 200, "Device token removed", data);
 }

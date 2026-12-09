@@ -817,6 +817,22 @@ export async function deliverSalesOrder(organizationId: string, orderId: string,
 
   const updated = await prisma.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
 
+  // The shop handed it over itself while a driver was still on it (customer collected at the
+  // counter, or the driver's app died). Without this the driver's trip stayed ACTIVE with nothing
+  // left on it and the driver was never told.
+  if (order.assignedDriverId) {
+    void sendPushToDriver(order.assignedDriverId, {
+      title: "Order completed by the shop",
+      body: `The shop marked order #${order.orderNumber} as delivered — it's off your list.`,
+      data: { salesOrderId: order.id },
+    }).catch((error) => {
+      console.warn(`[sales-orders] Failed to tell driver about shop-delivered order ${order.id}`, error);
+    });
+    void refreshTrip(order.deliveryTripId)
+      .then(() => runDispatch("order-delivered-by-shop"))
+      .catch((error) => console.warn(`[sales-orders] Trip refresh after shop deliver failed for ${order.id}`, error));
+  }
+
   await createAuditLog(prisma, {
     organizationId,
     actorUserId,
@@ -1175,12 +1191,11 @@ export async function notifyStaffOfAutoAssignFailure(
     const body = `Order #${order.orderNumber} is ready but no driver could be auto-assigned — assign manually.`;
     const data = { salesOrderId: order.id, reason };
 
-    void sendPushToOrgStaff(organizationId, {
-      title,
-      body,
-      data,
-      channelId: "order_alert",
-    }).catch((error) => {
+    void sendPushToOrgStaff(
+      organizationId,
+      { title, body, data, channelId: "order_alert" },
+      { branchId: order.branchId },
+    ).catch((error) => {
       console.warn(
         `[sales-orders] Failed to push auto-assign-failure alert to org staff for order ${order.id}`,
         error,
@@ -1212,7 +1227,7 @@ export type OwnDriverNeededReason = "UNAVAILABLE" | "DECLINED" | "TIMED_OUT";
  */
 export async function notifyStaffOwnDriverNeeded(
   organizationId: string,
-  order: { id: string; orderNumber: string },
+  order: { id: string; orderNumber: string; branchId: string },
   reason: OwnDriverNeededReason,
   driverName?: string | null,
 ): Promise<void> {
@@ -1235,7 +1250,7 @@ export async function notifyStaffOwnDriverNeeded(
           : `Order #${order.orderNumber} is packed but your driver couldn't take it. Pick another driver or let NearCart choose.`;
     const data = { salesOrderId: order.id, reason: `OWN_DRIVER_${reason}` };
 
-    void sendPushToOrgStaff(organizationId, { title, body, data, channelId: "order_alert" }).catch((error) => {
+    void sendPushToOrgStaff(organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => {
       console.warn(`[sales-orders] Failed to push own-driver alert for order ${order.id}`, error);
     });
 
@@ -1435,6 +1450,14 @@ export async function markSalesOrderReady(
       void notifyStaffOwnDriverNeeded(organizationId, updated, "UNAVAILABLE");
       return updated;
     }
+  }
+
+  // A counter sale (walk-in/phone/WhatsApp entered by staff) has no delivery address, so no
+  // driver can ever be matched to it — the dispatcher skips it. Before this check every such
+  // "Mark ready" still ended in a loud "Driver auto-assignment failed — assign manually" push and
+  // alert for an order nobody meant to deliver.
+  if (updated.source !== OrderSource.APP && !deliveryCoords) {
+    return updated;
   }
 
   // Dispatch (2026-09-26): the batching dispatcher decides — assign now (alone, with the rest of the
@@ -2007,7 +2030,7 @@ export async function proposePartialFulfilment(
  */
 async function notifyStaffOfPartialResponse(
   organizationId: string,
-  order: { id: string; orderNumber: string },
+  order: { id: string; orderNumber: string; branchId: string },
   outcome: "ACCEPTED" | "DECLINED" | "EXPIRED",
 ): Promise<void> {
   try {
@@ -2031,12 +2054,11 @@ async function notifyStaffOfPartialResponse(
 
     const data = { salesOrderId: order.id, outcome };
 
-    void sendPushToOrgStaff(organizationId, {
-      title: copy.title,
-      body: copy.body,
-      data,
-      channelId: "order_alert",
-    }).catch((error) => {
+    void sendPushToOrgStaff(
+      organizationId,
+      { title: copy.title, body: copy.body, data, channelId: "order_alert" },
+      { branchId: order.branchId },
+    ).catch((error) => {
       console.warn(`[sales-orders] Failed to push partial-fulfilment ${outcome} alert for order ${order.id}`, error);
     });
 

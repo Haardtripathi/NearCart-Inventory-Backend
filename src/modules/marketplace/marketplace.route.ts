@@ -26,6 +26,7 @@ import {
   marketplaceScopedQuerySchema,
   organizationBranchParamSchema,
   organizationParamSchema,
+  shopOpenReminderBodySchema,
   organizationExternalOrderIdParamSchema,
   partialFulfilmentResponseSchema,
 } from "./marketplace.validation";
@@ -126,6 +127,6 @@ marketplaceRouter.post(
 // can't be used to push arbitrary text to a shop.
 marketplaceRouter.post(
   "/organizations/:organizationId/shop-open-reminder",
-  validateRequest({ params: organizationParamSchema }),
+  validateRequest({ params: organizationParamSchema, body: shopOpenReminderBodySchema }),
   asyncHandler(sendShopOpenReminderController),
 );

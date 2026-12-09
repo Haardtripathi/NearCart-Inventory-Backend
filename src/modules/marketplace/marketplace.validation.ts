@@ -157,3 +157,11 @@ export const partialFulfilmentResponseSchema = z.object({
   accepted: z.boolean(),
   revisedPayment: revisedPaymentSchema.nullable().optional(),
 });
+
+// Optional: the branches whose NearCart shops are still unconfirmed today. Absent = org-wide.
+export const shopOpenReminderBodySchema = z
+  .object({
+    branchIds: z.array(trimmedString).max(200).optional(),
+  })
+  .optional()
+  .default({});

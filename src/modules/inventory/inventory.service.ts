@@ -285,12 +285,11 @@ export async function applyStockMovement(db: DbClient, input: ApplyStockMovement
       // its own `.catch()`, which on Node turns a transient DB error here into an unhandled
       // promise rejection that crashes the whole process, well after the stock movement above has
       // already committed. Matches the `.catch()` pattern used at every other call site.
-      void sendPushToOrgStaff(input.organizationId, {
-        title,
-        body,
-        data: notificationData,
-        channelId: "order_alert",
-      }).catch((error) => {
+      void sendPushToOrgStaff(
+        input.organizationId,
+        { title, body, data: notificationData, channelId: "order_alert" },
+        { branchId: input.branchId },
+      ).catch((error) => {
         console.warn(
           `[inventory] Failed to send low-stock push for variant ${variant.id}`,
           error,

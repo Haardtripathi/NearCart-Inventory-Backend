@@ -1,4 +1,7 @@
+import type { UserRole } from "@prisma/client";
+
 import { prisma } from "../config/prisma";
+import { hasBranchAccess } from "../utils/branchAccess";
 
 const EXPO_PUSH_API_URL = "https://exp.host/--/api/v2/push/send";
 // Expo's documented max messages per request — see
@@ -111,26 +114,62 @@ async function sendPushToTokens(input: SendPushInput): Promise<void> {
   }
 }
 
-/** Sends to every device token registered for every User with an active membership on this org. */
-async function sendPushToOrgStaff(
-  organizationId: string,
-  payload: Omit<SendPushInput, "tokens">,
-): Promise<void> {
+export interface OrgStaffAudience {
+  /**
+   * The branch the alert is about. When set, a member whose `branchAccess` is limited to OTHER
+   * branches is left out — before this, a cashier scoped to one branch of a multi-branch org got
+   * every other branch's new orders, driver alerts and low-stock pushes (and tapping one led to a
+   * 403). ALL-scope members and org admins still get everything.
+   */
+  branchId?: string | null;
+  /** Only members holding one of these roles (e.g. the shop-open reminder, which STAFF can't act on). */
+  roles?: readonly UserRole[];
+}
+
+/**
+ * The device tokens an org-staff alert should reach: ACTIVE members of the org, narrowed by the
+ * optional audience. Exported for tests.
+ */
+export async function resolveOrgStaffPushTokens(organizationId: string, audience: OrgStaffAudience = {}): Promise<string[]> {
   const memberships = await prisma.organizationMembership.findMany({
-    where: { organizationId, status: "ACTIVE" },
-    select: { userId: true },
+    where: {
+      organizationId,
+      status: "ACTIVE",
+      ...(audience.roles ? { role: { in: [...audience.roles] } } : {}),
+    },
+    select: { userId: true, branchAccess: true },
   });
 
-  if (memberships.length === 0) {
-    return;
+  const branchId = audience.branchId;
+  const userIds = memberships
+    .filter((membership) => !branchId || hasBranchAccess(membership.branchAccess, branchId))
+    .map((membership) => membership.userId);
+
+  if (userIds.length === 0) {
+    return [];
   }
 
   const deviceTokens = await prisma.deviceToken.findMany({
-    where: { ownerType: "USER", ownerId: { in: memberships.map((m) => m.userId) } },
+    where: { ownerType: "USER", ownerId: { in: userIds } },
     select: { expoPushToken: true },
   });
 
-  await sendPushToTokens({ ...payload, tokens: deviceTokens.map((row) => row.expoPushToken) });
+  return deviceTokens.map((row) => row.expoPushToken);
+}
+
+/**
+ * Sends to every device token of the org's active members (narrowed by `audience`). The org id is
+ * always added to `data` so the Partner app can switch to the right organization before opening
+ * whatever the alert is about — a member of several orgs otherwise landed in the wrong one.
+ */
+async function sendPushToOrgStaff(
+  organizationId: string,
+  payload: Omit<SendPushInput, "tokens">,
+  audience: OrgStaffAudience = {},
+): Promise<void> {
+  const tokens = await resolveOrgStaffPushTokens(organizationId, audience);
+
+  await sendPushToTokens({ ...payload, data: { ...payload.data, organizationId }, tokens });
 }
 
 /** Sends to every device token registered for the given driver id. */

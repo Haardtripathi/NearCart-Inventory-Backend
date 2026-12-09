@@ -42,3 +42,14 @@ export async function upsertDeviceToken(
     },
   });
 }
+
+/**
+ * Drops this owner's registration of one device token — the Partner app calls it on sign-out.
+ * Without it a signed-out phone kept receiving the shop's new-order pushes (customer names and
+ * all) until someone else happened to sign in on it. Scoped to the caller's own row, so a token
+ * someone else registered since is left alone. Idempotent.
+ */
+export async function removeDeviceToken(ownerType: "USER" | "DRIVER", ownerId: string, expoPushToken: string) {
+  const { count } = await prisma.deviceToken.deleteMany({ where: { ownerType, ownerId, expoPushToken } });
+  return { removed: count };
+}

@@ -13,7 +13,7 @@ import { assertBranchInOrg, assertVariantInOrg } from "../../utils/guards";
 import { generateDocumentNumber } from "../../utils/numbering";
 import { buildPagination, getPagination } from "../../utils/pagination";
 import { createAuditLog } from "../audit/audit.service";
-import { applyStockMovement } from "../inventory/inventory.service";
+import { applyStockMovement, runStockTransaction } from "../inventory/inventory.service";
 
 interface StockTransferItemInput {
   productId: string;
@@ -305,7 +305,7 @@ export async function approveStockTransfer(organizationId: string, transferId: s
     throw ApiError.badRequest("Source and destination branch cannot be same");
   }
 
-  const approved = await prisma.$transaction(async (tx) => {
+  const approved = await runStockTransaction(async (tx) => {
     // Bug fixed: this used to apply both stock movements per item FIRST and only write the
     // DRAFT -> APPROVED status change at the very end, with no re-check of status at write time
     // (the guard above only checked a snapshot read before the transaction even opened). Two

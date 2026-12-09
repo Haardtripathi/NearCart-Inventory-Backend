@@ -17,18 +17,18 @@ export async function listNotificationLogsController(req: Request, res: Response
     type?: NotificationLogType;
   };
 
-  const data = await listNotificationLogs(organizationId, query);
+  const data = await listNotificationLogs(organizationId, query, req.membership?.branchAccess);
   return sendSuccess(res, 200, "Notifications fetched successfully", data);
 }
 
 export async function markNotificationReadController(req: Request, res: Response) {
   const organizationId = req.auth!.activeOrganizationId!;
-  const data = await markNotificationRead(organizationId, req.params.id!);
+  const data = await markNotificationRead(organizationId, req.params.id!, req.membership?.branchAccess);
   return sendSuccess(res, 200, "Notification marked as read", data);
 }
 
 export async function markAllNotificationsReadController(req: Request, res: Response) {
   const organizationId = req.auth!.activeOrganizationId!;
-  const data = await markAllNotificationsRead(organizationId);
+  const data = await markAllNotificationsRead(organizationId, req.membership?.branchAccess);
   return sendSuccess(res, 200, "All notifications marked as read", data);
 }

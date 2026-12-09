@@ -172,4 +172,29 @@ describe("shop-status proxy", () => {
     const result = await updateShopStatus("org-1", "user-1", undefined, { isOpen: true });
     expect(result.items[0]!.todayStatus).toBe("OPEN");
   });
+  it("GET tells the client whether an 'all branches' open/close is allowed — never for a member limited to several branches", async () => {
+    const items = [item({ shopId: "s-a", inventoryBranchId: "branch-a" }), item({ shopId: "s-b", inventoryBranchId: "branch-b" })];
+
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { items }));
+    expect((await getShopStatus("org-1", { scope: "ALL", branchIds: [] })).canUpdateAll).toBe(true);
+
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { items }));
+    expect((await getShopStatus("org-1", undefined)).canUpdateAll).toBe(true);
+
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { items: [items[0]] }));
+    expect((await getShopStatus("org-1", { scope: "SELECTED", branchIds: ["branch-a"] })).canUpdateAll).toBe(true);
+
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { items }));
+    const multi = await getShopStatus("org-1", { scope: "SELECTED", branchIds: ["branch-a", "branch-b"] });
+    expect(multi.canUpdateAll).toBe(false);
+    expect(multi.items).toHaveLength(2);
+
+    // ...but each of their branches can still be switched on its own.
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(200, { items: [items[1]] }))
+      .mockResolvedValueOnce(jsonResponse(200, { items: [{ ...items[1], todayStatus: "OPEN" }] }));
+    const result = await updateShopStatus("org-1", "user-1", { scope: "SELECTED", branchIds: ["branch-a", "branch-b"] }, { branchId: "branch-b", isOpen: true });
+    expect(result.items[0]!.todayStatus).toBe("OPEN");
+    expect(JSON.parse(fetchMock.mock.calls.at(-1)![1].body)).toEqual({ organizationId: "org-1", branchId: "branch-b", isOpen: true });
+  });
 });

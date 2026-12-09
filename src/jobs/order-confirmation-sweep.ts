@@ -2,7 +2,9 @@ import { schedule } from "node-cron";
 import { SalesOrderStatus } from "@prisma/client";
 
 import { prisma } from "../config/prisma";
+import { MANAGER_ROLES } from "../constants/roles";
 import { expirePartialFulfilment, rejectSalesOrder } from "../modules/sales-orders/sales-orders.service";
+import { sendPushToOrgStaff } from "../services/push-notification.service";
 import { parsePartialFulfilment } from "../utils/partialFulfilment";
 
 const AUTO_CANCEL_REASON = "Shop did not confirm in time (auto-cancelled)";
@@ -33,8 +35,9 @@ let sweepInFlight = false;
  * routing through the existing staff-facing rejectSalesOrder (actorUserId: null — same nullable-
  * actor pattern already used for the nearest-free-driver auto-assign path in
  * sales-orders.service.ts) so the exact same audit-log write, stock-untouched invariant (nothing
- * was ever deducted for a PENDING order), and reverse-webhook notification (Phase A.3 ->
- * eventType "REJECTED") all fire identically to a staff-initiated reject — the customer is
+ * was ever deducted for a PENDING order), and reverse-webhook notification all fire identically to a staff-initiated reject — except the
+ * webhook's eventType, which is "AUTO_CANCELLED" (not "REJECTED") so NearCart tells the customer
+ * the shop didn't confirm in time rather than that it declined the order — the customer is
  * notified immediately either way, per the confirmed product decision that auto-cancels notify
  * the customer.
  *
@@ -102,7 +105,7 @@ export async function sweepExpiredPendingOrders(): Promise<{ processed: number; 
         continue;
       }
 
-      await rejectSalesOrder(order.organizationId, order.id, null, AUTO_CANCEL_REASON);
+      await rejectSalesOrder(order.organizationId, order.id, null, AUTO_CANCEL_REASON, { autoCancelled: true });
       processed += 1;
     } catch (error) {
       // One bad row (e.g. a concurrent staff confirm/reject racing this same order) must never
@@ -121,6 +124,113 @@ export async function sweepExpiredPendingOrders(): Promise<{ processed: number; 
   return { processed, failed };
 }
 
+/**
+ * How long before the confirmation deadline the branch's managers get a "confirm or it will be
+ * cancelled" push, and how wide the slice of deadlines one tick picks up. The slice is a little
+ * wider than the every-minute tick so a late tick doesn't skip an order; the in-process set below
+ * stops the overlap from sending twice.
+ */
+const DEADLINE_WARNING_LEAD_MS = 2 * 60_000;
+const DEADLINE_WARNING_WINDOW_MS = 75_000;
+const DEADLINE_WARNING_BATCH_SIZE = 200;
+
+/**
+ * Order ids already warned by this process, with the deadline they were warned about. Pruned once
+ * the deadline has passed, so it never holds more than a few minutes of orders. Not persisted: a
+ * restart inside the 75 s slice can at worst repeat one warning, while a schema change or kv claim
+ * for a best-effort nudge isn't worth it (same trade-off as sendNearTimeoutReminders).
+ */
+const warnedOrders = new Map<string, number>();
+
+/**
+ * Pushes the managers of an order's branch (MANAGER and above — STAFF can't confirm; branch-aware
+ * audience, so a manager scoped to other branches isn't told) roughly two minutes before the
+ * confirmation sweep above would auto-cancel it. Once per order: the deadline must fall in a
+ * window that only one tick sees, de-duplicated in-process for the overlap.
+ *
+ * Skips orders the CUSTOMER is deciding on (partial-fulfilment proposal awaiting their answer):
+ * that deadline is theirs, and nothing the shop does would change it.
+ */
+export async function sendConfirmationDeadlineWarnings(nowMs: number = Date.now()): Promise<{ warned: number }> {
+  for (const [orderId, deadlineMs] of warnedOrders) {
+    if (deadlineMs < nowMs) {
+      warnedOrders.delete(orderId);
+    }
+  }
+
+  let candidates: Array<{
+    id: string;
+    organizationId: string;
+    branchId: string;
+    orderNumber: string;
+    deliveryAddress: unknown;
+    confirmationDeadlineAt: Date | null;
+  }>;
+
+  try {
+    candidates = await prisma.salesOrder.findMany({
+      where: {
+        status: SalesOrderStatus.PENDING,
+        confirmationDeadlineAt: {
+          gt: new Date(nowMs + DEADLINE_WARNING_LEAD_MS - DEADLINE_WARNING_WINDOW_MS),
+          lte: new Date(nowMs + DEADLINE_WARNING_LEAD_MS),
+        },
+      },
+      select: {
+        id: true,
+        organizationId: true,
+        branchId: true,
+        orderNumber: true,
+        deliveryAddress: true,
+        confirmationDeadlineAt: true,
+      },
+      orderBy: { confirmationDeadlineAt: "asc" },
+      take: DEADLINE_WARNING_BATCH_SIZE,
+    });
+  } catch (error) {
+    console.warn("[order-confirmation-sweep] Failed to query orders nearing their deadline — skipping warnings", error);
+    return { warned: 0 };
+  }
+
+  let warned = 0;
+
+  for (const order of candidates) {
+    if (warnedOrders.has(order.id) || !order.confirmationDeadlineAt) {
+      continue;
+    }
+
+    if (parsePartialFulfilment(order.deliveryAddress)?.state === "AWAITING_CUSTOMER") {
+      continue;
+    }
+
+    warnedOrders.set(order.id, order.confirmationDeadlineAt.getTime());
+    const minutesLeft = Math.max(1, Math.round((order.confirmationDeadlineAt.getTime() - nowMs) / 60_000));
+
+    try {
+      await sendPushToOrgStaff(
+        order.organizationId,
+        {
+          title: "Confirm this order now",
+          body: `Order #${order.orderNumber} will be cancelled automatically in about ${minutesLeft} minute${minutesLeft === 1 ? "" : "s"} unless you confirm it.`,
+          data: { salesOrderId: order.id, type: "confirmation_deadline" },
+          channelId: "order_alert",
+        },
+        { branchId: order.branchId, roles: MANAGER_ROLES },
+      );
+      warned += 1;
+    } catch (error) {
+      console.warn(`[order-confirmation-sweep] Failed to warn staff about order ${order.id}`, error);
+    }
+  }
+
+  return { warned };
+}
+
+/** Test hook: forget which orders this process has already warned about. */
+export function resetConfirmationDeadlineWarnings(): void {
+  warnedOrders.clear();
+}
+
 /** Registers the every-minute sweep. Called once at server startup (see server.ts). */
 export function registerOrderConfirmationSweep(): void {
   schedule("* * * * *", () => {
@@ -137,6 +247,7 @@ export function registerOrderConfirmationSweep(): void {
     // Defense in depth on top of the internal try/catch above — a scheduled job must never be
     // able to produce an unhandled rejection that takes the whole process down with it.
     sweepExpiredPendingOrders()
+      .then(() => sendConfirmationDeadlineWarnings())
       .catch((error) => {
         console.warn("[order-confirmation-sweep] Unexpected error during sweep tick", error);
       })

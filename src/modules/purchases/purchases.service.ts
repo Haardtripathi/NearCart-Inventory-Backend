@@ -9,7 +9,7 @@ import { toNullableJsonValue } from "../../utils/json";
 import { generateDocumentNumber } from "../../utils/numbering";
 import { buildPagination, getPagination } from "../../utils/pagination";
 import { createAuditLog } from "../audit/audit.service";
-import { applyStockMovement } from "../inventory/inventory.service";
+import { applyStockMovement, runStockTransaction } from "../inventory/inventory.service";
 
 interface PurchaseItemInput {
   productId: string;
@@ -351,7 +351,7 @@ export async function postPurchase(organizationId: string, purchaseId: string, a
     throw ApiError.badRequest("Only draft purchase receipts can be posted");
   }
 
-  const posted = await prisma.$transaction(async (tx) => {
+  const posted = await runStockTransaction(async (tx) => {
     // Bug fixed: same TOCTOU race already fixed in this session's sales-orders/stock-transfers
     // work — this used to apply every item's stock movement FIRST and only write DRAFT -> POSTED
     // at the end, guarded only by a pre-transaction status snapshot. Two concurrent posts of the

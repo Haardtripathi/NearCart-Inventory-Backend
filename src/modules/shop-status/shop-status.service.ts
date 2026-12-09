@@ -150,7 +150,22 @@ export async function getShopStatus(
     throw ApiError.notFound(NOT_LINKED_MESSAGE);
   }
 
-  return { items };
+  return { items, canUpdateAll: canUpdateAllListed(membershipBranchAccess, requestedBranchId) };
+}
+
+/**
+ * Whether a PATCH WITHOUT a branchId — "open/close everything listed" — would be accepted for this
+ * caller and cover exactly the items GET returned. True for ALL-scope members and SUPER_ADMIN, for
+ * a member limited to a single branch (the PATCH narrows to it), and whenever the request already
+ * names one branch. False for a member limited to several branches: updateShopStatus refuses that
+ * call, so clients must not offer an "all branches" action to them — they toggle per branch.
+ */
+function canUpdateAllListed(membershipBranchAccess: unknown | undefined, requestedBranchId?: string) {
+  if (requestedBranchId) {
+    return true;
+  }
+
+  return resolveScope(membershipBranchAccess, undefined).allowedBranchIds === undefined;
 }
 
 export async function updateShopStatus(

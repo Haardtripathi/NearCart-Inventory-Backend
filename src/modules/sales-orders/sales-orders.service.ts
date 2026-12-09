@@ -32,7 +32,7 @@ import {
   type PartialFulfilmentRemovedItem,
 } from "../../utils/partialFulfilment";
 import { createAuditLog } from "../audit/audit.service";
-import { applyStockMovement } from "../inventory/inventory.service";
+import { applyStockMovement, runStockTransaction } from "../inventory/inventory.service";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
@@ -498,7 +498,7 @@ export async function confirmSalesOrder(organizationId: string, orderId: string,
     );
   }
 
-  const confirmed = await prisma.$transaction(async (tx) => {
+  const confirmed = await runStockTransaction(async (tx) => {
     // Guard against a concurrent confirm racing this same transition (e.g. a double-click or a
     // duplicated webhook retry): claim the row atomically before touching stock. `updateMany`
     // compiles to a single atomic `UPDATE ... WHERE` statement, so the status predicate and the
@@ -587,6 +587,7 @@ export async function rejectSalesOrder(
   orderId: string,
   actorUserId: string | null,
   rejectionReason: string,
+  options: { autoCancelled?: boolean } = {},
 ) {
   const order = await getSalesOrderById(organizationId, orderId);
 
@@ -643,7 +644,10 @@ export async function rejectSalesOrder(
     void notifyOrderEvent({
       externalOrderId: updated.externalOrderId,
       status: updated.status,
-      eventType: "REJECTED",
+      // The confirmation-deadline sweep is not the shop saying no — NearCart words AUTO_CANCELLED
+      // as "the shop did not confirm in time" instead of "the shop was unable to accept". The
+      // status stays REJECTED, which NearCart maps the same way for both events.
+      eventType: options.autoCancelled ? "AUTO_CANCELLED" : "REJECTED",
     });
   }
 
@@ -672,7 +676,7 @@ export async function cancelSalesOrder(organizationId: string, orderId: string, 
     throw ApiError.badRequest("Delivered or returned orders cannot be cancelled in this flow");
   }
 
-  const cancelled = await prisma.$transaction(async (tx) => {
+  const cancelled = await runStockTransaction(async (tx) => {
     // Bug fixed: this previously decided whether to reverse stock, and then whether to write
     // CANCELLED at all, purely from the `order` snapshot read by `getSalesOrderById` BEFORE this
     // transaction started — with no re-check of status at write time. That's a TOCTOU race against
@@ -1204,6 +1208,7 @@ export async function notifyStaffOfAutoAssignFailure(
 
     await recordNotificationLog(prisma, {
       organizationId,
+      branchId: order.branchId,
       type: NotificationLogType.ORDER_AUTOASSIGN_FAILED,
       title,
       body,
@@ -1256,6 +1261,7 @@ export async function notifyStaffOwnDriverNeeded(
 
     await recordNotificationLog(prisma, {
       organizationId,
+      branchId: order.branchId,
       type: NotificationLogType.ORDER_AUTOASSIGN_FAILED,
       title,
       body,
@@ -2064,6 +2070,7 @@ async function notifyStaffOfPartialResponse(
 
     await recordNotificationLog(prisma, {
       organizationId,
+      branchId: order.branchId,
       type: NotificationLogType.ORDER_PARTIAL_RESPONSE,
       title: copy.title,
       body: copy.body,

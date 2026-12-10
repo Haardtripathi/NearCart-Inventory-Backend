@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { optionalEmailSchema, trimmedString } from "../../utils/validation";
+import { deviceTokenSchema, optionalEmailSchema, trimmedString } from "../../utils/validation";
 
 export const registerDriverSchema = z.object({
   fullName: trimmedString,
@@ -39,6 +39,9 @@ export const refreshDriverTokenSchema = z.object({
 
 export const logoutDriverSchema = z.object({
   refreshToken: trimmedString,
+  // Optional: this phone's Expo push token, so a signed-out phone stops receiving this driver's
+  // pushes ("Order cancelled — return it to the shop", offline notices…). Older apps omit it.
+  expoPushToken: deviceTokenSchema.shape.expoPushToken.optional(),
 });
 
 export const sendDriverEmailOtpSchema = z.object({

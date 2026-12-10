@@ -13,6 +13,7 @@ import {
 import { renderOtpEmail, sendMail } from "../../utils/mailer";
 import { issueOtp, verifyOtp } from "../../utils/otp";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
+import { removeDeviceToken } from "../../services/device-tokens.service";
 import { createAuditLog } from "../audit/audit.service";
 import { redeemDriverShopCode } from "../drivers/driver-shop.service";
 
@@ -264,8 +265,14 @@ export async function refreshDriverSession(rawRefreshToken: string) {
 
 /** Revokes a single refresh session (logout). Access tokens are short-lived (1d default) and not
  * separately blocklisted — same tradeoff NearCart's own refresh design already accepts. */
-export async function logoutDriver(rawRefreshToken: string) {
+export async function logoutDriver(rawRefreshToken: string, expoPushToken?: string) {
   const driverId = await revokeDriverRefreshSession(rawRefreshToken);
+
+  // Same as the Partner app's DELETE /users/device-token on sign-out: without it a signed-out
+  // phone kept receiving this driver's pushes. Scoped to this driver's own row only.
+  if (driverId && expoPushToken) {
+    await removeDeviceToken("DRIVER", driverId, expoPushToken);
+  }
 
   // A driver who logs out while toggled online used to stay matchable: the next order could be
   // assigned to a phone nobody was signed in on, and sat there until the watchdog timed it out.

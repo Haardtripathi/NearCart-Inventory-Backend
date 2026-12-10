@@ -55,9 +55,20 @@ describe("driver online/offline state stays honest", () => {
     const login = await request(app).post("/api/driver-auth/login").send({ phone: row.phone, password: "DriverPass123!" });
     expect(login.status).toBe(200);
 
-    const logout = await request(app).post("/api/driver-auth/logout").send({ refreshToken: login.body.refreshToken });
+    const pushToken = `ExponentPushToken[logout-${driver.driverId}]`;
+    const registered = await request(app)
+      .post("/api/driver/device-token")
+      .set("Authorization", `Bearer ${login.body.token}`)
+      .send({ expoPushToken: pushToken, platform: "android" });
+    expect(registered.status).toBe(200);
+
+    const logout = await request(app)
+      .post("/api/driver-auth/logout")
+      .send({ refreshToken: login.body.refreshToken, expoPushToken: pushToken });
     expect(logout.status).toBe(200);
     expect(await isOnline(driver.driverId)).toBe(false);
+    // The signed-out phone no longer receives this driver's pushes.
+    expect(await prisma.deviceToken.count({ where: { expoPushToken: pushToken } })).toBe(0);
   });
 
   it("switches an online driver offline once their phone has been silent too long, but not one mid-delivery", async () => {

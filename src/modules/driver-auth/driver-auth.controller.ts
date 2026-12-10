@@ -60,7 +60,7 @@ export async function refreshDriverTokenController(req: Request, res: Response) 
 }
 
 export async function logoutDriverController(req: Request, res: Response) {
-  await logoutDriver(req.body.refreshToken);
+  await logoutDriver(req.body.refreshToken, req.body.expoPushToken);
   return res.status(200).json({ success: true });
 }
 

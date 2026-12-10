@@ -277,6 +277,12 @@ enum NotificationLogType {
   // accepted (order is now CONFIRMED), declined, or expired unanswered (order cancelled). See
   // utils/partialFulfilment.ts and AuditAction.ORDER_PARTIAL_* above.
   ORDER_PARTIAL_RESPONSE
+  // The customer cancelled a still-pending app order from NearCart (marketplace.service.ts
+  // cancelBridgedSalesOrder) — before 2026-12-10 the shop heard nothing and could go on packing
+  // it. NotificationLog.type is a plain TEXT column on SQLite/libSQL (migration
+  // 20260804000000_add_notification_log), so this value needs no DDL — same as
+  // AuditAction.ORDER_DRIVER_ACCEPT.
+  ORDER_CUSTOMER_CANCELLED
 }
 
 model NotificationLog {

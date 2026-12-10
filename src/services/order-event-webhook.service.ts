@@ -9,6 +9,10 @@ type OrderEventType =
   | "READY"
   | "DRIVER_ASSIGNED"
   | "DRIVER_UNASSIGNED"
+  // The assigned driver accepted the offer (POST /driver/orders/:id/accept). Until then a
+  // DRIVER_ASSIGNED driver is only being asked — NearCart shows "Finding a driver…" for that, and
+  // "X is on the way" once this lands. No status change (the order stays READY).
+  | "DRIVER_ACCEPTED"
   | "OUT_FOR_DELIVERY"
   | "DELIVERED"
   | "AUTO_CANCELLED"
@@ -36,6 +40,10 @@ interface NotifyOrderEventInput {
   // see, matching the existing pattern of carrying synced fields like driver name/phone on this
   // same webhook.
   deliveryProofPhotoUrl?: string | null;
+  /** DRIVER_ACCEPTED only: when the driver accepted (ISO). */
+  driverAcceptedAt?: string | null;
+  /** REJECTED only: the reason the shop gave, shown to the customer. */
+  rejectionReason?: string | null;
   // The full partial-fulfilment proposal, sent on every PARTIAL_* event so NearCart can render
   // the review screen (and word its customer push) without an extra bridge round trip. Absent on
   // every other event type.

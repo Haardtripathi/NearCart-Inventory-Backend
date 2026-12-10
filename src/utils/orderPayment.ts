@@ -140,6 +140,23 @@ export function computeAmountToCollect(order: {
 }
 
 /**
+ * True when handing a NearCart order over settles its bill: cash on delivery (the driver takes the
+ * cash at the door) or pay-at-shop, while this order is still unpaid. Both deliver paths (driver app
+ * and staff) then mark it PAID — the same rule NearCart applies to its own copy on DELIVERED
+ * (orders.service.ts there), so the two apps stop disagreeing (2026-12-10: NearCart said PAID while
+ * this side kept UNPAID forever). Online orders are left alone on both sides (no gateway confirms
+ * the money), and so are walk-in/phone orders with no NearCart payment block — staff own those.
+ */
+export function isSettledOnDelivery(order: { paymentStatus: unknown; deliveryAddress?: unknown }): boolean {
+  if (order.paymentStatus !== "UNPAID" && order.paymentStatus !== "PARTIAL") {
+    return false;
+  }
+
+  const method = parseOrderPayment(order.deliveryAddress)?.method;
+  return method === "COD" || method === "PAY_ON_PICKUP";
+}
+
+/**
  * The two explicit money fields every order serializer exposes (driver-orders + sales-orders), so
  * no client ever has to dig through the `deliveryAddress` Json blob.
  */

@@ -21,7 +21,7 @@ import { assertBranchInOrg, assertCustomerInOrg, assertVariantInOrg } from "../.
 import { toNullableJsonValue } from "../../utils/json";
 import { generateDocumentNumber } from "../../utils/numbering";
 import { buildPagination, getPagination } from "../../utils/pagination";
-import { parseOrderPayment, type OrderPaymentInfo } from "../../utils/orderPayment";
+import { isSettledOnDelivery, parseOrderPayment, type OrderPaymentInfo } from "../../utils/orderPayment";
 import {
   parseDeliveryAddressObject,
   clearOpenPartialFulfilment,
@@ -653,6 +653,8 @@ export async function rejectSalesOrder(
       // as "the shop did not confirm in time" instead of "the shop was unable to accept". The
       // status stays REJECTED, which NearCart maps the same way for both events.
       eventType: options.autoCancelled ? "AUTO_CANCELLED" : "REJECTED",
+      // Shown to the customer on their order (2026-12-10 — it never left this backend before).
+      rejectionReason: options.autoCancelled ? null : updated.rejectionReason,
     });
   }
 
@@ -820,6 +822,8 @@ export async function deliverSalesOrder(organizationId: string, orderId: string,
       status: SalesOrderStatus.DELIVERED,
       deliveredAt: new Date(),
       deliveredById: actorUserId,
+      // Cash on delivery / pay at shop is settled at the handover — see isSettledOnDelivery.
+      ...(isSettledOnDelivery(order) ? { paymentStatus: PaymentStatus.PAID } : {}),
     },
   });
 

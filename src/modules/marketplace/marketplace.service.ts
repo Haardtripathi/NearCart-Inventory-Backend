@@ -38,6 +38,7 @@ import {
   type RevisedPaymentInput,
 } from "../sales-orders/sales-orders.service";
 import { cancelSalesOrder } from "../sales-orders/sales-orders.service";
+import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { sendPushToOrgStaff, sendPushToTokens } from "../../services/push-notification.service";
 import { MANAGER_ROLES } from "../../constants/roles";
@@ -1383,7 +1384,14 @@ export async function getSalesOrderByExternalId(externalOrderId: string) {
     throw ApiError.notFound("No sales order found for this externalOrderId");
   }
 
-  return summarizeSalesOrder(order);
+  // Whether the assigned driver has said yes yet — NearCart's fallback for a lost DRIVER_ACCEPTED
+  // webhook. Null with a driver = the offer is still waiting for an answer.
+  const acceptance = await resolveDriverAcceptance([order]);
+
+  return {
+    ...summarizeSalesOrder(order),
+    driverAcceptedAt: acceptance.get(order.id)?.toISOString() ?? null,
+  };
 }
 
 /**
@@ -1416,6 +1424,37 @@ function cancelConflict(message: string, order: { id: string; orderNumber: strin
  * `SYNC_RETRY` still goes through cancelSalesOrder (stock reversal, driver notice, audit), see
  * BridgedCancelReason.
  */
+/**
+ * The customer cancelled a still-pending app order from NearCart. Until 2026-12-10 the shop heard
+ * nothing — staff could go on picking and packing an order nobody wanted. Pushes the order's branch
+ * (same branch-aware audience as the new-order alert) and records it in the alerts history so the
+ * Partner apps can list it and open the order. Fire-and-forget: the cancel has already committed.
+ */
+function notifyStaffOfCustomerCancel(order: { id: string; organizationId: string; branchId: string; orderNumber: string }) {
+  const title = "Order cancelled by customer";
+  const body = `Order #${order.orderNumber} was cancelled by the customer — don't pack it.`;
+  const data = { salesOrderId: order.id };
+
+  void sendPushToOrgStaff(
+    order.organizationId,
+    { title, body, data, channelId: "order_alert" },
+    { branchId: order.branchId },
+  ).catch((error) => {
+    console.warn(`[marketplace] Failed to notify org staff of customer cancel on ${order.id}`, error);
+  });
+
+  void recordNotificationLog(prisma, {
+    organizationId: order.organizationId,
+    type: NotificationLogType.ORDER_CUSTOMER_CANCELLED,
+    title,
+    body,
+    data,
+    branchId: order.branchId,
+  }).catch((error) => {
+    console.warn(`[marketplace] Failed to record customer-cancel alert for ${order.id}`, error);
+  });
+}
+
 export async function cancelBridgedSalesOrder(
   organizationId: string,
   externalOrderId: string,
@@ -1467,6 +1506,8 @@ export async function cancelBridgedSalesOrder(
 
       return updated;
     });
+
+    notifyStaffOfCustomerCancel(cancelled);
   } else {
     try {
       cancelled = await cancelSalesOrder(order.organizationId, order.id, null);
@@ -1481,6 +1522,10 @@ export async function cancelBridgedSalesOrder(
 
       throw error;
     }
+
+    // A customer cancel that only reached us now (NearCart's retry sweep) — the shop may well
+    // have confirmed and started packing in the meantime, so it needs telling even more.
+    notifyStaffOfCustomerCancel(cancelled);
   }
 
   return {

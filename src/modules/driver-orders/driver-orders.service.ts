@@ -1,4 +1,4 @@
-import { AuditAction, DriverDispatchMode, NotificationLogType, Prisma, SalesOrderStatus } from "@prisma/client";
+import { AuditAction, DriverDispatchMode, NotificationLogType, PaymentStatus, Prisma, SalesOrderStatus } from "@prisma/client";
 
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
@@ -10,7 +10,7 @@ import { upsertDeviceToken } from "../../services/device-tokens.service";
 import { driverSupportsAccept, getMissedOffersResetAt, markMissedOffersReset } from "./driver-client-caps";
 import { uploadImageToCloudinary } from "../uploads/uploads.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
-import { buildOrderPaymentView } from "../../utils/orderPayment";
+import { buildOrderPaymentView, isSettledOnDelivery } from "../../utils/orderPayment";
 import { refreshTrip, releaseTripSiblings, runDispatch } from "../dispatch/dispatch.service";
 import {
   notifyStaffOfAutoAssignFailure,
@@ -97,6 +97,11 @@ function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder
     // shared delivery.
     deliveryTripId: order.deliveryTripId,
     deliverySpeed: order.deliverySpeed,
+    // NEARCART = picked from the open pool (an unanswered or declined offer goes to another
+    // driver); OWN_DRIVER = the shop chose this driver, and an unanswered or declined offer goes
+    // back to the shop to choose again. Null for orders marked ready before the mode existed
+    // (treated as NEARCART). Lets both driver clients word the offer countdown honestly.
+    dispatchMode: order.driverDispatchMode ?? null,
   };
 }
 
@@ -413,6 +418,34 @@ export async function findAcceptedAssignments(
 }
 
 /**
+ * When the CURRENT driver took the order, for the shop's and the customer's "Finding a driver… /
+ * X is on the way" line (2026-12-10 — both used to show the driver's name the moment an offer went
+ * out, with nothing saying whether the driver had said yes). The ORDER_DRIVER_ACCEPT audit (see
+ * findAcceptedAssignments); failing that, reaching the shop or picking up proves it too (drivers on
+ * apps that predate the accept call never write the audit). Null = no driver, or an offer still
+ * waiting for an answer. Keyed by order id.
+ */
+export async function resolveDriverAcceptance(
+  orders: Array<{
+    id: string;
+    assignedDriverId: string | null;
+    assignedAt: Date | null;
+    arrivedForPickupAt?: Date | null;
+    pickedUpAt?: Date | null;
+  }>,
+): Promise<Map<string, Date | null>> {
+  const accepted = await findAcceptedAssignments(orders);
+  const result = new Map<string, Date | null>();
+  for (const order of orders) {
+    result.set(
+      order.id,
+      order.assignedDriverId ? accepted.get(order.id) ?? order.arrivedForPickupAt ?? order.pickedUpAt ?? null : null,
+    );
+  }
+  return result;
+}
+
+/**
  * POST /driver/orders/:id/accept — the driver took the offer ("I'm on my way"). Until 2026-12-09
  * accepting was purely client-side, so the server could not tell a driver riding to the shop from
  * one who never saw the order: the no-show watchdog took every assignment away after
@@ -431,12 +464,21 @@ export async function acceptDriverOrder(driverId: string, orderId: string) {
   const orders = order.deliveryTripId
     ? await prisma.salesOrder.findMany({
         where: { deliveryTripId: order.deliveryTripId, assignedDriverId: driverId, status: SalesOrderStatus.READY },
-        select: { id: true, organizationId: true, assignedDriverId: true, assignedAt: true },
+        select: { id: true, organizationId: true, assignedDriverId: true, assignedAt: true, externalOrderId: true },
       })
-    : [{ id: order.id, organizationId: order.organizationId, assignedDriverId: order.assignedDriverId, assignedAt: order.assignedAt }];
+    : [
+        {
+          id: order.id,
+          organizationId: order.organizationId,
+          assignedDriverId: order.assignedDriverId,
+          assignedAt: order.assignedAt,
+          externalOrderId: order.externalOrderId,
+        },
+      ];
 
   const already = await findAcceptedAssignments(orders);
   const now = new Date();
+  const newlyAccepted: typeof orders = [];
   for (const item of orders) {
     if (already.has(item.id)) continue;
     await createAuditLog(prisma, {
@@ -446,6 +488,26 @@ export async function acceptDriverOrder(driverId: string, orderId: string) {
       entityId: item.id,
       meta: { driverId, tripId: order.deliveryTripId },
     });
+    newlyAccepted.push(item);
+  }
+
+  // Tell NearCart, so the customer's "Finding a driver…" turns into "X is on the way" (2026-12-10).
+  // Only on a first accept — a repeated (idempotent) call changes nothing the customer would see.
+  const bridged = newlyAccepted.filter((item) => item.externalOrderId);
+  if (bridged.length > 0) {
+    const driver = await prisma.driver.findUnique({
+      where: { id: driverId },
+      select: { fullName: true, phone: true, vehicleType: true },
+    });
+    for (const item of bridged) {
+      void notifyOrderEvent({
+        externalOrderId: item.externalOrderId!,
+        status: SalesOrderStatus.READY,
+        eventType: "DRIVER_ACCEPTED",
+        assignedDriver: driver,
+        driverAcceptedAt: now.toISOString(),
+      });
+    }
   }
 
   return {
@@ -554,6 +616,8 @@ export async function deliverDriverOrder(
       data: {
         status: SalesOrderStatus.DELIVERED,
         deliveredAt: new Date(),
+        // Cash on delivery: the driver just took the money — see isSettledOnDelivery.
+        ...(isSettledOnDelivery(order) ? { paymentStatus: PaymentStatus.PAID } : {}),
         ...(deliveryProofPhotoUrl
           ? { deliveryProofPhotoUrl, deliveryProofPhotoAt: new Date() }
           : {}),

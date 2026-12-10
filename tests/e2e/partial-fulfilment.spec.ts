@@ -17,7 +17,7 @@ import { app } from "../../src/app";
 import { prisma } from "../../src/config/prisma";
 import { sweepExpiredPendingOrders } from "../../src/jobs/order-confirmation-sweep";
 import { getSuperAdminToken } from "../helpers/auth";
-import { confirmSalesOrder, createOrgWithGeoBranch, createTestVariant } from "../helpers/catalog";
+import { confirmSalesOrder, createOrgWithGeoBranch, createSalesOrder, createTestVariant } from "../helpers/catalog";
 import { uniqueSuffix } from "../helpers/ids";
 
 // Indore — dedicated to this file so its orders can never be matched by another file's driver.
@@ -190,6 +190,29 @@ describe("partial fulfilment: propose", () => {
     expect(response.status).toBe(400);
     expect(response.body.message).toMatch(/reject the order instead/i);
     expect((await prisma.salesOrder.findUniqueOrThrow({ where: { id: scenario.orderId } })).status).toBe("PENDING");
+  });
+
+  it("refuses a counter sale — there is no NearCart customer to answer it", async () => {
+    const token = await getSuperAdminToken();
+    const { organizationId, branchId } = await createOrgWithGeoBranch(token, {
+      latitude: BRANCH_ORIGIN.lat,
+      longitude: BRANCH_ORIGIN.lng,
+    });
+    const variant = await createTestVariant(token, organizationId);
+    const orderId = await createSalesOrder(token, organizationId, branchId, { ...variant, quantity: 3 });
+    const [item] = await prisma.salesOrderItem.findMany({ where: { salesOrderId: orderId } });
+
+    const response = await request(app)
+      .post(`/api/sales-orders/${orderId}/propose-partial`)
+      .set("Authorization", `Bearer ${token}`)
+      .set("x-organization-id", organizationId)
+      .send({ items: [{ salesOrderItemId: item!.id, availableQuantity: 1 }] });
+
+    expect(response.status).toBe(400);
+    expect(response.body.message).toMatch(/only nearcart app orders/i);
+    const stored = await prisma.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
+    expect(stored.status).toBe("PENDING");
+    expect(stored.deliveryAddress).toBeNull();
   });
 
   it("refuses a proposal that changes nothing, and one that promises more than was ordered", async () => {

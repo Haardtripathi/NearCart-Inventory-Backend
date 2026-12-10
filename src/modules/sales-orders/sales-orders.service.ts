@@ -1970,6 +1970,15 @@ export async function proposePartialFulfilment(
 ) {
   const order = await getSalesOrderById(organizationId, orderId);
 
+  // Only a NearCart customer can answer a revised order. A counter sale (walk-in/phone, or any
+  // staff-entered order) has nobody to ask, so a proposal would just sit until the sweep cancelled
+  // the order as "customer did not respond" — edit the order's items instead.
+  if (!order.externalOrderId) {
+    throw ApiError.badRequest(
+      "Only NearCart app orders can be sent back to the customer — edit this order's items instead",
+    );
+  }
+
   if (!EDITABLE_ORDER_STATUSES.includes(order.status)) {
     throw ApiError.badRequest(
       order.status === SalesOrderStatus.CONFIRMED

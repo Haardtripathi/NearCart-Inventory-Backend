@@ -1203,19 +1203,26 @@ export async function getDriverPerformanceSummary(driverId: string, range: Drive
     deliveries: perWeekdayCounts[index] ?? 0,
   }));
 
-  // Distinct local-day keys (YYYY-MM-DD) with >=1 delivery, across all-time history, newest first —
-  // used to walk backward day-by-day for both streak stats below.
+  // Server-local calendar day (YYYY-MM-DD), the same day boundary startOfLocalDay and the weekday
+  // counts above use. These keys used to come from toISOString() (a UTC day) while the cursor
+  // below starts at LOCAL midnight — on any server east of UTC (e.g. IST) local midnight is the
+  // previous UTC day, so a driver who delivered today saw a current streak of 0, and consecutive
+  // days never chained into a best streak.
+  function dayKey(date: Date): string {
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${date.getFullYear()}-${month}-${day}`;
+  }
+
+  // Distinct local-day keys with >=1 delivery, across all-time history, newest first — used to
+  // walk backward day-by-day for both streak stats below.
   const deliveryDayKeys = new Set(
     allDeliveredDates
       .map((order) => order.deliveredAt)
       .filter((date): date is Date => date !== null)
-      .map((date) => date.toISOString().slice(0, 10)),
+      .map(dayKey),
   );
   const sortedDayKeys = Array.from(deliveryDayKeys).sort((a, b) => b.localeCompare(a));
-
-  function dayKey(date: Date): string {
-    return date.toISOString().slice(0, 10);
-  }
 
   let currentStreakDays = 0;
   {

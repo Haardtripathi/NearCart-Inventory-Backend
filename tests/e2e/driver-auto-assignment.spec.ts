@@ -84,5 +84,20 @@ describe("driver auto-assignment on mark-ready", () => {
 
     expect(auditEntry).not.toBeNull();
     expect((auditEntry?.meta as { reason?: string } | null)?.reason).toBe("NO_DRIVER_AVAILABLE");
+
+    // The shop is told WHY: the only free driver is out of range, and how far away they are.
+    const detail = (auditEntry?.meta as { detail?: { code: string; nearestKm?: number; radiusKm?: number } } | null)
+      ?.detail;
+    expect(detail?.code).toBe("OUT_OF_RANGE");
+    expect(detail?.radiusKm).toBe(env.DRIVER_MATCH_RADIUS_KM);
+    expect(detail?.nearestKm).toBeGreaterThan(env.DRIVER_MATCH_RADIUS_KM + 9);
+    expect(detail?.nearestKm).toBeLessThan(env.DRIVER_MATCH_RADIUS_KM + 11);
+
+    const alert = await prisma.notificationLog.findFirst({
+      where: { type: "ORDER_AUTOASSIGN_FAILED", organizationId },
+      orderBy: { createdAt: "desc" },
+    });
+    expect(alert?.body).toContain("the nearest free driver is");
+    expect(alert?.body).toContain(`limit ${env.DRIVER_MATCH_RADIUS_KM} km`);
   });
 });

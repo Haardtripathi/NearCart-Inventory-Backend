@@ -1172,6 +1172,91 @@ async function determineAutoAssignFailureReason(branchId: string): Promise<AutoA
 }
 
 /**
+ * Why no driver was picked, in terms a shop can act on. Before this the shop only ever heard "no
+ * driver could be auto-assigned — assign manually", whether nobody was online, everyone online was
+ * busy, or the only free driver was 20 km away — found on-device 2026-12-10, when an online driver
+ * was silently out of range and nothing said so. Mirrors `findNearestFreeDriver`'s filters in order.
+ */
+export type AutoAssignFailureDetail =
+  | { code: "NO_BRANCH_COORDINATES" }
+  | { code: "NO_DRIVER_ONLINE" }
+  | { code: "NO_RECENT_LOCATION"; onlineCount: number }
+  | { code: "ALL_BUSY"; onlineCount: number }
+  | { code: "OUT_OF_RANGE"; nearestKm: number; radiusKm: number }
+  | { code: "NOT_MATCHED" };
+
+export async function describeAutoAssignFailure(branchId: string): Promise<AutoAssignFailureDetail> {
+  const branch = await prisma.branch.findUnique({
+    where: { id: branchId },
+    select: { latitude: true, longitude: true },
+  });
+  if (!branch || branch.latitude == null || branch.longitude == null) {
+    return { code: "NO_BRANCH_COORDINATES" };
+  }
+
+  const online = await prisma.driver.findMany({
+    where: {
+      isAvailableForAssignment: true,
+      status: DriverStatus.VERIFIED,
+      OR: [{ shopBranchId: null }, { shopBranchId: branchId }],
+    },
+    select: {
+      lastKnownLatitude: true,
+      lastKnownLongitude: true,
+      lastLocationAt: true,
+      _count: { select: { assignedOrders: { where: { status: { in: ACTIVE_DRIVER_ORDER_STATUSES } } } } },
+    },
+  });
+  if (online.length === 0) return { code: "NO_DRIVER_ONLINE" };
+
+  const staleBefore = Date.now() - env.DRIVER_LOCATION_STALE_MINUTES * 60_000;
+  const located = online.filter(
+    (d) =>
+      d.lastKnownLatitude != null &&
+      d.lastKnownLongitude != null &&
+      d.lastLocationAt != null &&
+      d.lastLocationAt.getTime() >= staleBefore,
+  );
+  if (located.length === 0) return { code: "NO_RECENT_LOCATION", onlineCount: online.length };
+
+  const free = located.filter((d) => d._count.assignedOrders === 0);
+  if (free.length === 0) return { code: "ALL_BUSY", onlineCount: located.length };
+
+  const origin = { latitude: branch.latitude, longitude: branch.longitude };
+  const nearestKm = Math.min(
+    ...free.map((d) =>
+      haversineDistanceKm(origin, { latitude: d.lastKnownLatitude!, longitude: d.lastKnownLongitude! }),
+    ),
+  );
+  if (nearestKm > env.DRIVER_MATCH_RADIUS_KM) {
+    return {
+      code: "OUT_OF_RANGE",
+      nearestKm: Math.round(nearestKm * 10) / 10,
+      radiusKm: env.DRIVER_MATCH_RADIUS_KM,
+    };
+  }
+  // A free driver is in range but wasn't picked: they declined this order, or dispatch lost a race.
+  return { code: "NOT_MATCHED" };
+}
+
+export function autoAssignFailureSentence(detail: AutoAssignFailureDetail): string {
+  switch (detail.code) {
+    case "NO_BRANCH_COORDINATES":
+      return "your shop has no map location set, so drivers can't be matched";
+    case "NO_DRIVER_ONLINE":
+      return "no delivery partner is online right now";
+    case "NO_RECENT_LOCATION":
+      return "drivers are online but their phones haven't shared a location recently";
+    case "ALL_BUSY":
+      return "every nearby driver is busy on another delivery";
+    case "OUT_OF_RANGE":
+      return `the nearest free driver is ${detail.nearestKm} km away (limit ${detail.radiusKm} km)`;
+    case "NOT_MATCHED":
+      return "no free driver has taken it yet";
+  }
+}
+
+/**
  * Fix (2026-08-07, E2E_SCENARIOS_CONTEXTUAL.md B6 / FAILURE_EDGECASES.md C4): previously, when
  * auto-assignment found no match, a READY order was left completely invisible — no audit log
  * entry beyond the unremarkable ORDER_READY transition, no notification, nothing. A human could
@@ -1194,18 +1279,23 @@ export async function notifyStaffOfAutoAssignFailure(
 ): Promise<void> {
   try {
     const reason = await determineAutoAssignFailureReason(order.branchId);
+    const detail = await describeAutoAssignFailure(order.branchId);
 
     await createAuditLog(prisma, {
       organizationId,
       action: AuditAction.ORDER_AUTOASSIGN_FAILED,
       entityType: "SalesOrder",
       entityId: order.id,
-      meta: { reason },
+      meta: { reason, detail },
     });
 
     const title = "Driver auto-assignment failed";
-    const body = `Order #${order.orderNumber} is ready but no driver could be auto-assigned — assign manually.`;
-    const data = { salesOrderId: order.id, reason };
+    // Dispatch keeps retrying on its own tick, so "assign manually" was misleading on its own.
+    const body =
+      detail.code === "NO_BRANCH_COORDINATES"
+        ? `Order #${order.orderNumber} is ready but ${autoAssignFailureSentence(detail)}. Set it in Branches, or use your own driver.`
+        : `Order #${order.orderNumber} is ready but ${autoAssignFailureSentence(detail)}. We'll keep looking — or send your own driver.`;
+    const data = { salesOrderId: order.id, reason, detailCode: detail.code };
 
     void sendPushToOrgStaff(
       organizationId,

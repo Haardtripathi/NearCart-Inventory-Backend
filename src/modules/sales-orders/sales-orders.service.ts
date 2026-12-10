@@ -39,7 +39,17 @@ import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notifi
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { getDispatchHold, refreshTrip, runDispatch } from "../dispatch/dispatch.service";
 
+/**
+ * Automatic dispatch (the dispatch tick, a driver coming online, a decline/timeout re-match) only
+ * tries READY orders packed within this window — measured from readyAt, falling back to createdAt
+ * for rows that predate it. Older ones are only dispatched when the shop asks again ("Find a
+ * driver"), which considers that order whatever its age (see dispatchAndReport).
+ */
 export const STALE_READY_ORDER_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+export function isWithinAutoDispatchWindow(order: { readyAt: Date | null; createdAt: Date }, now = Date.now()): boolean {
+  return (order.readyAt ?? order.createdAt).getTime() >= now - STALE_READY_ORDER_MAX_AGE_MS;
+}
 
 interface SalesOrderItemInput {
   productId: string;
@@ -1095,6 +1105,7 @@ export async function findNearestUnassignedOrderForDriver(
   driverLocation: { latitude: number; longitude: number },
 ): Promise<{ id: string } | null> {
   const driver = await prisma.driver.findUnique({ where: { id: driverId }, select: { shopBranchId: true } });
+  const freshSince = new Date(Date.now() - STALE_READY_ORDER_MAX_AGE_MS);
 
   const candidates = await prisma.salesOrder.findMany({
     where: {
@@ -1107,7 +1118,8 @@ export async function findNearestUnassignedOrderForDriver(
       // Hyperlocal orders are same-day. Without an age cap, a READY order nobody ever collected
       // was pushed to whichever driver next came online — on-device 2026-09-20 a driver going
       // online was handed a 5-week-old order. Older ones need a human (shop cancels/reassigns).
-      createdAt: { gte: new Date(Date.now() - STALE_READY_ORDER_MAX_AGE_MS) },
+      // Counted from packing, not checkout — see isWithinAutoDispatchWindow.
+      AND: [{ OR: [{ readyAt: { gte: freshSince } }, { readyAt: null, createdAt: { gte: freshSince } }] }],
       branch: {
         latitude: { not: null },
         longitude: { not: null },
@@ -1275,18 +1287,21 @@ export function autoAssignFailureSentence(detail: AutoAssignFailureDetail): stri
  */
 export async function notifyStaffOfAutoAssignFailure(
   organizationId: string,
-  order: { id: string; orderNumber: string; branchId: string },
+  order: { id: string; orderNumber: string; branchId: string; readyAt: Date | null; createdAt: Date },
 ): Promise<void> {
   try {
     const reason = await determineAutoAssignFailureReason(order.branchId);
     const detail = await describeAutoAssignFailure(order.branchId);
+    // Dispatch keeps retrying on its own tick only inside the automatic-dispatch window (see
+    // STALE_READY_ORDER_MAX_AGE_MS); past it, "we'll keep looking" was a promise nobody kept.
+    const autoRetry = isWithinAutoDispatchWindow(order);
 
     await createAuditLog(prisma, {
       organizationId,
       action: AuditAction.ORDER_AUTOASSIGN_FAILED,
       entityType: "SalesOrder",
       entityId: order.id,
-      meta: { reason, detail },
+      meta: { reason, detail, autoRetry },
     });
 
     const title = "Driver auto-assignment failed";
@@ -1294,7 +1309,9 @@ export async function notifyStaffOfAutoAssignFailure(
     const body =
       detail.code === "NO_BRANCH_COORDINATES"
         ? `Order #${order.orderNumber} is ready but ${autoAssignFailureSentence(detail)}. Set it in Branches, or use your own driver.`
-        : `Order #${order.orderNumber} is ready but ${autoAssignFailureSentence(detail)}. We'll keep looking — or send your own driver.`;
+        : autoRetry
+          ? `Order #${order.orderNumber} is ready but ${autoAssignFailureSentence(detail)}. We'll keep looking — or send your own driver.`
+          : `Order #${order.orderNumber} is ready but ${autoAssignFailureSentence(detail)}. It has been waiting over a day, so we've stopped looking on our own — tap Find a driver to try again, or send your own driver.`;
     const data = { salesOrderId: order.id, reason, detailCode: detail.code };
 
     void sendPushToOrgStaff(
@@ -1436,7 +1453,9 @@ async function assertNotCombinedDelivery(order: { id: string; combinedDelivery: 
  * row), held on purpose (waiting to combine — not a failure), or left without a driver.
  */
 async function dispatchAndReport(organizationId: string, orderId: string, reason: string) {
-  await runDispatch(reason);
+  // The shop asked for THIS order: the run must consider it even past the automatic-dispatch age
+  // cap, or "Find a driver" on an older order could never succeed.
+  await runDispatch(reason, { orderIds: [orderId] });
   const current = await prisma.salesOrder.findFirst({
     where: { id: orderId, organizationId },
     include: {

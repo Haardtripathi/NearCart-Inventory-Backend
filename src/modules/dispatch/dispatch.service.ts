@@ -144,13 +144,42 @@ function standaloneFare(order: LoadedOrder, planned: PlannerOrder | null): numbe
   return distance != null ? computeDriverFare(distance) : env.DRIVER_DELIVERY_FEE;
 }
 
-async function loadWaitingOrders() {
+/**
+ * Orders a shop explicitly asked to dispatch (mark-ready, "Find a driver"), loaded by the next pass
+ * whatever their age — see loadWaitingOrders. Drained by each pass that reads them.
+ */
+const requestedOrderIds = new Set<string>();
+
+function takeRequestedOrderIds(): string[] {
+  const ids = [...requestedOrderIds];
+  requestedOrderIds.clear();
+  return ids;
+}
+
+/**
+ * READY orders with no driver that automatic dispatch should still try. The age cap is measured
+ * from when the order was packed (readyAt; createdAt for rows that predate it), not from when it
+ * was placed: an order confirmed and marked ready more than STALE_READY_ORDER_MAX_AGE_MS after
+ * checkout was never dispatched, and "Find a driver" on such an order could never assign it
+ * (found on-device 2026-12-11). `includeOrderIds` — orders a person just asked to dispatch — are
+ * loaded regardless of age.
+ */
+async function loadWaitingOrders(includeOrderIds: string[] = []) {
+  const freshSince = new Date(Date.now() - STALE_READY_ORDER_MAX_AGE_MS);
   return prisma.salesOrder.findMany({
     where: {
       status: SalesOrderStatus.READY,
       assignedDriverId: null,
       OR: [{ driverDispatchMode: null }, { driverDispatchMode: DriverDispatchMode.NEARCART }],
-      createdAt: { gte: new Date(Date.now() - STALE_READY_ORDER_MAX_AGE_MS) },
+      AND: [
+        {
+          OR: [
+            { readyAt: { gte: freshSince } },
+            { readyAt: null, createdAt: { gte: freshSince } },
+            ...(includeOrderIds.length > 0 ? [{ id: { in: includeOrderIds } }] : []),
+          ],
+        },
+      ],
     },
     select: orderSelect,
     orderBy: { readyAt: "asc" },
@@ -495,11 +524,21 @@ export interface DispatchRunSummary {
 let running: Promise<DispatchRunSummary> | null = null;
 let rerunRequested = false;
 
-/** Single-flight entry point. Never throws. */
-export function runDispatch(reason: string): Promise<DispatchRunSummary> {
+/**
+ * Single-flight entry point. Never throws. `orderIds`: orders a person explicitly asked to
+ * dispatch — the run considers them even past the staleness cap (see loadWaitingOrders).
+ */
+export function runDispatch(reason: string, options: { orderIds?: string[] } = {}): Promise<DispatchRunSummary> {
+  const orderIds = options.orderIds ?? [];
+  orderIds.forEach((id) => requestedOrderIds.add(id));
   if (running) {
     rerunRequested = true;
-    return running;
+    if (orderIds.length === 0) return running;
+    // The run in progress may be on its last pass, already past reading the requested ids: then
+    // they get a run of their own once it ends, so the caller's answer covers its orders.
+    return running.then((summary) =>
+      orderIds.some((id) => requestedOrderIds.has(id)) ? runDispatch(reason, { orderIds }) : summary,
+    );
   }
   running = (async () => {
     let summary: DispatchRunSummary = { assigned: [], held: [], unassigned: [] };
@@ -534,7 +573,7 @@ async function legacyAssign(order: LoadedOrder): Promise<boolean> {
 
 async function legacyDispatchOnce(): Promise<DispatchRunSummary> {
   const summary: DispatchRunSummary = { assigned: [], held: [], unassigned: [] };
-  for (const order of await loadWaitingOrders()) {
+  for (const order of await loadWaitingOrders(takeRequestedOrderIds())) {
     (await legacyAssign(order) ? summary.assigned : summary.unassigned).push(order.id);
   }
   return summary;
@@ -543,7 +582,7 @@ async function legacyDispatchOnce(): Promise<DispatchRunSummary> {
 async function dispatchOnce(): Promise<DispatchRunSummary> {
   const now = Date.now();
   const summary: DispatchRunSummary = { assigned: [], held: [], unassigned: [] };
-  const waiting = await loadWaitingOrders();
+  const waiting = await loadWaitingOrders(takeRequestedOrderIds());
   if (waiting.length === 0) {
     currentHolds.clear();
     return summary;

@@ -6,8 +6,10 @@ import { MANAGER_ROLES } from "../constants/roles";
 import { expirePartialFulfilment, rejectSalesOrder } from "../modules/sales-orders/sales-orders.service";
 import { sendPushToOrgStaff } from "../services/push-notification.service";
 import { parsePartialFulfilment } from "../utils/partialFulfilment";
+import { parsePhotoItems } from "../utils/photoItems";
 
 const AUTO_CANCEL_REASON = "Shop did not confirm in time (auto-cancelled)";
+const PHOTO_PRICES_EXPIRED_REASON = "Customer did not answer the prices in time (auto-cancelled)";
 
 /**
  * Hard cap on how many overdue orders one tick will touch.
@@ -56,7 +58,7 @@ let sweepInFlight = false;
  * tests/manual verification without waiting for the schedule to tick.
  */
 export async function sweepExpiredPendingOrders(): Promise<{ processed: number; failed: number }> {
-  let overdue: Array<{ id: string; organizationId: string; deliveryAddress: unknown }>;
+  let overdue: Array<{ id: string; organizationId: string; deliveryAddress: unknown; photoItems: unknown }>;
 
   try {
     // Bug fixed 2026-07-27 (found via live end-to-end test): this query previously ran
@@ -71,7 +73,7 @@ export async function sweepExpiredPendingOrders(): Promise<{ processed: number; 
         status: SalesOrderStatus.PENDING,
         confirmationDeadlineAt: { lt: new Date() },
       },
-      select: { id: true, organizationId: true, deliveryAddress: true },
+      select: { id: true, organizationId: true, deliveryAddress: true, photoItems: true },
       // Oldest deadline first, so a backlog drains in the order customers have been waiting
       // rather than in whatever order the storage engine happens to return.
       orderBy: { confirmationDeadlineAt: "asc" },
@@ -101,6 +103,15 @@ export async function sweepExpiredPendingOrders(): Promise<{ processed: number; 
         }
 
         await expirePartialFulfilment(order.organizationId, order.id);
+        processed += 1;
+        continue;
+      }
+
+      if (parsePhotoItems(order.photoItems)?.state === "AWAITING_CUSTOMER") {
+        await rejectSalesOrder(order.organizationId, order.id, null, PHOTO_PRICES_EXPIRED_REASON, {
+          autoCancelled: true,
+          photoPricesExpired: true,
+        });
         processed += 1;
         continue;
       }
@@ -164,6 +175,7 @@ export async function sendConfirmationDeadlineWarnings(nowMs: number = Date.now(
     branchId: string;
     orderNumber: string;
     deliveryAddress: unknown;
+    photoItems: unknown;
     confirmationDeadlineAt: Date | null;
   }>;
 
@@ -182,6 +194,7 @@ export async function sendConfirmationDeadlineWarnings(nowMs: number = Date.now(
         branchId: true,
         orderNumber: true,
         deliveryAddress: true,
+        photoItems: true,
         confirmationDeadlineAt: true,
       },
       orderBy: { confirmationDeadlineAt: "asc" },
@@ -196,6 +209,11 @@ export async function sendConfirmationDeadlineWarnings(nowMs: number = Date.now(
 
   for (const order of candidates) {
     if (warnedOrders.has(order.id) || !order.confirmationDeadlineAt) {
+      continue;
+    }
+
+    // The customer is deciding on the shop's prices: nothing for the shop to do.
+    if (parsePhotoItems(order.photoItems)?.state === "AWAITING_CUSTOMER") {
       continue;
     }
 

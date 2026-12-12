@@ -15,6 +15,7 @@ import {
   listMarketplaceCategoriesController,
   listMarketplaceOrganizationsController,
   respondToPartialFulfilmentController,
+  respondToPhotoItemsController,
   sendShopOpenReminderController,
 } from "./marketplace.controller";
 import {
@@ -30,6 +31,7 @@ import {
   shopOpenReminderBodySchema,
   organizationExternalOrderIdParamSchema,
   partialFulfilmentResponseSchema,
+  photoItemsResponseSchema,
 } from "./marketplace.validation";
 
 // NOTE on the write-back contract (§3 of the phase-1 backend track): this router implements
@@ -120,6 +122,13 @@ marketplaceRouter.post(
   "/organizations/:organizationId/sales-orders/by-external/:externalOrderId/partial-response",
   validateRequest({ params: organizationExternalOrderIdParamSchema, body: partialFulfilmentResponseSchema }),
   asyncHandler(respondToPartialFulfilmentController),
+);
+
+// The customer's answer to the shop's prices for their photo items.
+marketplaceRouter.post(
+  "/organizations/:organizationId/sales-orders/by-external/:externalOrderId/photo-items/respond",
+  validateRequest({ params: organizationExternalOrderIdParamSchema, body: photoItemsResponseSchema }),
+  asyncHandler(respondToPhotoItemsController),
 );
 
 // Daily nudge to this org's staff to confirm the shop is open today. NearCart runs the sweep

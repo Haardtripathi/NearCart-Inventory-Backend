@@ -31,6 +31,7 @@ export const marketplaceScopedQuerySchema = z.object({
   lang: optionalTrimmedString,
 });
 
+// `items` may be empty: a cart of photo items only still needs the shop/branch facts for its quote.
 export const marketplaceAvailabilitySchema = z.object({
   branchId: trimmedString,
   items: z
@@ -45,8 +46,7 @@ export const marketplaceAvailabilitySchema = z.object({
         variantId: nullableTrimmedString,
         quantity: z.coerce.number().positive(),
       }),
-    )
-    .min(1),
+    ),
   lang: optionalTrimmedString,
 });
 
@@ -96,13 +96,26 @@ const bridgedSalesOrderPaymentSchema = z.object({
   currency: z.string().trim().min(1).max(8).optional(),
 });
 
+const bridgedPhotoItemSchema = z.object({
+  lineId: trimmedString,
+  note: z.string().trim().max(500).nullable().optional(),
+  quantity: z.number().int().min(1).max(99),
+  photos: z.array(z.string().url().max(500)).min(1).max(3),
+});
+
+export const photoItemsResponseSchema = z.object({
+  acceptedLineIds: z.array(trimmedString).max(20),
+});
+
 export const createBridgedSalesOrderSchema = z.object({
   branchId: trimmedString,
   externalOrderId: trimmedString,
   externalOrderNumber: optionalTrimmedString,
   handoffExpiresAt: z.string().datetime().optional(),
   customer: bridgedSalesOrderCustomerSchema,
-  items: z.array(bridgedSalesOrderItemSchema).min(1),
+  // May be empty when the order is made of photo items only (checked by the refine below).
+  items: z.array(bridgedSalesOrderItemSchema),
+  photoItems: z.array(bridgedPhotoItemSchema).max(10).optional(),
   // Nullable: NearCart's Order.notes column is `String?` — a caller forwarding it verbatim would
   // send a literal `null` when no notes were given, which optionalTrimmedString would reject.
   notes: nullableTrimmedString,
@@ -119,6 +132,9 @@ export const createBridgedSalesOrderSchema = z.object({
     })
     .nullable()
     .optional(),
+}).refine((value) => value.items.length > 0 || (value.photoItems?.length ?? 0) > 0, {
+  message: "An order needs at least one item",
+  path: ["items"],
 });
 
 export const externalOrderIdParamSchema = z.object({

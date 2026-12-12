@@ -32,6 +32,7 @@ import {
   type PartialFulfilmentReducedItem,
   type PartialFulfilmentRemovedItem,
 } from "../../utils/partialFulfilment";
+import { acceptedPhotoTotal, hasOpenPhotoItems, parsePhotoItems } from "../../utils/photoItems";
 import { createAuditLog } from "../audit/audit.service";
 import { applyStockMovement, runStockTransaction } from "../inventory/inventory.service";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
@@ -422,10 +423,10 @@ export async function updateSalesOrder(
         ...(input.notes !== undefined ? { notes: input.notes || null } : {}),
         ...(prepared
           ? {
-              subtotal: prepared.totals.subtotal,
+              subtotal: prepared.totals.subtotal.plus(acceptedPhotoTotal(existing.photoItems)),
               taxTotal: prepared.totals.taxTotal,
               discountTotal: prepared.totals.discountTotal,
-              total: prepared.totals.total,
+              total: prepared.totals.total.plus(acceptedPhotoTotal(existing.photoItems)),
             }
           : {}),
       },
@@ -506,6 +507,14 @@ export async function confirmSalesOrder(organizationId: string, orderId: string,
   if (proposal?.state === "AWAITING_CUSTOMER") {
     throw ApiError.conflict(
       "This order is waiting for the customer to accept or decline your revised order",
+    );
+  }
+
+  if (hasOpenPhotoItems(order.photoItems)) {
+    throw ApiError.conflict(
+      parsePhotoItems(order.photoItems)?.state === "AWAITING_SHOP"
+        ? "Send prices for the photo items before confirming"
+        : "This order is waiting for the customer to accept your prices",
     );
   }
 
@@ -598,7 +607,7 @@ export async function rejectSalesOrder(
   orderId: string,
   actorUserId: string | null,
   rejectionReason: string,
-  options: { autoCancelled?: boolean } = {},
+  options: { autoCancelled?: boolean; photoPricesExpired?: boolean } = {},
 ) {
   const order = await getSalesOrderById(organizationId, orderId);
 
@@ -662,7 +671,7 @@ export async function rejectSalesOrder(
       // The confirmation-deadline sweep is not the shop saying no — NearCart words AUTO_CANCELLED
       // as "the shop did not confirm in time" instead of "the shop was unable to accept". The
       // status stays REJECTED, which NearCart maps the same way for both events.
-      eventType: options.autoCancelled ? "AUTO_CANCELLED" : "REJECTED",
+      eventType: options.photoPricesExpired ? "PHOTO_PRICES_EXPIRED" : options.autoCancelled ? "AUTO_CANCELLED" : "REJECTED",
       // Shown to the customer on their order (2026-12-10 — it never left this backend before).
       rejectionReason: options.autoCancelled ? null : updated.rejectionReason,
     });
@@ -1977,7 +1986,7 @@ function computeProposedAmountPayable(payment: OrderPaymentInfo | null, proposed
  * Validation-only — it writes nothing.
  */
 function buildPartialFulfilmentProposal(
-  order: { total: Prisma.Decimal; deliveryAddress: unknown; items: PartialFulfilmentOrderItem[] },
+  order: { total: Prisma.Decimal; deliveryAddress: unknown; photoItems?: unknown; items: PartialFulfilmentOrderItem[] },
   input: { items: PartialFulfilmentItemInput[]; note?: string | null },
 ) {
   const itemsById = new Map(order.items.map((item) => [item.id, item]));
@@ -2055,7 +2064,7 @@ function buildPartialFulfilmentProposal(
     }));
 
   const totals = sumLines(keptLines);
-  const proposedTotal = roundMoney(decimalToNumber(totals.total));
+  const proposedTotal = roundMoney(decimalToNumber(totals.total) + acceptedPhotoTotal(order.photoItems));
   const now = new Date();
   const expiresAt = new Date(now.getTime() + env.PARTIAL_FULFILMENT_TIMEOUT_MINUTES * 60_000);
 
@@ -2105,6 +2114,10 @@ export async function proposePartialFulfilment(
         ? "This order is already confirmed — a partial fulfilment can only be proposed before you confirm it"
         : `This order can no longer be changed (it is ${order.status.toLowerCase().replace(/_/g, " ")})`,
     );
+  }
+
+  if (hasOpenPhotoItems(order.photoItems)) {
+    throw ApiError.conflict("Finish the photo items (send prices and wait for the customer) before changing other items");
   }
 
   const existing = parsePartialFulfilment(order.deliveryAddress);
@@ -2341,10 +2354,10 @@ async function applyAcceptedPartialFulfilment(
   await tx.salesOrder.update({
     where: { id: orderId },
     data: {
-      subtotal: totals.subtotal,
+      subtotal: totals.subtotal.plus(acceptedPhotoTotal(claimed.photoItems)),
       taxTotal: totals.taxTotal,
       discountTotal: totals.discountTotal,
-      total: totals.total,
+      total: totals.total.plus(acceptedPhotoTotal(claimed.photoItems)),
       deliveryAddress: toNullableJsonValue(deliveryAddress),
     },
   });

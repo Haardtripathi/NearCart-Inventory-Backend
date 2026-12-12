@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { env } from "../config/env";
 import type { PartialFulfilmentInfo } from "../utils/partialFulfilment";
+import type { PhotoItems } from "../utils/photoItems";
 
 type OrderEventType =
   | "CONFIRMED"
@@ -25,7 +26,11 @@ type OrderEventType =
   | "PARTIAL_PROPOSED"
   | "PARTIAL_ACCEPTED"
   | "PARTIAL_DECLINED"
-  | "PARTIAL_EXPIRED";
+  | "PARTIAL_EXPIRED"
+  // The shop priced the photo items; the customer must accept or remove them. No status change.
+  | "PHOTO_ITEMS_PRICED"
+  // The customer never answered those prices and the order was cancelled.
+  | "PHOTO_PRICES_EXPIRED";
 
 interface NotifyOrderEventInput {
   externalOrderId: string;
@@ -48,6 +53,8 @@ interface NotifyOrderEventInput {
   // the review screen (and word its customer push) without an extra bridge round trip. Absent on
   // every other event type.
   partialFulfilment?: PartialFulfilmentInfo | null;
+  /** PHOTO_ITEMS_PRICED only. */
+  photoItems?: PhotoItems | null;
 }
 
 /** Per-attempt cap. NearCart's handler does a couple of DB writes and one Expo push call. */

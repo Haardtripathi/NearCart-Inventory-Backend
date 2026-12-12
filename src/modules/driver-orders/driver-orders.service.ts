@@ -1,3 +1,4 @@
+import { parsePhotoItems } from "../../utils/photoItems";
 import { AuditAction, DriverDispatchMode, NotificationLogType, PaymentStatus, Prisma, SalesOrderStatus } from "@prisma/client";
 
 import { env } from "../../config/env";
@@ -80,12 +81,23 @@ function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder
     // address can be stale/wrong for a repeat customer ordering somewhere new, so this fallback
     // is a courtesy for old data, not the primary source going forward.
     deliveryAddress: order.deliveryAddress ?? order.customer?.address ?? null,
-    items: order.items.map((item) => ({
-      productName: item.productNameSnapshot,
-      variantName: item.variantNameSnapshot,
-      sku: item.skuSnapshot,
-      quantity: item.quantity,
-    })),
+    items: [
+      ...order.items.map((item) => ({
+        productName: item.productNameSnapshot,
+        variantName: item.variantNameSnapshot,
+        sku: item.skuSnapshot,
+        quantity: item.quantity,
+      })),
+      // Accepted photo items are part of what the driver carries.
+      ...(parsePhotoItems(order.photoItems)?.lines ?? [])
+        .filter((line) => line.status === "ACCEPTED")
+        .map((line) => ({
+          productName: line.note || "Item from photo",
+          variantName: "",
+          sku: "",
+          quantity: line.quantity,
+        })),
+    ],
     assignedAt: order.assignedAt,
     readyAt: order.readyAt,
     arrivedForPickupAt: order.arrivedForPickupAt,

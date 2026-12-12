@@ -1,3 +1,4 @@
+import { pricePhotoItems } from "./photo-items.service";
 import type { Request, Response } from "express";
 
 import { assertBranchAccessOrThrow, resolveBranchFilter } from "../../utils/branchAccess";
@@ -178,4 +179,15 @@ export async function proposePartialFulfilmentController(req: Request, res: Resp
     req.body,
   );
   return sendSuccess(res, 200, "Revised order sent to the customer for approval", await withFullOrderView(data));
+}
+
+export async function pricePhotoItemsController(req: Request, res: Response) {
+  await assertCanAccessOrder(req, req.auth!.activeOrganizationId!, req.params.id!);
+  const data = await pricePhotoItems(
+    req.auth!.activeOrganizationId!,
+    req.params.id!,
+    req.auth!.userId,
+    req.body,
+  );
+  return sendSuccess(res, 200, "Prices sent to the customer", await withFullOrderView(data));
 }

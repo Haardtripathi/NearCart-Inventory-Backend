@@ -497,7 +497,6 @@ model Branch {
   updatedAt                    DateTime               @updatedAt
   deletedAt                    DateTime?
   organization                 Organization           @relation(fields: [organizationId], references: [id])
-  productRequests              ProductRequest[]
   balances                     InventoryBalance[]
   inventoryLedger              InventoryLedger[]
   inventoryBatches             InventoryBatch[]
@@ -1167,6 +1166,8 @@ model SalesOrder {
   // Rows created before this column existed have deliveryAddress: null; readers (e.g.
   // driver-orders.serializeDriverOrder) should fall back to customer.address for those.
   deliveryAddress        Json?
+  // Items the customer added by photo — see utils/photoItems.ts.
+  photoItems             Json?
   // Bridge fields: set when this order originated from NearCart's customer-facing app via the
   // marketplace bridge (see modules/marketplace). externalOrderId is NearCart's Order.id and is
   // unique so a replayed push is idempotent (see marketplace.service.ts createBridgedSalesOrder).
@@ -1507,27 +1508,6 @@ model AuditLog {
   @@index([action, createdAt])
 }
 
-model ProductRequest {
-  id             String    @id @default(cuid())
-  organizationId String
-  branchId       String
-  branch         Branch    @relation(fields: [branchId], references: [id], onDelete: Restrict)
-  shopId         String
-  shopName       String
-  customerId     String
-  requestKey     String
-  note           String
-  photoBase64    String
-  photoMime      String
-  reply          String?
-  repliedAt      DateTime?
-  createdAt      DateTime  @default(now())
-
-  @@unique([customerId, shopId, requestKey])
-  @@index([customerId, createdAt, id])
-  @@index([organizationId, branchId, createdAt, id])
-  @@index([organizationId, createdAt, id])
-}
 
 model MarketplaceOrderCancellation {
   externalOrderId String   @id

@@ -97,3 +97,16 @@ export const proposePartialFulfilmentSchema = z.object({
     .min(1),
   note: optionalTrimmedString,
 });
+
+export const pricePhotoItemsSchema = z.object({
+  lines: z
+    .array(
+      z.object({
+        lineId: trimmedString,
+        // Whole rupees; null = not available.
+        unitPrice: z.number().int().positive().max(100_000).nullable(),
+      }),
+    )
+    .min(1)
+    .max(10),
+});

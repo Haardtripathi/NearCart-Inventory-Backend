@@ -1,3 +1,5 @@
+import { parsePhotoItems, type PhotoItems } from "../../utils/photoItems";
+import { answerPhotoItems } from "../sales-orders/photo-items.service";
 import {
   AuditAction,
   DeliverySpeed,
@@ -961,6 +963,7 @@ interface CreateBridgedSalesOrderInput {
   externalOrderId: string;
   externalOrderNumber?: string;
   handoffExpiresAt?: string;
+  photoItems?: Array<{ lineId: string; note?: string | null; quantity: number; photos: string[] }>;
   customer: {
     name: string;
     phone: string;
@@ -1017,8 +1020,10 @@ function summarizeSalesOrder(order: {
   // items — approve?" screen gets its data without a second endpoint. Optional on the input type
   // for the same reason as deliveryProofPhotoUrl above.
   deliveryAddress?: unknown;
+  photoItems?: unknown;
 }) {
   return {
+    photoItems: parsePhotoItems(order.photoItems) ?? undefined,
     salesOrderId: order.id,
     orderNumber: order.orderNumber,
     status: order.status,
@@ -1261,6 +1266,19 @@ export async function createBridgedSalesOrder(
   // and unconfirmed online payments all start UNPAID exactly as before.
   const paymentStatus = isPrepaidOnline(input.payment) ? PaymentStatus.PAID : PaymentStatus.UNPAID;
   const notes = input.notes ?? null;
+  const photoItems: PhotoItems | null = input.photoItems?.length
+    ? {
+        state: "AWAITING_SHOP",
+        lines: input.photoItems.map((line) => ({
+          lineId: line.lineId,
+          note: line.note || null,
+          quantity: line.quantity,
+          photos: line.photos,
+          unitPrice: null,
+          status: "WAITING",
+        })),
+      }
+    : null;
 
   try {
     const { order: created, wasCreated } = await prisma.$transaction(async (tx) => {
@@ -1300,8 +1318,12 @@ export async function createBridgedSalesOrder(
           // staff-facing createSalesOrder path sets the same field for consistency, but the
           // sweep's WHERE clause only ever matches PENDING rows, which is what this always starts
           // as (see status above).
-          confirmationDeadlineAt: new Date(Date.now() + env.ORDER_CONFIRMATION_TIMEOUT_MINUTES * 60_000),
+          confirmationDeadlineAt: new Date(
+            Date.now() +
+              (photoItems ? env.PHOTO_PRICING_TIMEOUT_MINUTES : env.ORDER_CONFIRMATION_TIMEOUT_MINUTES) * 60_000,
+          ),
           deliveryAddress: toNullableJsonValue(deliveryAddress),
+          photoItems: photoItems ? toNullableJsonValue(photoItems) : undefined,
           checkoutGroupId: input.delivery?.checkoutGroupId ?? null,
           combinedDelivery: Boolean(input.delivery?.combinedDelivery && input.delivery?.checkoutGroupId),
           deliverySpeed: input.delivery?.deliverySpeed === "SAVER" ? DeliverySpeed.SAVER : DeliverySpeed.STANDARD,
@@ -1339,12 +1361,13 @@ export async function createBridgedSalesOrder(
     // leading `organizationMembership`/`deviceToken` lookups are not guarded, so a transient DB
     // error there would otherwise become an unhandled promise rejection on this fire-and-forget
     // call and crash the process (same bug class documented elsewhere this session).
-    const pushTitle = "New order received";
+    const pushTitle = photoItems ? "New order — photo items to price" : "New order received";
     // When NearCart sent the customer's bill, quote what the customer actually pays + how (the
     // goods-only `total` next to nothing else is what made a 434 COD order read as "360").
     const paymentMethodLabel = { COD: "cash on delivery", ONLINE: "online payment", PAY_ON_PICKUP: "pay at shop" } as const;
-    const pushBody =
-      input.payment?.amountPayable != null && input.payment.method
+    const pushBody = photoItems
+      ? `Order #${created.orderNumber} — ${photoItems.lines.length} photo item(s) need your price${preparedItems.length > 0 ? `, plus ${preparedItems.length} other item(s)` : ""}.`
+      : input.payment?.amountPayable != null && input.payment.method
         ? `Order #${created.orderNumber} — ${preparedItems.length} item(s), customer pays ${input.payment.amountPayable} (${paymentMethodLabel[input.payment.method]}).`
         : `Order #${created.orderNumber} — ${preparedItems.length} item(s), ${created.total.toString()} total.`;
     const pushData = { salesOrderId: created.id };
@@ -1780,4 +1803,24 @@ export async function sendShopOpenReminder(organizationId: string, input: { bran
   }
 
   return { organizationId, notified: true as const, recipients };
+}
+
+/** NearCart relaying which priced photo items the customer accepted. Idempotent. */
+export async function respondToPhotoItems(
+  organizationId: string,
+  externalOrderId: string,
+  input: { acceptedLineIds: string[] },
+) {
+  const order = await prisma.salesOrder.findFirst({
+    where: { externalOrderId, organizationId },
+    select: { id: true },
+  });
+
+  if (!order) {
+    throw ApiError.notFound("Sales order not found");
+  }
+
+  const { applied } = await answerPhotoItems(organizationId, order.id, input.acceptedLineIds);
+
+  return { ...(await getSalesOrderByExternalId(externalOrderId)), applied };
 }

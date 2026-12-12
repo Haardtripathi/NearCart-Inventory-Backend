@@ -16,6 +16,7 @@ import {
   dispatchSalesOrderController,
   markSalesOrderReadyController,
   proposePartialFulfilmentController,
+  pricePhotoItemsController,
   rejectSalesOrderController,
   updateSalesOrderController,
 } from "./sales-orders.controller";
@@ -25,6 +26,7 @@ import {
   markReadySchema,
   createSalesOrderSchema,
   proposePartialFulfilmentSchema,
+  pricePhotoItemsSchema,
   rejectSalesOrderSchema,
   salesOrderQuerySchema,
   updateSalesOrderSchema,
@@ -49,6 +51,12 @@ salesOrdersRouter.post(
   requireRoles(...MANAGER_ROLES),
   validateRequest({ body: proposePartialFulfilmentSchema }),
   asyncHandler(proposePartialFulfilmentController),
+);
+salesOrdersRouter.post(
+  "/:id/photo-items/price",
+  requireRoles(...MANAGER_ROLES),
+  validateRequest({ body: pricePhotoItemsSchema }),
+  asyncHandler(pricePhotoItemsController),
 );
 salesOrdersRouter.post("/:id/reject", requireRoles(...MANAGER_ROLES), validateRequest({ body: rejectSalesOrderSchema }), asyncHandler(rejectSalesOrderController));
 salesOrdersRouter.post("/:id/cancel", requireRoles(...MANAGER_ROLES), asyncHandler(cancelSalesOrderController));

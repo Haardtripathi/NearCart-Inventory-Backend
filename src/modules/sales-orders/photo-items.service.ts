@@ -9,7 +9,7 @@ import { toDecimal } from "../../utils/decimal";
 import { toNullableJsonValue } from "../../utils/json";
 import { parseOrderPayment } from "../../utils/orderPayment";
 import { parseDeliveryAddressObject, withPaymentBlock } from "../../utils/partialFulfilment";
-import { parsePhotoItems, type PhotoItems } from "../../utils/photoItems";
+import { parsePhotoItems, resumedShopDeadline, type PhotoItems } from "../../utils/photoItems";
 import { createAuditLog } from "../audit/audit.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { getSalesOrderById } from "./sales-orders.service";
@@ -21,6 +21,7 @@ export interface PhotoLinePriceInput {
 }
 
 const minutesFromNow = (minutes: number) => new Date(Date.now() + minutes * 60_000);
+const fullShopWindowMs = () => env.ORDER_CONFIRMATION_TIMEOUT_MINUTES * 60_000;
 
 /** `POST /api/sales-orders/:id/photo-items/price` — the shop prices every photo line at once. */
 export async function pricePhotoItems(
@@ -58,16 +59,22 @@ export async function pricePhotoItems(
     throw ApiError.badRequest("You can't supply anything on this order — reject the order instead");
   }
 
-  const next: PhotoItems = { state: somethingToApprove ? "AWAITING_CUSTOMER" : "ANSWERED", lines };
+  const shopTimeLeftMs = order.confirmationDeadlineAt
+    ? Math.max(0, order.confirmationDeadlineAt.getTime() - Date.now())
+    : fullShopWindowMs();
+  const next: PhotoItems = somethingToApprove
+    ? { state: "AWAITING_CUSTOMER", lines, shopTimeLeftMs }
+    : { state: "ANSWERED", lines };
 
   const { count } = await prisma.salesOrder.updateMany({
     where: { id: orderId, organizationId, status: SalesOrderStatus.PENDING, updatedAt: order.updatedAt },
     data: {
       photoItems: toNullableJsonValue(next),
-      // While the customer decides, the clock is theirs; with nothing to decide it is the shop's.
-      confirmationDeadlineAt: minutesFromNow(
-        somethingToApprove ? env.PARTIAL_FULFILMENT_TIMEOUT_MINUTES : env.ORDER_CONFIRMATION_TIMEOUT_MINUTES,
-      ),
+      // While the customer decides, the deadline is theirs and the shop's clock is paused
+      // (`shopTimeLeftMs`); with nothing to decide the shop's clock just keeps running.
+      confirmationDeadlineAt: somethingToApprove
+        ? minutesFromNow(env.PARTIAL_FULFILMENT_TIMEOUT_MINUTES)
+        : resumedShopDeadline(shopTimeLeftMs),
     },
   });
 
@@ -143,7 +150,7 @@ export async function answerPhotoItems(
       photoItems: toNullableJsonValue(next),
       subtotal: toDecimal(order.subtotal).plus(added),
       total: toDecimal(order.total).plus(added),
-      confirmationDeadlineAt: minutesFromNow(env.ORDER_CONFIRMATION_TIMEOUT_MINUTES),
+      confirmationDeadlineAt: resumedShopDeadline(photoItems.shopTimeLeftMs ?? fullShopWindowMs()),
       ...(deliveryAddress ? { deliveryAddress: toNullableJsonValue(deliveryAddress) as Prisma.InputJsonValue } : {}),
       // Declined everything and there was nothing else on the order. Written here (not through
       // cancelSalesOrder) so no "the shop cancelled" webhook goes back to the customer who did it.

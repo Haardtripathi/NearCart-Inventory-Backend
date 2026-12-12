@@ -21,6 +21,8 @@ export interface PhotoLine {
 export interface PhotoItems {
   state: PhotoItemsState;
   lines: PhotoLine[];
+  /** What was left on the shop's clock when it sent prices; it is paused until the customer answers. */
+  shopTimeLeftMs?: number;
 }
 
 export function parsePhotoItems(value: unknown): PhotoItems | null {
@@ -35,6 +37,14 @@ export function parsePhotoItems(value: unknown): PhotoItems | null {
   }
 
   return candidate as PhotoItems;
+}
+
+// A shop that priced with seconds to spare still needs time to tap Confirm.
+const MIN_SHOP_RESUME_MS = 3 * 60_000;
+
+/** The shop's deadline once its paused clock starts again. */
+export function resumedShopDeadline(shopTimeLeftMs: number, now = Date.now()): Date {
+  return new Date(now + Math.max(shopTimeLeftMs, MIN_SHOP_RESUME_MS));
 }
 
 /** True while the shop or the customer still owes an answer — the order must not be confirmed. */

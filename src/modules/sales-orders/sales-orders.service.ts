@@ -682,7 +682,12 @@ export async function rejectSalesOrder(
  * chosen below) plus the `meta` note is what actually distinguishes "cancelled via the customer
  * app" for reporting — not a fake user id.
  */
-export async function cancelSalesOrder(organizationId: string, orderId: string, actorUserId: string | null) {
+export async function cancelSalesOrder(
+  organizationId: string,
+  orderId: string,
+  actorUserId: string | null,
+  options: { beforePickupOnly?: boolean } = {},
+) {
   const order = await getSalesOrderById(organizationId, orderId);
 
   if (CLOSED_ORDER_STATUSES.includes(order.status)) {
@@ -711,7 +716,9 @@ export async function cancelSalesOrder(organizationId: string, orderId: string, 
     // assignDriverToSalesOrder). Only the branch whose `updateMany` actually matched a row tells us
     // which prior state we truly claimed — not the pre-transaction snapshot.
     const deductedClaim = await tx.salesOrder.updateMany({
-      where: { id: orderId, organizationId, status: { in: CANCELLABLE_STOCK_REVERSAL_STATUSES } },
+      where: { id: orderId, organizationId, status: { in: options.beforePickupOnly
+        ? CANCELLABLE_STOCK_REVERSAL_STATUSES.filter((status) => status !== SalesOrderStatus.OUT_FOR_DELIVERY)
+        : CANCELLABLE_STOCK_REVERSAL_STATUSES } },
       data: { status: SalesOrderStatus.CANCELLED },
     });
 
@@ -2105,6 +2112,9 @@ export async function proposePartialFulfilment(
   if (existing?.state === "AWAITING_CUSTOMER") {
     throw ApiError.conflict("This order is already waiting for the customer to review a revised order");
   }
+  if (existing?.state === "CUSTOMER_ACCEPTED" || existing?.state === "ACCEPTED") {
+    throw ApiError.conflict("The customer already approved the revised order. Confirm it or reject the order if you can no longer supply it.");
+  }
 
   const { partialFulfilment, expiresAt } = buildPartialFulfilmentProposal(order, input);
 
@@ -2112,7 +2122,7 @@ export async function proposePartialFulfilment(
   // a concurrent confirm/reject/cancel that lands between the checks above and this write must
   // win, not be silently overwritten by a proposal on an order that is no longer open.
   const { count } = await prisma.salesOrder.updateMany({
-    where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES } },
+    where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES }, updatedAt: order.updatedAt },
     data: {
       deliveryAddress: toNullableJsonValue(withPartialFulfilment(order.deliveryAddress, partialFulfilment)),
       // The order is now waiting on a HUMAN, not on the shop, so the shop-SLA deadline the
@@ -2375,7 +2385,7 @@ export async function acceptPartialFulfilment(
   // Same atomic compare-and-swap every other transition in this file uses: a concurrent
   // confirm/reject/cancel that lands first must win rather than be overwritten by a late yes.
   const { count } = await prisma.salesOrder.updateMany({
-    where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES } },
+    where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES }, updatedAt: order.updatedAt },
     data: {
       deliveryAddress: toNullableJsonValue(withPartialFulfilment(order.deliveryAddress, acceptedProposal)),
       // The clock is the shop's again, so the order-confirmation sweep's normal SLA applies from

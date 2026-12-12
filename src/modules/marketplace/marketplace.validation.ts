@@ -100,6 +100,7 @@ export const createBridgedSalesOrderSchema = z.object({
   branchId: trimmedString,
   externalOrderId: trimmedString,
   externalOrderNumber: optionalTrimmedString,
+  handoffExpiresAt: z.string().datetime().optional(),
   customer: bridgedSalesOrderCustomerSchema,
   items: z.array(bridgedSalesOrderItemSchema).min(1),
   // Nullable: NearCart's Order.notes column is `String?` — a caller forwarding it verbatim would
@@ -172,6 +173,8 @@ export const shopOpenReminderBodySchema = z
 export const cancelBridgedSalesOrderBodySchema = z
   .object({
     reason: z.enum(["CUSTOMER", "SYNC_RETRY"]).optional(),
+    preventCreation: z.boolean().optional(),
+    onlyIfMissing: z.boolean().optional(),
   })
   .optional()
   .default({});

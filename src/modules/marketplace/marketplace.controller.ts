@@ -109,6 +109,8 @@ export async function getSalesOrderByExternalIdController(req: Request, res: Res
 export async function cancelBridgedSalesOrderController(req: Request, res: Response) {
   const data = await cancelBridgedSalesOrder(req.params.organizationId!, req.params.externalOrderId!, {
     reason: req.body?.reason,
+    preventCreation: req.body?.preventCreation,
+    onlyIfMissing: req.body?.onlyIfMissing,
   });
   return sendSuccess(res, 200, "Sales order cancelled successfully", data);
 }

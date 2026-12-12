@@ -32,6 +32,8 @@ import { notificationsRouter } from "../modules/notifications/notifications.rout
 import { shopStatusRouter } from "../modules/shop-status/shop-status.route";
 import { locationRouter } from "../modules/location/location.route";
 
+import { internalProductRequestsRouter, staffProductRequestsRouter } from "../modules/product-requests/product-requests.route";
+
 export const apiRouter = Router();
 
 apiRouter.get("/health", (_req, res) => {
@@ -63,6 +65,8 @@ apiRouter.use("/users", usersRouter);
 apiRouter.use("/translate-item", translationRouter);
 apiRouter.use("/uploads", uploadsRouter);
 apiRouter.use("/internal/marketplace", marketplaceRouter);
+apiRouter.use("/internal/product-requests", internalProductRequestsRouter);
+apiRouter.use("/product-requests", staffProductRequestsRouter);
 apiRouter.use("/driver-auth", driverAuthRouter);
 // Bug fix: driverVerificationRouter must mount BEFORE driverOrdersRouter. Both share the "/driver"
 // prefix and each does a path-less `router.use(<authMiddleware>)` — that runs unconditionally for

@@ -960,6 +960,7 @@ interface CreateBridgedSalesOrderInput {
   branchId: string;
   externalOrderId: string;
   externalOrderNumber?: string;
+  handoffExpiresAt?: string;
   customer: {
     name: string;
     phone: string;
@@ -1103,17 +1104,6 @@ export async function createBridgedSalesOrder(
   organizationId: string,
   input: CreateBridgedSalesOrderInput,
 ) {
-  await assertOrganizationExists(prisma, organizationId);
-  const branch = await assertBranchInOrg(prisma, organizationId, input.branchId);
-
-  // assertBranchInOrg only checks org membership + not-deleted (it's shared with
-  // purchases/stock-transfers/sales-orders, where staff may deliberately write against a
-  // temporarily-inactive branch). Every *read* endpoint in this file requires isActive, so the
-  // write path should too — otherwise a deactivated branch could still receive bridged orders.
-  if (!branch.isActive) {
-    throw ApiError.badRequest("This branch is not currently accepting orders");
-  }
-
   const existing = await prisma.salesOrder.findUnique({
     where: { externalOrderId: input.externalOrderId },
     include: { assignedDriver: { select: { fullName: true, phone: true, vehicleType: true } } },
@@ -1125,6 +1115,17 @@ export async function createBridgedSalesOrder(
     }
 
     return { ...summarizeSalesOrder(existing), created: false as const };
+  }
+
+  await assertOrganizationExists(prisma, organizationId);
+  const branch = await assertBranchInOrg(prisma, organizationId, input.branchId);
+
+  // assertBranchInOrg only checks org membership + not-deleted (it's shared with
+  // purchases/stock-transfers/sales-orders, where staff may deliberately write against a
+  // temporarily-inactive branch). Every *read* endpoint in this file requires isActive, so the
+  // write path should too — otherwise a deactivated branch could still receive bridged orders.
+  if (!branch.isActive) {
+    throw ApiError.badRequest("This branch is not currently accepting orders");
   }
 
   const customer = await findOrCreateBridgeCustomer(organizationId, input.customer);
@@ -1262,7 +1263,27 @@ export async function createBridgedSalesOrder(
   const notes = input.notes ?? null;
 
   try {
-    const created = await prisma.$transaction(async (tx) => {
+    const { order: created, wasCreated } = await prisma.$transaction(async (tx) => {
+      const replay = await tx.salesOrder.findUnique({
+        where: { externalOrderId: input.externalOrderId },
+        include: { assignedDriver: { select: { fullName: true, phone: true, vehicleType: true } } },
+      });
+      if (replay) {
+        if (replay.organizationId !== organizationId) {
+          throw ApiError.conflict("This externalOrderId has already been bridged to a different organization");
+        }
+        return { order: replay, wasCreated: false };
+      }
+
+      const cancellation = await tx.marketplaceOrderCancellation.findUnique({
+        where: { externalOrderId: input.externalOrderId },
+      });
+      if (cancellation) {
+        throw ApiError.conflict("This order was cancelled before it reached the shop");
+      }
+      if (input.handoffExpiresAt && Date.parse(input.handoffExpiresAt) <= Date.now()) {
+        throw new ApiError(422, "The checkout handoff has expired");
+      }
       const order = await tx.salesOrder.create({
         data: {
           organizationId,
@@ -1306,8 +1327,9 @@ export async function createBridgedSalesOrder(
         meta: { source: "marketplace-bridge", externalOrderId: input.externalOrderId },
       });
 
-      return order;
+      return { order, wasCreated: true };
     });
+    if (!wasCreated) return { ...summarizeSalesOrder(created), created: false as const };
 
     // New order placed -> notify every device belonging to a staff User with an active
     // membership on this org (fire-and-forget: a push failure must never fail order creation,
@@ -1458,38 +1480,77 @@ function notifyStaffOfCustomerCancel(order: { id: string; organizationId: string
 export async function cancelBridgedSalesOrder(
   organizationId: string,
   externalOrderId: string,
-  options: { reason?: BridgedCancelReason } = {},
+  options: { reason?: BridgedCancelReason; preventCreation?: boolean; onlyIfMissing?: boolean } = {},
 ) {
-  const order = await prisma.salesOrder.findUnique({
-    where: { externalOrderId },
-  });
+  const where = { externalOrderId };
+  let order = await prisma.salesOrder.findUnique({ where });
+  if (!order && options.preventCreation) {
+    await assertOrganizationExists(prisma, organizationId);
+    // Make the first statement a write so a concurrent bridge create and this
+    // cancellation are ordered by SQLite before we decide whether an order exists.
+    const result = await prisma.$transaction(async (tx) => {
+      const cancellation = await tx.marketplaceOrderCancellation.upsert({
+        where,
+        create: { externalOrderId, organizationId },
+        update: { externalOrderId },
+      });
+      const current = await tx.salesOrder.findUnique({ where });
+      if (cancellation.organizationId !== organizationId ||
+          (current && current.organizationId !== organizationId)) {
+        throw ApiError.notFound("No sales order found for this externalOrderId in this organization");
+      }
+      return { current, cancellation };
+    });
+
+    if (!result.current) {
+      return {
+        salesOrderId: null,
+        orderNumber: null,
+        status: SalesOrderStatus.CANCELLED,
+        cancelledAt: result.cancellation.createdAt.toISOString(),
+      };
+    }
+    order = result.current;
+  }
 
   if (!order || order.organizationId !== organizationId) {
     throw ApiError.notFound("No sales order found for this externalOrderId in this organization");
   }
+  if (options.preventCreation && order.status === SalesOrderStatus.CANCELLED) {
+    return {
+      salesOrderId: order.id,
+      orderNumber: order.orderNumber,
+      status: order.status,
+      cancelledAt: order.updatedAt.toISOString(),
+    };
+  }
+  if (options.onlyIfMissing) {
+    throw cancelConflict("This order has already reached the shop", order);
+  }
 
+  const existingOrder = order;
   let cancelled;
 
   if ((options.reason ?? "CUSTOMER") === "CUSTOMER") {
-    if (!CUSTOMER_CANCELLABLE_STATUSES.includes(order.status)) {
-      throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${order.status}`, order);
+    if (!CUSTOMER_CANCELLABLE_STATUSES.includes(existingOrder.status)) {
+      throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${existingOrder.status}`, existingOrder);
     }
 
     cancelled = await prisma.$transaction(async (tx) => {
       // Atomic compare-and-swap: a shop confirm landing between the read above and this write
       // makes this match nothing instead of cancelling the confirmed order.
       const claim = await tx.salesOrder.updateMany({
-        where: { id: order.id, organizationId, status: { in: CUSTOMER_CANCELLABLE_STATUSES } },
+        where: { id: existingOrder.id, organizationId, status: { in: CUSTOMER_CANCELLABLE_STATUSES } },
         data: { status: SalesOrderStatus.CANCELLED },
       });
 
       if (claim.count === 0) {
-        const current = await tx.salesOrder.findUniqueOrThrow({ where: { id: order.id } });
+        const current = await tx.salesOrder.findUniqueOrThrow({ where: { id: existingOrder.id } });
         throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${current.status}`, current);
       }
 
-      await clearOpenPartialFulfilment(tx, order.id);
-      const updated = await tx.salesOrder.findUniqueOrThrow({ where: { id: order.id } });
+      await clearOpenPartialFulfilment(tx, existingOrder.id);
+      const updated = await tx.salesOrder.findUniqueOrThrow({ where: { id: existingOrder.id } });
 
       // Nothing to reverse: stock only moves at confirm. Same audit shape as cancelSalesOrder's
       // bridge branch.
@@ -1498,8 +1559,8 @@ export async function cancelBridgedSalesOrder(
         actorUserId: null,
         action: AuditAction.ORDER_CANCEL_BRIDGE,
         entityType: "SalesOrder",
-        entityId: order.id,
-        before: order,
+        entityId: existingOrder.id,
+        before: existingOrder,
         after: updated,
         meta: { source: "marketplace_bridge", note: "Cancelled via NearCart customer app" },
       });
@@ -1510,7 +1571,7 @@ export async function cancelBridgedSalesOrder(
     notifyStaffOfCustomerCancel(cancelled);
   } else {
     try {
-      cancelled = await cancelSalesOrder(order.organizationId, order.id, null);
+      cancelled = await cancelSalesOrder(order.organizationId, order.id, null, { beforePickupOnly: true });
     } catch (error) {
       // cancelSalesOrder throws ApiError.badRequest (400) for its two "already closed" /
       // "delivered or returned" guards — appropriate for a staff UI, but this bridge endpoint's

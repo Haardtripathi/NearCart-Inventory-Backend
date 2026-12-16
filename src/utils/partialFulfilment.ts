@@ -104,6 +104,8 @@ export interface PartialFulfilmentInfo {
    * re-derived bill (we then fall back to `proposedAmountPayable`).
    */
   customerPayment?: PartialFulfilmentRevisedPayment | null;
+  /** What was left on the shop's clock when it sent the proposal; paused until the customer answers. */
+  shopTimeLeftMs?: number;
 }
 
 /**
@@ -286,6 +288,7 @@ export function parsePartialFulfilment(deliveryAddress: unknown): PartialFulfilm
     proposedTotal: toAmount(record.proposedTotal) ?? 0,
     proposedAmountPayable: toAmount(record.proposedAmountPayable),
     customerPayment: parseRevisedPayment(record.customerPayment),
+    ...(toAmount(record.shopTimeLeftMs) != null ? { shopTimeLeftMs: toAmount(record.shopTimeLeftMs)! } : {}),
   };
 }
 

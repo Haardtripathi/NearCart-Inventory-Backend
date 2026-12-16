@@ -32,7 +32,7 @@ import {
   type PartialFulfilmentReducedItem,
   type PartialFulfilmentRemovedItem,
 } from "../../utils/partialFulfilment";
-import { acceptedPhotoTotal, hasOpenPhotoItems, parsePhotoItems } from "../../utils/photoItems";
+import { acceptedPhotoTotal, hasOpenPhotoItems, parsePhotoItems, resumedShopDeadline } from "../../utils/photoItems";
 import { createAuditLog } from "../audit/audit.service";
 import { applyStockMovement, runStockTransaction } from "../inventory/inventory.service";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
@@ -2023,7 +2023,8 @@ function buildPartialFulfilmentProposal(
   const lines = order.items.map((item) => recomputeLine(item, requestedById.get(item.id) ?? toDecimal(item.quantity)));
   const keptLines = lines.filter((line) => line.toQuantity.greaterThan(0));
 
-  if (keptLines.length === 0) {
+  // Photo items the customer already accepted still make an order on their own.
+  if (keptLines.length === 0 && acceptedPhotoTotal(order.photoItems) === 0) {
     throw ApiError.badRequest(
       "You cannot supply any of this order — reject the order instead of proposing a partial fulfilment",
     );
@@ -2130,6 +2131,9 @@ export async function proposePartialFulfilment(
   }
 
   const { partialFulfilment, expiresAt } = buildPartialFulfilmentProposal(order, input);
+  if (order.confirmationDeadlineAt) {
+    partialFulfilment.shopTimeLeftMs = Math.max(0, order.confirmationDeadlineAt.getTime() - Date.now());
+  }
 
   // Atomic compare-and-swap on status, the same guard every other transition in this file uses:
   // a concurrent confirm/reject/cancel that lands between the checks above and this write must
@@ -2403,7 +2407,10 @@ export async function acceptPartialFulfilment(
       deliveryAddress: toNullableJsonValue(withPartialFulfilment(order.deliveryAddress, acceptedProposal)),
       // The clock is the shop's again, so the order-confirmation sweep's normal SLA applies from
       // here rather than the proposal's own (now spent) customer window.
-      confirmationDeadlineAt: new Date(Date.now() + PARTIAL_SHOP_CONFIRM_WINDOW_MS),
+      confirmationDeadlineAt:
+        proposal.shopTimeLeftMs != null
+          ? resumedShopDeadline(proposal.shopTimeLeftMs)
+          : new Date(Date.now() + PARTIAL_SHOP_CONFIRM_WINDOW_MS),
     },
   });
 

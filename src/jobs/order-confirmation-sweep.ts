@@ -213,7 +213,8 @@ export async function sendConfirmationDeadlineWarnings(nowMs: number = Date.now(
     }
 
     // The customer is deciding on the shop's prices: nothing for the shop to do.
-    if (parsePhotoItems(order.photoItems)?.state === "AWAITING_CUSTOMER") {
+    const photoState = parsePhotoItems(order.photoItems)?.state;
+    if (photoState === "AWAITING_CUSTOMER") {
       continue;
     }
 
@@ -228,8 +229,8 @@ export async function sendConfirmationDeadlineWarnings(nowMs: number = Date.now(
       await sendPushToOrgStaff(
         order.organizationId,
         {
-          title: "Confirm this order now",
-          body: `Order #${order.orderNumber} will be cancelled automatically in about ${minutesLeft} minute${minutesLeft === 1 ? "" : "s"} unless you confirm it.`,
+          title: photoState === "AWAITING_SHOP" ? "Send your prices now" : "Confirm this order now",
+          body: `Order #${order.orderNumber} will be cancelled automatically in about ${minutesLeft} minute${minutesLeft === 1 ? "" : "s"} unless you ${photoState === "AWAITING_SHOP" ? "price the photo items" : "confirm it"}.`,
           data: { salesOrderId: order.id, type: "confirmation_deadline" },
           channelId: "order_alert",
         },

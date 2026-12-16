@@ -2,7 +2,6 @@ import type { ErrorRequestHandler } from "express";
 import { Prisma } from "@prisma/client";
 import { ZodError } from "zod";
 
-import { env } from "../config/env";
 import { ApiError } from "../utils/ApiError";
 import {
   isForeignKeyConstraintError,
@@ -16,7 +15,7 @@ import {
  * libSQL/Turso driver adapter it instead carries a `driverAdapterError` blob with the raw SQL
  * error text (table/column names, full constraint message) — verified live. That's fine to log
  * server-side but should never go to the client regardless of environment (unlike the generic
- * 500 branch below, which already gates its raw message behind NODE_ENV=development). Keep only
+ * 500 branch below, which never sends its raw message). Keep only
  * the one genuinely useful, safe field (`modelName`) for callers to act on.
  */
 function sanitizeConstraintMeta(meta: unknown): unknown {
@@ -91,6 +90,7 @@ export const errorMiddleware: ErrorRequestHandler = (error, _req, res, _next) =>
   return res.status(500).json({
     success: false,
     message: "Internal server error",
-    errors: env.NODE_ENV === "development" ? [error instanceof Error ? error.message : String(error)] : [],
+    // Never the raw message, whatever NODE_ENV says: the live server runs as `development`.
+    errors: [],
   });
 };

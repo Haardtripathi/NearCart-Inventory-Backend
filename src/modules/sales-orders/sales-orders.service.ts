@@ -695,7 +695,9 @@ export async function cancelSalesOrder(
   organizationId: string,
   orderId: string,
   actorUserId: string | null,
-  options: { beforePickupOnly?: boolean } = {},
+  // `unassignedPackedBefore`: the customer's "no driver came" cancel — only a READY order packed
+  // by that time and still without a driver may be claimed, decided by the same atomic write.
+  options: { beforePickupOnly?: boolean; unassignedPackedBefore?: Date } = {},
 ) {
   const order = await getSalesOrderById(organizationId, orderId);
 
@@ -725,13 +727,25 @@ export async function cancelSalesOrder(
     // assignDriverToSalesOrder). Only the branch whose `updateMany` actually matched a row tells us
     // which prior state we truly claimed — not the pre-transaction snapshot.
     const deductedClaim = await tx.salesOrder.updateMany({
-      where: { id: orderId, organizationId, status: { in: options.beforePickupOnly
-        ? CANCELLABLE_STOCK_REVERSAL_STATUSES.filter((status) => status !== SalesOrderStatus.OUT_FOR_DELIVERY)
-        : CANCELLABLE_STOCK_REVERSAL_STATUSES } },
+      where: options.unassignedPackedBefore
+        ? {
+            id: orderId,
+            organizationId,
+            status: SalesOrderStatus.READY,
+            assignedDriverId: null,
+            readyAt: { lte: options.unassignedPackedBefore },
+          }
+        : { id: orderId, organizationId, status: { in: options.beforePickupOnly
+            ? CANCELLABLE_STOCK_REVERSAL_STATUSES.filter((status) => status !== SalesOrderStatus.OUT_FOR_DELIVERY)
+            : CANCELLABLE_STOCK_REVERSAL_STATUSES } },
       data: { status: SalesOrderStatus.CANCELLED },
     });
 
     const stockWasDeducted = deductedClaim.count > 0;
+
+    if (!stockWasDeducted && options.unassignedPackedBefore) {
+      throw ApiError.conflict("Order can no longer be cancelled — a driver is being arranged for it");
+    }
 
     if (!stockWasDeducted) {
       const undeductedClaim = await tx.salesOrder.updateMany({

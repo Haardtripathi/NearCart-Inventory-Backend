@@ -1,3 +1,4 @@
+import { parseOrderPayment } from "../../utils/orderPayment";
 import { parsePhotoItems, type PhotoItems } from "../../utils/photoItems";
 import { answerPhotoItems } from "../sales-orders/photo-items.service";
 import {
@@ -1436,6 +1437,7 @@ export async function getSalesOrderByExternalId(externalOrderId: string) {
   return {
     ...summarizeSalesOrder(order),
     driverAcceptedAt: acceptance.get(order.id)?.toISOString() ?? null,
+    noDriverCancelAt: noDriverCancelAt(order)?.toISOString() ?? null,
   };
 }
 
@@ -1449,6 +1451,24 @@ export async function getSalesOrderByExternalId(externalOrderId: string) {
 export type BridgedCancelReason = "CUSTOMER" | "SYNC_RETRY";
 
 const CUSTOMER_CANCELLABLE_STATUSES: SalesOrderStatus[] = [SalesOrderStatus.DRAFT, SalesOrderStatus.PENDING];
+
+/** How long a packed order may wait without a driver before the customer may cancel it for free. */
+const NO_DRIVER_CANCEL_AFTER_MS = (Number(process.env.CUSTOMER_NO_DRIVER_CANCEL_MINUTES) || 30) * 60_000;
+
+/**
+ * When the customer may cancel this order because no driver has come for it: packed, waiting for a
+ * driver, and nobody assigned. Null = not that kind of order (or not right now).
+ */
+function noDriverCancelAt(order: {
+  status: SalesOrderStatus;
+  readyAt: Date | null;
+  assignedDriverId: string | null;
+  deliveryAddress: unknown;
+}): Date | null {
+  if (order.status !== SalesOrderStatus.READY || order.assignedDriverId || !order.readyAt) return null;
+  if (parseOrderPayment(order.deliveryAddress)?.method === "PAY_ON_PICKUP") return null;
+  return new Date(order.readyAt.getTime() + NO_DRIVER_CANCEL_AFTER_MS);
+}
 
 function cancelConflict(message: string, order: { id: string; orderNumber: string; status: SalesOrderStatus }) {
   // `errors` carries the real current status so NearCart can show the customer what actually
@@ -1475,9 +1495,14 @@ function cancelConflict(message: string, order: { id: string; orderNumber: strin
  * (same branch-aware audience as the new-order alert) and records it in the alerts history so the
  * Partner apps can list it and open the order. Fire-and-forget: the cancel has already committed.
  */
-function notifyStaffOfCustomerCancel(order: { id: string; organizationId: string; branchId: string; orderNumber: string }) {
+function notifyStaffOfCustomerCancel(
+  order: { id: string; organizationId: string; branchId: string; orderNumber: string },
+  noDriver = false,
+) {
   const title = "Order cancelled by customer";
-  const body = `Order #${order.orderNumber} was cancelled by the customer — don't pack it.`;
+  const body = noDriver
+    ? `No driver came for order #${order.orderNumber}, so the customer cancelled it. Put the items back on the shelf — stock is already restored.`
+    : `Order #${order.orderNumber} was cancelled by the customer — don't pack it.`;
   const data = { salesOrderId: order.id };
 
   void sendPushToOrgStaff(
@@ -1554,7 +1579,24 @@ export async function cancelBridgedSalesOrder(
   const existingOrder = order;
   let cancelled;
 
-  if ((options.reason ?? "CUSTOMER") === "CUSTOMER") {
+  const noDriverAt = noDriverCancelAt(existingOrder);
+
+  if ((options.reason ?? "CUSTOMER") === "CUSTOMER" && noDriverAt && noDriverAt.getTime() <= Date.now()) {
+    try {
+      cancelled = await cancelSalesOrder(order.organizationId, order.id, null, {
+        unassignedPackedBefore: new Date(Date.now() - NO_DRIVER_CANCEL_AFTER_MS),
+      });
+    } catch (error) {
+      if (error instanceof ApiError && (error.statusCode === 400 || error.statusCode === 409)) {
+        const current = await prisma.salesOrder.findUnique({ where: { id: order.id } });
+        throw cancelConflict(error.message, current ?? order);
+      }
+
+      throw error;
+    }
+
+    notifyStaffOfCustomerCancel(cancelled, true);
+  } else if ((options.reason ?? "CUSTOMER") === "CUSTOMER") {
     if (!CUSTOMER_CANCELLABLE_STATUSES.includes(existingOrder.status)) {
       throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${existingOrder.status}`, existingOrder);
     }

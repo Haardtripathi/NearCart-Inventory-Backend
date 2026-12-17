@@ -23,7 +23,8 @@ export async function setupVerifiedDriver(
   opts: { latitude: number; longitude: number; available?: boolean },
 ): Promise<TestDriver> {
   const suffix = uniqueSuffix();
-  const phone = `+1555${suffix}`;
+  // A real-looking Indian mobile: registration refuses anything else.
+  const phone = `+919${String(suffix).replace(/\D/g, "").slice(-9).padStart(9, "0")}`;
   const password = "DriverPass123!";
 
   const registerResponse = await request(app).post("/api/driver-auth/register").send({

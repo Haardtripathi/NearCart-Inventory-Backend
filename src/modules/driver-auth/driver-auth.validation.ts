@@ -1,10 +1,13 @@
 import { z } from "zod";
 
+import { INDIAN_MOBILE_MESSAGE, toAccountPhone } from "../../utils/phone";
 import { deviceTokenSchema, optionalEmailSchema, trimmedString } from "../../utils/validation";
 
 export const registerDriverSchema = z.object({
   fullName: trimmedString,
-  phone: trimmedString,
+  phone: trimmedString
+    .refine((value) => toAccountPhone(value) !== null, INDIAN_MOBILE_MESSAGE)
+    .transform((value) => toAccountPhone(value) as string),
   email: optionalEmailSchema,
   password: z.string().min(8),
   vehicleType: trimmedString,

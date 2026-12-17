@@ -12,6 +12,7 @@ import {
 } from "../../utils/driverRefreshToken";
 import { renderOtpEmail, sendMail } from "../../utils/mailer";
 import { issueOtp, verifyOtp } from "../../utils/otp";
+import { accountPhoneVariants, toAccountPhone } from "../../utils/phone";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { removeDeviceToken } from "../../services/device-tokens.service";
 import { createAuditLog } from "../audit/audit.service";
@@ -61,10 +62,6 @@ function normalizeEmail(email?: string) {
   return email ? email.trim().toLowerCase() : undefined;
 }
 
-function normalizePhone(phone: string) {
-  return phone.trim();
-}
-
 function serializeDriver(driver: {
   id: string;
   fullName: string;
@@ -96,11 +93,11 @@ function serializeDriver(driver: {
 }
 
 export async function registerDriver(input: RegisterDriverInput) {
-  const phone = normalizePhone(input.phone);
+  const phone = toAccountPhone(input.phone) ?? input.phone.trim();
   const email = normalizeEmail(input.email);
 
-  const existingByPhone = await prisma.driver.findUnique({
-    where: { phone },
+  const existingByPhone = await prisma.driver.findFirst({
+    where: { phone: { in: accountPhoneVariants(phone) } },
     select: { id: true },
   });
 
@@ -181,11 +178,10 @@ export async function registerDriver(input: RegisterDriverInput) {
 }
 
 export async function loginDriver(input: LoginDriverInput) {
-  const phone = input.phone ? normalizePhone(input.phone) : undefined;
   const email = normalizeEmail(input.email);
 
   const driver = await prisma.driver.findFirst({
-    where: phone ? { phone } : { email },
+    where: input.phone ? { phone: { in: accountPhoneVariants(input.phone) } } : { email },
   });
 
   if (!driver) {

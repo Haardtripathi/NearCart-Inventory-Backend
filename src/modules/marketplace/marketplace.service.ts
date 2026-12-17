@@ -206,6 +206,9 @@ async function hydrateMarketplaceProducts(
     product: productWhere,
     deletedAt: null,
     isActive: true,
+    // No price yet (e.g. just imported from the master catalog): never sold for ₹0. Prices are
+    // served in whole rupees, so anything under 50 paise is ₹0 too. Same rule in the catalog query.
+    sellingPrice: { gte: 0.5 },
   };
 
   const [products, productTranslations, variants, variantTranslations, balances] = await Promise.all([
@@ -1239,6 +1242,10 @@ export async function createBridgedSalesOrder(
 
     if (quantity.lessThanOrEqualTo(0)) {
       throw ApiError.badRequest("Sales quantities must be positive");
+    }
+
+    if (unitPrice.lessThanOrEqualTo(0)) {
+      throw ApiError.badRequest(`${variant.product.name} has no price yet`);
     }
 
     const suppliedUnitPrice = toDecimal(item.unitPrice);

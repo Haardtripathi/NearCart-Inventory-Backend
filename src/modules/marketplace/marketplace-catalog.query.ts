@@ -165,7 +165,7 @@ function buildFrom(organizationId: string, branchId: string, translationJoins: S
     SELECT v."id" AS "variantId", v."productId", v."sellingPrice", v."reorderLevel", v."minStockLevel",
            ROW_NUMBER() OVER (PARTITION BY v."productId" ORDER BY v."isDefault" DESC, v."createdAt" ASC) AS rn
     FROM "ProductVariant" v
-    WHERE v."organizationId" = ? AND v."deletedAt" IS NULL AND v."isActive" = 1
+    WHERE v."organizationId" = ? AND v."deletedAt" IS NULL AND v."isActive" = 1 AND v."sellingPrice" >= 0.5
   ) dv ON dv."productId" = p."id" AND dv.rn = 1
   LEFT JOIN "InventoryBalance" ib ON ib."variantId" = dv."variantId" AND ib."branchId" = ?
   ${translationJoins.text}`,

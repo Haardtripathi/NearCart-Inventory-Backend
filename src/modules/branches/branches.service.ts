@@ -1,3 +1,5 @@
+import { SalesOrderStatus } from "@prisma/client";
+
 import { prisma } from "../../config/prisma";
 import { ApiError } from "../../utils/ApiError";
 import { generateUniqueBranchCode } from "../../utils/branchCode";
@@ -235,6 +237,29 @@ export async function updateBranch(
 
 export async function deleteBranch(organizationId: string, branchId: string) {
   await getBranchRecordById(organizationId, branchId);
+
+  // Every order action needs the branch, so deleting it would leave these orders impossible to
+  // finish or cancel, with the customer still waiting.
+  const openOrders = await prisma.salesOrder.count({
+    where: {
+      organizationId,
+      branchId,
+      status: {
+        in: [
+          SalesOrderStatus.PENDING,
+          SalesOrderStatus.CONFIRMED,
+          SalesOrderStatus.READY,
+          SalesOrderStatus.OUT_FOR_DELIVERY,
+        ],
+      },
+    },
+  });
+
+  if (openOrders > 0) {
+    throw ApiError.conflict(
+      `This branch still has ${openOrders} open ${openOrders === 1 ? "order" : "orders"}. Finish or cancel ${openOrders === 1 ? "it" : "them"} first.`,
+    );
+  }
 
   return prisma.branch.update({
     where: { id: branchId },

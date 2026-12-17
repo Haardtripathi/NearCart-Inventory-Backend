@@ -217,7 +217,7 @@ async function buildAuthenticatedSession(
         : user.memberships.find((item) => item.isDefault) ?? user.memberships[0]) ?? null;
 
     if (!membership) {
-      throw ApiError.forbidden("No active organization membership found for this user");
+      throw ApiError.forbidden("Your access to this shop has been turned off. Please ask the shop owner.");
     }
 
     activeOrganizationId = membership.organizationId;

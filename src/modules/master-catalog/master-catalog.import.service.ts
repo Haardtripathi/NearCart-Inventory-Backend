@@ -662,6 +662,15 @@ export async function importMasterCatalogItem(
     const brandId = await resolveBrandId(tx, organizationId, masterItem.defaultBrandName);
     const taxRateId = await resolveTaxRateId(tx, organizationId, masterItem.defaultTaxCode);
     const productName = input.namingOverrides?.canonicalName?.trim() || masterItem.canonicalName;
+    // A name the shop typed itself must show in every language: the catalog's translations are what
+    // people actually see, so copying them unchanged would hide the shop's own name.
+    const namedItem =
+      productName === masterItem.canonicalName
+        ? masterItem
+        : {
+            ...masterItem,
+            translations: masterItem.translations.map((translation) => ({ ...translation, name: productName })),
+          };
     const slug = await generateUniqueProductSlug(tx, organizationId, productName);
     const productType =
       masterItem.variantTemplates.length > 0 || masterItem.hasVariants ? ProductType.VARIABLE : masterItem.productType;
@@ -699,13 +708,13 @@ export async function importMasterCatalogItem(
       },
     });
 
-    await createProductTranslations(tx, createdProduct.id, masterItem);
+    await createProductTranslations(tx, createdProduct.id, namedItem);
     await createImportedVariants(
       tx,
       organizationId,
       createdProduct.id,
       productName,
-      masterItem,
+      namedItem,
       primaryUnit?.id ?? null,
       input.pricingOverrides,
       input.defaultVariantTemplateId,

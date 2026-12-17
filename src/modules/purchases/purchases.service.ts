@@ -57,6 +57,15 @@ async function preparePurchaseItems(organizationId: string, items: PurchaseItemI
     }
 
     const lineBase = quantity.mul(unitCost);
+
+    if (taxRate.isNegative() || taxRate.greaterThan(100)) {
+      throw ApiError.badRequest("Tax rate must be between 0 and 100");
+    }
+
+    if (discountAmount.isNegative() || discountAmount.greaterThan(lineBase)) {
+      throw ApiError.badRequest("Discount cannot be more than the price of the item");
+    }
+
     const taxAmount = lineBase.mul(taxRate).div(100);
     const lineTotal = lineBase.minus(discountAmount).plus(taxAmount);
 

@@ -350,7 +350,7 @@ export async function login(input: LoginInput, meta: RequestMeta, localeContext?
   // completeCredentialFlow — so in practice this only blocks self-registered org owners
   // (registerOrganizationOwner) who haven't completed OTP verification yet.
   if (!user.emailVerified && user.platformRole !== UserRole.SUPER_ADMIN) {
-    throw ApiError.forbidden("Please verify your email before logging in. Request a new code via /auth/send-otp.");
+    throw ApiError.forbidden("Please verify your email before logging in.");
   }
 
   await prisma.user.update({
@@ -485,7 +485,14 @@ export async function registerOrganizationOwner(
   // required; the client completes login (via POST /auth/login) only after /auth/verify-otp
   // succeeds — see LoginPage.tsx / LoginScreen.tsx's existing unverified-login OTP panel, which
   // this now feeds into directly instead of duplicating.
-  await sendEmailVerificationOtp({ email });
+  //
+  // The account is already saved, so a mail or Redis hiccup must not report the sign-up as failed
+  // (trying again only said the email was taken). The verify screen can send another code.
+  try {
+    await sendEmailVerificationOtp({ email });
+  } catch (error) {
+    console.error("[auth] Could not send the first verification code after sign-up", error);
+  }
 
   return {
     requiresEmailVerification: true as const,

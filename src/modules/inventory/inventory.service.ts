@@ -21,6 +21,8 @@ import { recordNotificationLog } from "../notifications/notifications.service";
 import { sendPushToOrgStaff } from "../../services/push-notification.service";
 
 interface ApplyStockMovementInput {
+  /** Putting back what was taken while the product was still tracked. */
+  allowUntracked?: boolean;
   organizationId: string;
   branchId: string;
   variantId: string;
@@ -176,7 +178,7 @@ export async function applyStockMovement(db: DbClient, input: ApplyStockMovement
   await assertBranchInOrg(db, input.organizationId, input.branchId);
   const variant = await assertVariantInOrg(db, input.organizationId, input.variantId);
 
-  if (!variant.product.trackInventory) {
+  if (!variant.product.trackInventory && !input.allowUntracked) {
     throw ApiError.badRequest("Inventory tracking is disabled for this product");
   }
 
@@ -214,7 +216,11 @@ export async function applyStockMovement(db: DbClient, input: ApplyStockMovement
     }
 
     if ((afterOnHand.isNegative() || availableAfter.isNegative()) && !variant.product.allowNegativeStock) {
-      throw ApiError.badRequest("Insufficient stock available for this movement");
+      const available = getAvailableStock(beforeOnHand, beforeReserved);
+      const name = variant.product.productType === "VARIABLE" ? `${variant.product.name} (${variant.name})` : variant.product.name;
+      throw ApiError.badRequest(
+        `Not enough stock of ${name}: ${available.isNegative() ? 0 : available.toString()} available, ${quantityDelta.plus(reservedDelta.negated()).abs().toString()} needed`,
+      );
     }
 
     if (!balance) {

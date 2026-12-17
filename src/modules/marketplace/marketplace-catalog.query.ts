@@ -54,11 +54,13 @@ interface SqlFragment {
 // Available units the customer can actually buy, matching resolveVariantStockSummary's
 // `Math.max(0, Math.floor(onHand - reserved))`. CAST(... AS INTEGER) truncates toward zero, which
 // is floor for the non-negative values that survive the MAX(0, ...).
-const AVAILABLE_QTY_SQL = `MAX(0, CAST(COALESCE(ib."onHand", 0) - COALESCE(ib."reserved", 0) AS INTEGER))`;
+// A product whose stock the shop chose not to track is always available.
+export const UNTRACKED_AVAILABLE_QTY = 99;
+const AVAILABLE_QTY_SQL = `(CASE WHEN p."trackInventory" = 0 THEN ${UNTRACKED_AVAILABLE_QTY} ELSE MAX(0, CAST(COALESCE(ib."onHand", 0) - COALESCE(ib."reserved", 0) AS INTEGER)) END)`;
 
 // Mirrors isLowStock(onHand, reorderLevel, minStockLevel): onHand <= max(reorderLevel,
 // minStockLevel), with the same 0 floor decimalMax applies to nulls.
-const LOW_STOCK_SQL = `COALESCE(ib."onHand", 0) <= MAX(COALESCE(dv."reorderLevel", 0), COALESCE(dv."minStockLevel", 0), 0)`;
+const LOW_STOCK_SQL = `p."trackInventory" = 1 AND COALESCE(ib."onHand", 0) <= MAX(COALESCE(dv."reorderLevel", 0), COALESCE(dv."minStockLevel", 0), 0)`;
 
 // "IN_STOCK" < "LOW_STOCK" < "OUT_OF_STOCK" — the string ordering the JS comparator relied on,
 // expressed as a rank so the database can sort on it.

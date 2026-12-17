@@ -180,7 +180,23 @@ async function deductStockForSalesOrder(
   tx: DbClient,
   params: { organizationId: string; order: StockDeductibleOrder; actorUserId: string | null },
 ) {
+  // No stock to move for a product that is untracked or was deleted after the customer ordered it.
+  // Letting either fail here left the shop with an order it could never confirm.
+  const counted = new Set(
+    (
+      await tx.productVariant.findMany({
+        where: {
+          id: { in: params.order.items.map((item) => item.variantId) },
+          deletedAt: null,
+          product: { deletedAt: null, trackInventory: true },
+        },
+        select: { id: true },
+      })
+    ).map((variant) => variant.id),
+  );
+
   for (const item of params.order.items) {
+    if (!counted.has(item.variantId)) continue;
     await applyStockMovement(tx, {
       organizationId: params.organizationId,
       branchId: params.order.branchId,
@@ -773,16 +789,35 @@ export async function cancelSalesOrder(
     });
 
     if (stockWasDeducted) {
-      for (const item of updated.items) {
+      // Put back exactly what the ledger says this order took: nothing for a product that was not
+      // tracked at confirm time. A product deleted since then has no stock left to restore (and
+      // used to make the order impossible to cancel).
+      const taken = new Map<string, Prisma.Decimal>();
+      const movements = await tx.inventoryLedger.findMany({
+        where: {
+          organizationId,
+          referenceType: ReferenceType.SALES_ORDER,
+          referenceId: order.id,
+          variant: { deletedAt: null, product: { deletedAt: null } },
+        },
+        select: { variantId: true, quantityDelta: true },
+      });
+      for (const movement of movements) {
+        taken.set(movement.variantId, toDecimal(taken.get(movement.variantId)).minus(movement.quantityDelta));
+      }
+
+      for (const [variantId, quantity] of taken) {
+        if (quantity.lessThanOrEqualTo(0)) continue;
         await applyStockMovement(tx, {
           organizationId,
           branchId: updated.branchId,
-          variantId: item.variantId,
+          variantId,
           movementType: StockMovementType.SALE_CANCEL,
           referenceType: ReferenceType.SALES_ORDER,
           referenceId: order.id,
-          quantityDelta: item.quantity,
-          unitCost: item.variant.costPrice,
+          quantityDelta: quantity,
+          allowUntracked: true,
+          unitCost: updated.items.find((item) => item.variantId === variantId)?.variant.costPrice,
           note: "Sales order cancelled",
           createdById: actorUserId ?? undefined,
         });

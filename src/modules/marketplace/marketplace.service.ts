@@ -46,7 +46,7 @@ import { recordNotificationLog } from "../notifications/notifications.service";
 import { sendPushToOrgStaff, sendPushToTokens } from "../../services/push-notification.service";
 import { MANAGER_ROLES } from "../../constants/roles";
 import { hasBranchAccess } from "../../utils/branchAccess";
-import { selectCatalogCandidates, type CatalogSort } from "./marketplace-catalog.query";
+import { UNTRACKED_AVAILABLE_QTY, selectCatalogCandidates, type CatalogSort } from "./marketplace-catalog.query";
 import {
   ensureCatalogMetadataCoverage,
   getOrgCatalogMetadata,
@@ -159,6 +159,7 @@ interface MarketplaceVariantRecord {
   isDefault: boolean;
   unitId: string | null;
   translations: Array<{ language: LanguageCode; name: string }>;
+  trackInventory: boolean;
   balances: Array<{ onHand: Prisma.Decimal; reserved: Prisma.Decimal }>;
 }
 
@@ -217,6 +218,7 @@ async function hydrateMarketplaceProducts(
         description: true,
         imageUrl: true,
         hasVariants: true,
+        trackInventory: true,
         categoryId: true,
         brandId: true,
         primaryUnitId: true,
@@ -304,6 +306,7 @@ async function hydrateMarketplaceProducts(
     }
   }
 
+  const trackedProductIds = new Set(products.filter((product) => product.trackInventory).map((product) => product.id));
   const variantsByProductId = new Map<string, MarketplaceVariantRecord[]>();
 
   for (const variant of variants) {
@@ -315,6 +318,7 @@ async function hydrateMarketplaceProducts(
       imageUrl: variant.imageUrl,
       sellingPrice: variant.sellingPrice,
       mrp: variant.mrp,
+      trackInventory: trackedProductIds.has(variant.productId),
       reorderLevel: variant.reorderLevel,
       minStockLevel: variant.minStockLevel,
       isDefault: variant.isDefault,
@@ -421,6 +425,11 @@ function getDefaultVariant(product: MarketplaceProductRecord) {
 function resolveVariantStockSummary(
   variant: NonNullable<MarketplaceProductRecord["variants"][number]>,
 ) {
+  // "Track stock" switched off means the shop keeps no count, not that it has none.
+  if (!variant.trackInventory) {
+    return { availableQty: UNTRACKED_AVAILABLE_QTY, stockStatus: "IN_STOCK", isAvailable: true };
+  }
+
   const balance = variant.balances[0] ?? null;
   const onHand = balance?.onHand ?? 0;
   const reserved = balance?.reserved ?? 0;

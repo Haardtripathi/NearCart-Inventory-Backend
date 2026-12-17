@@ -722,9 +722,10 @@ export async function cancelSalesOrder(
   organizationId: string,
   orderId: string,
   actorUserId: string | null,
-  // `unassignedPackedBefore`: the customer's "no driver came" cancel — only a READY order packed
-  // by that time and still without a driver may be claimed, decided by the same atomic write.
-  options: { beforePickupOnly?: boolean; unassignedPackedBefore?: Date } = {},
+  // `waitingSince`: the customer gave up waiting — only an order packed by that time and still
+  // without a driver, or confirmed by then and still not packed, may be claimed, decided by the
+  // same atomic write.
+  options: { beforePickupOnly?: boolean; waitingSince?: Date } = {},
 ) {
   const order = await getSalesOrderById(organizationId, orderId);
 
@@ -754,13 +755,14 @@ export async function cancelSalesOrder(
     // assignDriverToSalesOrder). Only the branch whose `updateMany` actually matched a row tells us
     // which prior state we truly claimed — not the pre-transaction snapshot.
     const deductedClaim = await tx.salesOrder.updateMany({
-      where: options.unassignedPackedBefore
+      where: options.waitingSince
         ? {
             id: orderId,
             organizationId,
-            status: SalesOrderStatus.READY,
-            assignedDriverId: null,
-            readyAt: { lte: options.unassignedPackedBefore },
+            OR: [
+              { status: SalesOrderStatus.READY, assignedDriverId: null, readyAt: { lte: options.waitingSince } },
+              { status: SalesOrderStatus.CONFIRMED, confirmedAt: { lte: options.waitingSince } },
+            ],
           }
         : { id: orderId, organizationId, status: { in: options.beforePickupOnly
             ? CANCELLABLE_STOCK_REVERSAL_STATUSES.filter((status) => status !== SalesOrderStatus.OUT_FOR_DELIVERY)
@@ -770,8 +772,8 @@ export async function cancelSalesOrder(
 
     const stockWasDeducted = deductedClaim.count > 0;
 
-    if (!stockWasDeducted && options.unassignedPackedBefore) {
-      throw ApiError.conflict("Order can no longer be cancelled — a driver is being arranged for it");
+    if (!stockWasDeducted && options.waitingSince) {
+      throw ApiError.conflict("Order can no longer be cancelled — it has just moved on");
     }
 
     if (!stockWasDeducted) {

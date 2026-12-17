@@ -250,6 +250,55 @@ export function resetConfirmationDeadlineWarnings(): void {
   warnedOrders.clear();
 }
 
+/** Halfway to the point where the customer may cancel an unpacked order (marketplace.service.ts). */
+const UNPACKED_REMINDER_AFTER_MS = 15 * 60_000;
+const unpackedReminded = new Map<string, number>();
+
+/**
+ * The shop confirmed a customer's order and then forgot it: one push to the branch, 15 minutes
+ * after confirming. Same one-tick window and in-process de-duplication as the warnings above.
+ */
+export async function remindUnpackedOrders(nowMs: number = Date.now()): Promise<{ reminded: number }> {
+  for (const [orderId, at] of unpackedReminded) {
+    if (at < nowMs - DEADLINE_WARNING_WINDOW_MS * 2) unpackedReminded.delete(orderId);
+  }
+
+  const due = nowMs - UNPACKED_REMINDER_AFTER_MS;
+  let reminded = 0;
+
+  try {
+    const orders = await prisma.salesOrder.findMany({
+      where: {
+        status: SalesOrderStatus.CONFIRMED,
+        externalOrderId: { not: null },
+        confirmedAt: { gt: new Date(due - DEADLINE_WARNING_WINDOW_MS), lte: new Date(due) },
+      },
+      select: { id: true, organizationId: true, branchId: true, orderNumber: true },
+      take: DEADLINE_WARNING_BATCH_SIZE,
+    });
+
+    for (const order of orders) {
+      if (unpackedReminded.has(order.id)) continue;
+      unpackedReminded.set(order.id, nowMs);
+      await sendPushToOrgStaff(
+        order.organizationId,
+        {
+          title: "Is this order packed?",
+          body: `Order #${order.orderNumber} was confirmed 15 minutes ago. Mark it ready when it's packed — after 30 minutes the customer can cancel.`,
+          data: { salesOrderId: order.id },
+          channelId: "order_alert",
+        },
+        { branchId: order.branchId },
+      );
+      reminded += 1;
+    }
+  } catch (error) {
+    console.warn("[order-confirmation-sweep] Failed to remind shops about unpacked orders", error);
+  }
+
+  return { reminded };
+}
+
 /** Registers the every-minute sweep. Called once at server startup (see server.ts). */
 export function registerOrderConfirmationSweep(): void {
   schedule("* * * * *", () => {
@@ -267,6 +316,7 @@ export function registerOrderConfirmationSweep(): void {
     // able to produce an unhandled rejection that takes the whole process down with it.
     sweepExpiredPendingOrders()
       .then(() => sendConfirmationDeadlineWarnings())
+      .then(() => remindUnpackedOrders())
       .catch((error) => {
         console.warn("[order-confirmation-sweep] Unexpected error during sweep tick", error);
       })

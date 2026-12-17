@@ -1460,6 +1460,7 @@ export async function getSalesOrderByExternalId(externalOrderId: string) {
     ...summarizeSalesOrder(order),
     driverAcceptedAt: acceptance.get(order.id)?.toISOString() ?? null,
     noDriverCancelAt: noDriverCancelAt(order)?.toISOString() ?? null,
+    notPackedCancelAt: notPackedCancelAt(order)?.toISOString() ?? null,
   };
 }
 
@@ -1474,8 +1475,9 @@ export type BridgedCancelReason = "CUSTOMER" | "SYNC_RETRY";
 
 const CUSTOMER_CANCELLABLE_STATUSES: SalesOrderStatus[] = [SalesOrderStatus.DRAFT, SalesOrderStatus.PENDING];
 
-/** How long a packed order may wait without a driver before the customer may cancel it for free. */
-const NO_DRIVER_CANCEL_AFTER_MS = (Number(process.env.CUSTOMER_NO_DRIVER_CANCEL_MINUTES) || 30) * 60_000;
+/** How long a confirmed order may wait to be packed, or a packed one for a driver, before the
+ *  customer may cancel it for free. */
+const CUSTOMER_WAIT_MS = (Number(process.env.CUSTOMER_NO_DRIVER_CANCEL_MINUTES) || 30) * 60_000;
 
 /**
  * When the customer may cancel this order because no driver has come for it: packed, waiting for a
@@ -1489,7 +1491,13 @@ function noDriverCancelAt(order: {
 }): Date | null {
   if (order.status !== SalesOrderStatus.READY || order.assignedDriverId || !order.readyAt) return null;
   if (parseOrderPayment(order.deliveryAddress)?.method === "PAY_ON_PICKUP") return null;
-  return new Date(order.readyAt.getTime() + NO_DRIVER_CANCEL_AFTER_MS);
+  return new Date(order.readyAt.getTime() + CUSTOMER_WAIT_MS);
+}
+
+/** When the customer may cancel because the shop said yes and then never packed the order. */
+function notPackedCancelAt(order: { status: SalesOrderStatus; confirmedAt: Date | null }): Date | null {
+  if (order.status !== SalesOrderStatus.CONFIRMED || !order.confirmedAt) return null;
+  return new Date(order.confirmedAt.getTime() + CUSTOMER_WAIT_MS);
 }
 
 function cancelConflict(message: string, order: { id: string; orderNumber: string; status: SalesOrderStatus }) {
@@ -1519,10 +1527,12 @@ function cancelConflict(message: string, order: { id: string; orderNumber: strin
  */
 function notifyStaffOfCustomerCancel(
   order: { id: string; organizationId: string; branchId: string; orderNumber: string },
-  noDriver = false,
+  waitedFor?: "DRIVER" | "PACKING",
 ) {
   const title = "Order cancelled by customer";
-  const body = noDriver
+  const body = waitedFor === "PACKING"
+    ? `Order #${order.orderNumber} was not packed in time, so the customer cancelled it. Stock is already restored.`
+    : waitedFor === "DRIVER"
     ? `No driver came for order #${order.orderNumber}, so the customer cancelled it. Put the items back on the shelf — stock is already restored.`
     : `Order #${order.orderNumber} was cancelled by the customer — don't pack it.`;
   const data = { salesOrderId: order.id };
@@ -1601,12 +1611,12 @@ export async function cancelBridgedSalesOrder(
   const existingOrder = order;
   let cancelled;
 
-  const noDriverAt = noDriverCancelAt(existingOrder);
+  const waitedAt = noDriverCancelAt(existingOrder) ?? notPackedCancelAt(existingOrder);
 
-  if ((options.reason ?? "CUSTOMER") === "CUSTOMER" && noDriverAt && noDriverAt.getTime() <= Date.now()) {
+  if ((options.reason ?? "CUSTOMER") === "CUSTOMER" && waitedAt && waitedAt.getTime() <= Date.now()) {
     try {
       cancelled = await cancelSalesOrder(order.organizationId, order.id, null, {
-        unassignedPackedBefore: new Date(Date.now() - NO_DRIVER_CANCEL_AFTER_MS),
+        waitingSince: new Date(Date.now() - CUSTOMER_WAIT_MS),
       });
     } catch (error) {
       if (error instanceof ApiError && (error.statusCode === 400 || error.statusCode === 409)) {
@@ -1617,7 +1627,7 @@ export async function cancelBridgedSalesOrder(
       throw error;
     }
 
-    notifyStaffOfCustomerCancel(cancelled, true);
+    notifyStaffOfCustomerCancel(cancelled, existingOrder.status === SalesOrderStatus.CONFIRMED ? "PACKING" : "DRIVER");
   } else if ((options.reason ?? "CUSTOMER") === "CUSTOMER") {
     if (!CUSTOMER_CANCELLABLE_STATUSES.includes(existingOrder.status)) {
       throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${existingOrder.status}`, existingOrder);

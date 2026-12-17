@@ -1081,13 +1081,18 @@ async function findOrCreateBridgeCustomer(
   organizationId: string,
   customerInput: CreateBridgedSalesOrderInput["customer"],
 ) {
-  const existing = await prisma.customer.findFirst({
+  // Phone AND name: with the phone alone, everyone sharing a number got the first name ever used
+  // on it, and the driver asked for the wrong person at the door.
+  const wanted = customerInput.name.trim().toLowerCase();
+  const samePhone = await prisma.customer.findMany({
     where: {
       organizationId,
       phone: customerInput.phone,
       deletedAt: null,
     },
+    orderBy: { createdAt: "asc" },
   });
+  const existing = samePhone.find((customer) => customer.name.trim().toLowerCase() === wanted);
 
   if (existing) {
     return existing;

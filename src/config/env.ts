@@ -1,6 +1,10 @@
 import "dotenv/config";
 import { z } from "zod";
 
+// "Today", daily earnings and sales trends are all worked out on the server's clock. The VPS runs
+// in UTC, so without this every day started at 5:30 am for our (all-India) shops and drivers.
+process.env.TZ ||= "Asia/Kolkata";
+
 // `.optional()` alone only allows a var to be ABSENT, not blank — but a `.env` file's `KEY=`
 // line (a common, standard way to document an available-but-unset var) is a present empty
 // string, not undefined. Every `.string().min(1).optional()` field below crashed the whole

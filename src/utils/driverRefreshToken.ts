@@ -36,44 +36,71 @@ export async function createDriverRefreshSession(driverId: string): Promise<stri
   return rawToken;
 }
 
+/** How long a rotated token may still be exchanged, while its replacement is unused. */
+const REPLAY_WINDOW_MS = 10 * 60 * 1000;
+
+/** The token that replaces `rawToken` on rotation: derived, so asking twice gives the same one. */
+function createSuccessorToken(rawToken: string) {
+  return crypto.createHmac("sha384", env.JWT_SECRET).update(`driver-refresh-successor:${rawToken}`).digest("hex");
+}
+
 /**
- * Validates a raw refresh token, revokes it, and issues a new one in its place (rotation) —
- * returning both the driverId to re-issue an access token for and the new raw refresh token.
- * Throws ApiError.unauthorized for any invalid/expired/already-revoked/reused token, matching the
- * shared-secret-style resilience the rest of this backend uses for auth failures.
+ * Exchanges a raw refresh token for a new one (rotation), returning the driverId to re-issue an
+ * access token for and the new raw refresh token. Throws ApiError.unauthorized for any invalid,
+ * expired or reused token.
+ *
+ * Repeatable on purpose: a driver whose reply got lost in a dead zone asks again with the old token
+ * and is given the SAME replacement. Until 2026-12-17 that was a 401 and logged the driver out
+ * mid-delivery. Only while the replacement is unused, and for REPLAY_WINDOW_MS. The unique
+ * tokenHash means one token can never get two replacements, however many requests race.
+ * Same design as NearCart's refreshSession.
  */
 export async function rotateDriverRefreshSession(
   rawToken: string,
 ): Promise<{ driverId: string; refreshToken: string }> {
-  const tokenHash = hashToken(rawToken);
+  const existing = await prisma.driverRefreshToken.findUnique({ where: { tokenHash: hashToken(rawToken) } });
 
-  const existing = await prisma.driverRefreshToken.findUnique({ where: { tokenHash } });
-
-  if (!existing || existing.revokedAt || existing.expiresAt < new Date()) {
+  if (!existing || existing.expiresAt < new Date()) {
     throw ApiError.unauthorized("Refresh token is invalid or has expired");
   }
 
-  const refreshToken = await prisma.$transaction(async (tx) => {
-    await tx.driverRefreshToken.update({
-      where: { id: existing.id },
-      data: { revokedAt: new Date() },
-    });
+  const refreshToken = createSuccessorToken(rawToken);
+  const result = { driverId: existing.driverId, refreshToken };
+  const successorIsUnused = async () => {
+    const successor = await prisma.driverRefreshToken.findUnique({ where: { tokenHash: hashToken(refreshToken) } });
+    return successor ? !successor.revokedAt : null;
+  };
 
-    const rawReplacement = createRawToken();
-    const expiresAt = new Date(Date.now() + env.DRIVER_REFRESH_TTL_DAYS * 24 * 60 * 60 * 1000);
+  if (existing.revokedAt) {
+    if (Date.now() - existing.revokedAt.getTime() > REPLAY_WINDOW_MS || !(await successorIsUnused())) {
+      throw ApiError.unauthorized("Refresh token is invalid or has expired");
+    }
+    return result;
+  }
 
-    await tx.driverRefreshToken.create({
-      data: {
-        driverId: existing.driverId,
-        tokenHash: hashToken(rawReplacement),
-        expiresAt,
-      },
-    });
+  try {
+    await prisma.$transaction([
+      prisma.driverRefreshToken.update({ where: { id: existing.id }, data: { revokedAt: new Date() } }),
+      prisma.driverRefreshToken.create({
+        data: {
+          driverId: existing.driverId,
+          tokenHash: hashToken(refreshToken),
+          expiresAt: new Date(Date.now() + env.DRIVER_REFRESH_TTL_DAYS * 24 * 60 * 60 * 1000),
+        },
+      }),
+    ]);
+  } catch (error) {
+    // Lost a race against the same token; the winner may need a moment to commit.
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const unused = await successorIsUnused();
+      if (unused) return result;
+      if (unused === false) throw ApiError.unauthorized("Refresh token is invalid or has expired");
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    throw error;
+  }
 
-    return rawReplacement;
-  });
-
-  return { driverId: existing.driverId, refreshToken };
+  return result;
 }
 
 /** Revokes a single refresh token (logout). No-ops silently on an already-invalid token. */

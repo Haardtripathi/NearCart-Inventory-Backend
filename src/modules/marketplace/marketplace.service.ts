@@ -1312,12 +1312,20 @@ export async function createBridgedSalesOrder(
       if (input.handoffExpiresAt && Date.parse(input.handoffExpiresAt) <= Date.now()) {
         throw new ApiError(422, "The checkout handoff has expired");
       }
+
+      // Same number as the customer sees, so "my order NC-…" on the phone can be found by the shop
+      // and the driver. Own number only if a counter sale was already given that one by hand.
+      const customerNumber = input.externalOrderNumber;
+      const numberTaken =
+        !customerNumber ||
+        (await tx.salesOrder.count({ where: { organizationId, orderNumber: customerNumber } })) > 0;
+
       const order = await tx.salesOrder.create({
         data: {
           organizationId,
           branchId: input.branchId,
           customerId: customer.id,
-          orderNumber: generateDocumentNumber("SO"),
+          orderNumber: numberTaken ? generateDocumentNumber("SO") : customerNumber,
           source: OrderSource.APP,
           status: SalesOrderStatus.PENDING,
           externalOrderId: input.externalOrderId,

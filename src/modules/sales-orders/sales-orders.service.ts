@@ -250,6 +250,8 @@ export async function listSalesOrders(
       ? {
           OR: [
             { orderNumber: { contains: query.search } },
+            { externalOrderNumber: { contains: query.search } },
+            { customer: { phone: { contains: query.search } } },
             { customer: { name: { contains: query.search } } },
           ],
         }

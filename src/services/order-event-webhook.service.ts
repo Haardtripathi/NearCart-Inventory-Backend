@@ -16,6 +16,8 @@ type OrderEventType =
   | "DRIVER_ACCEPTED"
   | "OUT_FOR_DELIVERY"
   | "DELIVERED"
+  // The driver was at the door but couldn't hand it over — the goods go back to the shop.
+  | "DELIVERY_FAILED"
   | "AUTO_CANCELLED"
   | "CANCELLED"
   // Shop-side partial fulfilment (see utils/partialFulfilment.ts). Added as explicit event types
@@ -47,7 +49,7 @@ interface NotifyOrderEventInput {
   deliveryProofPhotoUrl?: string | null;
   /** DRIVER_ACCEPTED only: when the driver accepted (ISO). */
   driverAcceptedAt?: string | null;
-  /** REJECTED only: the reason the shop gave, shown to the customer. */
+  /** REJECTED: the reason the shop gave. DELIVERY_FAILED: the driver's. Shown to the customer. */
   rejectionReason?: string | null;
   // The full partial-fulfilment proposal, sent on every PARTIAL_* event so NearCart can render
   // the review screen (and word its customer push) without an extra bridge round trip. Absent on

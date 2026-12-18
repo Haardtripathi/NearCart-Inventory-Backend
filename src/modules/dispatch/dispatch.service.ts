@@ -30,6 +30,7 @@ import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver } from "../../services/push-notification.service";
 import {
   ACTIVE_DRIVER_ORDER_STATUSES,
+  FINISHED_BY_DRIVER_STATUSES,
   STALE_READY_ORDER_MAX_AGE_MS,
   assignDriverToSalesOrder,
   computeDriverFare,
@@ -239,7 +240,7 @@ async function recomputeTripMoney(tx: Prisma.TransactionClient, tripId: string, 
   const orders = await tx.salesOrder.findMany({
     where: {
       deliveryTripId: tripId,
-      status: { in: [...ACTIVE_DRIVER_ORDER_STATUSES, SalesOrderStatus.DELIVERED] },
+      status: { in: [...ACTIVE_DRIVER_ORDER_STATUSES, ...FINISHED_BY_DRIVER_STATUSES] },
     },
     select: orderSelect,
   });
@@ -262,11 +263,11 @@ async function recomputeTripMoney(tx: Prisma.TransactionClient, tripId: string, 
     max: env.DRIVER_FARE_MAX,
   });
 
-  const delivered = orders.filter((order) => order.status === SalesOrderStatus.DELIVERED);
+  const delivered = orders.filter((order) => FINISHED_BY_DRIVER_STATUSES.includes(order.status));
   const deliveredSum = delivered.reduce((sum, order) => sum + Number(order.driverDeliveryFee ?? 0), 0);
   const open = orders
     .map((order, index) => ({ order, weight: standalone[index]! }))
-    .filter(({ order }) => order.status !== SalesOrderStatus.DELIVERED);
+    .filter(({ order }) => !FINISHED_BY_DRIVER_STATUSES.includes(order.status));
   const split = allocateFare(Math.max(0, fare - deliveredSum), open.map(({ order, weight }) => ({ id: order.id, weight })));
 
   for (const { order } of open) {
@@ -428,7 +429,7 @@ export async function refreshTrip(tripId: string | null | undefined): Promise<vo
         select: orderSelect,
       });
       if (active.length === 0) {
-        const delivered = await tx.salesOrder.count({ where: { deliveryTripId: tripId, status: SalesOrderStatus.DELIVERED } });
+        const delivered = await tx.salesOrder.count({ where: { deliveryTripId: tripId, status: { in: FINISHED_BY_DRIVER_STATUSES } } });
         await tx.deliveryTrip.update({
           where: { id: tripId },
           data: {

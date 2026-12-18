@@ -11,6 +11,7 @@ import { deviceTokenSchema } from "../../utils/validation";
 import {
   acceptDriverOrderController,
   arriveDriverOrderController,
+  couldNotDeliverDriverOrderController,
   declineDriverOrderController,
   deliverDriverOrderController,
   getCurrentDriverTripController,
@@ -24,7 +25,7 @@ import {
   updateDriverAvailabilityController,
   updateDriverLocationController,
 } from "./driver-orders.controller";
-import { updateDriverAvailabilitySchema, updateDriverLocationSchema } from "./driver-orders.validation";
+import { couldNotDeliverSchema, updateDriverAvailabilitySchema, updateDriverLocationSchema } from "./driver-orders.validation";
 import {
   getDriverShopController,
   joinDriverShopController,
@@ -78,6 +79,11 @@ driverOrdersRouter.post("/orders/:id/accept", asyncHandler(acceptDriverOrderCont
 driverOrdersRouter.post("/orders/:id/arrived", asyncHandler(arriveDriverOrderController));
 driverOrdersRouter.post("/orders/:id/pickup", asyncHandler(pickupDriverOrderController));
 driverOrdersRouter.post("/orders/:id/decline", asyncHandler(declineDriverOrderController));
+driverOrdersRouter.post(
+  "/orders/:id/could-not-deliver",
+  validateRequest({ body: couldNotDeliverSchema }),
+  asyncHandler(couldNotDeliverDriverOrderController),
+);
 driverOrdersRouter.post(
   "/orders/:id/deliver",
   handleOptionalDeliveryProofUpload,

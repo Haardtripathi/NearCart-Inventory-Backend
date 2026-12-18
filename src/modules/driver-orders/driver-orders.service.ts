@@ -13,11 +13,14 @@ import { driverSupportsAccept, getMissedOffersResetAt, markMissedOffersReset } f
 import { uploadImageToCloudinary } from "../uploads/uploads.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { buildOrderPaymentView, isSettledOnDelivery } from "../../utils/orderPayment";
+import { runStockTransaction } from "../inventory/inventory.service";
 import { refreshTrip, releaseTripSiblings, runDispatch } from "../dispatch/dispatch.service";
 import {
+  FINISHED_BY_DRIVER_STATUSES,
   notifyStaffOfAutoAssignFailure,
   notifyStaffOwnDriverNeeded,
   parseDeclinedDriverIds,
+  returnOrderStock,
 } from "../sales-orders/sales-orders.service";
 
 const DRIVER_VISIBLE_STATUSES: SalesOrderStatus[] = [SalesOrderStatus.READY, SalesOrderStatus.OUT_FOR_DELIVERY];
@@ -28,6 +31,8 @@ function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder
     orderNumber: order.orderNumber,
     status: order.status,
     notes: order.notes,
+    // Set on a RETURNED order: why it couldn't be delivered.
+    rejectionReason: order.rejectionReason,
     total: order.total,
     // Lets the driver clients tell cash-to-collect (UNPAID/PARTIAL) from prepaid (PAID) — was
     // omitted, so neither app could show a "Collect ₹X cash" prompt at the customer's door.
@@ -692,6 +697,99 @@ export async function deliverDriverOrder(
   return serializeDriverOrder(updated);
 }
 
+export const COULD_NOT_DELIVER_REASONS = {
+  CUSTOMER_UNREACHABLE: "Customer not reachable",
+  WRONG_ADDRESS: "Address is wrong or can't be found",
+  CUSTOMER_REFUSED: "Customer refused the order",
+  OTHER: "Another problem at delivery",
+} as const;
+
+export type CouldNotDeliverReason = keyof typeof COULD_NOT_DELIVER_REASONS;
+
+/**
+ * POST /driver/orders/:id/could-not-deliver — the driver was at the door but nobody could take the
+ * order. OUT_FOR_DELIVERY -> RETURNED in one step: the goods go back into the shop's stock, no
+ * money is due, the shop and the customer are told, and the driver keeps the trip's fare.
+ * `deliveredAt` is set as the time the driver's job ended — history and earnings are dated by it;
+ * everything that means "the customer got it" goes by status.
+ */
+export async function couldNotDeliverDriverOrder(driverId: string, orderId: string, reasonCode: CouldNotDeliverReason) {
+  const order = await findAssignedOrder(driverId, orderId);
+
+  // The app's retry of a call whose answer got lost.
+  if (order.status === SalesOrderStatus.RETURNED) {
+    return serializeDriverOrder(order);
+  }
+  if (order.status !== SalesOrderStatus.OUT_FOR_DELIVERY) {
+    throw ApiError.badRequest("Only an order you have picked up can be returned to the shop");
+  }
+
+  const reason = COULD_NOT_DELIVER_REASONS[reasonCode];
+
+  const updated = await runStockTransaction(async (tx) => {
+    const { count } = await tx.salesOrder.updateMany({
+      where: { id: orderId, assignedDriverId: driverId, status: SalesOrderStatus.OUT_FOR_DELIVERY },
+      data: { status: SalesOrderStatus.RETURNED, rejectionReason: reason, deliveredAt: new Date() },
+    });
+
+    if (count === 0) {
+      throw ApiError.conflict("This order has already been closed");
+    }
+
+    const result = await tx.salesOrder.findUniqueOrThrow({
+      where: { id: orderId },
+      include: { items: { include: { variant: true } }, branch: true, customer: true, organization: true },
+    });
+
+    await returnOrderStock(tx, {
+      organizationId: order.organizationId,
+      order: result,
+      actorUserId: null,
+      note: `Not delivered: ${reason}`,
+    });
+
+    await createAuditLog(tx, {
+      organizationId: order.organizationId,
+      action: AuditAction.UPDATE,
+      entityType: "SalesOrder",
+      entityId: order.id,
+      before: { status: order.status },
+      after: { status: result.status, rejectionReason: reason },
+      meta: { driverId, event: "COULD_NOT_DELIVER", reason: reasonCode },
+    });
+
+    return result;
+  }, { maxWait: 10_000, timeout: 20_000 });
+
+  if (updated.externalOrderId) {
+    void notifyOrderEvent({
+      externalOrderId: updated.externalOrderId,
+      status: updated.status,
+      eventType: "DELIVERY_FAILED",
+      rejectionReason: reason,
+    });
+  }
+
+  const driver = await prisma.driver.findUnique({ where: { id: driverId }, select: { fullName: true } });
+  const title = `Order #${order.orderNumber} is coming back`;
+  const body = `${driver?.fullName ?? "The driver"} couldn't deliver it: ${reason.toLowerCase()}. The items were added back to your stock.`;
+  const data = { salesOrderId: order.id, reason: "COULD_NOT_DELIVER" };
+  void sendPushToOrgStaff(order.organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch(
+    (error) => console.warn(`[driver-orders] Failed to push returned-order alert for order ${order.id}`, error),
+  );
+  void recordNotificationLog(prisma, {
+    organizationId: order.organizationId,
+    type: NotificationLogType.ORDER_CUSTOMER_CANCELLED,
+    title,
+    body,
+    data,
+  }).catch((error) => console.warn(`[driver-orders] Failed to record returned-order alert for order ${order.id}`, error));
+
+  void refreshTrip(updated.deliveryTripId).then(() => runDispatch("driver-returned"));
+
+  return serializeDriverOrder(updated);
+}
+
 /**
  * A driver declining an assignment before pickup — previously had no API-level path at all, only
  * a manager manually re-calling assign-driver with a different driver from the dashboard. Only
@@ -1069,7 +1167,7 @@ export async function registerDriverDeviceTokenForDriver(
 const DRIVER_HISTORY_PAGE_SIZE = 20;
 
 /**
- * GET /driver/orders/history — DELIVERED orders assigned to the calling driver, newest first.
+ * GET /driver/orders/history — finished (delivered or returned) orders assigned to the calling driver, newest first.
  * A separate call from GET /driver/orders (which only ever returns READY/OUT_FOR_DELIVERY, see
  * DRIVER_VISIBLE_STATUSES above) rather than widening that one, since the "active deliveries"
  * list and a "past deliveries" history feed have different UX needs (pagination here, none there).
@@ -1080,14 +1178,14 @@ export async function listDriverOrderHistory(driverId: string, page: number) {
 
   const [orders, total] = await Promise.all([
     prisma.salesOrder.findMany({
-      where: { assignedDriverId: driverId, status: SalesOrderStatus.DELIVERED },
+      where: { assignedDriverId: driverId, status: { in: FINISHED_BY_DRIVER_STATUSES } },
       include: { items: true, branch: true, customer: true, organization: true },
       orderBy: { deliveredAt: "desc" },
       skip,
       take: DRIVER_HISTORY_PAGE_SIZE,
     }),
     prisma.salesOrder.count({
-      where: { assignedDriverId: driverId, status: SalesOrderStatus.DELIVERED },
+      where: { assignedDriverId: driverId, status: { in: FINISHED_BY_DRIVER_STATUSES } },
     }),
   ]);
 
@@ -1170,7 +1268,7 @@ export async function getDriverEarningsSummary(driverId: string, range: DriverEa
   const deliveredOrders = await prisma.salesOrder.findMany({
     where: {
       assignedDriverId: driverId,
-      status: SalesOrderStatus.DELIVERED,
+      status: { in: FINISHED_BY_DRIVER_STATUSES },
       ...(startDate ? { deliveredAt: { gte: startDate } } : {}),
     },
     select: {
@@ -1207,7 +1305,7 @@ export async function getDriverEarningsSummary(driverId: string, range: DriverEa
   // ever changes, a raw-SQL `SUM(COALESCE(driverDeliveryFee, :fallback))` aggregate would be the
   // next step rather than reverting to the inaccurate count*constant shortcut.
   const lifetimeOrders = await prisma.salesOrder.findMany({
-    where: { assignedDriverId: driverId, status: SalesOrderStatus.DELIVERED },
+    where: { assignedDriverId: driverId, status: { in: FINISHED_BY_DRIVER_STATUSES } },
     select: { driverDeliveryFee: true },
   });
   const lifetimeTotalEarnings = lifetimeOrders.reduce(
@@ -1524,7 +1622,7 @@ async function hasTripActivity(tripId: string | null): Promise<boolean> {
       deliveryTripId: tripId,
       OR: [
         { arrivedForPickupAt: { not: null } },
-        { status: { in: [SalesOrderStatus.OUT_FOR_DELIVERY, SalesOrderStatus.DELIVERED] } },
+        { status: { in: [SalesOrderStatus.OUT_FOR_DELIVERY, ...FINISHED_BY_DRIVER_STATUSES] } },
       ],
     },
   });

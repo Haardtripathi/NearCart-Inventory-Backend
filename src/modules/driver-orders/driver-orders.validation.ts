@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+export const couldNotDeliverSchema = z.object({
+  reason: z.enum(["CUSTOMER_UNREACHABLE", "WRONG_ADDRESS", "CUSTOMER_REFUSED", "OTHER"]),
+});
+
 export const updateDriverAvailabilitySchema = z.object({
   isAvailableForAssignment: z.boolean(),
 });

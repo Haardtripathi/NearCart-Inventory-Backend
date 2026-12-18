@@ -221,6 +221,57 @@ async function deductStockForSalesOrder(
   }
 }
 
+/**
+ * Puts back exactly what the ledger says this order took: nothing for a product that was not
+ * tracked at confirm time. A product deleted since then has no stock left to restore (and used to
+ * make the order impossible to cancel).
+ */
+export async function returnOrderStock(
+  tx: Prisma.TransactionClient,
+  params: {
+    organizationId: string;
+    order: {
+      id: string;
+      branchId: string;
+      items: Array<{ variantId: string; variant: { costPrice: Prisma.Decimal.Value | null } }>;
+    };
+    actorUserId: string | null;
+    note: string;
+  },
+) {
+  const { organizationId, order } = params;
+  const taken = new Map<string, Prisma.Decimal>();
+  const movements = await tx.inventoryLedger.findMany({
+    where: {
+      organizationId,
+      referenceType: ReferenceType.SALES_ORDER,
+      referenceId: order.id,
+      variant: { deletedAt: null, product: { deletedAt: null } },
+    },
+    select: { variantId: true, quantityDelta: true },
+  });
+  for (const movement of movements) {
+    taken.set(movement.variantId, toDecimal(taken.get(movement.variantId)).minus(movement.quantityDelta));
+  }
+
+  for (const [variantId, quantity] of taken) {
+    if (quantity.lessThanOrEqualTo(0)) continue;
+    await applyStockMovement(tx, {
+      organizationId,
+      branchId: order.branchId,
+      variantId,
+      movementType: StockMovementType.SALE_CANCEL,
+      referenceType: ReferenceType.SALES_ORDER,
+      referenceId: order.id,
+      quantityDelta: quantity,
+      allowUntracked: true,
+      unitCost: order.items.find((item) => item.variantId === variantId)?.variant.costPrice ?? undefined,
+      note: params.note,
+      createdById: params.actorUserId ?? undefined,
+    });
+  }
+}
+
 export async function listSalesOrders(
   organizationId: string,
   query: {
@@ -802,39 +853,7 @@ export async function cancelSalesOrder(
     });
 
     if (stockWasDeducted) {
-      // Put back exactly what the ledger says this order took: nothing for a product that was not
-      // tracked at confirm time. A product deleted since then has no stock left to restore (and
-      // used to make the order impossible to cancel).
-      const taken = new Map<string, Prisma.Decimal>();
-      const movements = await tx.inventoryLedger.findMany({
-        where: {
-          organizationId,
-          referenceType: ReferenceType.SALES_ORDER,
-          referenceId: order.id,
-          variant: { deletedAt: null, product: { deletedAt: null } },
-        },
-        select: { variantId: true, quantityDelta: true },
-      });
-      for (const movement of movements) {
-        taken.set(movement.variantId, toDecimal(taken.get(movement.variantId)).minus(movement.quantityDelta));
-      }
-
-      for (const [variantId, quantity] of taken) {
-        if (quantity.lessThanOrEqualTo(0)) continue;
-        await applyStockMovement(tx, {
-          organizationId,
-          branchId: updated.branchId,
-          variantId,
-          movementType: StockMovementType.SALE_CANCEL,
-          referenceType: ReferenceType.SALES_ORDER,
-          referenceId: order.id,
-          quantityDelta: quantity,
-          allowUntracked: true,
-          unitCost: updated.items.find((item) => item.variantId === variantId)?.variant.costPrice,
-          note: "Sales order cancelled",
-          createdById: actorUserId ?? undefined,
-        });
-      }
+      await returnOrderStock(tx, { organizationId, order: updated, actorUserId, note: "Sales order cancelled" });
     }
 
     await createAuditLog(tx, {
@@ -962,6 +981,10 @@ export async function deliverSalesOrder(organizationId: string, orderId: string,
 
   return updated;
 }
+
+/** Orders the driver completed the trip for, and is paid for: handed over, or brought back
+ *  because the customer couldn't take them (owner's decision 2026-12-19). */
+export const FINISHED_BY_DRIVER_STATUSES: SalesOrderStatus[] = [SalesOrderStatus.DELIVERED, SalesOrderStatus.RETURNED];
 
 export const ACTIVE_DRIVER_ORDER_STATUSES: SalesOrderStatus[] = [
   SalesOrderStatus.READY,

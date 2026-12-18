@@ -4,6 +4,7 @@ import { sendSuccess } from "../../utils/ApiResponse";
 import {
   acceptDriverOrder,
   arriveDriverOrder,
+  couldNotDeliverDriverOrder,
   declineDriverOrder,
   deliverDriverOrder,
   getDriverEarningsSummary,
@@ -53,6 +54,11 @@ export async function declineDriverOrderController(req: Request, res: Response) 
   const reason = req.body?.reason === "TIMEOUT" ? "TIMEOUT" : undefined;
   const data = await declineDriverOrder(req.driverAuth!.driverId, req.params.id!, { reason });
   return sendSuccess(res, 200, "Order declined successfully", data);
+}
+
+export async function couldNotDeliverDriverOrderController(req: Request, res: Response) {
+  const data = await couldNotDeliverDriverOrder(req.driverAuth!.driverId, req.params.id!, req.body.reason);
+  return sendSuccess(res, 200, "Order marked as not delivered", data);
 }
 
 export async function deliverDriverOrderController(req: Request, res: Response) {

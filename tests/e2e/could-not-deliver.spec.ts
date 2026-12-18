@@ -144,6 +144,13 @@ describe("couldn't deliver", () => {
     const earnings = await driverGet(driver.token, "earnings/summary?range=today");
     expect(earnings.totalEarnings).toBeCloseTo(fare, 2);
     expect(earnings.lifetime.totalEarnings).toBeCloseTo(fare, 2);
+    // The shop's sales figures: an order, but not a sale.
+    const overview = await request(app)
+      .get("/api/analytics/overview")
+      .set("Authorization", `Bearer ${shop.token}`)
+      .set("x-organization-id", shop.organizationId);
+    expect(overview.status).toBe(200);
+    expect(overview.body.data.salesTrend.at(-1)).toMatchObject({ orders: 1, sales: 0, revenue: "0.00" });
     const history = await driverGet(driver.token, "orders/history");
     expect(history.orders.map((order: { id: string }) => order.id)).toEqual([orderId]);
     // The driver is free again, and the closed order can't be delivered or cancelled any more.

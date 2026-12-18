@@ -129,9 +129,9 @@ export async function getAnalyticsOverview(organizationId: string, branchId?: st
     countLowStockBalances(organizationId, branchId),
   ]);
 
-  const trendBuckets = new Map<string, { orders: number; revenue: ReturnType<typeof toDecimal> }>();
+  const trendBuckets = new Map<string, { orders: number; sales: number; revenue: ReturnType<typeof toDecimal> }>();
   for (let i = 0; i < TREND_DAYS; i += 1) {
-    trendBuckets.set(dayKey(addDays(trendStart, i)), { orders: 0, revenue: toDecimal(0) });
+    trendBuckets.set(dayKey(addDays(trendStart, i)), { orders: 0, sales: 0, revenue: toDecimal(0) });
   }
 
   const topProducts = new Map<
@@ -149,6 +149,7 @@ export async function getAnalyticsOverview(organizationId: string, branchId?: st
     if (bucket) {
       bucket.orders += 1;
       if (isRevenue) {
+        bucket.sales += 1;
         bucket.revenue = bucket.revenue.plus(order.total);
       }
     }
@@ -187,6 +188,8 @@ export async function getAnalyticsOverview(organizationId: string, branchId?: st
     .map(([date, bucket]) => ({
       date,
       orders: bucket.orders,
+      // The orders `revenue` comes from — what an average order value divides by.
+      sales: bucket.sales,
       revenue: bucket.revenue.toFixed(2),
     }));
 

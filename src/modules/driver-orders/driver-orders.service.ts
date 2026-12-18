@@ -4,6 +4,7 @@ import { AuditAction, DriverDispatchMode, NotificationLogType, PaymentStatus, Pr
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
 import { ApiError } from "../../utils/ApiError";
+import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { createAuditLog } from "../audit/audit.service";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
@@ -493,13 +494,22 @@ export async function acceptDriverOrder(driverId: string, orderId: string) {
   const newlyAccepted: typeof orders = [];
   for (const item of orders) {
     if (already.has(item.id)) continue;
-    await createAuditLog(prisma, {
-      organizationId: item.organizationId,
-      action: AuditAction.ORDER_DRIVER_ACCEPT,
-      entityType: "SalesOrder",
-      entityId: item.id,
-      meta: { driverId, tripId: order.deliveryTripId },
-    });
+    // One id per assignment: the driver app sends the accept from the offer card and again from the
+    // delivery screen it opens, a few ms apart, so both can get past the read above. Only the first
+    // can write this row — the customer used to get "X is on the way" twice (2026-12-19).
+    try {
+      await createAuditLog(prisma, {
+        id: item.assignedAt ? `accept_${item.id}_${driverId}_${item.assignedAt.getTime()}` : undefined,
+        organizationId: item.organizationId,
+        action: AuditAction.ORDER_DRIVER_ACCEPT,
+        entityType: "SalesOrder",
+        entityId: item.id,
+        meta: { driverId, tripId: order.deliveryTripId },
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && isUniqueConstraintError(error)) continue;
+      throw error;
+    }
     newlyAccepted.push(item);
   }
 

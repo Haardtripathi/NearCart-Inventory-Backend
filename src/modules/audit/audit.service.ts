@@ -6,6 +6,8 @@ import { buildPagination, getPagination } from "../../utils/pagination";
 import { toNullableJsonValue } from "../../utils/json";
 
 interface AuditLogInput {
+  /** Only for a row that must exist at most once; a second write then fails as a duplicate. */
+  id?: string;
   organizationId?: string | null;
   actorUserId?: string | null;
   action: AuditAction;
@@ -21,6 +23,7 @@ interface AuditLogInput {
 export async function createAuditLog(db: DbClient, input: AuditLogInput) {
   const auditLog = await db.auditLog.create({
     data: {
+      id: input.id,
       organizationId: input.organizationId ?? null,
       actorUserId: input.actorUserId ?? null,
       action: input.action,

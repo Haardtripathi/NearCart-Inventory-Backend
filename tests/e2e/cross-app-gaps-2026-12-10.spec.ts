@@ -226,7 +226,25 @@ describe("cross-app gaps 2026-12-10", () => {
     expect(offeredOrder!.dispatchMode).toBe("NEARCART");
 
     const capture = captureFetch();
-    await request(app).post(`/api/driver/orders/${salesOrderId}/accept`).set("Authorization", `Bearer ${driver.token}`).expect(200);
+    // Together: the offer card and the delivery screen it opens both send the accept, milliseconds
+    // apart (2026-12-19, seen on a phone — the customer got "X is on the way" twice).
+    // The production database is a network away; this one answers instantly, so hold each "already
+    // accepted?" read until all four have asked.
+    const readAudit = prisma.auditLog.findMany.bind(prisma.auditLog);
+    const slowRead = vi.spyOn(prisma.auditLog, "findMany").mockImplementation((async (args: never) => {
+      const rows = await readAudit(args);
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      return rows;
+    }) as never);
+    const together = await Promise.all(
+      Array.from({ length: 4 }, () =>
+        request(app).post(`/api/driver/orders/${salesOrderId}/accept`).set("Authorization", `Bearer ${driver.token}`),
+      ),
+    );
+    expect(slowRead).toHaveBeenCalled();
+    slowRead.mockRestore();
+    expect(together.map((response) => response.status)).toEqual([200, 200, 200, 200]);
+    expect(await prisma.auditLog.count({ where: { action: "ORDER_DRIVER_ACCEPT", entityId: salesOrderId } })).toBe(1);
     // Idempotent: a second accept sends nothing new.
     await request(app).post(`/api/driver/orders/${salesOrderId}/accept`).set("Authorization", `Bearer ${driver.token}`).expect(200);
     await settle();

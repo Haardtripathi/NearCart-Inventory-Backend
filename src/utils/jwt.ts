@@ -11,6 +11,23 @@ import type { JwtAuthPayload } from "../types/auth";
 export interface DecodedAuthToken extends JwtAuthPayload {
   jti: string;
   exp: number;
+  iat: number;
+}
+
+// A login is renewed during normal use once it is this old, so only a shop that stays away for the
+// whole JWT_EXPIRES_IN window is signed out (it used to happen every 7 days even with daily use).
+const RENEW_AFTER_SECONDS = 24 * 60 * 60;
+
+export const RENEWED_TOKEN_HEADER = "x-renewed-token";
+
+/** A login from before the last password change is never renewed: it ends at its own expiry. */
+export function shouldRenewAuthToken(
+  token: Pick<DecodedAuthToken, "jti" | "iat">,
+  passwordChangedAt: Date | null,
+  now = Date.now(),
+) {
+  if (!token.jti || !token.iat || now / 1000 - token.iat < RENEW_AFTER_SECONDS) return false;
+  return !passwordChangedAt || token.iat >= Math.floor(passwordChangedAt.getTime() / 1000);
 }
 
 export function signAuthToken(payload: JwtAuthPayload) {

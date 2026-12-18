@@ -3,10 +3,10 @@ import { UserRole } from "@prisma/client";
 
 import { prisma } from "../config/prisma";
 import { ApiError } from "../utils/ApiError";
-import { verifyAuthToken } from "../utils/jwt";
+import { RENEWED_TOKEN_HEADER, shouldRenewAuthToken, signAuthToken, verifyAuthToken } from "../utils/jwt";
 import { isTokenBlacklisted } from "../utils/tokenBlacklist";
 
-export async function authenticate(req: Request, _res: Response, next: NextFunction) {
+export async function authenticate(req: Request, res: Response, next: NextFunction) {
   const authorization = req.headers.authorization;
 
   if (!authorization?.startsWith("Bearer ")) {
@@ -39,6 +39,7 @@ export async function authenticate(req: Request, _res: Response, next: NextFunct
         isActive: true,
         platformRole: true,
         preferredLanguage: true,
+        passwordChangedAt: true,
       },
     });
 
@@ -55,6 +56,17 @@ export async function authenticate(req: Request, _res: Response, next: NextFunct
       tokenJti: payload.jti ?? "",
       tokenExpiresAt: payload.exp ?? 0,
     };
+
+    if (!req.path.endsWith("/logout") && shouldRenewAuthToken(payload, user.passwordChangedAt)) {
+      res.setHeader(
+        RENEWED_TOKEN_HEADER,
+        signAuthToken({
+          userId: payload.userId,
+          activeOrganizationId: payload.activeOrganizationId,
+          role: payload.role,
+        }),
+      );
+    }
 
     next();
   } catch (error) {

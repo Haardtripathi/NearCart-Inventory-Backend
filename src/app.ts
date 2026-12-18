@@ -1,3 +1,4 @@
+import { RENEWED_TOKEN_HEADER } from "./utils/jwt";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
@@ -43,6 +44,7 @@ app.use(
       callback(new Error(`Origin ${origin} is not allowed by CORS`));
     },
     credentials: true,
+    exposedHeaders: [RENEWED_TOKEN_HEADER],
   }),
 );
 // Only log API traffic. The server is on a public IP, so internet-wide scanners (e.g. bots

@@ -5,6 +5,7 @@ import { prisma } from "../../config/prisma";
 import { ApiError } from "../../utils/ApiError";
 import { normalizeBranchAccess, resolveBranchFilter } from "../../utils/branchAccess";
 import { createAuditLog } from "../audit/audit.service";
+import { listingMissingError, syncNearCartListings } from "./nearcart-listing.service";
 import type { UpdateShopStatusInput } from "./shop-status.validation";
 
 /**
@@ -36,6 +37,9 @@ interface ShopStatusItem {
   todayStatusUpdatedAt: string | null;
   openingTime?: string | null;
   closingTime?: string | null;
+  /** PENDING = waiting for the NearCart admin, hidden from customers. Absent on older NearCart builds. */
+  approvalStatus?: "PENDING" | "APPROVED" | "REJECTED";
+  updatedAt?: string;
 }
 
 const NEARCART_TIMEOUT_MS = 8000;
@@ -143,11 +147,26 @@ export async function getShopStatus(
   requestedBranchId?: string,
 ) {
   const scope = resolveScope(membershipBranchAccess, requestedBranchId);
-  const result = await callNearCart("GET", { organizationId, branchId: scope.branchId });
+  const query = { organizationId, branchId: scope.branchId };
+  let result = await callNearCart("GET", query);
+  let missing: string[] = [];
+
+  // A shop NearCart doesn't know yet (or whose waiting listing is out of date) is sent now. Never
+  // at the cost of the status itself: a failure is logged and retried on the next look.
+  try {
+    const sync = await syncNearCartListings(organizationId, scope.branchId ?? scope.allowedBranchIds, result.items);
+    missing = sync.missing;
+    if (sync.changed) {
+      result = await callNearCart("GET", query);
+    }
+  } catch (error) {
+    console.warn(`[shop-status] Could not send the NearCart listing for organization ${organizationId}`, error);
+  }
+
   const items = filterToAllowedBranches(result.items, scope.allowedBranchIds);
 
   if (items.length === 0) {
-    throw ApiError.notFound(NOT_LINKED_MESSAGE);
+    throw missing.length > 0 ? listingMissingError(missing) : ApiError.notFound(NOT_LINKED_MESSAGE);
   }
 
   return { items, canUpdateAll: canUpdateAllListed(membershipBranchAccess, requestedBranchId) };

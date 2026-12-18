@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("../../src/config/env", () => ({
   env: { NEARCART_SERVICE_URL: "http://nearcart.test", MARKETPLACE_INTERNAL_TOKEN: "test-internal-token" },
 }));
-vi.mock("../../src/config/prisma", () => ({ prisma: {} }));
+vi.mock("../../src/config/prisma", () => ({ prisma: { branch: { findMany: async () => [] } } }));
 const createAuditLog = vi.fn(async () => ({}));
 vi.mock("../../src/modules/audit/audit.service", () => ({ createAuditLog: (...args: unknown[]) => createAuditLog(...(args as [])) }));
 

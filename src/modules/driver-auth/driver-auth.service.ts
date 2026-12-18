@@ -153,7 +153,7 @@ export async function registerDriver(input: RegisterDriverInput) {
     // duplicate rows either way — this just turns the resulting unique-constraint violation into
     // the same friendly conflict response the pre-check above gives, instead of a raw 500. See
     // utils/prismaErrors.ts — can't compare `error.code === "P2002"` directly under this adapter.
-    if (error instanceof Prisma.PrismaClientKnownRequestError && isUniqueConstraintError(error)) {
+    if (isUniqueConstraintError(error)) {
       throw ApiError.conflict("A driver account with this phone number or email already exists");
     }
 

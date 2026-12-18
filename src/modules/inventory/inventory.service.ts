@@ -10,6 +10,7 @@ import {
 import { prisma } from "../../config/prisma";
 import type { DbClient } from "../../types/prisma";
 import { ApiError } from "../../utils/ApiError";
+import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { toDecimal } from "../../utils/decimal";
 import { syncEntityFieldTranslations } from "../../utils/entityFieldTranslations";
 import { assertBranchInOrg, assertVariantInOrg } from "../../utils/guards";
@@ -240,7 +241,7 @@ export async function applyStockMovement(db: DbClient, input: ApplyStockMovement
         // Another concurrent movement created the balance row between our findUnique and this
         // create (unique constraint on organizationId+branchId+variantId) — loop again, the next
         // iteration's findUnique will see it and take the update-CAS branch below instead.
-        if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002")) {
+        if (!isUniqueConstraintError(error)) {
           throw error;
         }
       }

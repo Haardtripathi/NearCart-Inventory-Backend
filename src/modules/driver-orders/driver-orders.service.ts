@@ -507,7 +507,7 @@ export async function acceptDriverOrder(driverId: string, orderId: string) {
         meta: { driverId, tripId: order.deliveryTripId },
       });
     } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError && isUniqueConstraintError(error)) continue;
+      if (isUniqueConstraintError(error)) continue;
       throw error;
     }
     newlyAccepted.push(item);

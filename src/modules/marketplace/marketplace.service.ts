@@ -1434,7 +1434,7 @@ export async function createBridgedSalesOrder(
     // utils/prismaErrors.ts — can't compare `error.code === "P2002"` directly under this adapter
     // (it silently stopped matching after the Postgres -> Turso migration, which would have
     // turned every idempotent-retry push from NearCart into a hard failure instead of a replay).
-    if (error instanceof Prisma.PrismaClientKnownRequestError && isUniqueConstraintError(error)) {
+    if (isUniqueConstraintError(error)) {
       const raceWinner = await prisma.salesOrder.findUnique({
         where: { externalOrderId: input.externalOrderId },
         include: { assignedDriver: { select: { fullName: true, phone: true, vehicleType: true } } },

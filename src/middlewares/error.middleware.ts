@@ -1,5 +1,4 @@
 import type { ErrorRequestHandler } from "express";
-import { Prisma } from "@prisma/client";
 import { ZodError } from "zod";
 
 import { ApiError } from "../utils/ApiError";
@@ -65,35 +64,33 @@ export const errorMiddleware: ErrorRequestHandler = (error, _req, res, _next) =>
     });
   }
 
-  if (error instanceof Prisma.PrismaClientKnownRequestError) {
-    // See utils/prismaErrors.ts: the libSQL/Turso driver adapter doesn't map raw SQLite
-    // constraint violations to the standard P2002/P2003 codes, so these checks can't rely on
-    // `error.code` alone.
-    if (isUniqueConstraintError(error)) {
-      console.warn("[errorMiddleware] Unique constraint violation", error.meta ?? error.message);
-      return res.status(409).json({
-        success: false,
-        message: "A record with the same unique field already exists",
-        errors: sanitizeConstraintMeta(error.meta),
-      });
-    }
+  // See utils/prismaErrors.ts: the libSQL/Turso driver adapter doesn't map raw SQLite
+  // constraint violations to the standard P2002/P2003 codes, and on the live database does not
+  // even wrap them in a Prisma error class.
+  if (isUniqueConstraintError(error)) {
+    console.warn("[errorMiddleware] Unique constraint violation", error.meta ?? error.message);
+    return res.status(409).json({
+      success: false,
+      message: "A record with the same unique field already exists",
+      errors: sanitizeConstraintMeta(error.meta),
+    });
+  }
 
-    if (isForeignKeyConstraintError(error)) {
-      console.warn("[errorMiddleware] Foreign key constraint violation", error.meta ?? error.message);
-      return res.status(409).json({
-        success: false,
-        message: "This action references a related record that doesn't exist or is still in use elsewhere",
-        errors: sanitizeConstraintMeta(error.meta),
-      });
-    }
+  if (isForeignKeyConstraintError(error)) {
+    console.warn("[errorMiddleware] Foreign key constraint violation", error.meta ?? error.message);
+    return res.status(409).json({
+      success: false,
+      message: "This action references a related record that doesn't exist or is still in use elsewhere",
+      errors: sanitizeConstraintMeta(error.meta),
+    });
+  }
 
-    if (isRecordNotFoundError(error)) {
-      return res.status(404).json({
-        success: false,
-        message: "Requested resource was not found",
-        errors: [],
-      });
-    }
+  if (isRecordNotFoundError(error)) {
+    return res.status(404).json({
+      success: false,
+      message: "Requested resource was not found",
+      errors: [],
+    });
   }
 
   // Unlike the branches above (known, expected error shapes), reaching here means something

@@ -69,7 +69,7 @@ export async function createDriverShopCode(organizationId: string, branchId: str
       });
       return { code, expiresAt, branch: { id: branch.id, name: branch.name } };
     } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError && isUniqueConstraintError(error)) {
+      if (isUniqueConstraintError(error)) {
         continue;
       }
       throw error;

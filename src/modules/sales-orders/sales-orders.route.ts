@@ -18,6 +18,7 @@ import {
   proposePartialFulfilmentController,
   pricePhotoItemsController,
   rejectSalesOrderController,
+  replaceSalesOrderDriverController,
   updateSalesOrderController,
 } from "./sales-orders.controller";
 import {
@@ -28,6 +29,7 @@ import {
   proposePartialFulfilmentSchema,
   pricePhotoItemsSchema,
   rejectSalesOrderSchema,
+  replaceSalesOrderDriverSchema,
   salesOrderQuerySchema,
   updateSalesOrderSchema,
 } from "./sales-orders.validation";
@@ -79,4 +81,10 @@ salesOrdersRouter.post(
   requireRoles(...MANAGER_ROLES),
   validateRequest({ body: assignDriverSchema }),
   asyncHandler(assignDriverToSalesOrderController),
+);
+salesOrdersRouter.post(
+  "/:id/replace-driver",
+  requireRoles(...MANAGER_ROLES),
+  validateRequest({ body: replaceSalesOrderDriverSchema }),
+  asyncHandler(replaceSalesOrderDriverController),
 );

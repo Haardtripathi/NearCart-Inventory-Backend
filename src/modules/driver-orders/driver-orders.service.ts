@@ -1,3 +1,4 @@
+import { parseTripStops } from "../dispatch/dispatch.planner";
 import { parsePhotoItems } from "../../utils/photoItems";
 import { AuditAction, DriverDispatchMode, NotificationLogType, PaymentStatus, Prisma, SalesOrderStatus } from "@prisma/client";
 
@@ -196,35 +197,6 @@ export async function listDriverOrders(driverId: string) {
     // part of an accepted trip, already at the shop, or an app that doesn't send accepts).
     offerExpiresAt: offerExpiresAt(order),
   }));
-}
-
-interface TripStopJson {
-  kind: "PICKUP" | "DROP";
-  orderIds: string[];
-  branchId?: string;
-  latitude: number;
-  longitude: number;
-}
-
-/** DeliveryTrip.stops may come back as a JSON string through the libSQL adapter (see
- *  parseDeclinedDriverIds) — tolerate both, and anything malformed as "no plan". */
-function parseTripStops(value: unknown): TripStopJson[] {
-  let parsed = value;
-  if (typeof parsed === "string") {
-    try {
-      parsed = JSON.parse(parsed);
-    } catch {
-      return [];
-    }
-  }
-  if (!Array.isArray(parsed)) return [];
-  return parsed.filter(
-    (stop): stop is TripStopJson =>
-      typeof stop === "object" &&
-      stop !== null &&
-      (stop.kind === "PICKUP" || stop.kind === "DROP") &&
-      Array.isArray(stop.orderIds),
-  );
 }
 
 /**

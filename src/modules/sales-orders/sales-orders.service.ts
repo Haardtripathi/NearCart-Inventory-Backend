@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 import {
   AuditAction,
   DriverDispatchMode,
@@ -1752,6 +1754,121 @@ export async function dispatchSalesOrder(
 
   const current = await getSalesOrderById(organizationId, orderId);
   void notifyStaffOfAutoAssignFailure(organizationId, current);
+  return current;
+}
+
+type ReplaceableOrder = {
+  id: string;
+  status: SalesOrderStatus;
+  assignedDriverId: string | null;
+  assignedAt: Date | null;
+  pickedUpAt: Date | null;
+  combinedDelivery: boolean;
+  deliveryTripId: string | null;
+};
+
+export async function canFindReplacementDriver(db: DbClient, order: ReplaceableOrder): Promise<boolean> {
+  if (order.status !== SalesOrderStatus.READY || order.pickedUpAt || !order.assignedDriverId ||
+      !order.assignedAt || order.combinedDelivery) return false;
+  if (!order.deliveryTripId) return true;
+  const sibling = await db.salesOrder.findFirst({
+    where: {
+      deliveryTripId: order.deliveryTripId,
+      id: { not: order.id },
+      status: { in: ACTIVE_DRIVER_ORDER_STATUSES },
+    },
+    select: { id: true },
+  });
+  return sibling === null;
+}
+
+/**
+ * Release exactly the assignment shown to staff, then hand the order to the shop's chosen own
+ * driver or ask the pool. An own driver who can't take it is refused before anything changes.
+ */
+export async function replaceSalesOrderDriver(
+  organizationId: string,
+  orderId: string,
+  actorUserId: string,
+  expected: { expectedDriverId: string; expectedAssignedAt: string; dispatchMode?: DriverDispatchMode; driverId?: string },
+) {
+  const driverId = expected.expectedDriverId;
+  const assignedAt = new Date(expected.expectedAssignedAt);
+  // The old assignment is the idempotency key; there can only be one release of it.
+  const releaseId = `staff-driver-release-${createHash("sha256")
+    .update(JSON.stringify([orderId, driverId, assignedAt.toISOString()])).digest("hex")}`;
+  const ownDriverId = expected.dispatchMode === DriverDispatchMode.OWN_DRIVER ? expected.driverId : undefined;
+  if (ownDriverId && !(await prisma.auditLog.findUnique({ where: { id: releaseId }, select: { id: true } }))) {
+    const order = await getSalesOrderById(organizationId, orderId);
+    if (ownDriverId === driverId) throw ApiError.badRequest("Pick a different driver.");
+    await assertOwnDriverAvailable(order.branchId, ownDriverId);
+  }
+  const released = await prisma.$transaction(async (tx) => {
+    const previous = await tx.auditLog.findUnique({ where: { id: releaseId }, select: { id: true } });
+    if (previous) return null;
+    const order = await tx.salesOrder.findFirst({ where: { id: orderId, organizationId } });
+    if (!order) throw ApiError.notFound("Sales order not found");
+    if (order.assignedDriverId !== driverId || order.assignedAt?.getTime() !== assignedAt.getTime() ||
+        !(await canFindReplacementDriver(tx, order))) {
+      throw ApiError.conflict("This assignment changed or cannot be replaced here. Refresh the order.");
+    }
+
+    const { count } = await tx.salesOrder.updateMany({
+      where: {
+        id: orderId, organizationId, status: SalesOrderStatus.READY, pickedUpAt: null,
+        assignedDriverId: driverId, assignedAt, deliveryTripId: order.deliveryTripId,
+      },
+      data: {
+        assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null,
+        deliveryTripId: null,
+        // A trip's split fare goes back to this order's own; the dispatcher sets it again for a trip.
+        driverDeliveryFee: order.estimatedDistanceKm != null ? toDecimal(computeDriverFare(order.estimatedDistanceKm)) : null,
+        driverDispatchMode: ownDriverId ? DriverDispatchMode.OWN_DRIVER : DriverDispatchMode.NEARCART,
+        declinedByDriverIds: [...new Set([...parseDeclinedDriverIds(order.declinedByDriverIds), driverId])],
+      },
+    });
+    if (count !== 1) throw ApiError.conflict("This assignment changed. Refresh the order.");
+    if (order.deliveryTripId) {
+      const delivered = await tx.salesOrder.count({
+        where: { deliveryTripId: order.deliveryTripId, status: { in: FINISHED_BY_DRIVER_STATUSES } },
+      });
+      await tx.deliveryTrip.updateMany({
+        where: { id: order.deliveryTripId, status: "ACTIVE" },
+        data: { status: delivered ? "COMPLETED" : "CANCELLED", completedAt: new Date(), stops: [] },
+      });
+    }
+    await createAuditLog(tx, {
+      id: releaseId, organizationId, actorUserId, action: AuditAction.UPDATE,
+      entityType: "SalesOrder", entityId: orderId,
+      before: { assignedDriverId: driverId, assignedAt, deliveryTripId: order.deliveryTripId },
+      after: { assignedDriverId: null },
+      meta: { reason: "STAFF_REPORTED_NO_SHOW" },
+    });
+    return order;
+  }, INTERACTIVE_TRANSACTION_OPTIONS);
+
+  if (!released) return getSalesOrderById(organizationId, orderId);
+
+  void sendPushToDriver(driverId, {
+    title: "Pickup assignment ended",
+    body: `The shop requested another driver for order #${released.orderNumber}.`,
+    data: { type: "ORDER_UNASSIGNED", orderId },
+    channelId: "order_alert",
+  }).catch((error) => console.warn("[sales-orders] Failed to notify replaced driver", error));
+
+  try {
+    if (ownDriverId) return await assignDriverToSalesOrder(organizationId, orderId, actorUserId, ownDriverId);
+    const outcome = await dispatchAndReport(organizationId, orderId, "staff-driver-replacement");
+    if (outcome.assigned && outcome.order) return outcome.order;
+  } catch (error) {
+    console.warn(`[sales-orders] Replacement dispatch failed for ${orderId}`, error);
+  }
+  const current = await getSalesOrderById(organizationId, orderId);
+  // Lost a race since the check above: the order waits for the shop to pick again.
+  if (ownDriverId && !current.assignedDriverId) void notifyStaffOwnDriverNeeded(organizationId, current, "UNAVAILABLE");
+  if (!current.assignedDriverId && current.status === SalesOrderStatus.READY && current.externalOrderId) {
+    void notifyOrderEvent({ externalOrderId: current.externalOrderId, status: current.status, eventType: "DRIVER_UNASSIGNED" });
+  }
   return current;
 }
 

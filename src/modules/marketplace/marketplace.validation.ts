@@ -127,6 +127,7 @@ export const createBridgedSalesOrderSchema = z.object({
   delivery: z
     .object({
       checkoutGroupId: z.string().trim().min(1).max(64).nullable().optional(),
+      dispatchRecipientKey: z.string().regex(/^[a-f0-9]{64}$/).optional(),
       combinedDelivery: z.boolean().optional(),
       deliverySpeed: z.enum(["STANDARD", "SAVER"]).optional(),
     })

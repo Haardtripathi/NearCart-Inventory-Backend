@@ -79,6 +79,15 @@ export const dispatchSalesOrderSchema = z
   })
   .refine(ownDriverRequired, { message: "Pick one of your drivers", path: ["driverId"] });
 
+export const replaceSalesOrderDriverSchema = z
+  .object({
+    expectedDriverId: trimmedString,
+    expectedAssignedAt: z.string().datetime(),
+    dispatchMode: z.nativeEnum(DriverDispatchMode).optional(),
+    driverId: trimmedString.optional(),
+  })
+  .refine(ownDriverRequired, { message: "Pick one of your drivers", path: ["driverId"] });
+
 /**
  * Shop-side partial fulfilment: "of what this customer ordered, here is what I can actually
  * supply". `availableQuantity: 0` means "cannot supply this item at all" — which is exactly why

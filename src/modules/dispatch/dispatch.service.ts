@@ -43,6 +43,8 @@ import {
   bestRoute,
   buildStops,
   haversineKm,
+  evaluateRoute,
+  remainingTripStops,
   planDispatch,
   tripFare,
   vehicleCapacity,
@@ -100,6 +102,7 @@ const orderSelect = {
   readyAt: true,
   createdAt: true,
   checkoutGroupId: true,
+  dispatchRecipient: { select: { recipientKey: true } },
   combinedDelivery: true,
   deliverySpeed: true,
   deliveryTripId: true,
@@ -107,18 +110,16 @@ const orderSelect = {
   declinedByDriverIds: true,
   estimatedDistanceKm: true,
   driverDeliveryFee: true,
-  customerId: true,
-  customer: { select: { phone: true } },
   branch: { select: { latitude: true, longitude: true } },
 } satisfies Prisma.SalesOrderSelect;
 
 type LoadedOrder = Prisma.SalesOrderGetPayload<{ select: typeof orderSelect }>;
 
-function customerKeyOf(order: LoadedOrder, drop: { latitude: number; longitude: number }): string {
-  // One checkout = one person at one address. Otherwise: same phone at (about) the same spot.
+function customerKeyOf(order: LoadedOrder): string {
+  // Keep known checkout siblings together. With older independent orders there is no verified
+  // recipient identity, so keep their handoffs separate even when the pin or phone matches.
   if (order.checkoutGroupId) return `g:${order.checkoutGroupId}`;
-  const who = order.customer?.phone ?? order.customerId ?? order.id;
-  return `p:${who}|${drop.latitude.toFixed(4)},${drop.longitude.toFixed(4)}`;
+  return order.dispatchRecipient ? `r:${order.dispatchRecipient.recipientKey}` : `o:${order.id}`;
 }
 
 function toPlannerOrder(order: LoadedOrder, now: number): PlannerOrder | null {
@@ -130,7 +131,7 @@ function toPlannerOrder(order: LoadedOrder, now: number): PlannerOrder | null {
     branchId: order.branchId,
     pickup: { latitude: order.branch.latitude, longitude: order.branch.longitude },
     drop,
-    customerKey: customerKeyOf(order, drop),
+    customerKey: customerKeyOf(order),
     groupId: order.combinedDelivery && order.checkoutGroupId ? order.checkoutGroupId : null,
     speed: order.deliverySpeed === DeliverySpeed.SAVER ? "SAVER" : "STANDARD",
     readyAgoMin: Math.max(0, (now - readyAt) / 60_000),
@@ -204,7 +205,7 @@ async function loadDrivers(now: number) {
       lastKnownLongitude: true,
       assignedOrders: {
         where: { status: { in: ACTIVE_DRIVER_ORDER_STATUSES } },
-        select: orderSelect,
+        select: { ...orderSelect, deliveryTrip: { select: { stops: true } } },
       },
     },
   });
@@ -223,7 +224,11 @@ async function loadDrivers(now: number) {
       hasUntrackedActiveOrders: untracked || tripUnmappable,
       trip:
         active.length > 0 && !untracked && !tripUnmappable
-          ? { id: active[0]!.deliveryTripId as string, orders: tripOrders as PlannerOrder[] }
+          ? {
+              id: active[0]!.deliveryTripId as string,
+              orders: tripOrders as PlannerOrder[],
+              stops: remainingTripStops(active[0]!.deliveryTrip?.stops, tripOrders as PlannerOrder[]),
+            }
           : null,
     };
   });
@@ -420,7 +425,7 @@ export async function refreshTrip(tripId: string | null | undefined): Promise<vo
     await prisma.$transaction(async (tx) => {
       const trip = await tx.deliveryTrip.findUnique({
         where: { id: tripId },
-        select: { id: true, status: true, driver: { select: { lastKnownLatitude: true, lastKnownLongitude: true } } },
+        select: { id: true, status: true, stops: true, driver: { select: { lastKnownLatitude: true, lastKnownLongitude: true } } },
       });
       if (!trip || trip.status !== DeliveryTripStatus.ACTIVE) return;
 
@@ -446,7 +451,10 @@ export async function refreshTrip(tripId: string | null | undefined): Promise<vo
         trip.driver.lastKnownLatitude != null && trip.driver.lastKnownLongitude != null
           ? { latitude: trip.driver.lastKnownLatitude, longitude: trip.driver.lastKnownLongitude }
           : null;
-      const route = remaining.length > 0 ? bestRoute(start, buildStops(remaining), {}, plannerConfig()) : null;
+      const config = plannerConfig();
+      const stops = remainingTripStops(trip.stops, remaining);
+      const route = (stops && evaluateRoute(start, stops, {}, config))
+        || bestRoute(start, buildStops(remaining), {}, config);
       const money = await recomputeTripMoney(tx, tripId, now);
       await tx.deliveryTrip.update({
         where: { id: tripId },

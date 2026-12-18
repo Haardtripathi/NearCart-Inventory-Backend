@@ -80,6 +80,46 @@ describe("route search", () => {
 });
 
 describe("scenario table", () => {
+  it("splits a basket when another basket takes the only driver able to carry it whole", () => {
+    const orders = ["first", "second"].flatMap((groupId) =>
+      [0, 1, 2].map((i) => order({
+        groupId, customerKey: groupId, branchId: `shop-${i}`,
+        pickup: at(i * 0.1, 0), drop: at(2, 0), readyAgoMin: 20,
+      })),
+    );
+    const drivers = [driver("large", at(0, 0)), ...Array.from({ length: 3 }, (_, i) =>
+      driver(`small-${i}`, at(0, 0), { capacity: 2 }))];
+    const result = plan(orders, drivers);
+    expect(result.unassignedOrderIds).toEqual([]);
+    expect(result.assignments.flatMap((assignment) => assignment.addOrderIds).sort())
+      .toEqual(orders.map((order) => order.id).sort());
+  });
+
+  it("accounts for every order in a nearby Saver pile-up without duplicate drivers or overcapacity", () => {
+    const orders = Array.from({ length: 24 }, (_, i) => order({
+      branchId: `shop-${i % 2}`, pickup: at((i % 2) * 0.1, 0),
+      drop: at(2 + (i % 4) * 0.05, 0), speed: "SAVER", readyAgoMin: 20,
+    }));
+    const drivers = Array.from({ length: 8 }, (_, i) => driver(`driver-${i}`, at(0, 0)));
+    const result = plan(orders, drivers);
+    expect(result.rush).toBe(true);
+    expect(result.holds).toEqual([]);
+    const assigned = result.assignments.flatMap((assignment) => assignment.addOrderIds);
+    expect(new Set(assigned).size).toBe(assigned.length);
+    expect([...assigned, ...result.unassignedOrderIds].sort()).toEqual(orders.map((order) => order.id).sort());
+    expect(new Set(result.assignments.map((assignment) => assignment.driverId)).size).toBe(result.assignments.length);
+    for (const assignment of result.assignments) {
+      expect(assignment.addOrderIds.length).toBeLessThanOrEqual(4);
+      const picked = new Set<string>();
+      for (const stop of assignment.stops) {
+        for (const id of stop.orderIds) {
+          if (stop.kind === "PICKUP") picked.add(id);
+          else expect(picked.has(id)).toBe(true);
+        }
+      }
+    }
+  });
+
   it("1. single order goes to the nearest driver", () => {
     const o = order({ pickup: at(0, 0), drop: at(2, 0) });
     const result = plan([o], [driver("far", at(5, 0)), driver("near", at(0.5, 0))]);
@@ -142,6 +182,37 @@ describe("scenario table", () => {
     expect(result.assignments[0]!.stops.filter((s) => s.kind === "PICKUP")).toHaveLength(1);
   });
 
+  it("dispatches a ready two-shop Saver basket without waiting for another customer", () => {
+    const basket = [0, 0.2].map((north, index) => order({
+      groupId: "basket", customerKey: "customer", branchId: `shop-${index}`,
+      speed: "SAVER", pickup: at(north, 0), drop: at(2, 0),
+    }));
+    const result = plan(basket, [driver("near", at(0, 0))]);
+    expect(result.holds).toEqual([]);
+    expect(result.assignments).toMatchObject([{ kind: "BASKET", addOrderIds: basket.map(({ id }) => id) }]);
+  });
+
+  it("sends a late Saver basket sibling without starting another hold", () => {
+    const late = order({
+      groupId: "basket", speed: "SAVER", pickup: at(0, 0), drop: at(2, 0), readyAgoMin: 0,
+    });
+    const result = plan([late], [driver("near", at(0, 0))], { basket: 0 });
+    expect(result.holds).toEqual([]);
+    expect(result.assignments).toMatchObject([{ kind: "SINGLE", addOrderIds: [late.id] }]);
+  });
+
+  it("chooses a feasible Saver stack when the best geographic pair has no common driver", () => {
+    const a = order({ branchId: "shop", speed: "SAVER", pickup: at(0, 0), drop: at(2, 0), declinedBy: ["d2"] });
+    const b = order({ branchId: "shop", speed: "SAVER", pickup: at(0, 0), drop: at(2, 0), declinedBy: ["d1"], readyAgoMin: 12 });
+    const c = order({ branchId: "shop", speed: "SAVER", pickup: at(0, 0), drop: at(2, 0.3), declinedBy: ["d2"] });
+    const result = plan([a, b, c], [driver("d1", at(0, 0)), driver("d2", at(0, 0))]);
+    expect(result.holds).toEqual([]);
+    expect(result.assignments).toEqual(expect.arrayContaining([
+      expect.objectContaining({ kind: "STACKED", driverId: "d1", addOrderIds: [a.id, c.id] }),
+      expect.objectContaining({ kind: "SINGLE", driverId: "d2", addOrderIds: [b.id] }),
+    ]));
+  });
+
   it("8b. STANDARD orders of different customers are never stacked", () => {
     const one = order({ branchId: "S", pickup: at(0, 0), drop: at(2, 0) });
     const two = order({ branchId: "S", pickup: at(0, 0), drop: at(2.2, 0) });
@@ -183,6 +254,20 @@ describe("scenario table", () => {
     const busy = driver("busy", at(0, 0), { trip: { id: "t", orders: [onboard] } });
     const result = plan([newcomer], [busy]);
     expect(result.assignments).toHaveLength(0);
+  });
+
+  it("can share one pickup for two customers in the same building and serve Standard first", () => {
+    const pickup = at(0, 0);
+    const drop = at(1.5, 0);
+    const first = order({ branchId: "shop", pickup, drop });
+    const second = order({ branchId: "shop", pickup, drop, speed: "SAVER" });
+    const busy = driver("busy", at(-0.1, 0), { trip: { id: "t", orders: [first] } });
+    const result = plan([second], [busy]);
+    expect(result.assignments[0]?.stops.map(({ kind, orderIds }) => ({ kind, orderIds }))).toEqual([
+      { kind: "PICKUP", orderIds: [first.id, second.id] },
+      { kind: "DROP", orderIds: [first.id] },
+      { kind: "DROP", orderIds: [second.id] },
+    ]);
   });
 
   it("10c. SAVER customers on board accept a short detour for a new SAVER pickup", () => {

@@ -1,6 +1,7 @@
 import { pricePhotoItems } from "./photo-items.service";
 import type { Request, Response } from "express";
 
+import { prisma } from "../../config/prisma";
 import { assertBranchAccessOrThrow, resolveBranchFilter } from "../../utils/branchAccess";
 import { sendSuccess } from "../../utils/ApiResponse";
 import { buildOrderPaymentView } from "../../utils/orderPayment";
@@ -9,6 +10,7 @@ import { getDispatchHold } from "../dispatch/dispatch.service";
 import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
 import {
   assignDriverToSalesOrder,
+  canFindReplacementDriver,
   cancelSalesOrder,
   confirmSalesOrder,
   createSalesOrder,
@@ -19,6 +21,7 @@ import {
   markSalesOrderReady,
   proposePartialFulfilment,
   rejectSalesOrder,
+  replaceSalesOrderDriver,
   updateSalesOrder,
 } from "./sales-orders.service";
 
@@ -98,7 +101,10 @@ export async function createSalesOrderController(req: Request, res: Response) {
 
 export async function getSalesOrderController(req: Request, res: Response) {
   const data = await assertCanAccessOrder(req, req.auth!.activeOrganizationId!, req.params.id!);
-  return sendSuccess(res, 200, "Sales order fetched successfully", await withFullOrderView(data));
+  const driverReplacement = await canFindReplacementDriver(prisma, data)
+    ? { expectedDriverId: data.assignedDriverId, expectedAssignedAt: data.assignedAt?.toISOString() }
+    : null;
+  return sendSuccess(res, 200, "Sales order fetched successfully", { ...await withFullOrderView(data), driverReplacement });
 }
 
 export async function updateSalesOrderController(req: Request, res: Response) {
@@ -157,6 +163,13 @@ export async function dispatchSalesOrderController(req: Request, res: Response) 
     driverId: req.body.driverId,
   });
   return sendSuccess(res, 200, "Driver dispatch updated", await withFullOrderView(data));
+}
+
+export async function replaceSalesOrderDriverController(req: Request, res: Response) {
+  const organizationId = req.auth!.activeOrganizationId!;
+  await assertCanAccessOrder(req, organizationId, req.params.id!);
+  const order = await replaceSalesOrderDriver(organizationId, req.params.id!, req.auth!.userId, req.body);
+  return sendSuccess(res, 200, "Driver replacement requested", await withFullOrderView(order));
 }
 
 export async function assignDriverToSalesOrderController(req: Request, res: Response) {

@@ -1223,6 +1223,7 @@ model SalesOrder {
   // stacked with other customers' orders for a cheaper fee. `deliveryTripId` = the driver trip
   // (one driver, ordered pickups/drops) this order is on.
   checkoutGroupId        String?
+  dispatchRecipient      SalesOrderDispatchRecipient?
   combinedDelivery       Boolean             @default(false)
   deliverySpeed          DeliverySpeed       @default(STANDARD)
   deliveryTripId         String?
@@ -1262,6 +1263,13 @@ model SalesOrder {
   @@index([status, assignedDriverId, createdAt])
   @@index([checkoutGroupId])
   @@index([deliveryTripId])
+}
+
+// Only dispatch reads this relation. Order serializers do not expose the grouping key.
+model SalesOrderDispatchRecipient {
+  salesOrderId String     @id
+  recipientKey String
+  salesOrder   SalesOrder @relation(fields: [salesOrderId], references: [id], onDelete: Cascade)
 }
 
 enum DeliverySpeed {

@@ -38,10 +38,13 @@ import { createAuditLog } from "../audit/audit.service";
 import {
   acceptPartialFulfilment,
   declinePartialFulfilment,
+  parseDeliveryAddressCoords,
   type RevisedPaymentInput,
 } from "../sales-orders/sales-orders.service";
 import { cancelSalesOrder } from "../sales-orders/sales-orders.service";
 import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
+import { plannerConfig } from "../dispatch/dispatch.service";
+import { evaluateRoute, remainingTripStops, type PlannerStop } from "../dispatch/dispatch.planner";
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { sendPushToOrgStaff, sendPushToTokens } from "../../services/push-notification.service";
 import { MANAGER_ROLES } from "../../constants/roles";
@@ -996,6 +999,7 @@ interface CreateBridgedSalesOrderInput {
   payment?: BridgedOrderPaymentInput | null;
   delivery?: {
     checkoutGroupId?: string | null;
+    dispatchRecipientKey?: string;
     combinedDelivery?: boolean;
     deliverySpeed?: "STANDARD" | "SAVER";
   } | null;
@@ -1355,6 +1359,9 @@ export async function createBridgedSalesOrder(
           deliveryAddress: toNullableJsonValue(deliveryAddress),
           photoItems: photoItems ? toNullableJsonValue(photoItems) : undefined,
           checkoutGroupId: input.delivery?.checkoutGroupId ?? null,
+          ...(input.delivery?.dispatchRecipientKey && {
+            dispatchRecipient: { create: { recipientKey: input.delivery.dispatchRecipientKey } },
+          }),
           combinedDelivery: Boolean(input.delivery?.combinedDelivery && input.delivery?.checkoutGroupId),
           deliverySpeed: input.delivery?.deliverySpeed === "SAVER" ? DeliverySpeed.SAVER : DeliverySpeed.STANDARD,
           paymentStatus,
@@ -1452,7 +1459,21 @@ export async function createBridgedSalesOrder(
 export async function getSalesOrderByExternalId(externalOrderId: string) {
   const order = await prisma.salesOrder.findUnique({
     where: { externalOrderId },
-    include: { assignedDriver: { select: { fullName: true, phone: true, vehicleType: true } } },
+    include: {
+      assignedDriver: {
+        select: { fullName: true, phone: true, vehicleType: true, lastKnownLatitude: true, lastKnownLongitude: true, lastLocationAt: true },
+      },
+      branch: { select: { latitude: true, longitude: true } },
+      deliveryTrip: {
+        select: {
+          status: true, driverId: true, stops: true,
+          orders: {
+            where: { status: { in: [SalesOrderStatus.READY, SalesOrderStatus.OUT_FOR_DELIVERY] } },
+            select: { id: true, status: true, assignedDriverId: true },
+          },
+        },
+      },
+    },
   });
 
   if (!order) {
@@ -1462,13 +1483,64 @@ export async function getSalesOrderByExternalId(externalOrderId: string) {
   // Whether the assigned driver has said yes yet — NearCart's fallback for a lost DRIVER_ACCEPTED
   // webhook. Null with a driver = the offer is still waiting for an answer.
   const acceptance = await resolveDriverAcceptance([order]);
+  const driverAcceptedAt = acceptance.get(order.id) ?? null;
 
   return {
     ...summarizeSalesOrder(order),
-    driverAcceptedAt: acceptance.get(order.id)?.toISOString() ?? null,
+    driverAcceptedAt: driverAcceptedAt?.toISOString() ?? null,
+    deliveryEtaMinutes: (driverAcceptedAt || order.status === SalesOrderStatus.OUT_FOR_DELIVERY)
+      ? estimateRemainingDeliveryMinutes(order) : null,
     noDriverCancelAt: noDriverCancelAt(order)?.toISOString() ?? null,
     notPackedCancelAt: notPackedCancelAt(order)?.toISOString() ?? null,
   };
+}
+
+function estimateRemainingDeliveryMinutes(order: {
+  id: string;
+  status: SalesOrderStatus;
+  assignedDriverId: string | null;
+  assignedDriver: { lastKnownLatitude: number | null; lastKnownLongitude: number | null; lastLocationAt: Date | null } | null;
+  branch: { latitude: number | null; longitude: number | null };
+  deliveryAddress: unknown;
+  deliveryTrip: {
+    status: string;
+    driverId: string;
+    stops: unknown;
+    orders: Array<{ id: string; status: SalesOrderStatus; assignedDriverId: string | null }>;
+  } | null;
+}): number | null {
+  if (order.status !== SalesOrderStatus.READY && order.status !== SalesOrderStatus.OUT_FOR_DELIVERY) return null;
+  const driver = order.assignedDriver;
+  if (driver?.lastKnownLatitude == null || driver.lastKnownLongitude == null || !driver.lastLocationAt ||
+      Date.now() - driver.lastLocationAt.getTime() > env.DRIVER_LOCATION_STALE_MINUTES * 60_000) return null;
+
+  const stops: PlannerStop[] = [];
+  const trip = order.deliveryTrip;
+  if (trip) {
+    if (trip.status !== "ACTIVE" || trip.driverId !== order.assignedDriverId) return null;
+    const activeOrders = trip.orders.filter((item) => item.assignedDriverId === trip.driverId)
+      .map((item) => ({ id: item.id, pickedUp: item.status === SalesOrderStatus.OUT_FOR_DELIVERY }));
+    const remaining = remainingTripStops(trip.stops, activeOrders);
+    if (!remaining) return null;
+    stops.push(...remaining);
+  } else {
+    // Manual and own-driver assignments have no shared trip.
+    const drop = parseDeliveryAddressCoords(order.deliveryAddress);
+    if (!drop) return null;
+    if (order.status === SalesOrderStatus.READY) {
+      const { latitude, longitude } = order.branch;
+      if (latitude == null || longitude == null) return null;
+      stops.push({ kind: "PICKUP", orderIds: [order.id], latitude, longitude });
+    }
+    stops.push({ kind: "DROP", orderIds: [order.id], ...drop });
+  }
+
+  const route = evaluateRoute(
+    { latitude: driver.lastKnownLatitude, longitude: driver.lastKnownLongitude },
+    stops, {}, plannerConfig(),
+  );
+  const minutes = route?.dropAtMin[order.id];
+  return minutes != null && Number.isFinite(minutes) ? Math.max(1, Math.ceil(minutes)) : null;
 }
 
 /**

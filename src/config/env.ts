@@ -121,7 +121,8 @@ const envSchema = z
     ADD_ITEMS_HOLD_MINUTES: z.coerce.number().positive().default(5),
     // Max distance (km) a driver's last known location may be from a branch's pickup point to be
     // considered for nearest-free-driver auto-assignment (see sales-orders driver-matching logic).
-    DRIVER_MATCH_RADIUS_KM: z.coerce.number().positive().default(15),
+    // 5 km (owner, 2026-12-19): the ride to the shop isn't paid, so nobody should ride far for it.
+    DRIVER_MATCH_RADIUS_KM: z.coerce.number().positive().default(5),
     // Bug found live during the 2026-08-09 scenario sweep ("driver location stops updating
     // mid-delivery"): `Driver.lastLocationAt` is written on every location ping (see
     // driver-orders.service.ts updateDriverLocation) but was never read anywhere — a driver whose

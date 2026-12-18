@@ -11,7 +11,7 @@ import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
 import { upsertDeviceToken } from "../../services/device-tokens.service";
 import { driverSupportsAccept, getMissedOffersResetAt, markMissedOffersReset } from "./driver-client-caps";
-import { uploadImageToCloudinary } from "../uploads/uploads.service";
+import { deleteCloudinaryImage, uploadImageToCloudinary } from "../uploads/uploads.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { buildOrderPaymentView, isSettledOnDelivery } from "../../utils/orderPayment";
 import { runStockTransaction } from "../inventory/inventory.service";
@@ -112,6 +112,8 @@ function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder
     deliveredAt: order.deliveredAt,
     deliveryProofPhotoUrl: order.deliveryProofPhotoUrl,
     pickupPhotoUrl: order.pickupPhotoUrl,
+    deliveryProofPhotoUrls: order.deliveryProofPhotoUrls,
+    pickupPhotoUrls: order.pickupPhotoUrls,
     // Pickup and delivery are refused without a photo — the clients ask for one first.
     photosRequired: env.DRIVER_PHOTOS_REQUIRED,
     // Delivery batching (2026-09-26). Orders sharing a deliveryTripId are one multi-stop trip —
@@ -523,14 +525,25 @@ export interface DriverPhoto {
   originalname: string;
 }
 
-async function uploadDriverPhoto(driverId: string, photo: DriverPhoto) {
-  const { url } = await uploadImageToCloudinary({
-    fileBuffer: photo.buffer,
-    originalFilename: photo.originalname,
-    scope: "general",
-    ownerId: `driver-${driverId}`,
-  });
-  return url;
+/** Uploads every photo of one step, or none: if one fails, the ones that got through are removed. */
+async function uploadDriverPhotos(driverId: string, photos: DriverPhoto[]): Promise<string[]> {
+  const results = await Promise.allSettled(
+    photos.map((photo) =>
+      uploadImageToCloudinary({
+        fileBuffer: photo.buffer,
+        originalFilename: photo.originalname,
+        scope: "general",
+        ownerId: `driver-${driverId}`,
+      }),
+    ),
+  );
+  const urls = results.flatMap((result) => (result.status === "fulfilled" ? [result.value.url] : []));
+  const failed = results.find((result) => result.status === "rejected");
+  if (failed) {
+    void Promise.allSettled(urls.map((url) => deleteCloudinaryImage(url)));
+    throw failed.reason;
+  }
+  return urls;
 }
 
 /**
@@ -538,7 +551,7 @@ async function uploadDriverPhoto(driverId: string, photo: DriverPhoto) {
  * upload leaves the order where it was. Pickup and delivery both answer a repeated call (the app's
  * retry after a lost reply) with the finished order instead of an error.
  */
-export async function pickupDriverOrder(driverId: string, orderId: string, photo?: DriverPhoto) {
+export async function pickupDriverOrder(driverId: string, orderId: string, photos: DriverPhoto[] = []) {
   const order = await findAssignedOrder(driverId, orderId);
 
   if (order.status === SalesOrderStatus.OUT_FOR_DELIVERY) {
@@ -547,10 +560,10 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
   if (order.status !== SalesOrderStatus.READY) {
     throw ApiError.badRequest("Only orders that are READY can be picked up");
   }
-  if (!photo && env.DRIVER_PHOTOS_REQUIRED) {
+  if (photos.length === 0 && env.DRIVER_PHOTOS_REQUIRED) {
     throw ApiError.badRequest("Take a photo of the packed order first. If you can't see the camera, update your app.");
   }
-  const pickupPhotoUrl = photo ? await uploadDriverPhoto(driverId, photo) : undefined;
+  const pickupPhotoUrls = await uploadDriverPhotos(driverId, photos);
 
   const updated = await prisma.$transaction(async (tx) => {
     // Guard against two concurrent pickup calls for the same order (e.g. a flaky mobile client
@@ -564,7 +577,9 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
       data: {
         status: SalesOrderStatus.OUT_FOR_DELIVERY,
         pickedUpAt: new Date(),
-        ...(pickupPhotoUrl ? { pickupPhotoUrl, pickupPhotoAt: new Date() } : {}),
+        ...(pickupPhotoUrls.length > 0
+          ? { pickupPhotoUrl: pickupPhotoUrls[0], pickupPhotoUrls, pickupPhotoAt: new Date() }
+          : {}),
       },
     });
 
@@ -611,7 +626,7 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
 export async function deliverDriverOrder(
   driverId: string,
   orderId: string,
-  photo?: DriverPhoto,
+  photos: DriverPhoto[] = [],
 ) {
   const order = await findAssignedOrder(driverId, orderId);
 
@@ -621,11 +636,11 @@ export async function deliverDriverOrder(
   if (order.status !== SalesOrderStatus.OUT_FOR_DELIVERY) {
     throw ApiError.badRequest("Only orders that are OUT_FOR_DELIVERY can be marked delivered");
   }
-  if (!photo && env.DRIVER_PHOTOS_REQUIRED) {
+  if (photos.length === 0 && env.DRIVER_PHOTOS_REQUIRED) {
     throw ApiError.badRequest("Take a photo of the order at the customer's door first.");
   }
 
-  const deliveryProofPhotoUrl = photo ? await uploadDriverPhoto(driverId, photo) : undefined;
+  const deliveryProofPhotoUrls = await uploadDriverPhotos(driverId, photos);
 
   const updated = await prisma.$transaction(async (tx) => {
     // Guard against two concurrent deliver calls for the same order — see pickupDriverOrder
@@ -637,8 +652,8 @@ export async function deliverDriverOrder(
         deliveredAt: new Date(),
         // Cash on delivery: the driver just took the money — see isSettledOnDelivery.
         ...(isSettledOnDelivery(order) ? { paymentStatus: PaymentStatus.PAID } : {}),
-        ...(deliveryProofPhotoUrl
-          ? { deliveryProofPhotoUrl, deliveryProofPhotoAt: new Date() }
+        ...(deliveryProofPhotoUrls.length > 0
+          ? { deliveryProofPhotoUrl: deliveryProofPhotoUrls[0], deliveryProofPhotoUrls, deliveryProofPhotoAt: new Date() }
           : {}),
       },
     });

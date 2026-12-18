@@ -78,6 +78,48 @@ describe("driver photos", () => {
     expect(done.deliveryProofPhotoUrl).not.toBe(done.pickupPhotoUrl);
   });
 
+  it("keeps several photos of one step, shows them to the shop and driver, and refuses a sixth", async () => {
+    const { id, step, row } = await assignedOrder();
+    const send = (name: string, count: number) => {
+      let call = step(name);
+      for (let i = 0; i < count; i += 1) call = call.attach("photo", JPEG, { filename: `p${i}.jpg`, contentType: "image/jpeg" });
+      return call;
+    };
+
+    const six = await send("pickup", 6);
+    expect(six.status).toBe(400);
+    expect(six.body.message).toBe("You can send up to 5 photos");
+    expect((await row()).status).toBe("READY");
+
+    // One of three fails: nothing is saved, and the two that got through are removed again.
+    cloud.upload.mockRejectedValueOnce(ApiError.badRequest("Image upload failed"));
+    expect((await send("pickup", 3)).status).toBe(400);
+    expect(await row()).toMatchObject({ status: "READY", pickupPhotoUrl: null, pickupPhotoUrls: null });
+    expect(cloud.remove).toHaveBeenCalledTimes(2);
+
+    const picked = await send("pickup", 3);
+    expect(picked.status).toBe(200);
+    const urls = picked.body.data.pickupPhotoUrls;
+    expect(new Set(urls).size).toBe(3);
+    expect(picked.body.data.pickupPhotoUrl).toBe(urls[0]);
+    expect((await send("deliver", 2)).status).toBe(200);
+
+    const { organizationId } = await row();
+    const shop = await request(app)
+      .get(`/api/sales-orders/${id}`)
+      .set("Authorization", `Bearer ${await getSuperAdminToken()}`)
+      .set("X-Organization-Id", organizationId);
+    expect(shop.body.data.pickupPhotoUrls).toEqual(urls);
+    expect(shop.body.data.deliveryProofPhotoUrls).toHaveLength(2);
+
+    await prisma.salesOrder.update({ where: { id }, data: { pickupPhotoAt: new Date(Date.now() - 91 * DAY) } });
+    cloud.remove.mockClear();
+    await deleteOldDriverPhotos();
+    expect(cloud.remove.mock.calls.map(([url]) => url).sort()).toEqual([...urls].sort());
+    expect(await row()).toMatchObject({ pickupPhotoUrl: null, pickupPhotoUrls: null });
+    expect((await row()).deliveryProofPhotoUrls).toHaveLength(2);
+  });
+
   it("leaves the order where it was when the upload fails", async () => {
     env.DRIVER_PHOTOS_REQUIRED = true;
     const { step, row } = await assignedOrder();

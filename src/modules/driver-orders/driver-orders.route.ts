@@ -42,14 +42,15 @@ driverOrdersRouter.use(authenticateDriver);
 driverOrdersRouter.use(trackDriverClientCaps);
 
 // Same memoryStorage + image-only multer pattern as driver-verification.route.ts's photoUpload —
-// pickup and delivery photos get streamed straight to Cloudinary, never touching disk. `.single("photo")` is wired via a small wrapper (not the plain
-// `photoUpload.single("photo")` middleware directly) so a bad/oversized upload here degrades to a
+// pickup and delivery photos get streamed straight to Cloudinary, never touching disk. Wired via
+// a small wrapper (not the plain multer middleware) so a bad/oversized upload here degrades to a
 // clean 400 instead of an unhandled multer error, same as that other route.
 // A phone camera can go past the general 5 MB limit, and a refused photo would strand the driver.
 const DRIVER_PHOTO_MAX_BYTES = Math.max(env.IMAGE_UPLOAD_MAX_BYTES, 10 * 1024 * 1024);
+const DRIVER_PHOTOS_MAX = 5;
 const driverPhotoUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: DRIVER_PHOTO_MAX_BYTES, files: 1 },
+  limits: { fileSize: DRIVER_PHOTO_MAX_BYTES, files: DRIVER_PHOTOS_MAX },
   fileFilter: (_req, file, callback) => {
     if (!file.mimetype.startsWith("image/")) {
       callback(ApiError.badRequest("Only image uploads are supported"));
@@ -60,10 +61,15 @@ const driverPhotoUpload = multer({
 });
 
 function handleDriverPhotoUpload(req: Request, res: Response, next: NextFunction) {
-  driverPhotoUpload.single("photo")(req, res, (error: unknown) => {
+  // Several files under the same field name: an order can be more bags than fit in one picture.
+  driverPhotoUpload.array("photo", DRIVER_PHOTOS_MAX)(req, res, (error: unknown) => {
     if (error instanceof multer.MulterError) {
       if (error.code === "LIMIT_FILE_SIZE") {
         next(ApiError.badRequest(`Photo must be smaller than ${Math.floor(DRIVER_PHOTO_MAX_BYTES / (1024 * 1024))}MB`));
+        return;
+      }
+      if (error.code === "LIMIT_FILE_COUNT" || error.code === "LIMIT_UNEXPECTED_FILE") {
+        next(ApiError.badRequest(`You can send up to ${DRIVER_PHOTOS_MAX} photos`));
         return;
       }
       next(ApiError.badRequest(error.message));

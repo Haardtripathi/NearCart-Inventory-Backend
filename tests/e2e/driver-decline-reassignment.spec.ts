@@ -50,7 +50,7 @@ describe("driver decline -> reassignment, and the never-re-offered-to-a-past-dec
     await setDeliveryAddressCoords(orderId, { latitude: deliveryCoords.lat, longitude: deliveryCoords.lng });
 
     const closerCoords = offsetCoords(BRANCH_ORIGIN, { north: 1, east: 0 });
-    const fartherCoords = offsetCoords(BRANCH_ORIGIN, { north: 5, east: 0 });
+    const fartherCoords = offsetCoords(BRANCH_ORIGIN, { north: 3, east: 0 });
 
     const driverA = await setupVerifiedDriver(token, { latitude: closerCoords.lat, longitude: closerCoords.lng });
     const driverB = await setupVerifiedDriver(token, { latitude: fartherCoords.lat, longitude: fartherCoords.lng });

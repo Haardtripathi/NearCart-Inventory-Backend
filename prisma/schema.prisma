@@ -1199,6 +1199,10 @@ model SalesOrder {
   // (DRIVER_PHOTO_RETENTION_DAYS); the *At times stay.
   pickupPhotoUrl         String?
   pickupPhotoAt          DateTime?
+  // Every photo of that step, string[] (an order can be several bags). The single columns above
+  // hold the first one, for older clients. Null = only the single column was written.
+  pickupPhotoUrls        Json?
+  deliveryProofPhotoUrls Json?
   // Set by POST /driver/orders/:id/arrived (driver-orders.service.ts) when the assigned driver
   // confirms they've physically reached the branch/pickup point, before pickup — a distinct
   // moment from pickedUpAt (goods actually handed over). Nullable: most existing rows predate

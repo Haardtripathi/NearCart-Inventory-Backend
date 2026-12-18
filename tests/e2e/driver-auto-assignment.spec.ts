@@ -18,7 +18,7 @@ import { offsetCoords } from "../helpers/geo";
 // well-separated (>100km apart) real-world city as its origin specifically so leftover
 // VERIFIED+available drivers or unassigned READY orders from one spec file can never be
 // accidentally matched by a later/different spec file sharing the same on-disk test.db (see
-// vitest.config.ts's fileParallelism:false comment) — DRIVER_MATCH_RADIUS_KM defaults to 15km,
+// vitest.config.ts's fileParallelism:false comment) — DRIVER_MATCH_RADIUS_KM is far smaller,
 // so >100km of separation is a very comfortable margin.
 const BRANCH_ORIGIN = { lat: 12.9716, lng: 77.5946 };
 

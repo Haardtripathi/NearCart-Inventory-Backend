@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { schedule } from "node-cron";
 
 import { env } from "../config/env";
@@ -15,21 +16,28 @@ export async function deleteOldDriverPhotos(now = new Date()): Promise<number> {
   const cutoff = new Date(now.getTime() - env.DRIVER_PHOTO_RETENTION_DAYS * 24 * 60 * 60_000);
   let deleted = 0;
 
-  for (const [urlField, atField] of [
-    ["pickupPhotoUrl", "pickupPhotoAt"],
-    ["deliveryProofPhotoUrl", "deliveryProofPhotoAt"],
+  for (const [urlField, atField, allField] of [
+    ["pickupPhotoUrl", "pickupPhotoAt", "pickupPhotoUrls"],
+    ["deliveryProofPhotoUrl", "deliveryProofPhotoAt", "deliveryProofPhotoUrls"],
   ] as const) {
     const orders = await prisma.salesOrder.findMany({
       where: { [urlField]: { not: null }, [atField]: { lt: cutoff } },
-      select: { id: true, pickupPhotoUrl: true, deliveryProofPhotoUrl: true },
+      select: { id: true, pickupPhotoUrl: true, deliveryProofPhotoUrl: true, pickupPhotoUrls: true, deliveryProofPhotoUrls: true },
       orderBy: { [atField]: "asc" },
       take: BATCH,
     });
     for (const order of orders) {
       try {
-        if (!(await deleteCloudinaryImage(order[urlField]!))) continue;
-        await prisma.salesOrder.update({ where: { id: order.id }, data: { [urlField]: null } });
-        deleted += 1;
+        const all = order[allField];
+        const urls = Array.isArray(all) && all.length > 0 ? (all as string[]) : [order[urlField]!];
+        // Deleting one that is already gone counts as done, so a later run can start over.
+        const results = await Promise.all(urls.map((url) => deleteCloudinaryImage(url)));
+        if (!results.every(Boolean)) continue;
+        await prisma.salesOrder.update({
+          where: { id: order.id },
+          data: { [urlField]: null, [allField]: Prisma.DbNull },
+        });
+        deleted += urls.length;
       } catch (error) {
         console.warn(`[driver-photo-cleanup] Could not delete a photo of order ${order.id}`, error);
       }

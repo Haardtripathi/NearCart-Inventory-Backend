@@ -15,7 +15,7 @@ import { uniqueSuffix } from "../helpers/ids";
 
 // Pune — dedicated to this file (see driver-auto-assignment.spec.ts for why every geo spec gets
 // its own far-apart city). Each test below shifts 40 km further east so tests in this file can't
-// see each other's drivers either (DRIVER_MATCH_RADIUS_KM defaults to 15).
+// see each other's drivers either (DRIVER_MATCH_RADIUS_KM).
 const CITY = { lat: 18.5204, lng: 73.8567 };
 const INTERNAL_TOKEN = process.env.MARKETPLACE_INTERNAL_TOKEN!;
 let area = 0;

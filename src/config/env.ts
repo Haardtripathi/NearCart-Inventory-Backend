@@ -117,6 +117,8 @@ const envSchema = z
     PARTIAL_FULFILMENT_TIMEOUT_MINUTES: z.coerce.number().int().positive().default(30),
     // How long a shop has to price the photo items on a new order (then confirm it).
     PHOTO_PRICING_TIMEOUT_MINUTES: z.coerce.number().int().positive().default(15),
+    // How long the shop waits at most while the customer adds forgotten items to a new order.
+    ADD_ITEMS_HOLD_MINUTES: z.coerce.number().positive().default(5),
     // Max distance (km) a driver's last known location may be from a branch's pickup point to be
     // considered for nearest-free-driver auto-assignment (see sales-orders driver-matching logic).
     DRIVER_MATCH_RADIUS_KM: z.coerce.number().positive().default(15),

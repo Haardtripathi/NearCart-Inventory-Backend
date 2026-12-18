@@ -1,6 +1,8 @@
 import { parseOrderPayment } from "../../utils/orderPayment";
 import { parsePhotoItems, type PhotoItems } from "../../utils/photoItems";
 import { answerPhotoItems } from "../sales-orders/photo-items.service";
+import { addItemsToOrder, cancelAddingItems, startAddingItems } from "../sales-orders/add-items.service";
+import { parseAddItems, type AddedLine } from "../../utils/addItems";
 import {
   AuditAction,
   DeliverySpeed,
@@ -1038,8 +1040,11 @@ function summarizeSalesOrder(order: {
   // for the same reason as deliveryProofPhotoUrl above.
   deliveryAddress?: unknown;
   photoItems?: unknown;
+  addItems?: unknown;
 }) {
   return {
+    // Null = never used; the key itself tells NearCart this side supports adding items.
+    addItems: parseAddItems(order.addItems),
     photoItems: parsePhotoItems(order.photoItems) ?? undefined,
     salesOrderId: order.id,
     orderNumber: order.orderNumber,
@@ -1956,6 +1961,19 @@ export async function sendShopOpenReminder(organizationId: string, input: { bran
   }
 
   return { organizationId, notified: true as const, recipients };
+}
+
+/** "Add more items" after checkout, relayed by NearCart — see sales-orders/add-items.service.ts. */
+export async function changeAddedItems(
+  organizationId: string,
+  externalOrderId: string,
+  input: { action: "start" | "cancel" } | { action: "add"; requestId: string; lines: AddedLine[] },
+) {
+  if (input.action === "add") await addItemsToOrder(organizationId, externalOrderId, input);
+  else if (input.action === "start") await startAddingItems(organizationId, externalOrderId);
+  else await cancelAddingItems(organizationId, externalOrderId);
+
+  return getSalesOrderByExternalId(externalOrderId);
 }
 
 /** NearCart relaying which priced photo items the customer accepted. Idempotent. */

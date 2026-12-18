@@ -3,6 +3,7 @@ import { SalesOrderStatus } from "@prisma/client";
 
 import { prisma } from "../config/prisma";
 import { MANAGER_ROLES } from "../constants/roles";
+import { releaseExpiredAddItems } from "../modules/sales-orders/add-items.service";
 import { expirePartialFulfilment, rejectSalesOrder } from "../modules/sales-orders/sales-orders.service";
 import { sendPushToOrgStaff } from "../services/push-notification.service";
 import { parsePartialFulfilment } from "../utils/partialFulfilment";
@@ -314,7 +315,8 @@ export function registerOrderConfirmationSweep(): void {
 
     // Defense in depth on top of the internal try/catch above — a scheduled job must never be
     // able to produce an unhandled rejection that takes the whole process down with it.
-    sweepExpiredPendingOrders()
+    releaseExpiredAddItems()
+      .then(() => sweepExpiredPendingOrders())
       .then(() => sendConfirmationDeadlineWarnings())
       .then(() => remindUnpackedOrders())
       .catch((error) => {

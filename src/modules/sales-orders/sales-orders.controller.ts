@@ -5,6 +5,7 @@ import { prisma } from "../../config/prisma";
 import { assertBranchAccessOrThrow, resolveBranchFilter } from "../../utils/branchAccess";
 import { sendSuccess } from "../../utils/ApiResponse";
 import { buildOrderPaymentView } from "../../utils/orderPayment";
+import { buildAddItemsView } from "../../utils/addItems";
 import { buildPartialFulfilmentView } from "../../utils/partialFulfilment";
 import { getDispatchHold } from "../dispatch/dispatch.service";
 import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
@@ -37,11 +38,12 @@ import {
 //
 // Renamed from `withPaymentView` when partial fulfilment was added — it is no longer only about
 // money.
-function withOrderView<T extends { id: string; total: unknown; paymentStatus: unknown; deliveryAddress?: unknown }>(order: T) {
+function withOrderView<T extends { id: string; total: unknown; paymentStatus: unknown; deliveryAddress?: unknown; status: string; addItemsUntil: Date | null; addItems: unknown }>(order: T) {
   return {
     ...order,
     ...buildOrderPaymentView(order),
     ...buildPartialFulfilmentView(order),
+    ...buildAddItemsView(order),
     // Delivery batching: non-null while the dispatcher is deliberately holding this packed order
     // to combine it (the customer's other shop isn't ready yet, or a Saver order waiting for a
     // partner) — so the shop sees "waiting to combine" rather than "no driver found".

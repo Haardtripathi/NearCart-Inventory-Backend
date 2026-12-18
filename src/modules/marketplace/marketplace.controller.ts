@@ -7,6 +7,7 @@ import {
 } from "../../utils/localization";
 import {
   cancelBridgedSalesOrder,
+  changeAddedItems,
   checkMarketplaceAvailability,
   createBridgedSalesOrder,
   getBranchActiveOrderCount,
@@ -143,6 +144,11 @@ export async function respondToPartialFulfilmentController(req: Request, res: Re
       : "This revised order has already been answered",
     data,
   );
+}
+
+export async function changeAddedItemsController(req: Request, res: Response) {
+  const data = await changeAddedItems(req.params.organizationId!, req.params.externalOrderId!, req.body);
+  return sendSuccess(res, 200, "Order updated", data);
 }
 
 export async function respondToPhotoItemsController(req: Request, res: Response) {

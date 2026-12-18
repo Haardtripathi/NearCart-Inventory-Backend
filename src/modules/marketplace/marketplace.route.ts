@@ -4,6 +4,7 @@ import { requireInternalServiceAuth } from "../../middlewares/internalService.mi
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
 import {
+  changeAddedItemsController,
   cancelBridgedSalesOrderController,
   checkMarketplaceAvailabilityController,
   createBridgedSalesOrderController,
@@ -19,6 +20,7 @@ import {
   sendShopOpenReminderController,
 } from "./marketplace.controller";
 import {
+  addItemsSchema,
   cancelBridgedSalesOrderBodySchema,
   createBridgedSalesOrderSchema,
   externalOrderIdParamSchema,
@@ -129,6 +131,13 @@ marketplaceRouter.post(
   "/organizations/:organizationId/sales-orders/by-external/:externalOrderId/photo-items/respond",
   validateRequest({ params: organizationExternalOrderIdParamSchema, body: photoItemsResponseSchema }),
   asyncHandler(respondToPhotoItemsController),
+);
+
+// The customer adding forgotten items right after checkout: start (the shop waits), add, or cancel.
+marketplaceRouter.post(
+  "/organizations/:organizationId/sales-orders/by-external/:externalOrderId/add-items",
+  validateRequest({ params: organizationExternalOrderIdParamSchema, body: addItemsSchema }),
+  asyncHandler(changeAddedItemsController),
 );
 
 // Daily nudge to this org's staff to confirm the shop is open today. NearCart runs the sweep

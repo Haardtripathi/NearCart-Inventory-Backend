@@ -107,6 +107,28 @@ export const photoItemsResponseSchema = z.object({
   acceptedLineIds: z.array(trimmedString).max(20),
 });
 
+export const addItemsSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("start") }),
+  z.object({ action: z.literal("cancel") }),
+  z.object({
+    action: z.literal("add"),
+    requestId: z.string().regex(/^[A-Za-z0-9_-]{8,80}$/),
+    lines: z
+      .array(
+        z.object({
+          itemId: trimmedString,
+          inventoryProductId: trimmedString,
+          inventoryVariantId: trimmedString.nullable(),
+          quantity: z.number().int().positive().max(999),
+          unitPrice: z.number().positive(),
+          display: z.record(z.string(), z.unknown()).optional(),
+        }),
+      )
+      .min(1)
+      .max(100),
+  }),
+]);
+
 export const createBridgedSalesOrderSchema = z.object({
   branchId: trimmedString,
   externalOrderId: trimmedString,

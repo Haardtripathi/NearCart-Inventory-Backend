@@ -1168,6 +1168,9 @@ model SalesOrder {
   deliveryAddress        Json?
   // Items the customer added by photo — see utils/photoItems.ts.
   photoItems             Json?
+  // "Add more items" after checkout — see utils/addItems.ts. Until this time the shop must wait.
+  addItemsUntil          DateTime?
+  addItems               Json?
   // Bridge fields: set when this order originated from NearCart's customer-facing app via the
   // marketplace bridge (see modules/marketplace). externalOrderId is NearCart's Order.id and is
   // unique so a replayed push is idempotent (see marketplace.service.ts createBridgedSalesOrder).

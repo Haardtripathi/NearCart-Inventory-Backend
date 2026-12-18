@@ -12,6 +12,7 @@ import { parseDeliveryAddressObject, withPaymentBlock } from "../../utils/partia
 import { parsePhotoItems, resumedShopDeadline, type PhotoItems } from "../../utils/photoItems";
 import { createAuditLog } from "../audit/audit.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
+import { assertCustomerNotAddingItems } from "./add-items.service";
 import { getSalesOrderById } from "./sales-orders.service";
 
 export interface PhotoLinePriceInput {
@@ -39,6 +40,7 @@ export async function pricePhotoItems(
   if (order.status !== SalesOrderStatus.PENDING) {
     throw ApiError.conflict("This order can no longer be changed");
   }
+  assertCustomerNotAddingItems(order);
   if (photoItems.state !== "AWAITING_SHOP") {
     throw ApiError.conflict("Prices for this order have already been sent");
   }

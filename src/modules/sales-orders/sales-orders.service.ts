@@ -18,6 +18,7 @@ import { env } from "../../config/env";
 import type { DbClient } from "../../types/prisma";
 import { toDecimal } from "../../utils/decimal";
 import { ApiError } from "../../utils/ApiError";
+import { notAddingItemsWhere } from "../../utils/addItems";
 import { syncEntityFieldTranslations } from "../../utils/entityFieldTranslations";
 import { assertBranchInOrg, assertCustomerInOrg, assertVariantInOrg } from "../../utils/guards";
 import { toNullableJsonValue } from "../../utils/json";
@@ -36,6 +37,7 @@ import {
 } from "../../utils/partialFulfilment";
 import { acceptedPhotoTotal, hasOpenPhotoItems, parsePhotoItems, resumedShopDeadline } from "../../utils/photoItems";
 import { createAuditLog } from "../audit/audit.service";
+import { assertCustomerNotAddingItems } from "./add-items.service";
 import { applyStockMovement, runStockTransaction } from "../inventory/inventory.service";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
@@ -466,6 +468,7 @@ export async function updateSalesOrder(
 ) {
   const existing = await getSalesOrderById(organizationId, orderId);
   ensureEditableStatus(existing.status);
+  assertCustomerNotAddingItems(existing);
 
   if (input.branchId) {
     await assertBranchInOrg(prisma, organizationId, input.branchId);
@@ -493,7 +496,7 @@ export async function updateSalesOrder(
     // transactions after their claim (see confirmSalesOrder/cancelSalesOrder) so this and those
     // fixes close both directions of the same race.
     const { count } = await tx.salesOrder.updateMany({
-      where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES } },
+      where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES }, ...notAddingItemsWhere() },
       data: {
         ...(input.branchId ? { branchId: input.branchId } : {}),
         ...(input.customerId !== undefined ? { customerId: input.customerId || null } : {}),
@@ -579,6 +582,8 @@ export async function confirmSalesOrder(organizationId: string, orderId: string,
     throw ApiError.badRequest("Only draft or pending orders can be confirmed");
   }
 
+  assertCustomerNotAddingItems(order);
+
   const proposal = parsePartialFulfilment(order.deliveryAddress);
 
   // A proposal the customer has not answered yet must not be confirmable. Without this, a shop
@@ -608,7 +613,8 @@ export async function confirmSalesOrder(organizationId: string, orderId: string,
     // the same order. (Unlike `assignDriverToSalesOrder` below, this doesn't need a cross-row
     // NOT EXISTS check, so the plain compare-and-swap here was never Postgres-specific.)
     const { count } = await tx.salesOrder.updateMany({
-      where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES } },
+      // The customer may tap "Add more items" at this very moment: whoever writes first wins.
+      where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES }, ...notAddingItemsWhere() },
       data: {
         status: SalesOrderStatus.CONFIRMED,
         confirmedAt: new Date(),
@@ -617,7 +623,7 @@ export async function confirmSalesOrder(organizationId: string, orderId: string,
     });
 
     if (count === 0) {
-      throw ApiError.conflict("Order is no longer draft/pending — it may have already been confirmed");
+      throw ApiError.conflict("This order just changed — it may be confirmed already, or the customer is adding items. Open it again.");
     }
 
     // Bug fix: re-read the order's CURRENT items/branch inside the transaction, right after the
@@ -2318,6 +2324,8 @@ export async function proposePartialFulfilment(
         : `This order can no longer be changed (it is ${order.status.toLowerCase().replace(/_/g, " ")})`,
     );
   }
+
+  assertCustomerNotAddingItems(order);
 
   if (hasOpenPhotoItems(order.photoItems)) {
     throw ApiError.conflict("Finish the photo items (send prices and wait for the customer) before changing other items");

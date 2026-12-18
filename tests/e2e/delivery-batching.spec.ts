@@ -208,6 +208,36 @@ describe("delivery batching", () => {
     expect(new Set([t1.assignedDriverId, t2.assignedDriverId])).toEqual(new Set([idleDriver.driverId, third.driverId]));
   });
 
+  it("an order that left a shared trip pays a hand-picked driver the full single-order fare", async () => {
+    const origin = nextArea();
+    const shop = await createShop(origin);
+    const near = offsetCoords(origin, { north: 0.2, east: 0 });
+    const first = await setupVerifiedDriver(shop.token, { latitude: near.lat, longitude: near.lng });
+    const saver1 = await pushOrder(shop, { drop: offsetCoords(origin, { north: 2, east: 0 }), phone: phone(), speed: "SAVER" });
+    const saver2 = await pushOrder(shop, { drop: offsetCoords(origin, { north: 2.4, east: 0 }), phone: phone(), speed: "SAVER" });
+
+    await markSalesOrderReady(shop.token, shop.organizationId, saver1);
+    await markSalesOrderReady(shop.token, shop.organizationId, saver2);
+    const shared = await orderRow(saver1);
+    expect(shared.assignedDriverId).toBe(first.driverId);
+    expect(Number(shared.driverDeliveryFee)).toBeLessThan(30); // its part of one shared fare
+
+    const decline = await request(app).post(`/api/driver/orders/${saver1}/decline`).set("Authorization", `Bearer ${first.token}`);
+    expect(decline.status).toBe(200);
+    expect(await orderRow(saver1)).toMatchObject({ assignedDriverId: null, deliveryTripId: null });
+
+    // Comes online between two dispatcher runs, so staff get to pick them by hand.
+    const second = await setupVerifiedDriver(shop.token, { latitude: near.lat, longitude: near.lng, available: false });
+    await prisma.driver.update({ where: { id: second.driverId }, data: { isAvailableForAssignment: true, lastLocationAt: new Date() } });
+    const picked = await request(app)
+      .post(`/api/sales-orders/${saver1}/assign-driver`)
+      .set("Authorization", `Bearer ${shop.token}`)
+      .set("x-organization-id", shop.organizationId)
+      .send({ driverId: second.driverId });
+    expect(picked.status).toBe(200);
+    expect(Number((await orderRow(saver1)).driverDeliveryFee)).toBeCloseTo(36, 0); // 20 + 8 x 2 km
+  });
+
   it("an order waiting because every driver was busy is assigned as soon as a driver delivers", async () => {
     const origin = nextArea();
     const shop = await createShop(origin);

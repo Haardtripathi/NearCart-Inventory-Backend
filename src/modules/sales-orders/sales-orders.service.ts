@@ -1821,8 +1821,6 @@ export async function replaceSalesOrderDriver(
       data: {
         assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null,
         deliveryTripId: null,
-        // A trip's split fare goes back to this order's own; the dispatcher sets it again for a trip.
-        driverDeliveryFee: order.estimatedDistanceKm != null ? toDecimal(computeDriverFare(order.estimatedDistanceKm)) : null,
         driverDispatchMode: ownDriverId ? DriverDispatchMode.OWN_DRIVER : DriverDispatchMode.NEARCART,
         declinedByDriverIds: [...new Set([...parseDeclinedDriverIds(order.declinedByDriverIds), driverId])],
       },
@@ -1997,8 +1995,10 @@ export async function assignDriverToSalesOrder(
       throw ApiError.conflict("Driver already has another active delivery assigned");
     }
 
-    const result = await tx.salesOrder.findUniqueOrThrow({
+    // Assigned on its own, so it pays its own fare — not the share it had on a trip it left.
+    const result = await tx.salesOrder.update({
       where: { id: orderId },
+      data: { driverDeliveryFee: order.estimatedDistanceKm != null ? toDecimal(computeDriverFare(order.estimatedDistanceKm)) : null },
       include: {
         items: true,
         branch: true,

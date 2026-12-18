@@ -1191,6 +1191,11 @@ model SalesOrder {
   // without a photo (e.g. a retrying client) simply have no proof on file.
   deliveryProofPhotoUrl  String?
   deliveryProofPhotoAt   DateTime?
+  // What the driver collected at the shop, photographed before leaving. For the shop and support,
+  // never sent to the customer. Both photo URLs are cleared once the photo is deleted
+  // (DRIVER_PHOTO_RETENTION_DAYS); the *At times stay.
+  pickupPhotoUrl         String?
+  pickupPhotoAt          DateTime?
   // Set by POST /driver/orders/:id/arrived (driver-orders.service.ts) when the assigned driver
   // confirms they've physically reached the branch/pickup point, before pickup — a distinct
   // moment from pickedUpAt (goods actually handed over). Nullable: most existing rows predate

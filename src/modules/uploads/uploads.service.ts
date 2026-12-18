@@ -50,6 +50,15 @@ function sanitizePathSegment(value: string) {
     .replace(/^-+|-+$/g, "") || "general";
 }
 
+/** Deletes an uploaded image by its URL. True when it is gone (including "was already gone"). */
+export async function deleteCloudinaryImage(url: string): Promise<boolean> {
+  ensureCloudinaryConfigured();
+  const match = /\/image\/upload\/(?:v\d+\/)?(.+)\.\w+$/.exec(url);
+  if (!match) return false;
+  const { result } = await cloudinary.uploader.destroy(decodeURIComponent(match[1]!), { invalidate: true });
+  return result === "ok" || result === "not found";
+}
+
 export async function uploadImageToCloudinary({
   fileBuffer,
   originalFilename,

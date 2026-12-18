@@ -5,6 +5,7 @@ import { connectRedis, disconnectRedis } from "./config/redis";
 import { registerOrderConfirmationSweep } from "./jobs/order-confirmation-sweep";
 import { registerDriverAssignmentWatchdog } from "./jobs/driver-assignment-watchdog";
 import { registerDispatchTick } from "./jobs/dispatch-tick";
+import { registerDriverPhotoCleanup } from "./jobs/driver-photo-cleanup";
 
 void connectRedis().catch((error) => {
   console.error("Redis connection failed, running without Redis", error);
@@ -15,6 +16,7 @@ const server = app.listen(env.PORT, () => {
   registerOrderConfirmationSweep();
   registerDriverAssignmentWatchdog();
   registerDispatchTick();
+  registerDriverPhotoCleanup();
 });
 
 server.on("error", (error: NodeJS.ErrnoException) => {

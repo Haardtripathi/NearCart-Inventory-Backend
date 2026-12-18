@@ -42,13 +42,14 @@ driverOrdersRouter.use(authenticateDriver);
 driverOrdersRouter.use(trackDriverClientCaps);
 
 // Same memoryStorage + image-only multer pattern as driver-verification.route.ts's photoUpload —
-// delivery-proof photos go through the same size limit and get streamed straight to Cloudinary,
-// never touching disk. `.single("photo")` is wired via a small wrapper (not the plain
+// pickup and delivery photos get streamed straight to Cloudinary, never touching disk. `.single("photo")` is wired via a small wrapper (not the plain
 // `photoUpload.single("photo")` middleware directly) so a bad/oversized upload here degrades to a
 // clean 400 instead of an unhandled multer error, same as that other route.
-const deliveryProofUpload = multer({
+// A phone camera can go past the general 5 MB limit, and a refused photo would strand the driver.
+const DRIVER_PHOTO_MAX_BYTES = Math.max(env.IMAGE_UPLOAD_MAX_BYTES, 10 * 1024 * 1024);
+const driverPhotoUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: env.IMAGE_UPLOAD_MAX_BYTES, files: 1 },
+  limits: { fileSize: DRIVER_PHOTO_MAX_BYTES, files: 1 },
   fileFilter: (_req, file, callback) => {
     if (!file.mimetype.startsWith("image/")) {
       callback(ApiError.badRequest("Only image uploads are supported"));
@@ -58,11 +59,11 @@ const deliveryProofUpload = multer({
   },
 });
 
-function handleOptionalDeliveryProofUpload(req: Request, res: Response, next: NextFunction) {
-  deliveryProofUpload.single("photo")(req, res, (error: unknown) => {
+function handleDriverPhotoUpload(req: Request, res: Response, next: NextFunction) {
+  driverPhotoUpload.single("photo")(req, res, (error: unknown) => {
     if (error instanceof multer.MulterError) {
       if (error.code === "LIMIT_FILE_SIZE") {
-        next(ApiError.badRequest(`Photo must be smaller than ${Math.floor(env.IMAGE_UPLOAD_MAX_BYTES / (1024 * 1024))}MB`));
+        next(ApiError.badRequest(`Photo must be smaller than ${Math.floor(DRIVER_PHOTO_MAX_BYTES / (1024 * 1024))}MB`));
         return;
       }
       next(ApiError.badRequest(error.message));
@@ -77,7 +78,7 @@ driverOrdersRouter.get("/orders/history", asyncHandler(listDriverOrderHistoryCon
 driverOrdersRouter.get("/orders/trip", asyncHandler(getCurrentDriverTripController));
 driverOrdersRouter.post("/orders/:id/accept", asyncHandler(acceptDriverOrderController));
 driverOrdersRouter.post("/orders/:id/arrived", asyncHandler(arriveDriverOrderController));
-driverOrdersRouter.post("/orders/:id/pickup", asyncHandler(pickupDriverOrderController));
+driverOrdersRouter.post("/orders/:id/pickup", handleDriverPhotoUpload, asyncHandler(pickupDriverOrderController));
 driverOrdersRouter.post("/orders/:id/decline", asyncHandler(declineDriverOrderController));
 driverOrdersRouter.post(
   "/orders/:id/could-not-deliver",
@@ -86,7 +87,7 @@ driverOrdersRouter.post(
 );
 driverOrdersRouter.post(
   "/orders/:id/deliver",
-  handleOptionalDeliveryProofUpload,
+  handleDriverPhotoUpload,
   asyncHandler(deliverDriverOrderController),
 );
 

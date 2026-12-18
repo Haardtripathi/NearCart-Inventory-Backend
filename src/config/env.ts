@@ -186,6 +186,13 @@ const envSchema = z
       .enum(["true", "false"])
       .default("true")
       .transform((value) => value === "true"),
+    // Owner's decision 2026-12-19: a photo at pickup and at every delivery, kept 90 days. Switch on
+    // only once drivers have an app that can take the pickup photo — older ones can't collect.
+    DRIVER_PHOTOS_REQUIRED: z
+      .enum(["true", "false"])
+      .default("false")
+      .transform((value) => value === "true"),
+    DRIVER_PHOTO_RETENTION_DAYS: z.coerce.number().int().positive().default(90),
     DISPATCH_TICK_SECONDS: z.coerce.number().int().min(5).max(59).default(20),
     DISPATCH_HOLD_MINUTES: z.coerce.number().nonnegative().default(8),
     DISPATCH_RUSH_EXTRA_HOLD_MINUTES: z.coerce.number().nonnegative().default(3),

@@ -111,6 +111,9 @@ function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder
     pickedUpAt: order.pickedUpAt,
     deliveredAt: order.deliveredAt,
     deliveryProofPhotoUrl: order.deliveryProofPhotoUrl,
+    pickupPhotoUrl: order.pickupPhotoUrl,
+    // Pickup and delivery are refused without a photo — the clients ask for one first.
+    photosRequired: env.DRIVER_PHOTOS_REQUIRED,
     // Delivery batching (2026-09-26). Orders sharing a deliveryTripId are one multi-stop trip —
     // see GET /driver/orders/trip for the ordered stop list. SAVER = customer accepted a slower,
     // shared delivery.
@@ -515,12 +518,39 @@ export async function acceptDriverOrder(driverId: string, orderId: string) {
   };
 }
 
-export async function pickupDriverOrder(driverId: string, orderId: string) {
+export interface DriverPhoto {
+  buffer: Buffer;
+  originalname: string;
+}
+
+async function uploadDriverPhoto(driverId: string, photo: DriverPhoto) {
+  const { url } = await uploadImageToCloudinary({
+    fileBuffer: photo.buffer,
+    originalFilename: photo.originalname,
+    scope: "general",
+    ownerId: `driver-${driverId}`,
+  });
+  return url;
+}
+
+/**
+ * Photos are uploaded before the transaction: an external call must not hold it open, and a failed
+ * upload leaves the order where it was. Pickup and delivery both answer a repeated call (the app's
+ * retry after a lost reply) with the finished order instead of an error.
+ */
+export async function pickupDriverOrder(driverId: string, orderId: string, photo?: DriverPhoto) {
   const order = await findAssignedOrder(driverId, orderId);
 
+  if (order.status === SalesOrderStatus.OUT_FOR_DELIVERY) {
+    return serializeDriverOrder(order);
+  }
   if (order.status !== SalesOrderStatus.READY) {
     throw ApiError.badRequest("Only orders that are READY can be picked up");
   }
+  if (!photo && env.DRIVER_PHOTOS_REQUIRED) {
+    throw ApiError.badRequest("Take a photo of the packed order first. If you can't see the camera, update your app.");
+  }
+  const pickupPhotoUrl = photo ? await uploadDriverPhoto(driverId, photo) : undefined;
 
   const updated = await prisma.$transaction(async (tx) => {
     // Guard against two concurrent pickup calls for the same order (e.g. a flaky mobile client
@@ -534,6 +564,7 @@ export async function pickupDriverOrder(driverId: string, orderId: string) {
       data: {
         status: SalesOrderStatus.OUT_FOR_DELIVERY,
         pickedUpAt: new Date(),
+        ...(pickupPhotoUrl ? { pickupPhotoUrl, pickupPhotoAt: new Date() } : {}),
       },
     });
 
@@ -577,35 +608,24 @@ export async function pickupDriverOrder(driverId: string, orderId: string) {
   return serializeDriverOrder(updated);
 }
 
-/**
- * `photo`, when provided, is a delivery-proof snapshot captured by the driver app right before
- * confirming drop-off — uploaded to Cloudinary BEFORE the transaction below (an external network
- * call has no business holding a DB transaction open), so a failed upload throws and the order
- * simply stays OUT_FOR_DELIVERY, same as any other pre-transaction failure. Optional: a driver
- * without a working camera/upload still needs to be able to mark an order delivered, so this
- * never blocks the status transition itself.
- */
 export async function deliverDriverOrder(
   driverId: string,
   orderId: string,
-  photo?: { buffer: Buffer; originalname: string },
+  photo?: DriverPhoto,
 ) {
   const order = await findAssignedOrder(driverId, orderId);
 
+  if (order.status === SalesOrderStatus.DELIVERED) {
+    return serializeDriverOrder(order);
+  }
   if (order.status !== SalesOrderStatus.OUT_FOR_DELIVERY) {
     throw ApiError.badRequest("Only orders that are OUT_FOR_DELIVERY can be marked delivered");
   }
-
-  let deliveryProofPhotoUrl: string | undefined;
-  if (photo) {
-    const upload = await uploadImageToCloudinary({
-      fileBuffer: photo.buffer,
-      originalFilename: photo.originalname,
-      scope: "general",
-      ownerId: `driver-${driverId}`,
-    });
-    deliveryProofPhotoUrl = upload.url;
+  if (!photo && env.DRIVER_PHOTOS_REQUIRED) {
+    throw ApiError.badRequest("Take a photo of the order at the customer's door first.");
   }
+
+  const deliveryProofPhotoUrl = photo ? await uploadDriverPhoto(driverId, photo) : undefined;
 
   const updated = await prisma.$transaction(async (tx) => {
     // Guard against two concurrent deliver calls for the same order — see pickupDriverOrder

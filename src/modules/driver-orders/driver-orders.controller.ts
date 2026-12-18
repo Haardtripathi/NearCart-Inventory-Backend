@@ -20,6 +20,9 @@ import {
   type DriverEarningsRange,
 } from "./driver-orders.service";
 
+const uploadedPhoto = (req: Request) =>
+  req.file ? { buffer: req.file.buffer, originalname: req.file.originalname } : undefined;
+
 const EARNINGS_RANGES: DriverEarningsRange[] = ["today", "week", "month", "all"];
 
 function parseEarningsRange(value: unknown): DriverEarningsRange {
@@ -39,7 +42,7 @@ export async function getCurrentDriverTripController(req: Request, res: Response
 }
 
 export async function pickupDriverOrderController(req: Request, res: Response) {
-  const data = await pickupDriverOrder(req.driverAuth!.driverId, req.params.id!);
+  const data = await pickupDriverOrder(req.driverAuth!.driverId, req.params.id!, uploadedPhoto(req));
   return sendSuccess(res, 200, "Order picked up successfully", data);
 }
 
@@ -62,8 +65,7 @@ export async function couldNotDeliverDriverOrderController(req: Request, res: Re
 }
 
 export async function deliverDriverOrderController(req: Request, res: Response) {
-  const photo = req.file ? { buffer: req.file.buffer, originalname: req.file.originalname } : undefined;
-  const data = await deliverDriverOrder(req.driverAuth!.driverId, req.params.id!, photo);
+  const data = await deliverDriverOrder(req.driverAuth!.driverId, req.params.id!, uploadedPhoto(req));
   return sendSuccess(res, 200, "Order delivered successfully", data);
 }
 

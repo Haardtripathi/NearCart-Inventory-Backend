@@ -210,6 +210,7 @@ function caseView(row: FullCase, side: "CUSTOMER" | "SHOP" | "ADMIN") {
   const open = row.status !== OrderCaseStatus.CLOSED;
   const items = list<CaseItem>(row.items);
   const decided = row.decidedAt !== null;
+  const payer = row.shopCanSee ? "SHOP" : "NEARCART";
   const myTurn =
     (side === "CUSTOMER" && row.status === OrderCaseStatus.WAITING_CUSTOMER) ||
     (side === "SHOP" && row.status === OrderCaseStatus.WAITING_SHOP) ||
@@ -227,8 +228,10 @@ function caseView(row: FullCase, side: "CUSTOMER" | "SHOP" | "ADMIN") {
     createdAt: row.createdAt.toISOString(),
     /** When NearCart takes over if the shop stays silent. */
     shopAnswerBy: row.status === OrderCaseStatus.WAITING_SHOP ? (row.shopAnswerBy?.toISOString() ?? null) : null,
+    /** Who pays if money goes back. */
+    payer,
     decision: decided
-      ? { paybackAmount: row.paybackAmount ?? 0, note: row.decisionNote, by: row.decidedBy, payer: row.shopCanSee ? "SHOP" : "NEARCART" }
+      ? { paybackAmount: row.paybackAmount ?? 0, note: row.decisionNote, by: row.decidedBy, payer }
       : null,
     events: row.events.map((event) => ({
       id: event.id,

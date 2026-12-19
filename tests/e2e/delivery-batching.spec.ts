@@ -174,6 +174,52 @@ describe("delivery batching", () => {
     expect(closed.status).toBe("CANCELLED");
   });
 
+  it("a manager replaces the driver of an untouched trip: the WHOLE basket moves, never to a shop's own driver", async () => {
+    const origin = nextArea();
+    const shopA = await createShop(origin);
+    const shopB = await createShop(offsetCoords(origin, { north: 0.3, east: 0 }));
+    const drop = offsetCoords(origin, { north: 2, east: 0 });
+    const groupId = `grp-${uniqueSuffix()}`;
+    const customerPhone = phone();
+    const orderA = await pushOrder(shopA, { drop, phone: customerPhone, groupId, combined: true });
+    const orderB = await pushOrder(shopB, { drop, phone: customerPhone, groupId, combined: true });
+    const silent = await setupVerifiedDriver(shopA.token, { latitude: origin.lat, longitude: origin.lng });
+    const spot = offsetCoords(origin, { north: -1, east: 0 });
+    const next = await setupVerifiedDriver(shopA.token, { latitude: spot.lat, longitude: spot.lng });
+    await markSalesOrderReady(shopA.token, shopA.organizationId, orderA);
+    await markSalesOrderReady(shopB.token, shopB.organizationId, orderB);
+    const firstTrip = (await orderRow(orderA)).deliveryTripId!;
+    expect((await orderRow(orderB)).assignedDriverId).toBe(silent.driverId);
+
+    const replace = (shop: Shop, id: string, body: object) => request(app).post(`/api/sales-orders/${id}/replace-driver`)
+      .set("Authorization", `Bearer ${shop.token}`).set("x-organization-id", shop.organizationId).send(body);
+    const shown = (await orderDetail(shopA, orderA)).driverReplacement;
+    expect(shown).toMatchObject({ expectedDriverId: silent.driverId, poolOnly: true });
+
+    const own = await setupVerifiedDriver(shopA.token, { latitude: spot.lat, longitude: spot.lng });
+    await prisma.driver.update({ where: { id: own.driverId }, data: { shopBranchId: shopA.branchId } });
+    expect((await replace(shopA, orderA, { ...shown, dispatchMode: "OWN_DRIVER", driverId: own.driverId })).status).toBe(400);
+    expect((await orderRow(orderA)).assignedDriverId).toBe(silent.driverId);
+
+    // Both shops ask at the same moment: one basket, one new driver.
+    const shownB = (await orderDetail(shopB, orderB)).driverReplacement;
+    const answers = await Promise.all([replace(shopA, orderA, shown), replace(shopB, orderB, shownB)]);
+    expect(answers.map((answer) => answer.status).filter((status) => status !== 200 && status !== 409)).toEqual([]);
+    const [a, b] = await Promise.all([orderRow(orderA), orderRow(orderB)]);
+    expect([a.assignedDriverId, b.assignedDriverId]).toEqual([next.driverId, next.driverId]);
+    expect(a.deliveryTripId).toBe(b.deliveryTripId);
+    expect(a.deliveryTripId).not.toBe(firstTrip);
+    expect((await prisma.deliveryTrip.findUniqueOrThrow({ where: { id: firstTrip } })).status).toBe("CANCELLED");
+
+    // Once anything is collected, nobody can take the rest away.
+    const before = (await orderDetail(shopA, orderA)).driverReplacement;
+    const asDriver = (path: string) => request(app).post(`/api/driver/orders/${orderB}/${path}`).set("Authorization", `Bearer ${next.token}`);
+    for (const step of ["accept", "arrived", "pickup"]) expect((await asDriver(step)).status).toBe(200);
+    expect((await orderDetail(shopA, orderA)).driverReplacement).toBeNull();
+    expect((await replace(shopA, orderA, before)).status).toBe(409);
+    expect((await orderRow(orderA)).assignedDriverId).toBe(next.driverId);
+  });
+
   it("two SAVER customers of one shop going the same way share a driver; STANDARD ones never do", async () => {
     const origin = nextArea();
     const shop = await createShop(origin);

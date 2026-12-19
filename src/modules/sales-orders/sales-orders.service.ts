@@ -42,7 +42,7 @@ import { applyStockMovement, runStockTransaction } from "../inventory/inventory.
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
-import { getDispatchHold, refreshTrip, runDispatch } from "../dispatch/dispatch.service";
+import { getDispatchHold, refreshTrip, releaseTripSiblings, runDispatch } from "../dispatch/dispatch.service";
 
 /**
  * Automatic dispatch (the dispatch tick, a driver coming online, a decline/timeout re-match) only
@@ -1541,16 +1541,21 @@ async function assertOwnDriverAvailable(branchId: string, driverId: string) {
  * the customer was charged one trip. Only while a sibling is still alive; if every other shop of
  * the checkout was rejected/cancelled the order is an ordinary one again.
  */
-async function assertNotCombinedDelivery(order: { id: string; combinedDelivery: boolean; checkoutGroupId: string | null }) {
-  if (!order.combinedDelivery || !order.checkoutGroupId) return;
-  const liveSiblings = await prisma.salesOrder.count({
+async function hasLiveBasketSiblings(db: DbClient, order: { id: string; combinedDelivery: boolean; checkoutGroupId: string | null }) {
+  if (!order.combinedDelivery || !order.checkoutGroupId) return false;
+  const sibling = await db.salesOrder.findFirst({
     where: {
       checkoutGroupId: order.checkoutGroupId,
       id: { not: order.id },
       status: { notIn: [SalesOrderStatus.CANCELLED, SalesOrderStatus.REJECTED] },
     },
+    select: { id: true },
   });
-  if (liveSiblings > 0) {
+  return sibling !== null;
+}
+
+async function assertNotCombinedDelivery(order: { id: string; combinedDelivery: boolean; checkoutGroupId: string | null }) {
+  if (await hasLiveBasketSiblings(prisma, order)) {
     throw ApiError.badRequest(
       "This order is delivered together with the customer's order from another shop, so NearCart's driver will collect it.",
     );
@@ -1770,22 +1775,25 @@ type ReplaceableOrder = {
   assignedAt: Date | null;
   pickedUpAt: Date | null;
   combinedDelivery: boolean;
+  checkoutGroupId: string | null;
   deliveryTripId: string | null;
 };
 
-export async function canFindReplacementDriver(db: DbClient, order: ReplaceableOrder): Promise<boolean> {
-  if (order.status !== SalesOrderStatus.READY || order.pickedUpAt || !order.assignedDriverId ||
-      !order.assignedAt || order.combinedDelivery) return false;
-  if (!order.deliveryTripId) return true;
-  const sibling = await db.salesOrder.findFirst({
-    where: {
-      deliveryTripId: order.deliveryTripId,
-      id: { not: order.id },
-      status: { in: ACTIVE_DRIVER_ORDER_STATUSES },
-    },
-    select: { id: true },
-  });
-  return sibling === null;
+/**
+ * Whether staff may take this order away from its driver. A shared trip moves as a whole, so only
+ * while the driver has collected nothing on it, and only to a driver the dispatcher picks
+ * (`poolOnly`): a shop's own driver can't collect another shop's order.
+ */
+export async function getDriverReplacement(db: DbClient, order: ReplaceableOrder): Promise<{ poolOnly: boolean } | null> {
+  if (order.status !== SalesOrderStatus.READY || order.pickedUpAt || !order.assignedDriverId || !order.assignedAt) return null;
+  const siblings = order.deliveryTripId
+    ? await db.salesOrder.findMany({
+        where: { deliveryTripId: order.deliveryTripId, id: { not: order.id }, status: { in: ACTIVE_DRIVER_ORDER_STATUSES } },
+        select: { status: true, pickedUpAt: true },
+      })
+    : [];
+  if (siblings.some((sibling) => sibling.status !== SalesOrderStatus.READY || sibling.pickedUpAt)) return null;
+  return { poolOnly: siblings.length > 0 || (await hasLiveBasketSiblings(db, order)) };
 }
 
 /**
@@ -1814,9 +1822,12 @@ export async function replaceSalesOrderDriver(
     if (previous) return null;
     const order = await tx.salesOrder.findFirst({ where: { id: orderId, organizationId } });
     if (!order) throw ApiError.notFound("Sales order not found");
-    if (order.assignedDriverId !== driverId || order.assignedAt?.getTime() !== assignedAt.getTime() ||
-        !(await canFindReplacementDriver(tx, order))) {
-      throw ApiError.conflict("This assignment changed or cannot be replaced here. Refresh the order.");
+    const replacement = order.assignedDriverId === driverId && order.assignedAt?.getTime() === assignedAt.getTime()
+      ? await getDriverReplacement(tx, order)
+      : null;
+    if (!replacement) throw ApiError.conflict("This assignment changed or cannot be replaced here. Refresh the order.");
+    if (ownDriverId && replacement.poolOnly) {
+      throw ApiError.badRequest("This driver collects several orders on one trip, so NearCart picks the next driver.");
     }
 
     const { count } = await tx.salesOrder.updateMany({
@@ -1832,15 +1843,6 @@ export async function replaceSalesOrderDriver(
       },
     });
     if (count !== 1) throw ApiError.conflict("This assignment changed. Refresh the order.");
-    if (order.deliveryTripId) {
-      const delivered = await tx.salesOrder.count({
-        where: { deliveryTripId: order.deliveryTripId, status: { in: FINISHED_BY_DRIVER_STATUSES } },
-      });
-      await tx.deliveryTrip.updateMany({
-        where: { id: order.deliveryTripId, status: "ACTIVE" },
-        data: { status: delivered ? "COMPLETED" : "CANCELLED", completedAt: new Date(), stops: [] },
-      });
-    }
     await createAuditLog(tx, {
       id: releaseId, organizationId, actorUserId, action: AuditAction.UPDATE,
       entityType: "SalesOrder", entityId: orderId,
@@ -1853,9 +1855,12 @@ export async function replaceSalesOrderDriver(
 
   if (!released) return getSalesOrderById(organizationId, orderId);
 
+  // Like a driver's own decline: the rest of the trip goes to the next driver too.
+  const alsoReleased = await releaseTripSiblings(released.deliveryTripId, driverId, "STAFF_REPLACED");
+
   void sendPushToDriver(driverId, {
     title: "Pickup assignment ended",
-    body: `The shop requested another driver for order #${released.orderNumber}.`,
+    body: `The shop requested another driver for order #${released.orderNumber}${alsoReleased.length ? " and the rest of this trip" : ""}.`,
     data: { type: "ORDER_UNASSIGNED", orderId },
     channelId: "order_alert",
   }).catch((error) => console.warn("[sales-orders] Failed to notify replaced driver", error));

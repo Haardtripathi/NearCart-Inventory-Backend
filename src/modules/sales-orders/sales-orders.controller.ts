@@ -12,7 +12,7 @@ import { getDispatchHold } from "../dispatch/dispatch.service";
 import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
 import {
   assignDriverToSalesOrder,
-  canFindReplacementDriver,
+  getDriverReplacement,
   cancelSalesOrder,
   confirmSalesOrder,
   createSalesOrder,
@@ -108,8 +108,9 @@ export async function createSalesOrderController(req: Request, res: Response) {
 
 export async function getSalesOrderController(req: Request, res: Response) {
   const data = await assertCanAccessOrder(req, req.auth!.activeOrganizationId!, req.params.id!);
-  const driverReplacement = await canFindReplacementDriver(prisma, data)
-    ? { expectedDriverId: data.assignedDriverId, expectedAssignedAt: data.assignedAt?.toISOString() }
+  const replacement = await getDriverReplacement(prisma, data);
+  const driverReplacement = replacement
+    ? { expectedDriverId: data.assignedDriverId, expectedAssignedAt: data.assignedAt?.toISOString(), poolOnly: replacement.poolOnly }
     : null;
   return sendSuccess(res, 200, "Sales order fetched successfully", { ...await withFullOrderView(data), driverReplacement });
 }

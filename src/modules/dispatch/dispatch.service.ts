@@ -470,14 +470,14 @@ export async function refreshTrip(tripId: string | null | undefined): Promise<vo
 }
 
 /**
- * A driver gave up an order before pickup (declined or timed out). If nothing on the trip has
+ * A driver gave up an order before pickup (declined, timed out, or the shop asked for another). If nothing on the trip has
  * been collected yet, the whole trip is given up — a basket must not end up half with this
  * driver and half with someone else. Returns every order id that was released.
  */
 export async function releaseTripSiblings(
   tripId: string | null | undefined,
   driverId: string,
-  reason: "DECLINED" | "WATCHDOG_TIMEOUT" | "OFFER_EXPIRED",
+  reason: "DECLINED" | "WATCHDOG_TIMEOUT" | "OFFER_EXPIRED" | "STAFF_REPLACED",
 ): Promise<string[]> {
   if (!tripId) return [];
   const siblings = await prisma.salesOrder.findMany({

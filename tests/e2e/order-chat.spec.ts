@@ -133,7 +133,9 @@ describe("order chat", () => {
     expect((await first.send("SHOP_DRIVER", message("Ready?"))).status).toBe(201);
     await s.customer.send("CUSTOMER_DRIVER", message("Gate code is 4411"));
 
-    expect(push.driver.mock.calls.at(-1)![1].data).toEqual({ type: "CHAT_MESSAGE", chatOrderId: s.id, chatRoom: "CUSTOMER_DRIVER" });
+    expect(push.driver.mock.calls.at(-1)![1].data).toEqual({ type: "CHAT_MESSAGE", chatOrderId: s.id, chatRoom: `CUSTOMER_DRIVER-${s.driver!.driverId}` });
+    // What the customer has on screen when the driver changes.
+    const opened = (await s.customer.list()).find((chat) => chat.kind === "CUSTOMER_DRIVER")!.room;
 
     const second = await setupVerifiedDriver(s.token, s.at);
     await s.assign(second.driverId);
@@ -152,6 +154,8 @@ describe("order chat", () => {
     const rooms = (await s.customer.list()).filter((chat) => chat.kind === "CUSTOMER_DRIVER");
     expect(rooms.map((chat) => [chat.current, chat.canWrite])).toEqual([[true, true], [false, false]]);
     const old = rooms[1]!.room;
+    // Same name as before, so a half-written message can't reach the new driver.
+    expect(old).toBe(opened);
     expect((await s.customer.read(old)).body.data.messages).toHaveLength(2);
     expect((await s.customer.send(old, message("hello?"))).status).toBe(409);
     // Nor can the new driver open it by its id.

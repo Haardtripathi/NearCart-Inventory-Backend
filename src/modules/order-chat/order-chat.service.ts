@@ -76,13 +76,19 @@ type ChatOrder = Prisma.SalesOrderGetPayload<{ select: typeof orderSelect }>;
 type ChatRow = Prisma.OrderChatGetPayload<object>;
 
 interface Room {
-  /** What the apps send back: the kind for the chat in use, the id for one with an earlier driver. */
+  /** What the apps send back, see roomName. */
   room: string;
   kind: OrderChatKind;
   driverId: string;
   current: boolean;
   row: ChatRow | null;
 }
+
+/**
+ * One fixed name per chat. The driver is part of it: an app that has a chat open while the order
+ * goes to another driver must stay in the old one, or a half-written message reaches the new driver.
+ */
+const roomName = (kind: OrderChatKind, driverId: string) => (driverId ? `${kind}-${driverId}` : kind);
 
 const otherSide = (kind: OrderChatKind, side: OrderChatSide) => SIDES[kind].find((other) => other !== side)!;
 
@@ -139,12 +145,12 @@ async function listRooms(viewer: ChatViewer, order: ChatOrder): Promise<Room[]> 
     const rooms: Room[] = [];
     if (driverId !== null) {
       const row = rows.find((item) => item.kind === kind && item.driverId === driverId) ?? null;
-      rooms.push({ room: kind, kind, driverId, current: true, row });
+      rooms.push({ room: roomName(kind, driverId), kind, driverId, current: true, row });
     }
     if (viewer.side !== "DRIVER") {
       for (const row of rows) {
         if (row.kind === kind && row.driverId !== driverId && row.lastSeq > 0) {
-          rooms.push({ room: row.id, kind, driverId: row.driverId, current: false, row });
+          rooms.push({ room: roomName(kind, row.driverId), kind, driverId: row.driverId, current: false, row });
         }
       }
     }
@@ -153,7 +159,8 @@ async function listRooms(viewer: ChatViewer, order: ChatOrder): Promise<Room[]> 
 }
 
 async function findRoom(viewer: ChatViewer, order: ChatOrder, name: string): Promise<Room> {
-  const room = (await listRooms(viewer, order)).find((item) => item.room === name);
+  // The bare kind means the chat in use right now.
+  const room = (await listRooms(viewer, order)).find((item) => item.room === name || (item.current && item.kind === name));
   if (!room) throw ApiError.notFound("This chat is not available");
   return room;
 }
@@ -318,7 +325,7 @@ export async function sendOrderChatMessage(
       };
     });
 
-    if (receiverWasUpToDate || Date.now() - previousAt > QUIET_AFTER_PUSH_MS) tellOtherSide(order, room.kind, side);
+    if (receiverWasUpToDate || Date.now() - previousAt > QUIET_AFTER_PUSH_MS) tellOtherSide(order, room, side);
     return messageView(message, viewer);
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
@@ -332,7 +339,7 @@ export async function sendOrderChatMessage(
 }
 
 /** Says that there is a message, not what it says: it shows on a locked phone. */
-function tellOtherSide(order: ChatOrder, kind: OrderChatKind, from: OrderChatSide) {
+function tellOtherSide(order: ChatOrder, { kind, room }: Room, from: OrderChatSide) {
   const to = otherSide(kind, from);
   const sender =
     from === "CUSTOMER" ? (order.customer?.name ?? "the customer") : from === "SHOP" ? order.branch.name : (order.assignedDriver?.fullName ?? "the driver");
@@ -340,7 +347,7 @@ function tellOtherSide(order: ChatOrder, kind: OrderChatKind, from: OrderChatSid
     title: `New message from ${sender}`,
     body: `Order #${order.externalOrderNumber ?? order.orderNumber}. Tap to read and answer.`,
     // Not `salesOrderId` for the driver: installed driver apps show an offer card for that.
-    data: { type: "CHAT_MESSAGE", [to === "DRIVER" ? "chatOrderId" : "salesOrderId"]: order.id, chatRoom: kind },
+    data: { type: "CHAT_MESSAGE", [to === "DRIVER" ? "chatOrderId" : "salesOrderId"]: order.id, chatRoom: room },
     channelId: "order_alert" as const,
   };
 
@@ -353,7 +360,7 @@ function tellOtherSide(order: ChatOrder, kind: OrderChatKind, from: OrderChatSid
             externalOrderId: order.externalOrderId!,
             status: order.status,
             eventType: "CHAT_MESSAGE",
-            chat: { room: kind, senderName: from === "SHOP" ? null : sender },
+            chat: { room, senderName: from === "SHOP" ? null : sender },
           });
   void sent.catch((error) => console.warn(`[order-chat] Failed to notify ${to} about order ${order.id}`, error));
 }

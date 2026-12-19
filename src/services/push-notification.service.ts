@@ -185,4 +185,14 @@ async function sendPushToDriver(
   await sendPushToTokens({ ...payload, tokens: deviceTokens.map((row) => row.expoPushToken) });
 }
 
-export { sendPushToDriver, sendPushToOrgStaff, sendPushToTokens };
+/** Sends to NearCart's own admins. */
+async function sendPushToAdmins(payload: Omit<SendPushInput, "tokens">): Promise<void> {
+  const admins = await prisma.user.findMany({ where: { platformRole: "SUPER_ADMIN", isActive: true }, select: { id: true } });
+  const devices = await prisma.deviceToken.findMany({
+    where: { ownerType: "USER", ownerId: { in: admins.map((admin) => admin.id) } },
+    select: { expoPushToken: true },
+  });
+  await sendPushToTokens({ ...payload, tokens: devices.map((row) => row.expoPushToken) });
+}
+
+export { sendPushToAdmins, sendPushToDriver, sendPushToOrgStaff, sendPushToTokens };

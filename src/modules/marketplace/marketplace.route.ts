@@ -50,6 +50,7 @@ import {
 // comment for why.
 
 import { createOrderChatRouter } from "../order-chat/order-chat.route";
+import { createOrderHelpRouter } from "../order-help/order-help.route";
 
 export const marketplaceRouter = Router();
 
@@ -151,6 +152,14 @@ marketplaceRouter.use(
   "/organizations/:organizationId/sales-orders/by-external/:externalOrderId/chats",
   createOrderChatRouter((req) => ({
     side: "CUSTOMER",
+    organizationId: req.params.organizationId!,
+    externalOrderId: req.params.externalOrderId!,
+  })),
+);
+
+marketplaceRouter.use(
+  "/organizations/:organizationId/sales-orders/by-external/:externalOrderId/help",
+  createOrderHelpRouter((req) => ({
     organizationId: req.params.organizationId!,
     externalOrderId: req.params.externalOrderId!,
   })),

@@ -1,0 +1,613 @@
+/**
+ * "Get help" with an order (owner's decisions 2026-12-19).
+ *
+ * - The server says what a customer can ask at this moment, and answers what it can from the order.
+ *   Everything else becomes a case.
+ * - The shop answers first. After 24 h without an answer, or when the customer isn't satisfied, the
+ *   case goes to NearCart. Driver problems and missing deliveries go there straight away and the
+ *   shop never sees them.
+ * - The only solution is paying back directly, outside the app. NearCart moves no money: the app
+ *   records the promise and the customer says whether the money came.
+ * - Missing, wrong and damaged items can be reported for 48 h after delivery.
+ */
+import { OrderCaseKind, OrderCaseSide, OrderCaseStatus, Prisma, SalesOrderStatus } from "@prisma/client";
+
+import { prisma } from "../../config/prisma";
+import { notifyOrderEvent } from "../../services/order-event-webhook.service";
+import { sendPushToAdmins, sendPushToOrgStaff } from "../../services/push-notification.service";
+import { ApiError } from "../../utils/ApiError";
+import { assertBranchAccessOrThrow, resolveBranchFilter } from "../../utils/branchAccess";
+import { parseOrderPayment } from "../../utils/orderPayment";
+import { parsePhotoItems } from "../../utils/photoItems";
+import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
+
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+const SHOP_ANSWER_MS = 24 * HOUR;
+/** A late order can't wait a day for the shop to look. */
+const SHOP_ANSWER_LATE_MS = 30 * MINUTE;
+const ITEM_REPORT_MS = 48 * HOUR;
+const OTHER_REPORT_MS = 30 * DAY;
+/** An answer the customer doesn't react to counts as accepted; after closing they can still come back this long. */
+const CUSTOMER_REACT_MS = 7 * DAY;
+const MAX_MESSAGES_PER_MINUTE = 10;
+const LIST_LIMIT = 100;
+
+const ITEM_KINDS: OrderCaseKind[] = ["MISSING_ITEMS", "WRONG_ITEMS", "DAMAGED_ITEMS"];
+const ADMIN_KINDS: OrderCaseKind[] = ["NOT_RECEIVED", "DRIVER_PROBLEM"];
+
+const TITLES: Record<OrderCaseKind, string> = {
+  LATE: "My order is late",
+  MISSING_ITEMS: "Items are missing",
+  WRONG_ITEMS: "I got the wrong items",
+  DAMAGED_ITEMS: "Items are damaged or bad",
+  NOT_RECEIVED: "It says delivered, but I didn't get it",
+  DRIVER_PROBLEM: "Problem with the driver",
+  PAYMENT: "Payment problem",
+  OTHER: "Something else",
+};
+const ASK: Record<OrderCaseKind, string> = {
+  LATE: "Tell us more (optional)",
+  MISSING_ITEMS: "Anything the shop should know? (optional)",
+  WRONG_ITEMS: "What did you get instead?",
+  DAMAGED_ITEMS: "What is wrong with them?",
+  NOT_RECEIVED: "Did you check with your family, neighbours or the gate? Tell us what you know",
+  DRIVER_PROBLEM: "What happened?",
+  PAYMENT: "What is wrong with the amount or payment? Never share an OTP or PIN",
+  OTHER: "What happened?",
+};
+const TEXT_OPTIONAL: OrderCaseKind[] = ["LATE", "MISSING_ITEMS"];
+
+export type CaseViewer =
+  | { side: "SHOP"; organizationId: string; branchAccess: unknown; userId: string }
+  | { side: "ADMIN"; userId: string };
+export interface CustomerScope {
+  organizationId: string;
+  externalOrderId: string;
+}
+
+interface CaseItem {
+  id: string;
+  name: string;
+  quantity: number;
+  unitPrice: number;
+}
+
+const orderInclude = {
+  items: true,
+  branch: { select: { name: true } },
+  customer: { select: { name: true, phone: true } },
+  assignedDriver: { select: { fullName: true, phone: true } },
+} satisfies Prisma.SalesOrderInclude;
+type HelpOrder = Prisma.SalesOrderGetPayload<{ include: typeof orderInclude }>;
+
+const caseInclude = {
+  events: { orderBy: { createdAt: "asc" } },
+  salesOrder: { include: orderInclude },
+} satisfies Prisma.OrderCaseInclude;
+type FullCase = Prisma.OrderCaseGetPayload<{ include: typeof caseInclude }>;
+
+const list = <T>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : []);
+const orderNumberOf = (order: { externalOrderNumber: string | null; orderNumber: string }) =>
+  order.externalOrderNumber ?? order.orderNumber;
+
+/** What the customer got: the order's items and the photo items they accepted. */
+function deliveredItems(order: HelpOrder): CaseItem[] {
+  const items = order.items.map((item) => ({
+    id: item.id,
+    name: [item.productNameSnapshot, item.variantNameSnapshot].filter((part) => part && part !== "Default").join(" · "),
+    quantity: Number(item.quantity),
+    unitPrice: Number(item.unitPrice),
+  }));
+  const photo = (parsePhotoItems(order.photoItems)?.lines ?? [])
+    .filter((line) => line.status === "ACCEPTED")
+    .map((line) => ({ id: line.lineId, name: line.note || "Item from a photo", quantity: line.quantity, unitPrice: line.unitPrice ?? 0 }));
+  return [...items, ...photo];
+}
+
+/** How many of each item are already in a report that is open or was paid back. */
+function claimedQuantities(cases: Array<{ status: OrderCaseStatus; paybackAmount: number | null; items: unknown }>) {
+  const claimed = new Map<string, number>();
+  for (const item of cases
+    .filter((other) => other.status !== OrderCaseStatus.CLOSED || (other.paybackAmount ?? 0) > 0)
+    .flatMap((other) => list<CaseItem>(other.items))) {
+    claimed.set(item.id, (claimed.get(item.id) ?? 0) + item.quantity);
+  }
+  return claimed;
+}
+
+/** The most that can be paid back for this order: what the customer paid, or the goods for a shop. */
+function paybackLimit(order: HelpOrder, side: "SHOP" | "ADMIN") {
+  const goods = Math.ceil(Number(order.total));
+  return side === "SHOP" ? goods : Math.max(goods, Math.ceil(parseOrderPayment(order.deliveryAddress)?.amountPayable ?? 0));
+}
+
+function finishedAt(order: HelpOrder): Date {
+  return order.deliveredAt ?? order.updatedAt;
+}
+
+/** Which reports this order allows right now. */
+function allowedKinds(order: HelpOrder, driverAccepted: boolean, now = Date.now()): OrderCaseKind[] {
+  const since = now - finishedAt(order).getTime();
+  switch (order.status) {
+    case SalesOrderStatus.PENDING:
+      return ["OTHER"];
+    case SalesOrderStatus.CONFIRMED:
+    case SalesOrderStatus.READY:
+    case SalesOrderStatus.OUT_FOR_DELIVERY:
+      return ["LATE", ...(driverAccepted ? (["DRIVER_PROBLEM"] as const) : []), "PAYMENT", "OTHER"];
+    case SalesOrderStatus.DELIVERED:
+      return [
+        ...(since < ITEM_REPORT_MS ? ITEM_KINDS : []),
+        ...(since < OTHER_REPORT_MS ? (["NOT_RECEIVED", "DRIVER_PROBLEM", "PAYMENT", "OTHER"] as const) : []),
+      ];
+    default:
+      return since < OTHER_REPORT_MS ? ["PAYMENT", "OTHER"] : [];
+  }
+}
+
+/** Questions answered on the spot, from what the order says now. `chat`: who to write to about it. */
+function quickAnswers(order: HelpOrder, driverAccepted: boolean) {
+  const driver = order.assignedDriver?.fullName ?? "The driver";
+  const answers: Array<{ id: string; title: string; text: string; chat: "SHOP" | "DRIVER" | null }> = [];
+  const where = (text: string, chat: "SHOP" | "DRIVER") => answers.push({ id: "WHERE", title: "Where is my order?", text, chat });
+
+  switch (order.status) {
+    case SalesOrderStatus.PENDING:
+      where("The shop hasn't accepted your order yet. If it doesn't answer in time, the order is cancelled by itself.", "SHOP");
+      break;
+    case SalesOrderStatus.CONFIRMED:
+      where("The shop is packing your order. A driver is asked when it is packed.", "SHOP");
+      break;
+    case SalesOrderStatus.READY:
+      if (driverAccepted) {
+        where(order.arrivedForPickupAt ? `${driver} is at the shop, picking up your order.` : `Your order is packed. ${driver} is on the way to the shop.`, "DRIVER");
+      } else where("Your order is packed. We are finding a driver.", "SHOP");
+      break;
+    case SalesOrderStatus.OUT_FOR_DELIVERY:
+      where(`${driver} has your order and is on the way to you.`, "DRIVER");
+      break;
+    default:
+  }
+  if (driverAccepted && (order.status === SalesOrderStatus.READY || order.status === SalesOrderStatus.OUT_FOR_DELIVERY)) {
+    answers.push({
+      id: "FIND_ME",
+      title: "The driver can't find me",
+      text: `Write ${driver} a landmark, the gate or your floor. The address itself can't be changed now.`,
+      chat: "DRIVER",
+    });
+  }
+  if (order.status === SalesOrderStatus.PENDING) {
+    answers.push({ id: "CANCEL", title: "I want to cancel", text: "You can still cancel with the Cancel button on your order.", chat: null });
+  } else if (order.status === SalesOrderStatus.CONFIRMED || order.status === SalesOrderStatus.READY) {
+    answers.push({
+      id: "CANCEL",
+      title: "I want to cancel",
+      text: "The shop has already accepted your order. Ask the shop in the chat: it can still cancel it for you.",
+      chat: "SHOP",
+    });
+  }
+  return answers;
+}
+
+async function loadCustomerOrder(scope: CustomerScope): Promise<HelpOrder> {
+  const order = await prisma.salesOrder.findFirst({
+    where: { organizationId: scope.organizationId, externalOrderId: scope.externalOrderId },
+    include: orderInclude,
+  });
+  if (!order) throw ApiError.notFound("Order not found");
+  return order;
+}
+
+const driverHasAccepted = async (order: HelpOrder) => Boolean((await resolveDriverAcceptance([order])).get(order.id));
+
+const isOpenAgain = (row: { status: OrderCaseStatus; closedAt: Date | null }) =>
+  row.status === OrderCaseStatus.CLOSED && Date.now() - (row.closedAt?.getTime() ?? 0) < CUSTOMER_REACT_MS;
+
+function caseView(row: FullCase, side: "CUSTOMER" | "SHOP" | "ADMIN") {
+  const order = row.salesOrder;
+  const open = row.status !== OrderCaseStatus.CLOSED;
+  const items = list<CaseItem>(row.items);
+  const decided = row.decidedAt !== null;
+  const myTurn =
+    (side === "CUSTOMER" && row.status === OrderCaseStatus.WAITING_CUSTOMER) ||
+    (side === "SHOP" && row.status === OrderCaseStatus.WAITING_SHOP) ||
+    (side === "ADMIN" && row.status === OrderCaseStatus.WAITING_ADMIN);
+
+  return {
+    id: row.id,
+    kind: row.kind,
+    title: TITLES[row.kind],
+    status: row.status,
+    myTurn,
+    items,
+    description: row.description,
+    photos: list<string>(row.photos),
+    createdAt: row.createdAt.toISOString(),
+    /** When NearCart takes over if the shop stays silent. */
+    shopAnswerBy: row.status === OrderCaseStatus.WAITING_SHOP ? (row.shopAnswerBy?.toISOString() ?? null) : null,
+    decision: decided
+      ? { paybackAmount: row.paybackAmount ?? 0, note: row.decisionNote, by: row.decidedBy, payer: row.shopCanSee ? "SHOP" : "NEARCART" }
+      : null,
+    events: row.events.map((event) => ({
+      id: event.id,
+      side: event.side,
+      // Only colleagues see which of them wrote.
+      authorName: side === "CUSTOMER" || event.side === "CUSTOMER" ? null : event.authorName,
+      type: event.type,
+      text: event.text,
+      amount: event.amount,
+      createdAt: event.createdAt.toISOString(),
+    })),
+    actions: {
+      message: open,
+      decide: side !== "CUSTOMER" && myTurn,
+      /** "I got the money" for a payback, "That's fine" for a no. */
+      accept: side === "CUSTOMER" && row.status === OrderCaseStatus.WAITING_CUSTOMER,
+      toAdmin:
+        side === "CUSTOMER" &&
+        (row.status === OrderCaseStatus.WAITING_CUSTOMER ||
+          (row.status === OrderCaseStatus.WAITING_SHOP && row.shopRepliedAt !== null) ||
+          isOpenAgain(row)),
+    },
+    order: {
+      id: order.id,
+      orderNumber: orderNumberOf(order),
+      shopName: order.branch.name,
+      ...(side === "CUSTOMER"
+        ? {}
+        : {
+            organizationId: order.organizationId,
+            status: order.status,
+            customer: order.customer,
+            deliveredAt: order.deliveredAt?.toISOString() ?? null,
+            driver: order.assignedDriver,
+            pickupPhotos: list<string>(order.pickupPhotoUrls),
+            deliveryPhotos: list<string>(order.deliveryProofPhotoUrls),
+            itemsTotal: Math.round(items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)),
+            paybackLimit: paybackLimit(order, side),
+          }),
+    },
+  };
+}
+
+/** Everything the customer's help screen needs. */
+export async function getOrderHelp(scope: CustomerScope) {
+  const order = await loadCustomerOrder(scope);
+  const [accepted, cases] = await Promise.all([
+    driverHasAccepted(order),
+    prisma.orderCase.findMany({ where: { salesOrderId: order.id }, include: caseInclude, orderBy: { createdAt: "desc" } }),
+  ]);
+  const claimed = claimedQuantities(cases);
+  const items = deliveredItems(order)
+    .map((item) => ({ ...item, quantity: item.quantity - (claimed.get(item.id) ?? 0) }))
+    .filter((item) => item.quantity > 0);
+  const busy = new Set(cases.filter((row) => row.status !== OrderCaseStatus.CLOSED).map((row) => row.kind));
+
+  return {
+    orderNumber: orderNumberOf(order),
+    answers: quickAnswers(order, accepted),
+    topics: allowedKinds(order, accepted)
+      .filter((kind) => (ITEM_KINDS.includes(kind) ? items.length > 0 : !busy.has(kind)))
+      .map((kind) => ({
+        kind,
+        title: TITLES[kind],
+        question: ASK[kind],
+        textRequired: !TEXT_OPTIONAL.includes(kind),
+        pickItems: ITEM_KINDS.includes(kind),
+        goesTo: startsWithShop(kind, order) ? "SHOP" : "NEARCART",
+      })),
+    items,
+    cases: cases.map((row) => caseView(row, "CUSTOMER")),
+  };
+}
+
+/** A late order the driver already carries is nothing the shop can speed up. */
+function startsWithShop(kind: OrderCaseKind, order: HelpOrder) {
+  return !ADMIN_KINDS.includes(kind) && !(kind === "LATE" && order.status === SalesOrderStatus.OUT_FOR_DELIVERY);
+}
+
+export async function openOrderCase(
+  scope: CustomerScope,
+  input: { clientRequestId: string; kind: OrderCaseKind; items: Array<{ id: string; quantity: number }>; text: string; photos: string[] },
+) {
+  const order = await loadCustomerOrder(scope);
+  const key = { salesOrderId_clientRequestId: { salesOrderId: order.id, clientRequestId: input.clientRequestId } };
+  const sent = await prisma.orderCase.findUnique({ where: key, include: caseInclude });
+  if (sent) return caseView(sent, "CUSTOMER");
+
+  const { kind } = input;
+  if (!allowedKinds(order, await driverHasAccepted(order)).includes(kind)) {
+    throw ApiError.conflict(
+      ITEM_KINDS.includes(kind) && order.status === SalesOrderStatus.DELIVERED
+        ? "Items can be reported for 48 hours after delivery"
+        : "Your order has changed. Please look at the help options again.",
+      { code: "NOT_AVAILABLE" },
+    );
+  }
+  if (!input.text && !TEXT_OPTIONAL.includes(kind)) throw ApiError.badRequest("Please tell us what happened");
+
+  const ordered = new Map(deliveredItems(order).map((item) => [item.id, item]));
+  const picked = new Map<string, number>();
+  if (ITEM_KINDS.includes(kind)) for (const item of input.items) picked.set(item.id, (picked.get(item.id) ?? 0) + item.quantity);
+  if (ITEM_KINDS.includes(kind) && picked.size === 0) throw ApiError.badRequest("Pick at least one item");
+  const items = [...picked].map(([id, quantity]) => {
+    const item = ordered.get(id);
+    if (!item) throw ApiError.badRequest("One of these items is not in your order");
+    return { ...item, quantity };
+  });
+
+  const withShop = startsWithShop(kind, order);
+  const now = Date.now();
+  try {
+    const created = await prisma.$transaction(async (tx) => {
+      // Created first: that takes the write lock, so two reports at once can't both pass the check below.
+      const row = await tx.orderCase.create({
+        data: {
+          salesOrderId: order.id,
+          organizationId: order.organizationId,
+          branchId: order.branchId,
+          kind,
+          status: withShop ? OrderCaseStatus.WAITING_SHOP : OrderCaseStatus.WAITING_ADMIN,
+          shopCanSee: withShop,
+          items: items.length ? (items as unknown as Prisma.InputJsonValue) : undefined,
+          description: input.text || null,
+          photos: input.photos.length ? input.photos : undefined,
+          shopAnswerBy: withShop ? new Date(now + (kind === "LATE" ? SHOP_ANSWER_LATE_MS : SHOP_ANSWER_MS)) : null,
+          clientRequestId: input.clientRequestId,
+        },
+        include: caseInclude,
+      });
+      const all = await tx.orderCase.findMany({ where: { salesOrderId: order.id } });
+      if (!ITEM_KINDS.includes(kind)) {
+        if (all.some((other) => other.id !== row.id && other.kind === kind && other.status !== OrderCaseStatus.CLOSED)) {
+          throw ApiError.conflict("You already have an open report about this", { code: "ALREADY_REPORTED" });
+        }
+      } else {
+        const claimed = claimedQuantities(all);
+        for (const { id } of items) {
+          if ((claimed.get(id) ?? 0) > ordered.get(id)!.quantity) {
+            throw ApiError.conflict(`You can't report more of "${ordered.get(id)!.name}" than you ordered`, { code: "TOO_MANY" });
+          }
+        }
+      }
+      return row;
+    });
+    if (withShop) tellShop(created, "New report from a customer");
+    else tellAdmins(created, "New report from a customer");
+    return caseView(created, "CUSTOMER");
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      const existing = await prisma.orderCase.findUnique({ where: key, include: caseInclude });
+      if (existing) return caseView(existing, "CUSTOMER");
+    }
+    throw error;
+  }
+}
+
+async function loadForCustomer(scope: CustomerScope, caseId: string) {
+  const row = await prisma.orderCase.findFirst({
+    where: { id: caseId, salesOrder: { organizationId: scope.organizationId, externalOrderId: scope.externalOrderId } },
+    include: caseInclude,
+  });
+  if (!row) throw ApiError.notFound("Report not found");
+  return row;
+}
+
+async function loadForStaff(viewer: CaseViewer, caseId: string) {
+  const row = await prisma.orderCase.findFirst({
+    where: { id: caseId, ...(viewer.side === "SHOP" ? { organizationId: viewer.organizationId, shopCanSee: true } : {}) },
+    include: caseInclude,
+  });
+  if (!row) throw ApiError.notFound("Report not found");
+  if (viewer.side === "SHOP") assertBranchAccessOrThrow(viewer.branchAccess, row.branchId);
+  return row;
+}
+
+const nameOf = async (userId: string) =>
+  (await prisma.user.findUnique({ where: { id: userId }, select: { fullName: true } }))?.fullName ?? null;
+
+/** Changes the case only if it is still as it was read, and writes down what happened. */
+async function move(
+  row: FullCase,
+  from: OrderCaseStatus[],
+  data: Prisma.OrderCaseUpdateManyMutationInput,
+  event: Omit<Prisma.OrderCaseEventUncheckedCreateInput, "caseId">,
+) {
+  const done = await prisma.$transaction(async (tx) => {
+    const { count } = await tx.orderCase.updateMany({ where: { id: row.id, status: { in: from } }, data });
+    if (count === 1) await tx.orderCaseEvent.create({ data: { ...event, caseId: row.id } });
+    return count === 1;
+  });
+  if (!done) throw ApiError.conflict("This report has changed. Please look at it again.", { code: "CHANGED" });
+  return prisma.orderCase.findUniqueOrThrow({ where: { id: row.id }, include: caseInclude });
+}
+
+async function addMessage(row: FullCase, side: OrderCaseSide, authorName: string | null, input: { clientId: string; text: string }) {
+  const sent = { caseId_side_clientId: { caseId: row.id, side, clientId: input.clientId } };
+  if (await prisma.orderCaseEvent.findUnique({ where: sent })) return null;
+  if (row.status === OrderCaseStatus.CLOSED) throw ApiError.conflict("This report is closed", { code: "CLOSED" });
+  const recent = row.events.filter((event) => event.side === side && Date.now() - event.createdAt.getTime() < MINUTE);
+  if (recent.length >= MAX_MESSAGES_PER_MINUTE) {
+    throw new ApiError(429, "Too many messages at once. Please wait a moment.", { code: "TOO_MANY_MESSAGES" });
+  }
+  try {
+    await prisma.orderCaseEvent.create({
+      data: { caseId: row.id, side, authorName, type: "MESSAGE", text: input.text, clientId: input.clientId },
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") return null;
+    throw error;
+  }
+  return prisma.orderCase.findUniqueOrThrow({ where: { id: row.id }, include: caseInclude });
+}
+
+export async function sendCustomerCaseMessage(scope: CustomerScope, caseId: string, input: { clientId: string; text: string }) {
+  const row = await loadForCustomer(scope, caseId);
+  const fresh = await addMessage(row, "CUSTOMER", null, input);
+  if (fresh) {
+    const withShop = row.shopCanSee && row.status !== OrderCaseStatus.WAITING_ADMIN && row.decidedBy !== "ADMIN";
+    if (withShop) tellShop(fresh, "A customer wrote about a report");
+    else tellAdmins(fresh, "A customer wrote about a report");
+  }
+  return caseView(fresh ?? (await loadForCustomer(scope, caseId)), "CUSTOMER");
+}
+
+export async function acceptCaseAnswer(scope: CustomerScope, caseId: string) {
+  const row = await loadForCustomer(scope, caseId);
+  if (row.status === OrderCaseStatus.CLOSED) return caseView(row, "CUSTOMER"); // pressed twice
+  const closed = await move(
+    row,
+    [OrderCaseStatus.WAITING_CUSTOMER],
+    { status: OrderCaseStatus.CLOSED, closedAt: new Date() },
+    { side: "CUSTOMER", type: "CONFIRMED", amount: row.paybackAmount },
+  );
+  return caseView(closed, "CUSTOMER");
+}
+
+export async function askAdmin(scope: CustomerScope, caseId: string, text: string | null) {
+  const row = await loadForCustomer(scope, caseId);
+  if (row.status === OrderCaseStatus.WAITING_ADMIN) return caseView(row, "CUSTOMER"); // pressed twice
+  if (!caseView(row, "CUSTOMER").actions.toAdmin) {
+    throw ApiError.conflict("The shop still has time to answer this report", { code: "TOO_EARLY" });
+  }
+  const moved = await move(
+    row,
+    [row.status],
+    { status: OrderCaseStatus.WAITING_ADMIN, closedAt: null, shopAnswerBy: null },
+    { side: "CUSTOMER", type: "TO_ADMIN", text },
+  );
+  tellAdmins(moved, "A customer is not satisfied");
+  return caseView(moved, "CUSTOMER");
+}
+
+export async function listCases(viewer: CaseViewer, open: boolean) {
+  const branch = viewer.side === "SHOP" ? resolveBranchFilter(viewer.branchAccess) : undefined;
+  const scope: Prisma.OrderCaseWhereInput =
+    viewer.side === "SHOP"
+      ? { organizationId: viewer.organizationId, shopCanSee: true, ...(branch ? { branchId: Array.isArray(branch) ? { in: branch } : branch } : {}) }
+      : {};
+  const mine = viewer.side === "SHOP" ? OrderCaseStatus.WAITING_SHOP : OrderCaseStatus.WAITING_ADMIN;
+  const [rows, waiting] = await Promise.all([
+    prisma.orderCase.findMany({
+      where: { ...scope, status: open ? { not: OrderCaseStatus.CLOSED } : OrderCaseStatus.CLOSED },
+      include: caseInclude,
+      orderBy: { createdAt: open ? "asc" : "desc" },
+      take: LIST_LIMIT,
+    }),
+    prisma.orderCase.count({ where: { ...scope, status: mine } }),
+  ]);
+  const items = rows.map((row) => caseView(row, viewer.side));
+  // What this person has to answer comes first, the oldest on top.
+  return { waiting, items: open ? [...items.filter((item) => item.myTurn), ...items.filter((item) => !item.myTurn)] : items };
+}
+
+export async function getCase(viewer: CaseViewer, caseId: string) {
+  return caseView(await loadForStaff(viewer, caseId), viewer.side);
+}
+
+export async function sendStaffCaseMessage(viewer: CaseViewer, caseId: string, input: { clientId: string; text: string }) {
+  const row = await loadForStaff(viewer, caseId);
+  const fresh = await addMessage(row, viewer.side, await nameOf(viewer.userId), input);
+  if (fresh) {
+    tellCustomer(fresh, viewer.side);
+    // A first question to the customer restarts the shop's clock, once.
+    if (viewer.side === "SHOP") {
+      await prisma.orderCase.updateMany({
+        where: { id: row.id, status: OrderCaseStatus.WAITING_SHOP, shopRepliedAt: null },
+        data: { shopRepliedAt: new Date(), shopAnswerBy: new Date(Date.now() + SHOP_ANSWER_MS) },
+      });
+    }
+  }
+  return getCase(viewer, caseId);
+}
+
+export async function decideCase(viewer: CaseViewer, caseId: string, input: { paybackAmount: number; note: string }) {
+  const row = await loadForStaff(viewer, caseId);
+  const { paybackAmount } = input;
+  if (paybackAmount === 0 && !input.note) throw ApiError.badRequest("Tell the customer why");
+
+  const others = await prisma.orderCase.aggregate({
+    where: { salesOrderId: row.salesOrderId, id: { not: row.id } },
+    _sum: { paybackAmount: true },
+  });
+  const left = paybackLimit(row.salesOrder, viewer.side) - (others._sum.paybackAmount ?? 0);
+  if (paybackAmount > left) throw ApiError.badRequest(`At most ₹${Math.max(0, left)} can be paid back for this order`);
+
+  const now = new Date();
+  const moved = await move(
+    row,
+    [viewer.side === "SHOP" ? OrderCaseStatus.WAITING_SHOP : OrderCaseStatus.WAITING_ADMIN],
+    {
+      status: OrderCaseStatus.WAITING_CUSTOMER,
+      paybackAmount,
+      decisionNote: input.note || null,
+      decidedBy: viewer.side,
+      decidedAt: now,
+      shopAnswerBy: null,
+      ...(viewer.side === "SHOP" ? { shopRepliedAt: now } : {}),
+    },
+    {
+      side: viewer.side,
+      authorName: await nameOf(viewer.userId),
+      type: paybackAmount > 0 ? "PAYBACK" : "NO_PAYBACK",
+      text: input.note || null,
+      amount: paybackAmount || null,
+    },
+  );
+  tellCustomer(moved, viewer.side);
+  if (viewer.side === "ADMIN" && moved.shopCanSee) {
+    tellShop(moved, paybackAmount > 0 ? `NearCart decided: pay back ₹${paybackAmount}` : "NearCart decided on a report");
+  }
+  return caseView(moved, viewer.side);
+}
+
+/** Silent shops hand over to NearCart; answers nobody objected to are closed. Run every minute. */
+export async function sweepOrderCases(now = new Date()) {
+  const overdue = await prisma.orderCase.findMany({
+    where: { status: OrderCaseStatus.WAITING_SHOP, shopAnswerBy: { lte: now } },
+    include: caseInclude,
+    take: LIST_LIMIT,
+  });
+  const ignored = await prisma.orderCase.findMany({
+    where: { status: OrderCaseStatus.WAITING_CUSTOMER, decidedAt: { lte: new Date(now.getTime() - CUSTOMER_REACT_MS) } },
+    include: caseInclude,
+    take: LIST_LIMIT,
+  });
+  for (const row of overdue) {
+    await move(row, [OrderCaseStatus.WAITING_SHOP], { status: OrderCaseStatus.WAITING_ADMIN, shopAnswerBy: null }, { side: "SYSTEM", type: "TO_ADMIN" })
+      .then((moved) => tellAdmins(moved, "A shop didn't answer in time"))
+      .catch((error) => console.warn(`[order-help] Could not hand over case ${row.id}`, error));
+  }
+  for (const row of ignored) {
+    await move(row, [OrderCaseStatus.WAITING_CUSTOMER], { status: OrderCaseStatus.CLOSED, closedAt: now }, { side: "SYSTEM", type: "CLOSED" })
+      .catch((error) => console.warn(`[order-help] Could not close case ${row.id}`, error));
+  }
+  return { toAdmin: overdue.length, closed: ignored.length };
+}
+
+const failed = (who: string, row: FullCase) => (error: unknown) =>
+  console.warn(`[order-help] Failed to notify ${who} about case ${row.id}`, error);
+const pushOf = (row: FullCase, title: string) => ({
+  title,
+  body: `Order #${orderNumberOf(row.salesOrder)}: ${TITLES[row.kind]}`,
+  channelId: "order_alert" as const,
+});
+
+function tellShop(row: FullCase, title: string) {
+  void sendPushToOrgStaff(row.organizationId, { ...pushOf(row, title), data: { type: "ORDER_CASE", caseId: row.id } }, { branchId: row.branchId }).catch(failed("the shop", row));
+}
+
+function tellAdmins(row: FullCase, title: string) {
+  void sendPushToAdmins({ ...pushOf(row, title), data: { type: "ORDER_CASE", caseId: row.id, desk: "ADMIN" } }).catch(failed("NearCart", row));
+}
+
+function tellCustomer(row: FullCase, side: "SHOP" | "ADMIN") {
+  void notifyOrderEvent({
+    externalOrderId: row.salesOrder.externalOrderId!,
+    status: row.salesOrder.status,
+    eventType: "CASE_UPDATE",
+    orderCase: { id: row.id, fromShop: side === "SHOP" },
+  }).catch(failed("the customer", row));
+}

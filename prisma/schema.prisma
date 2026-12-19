@@ -1253,6 +1253,7 @@ model SalesOrder {
   assignedDriver         Driver?             @relation("SalesOrderAssignedDriver", fields: [assignedDriverId], references: [id])
   items                  SalesOrderItem[]
   chats                  OrderChat[]
+  cases                  OrderCase[]
 
   @@unique([organizationId, orderNumber])
   @@index([organizationId, status])
@@ -1326,6 +1327,81 @@ model OrderChatMessage {
 
   @@unique([chatId, seq])
   @@unique([chatId, side, clientMessageId])
+}
+
+enum OrderCaseKind {
+  LATE
+  MISSING_ITEMS
+  WRONG_ITEMS
+  DAMAGED_ITEMS
+  NOT_RECEIVED
+  DRIVER_PROBLEM
+  PAYMENT
+  OTHER
+}
+
+enum OrderCaseStatus {
+  WAITING_SHOP
+  WAITING_ADMIN
+  WAITING_CUSTOMER
+  CLOSED
+}
+
+enum OrderCaseSide {
+  CUSTOMER
+  SHOP
+  ADMIN
+  SYSTEM
+}
+
+// A customer's report about one order (modules/order-help).
+model OrderCase {
+  id              String           @id @default(cuid())
+  salesOrderId    String
+  organizationId  String
+  branchId        String
+  kind            OrderCaseKind
+  status          OrderCaseStatus
+  // False for what goes straight to NearCart (driver problem, missing delivery): the shop never sees it.
+  shopCanSee      Boolean
+  // [{ id, name, quantity, unitPrice }] as ordered, quantity = how many are affected.
+  items           Json?
+  description     String?
+  photos          Json?
+  // WAITING_SHOP only: after this the case goes to NearCart.
+  shopAnswerBy    DateTime?
+  shopRepliedAt   DateTime?
+  // The answer that counts now. Whole rupees the shop (or NearCart) pays back itself; 0 = none.
+  paybackAmount   Int?
+  decisionNote    String?
+  decidedBy       OrderCaseSide?
+  decidedAt       DateTime?
+  closedAt        DateTime?
+  clientRequestId String
+  createdAt       DateTime         @default(now())
+  salesOrder      SalesOrder       @relation(fields: [salesOrderId], references: [id], onDelete: Cascade)
+  events          OrderCaseEvent[]
+
+  @@unique([salesOrderId, clientRequestId])
+  @@index([organizationId, status])
+  @@index([status, shopAnswerBy])
+}
+
+model OrderCaseEvent {
+  id         String        @id @default(cuid())
+  caseId     String
+  side       OrderCaseSide
+  authorName String?
+  // MESSAGE, PAYBACK, NO_PAYBACK, TO_ADMIN, CONFIRMED, CLOSED
+  type       String
+  text       String?
+  amount     Int?
+  // Chosen by the app for a message, so sending it again adds nothing.
+  clientId   String?
+  createdAt  DateTime      @default(now())
+  case       OrderCase     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@unique([caseId, side, clientId])
 }
 
 // Only dispatch reads this relation. Order serializers do not expose the grouping key.

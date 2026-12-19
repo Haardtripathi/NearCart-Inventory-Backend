@@ -31,6 +31,11 @@ import { analyticsRouter } from "../modules/analytics/analytics.route";
 import { notificationsRouter } from "../modules/notifications/notifications.route";
 import { shopStatusRouter } from "../modules/shop-status/shop-status.route";
 import { locationRouter } from "../modules/location/location.route";
+import { createCasesRouter } from "../modules/order-help/order-help.route";
+import { MANAGER_ROLES } from "../constants/roles";
+import { authenticate, requireRoles } from "../middlewares/auth.middleware";
+import { requireOrganizationContext } from "../middlewares/org.middleware";
+import { UserRole } from "@prisma/client";
 
 
 export const apiRouter = Router();
@@ -44,6 +49,12 @@ apiRouter.get("/health", (_req, res) => {
 
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/meta", metaRouter);
+apiRouter.use(
+  "/platform/order-cases",
+  authenticate,
+  requireRoles(UserRole.SUPER_ADMIN),
+  createCasesRouter((req) => ({ side: "ADMIN", userId: req.auth!.userId })),
+);
 apiRouter.use("/platform", platformRouter);
 apiRouter.use("/organizations", organizationsRouter);
 apiRouter.use("/branches", branchesRouter);
@@ -58,6 +69,19 @@ apiRouter.use("/master-catalog", masterCatalogRouter);
 apiRouter.use("/inventory", inventoryRouter);
 apiRouter.use("/purchases", purchasesRouter);
 apiRouter.use("/sales-orders", salesOrdersRouter);
+// Paying a customer back is a manager's decision, like cancelling an order.
+apiRouter.use(
+  "/order-cases",
+  authenticate,
+  requireOrganizationContext,
+  requireRoles(...MANAGER_ROLES),
+  createCasesRouter((req) => ({
+    side: "SHOP",
+    organizationId: req.auth!.activeOrganizationId!,
+    branchAccess: req.membership?.branchAccess,
+    userId: req.auth!.userId,
+  })),
+);
 apiRouter.use("/stock-transfers", stockTransfersRouter);
 apiRouter.use("/audit-logs", auditRouter);
 apiRouter.use("/users", usersRouter);

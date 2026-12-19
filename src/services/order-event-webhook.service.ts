@@ -34,7 +34,9 @@ type OrderEventType =
   // The customer never answered those prices and the order was cancelled.
   | "PHOTO_PRICES_EXPIRED"
   // The shop or the driver wrote to the customer. No status change.
-  | "CHAT_MESSAGE";
+  | "CHAT_MESSAGE"
+  // The shop or NearCart answered the customer's report. No status change.
+  | "CASE_UPDATE";
 
 interface NotifyOrderEventInput {
   externalOrderId: string;
@@ -61,6 +63,8 @@ interface NotifyOrderEventInput {
   photoItems?: PhotoItems | null;
   /** CHAT_MESSAGE only. `senderName` null = the shop (NearCart knows its name). */
   chat?: { room: string; senderName: string | null };
+  /** CASE_UPDATE only. `fromShop` false = NearCart answered. */
+  orderCase?: { id: string; fromShop: boolean };
 }
 
 /** Per-attempt cap. NearCart's handler does a couple of DB writes and one Expo push call. */

@@ -271,4 +271,15 @@ describe("order help", () => {
     expect((await s.shop.decide(second, 16)).body.message).toContain("₹15");
     expect((await s.shop.decide(second, 15)).status).toBe(200);
   });
+
+  it("two answers given at the same moment can't pay back more than the order cost", async () => {
+    const s = await setup();
+    const reports = [(await s.missing(1)).body.data.id, (await s.missing(1)).body.data.id, (await s.missing(1)).body.data.id];
+    const answers = await Promise.all(reports.map((caseId) => s.shop.decide(caseId, 40)));
+    expect(answers.map((answer) => answer.status).sort()).toEqual([200, 400, 400]);
+    // The refused ones are untouched and can still be answered.
+    const { items } = await s.shop.list();
+    expect(items.filter((item) => item.myTurn)).toHaveLength(2);
+    expect(await prisma.orderCaseEvent.count({ where: { caseId: { in: reports } } })).toBe(1);
+  });
 });

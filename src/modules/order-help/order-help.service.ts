@@ -417,11 +417,15 @@ async function move(
   from: OrderCaseStatus[],
   data: Prisma.OrderCaseUpdateManyMutationInput,
   event: Omit<Prisma.OrderCaseEventUncheckedCreateInput, "caseId">,
+  /** Runs after the write, so it holds the write lock; throwing undoes the change. */
+  check?: (tx: Prisma.TransactionClient) => Promise<void>,
 ) {
   const done = await prisma.$transaction(async (tx) => {
     const { count } = await tx.orderCase.updateMany({ where: { id: row.id, status: { in: from } }, data });
-    if (count === 1) await tx.orderCaseEvent.create({ data: { ...event, caseId: row.id } });
-    return count === 1;
+    if (count !== 1) return false;
+    await check?.(tx);
+    await tx.orderCaseEvent.create({ data: { ...event, caseId: row.id } });
+    return true;
   });
   if (!done) throw ApiError.conflict("This report has changed. Please look at it again.", { code: "CHANGED" });
   return prisma.orderCase.findUniqueOrThrow({ where: { id: row.id }, include: caseInclude });
@@ -531,13 +535,6 @@ export async function decideCase(viewer: CaseViewer, caseId: string, input: { pa
   const { paybackAmount } = input;
   if (paybackAmount === 0 && !input.note) throw ApiError.badRequest("Tell the customer why");
 
-  const others = await prisma.orderCase.aggregate({
-    where: { salesOrderId: row.salesOrderId, id: { not: row.id } },
-    _sum: { paybackAmount: true },
-  });
-  const left = paybackLimit(row.salesOrder, viewer.side) - (others._sum.paybackAmount ?? 0);
-  if (paybackAmount > left) throw ApiError.badRequest(`At most ₹${Math.max(0, left)} can be paid back for this order`);
-
   const now = new Date();
   const moved = await move(
     row,
@@ -557,6 +554,12 @@ export async function decideCase(viewer: CaseViewer, caseId: string, input: { pa
       type: paybackAmount > 0 ? "PAYBACK" : "NO_PAYBACK",
       text: input.note || null,
       amount: paybackAmount || null,
+    },
+    async (tx) => {
+      // All reports on this order together, so two answers given at once can't pass the limit.
+      const { _sum } = await tx.orderCase.aggregate({ where: { salesOrderId: row.salesOrderId }, _sum: { paybackAmount: true } });
+      const left = paybackLimit(row.salesOrder, viewer.side) - ((_sum.paybackAmount ?? 0) - paybackAmount);
+      if (paybackAmount > left) throw ApiError.badRequest(`At most ₹${Math.max(0, left)} can be paid back for this order`);
     },
   );
   tellCustomer(moved, viewer.side);

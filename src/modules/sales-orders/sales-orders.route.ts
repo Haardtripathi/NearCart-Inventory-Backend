@@ -34,12 +34,25 @@ import {
   updateSalesOrderSchema,
 } from "./sales-orders.validation";
 
+import { createOrderChatRouter } from "../order-chat/order-chat.route";
+
 export const salesOrdersRouter = Router();
 
 salesOrdersRouter.use(authenticate, requireOrganizationContext);
 
 salesOrdersRouter.get("/", requireRoles(...READ_WRITE_STAFF_ROLES), validateRequest({ query: salesOrderQuerySchema }), asyncHandler(listSalesOrdersController));
 salesOrdersRouter.post("/", requireRoles(...READ_WRITE_STAFF_ROLES), validateRequest({ body: createSalesOrderSchema }), asyncHandler(createSalesOrderController));
+salesOrdersRouter.use(
+  "/:id/chats",
+  requireRoles(...READ_WRITE_STAFF_ROLES),
+  createOrderChatRouter((req) => ({
+    side: "SHOP",
+    organizationId: req.auth!.activeOrganizationId!,
+    orderId: req.params.id!,
+    userId: req.auth!.userId,
+    branchAccess: req.membership?.branchAccess,
+  })),
+);
 salesOrdersRouter.get("/:id", requireRoles(...READ_WRITE_STAFF_ROLES), asyncHandler(getSalesOrderController));
 salesOrdersRouter.patch("/:id", requireRoles(...READ_WRITE_STAFF_ROLES), validateRequest({ body: updateSalesOrderSchema }), asyncHandler(updateSalesOrderController));
 salesOrdersRouter.post("/:id/confirm", requireRoles(...MANAGER_ROLES), asyncHandler(confirmSalesOrderController));

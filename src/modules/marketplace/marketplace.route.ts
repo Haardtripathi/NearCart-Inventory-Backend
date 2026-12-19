@@ -49,6 +49,8 @@ import {
 // ARE org-scoped in their path, unlike the read-by-external endpoint above — see each route's own
 // comment for why.
 
+import { createOrderChatRouter } from "../order-chat/order-chat.route";
+
 export const marketplaceRouter = Router();
 
 marketplaceRouter.use(requireInternalServiceAuth);
@@ -144,6 +146,16 @@ marketplaceRouter.post(
 // (it owns the flag and can find unconfirmed shops in one query) and calls here because the
 // staff device tokens live in this database. No body — the copy is fixed in the service so this
 // can't be used to push arbitrary text to a shop.
+// NearCart has checked that the order is this customer's before it calls.
+marketplaceRouter.use(
+  "/organizations/:organizationId/sales-orders/by-external/:externalOrderId/chats",
+  createOrderChatRouter((req) => ({
+    side: "CUSTOMER",
+    organizationId: req.params.organizationId!,
+    externalOrderId: req.params.externalOrderId!,
+  })),
+);
+
 marketplaceRouter.post(
   "/organizations/:organizationId/shop-open-reminder",
   validateRequest({ params: organizationParamSchema, body: shopOpenReminderBodySchema }),

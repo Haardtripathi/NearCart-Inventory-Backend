@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 
+import { countUnreadChats } from "../order-chat/order-chat.service";
 import { sendSuccess } from "../../utils/ApiResponse";
 import {
   acceptDriverOrder,
@@ -31,7 +32,10 @@ function parseEarningsRange(value: unknown): DriverEarningsRange {
 }
 
 export async function listDriverOrdersController(req: Request, res: Response) {
-  const data = await listDriverOrders(req.driverAuth!.driverId);
+  const { driverId } = req.driverAuth!;
+  const orders = await listDriverOrders(driverId);
+  const unread = await countUnreadChats("DRIVER", orders, driverId);
+  const data = orders.map((order) => ({ ...order, unreadMessages: unread.get(order.id) ?? 0 }));
   return sendSuccess(res, 200, "Assigned orders fetched successfully", data);
 }
 

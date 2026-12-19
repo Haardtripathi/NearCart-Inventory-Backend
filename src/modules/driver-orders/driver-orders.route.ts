@@ -34,6 +34,8 @@ import {
 import { joinDriverShopSchema } from "../drivers/drivers.validation";
 import { trackDriverClientCaps } from "./driver-client-caps";
 
+import { createOrderChatRouter } from "../order-chat/order-chat.route";
+
 export const driverOrdersRouter = Router();
 
 driverOrdersRouter.use(authenticateDriver);
@@ -80,6 +82,10 @@ function handleDriverPhotoUpload(req: Request, res: Response, next: NextFunction
 }
 
 driverOrdersRouter.get("/orders", asyncHandler(listDriverOrdersController));
+driverOrdersRouter.use(
+  "/orders/:id/chats",
+  createOrderChatRouter((req) => ({ side: "DRIVER", driverId: req.driverAuth!.driverId, orderId: req.params.id! })),
+);
 driverOrdersRouter.get("/orders/history", asyncHandler(listDriverOrderHistoryController));
 driverOrdersRouter.get("/orders/trip", asyncHandler(getCurrentDriverTripController));
 driverOrdersRouter.post("/orders/:id/accept", asyncHandler(acceptDriverOrderController));

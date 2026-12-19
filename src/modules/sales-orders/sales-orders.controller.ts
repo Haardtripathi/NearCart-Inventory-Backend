@@ -7,6 +7,7 @@ import { sendSuccess } from "../../utils/ApiResponse";
 import { buildOrderPaymentView } from "../../utils/orderPayment";
 import { buildAddItemsView } from "../../utils/addItems";
 import { buildPartialFulfilmentView } from "../../utils/partialFulfilment";
+import { countUnreadChats } from "../order-chat/order-chat.service";
 import { getDispatchHold } from "../dispatch/dispatch.service";
 import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
 import {
@@ -66,8 +67,12 @@ type AcceptanceInput = {
  * instead (2026-12-10). Async (it reads the accept audit), so it lives beside withOrderView.
  */
 async function withOrderViews<T extends Parameters<typeof withOrderView>[0] & AcceptanceInput>(orders: T[]) {
-  const acceptance = await resolveDriverAcceptance(orders);
-  return orders.map((order) => ({ ...withOrderView(order), driverAcceptedAt: acceptance.get(order.id) ?? null }));
+  const [acceptance, unread] = await Promise.all([resolveDriverAcceptance(orders), countUnreadChats("SHOP", orders)]);
+  return orders.map((order) => ({
+    ...withOrderView(order),
+    driverAcceptedAt: acceptance.get(order.id) ?? null,
+    unreadMessages: unread.get(order.id) ?? 0,
+  }));
 }
 
 async function withFullOrderView<T extends Parameters<typeof withOrderView>[0] & AcceptanceInput>(order: T) {

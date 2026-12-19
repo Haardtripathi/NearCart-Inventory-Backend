@@ -1,0 +1,381 @@
+/**
+ * Chat about an order: customer–shop, customer–driver and shop–driver (owner's decisions
+ * 2026-12-19). Everything lives here because shop and driver do; the customer comes in through
+ * NearCart over the marketplace bridge.
+ *
+ * - A driver has a chat only after accepting. Another driver on the order gets a fresh one; the
+ *   driver before loses access, customer and shop keep the old one to read.
+ * - Writing ends 1 h (driver) or 48 h (shop) after the order is finished, at once when it is
+ *   cancelled. Reading stays.
+ */
+import { OrderChatKind, OrderChatSide, Prisma, SalesOrderStatus } from "@prisma/client";
+
+import { prisma } from "../../config/prisma";
+import { notifyOrderEvent } from "../../services/order-event-webhook.service";
+import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
+import { ApiError } from "../../utils/ApiError";
+import { assertBranchAccessOrThrow } from "../../utils/branchAccess";
+import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
+
+const HOUR = 60 * 60_000;
+const DRIVER_CHAT_OPEN_AFTER_MS = 1 * HOUR;
+const SHOP_CHAT_OPEN_AFTER_MS = 48 * HOUR;
+const PAGE_SIZE = 50;
+const MAX_MESSAGES_PER_MINUTE = 20;
+/** No second alert for someone who still hasn't read the one from a moment ago. */
+const QUIET_AFTER_PUSH_MS = 60_000;
+
+export type ChatViewer =
+  | { side: "CUSTOMER"; organizationId: string; externalOrderId: string }
+  | { side: "SHOP"; organizationId: string; orderId: string; userId: string; branchAccess: unknown }
+  | { side: "DRIVER"; driverId: string; orderId: string };
+
+const KINDS: Record<OrderChatSide, OrderChatKind[]> = {
+  CUSTOMER: [OrderChatKind.CUSTOMER_SHOP, OrderChatKind.CUSTOMER_DRIVER],
+  SHOP: [OrderChatKind.CUSTOMER_SHOP, OrderChatKind.SHOP_DRIVER],
+  DRIVER: [OrderChatKind.CUSTOMER_DRIVER, OrderChatKind.SHOP_DRIVER],
+};
+
+const READ_FIELD = { CUSTOMER: "customerReadSeq", SHOP: "shopReadSeq", DRIVER: "driverReadSeq" } as const;
+
+const SIDES: Record<OrderChatKind, [OrderChatSide, OrderChatSide]> = {
+  CUSTOMER_SHOP: ["CUSTOMER", "SHOP"],
+  CUSTOMER_DRIVER: ["CUSTOMER", "DRIVER"],
+  SHOP_DRIVER: ["SHOP", "DRIVER"],
+};
+
+/** Kept here so the five apps offer the same ones. Key: who writes, then to whom. */
+const QUICK_REPLIES: Record<string, string[]> = {
+  "CUSTOMER>SHOP": ["Is my order ready?", "Please pack it carefully", "Please call me"],
+  "CUSTOMER>DRIVER": ["Where are you?", "I'm coming down", "Please leave it at the door", "Please call me"],
+  "SHOP>CUSTOMER": ["Your order will be ready soon", "One item is not available, please call us", "Thank you!"],
+  "SHOP>DRIVER": ["The order is ready, please come", "Please come to the counter", "5 more minutes, please wait"],
+  "DRIVER>CUSTOMER": ["I'm on my way", "I've reached, please come out", "Which floor or flat?", "I'm 5 minutes late, sorry"],
+  "DRIVER>SHOP": ["I've reached the shop", "Is the order ready?", "I'll be there in 5 minutes"],
+};
+
+const orderSelect = {
+  id: true,
+  organizationId: true,
+  branchId: true,
+  orderNumber: true,
+  externalOrderId: true,
+  externalOrderNumber: true,
+  status: true,
+  deliveredAt: true,
+  assignedDriverId: true,
+  assignedAt: true,
+  arrivedForPickupAt: true,
+  pickedUpAt: true,
+  branch: { select: { name: true } },
+  customer: { select: { name: true } },
+  assignedDriver: { select: { fullName: true } },
+} satisfies Prisma.SalesOrderSelect;
+
+type ChatOrder = Prisma.SalesOrderGetPayload<{ select: typeof orderSelect }>;
+type ChatRow = Prisma.OrderChatGetPayload<object>;
+
+interface Room {
+  /** What the apps send back: the kind for the chat in use, the id for one with an earlier driver. */
+  room: string;
+  kind: OrderChatKind;
+  driverId: string;
+  current: boolean;
+  row: ChatRow | null;
+}
+
+const otherSide = (kind: OrderChatKind, side: OrderChatSide) => SIDES[kind].find((other) => other !== side)!;
+
+async function loadOrder(viewer: ChatViewer): Promise<ChatOrder> {
+  const order = await prisma.salesOrder.findFirst({
+    where:
+      viewer.side === "CUSTOMER"
+        ? { organizationId: viewer.organizationId, externalOrderId: viewer.externalOrderId }
+        : viewer.side === "SHOP"
+          ? { id: viewer.orderId, organizationId: viewer.organizationId }
+          : { id: viewer.orderId, assignedDriverId: viewer.driverId },
+    select: orderSelect,
+  });
+  if (!order) {
+    throw ApiError.notFound(viewer.side === "DRIVER" ? "This order is no longer assigned to you" : "Sales order not found");
+  }
+  if (viewer.side === "SHOP") assertBranchAccessOrThrow(viewer.branchAccess, order.branchId);
+  return order;
+}
+
+/** Until when this chat can be written in: null = no end yet, a past date = closed. */
+function closesAt(kind: OrderChatKind, order: ChatOrder): Date | null {
+  switch (order.status) {
+    case SalesOrderStatus.PENDING:
+    case SalesOrderStatus.CONFIRMED:
+    case SalesOrderStatus.READY:
+    case SalesOrderStatus.OUT_FOR_DELIVERY:
+      return null;
+    case SalesOrderStatus.DELIVERED:
+    case SalesOrderStatus.RETURNED:
+      return new Date(
+        (order.deliveredAt?.getTime() ?? 0) +
+          (kind === OrderChatKind.CUSTOMER_SHOP ? SHOP_CHAT_OPEN_AFTER_MS : DRIVER_CHAT_OPEN_AFTER_MS),
+      );
+    default:
+      return new Date(0);
+  }
+}
+
+async function listRooms(viewer: ChatViewer, order: ChatOrder): Promise<Room[]> {
+  const rows = await prisma.orderChat.findMany({
+    where: { salesOrderId: order.id, kind: { in: KINDS[viewer.side] } },
+    orderBy: { createdAt: "asc" },
+  });
+  const accepted = Boolean((await resolveDriverAcceptance([order])).get(order.id));
+  const currentDriverId = accepted ? order.assignedDriverId : null;
+
+  return KINDS[viewer.side].flatMap((kind) => {
+    const withCustomer = kind !== OrderChatKind.SHOP_DRIVER;
+    // Walk-in and phone orders have no customer app on the other end.
+    if (withCustomer && !order.externalOrderId) return [];
+
+    const driverId = kind === OrderChatKind.CUSTOMER_SHOP ? "" : currentDriverId;
+    const rooms: Room[] = [];
+    if (driverId !== null) {
+      const row = rows.find((item) => item.kind === kind && item.driverId === driverId) ?? null;
+      rooms.push({ room: kind, kind, driverId, current: true, row });
+    }
+    if (viewer.side !== "DRIVER") {
+      for (const row of rows) {
+        if (row.kind === kind && row.driverId !== driverId && row.lastSeq > 0) {
+          rooms.push({ room: row.id, kind, driverId: row.driverId, current: false, row });
+        }
+      }
+    }
+    return rooms;
+  });
+}
+
+async function findRoom(viewer: ChatViewer, order: ChatOrder, name: string): Promise<Room> {
+  const room = (await listRooms(viewer, order)).find((item) => item.room === name);
+  if (!room) throw ApiError.notFound("This chat is not available");
+  return room;
+}
+
+async function buildViews(viewer: ChatViewer, order: ChatOrder, rooms: Room[]) {
+  const earlier = rooms.filter((room) => !room.current).map((room) => room.driverId);
+  const [drivers, newest] = await Promise.all([
+    earlier.length
+      ? prisma.driver.findMany({ where: { id: { in: earlier } }, select: { id: true, fullName: true } })
+      : [],
+    prisma.orderChatMessage.findMany({
+      where: { OR: rooms.flatMap((room) => (room.row?.lastSeq ? [{ chatId: room.row.id, seq: room.row.lastSeq }] : [])) },
+    }),
+  ]);
+
+  return rooms.map(({ room, kind, driverId, current, row }) => {
+    const other = otherSide(kind, viewer.side);
+    const end = closesAt(kind, order);
+    const canWrite = current && (!end || end.getTime() > Date.now());
+    const last = row ? newest.find((message) => message.chatId === row.id) : undefined;
+    const names = {
+      CUSTOMER: order.customer?.name ?? "Customer",
+      SHOP: order.branch.name,
+      DRIVER: (current ? order.assignedDriver?.fullName : drivers.find((driver) => driver.id === driverId)?.fullName) ?? "Driver",
+    };
+    return {
+      room,
+      kind,
+      with: other,
+      name: names[other],
+      orderNumber: order.externalOrderNumber ?? order.orderNumber,
+      /** false: a chat with a driver who is no longer on this order. */
+      current,
+      canWrite,
+      closesAt: canWrite && end ? end.toISOString() : null,
+      unread: row ? Math.max(0, row.lastSeq - row[READ_FIELD[viewer.side]]) : 0,
+      lastSeq: row?.lastSeq ?? 0,
+      seenSeq: row?.[READ_FIELD[other]] ?? 0,
+      lastMessage: last ? { body: last.body, mine: last.side === viewer.side, createdAt: last.createdAt.toISOString() } : null,
+      quickReplies: canWrite ? (QUICK_REPLIES[`${viewer.side}>${other}`] ?? []) : [],
+    };
+  });
+}
+
+function messageView(message: Prisma.OrderChatMessageGetPayload<object>, viewer: ChatViewer) {
+  return {
+    id: message.id,
+    seq: message.seq,
+    mine: message.side === viewer.side,
+    // Only colleagues see which of them wrote.
+    authorName: viewer.side === "SHOP" && message.side === "SHOP" ? message.authorName : null,
+    body: message.body,
+    clientMessageId: message.side === viewer.side ? message.clientMessageId : null,
+    createdAt: message.createdAt.toISOString(),
+  };
+}
+
+export async function listOrderChats(viewer: ChatViewer) {
+  const order = await loadOrder(viewer);
+  return { items: await buildViews(viewer, order, await listRooms(viewer, order)) };
+}
+
+/** The newest page, the messages `after` a number (polling) or the page `before` one (scrolling up). */
+export async function readOrderChat(viewer: ChatViewer, name: string, query: { after?: number; before?: number }) {
+  const order = await loadOrder(viewer);
+  const room = await findRoom(viewer, order, name);
+  const forward = query.after !== undefined;
+
+  const found = room.row
+    ? await prisma.orderChatMessage.findMany({
+        where: {
+          chatId: room.row.id,
+          ...(forward ? { seq: { gt: query.after } } : query.before !== undefined ? { seq: { lt: query.before } } : {}),
+        },
+        orderBy: { seq: forward ? "asc" : "desc" },
+        take: PAGE_SIZE + 1,
+      })
+    : [];
+  const page = found.slice(0, PAGE_SIZE);
+  if (!forward) page.reverse();
+
+  return {
+    chat: (await buildViews(viewer, order, [room]))[0]!,
+    messages: page.map((message) => messageView(message, viewer)),
+    hasMore: found.length > PAGE_SIZE,
+  };
+}
+
+export async function markOrderChatRead(viewer: ChatViewer, name: string, seq: number) {
+  const order = await loadOrder(viewer);
+  const { row } = await findRoom(viewer, order, name);
+  const field = READ_FIELD[viewer.side];
+  const upTo = Math.min(seq, row?.lastSeq ?? 0);
+  if (row && upTo > row[field]) {
+    // Only ever forward: two devices may report in any order.
+    await prisma.orderChat.updateMany({ where: { id: row.id, [field]: { lt: upTo } }, data: { [field]: upTo } });
+  }
+  return { readSeq: Math.max(upTo, row?.[field] ?? 0) };
+}
+
+export async function sendOrderChatMessage(
+  viewer: ChatViewer,
+  name: string,
+  input: { clientMessageId: string; text: string },
+) {
+  const order = await loadOrder(viewer);
+  const room = await findRoom(viewer, order, name);
+  const { side } = viewer;
+  const sameMessage = (chatId: string) =>
+    prisma.orderChatMessage.findUnique({
+      where: { chatId_side_clientMessageId: { chatId, side, clientMessageId: input.clientMessageId } },
+    });
+
+  // Before anything else: a retry of a message that did arrive is not refused because the chat
+  // closed in between.
+  const earlier = room.row ? await sameMessage(room.row.id) : null;
+  if (earlier) return messageView(earlier, viewer);
+
+  const end = closesAt(room.kind, order);
+  if (!room.current || (end && end.getTime() <= Date.now())) {
+    throw ApiError.conflict("This chat is closed", { code: "CHAT_CLOSED" });
+  }
+  if (room.row) {
+    const recent = await prisma.orderChatMessage.count({
+      where: { chatId: room.row.id, side, createdAt: { gt: new Date(Date.now() - 60_000) } },
+    });
+    if (recent >= MAX_MESSAGES_PER_MINUTE) {
+      throw new ApiError(429, "Too many messages at once. Please wait a moment.", { code: "TOO_MANY_MESSAGES" });
+    }
+  }
+
+  const author =
+    viewer.side === "SHOP"
+      ? await prisma.user.findUnique({ where: { id: viewer.userId }, select: { id: true, fullName: true } })
+      : null;
+  const key = { salesOrderId: order.id, kind: room.kind, driverId: room.driverId };
+  const readField = READ_FIELD[side];
+
+  try {
+    const chat = await prisma.orderChat.upsert({ where: { salesOrderId_kind_driverId: key }, create: key, update: {} });
+    const { message, receiverWasUpToDate, previousAt } = await prisma.$transaction(async (tx) => {
+      const updated = await tx.orderChat.update({ where: { id: chat.id }, data: { lastSeq: { increment: 1 } } });
+      const seq = updated.lastSeq;
+      // Writing is reading what came before.
+      await tx.orderChat.update({ where: { id: chat.id }, data: { [readField]: seq } });
+      const previous = await tx.orderChatMessage.findUnique({ where: { chatId_seq: { chatId: chat.id, seq: seq - 1 } } });
+      const created = await tx.orderChatMessage.create({
+        data: {
+          chatId: chat.id,
+          seq,
+          side,
+          authorUserId: author?.id ?? null,
+          authorName: author?.fullName ?? null,
+          body: input.text,
+          clientMessageId: input.clientMessageId,
+        },
+      });
+      return {
+        message: created,
+        receiverWasUpToDate: updated[READ_FIELD[otherSide(room.kind, side)]] >= seq - 1,
+        previousAt: previous?.createdAt.getTime() ?? 0,
+      };
+    });
+
+    if (receiverWasUpToDate || Date.now() - previousAt > QUIET_AFTER_PUSH_MS) tellOtherSide(order, room.kind, side);
+    return messageView(message, viewer);
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      // The same message arrived twice at the same moment.
+      const chat = await prisma.orderChat.findUnique({ where: { salesOrderId_kind_driverId: key } });
+      const existing = chat && (await sameMessage(chat.id));
+      if (existing) return messageView(existing, viewer);
+    }
+    throw error;
+  }
+}
+
+/** Says that there is a message, not what it says: it shows on a locked phone. */
+function tellOtherSide(order: ChatOrder, kind: OrderChatKind, from: OrderChatSide) {
+  const to = otherSide(kind, from);
+  const sender =
+    from === "CUSTOMER" ? (order.customer?.name ?? "the customer") : from === "SHOP" ? order.branch.name : (order.assignedDriver?.fullName ?? "the driver");
+  const payload = {
+    title: `New message from ${sender}`,
+    body: `Order #${order.externalOrderNumber ?? order.orderNumber}. Tap to read and answer.`,
+    // Not `salesOrderId` for the driver: installed driver apps show an offer card for that.
+    data: { type: "CHAT_MESSAGE", [to === "DRIVER" ? "chatOrderId" : "salesOrderId"]: order.id, chatRoom: kind },
+    channelId: "order_alert" as const,
+  };
+
+  const sent =
+    to === "SHOP"
+      ? sendPushToOrgStaff(order.organizationId, payload, { branchId: order.branchId })
+      : to === "DRIVER"
+        ? sendPushToDriver(order.assignedDriverId!, payload)
+        : notifyOrderEvent({
+            externalOrderId: order.externalOrderId!,
+            status: order.status,
+            eventType: "CHAT_MESSAGE",
+            chat: { room: kind, senderName: from === "SHOP" ? null : sender },
+          });
+  void sent.catch((error) => console.warn(`[order-chat] Failed to notify ${to} about order ${order.id}`, error));
+}
+
+/** Unread messages per order for list badges. Orders without any are left out. */
+export async function countUnreadChats(
+  side: "SHOP" | "DRIVER",
+  orders: Array<{ id: string }>,
+  driverId?: string,
+): Promise<Map<string, number>> {
+  const result = new Map<string, number>();
+  if (orders.length === 0) return result;
+  const rows = await prisma.orderChat.findMany({
+    where: {
+      salesOrderId: { in: orders.map((order) => order.id) },
+      kind: { in: KINDS[side] },
+      ...(driverId ? { driverId } : {}),
+    },
+  });
+  for (const row of rows) {
+    const unread = row.lastSeq - row[READ_FIELD[side]];
+    if (unread > 0) result.set(row.salesOrderId, (result.get(row.salesOrderId) ?? 0) + unread);
+  }
+  return result;
+}

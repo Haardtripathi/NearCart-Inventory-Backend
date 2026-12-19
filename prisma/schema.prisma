@@ -1252,6 +1252,7 @@ model SalesOrder {
   assignedBy             User?               @relation("SalesOrderAssignedBy", fields: [assignedById], references: [id])
   assignedDriver         Driver?             @relation("SalesOrderAssignedDriver", fields: [assignedDriverId], references: [id])
   items                  SalesOrderItem[]
+  chats                  OrderChat[]
 
   @@unique([organizationId, orderNumber])
   @@index([organizationId, status])
@@ -1275,6 +1276,56 @@ model SalesOrder {
   @@index([status, assignedDriverId, createdAt])
   @@index([checkoutGroupId])
   @@index([deliveryTripId])
+}
+
+enum OrderChatKind {
+  CUSTOMER_SHOP
+  CUSTOMER_DRIVER
+  SHOP_DRIVER
+}
+
+enum OrderChatSide {
+  CUSTOMER
+  SHOP
+  DRIVER
+}
+
+// One conversation about one order (modules/order-chat). Created by its first message. Another
+// driver on the order is another row, so nobody reads what was written with the one before.
+model OrderChat {
+  id              String             @id @default(cuid())
+  salesOrderId    String
+  kind            OrderChatKind
+  // "" for CUSTOMER_SHOP (not null: SQLite treats every null in a unique index as different).
+  driverId        String             @default("")
+  // Number of the newest message, and up to which number each side has read.
+  lastSeq         Int                @default(0)
+  customerReadSeq Int                @default(0)
+  shopReadSeq     Int                @default(0)
+  driverReadSeq   Int                @default(0)
+  createdAt       DateTime           @default(now())
+  salesOrder      SalesOrder         @relation(fields: [salesOrderId], references: [id], onDelete: Cascade)
+  messages        OrderChatMessage[]
+
+  @@unique([salesOrderId, kind, driverId])
+}
+
+model OrderChatMessage {
+  id              String        @id @default(cuid())
+  chatId          String
+  seq             Int
+  side            OrderChatSide
+  // The shop's staff member, so colleagues can see who answered.
+  authorUserId    String?
+  authorName      String?
+  body            String
+  // Chosen by the app: sending the same message again after a lost reply adds nothing.
+  clientMessageId String
+  createdAt       DateTime      @default(now())
+  chat            OrderChat     @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  @@unique([chatId, seq])
+  @@unique([chatId, side, clientMessageId])
 }
 
 // Only dispatch reads this relation. Order serializers do not expose the grouping key.

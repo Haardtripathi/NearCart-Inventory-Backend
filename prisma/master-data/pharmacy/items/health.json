@@ -2304,6 +2304,354 @@
   ]
  },
  {
+  "code": "pharmacy_hansaplast_wash_proof_plaster",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": "hansaplast",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Hansaplast Wash Proof Plaster",
+   "HI": "हैंसाप्लास्ट वॉश प्रूफ पट्टी",
+   "GU": "હેન્સાપ્લાસ્ટ વોશ પ્રૂફ પટ્ટી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bandaid"
+   },
+   {
+    "language": "EN",
+    "value": "band aid"
+   },
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "EN",
+    "value": "bandage"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/600/468/0472/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/468/0472/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8906004680472"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8906004680472",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "8PCS",
+    "names": {
+     "EN": "8 pcs",
+     "HI": "8 पीस",
+     "GU": "8 પીસ"
+    },
+    "skuSuffix": "8PCS",
+    "barcode": "8906004680472",
+    "attributes": {
+     "size": "8 pcs",
+     "netQuantity": 8.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/600/468/0472/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/468/0472/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8906004680472"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8906004680472",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_hansaplast_corn_removal_plaster",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": "hansaplast",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Hansaplast Corn Removal Plaster",
+   "HI": "हैंसाप्लास्ट कॉर्न प्लास्टर",
+   "GU": "હેન્સાપ્લાસ્ટ કોર્ન પ્લાસ્ટર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kapasi"
+   },
+   {
+    "language": "EN",
+    "value": "corn cap"
+   },
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   },
+   {
+    "language": "EN",
+    "value": "bandaid"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8906004680502",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "4PCS",
+    "names": {
+     "EN": "4 pcs",
+     "HI": "4 पीस",
+     "GU": "4 પીસ"
+    },
+    "skuSuffix": "4PCS",
+    "barcode": "8906004680502",
+    "attributes": {
+     "size": "4 pcs",
+     "netQuantity": 4.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8906004680502",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_hansaplast_fixation_tape_soft",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": "hansaplast",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Hansaplast Fixation Tape Soft",
+   "HI": "हैंसाप्लास्ट फिक्सेशन टेप",
+   "GU": "હેન્સાપ્લાસ્ટ ફિક્સેશન ટેપ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "EN",
+    "value": "tape"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   },
+   {
+    "language": "EN",
+    "value": "bandaid"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/600/468/0939/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/468/0939/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8906004680939"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8906004680939",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": "8906004680939",
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/600/468/0939/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/468/0939/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8906004680939"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8906004680939",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_hansaplast_pain_relief_patch",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": "hansaplast",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Hansaplast Pain Relief Patch",
+   "HI": "हैंसाप्लास्ट पेन रिलीफ पैच",
+   "GU": "હેન્સાપ્લાસ્ટ પેઇન રિલીફ પેચ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dard patti"
+   },
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   },
+   {
+    "language": "EN",
+    "value": "bandaid"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/600/468/0274/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/468/0274/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8906004680274"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8906004680274",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "10PCS",
+    "names": {
+     "EN": "10 pcs",
+     "HI": "10 पीस",
+     "GU": "10 પીસ"
+    },
+    "skuSuffix": "10PCS",
+    "barcode": "8906004680274",
+    "attributes": {
+     "size": "10 pcs",
+     "netQuantity": 10.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/600/468/0274/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/468/0274/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8906004680274"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8906004680274",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "pharmacy_vicks_vaporub",
   "categoryCode": "pharmacy_health_balm",
   "brandCode": "vicks",
@@ -3119,6 +3467,95 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901803001404",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_amrutanjan_headache_roll_on",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "amrutanjan",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amrutanjan Headache Roll-On",
+   "HI": "अमृतांजन रोल ऑन",
+   "GU": "અમૃતાંજન રોલ ઓન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "headache"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/180/300/0162/front_en.11.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/180/300/0162/front_en.11.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901803000162"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901803000162",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "10ML",
+    "names": {
+     "EN": "10 ml",
+     "HI": "10 मिली",
+     "GU": "10 મિલી"
+    },
+    "skuSuffix": "10ML",
+    "barcode": null,
+    "attributes": {
+     "size": "10 ml",
+     "netQuantity": 10.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/180/300/0162/front_en.11.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/180/300/0162/front_en.11.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901803000162"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901803000162",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -4458,6 +4895,770 @@
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8904250603962",
      "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_loose_cotton_roll",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Absorbent Cotton Roll",
+   "HI": "रुई",
+   "GU": "રૂ (કોટન)"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "rui"
+   },
+   {
+    "language": "EN",
+    "value": "roo"
+   },
+   {
+    "language": "EN",
+    "value": "cotton wool"
+   },
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": null,
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_loose_roller_bandage",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Roller Bandage",
+   "HI": "पट्टी",
+   "GU": "પાટો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "EN",
+    "value": "pato"
+   },
+   {
+    "language": "EN",
+    "value": "gauze bandage"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_loose_crepe_bandage",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Crepe Bandage",
+   "HI": "क्रेप बैंडेज",
+   "GU": "ક્રેપ બેન્ડેજ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "garam patta"
+   },
+   {
+    "language": "EN",
+    "value": "crape bandage"
+   },
+   {
+    "language": "EN",
+    "value": "moch"
+   },
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_loose_adhesive_bandage",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Adhesive Bandage Strips",
+   "HI": "चिपकने वाली पट्टी",
+   "GU": "ચોંટાડવાની પટ્ટી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bandaid"
+   },
+   {
+    "language": "EN",
+    "value": "band aid"
+   },
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "10PCS",
+    "names": {
+     "EN": "10 pcs",
+     "HI": "10 पीस",
+     "GU": "10 પીસ"
+    },
+    "skuSuffix": "10PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "10 pcs",
+     "netQuantity": 10.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "20PCS",
+    "names": {
+     "EN": "20 pcs",
+     "HI": "20 पीस",
+     "GU": "20 પીસ"
+    },
+    "skuSuffix": "20PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "20 pcs",
+     "netQuantity": 20.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_loose_surgical_mask",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Surgical Face Mask",
+   "HI": "सर्जिकल मास्क",
+   "GU": "સર્જિકલ માસ્ક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mask"
+   },
+   {
+    "language": "EN",
+    "value": "face mask"
+   },
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "10PCS",
+    "names": {
+     "EN": "10 pcs",
+     "HI": "10 पीस",
+     "GU": "10 પીસ"
+    },
+    "skuSuffix": "10PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "10 pcs",
+     "netQuantity": 10.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "50PCS",
+    "names": {
+     "EN": "50 pcs",
+     "HI": "50 पीस",
+     "GU": "50 પીસ"
+    },
+    "skuSuffix": "50PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "50 pcs",
+     "netQuantity": 50.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_loose_digital_thermometer",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Digital Thermometer",
+   "HI": "डिजिटल थर्मामीटर",
+   "GU": "ડિજિટલ થર્મોમીટર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "thermometer"
+   },
+   {
+    "language": "EN",
+    "value": "taav mapvanu"
+   },
+   {
+    "language": "EN",
+    "value": "bukhar"
+   },
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_loose_hot_water_bag",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Hot Water Bag",
+   "HI": "गर्म पानी की थैली",
+   "GU": "ગરમ પાણીની કોથળી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "garam pani thaili"
+   },
+   {
+    "language": "EN",
+    "value": "shek"
+   },
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_loose_medical_gloves",
+  "categoryCode": "pharmacy_health_firstaid",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Disposable Gloves",
+   "HI": "दस्ताने",
+   "GU": "હાથમોજાં"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "gloves"
+   },
+   {
+    "language": "EN",
+    "value": "hathmoja"
+   },
+   {
+    "language": "EN",
+    "value": "dastane"
+   },
+   {
+    "language": "EN",
+    "value": "patti"
+   },
+   {
+    "language": "HI",
+    "value": "पट्टी"
+   },
+   {
+    "language": "GU",
+    "value": "પટ્ટી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "10PCS",
+    "names": {
+     "EN": "10 pcs",
+     "HI": "10 पीस",
+     "GU": "10 પીસ"
+    },
+    "skuSuffix": "10PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "10 pcs",
+     "netQuantity": 10.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100PCS",
+    "names": {
+     "EN": "100 pcs",
+     "HI": "100 पीस",
+     "GU": "100 પીસ"
+    },
+    "skuSuffix": "100PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "100 pcs",
+     "netQuantity": 100.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
      "fetchedAt": "2026-12-23"
     }
    }

@@ -2097,6 +2097,15 @@
   "logo": null
  },
  {
+  "code": "margo",
+  "names": {
+   "EN": "Margo",
+   "HI": "मार्गो",
+   "GU": "માર્ગો"
+  },
+  "logo": null
+ },
+ {
   "code": "mysore_sandal",
   "names": {
    "EN": "Mysore Sandal",
@@ -2115,11 +2124,29 @@
   "logo": null
  },
  {
+  "code": "fiama",
+  "names": {
+   "EN": "Fiama",
+   "HI": "फियामा",
+   "GU": "ફિયામા"
+  },
+  "logo": null
+ },
+ {
   "code": "gokul_santol",
   "names": {
    "EN": "Gokul Santol",
    "HI": "गोकुल संतोल",
    "GU": "ગોકુલ સંતોલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "chandrika",
+  "names": {
+   "EN": "Chandrika",
+   "HI": "चंद्रिका",
+   "GU": "ચંદ્રિકા"
   },
   "logo": null
  },
@@ -2246,6 +2273,15 @@
    "EN": "Indulekha",
    "HI": "इंदुलेखा",
    "GU": "ઇન્દુલેખા"
+  },
+  "logo": null
+ },
+ {
+  "code": "streax",
+  "names": {
+   "EN": "Streax",
+   "HI": "स्ट्रीक्स",
+   "GU": "સ્ટ્રીક્સ"
   },
   "logo": null
  },
@@ -2403,6 +2439,15 @@
   "logo": null
  },
  {
+  "code": "engage",
+  "names": {
+   "EN": "Engage",
+   "HI": "एंगेज",
+   "GU": "એન્ગેજ"
+  },
+  "logo": null
+ },
+ {
   "code": "fogg",
   "names": {
    "EN": "Fogg",
@@ -2453,6 +2498,15 @@
    "EN": "Pampers",
    "HI": "पैम्पर्स",
    "GU": "પેમ્પર્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mamypoko",
+  "names": {
+   "EN": "MamyPoko",
+   "HI": "मैमीपोको",
+   "GU": "મેમીપોકો"
   },
   "logo": null
  },
@@ -2547,6 +2601,15 @@
   "logo": null
  },
  {
+  "code": "henko",
+  "names": {
+   "EN": "Henko",
+   "HI": "हेंको",
+   "GU": "હેન્કો"
+  },
+  "logo": null
+ },
+ {
   "code": "vanish",
   "names": {
    "EN": "Vanish",
@@ -2606,6 +2669,15 @@
    "EN": "Domex",
    "HI": "डोमेक्स",
    "GU": "ડોમેક્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "sanifresh",
+  "names": {
+   "EN": "Sanifresh",
+   "HI": "सैनीफ्रेश",
+   "GU": "સેનીફ્રેશ"
   },
   "logo": null
  },
@@ -2763,11 +2835,29 @@
   "logo": null
  },
  {
+  "code": "nippo",
+  "names": {
+   "EN": "Nippo",
+   "HI": "निप्पो",
+   "GU": "નિપ્પો"
+  },
+  "logo": null
+ },
+ {
   "code": "fevicol",
   "names": {
    "EN": "Fevicol",
    "HI": "फेविकोल",
    "GU": "ફેવિકોલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "cycle",
+  "names": {
+   "EN": "Cycle",
+   "HI": "साइकिल",
+   "GU": "સાયકલ"
   },
   "logo": null
  },
@@ -2790,11 +2880,29 @@
   "logo": null
  },
  {
+  "code": "hem",
+  "names": {
+   "EN": "Hem",
+   "HI": "हेम",
+   "GU": "હેમ"
+  },
+  "logo": null
+ },
+ {
   "code": "nupur",
   "names": {
    "EN": "Godrej Nupur",
    "HI": "गोदरेज नूपुर",
    "GU": "ગોદરેજ નુપૂર"
+  },
+  "logo": null
+ },
+ {
+  "code": "banjaras",
+  "names": {
+   "EN": "Banjara's",
+   "HI": "बंजाराज़",
+   "GU": "બંજારાઝ"
   },
   "logo": null
  },

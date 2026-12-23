@@ -122,6 +122,90 @@
   ]
  },
  {
+  "code": "grocery_samrat_maida",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": "samrat",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Samrat Maida",
+   "HI": "सम्राट मैदा",
+   "GU": "સમ્રાટ મેંદો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "maida"
+   },
+   {
+    "language": "EN",
+    "value": "mendo"
+   },
+   {
+    "language": "HI",
+    "value": "मैदा"
+   },
+   {
+    "language": "GU",
+    "value": "મેંદો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/635/5719/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/635/5719/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906016355719"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906016355719",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906016355719",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/635/5719/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/635/5719/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906016355719"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906016355719",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_aashirvaad_atta",
   "categoryCode": "grocery_staples_atta",
   "brandCode": "aashirvaad",
@@ -7702,6 +7786,5970 @@
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901560600223",
      "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_wheat",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wheat (Lokwan)",
+   "HI": "गेहूं (लोकवन)",
+   "GU": "ઘઉં (લોકવન)"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "gehu"
+   },
+   {
+    "language": "EN",
+    "value": "ghau"
+   },
+   {
+    "language": "EN",
+    "value": "ghaun"
+   },
+   {
+    "language": "EN",
+    "value": "lokvan"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "10KG",
+    "names": {
+     "EN": "10 kg",
+     "HI": "10 किलो",
+     "GU": "10 કિલો"
+    },
+    "skuSuffix": "10KG",
+    "barcode": null,
+    "attributes": {
+     "size": "10 kg",
+     "netQuantity": 10000.0,
+     "netUnit": "g"
+    },
+    "weight": 10000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_wheat_tukdi",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wheat (Bhalia / Tukdi)",
+   "HI": "गेहूं (टुकड़ी)",
+   "GU": "ઘઉં (ટુકડી)"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "gehu"
+   },
+   {
+    "language": "EN",
+    "value": "ghau"
+   },
+   {
+    "language": "EN",
+    "value": "tukdi"
+   },
+   {
+    "language": "EN",
+    "value": "bhaliya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "10KG",
+    "names": {
+     "EN": "10 kg",
+     "HI": "10 किलो",
+     "GU": "10 કિલો"
+    },
+    "skuSuffix": "10KG",
+    "barcode": null,
+    "attributes": {
+     "size": "10 kg",
+     "netQuantity": 10000.0,
+     "netUnit": "g"
+    },
+    "weight": 10000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_bajra",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bajra (Pearl Millet)",
+   "HI": "बाजरा",
+   "GU": "બાજરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bajri"
+   },
+   {
+    "language": "EN",
+    "value": "bajra"
+   },
+   {
+    "language": "EN",
+    "value": "millet"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_jowar",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Jowar (Sorghum)",
+   "HI": "ज्वार",
+   "GU": "જુવાર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "juvar"
+   },
+   {
+    "language": "EN",
+    "value": "jowar"
+   },
+   {
+    "language": "EN",
+    "value": "millet"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_ragi",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ragi (Finger Millet)",
+   "HI": "रागी",
+   "GU": "રાગી (નાગલી)"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "nagli"
+   },
+   {
+    "language": "EN",
+    "value": "nachni"
+   },
+   {
+    "language": "EN",
+    "value": "ragi"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_barley",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Barley (Jau)",
+   "HI": "जौ",
+   "GU": "જવ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "jau"
+   },
+   {
+    "language": "EN",
+    "value": "jav"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dry_maize",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dry Maize",
+   "HI": "सूखी मक्का",
+   "GU": "સૂકી મકાઈ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "makai"
+   },
+   {
+    "language": "EN",
+    "value": "makka"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_poha",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Poha (Thick)",
+   "HI": "पोहा",
+   "GU": "પૌંઆ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "pauva"
+   },
+   {
+    "language": "EN",
+    "value": "pava"
+   },
+   {
+    "language": "EN",
+    "value": "pohe"
+   },
+   {
+    "language": "EN",
+    "value": "chivda"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_poha_thin",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Poha (Thin, for Chevdo)",
+   "HI": "पतला पोहा",
+   "GU": "પાતળા પૌંઆ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "pauva"
+   },
+   {
+    "language": "EN",
+    "value": "nylon pauva"
+   },
+   {
+    "language": "EN",
+    "value": "chevda"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_mamra",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Puffed Rice (Mamra)",
+   "HI": "मुरमुरा",
+   "GU": "મમરા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mamra"
+   },
+   {
+    "language": "EN",
+    "value": "murmura"
+   },
+   {
+    "language": "EN",
+    "value": "kurmura"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_sabudana",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sabudana",
+   "HI": "साबूदाना",
+   "GU": "સાબુદાણા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sago"
+   },
+   {
+    "language": "EN",
+    "value": "farali"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_sooji",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sooji (Rava)",
+   "HI": "सूजी",
+   "GU": "રવો (સોજી)"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "suji"
+   },
+   {
+    "language": "EN",
+    "value": "ravo"
+   },
+   {
+    "language": "EN",
+    "value": "rava"
+   },
+   {
+    "language": "EN",
+    "value": "semolina"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dalia",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dalia (Broken Wheat)",
+   "HI": "दलिया",
+   "GU": "ઘઉંના ફાડા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "fada"
+   },
+   {
+    "language": "EN",
+    "value": "lapsi"
+   },
+   {
+    "language": "EN",
+    "value": "daliya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_vermicelli",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Vermicelli (Sev)",
+   "HI": "सेवई",
+   "GU": "વર્મીસેલી સેવ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sevai"
+   },
+   {
+    "language": "EN",
+    "value": "seviyan"
+   },
+   {
+    "language": "EN",
+    "value": "sev"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_moraiyo",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Moraiyo (Samo)",
+   "HI": "समा के चावल",
+   "GU": "મોરૈયો (સામો)"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "samo"
+   },
+   {
+    "language": "EN",
+    "value": "sama"
+   },
+   {
+    "language": "EN",
+    "value": "farali"
+   },
+   {
+    "language": "EN",
+    "value": "barnyard millet"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_rajgira",
+  "categoryCode": "grocery_staples_grains",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Rajgira (Amaranth)",
+   "HI": "राजगिरा",
+   "GU": "રાજગરો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "rajgaro"
+   },
+   {
+    "language": "EN",
+    "value": "farali"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_wheat_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wheat Flour (Atta)",
+   "HI": "गेहूं का आटा",
+   "GU": "ઘઉંનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "atta"
+   },
+   {
+    "language": "EN",
+    "value": "aata"
+   },
+   {
+    "language": "EN",
+    "value": "lot"
+   },
+   {
+    "language": "EN",
+    "value": "ghau no lot"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "10KG",
+    "names": {
+     "EN": "10 kg",
+     "HI": "10 किलो",
+     "GU": "10 કિલો"
+    },
+    "skuSuffix": "10KG",
+    "barcode": null,
+    "attributes": {
+     "size": "10 kg",
+     "netQuantity": 10000.0,
+     "netUnit": "g"
+    },
+    "weight": 10000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_bhakri_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Coarse Wheat Flour (Bhakri)",
+   "HI": "मोटा आटा",
+   "GU": "ભાખરીનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bhakhri no lot"
+   },
+   {
+    "language": "EN",
+    "value": "kakro lot"
+   },
+   {
+    "language": "EN",
+    "value": "ladu lot"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_besan",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Besan (Gram Flour)",
+   "HI": "बेसन",
+   "GU": "ચણાનો લોટ (બેસન)"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chana no lot"
+   },
+   {
+    "language": "EN",
+    "value": "gram flour"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_maida",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Maida",
+   "HI": "मैदा",
+   "GU": "મેંદો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mendo"
+   },
+   {
+    "language": "EN",
+    "value": "refined flour"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_bajra_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bajra Flour",
+   "HI": "बाजरे का आटा",
+   "GU": "બાજરીનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bajri no lot"
+   },
+   {
+    "language": "EN",
+    "value": "bajra atta"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_jowar_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Jowar Flour",
+   "HI": "ज्वार का आटा",
+   "GU": "જુવારનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "juvar no lot"
+   },
+   {
+    "language": "EN",
+    "value": "jowar atta"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_rice_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Rice Flour",
+   "HI": "चावल का आटा",
+   "GU": "ચોખાનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chokha no lot"
+   },
+   {
+    "language": "EN",
+    "value": "chawal atta"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_maize_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Maize Flour",
+   "HI": "मक्के का आटा",
+   "GU": "મકાઈનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "makai no lot"
+   },
+   {
+    "language": "EN",
+    "value": "makki atta"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_ragi_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ragi Flour",
+   "HI": "रागी का आटा",
+   "GU": "રાગીનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "nagli no lot"
+   },
+   {
+    "language": "EN",
+    "value": "nachni atta"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_rajgira_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Rajgira Flour",
+   "HI": "राजगिरा आटा",
+   "GU": "રાજગરાનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "farali lot"
+   },
+   {
+    "language": "EN",
+    "value": "rajgaro"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_singhara_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Singhara Flour",
+   "HI": "सिंघाड़ा आटा",
+   "GU": "શિંગોડાનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shingoda"
+   },
+   {
+    "language": "EN",
+    "value": "farali lot"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dhokla_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dhokla Flour",
+   "HI": "ढोकला आटा",
+   "GU": "ઢોકળાનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dhokla no lot"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_handvo_flour",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Handvo Flour",
+   "HI": "हांडवो आटा",
+   "GU": "હાંડવાનો લોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "handva no lot"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_corn_starch",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Corn Starch (Corn Flour)",
+   "HI": "कॉर्न फ्लोर",
+   "GU": "કોર્ન ફ્લોર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "arrowroot"
+   },
+   {
+    "language": "EN",
+    "value": "corn flour"
+   },
+   {
+    "language": "EN",
+    "value": "tapkir"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_kolam_rice",
+  "categoryCode": "grocery_staples_rice",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kolam Rice",
+   "HI": "कोलम चावल",
+   "GU": "કોલમ ચોખા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kolam"
+   },
+   {
+    "language": "EN",
+    "value": "chawal"
+   },
+   {
+    "language": "EN",
+    "value": "chokha"
+   },
+   {
+    "language": "EN",
+    "value": "chaval"
+   },
+   {
+    "language": "HI",
+    "value": "चावल"
+   },
+   {
+    "language": "GU",
+    "value": "ચોખા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "10KG",
+    "names": {
+     "EN": "10 kg",
+     "HI": "10 किलो",
+     "GU": "10 કિલો"
+    },
+    "skuSuffix": "10KG",
+    "barcode": null,
+    "attributes": {
+     "size": "10 kg",
+     "netQuantity": 10000.0,
+     "netUnit": "g"
+    },
+    "weight": 10000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_basmati_rice",
+  "categoryCode": "grocery_staples_rice",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Basmati Rice",
+   "HI": "बासमती चावल",
+   "GU": "બાસમતી ચોખા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "basmati"
+   },
+   {
+    "language": "EN",
+    "value": "chawal"
+   },
+   {
+    "language": "EN",
+    "value": "chokha"
+   },
+   {
+    "language": "EN",
+    "value": "chaval"
+   },
+   {
+    "language": "HI",
+    "value": "चावल"
+   },
+   {
+    "language": "GU",
+    "value": "ચોખા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_gujarat_17_rice",
+  "categoryCode": "grocery_staples_rice",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Gujarat 17 Rice",
+   "HI": "गुजरात 17 चावल",
+   "GU": "ગુજરાત 17 ચોખા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "gujarat 17"
+   },
+   {
+    "language": "EN",
+    "value": "gujrat 17"
+   },
+   {
+    "language": "EN",
+    "value": "chokha"
+   },
+   {
+    "language": "EN",
+    "value": "chawal"
+   },
+   {
+    "language": "EN",
+    "value": "chaval"
+   },
+   {
+    "language": "HI",
+    "value": "चावल"
+   },
+   {
+    "language": "GU",
+    "value": "ચોખા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "10KG",
+    "names": {
+     "EN": "10 kg",
+     "HI": "10 किलो",
+     "GU": "10 કિલો"
+    },
+    "skuSuffix": "10KG",
+    "barcode": null,
+    "attributes": {
+     "size": "10 kg",
+     "netQuantity": 10000.0,
+     "netUnit": "g"
+    },
+    "weight": 10000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_jeerasar_rice",
+  "categoryCode": "grocery_staples_rice",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Jeerasar Rice",
+   "HI": "जीरासार चावल",
+   "GU": "જીરાસર ચોખા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "jirasar"
+   },
+   {
+    "language": "EN",
+    "value": "jeera rice"
+   },
+   {
+    "language": "EN",
+    "value": "chokha"
+   },
+   {
+    "language": "EN",
+    "value": "chawal"
+   },
+   {
+    "language": "EN",
+    "value": "chaval"
+   },
+   {
+    "language": "HI",
+    "value": "चावल"
+   },
+   {
+    "language": "GU",
+    "value": "ચોખા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_parboiled_rice",
+  "categoryCode": "grocery_staples_rice",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Parboiled Rice (Ukda)",
+   "HI": "उसना चावल",
+   "GU": "ઉકડા ચોખા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ukda chawal"
+   },
+   {
+    "language": "EN",
+    "value": "ukda chokha"
+   },
+   {
+    "language": "EN",
+    "value": "idli rice"
+   },
+   {
+    "language": "EN",
+    "value": "chawal"
+   },
+   {
+    "language": "EN",
+    "value": "chokha"
+   },
+   {
+    "language": "EN",
+    "value": "chaval"
+   },
+   {
+    "language": "HI",
+    "value": "चावल"
+   },
+   {
+    "language": "GU",
+    "value": "ચોખા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_broken_rice",
+  "categoryCode": "grocery_staples_rice",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Broken Rice (Kanki)",
+   "HI": "टुकड़ा चावल",
+   "GU": "કણકી ચોખા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kanki"
+   },
+   {
+    "language": "EN",
+    "value": "tukda chawal"
+   },
+   {
+    "language": "EN",
+    "value": "khichdi"
+   },
+   {
+    "language": "EN",
+    "value": "chawal"
+   },
+   {
+    "language": "EN",
+    "value": "chokha"
+   },
+   {
+    "language": "EN",
+    "value": "chaval"
+   },
+   {
+    "language": "HI",
+    "value": "चावल"
+   },
+   {
+    "language": "GU",
+    "value": "ચોખા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_brown_rice",
+  "categoryCode": "grocery_staples_rice",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Brown Rice",
+   "HI": "ब्राउन राइस",
+   "GU": "બ્રાઉન રાઇસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chawal"
+   },
+   {
+    "language": "EN",
+    "value": "chokha"
+   },
+   {
+    "language": "EN",
+    "value": "chaval"
+   },
+   {
+    "language": "HI",
+    "value": "चावल"
+   },
+   {
+    "language": "GU",
+    "value": "ચોખા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_tuver_dal",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tuver Dal",
+   "HI": "तुवर दाल",
+   "GU": "તુવેર દાળ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "toor dal"
+   },
+   {
+    "language": "EN",
+    "value": "arhar"
+   },
+   {
+    "language": "EN",
+    "value": "tuver"
+   },
+   {
+    "language": "EN",
+    "value": "tur"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_oily_tuver_dal",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Oily Tuver Dal",
+   "HI": "तेल वाली तुवर दाल",
+   "GU": "તેલવાળી તુવેર દાળ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "toor dal"
+   },
+   {
+    "language": "EN",
+    "value": "divel vadi tuver"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_moong_dal",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Moong Dal (Yellow)",
+   "HI": "मूंग दाल धुली",
+   "GU": "મગની મોગર દાળ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mogar"
+   },
+   {
+    "language": "EN",
+    "value": "mung dal"
+   },
+   {
+    "language": "EN",
+    "value": "mag ni dal"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_moong_chilka",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Split Green Moong (Chilka)",
+   "HI": "मूंग छिलका दाल",
+   "GU": "મગની ફોતરાવાળી દાળ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mung chilka"
+   },
+   {
+    "language": "EN",
+    "value": "mag ni dal"
+   },
+   {
+    "language": "EN",
+    "value": "fotra"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_moong_whole",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Whole Green Moong",
+   "HI": "साबुत मूंग",
+   "GU": "આખા મગ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mag"
+   },
+   {
+    "language": "EN",
+    "value": "mung"
+   },
+   {
+    "language": "EN",
+    "value": "sabut moong"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_chana_dal",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Chana Dal",
+   "HI": "चना दाल",
+   "GU": "ચણાની દાળ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chana ni dal"
+   },
+   {
+    "language": "EN",
+    "value": "bengal gram"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_masoor_dal",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Masoor Dal (Red)",
+   "HI": "मसूर दाल",
+   "GU": "મસૂર દાળ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "masur dal"
+   },
+   {
+    "language": "EN",
+    "value": "lal dal"
+   },
+   {
+    "language": "EN",
+    "value": "red lentil"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_masoor_whole",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Whole Masoor",
+   "HI": "साबुत मसूर",
+   "GU": "આખા મસૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "masur"
+   },
+   {
+    "language": "EN",
+    "value": "kali masoor"
+   },
+   {
+    "language": "EN",
+    "value": "lentil"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_urad_dal",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Urad Dal (White)",
+   "HI": "उड़द दाल धुली",
+   "GU": "અડદની દાળ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "adad dal"
+   },
+   {
+    "language": "EN",
+    "value": "urad"
+   },
+   {
+    "language": "EN",
+    "value": "adad ni dal"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_urad_whole",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Whole Black Urad",
+   "HI": "साबुत उड़द",
+   "GU": "આખા અડદ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "adad"
+   },
+   {
+    "language": "EN",
+    "value": "kali dal"
+   },
+   {
+    "language": "EN",
+    "value": "urad"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_kabuli_chana",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kabuli Chana",
+   "HI": "काबुली चना",
+   "GU": "કાબુલી ચણા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chole"
+   },
+   {
+    "language": "EN",
+    "value": "chhole"
+   },
+   {
+    "language": "EN",
+    "value": "kabuli"
+   },
+   {
+    "language": "EN",
+    "value": "chickpeas"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_kala_chana",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kala Chana (Desi)",
+   "HI": "काला चना",
+   "GU": "દેશી ચણા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "desi chana"
+   },
+   {
+    "language": "EN",
+    "value": "chana"
+   },
+   {
+    "language": "EN",
+    "value": "chickpeas"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_rajma",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Rajma (Red)",
+   "HI": "राजमा लाल",
+   "GU": "લાલ રાજમા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "rajma"
+   },
+   {
+    "language": "EN",
+    "value": "kidney beans"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_rajma_chitra",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Rajma Chitra",
+   "HI": "राजमा चित्रा",
+   "GU": "ચિત્રા રાજમા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "rajma"
+   },
+   {
+    "language": "EN",
+    "value": "kidney beans"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_lobia",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Black-Eyed Beans (Chora)",
+   "HI": "लोबिया",
+   "GU": "ચોળા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chora"
+   },
+   {
+    "language": "EN",
+    "value": "chola"
+   },
+   {
+    "language": "EN",
+    "value": "lobia"
+   },
+   {
+    "language": "EN",
+    "value": "chawli"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_moth",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Moth Beans (Math)",
+   "HI": "मोठ",
+   "GU": "મઠ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "math"
+   },
+   {
+    "language": "EN",
+    "value": "matki"
+   },
+   {
+    "language": "EN",
+    "value": "moth"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dry_white_peas",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dry White Peas",
+   "HI": "सफेद मटर",
+   "GU": "સૂકા સફેદ વટાણા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "vatana"
+   },
+   {
+    "language": "EN",
+    "value": "matar"
+   },
+   {
+    "language": "EN",
+    "value": "ragda"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dry_green_peas",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dry Green Peas",
+   "HI": "सूखी हरी मटर",
+   "GU": "સૂકા લીલા વટાણા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "vatana"
+   },
+   {
+    "language": "EN",
+    "value": "matar"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_vaal",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Vaal (Field Beans)",
+   "HI": "वाल",
+   "GU": "વાલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "val"
+   },
+   {
+    "language": "EN",
+    "value": "lima beans"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_soybean",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Soybean",
+   "HI": "सोयाबीन",
+   "GU": "સોયાબીન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "soya bean"
+   },
+   {
+    "language": "EN",
+    "value": "soyabean"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_soya_chunks",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Soya Chunks",
+   "HI": "सोया चंक्स",
+   "GU": "સોયા વડી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "soya vadi"
+   },
+   {
+    "language": "EN",
+    "value": "soya badi"
+   },
+   {
+    "language": "EN",
+    "value": "nutrela"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_groundnut",
+  "categoryCode": "grocery_staples_dal",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Raw Peanuts (Sing Dana)",
+   "HI": "मूंगफली दाना",
+   "GU": "સીંગદાણા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sing dana"
+   },
+   {
+    "language": "EN",
+    "value": "shing"
+   },
+   {
+    "language": "EN",
+    "value": "mungfali"
+   },
+   {
+    "language": "EN",
+    "value": "peanut"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
      "fetchedAt": "2026-12-23"
     }
    }

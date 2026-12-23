@@ -1378,6 +1378,102 @@
   ]
  },
  {
+  "code": "grocery_tetley_green_tea_long_leaf",
+  "categoryCode": "grocery_drinks_tea",
+  "brandCode": "tetley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tetley Green Tea Long Leaf",
+   "HI": "टेटली ग्रीन टी लॉन्ग लीफ",
+   "GU": "ટેટલી ગ્રીન ટી લોંગ લીફ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "green tea"
+   },
+   {
+    "language": "EN",
+    "value": "chai"
+   },
+   {
+    "language": "EN",
+    "value": "cha"
+   },
+   {
+    "language": "EN",
+    "value": "chai patti"
+   },
+   {
+    "language": "HI",
+    "value": "चाय पत्ती"
+   },
+   {
+    "language": "GU",
+    "value": "ચાની ભૂકી"
+   },
+   {
+    "language": "GU",
+    "value": "ચા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/105/208/7440/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/208/7440/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901052087440"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901052087440",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8901052087440",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/208/7440/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/208/7440/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901052087440"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901052087440",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_wagh_bakri_premium_leaf_tea",
   "categoryCode": "grocery_drinks_tea",
   "brandCode": "wagh_bakri",
@@ -3398,6 +3494,102 @@
   ]
  },
  {
+  "code": "grocery_taj_mahal_tea_bags",
+  "categoryCode": "grocery_drinks_tea",
+  "brandCode": "taj_mahal",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Brooke Bond Taj Mahal Tea Bags",
+   "HI": "ब्रुक बॉन्ड ताज महल टी बैग",
+   "GU": "બ્રુક બોન્ડ તાજ મહલ ટી બેગ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tea bag"
+   },
+   {
+    "language": "EN",
+    "value": "chai"
+   },
+   {
+    "language": "EN",
+    "value": "cha"
+   },
+   {
+    "language": "EN",
+    "value": "chai patti"
+   },
+   {
+    "language": "HI",
+    "value": "चाय पत्ती"
+   },
+   {
+    "language": "GU",
+    "value": "ચાની ભૂકી"
+   },
+   {
+    "language": "GU",
+    "value": "ચા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/103/068/1547/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/068/1547/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901030681547"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901030681547",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100PCS",
+    "names": {
+     "EN": "100 pcs",
+     "HI": "100 पीस",
+     "GU": "100 પીસ"
+    },
+    "skuSuffix": "100PCS",
+    "barcode": "8901030681547",
+    "attributes": {
+     "size": "100 pcs",
+     "netQuantity": 100.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/103/068/1547/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/068/1547/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901030681547"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901030681547",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_brooke_bond_taaza_tea",
   "categoryCode": "grocery_drinks_tea",
   "brandCode": "brooke_bond",
@@ -4321,6 +4513,98 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901030987403",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_lipton_yellow_label_tea",
+  "categoryCode": "grocery_drinks_tea",
+  "brandCode": "lipton",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Lipton Yellow Label Tea",
+   "HI": "लिप्टन येलो लेबल चाय",
+   "GU": "લિપ્ટન યલો લેબલ ચા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cha"
+   },
+   {
+    "language": "EN",
+    "value": "chai"
+   },
+   {
+    "language": "EN",
+    "value": "chai patti"
+   },
+   {
+    "language": "HI",
+    "value": "चाय पत्ती"
+   },
+   {
+    "language": "GU",
+    "value": "ચાની ભૂકી"
+   },
+   {
+    "language": "GU",
+    "value": "ચા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/103/055/3868/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/055/3868/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901030553868"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901030553868",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8901030553868",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/103/055/3868/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/055/3868/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901030553868"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901030553868",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }

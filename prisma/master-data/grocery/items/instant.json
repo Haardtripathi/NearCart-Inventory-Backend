@@ -56,6 +56,34 @@
   },
   "variants": [
    {
+    "code": "70G",
+    "names": {
+     "EN": "70 g",
+     "HI": "70 ग्राम",
+     "GU": "70 ગ્રામ"
+    },
+    "skuSuffix": "70G",
+    "barcode": "8906010501822",
+    "attributes": {
+     "size": "70 g",
+     "netQuantity": 70.0,
+     "netUnit": "g"
+    },
+    "weight": 70.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906010501822",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "420G",
     "names": {
      "EN": "420 g",
@@ -72,7 +100,7 @@
     "weight": 420.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 10,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -8886,6 +8914,642 @@
   ]
  },
  {
+  "code": "grocery_ramdev_khaman_instant_mix",
+  "categoryCode": "grocery_instant_mixes",
+  "brandCode": "ramdev",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ramdev Khaman Instant Mix",
+   "HI": "रामदेव खमण इंस्टेंट मिक्स",
+   "GU": "રામદેવ ખમણ ઇન્સ્ટન્ટ મિક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khaman"
+   },
+   {
+    "language": "EN",
+    "value": "dhokla"
+   },
+   {
+    "language": "GU",
+    "value": "ખમણ"
+   },
+   {
+    "language": "EN",
+    "value": "instant mix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/218/883/2089/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/2089/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902188832089"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902188832089",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/218/883/2089/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/2089/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902188832089"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902188832089",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_ramdev_dhokla_instant_mix",
+  "categoryCode": "grocery_instant_mixes",
+  "brandCode": "ramdev",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ramdev Dhokla Instant Mix",
+   "HI": "रामदेव ढोकला इंस्टेंट मिक्स",
+   "GU": "રામદેવ ઢોકળા ઇન્સ્ટન્ટ મિક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dhokla"
+   },
+   {
+    "language": "GU",
+    "value": "ઢોકળા"
+   },
+   {
+    "language": "EN",
+    "value": "instant mix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/218/883/6087/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/6087/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902188836087"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902188836087",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/218/883/6087/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/6087/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902188836087"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902188836087",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_ramdev_handvo_instant_mix",
+  "categoryCode": "grocery_instant_mixes",
+  "brandCode": "ramdev",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ramdev Handvo Instant Mix",
+   "HI": "रामदेव हांडवो इंस्टेंट मिक्स",
+   "GU": "રામદેવ હાંડવો ઇન્સ્ટન્ટ મિક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "handvo"
+   },
+   {
+    "language": "EN",
+    "value": "handva"
+   },
+   {
+    "language": "GU",
+    "value": "હાંડવો"
+   },
+   {
+    "language": "EN",
+    "value": "instant mix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/218/884/3085/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/884/3085/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902188843085"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902188843085",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/218/884/3085/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/884/3085/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902188843085"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902188843085",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_ramdev_dhosa_instant_mix",
+  "categoryCode": "grocery_instant_mixes",
+  "brandCode": "ramdev",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ramdev Dhosa Instant Mix",
+   "HI": "रामदेव डोसा इंस्टेंट मिक्स",
+   "GU": "રામદેવ ઢોસા ઇન્સ્ટન્ટ મિક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dosa"
+   },
+   {
+    "language": "EN",
+    "value": "instant mix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/218/883/7084/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/7084/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902188837084"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902188837084",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/218/883/7084/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/7084/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902188837084"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902188837084",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_ramdev_dahiwada_instant_mix",
+  "categoryCode": "grocery_instant_mixes",
+  "brandCode": "ramdev",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ramdev Dahiwada Instant Mix",
+   "HI": "रामदेव दहीवड़ा इंस्टेंट मिक्स",
+   "GU": "રામદેવ દહીંવડા ઇન્સ્ટન્ટ મિક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dahi vada"
+   },
+   {
+    "language": "EN",
+    "value": "instant mix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/218/883/4083/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/4083/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902188834083"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902188834083",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/218/883/4083/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/4083/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902188834083"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902188834083",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_ramdev_dalwada_instant_mix",
+  "categoryCode": "grocery_instant_mixes",
+  "brandCode": "ramdev",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ramdev Dalwada Instant Mix",
+   "HI": "रामदेव दालवड़ा इंस्टेंट मिक्स",
+   "GU": "રામદેવ દાળવડા ઇન્સ્ટન્ટ મિક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dal vada"
+   },
+   {
+    "language": "EN",
+    "value": "instant mix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/218/883/3086/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/3086/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902188833086"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902188833086",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/218/883/3086/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/3086/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902188833086"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902188833086",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_ramdev_gulab_jamun_instant_mix",
+  "categoryCode": "grocery_instant_mixes",
+  "brandCode": "ramdev",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ramdev Gulab Jamun Instant Mix",
+   "HI": "रामदेव गुलाब जामुन इंस्टेंट मिक्स",
+   "GU": "રામદેવ ગુલાબ જાંબુ ઇન્સ્ટન્ટ મિક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "gulab jambu"
+   },
+   {
+    "language": "EN",
+    "value": "instant mix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/218/883/9088/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/9088/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902188839088"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902188839088",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/218/883/9088/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/9088/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902188839088"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902188839088",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_ramdev_idli_instant_mix",
+  "categoryCode": "grocery_instant_mixes",
+  "brandCode": "ramdev",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ramdev Idli Instant Mix",
+   "HI": "रामदेव इडली इंस्टेंट मिक्स",
+   "GU": "રામદેવ ઇડલી ઇન્સ્ટન્ટ મિક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "idli"
+   },
+   {
+    "language": "EN",
+    "value": "instant mix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/218/883/5080/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/5080/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902188835080"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902188835080",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/218/883/5080/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/218/883/5080/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902188835080"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902188835080",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_suhana_khaman_dhokla_mix",
   "categoryCode": "grocery_instant_mixes",
   "brandCode": "suhana",
@@ -9380,6 +10044,168 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8904234100470",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_mccain_smiles",
+  "categoryCode": "grocery_instant_frozen",
+  "brandCode": "mccain",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "McCain Smiles",
+   "HI": "मैक्केन स्माइल्स",
+   "GU": "મેકકેન સ્માઇલ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "aloo smiley"
+   },
+   {
+    "language": "EN",
+    "value": "frozen"
+   },
+   {
+    "language": "EN",
+    "value": "mccain"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/061/0893/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/061/0893/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906000610893"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906000610893",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "415G",
+    "names": {
+     "EN": "415 g",
+     "HI": "415 ग्राम",
+     "GU": "415 ગ્રામ"
+    },
+    "skuSuffix": "415G",
+    "barcode": null,
+    "attributes": {
+     "size": "415 g",
+     "netQuantity": 415.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 415.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/061/0893/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/061/0893/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906000610893"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906000610893",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_mccain_aloo_tikki",
+  "categoryCode": "grocery_instant_frozen",
+  "brandCode": "mccain",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "McCain Aloo Tikki",
+   "HI": "मैक्केन आलू टिक्की",
+   "GU": "મેકકેન આલુ ટિક્કી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tikki"
+   },
+   {
+    "language": "EN",
+    "value": "frozen"
+   },
+   {
+    "language": "EN",
+    "value": "mccain"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/061/0862/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/061/0862/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906000610862"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906000610862",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "400G",
+    "names": {
+     "EN": "400 g",
+     "HI": "400 ग्राम",
+     "GU": "400 ગ્રામ"
+    },
+    "skuSuffix": "400G",
+    "barcode": null,
+    "attributes": {
+     "size": "400 g",
+     "netQuantity": 400.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 400.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/061/0862/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/061/0862/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906000610862"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906000610862",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -10149,6 +10975,74 @@
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901777024669",
      "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_baking_soda",
+  "categoryCode": "grocery_instant_baking",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Baking Soda (Khavano Soda)",
+   "HI": "खाने का सोडा",
+   "GU": "ખાવાનો સોડા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khavano soda"
+   },
+   {
+    "language": "EN",
+    "value": "meetha soda"
+   },
+   {
+    "language": "EN",
+    "value": "saji"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
      "fetchedAt": "2026-12-23"
     }
    }

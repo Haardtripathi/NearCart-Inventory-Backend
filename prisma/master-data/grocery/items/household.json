@@ -696,6 +696,98 @@
   ]
  },
  {
+  "code": "grocery_surf_excel_matic_front_load_powder",
+  "categoryCode": "grocery_household_laundry",
+  "brandCode": "surf_excel",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Surf Excel Matic Front Load Powder",
+   "HI": "सर्फ एक्सेल मैटिक फ्रंट लोड पाउडर",
+   "GU": "સર્ફ એક્સેલ મેટિક ફ્રન્ટ લોડ પાવડર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "machine powder"
+   },
+   {
+    "language": "EN",
+    "value": "surf"
+   },
+   {
+    "language": "EN",
+    "value": "washing powder"
+   },
+   {
+    "language": "EN",
+    "value": "kapde dhone ka"
+   },
+   {
+    "language": "HI",
+    "value": "कपड़े धोने का"
+   },
+   {
+    "language": "GU",
+    "value": "કપડાં ધોવાનો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/103/071/0810/front_en.7.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/103/071/0810/front_en.7.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901030710810"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901030710810",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "6KG",
+    "names": {
+     "EN": "6 kg",
+     "HI": "6 किलो",
+     "GU": "6 કિલો"
+    },
+    "skuSuffix": "6KG",
+    "barcode": "8901030710810",
+    "attributes": {
+     "size": "6 kg",
+     "netQuantity": 6000.0,
+     "netUnit": "g"
+    },
+    "weight": 6000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/103/071/0810/front_en.7.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/103/071/0810/front_en.7.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901030710810"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901030710810",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_rin_detergent_bar",
   "categoryCode": "grocery_household_laundry",
   "brandCode": "rin",
@@ -1816,6 +1908,86 @@
   ]
  },
  {
+  "code": "grocery_henko_stain_care_liquid_detergent",
+  "categoryCode": "grocery_household_laundry",
+  "brandCode": "henko",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Henko Stain Care Liquid Detergent",
+   "HI": "हेंको स्टेन केयर लिक्विड",
+   "GU": "હેન્કો સ્ટેન કેર લિક્વિડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "washing liquid"
+   },
+   {
+    "language": "EN",
+    "value": "surf"
+   },
+   {
+    "language": "EN",
+    "value": "washing powder"
+   },
+   {
+    "language": "EN",
+    "value": "kapde dhone ka"
+   },
+   {
+    "language": "HI",
+    "value": "कपड़े धोने का"
+   },
+   {
+    "language": "GU",
+    "value": "કપડાં ધોવાનો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8902102128076",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "2L",
+    "names": {
+     "EN": "2 L",
+     "HI": "2 लीटर",
+     "GU": "2 લિટર"
+    },
+    "skuSuffix": "2L",
+    "barcode": "8902102128076",
+    "attributes": {
+     "size": "2 L",
+     "netQuantity": 2000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8902102128076",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_vanish_stain_remover_liquid",
   "categoryCode": "grocery_household_laundry",
   "brandCode": "vanish",
@@ -2622,6 +2794,107 @@
   ]
  },
  {
+  "code": "grocery_ujala_supreme_fabric_whitener",
+  "categoryCode": "grocery_household_laundry",
+  "brandCode": "ujala",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ujala Supreme Fabric Whitener",
+   "HI": "उजाला सुप्रीम नील",
+   "GU": "ઉજાલા સુપ્રીમ ગળી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "neel"
+   },
+   {
+    "language": "EN",
+    "value": "gali"
+   },
+   {
+    "language": "EN",
+    "value": "nil"
+   },
+   {
+    "language": "EN",
+    "value": "surf"
+   },
+   {
+    "language": "EN",
+    "value": "washing powder"
+   },
+   {
+    "language": "EN",
+    "value": "kapde dhone ka"
+   },
+   {
+    "language": "HI",
+    "value": "कपड़े धोने का"
+   },
+   {
+    "language": "GU",
+    "value": "કપડાં ધોવાનો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/210/219/4910/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/210/219/4910/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902102194910"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902102194910",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "75ML",
+    "names": {
+     "EN": "75 ml",
+     "HI": "75 मिली",
+     "GU": "75 મિલી"
+    },
+    "skuSuffix": "75ML",
+    "barcode": null,
+    "attributes": {
+     "size": "75 ml",
+     "netQuantity": 75.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/210/219/4910/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/210/219/4910/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902102194910"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902102194910",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_ujala_liquid_detergent",
   "categoryCode": "grocery_household_laundry",
   "brandCode": "ujala",
@@ -3143,6 +3416,78 @@
   ]
  },
  {
+  "code": "grocery_harpic_white_shine",
+  "categoryCode": "grocery_household_cleaners",
+  "brandCode": "harpic",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Harpic White & Shine",
+   "HI": "हार्पिक व्हाइट एंड शाइन",
+   "GU": "હાર્પિક વ્હાઇટ એન્ડ શાઇન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "toilet cleaner"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/139/615/3009/front_en.4.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/615/3009/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901396153009"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901396153009",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500ML",
+    "names": {
+     "EN": "500 ml",
+     "HI": "500 मिली",
+     "GU": "500 મિલી"
+    },
+    "skuSuffix": "500ML",
+    "barcode": "8901396153009",
+    "attributes": {
+     "size": "500 ml",
+     "netQuantity": 500.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/139/615/3009/front_en.4.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/615/3009/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901396153009"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901396153009",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_harpic_drain_xpert_powder",
   "categoryCode": "grocery_household_cleaners",
   "brandCode": "harpic",
@@ -3454,6 +3799,66 @@
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901030650888",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_sanifresh_toilet_cleaner",
+  "categoryCode": "grocery_household_cleaners",
+  "brandCode": "sanifresh",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sanifresh Toilet Cleaner",
+   "HI": "सैनीफ्रेश टॉयलेट क्लीनर",
+   "GU": "સેનીફ્રેશ ટોઇલેટ ક્લીનર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "toilet liquid"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901207046650",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "220ML",
+    "names": {
+     "EN": "220 ml",
+     "HI": "220 मिली",
+     "GU": "220 મિલી"
+    },
+    "skuSuffix": "220ML",
+    "barcode": "8901207046650",
+    "attributes": {
+     "size": "220 ml",
+     "netQuantity": 220.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901207046650",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -4696,6 +5101,102 @@
   ]
  },
  {
+  "code": "grocery_good_knight_jumbo_coil",
+  "categoryCode": "grocery_household_repellent",
+  "brandCode": "good_knight",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Good Knight Jumbo Coil",
+   "HI": "गुडनाइट जंबो कॉइल",
+   "GU": "ગુડનાઇટ જમ્બો કોઇલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mosquito"
+   },
+   {
+    "language": "EN",
+    "value": "machar"
+   },
+   {
+    "language": "EN",
+    "value": "machhar"
+   },
+   {
+    "language": "EN",
+    "value": "machhar ni dava"
+   },
+   {
+    "language": "HI",
+    "value": "मच्छर"
+   },
+   {
+    "language": "GU",
+    "value": "મચ્છર"
+   },
+   {
+    "language": "EN",
+    "value": "goodnight"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/115/710/6046/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/115/710/6046/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901157106046"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901157106046",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "10PCS",
+    "names": {
+     "EN": "10 pcs",
+     "HI": "10 पीस",
+     "GU": "10 પીસ"
+    },
+    "skuSuffix": "10PCS",
+    "barcode": "8901157106046",
+    "attributes": {
+     "size": "10 pcs",
+     "netQuantity": 10.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/115/710/6046/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/115/710/6046/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901157106046"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901157106046",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_good_knight_fast_card",
   "categoryCode": "grocery_household_repellent",
   "brandCode": "good_knight",
@@ -5705,6 +6206,78 @@
   ]
  },
  {
+  "code": "grocery_aer_matic_surf_blue_refill",
+  "categoryCode": "grocery_household_freshener",
+  "brandCode": "aer",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Godrej Aer Matic Surf Blue Refill",
+   "HI": "गोदरेज एयर मैटिक रिफिल",
+   "GU": "ગોદરેજ એર મેટિક રિફિલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "room freshener"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/102/301/8114/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/102/301/8114/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901023018114"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901023018114",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "220ML",
+    "names": {
+     "EN": "220 ml",
+     "HI": "220 मिली",
+     "GU": "220 મિલી"
+    },
+    "skuSuffix": "220ML",
+    "barcode": "8901023018114",
+    "attributes": {
+     "size": "220 ml",
+     "netQuantity": 220.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/102/301/8114/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/102/301/8114/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901023018114"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901023018114",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_cherry_blossom_shoe_polish_dark_tan",
   "categoryCode": "grocery_household_needs",
   "brandCode": "cherry_blossom",
@@ -6327,6 +6900,98 @@
   ]
  },
  {
+  "code": "grocery_gala_scrub_pad",
+  "categoryCode": "grocery_household_dishwash",
+  "brandCode": "gala",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Gala Scrub Pad",
+   "HI": "गाला स्क्रब पैड",
+   "GU": "ગાલા સ્ક્રબ પેડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "juna"
+   },
+   {
+    "language": "EN",
+    "value": "kucho"
+   },
+   {
+    "language": "EN",
+    "value": "bartan"
+   },
+   {
+    "language": "EN",
+    "value": "vasan"
+   },
+   {
+    "language": "HI",
+    "value": "बर्तन"
+   },
+   {
+    "language": "GU",
+    "value": "વાસણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/166/345/2446/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/166/345/2446/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901663452446"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901663452446",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": "8901663452446",
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/166/345/2446/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/166/345/2446/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901663452446"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901663452446",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_gala_2_in_1_broom",
   "categoryCode": "grocery_household_needs",
   "brandCode": "gala",
@@ -6585,15 +7250,15 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openproductsfacts.org/images/products/500/039/412/1294/front_en.3.400.jpg",
-   "originalUrl": "https://images.openproductsfacts.org/images/products/500/039/412/1294/front_en.3.400.jpg",
+   "url": "https://images.openproductsfacts.org/images/products/500/039/408/3912/front_en.5.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/500/039/408/3912/front_en.5.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Products Facts contributors",
-   "sourcePage": "https://world.openproductsfacts.org/product/5000394121294"
+   "sourcePage": "https://world.openproductsfacts.org/product/5000394083912"
   },
   "source": {
    "name": "Open Products Facts",
-   "url": "https://world.openproductsfacts.org/product/5000394121294",
+   "url": "https://world.openproductsfacts.org/product/5000394083912",
    "licence": "ODbL 1.0",
    "fetchedAt": "2026-12-23"
   },
@@ -6614,7 +7279,7 @@
     },
     "weight": null,
     "unitCode": "pack",
-    "isDefault": true,
+    "isDefault": false,
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
@@ -6628,6 +7293,40 @@
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/5000394121294",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "10PCS",
+    "names": {
+     "EN": "10 pcs",
+     "HI": "10 पीस",
+     "GU": "10 પીસ"
+    },
+    "skuSuffix": "10PCS",
+    "barcode": "5000394083912",
+    "attributes": {
+     "size": "10 pcs",
+     "netQuantity": 10.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/500/039/408/3912/front_en.5.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/500/039/408/3912/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/5000394083912"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/5000394083912",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -6675,6 +7374,62 @@
   },
   "variants": [
    {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": "8901691000824",
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901691000824",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": "8901691010717",
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901691010717",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "4PCS",
     "names": {
      "EN": "4 pcs",
@@ -6691,7 +7446,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 10,
+    "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -6780,6 +7535,70 @@
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901691000633",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nippo_aa_battery",
+  "categoryCode": "grocery_household_needs",
+  "brandCode": "nippo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nippo AA Battery",
+   "HI": "निप्पो AA बैटरी",
+   "GU": "નિપ્પો AA બેટરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cell"
+   },
+   {
+    "language": "EN",
+    "value": "sell"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901559100710",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": "8901559100710",
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901559100710",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -6975,6 +7794,302 @@
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8903664058177",
      "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_broom",
+  "categoryCode": "grocery_household_needs",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Soft Broom",
+   "HI": "फूल झाड़ू",
+   "GU": "સાવરણી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "jhadu"
+   },
+   {
+    "language": "EN",
+    "value": "zadu"
+   },
+   {
+    "language": "EN",
+    "value": "savarni"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_coconut_broom",
+  "categoryCode": "grocery_household_needs",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Coconut Broom (Kharata)",
+   "HI": "सींक झाड़ू",
+   "GU": "ખરાટો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kharato"
+   },
+   {
+    "language": "EN",
+    "value": "savarno"
+   },
+   {
+    "language": "EN",
+    "value": "jhadu"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_candles",
+  "categoryCode": "grocery_household_needs",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wax Candles",
+   "HI": "मोमबत्ती",
+   "GU": "મીણબત્તી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "minbatti"
+   },
+   {
+    "language": "EN",
+    "value": "mombatti"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "6PCS",
+    "names": {
+     "EN": "6 pcs",
+     "HI": "6 पीस",
+     "GU": "6 પીસ"
+    },
+    "skuSuffix": "6PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "6 pcs",
+     "netQuantity": 6.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "12PCS",
+    "names": {
+     "EN": "12 pcs",
+     "HI": "12 पीस",
+     "GU": "12 પીસ"
+    },
+    "skuSuffix": "12PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "12 pcs",
+     "netQuantity": 12.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_cloth_pegs",
+  "categoryCode": "grocery_household_needs",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Clothes Pegs",
+   "HI": "कपड़े के क्लिप",
+   "GU": "કપડાંની ક્લિપ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chimti"
+   },
+   {
+    "language": "EN",
+    "value": "clip"
+   },
+   {
+    "language": "EN",
+    "value": "chipiyo"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "12PCS",
+    "names": {
+     "EN": "12 pcs",
+     "HI": "12 पीस",
+     "GU": "12 પીસ"
+    },
+    "skuSuffix": "12PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "12 pcs",
+     "netQuantity": 12.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
      "fetchedAt": "2026-12-23"
     }
    }

@@ -103,6 +103,7 @@ def main():
     options = parser.parse_args()
     jobs = [job for job in wanted(options.root, "sample" in options.root) if options.match in job[0]
             and (not options.only or job[3] == options.only)]
+    jobs.sort(key=lambda job: job[3] != "item")  # item photos first, then the ones of other sizes
     os.makedirs(CACHE, exist_ok=True)
     if options.command == "sheets":
         return sheets(jobs, options.out)

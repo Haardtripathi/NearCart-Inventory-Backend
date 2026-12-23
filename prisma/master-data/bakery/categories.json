@@ -1,0 +1,67 @@
+[
+ {
+  "code": "bakery_fresh",
+  "parentCode": null,
+  "sortOrder": 180,
+  "iconKey": "bread",
+  "imageUrl": null,
+  "names": {
+   "EN": "Fresh Bakery",
+   "HI": "ताज़ी बेकरी",
+   "GU": "તાજી બેકરી"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "bakery_fresh_bread",
+  "parentCode": "bakery_fresh",
+  "sortOrder": 10,
+  "iconKey": "bread",
+  "imageUrl": null,
+  "names": {
+   "EN": "Bread, Pav & Buns",
+   "HI": "ब्रेड, पाव और बन",
+   "GU": "બ્રેડ, પાઉં અને બન"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "bakery_fresh_savoury",
+  "parentCode": "bakery_fresh",
+  "sortOrder": 20,
+  "iconKey": "puff",
+  "imageUrl": null,
+  "names": {
+   "EN": "Khari, Puffs & Savouries",
+   "HI": "खारी, पफ और नमकीन",
+   "GU": "ખારી, પફ અને નમકીન"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "bakery_fresh_biscuits",
+  "parentCode": "bakery_fresh",
+  "sortOrder": 30,
+  "iconKey": "cookie",
+  "imageUrl": null,
+  "names": {
+   "EN": "Bakery Biscuits & Nankhatai",
+   "HI": "बेकरी बिस्किट और नानखटाई",
+   "GU": "બેકરી બિસ્કિટ અને નાનખટાઈ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "bakery_fresh_cakes",
+  "parentCode": "bakery_fresh",
+  "sortOrder": 40,
+  "iconKey": "cake",
+  "imageUrl": null,
+  "names": {
+   "EN": "Cakes & Pastries",
+   "HI": "केक और पेस्ट्री",
+   "GU": "કેક અને પેસ્ટ્રી"
+  },
+  "descriptions": {}
+ }
+]

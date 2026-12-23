@@ -90,6 +90,15 @@
   "logo": null
  },
  {
+  "code": "whisper",
+  "names": {
+   "EN": "Whisper",
+   "HI": "व्हिस्पर",
+   "GU": "વ્હિસ્પર"
+  },
+  "logo": null
+ },
+ {
   "code": "vicks",
   "names": {
    "EN": "Vicks",
@@ -140,6 +149,15 @@
    "EN": "Volini",
    "HI": "वोलिनी",
    "GU": "વોલિની"
+  },
+  "logo": null
+ },
+ {
+  "code": "hansaplast",
+  "names": {
+   "EN": "Hansaplast",
+   "HI": "हैंसाप्लास्ट",
+   "GU": "હેન્સાપ્લાસ્ટ"
   },
   "logo": null
  },

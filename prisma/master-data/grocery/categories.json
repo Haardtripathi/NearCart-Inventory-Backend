@@ -104,6 +104,19 @@
   "descriptions": {}
  },
  {
+  "code": "grocery_dairy_eggs",
+  "parentCode": "grocery_dairy",
+  "sortOrder": 80,
+  "iconKey": "egg",
+  "imageUrl": null,
+  "names": {
+   "EN": "Eggs",
+   "HI": "अंडे",
+   "GU": "ઈંડા"
+  },
+  "descriptions": {}
+ },
+ {
   "code": "grocery_dairy_icecream",
   "parentCode": "grocery_dairy",
   "sortOrder": 90,
@@ -139,6 +152,19 @@
    "EN": "Vegetables",
    "HI": "सब्ज़ियां",
    "GU": "શાકભાજી"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_fresh_leafy",
+  "parentCode": "grocery_fresh",
+  "sortOrder": 20,
+  "iconKey": "leaf",
+  "imageUrl": null,
+  "names": {
+   "EN": "Leafy Vegetables & Herbs",
+   "HI": "पत्तेदार सब्ज़ियां",
+   "GU": "ભાજી અને લીલા પાન"
   },
   "descriptions": {}
  },
@@ -1192,6 +1218,19 @@
    "EN": "Pooja Needs",
    "HI": "पूजा सामग्री",
    "GU": "પૂજાનો સામાન"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_pooja_agarbatti",
+  "parentCode": "grocery_pooja",
+  "sortOrder": 10,
+  "iconKey": "incense",
+  "imageUrl": null,
+  "names": {
+   "EN": "Agarbatti & Dhoop",
+   "HI": "अगरबत्ती और धूप",
+   "GU": "અગરબત્તી અને ધૂપ"
   },
   "descriptions": {}
  },

@@ -1,5 +1,102 @@
 [
  {
+  "code": "pharmacy_whisper_ultra_clean_sanitary_pads_xl",
+  "categoryCode": "pharmacy_hygiene_feminine",
+  "brandCode": "whisper",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Whisper Ultra Clean Sanitary Pads XL+",
+   "HI": "व्हिस्पर अल्ट्रा क्लीन सैनिटरी पैड XL+",
+   "GU": "વ્હિસ્પર અલ્ટ્રા ક્લીન સેનિટરી પેડ XL+"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "napkin"
+   },
+   {
+    "language": "EN",
+    "value": "pads"
+   },
+   {
+    "language": "EN",
+    "value": "period"
+   },
+   {
+    "language": "EN",
+    "value": "pad"
+   },
+   {
+    "language": "EN",
+    "value": "sanitary napkin"
+   },
+   {
+    "language": "HI",
+    "value": "पैड"
+   },
+   {
+    "language": "GU",
+    "value": "પેડ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/498/717/608/7584/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/608/7584/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/4987176087584"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/4987176087584",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "15PCS",
+    "names": {
+     "EN": "15 pcs",
+     "HI": "15 पीस",
+     "GU": "15 પીસ"
+    },
+    "skuSuffix": "15PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "15 pcs",
+     "netQuantity": 15.0,
+     "netUnit": "pcs",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/498/717/608/7584/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/608/7584/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/4987176087584"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/4987176087584",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "pharmacy_vwash_intimate_hygiene_wash",
   "categoryCode": "pharmacy_hygiene_feminine",
   "brandCode": "vwash",

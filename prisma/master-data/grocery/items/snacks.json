@@ -7736,6 +7736,90 @@
   ]
  },
  {
+  "code": "grocery_balaji_wafers_tomato_twist",
+  "categoryCode": "grocery_snacks_chips",
+  "brandCode": "balaji",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Balaji Wafers Tomato Twist",
+   "HI": "बालाजी वेफर्स टोमेटो ट्विस्ट",
+   "GU": "બાલાજી વેફર્સ ટોમેટો ટ્વિસ્ટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tomato wafer"
+   },
+   {
+    "language": "EN",
+    "value": "wafer"
+   },
+   {
+    "language": "EN",
+    "value": "wafers"
+   },
+   {
+    "language": "EN",
+    "value": "vefar"
+   },
+   {
+    "language": "HI",
+    "value": "चिप्स"
+   },
+   {
+    "language": "GU",
+    "value": "વેફર"
+   },
+   {
+    "language": "EN",
+    "value": "balaji wafers"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906010500498",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "30G",
+    "names": {
+     "EN": "30 g",
+     "HI": "30 ग्राम",
+     "GU": "30 ગ્રામ"
+    },
+    "skuSuffix": "30G",
+    "barcode": "8906010500498",
+    "attributes": {
+     "size": "30 g",
+     "netQuantity": 30.0,
+     "netUnit": "g"
+    },
+    "weight": 30.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906010500498",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_balaji_crunchex_wafers",
   "categoryCode": "grocery_snacks_chips",
   "brandCode": "balaji",
@@ -8491,6 +8575,102 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906010505127",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_balaji_chataka_pataka_flaming_hot",
+  "categoryCode": "grocery_snacks_chips",
+  "brandCode": "balaji",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Balaji Chataka Pataka Flaming Hot",
+   "HI": "बालाजी चटाका पटाका फ्लेमिंग हॉट",
+   "GU": "બાલાજી ચટાકા પટાકા ફ્લેમિંગ હોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kurkure"
+   },
+   {
+    "language": "EN",
+    "value": "wafer"
+   },
+   {
+    "language": "EN",
+    "value": "wafers"
+   },
+   {
+    "language": "EN",
+    "value": "vefar"
+   },
+   {
+    "language": "HI",
+    "value": "चिप्स"
+   },
+   {
+    "language": "GU",
+    "value": "વેફર"
+   },
+   {
+    "language": "EN",
+    "value": "balaji wafers"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/050/5424/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/5424/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906010505424"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906010505424",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "65G",
+    "names": {
+     "EN": "65 g",
+     "HI": "65 ग्राम",
+     "GU": "65 ગ્રામ"
+    },
+    "skuSuffix": "65G",
+    "barcode": "8906010505424",
+    "attributes": {
+     "size": "65 g",
+     "netQuantity": 65.0,
+     "netUnit": "g"
+    },
+    "weight": 65.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/050/5424/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/5424/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906010505424"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906010505424",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -11339,6 +11519,94 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8904281501275",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_gopal_sing_bhujia",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": "gopal",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Gopal Sing Bhujia",
+   "HI": "गोपाल सिंग भुजिया",
+   "GU": "ગોપાલ શીંગ ભુજિયા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sing bhujiya"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/800/086/1671/front_fr.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/086/1671/front_fr.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8908000861671"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8908000861671",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8908000861671",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/800/086/1671/front_fr.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/086/1671/front_fr.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8908000861671"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8908000861671",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -17860,6 +18128,94 @@
   ]
  },
  {
+  "code": "grocery_jabsons_plain_khakhra",
+  "categoryCode": "grocery_snacks_papad",
+  "brandCode": "jabsons",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Jabsons Plain Khakhra",
+   "HI": "जैबसन्स सादा खाखरा",
+   "GU": "જબસન્સ સાદા ખાખરા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khakhra"
+   },
+   {
+    "language": "EN",
+    "value": "khakhara"
+   },
+   {
+    "language": "GU",
+    "value": "ખાખરા"
+   },
+   {
+    "language": "EN",
+    "value": "jabson"
+   },
+   {
+    "language": "EN",
+    "value": "bharuch sing"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/406/770/2667/front_fr.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/406/770/2667/front_fr.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904067702667"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904067702667",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180G",
+    "names": {
+     "EN": "180 g",
+     "HI": "180 ग्राम",
+     "GU": "180 ગ્રામ"
+    },
+    "skuSuffix": "180G",
+    "barcode": "8904067702667",
+    "attributes": {
+     "size": "180 g",
+     "netQuantity": 180.0,
+     "netUnit": "g"
+    },
+    "weight": 180.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/406/770/2667/front_fr.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/406/770/2667/front_fr.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904067702667"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904067702667",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_act_ii_instant_popcorn_classic_salted",
   "categoryCode": "grocery_snacks_popcorn",
   "brandCode": "act_ii",
@@ -18638,6 +18994,79 @@
   ]
  },
  {
+  "code": "grocery_lijjat_moong_papad",
+  "categoryCode": "grocery_snacks_papad",
+  "brandCode": "lijjat",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Lijjat Moong Papad",
+   "HI": "लिज्जत मूंग पापड़",
+   "GU": "લિજ્જત મગ પાપડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "papad"
+   },
+   {
+    "language": "EN",
+    "value": "mag na papad"
+   },
+   {
+    "language": "GU",
+    "value": "પાપડ"
+   },
+   {
+    "language": "EN",
+    "value": "lijat"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901441014019",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901441014019",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_mothers_recipe_chana_masala_papad",
   "categoryCode": "grocery_snacks_papad",
   "brandCode": "mothers_recipe",
@@ -19044,6 +19473,2158 @@
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906004561900",
      "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_gathiya",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Gathiya",
+   "HI": "गाठिया",
+   "GU": "ગાંઠિયા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ganthiya"
+   },
+   {
+    "language": "EN",
+    "value": "gathia"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_papdi_gathiya",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Papdi Gathiya",
+   "HI": "पापड़ी गाठिया",
+   "GU": "પાપડી ગાંઠિયા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "papdi"
+   },
+   {
+    "language": "EN",
+    "value": "ganthiya"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_fafda",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fafda",
+   "HI": "फाफड़ा",
+   "GU": "ફાફડા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "fafda"
+   },
+   {
+    "language": "EN",
+    "value": "phaphda"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_sev",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Besan Sev",
+   "HI": "बेसन सेव",
+   "GU": "ચણાના લોટની સેવ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sev"
+   },
+   {
+    "language": "EN",
+    "value": "jhini sev"
+   },
+   {
+    "language": "EN",
+    "value": "nylon sev"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_ratlami_sev",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ratlami Sev",
+   "HI": "रतलामी सेव",
+   "GU": "રતલામી સેવ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sev"
+   },
+   {
+    "language": "EN",
+    "value": "laung sev"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_chavanu",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Gujarati Mix (Chavanu)",
+   "HI": "गुजराती मिक्स",
+   "GU": "ચવાણું"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chavanu"
+   },
+   {
+    "language": "EN",
+    "value": "mix farsan"
+   },
+   {
+    "language": "EN",
+    "value": "chavana"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_poha_chevdo",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Poha Chevdo",
+   "HI": "पोहा चिवड़ा",
+   "GU": "પૌંઆનો ચેવડો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chevdo"
+   },
+   {
+    "language": "EN",
+    "value": "chivda"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_bhakarwadi",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bhakarwadi",
+   "HI": "भाकरवड़ी",
+   "GU": "ભાખરવડી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bhakharvadi"
+   },
+   {
+    "language": "EN",
+    "value": "bakarwadi"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_chakri",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Chakri",
+   "HI": "चकली",
+   "GU": "ચકરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chakli"
+   },
+   {
+    "language": "EN",
+    "value": "chakri"
+   },
+   {
+    "language": "EN",
+    "value": "murukku"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_shakkarpara",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Shakkarpara",
+   "HI": "शक्करपारा",
+   "GU": "શક્કરપારા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sakarpara"
+   },
+   {
+    "language": "EN",
+    "value": "shankarpali"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_farsi_puri",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Farsi Puri (Mathri)",
+   "HI": "मठरी",
+   "GU": "ફરસી પૂરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "farsi puri"
+   },
+   {
+    "language": "EN",
+    "value": "mathri"
+   },
+   {
+    "language": "EN",
+    "value": "kadak puri"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_masala_sing",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Salted Peanuts (Khari Sing)",
+   "HI": "नमकीन मूंगफली",
+   "GU": "ખારી સીંગ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khari sing"
+   },
+   {
+    "language": "EN",
+    "value": "shing"
+   },
+   {
+    "language": "EN",
+    "value": "mungfali"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_roasted_chana",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Roasted Chana (Daliya)",
+   "HI": "भुना चना",
+   "GU": "શેકેલા ચણા (દાળિયા)"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "daliya"
+   },
+   {
+    "language": "EN",
+    "value": "bhuna chana"
+   },
+   {
+    "language": "EN",
+    "value": "futana"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_banana_wafers",
+  "categoryCode": "grocery_snacks_chips",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Banana Wafers",
+   "HI": "केला चिप्स",
+   "GU": "કેળાની વેફર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kela wafer"
+   },
+   {
+    "language": "EN",
+    "value": "banana chips"
+   },
+   {
+    "language": "EN",
+    "value": "wafer"
+   },
+   {
+    "language": "EN",
+    "value": "wafers"
+   },
+   {
+    "language": "EN",
+    "value": "vefar"
+   },
+   {
+    "language": "HI",
+    "value": "चिप्स"
+   },
+   {
+    "language": "GU",
+    "value": "વેફર"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_potato_wafers",
+  "categoryCode": "grocery_snacks_chips",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Potato Wafers",
+   "HI": "आलू चिप्स",
+   "GU": "બટાકાની વેફર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "batata wafer"
+   },
+   {
+    "language": "EN",
+    "value": "aloo chips"
+   },
+   {
+    "language": "EN",
+    "value": "wafer"
+   },
+   {
+    "language": "EN",
+    "value": "wafers"
+   },
+   {
+    "language": "EN",
+    "value": "vefar"
+   },
+   {
+    "language": "HI",
+    "value": "चिप्स"
+   },
+   {
+    "language": "GU",
+    "value": "વેફર"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_khaman",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Khaman",
+   "HI": "खमण",
+   "GU": "ખમણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khaman"
+   },
+   {
+    "language": "EN",
+    "value": "dhokla"
+   },
+   {
+    "language": "EN",
+    "value": "nylon khaman"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dhokla",
+  "categoryCode": "grocery_snacks_namkeen",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dhokla",
+   "HI": "ढोकला",
+   "GU": "ઢોકળા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dhokla"
+   },
+   {
+    "language": "EN",
+    "value": "khatta dhokla"
+   },
+   {
+    "language": "EN",
+    "value": "namkin"
+   },
+   {
+    "language": "EN",
+    "value": "farsan"
+   },
+   {
+    "language": "HI",
+    "value": "नमकीन"
+   },
+   {
+    "language": "GU",
+    "value": "ફરસાણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_methi_khakhra",
+  "categoryCode": "grocery_snacks_papad",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Methi Khakhra",
+   "HI": "मेथी खाखरा",
+   "GU": "મેથી ખાખરા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khakhra"
+   },
+   {
+    "language": "EN",
+    "value": "khakra"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_plain_khakhra",
+  "categoryCode": "grocery_snacks_papad",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Plain Khakhra",
+   "HI": "सादा खाखरा",
+   "GU": "સાદા ખાખરા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khakhra"
+   },
+   {
+    "language": "EN",
+    "value": "khakra"
+   },
+   {
+    "language": "EN",
+    "value": "ghau na khakhra"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_urad_papad",
+  "categoryCode": "grocery_snacks_papad",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Urad Papad",
+   "HI": "उड़द पापड़",
+   "GU": "અડદના પાપડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "adad papad"
+   },
+   {
+    "language": "EN",
+    "value": "papad"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
      "fetchedAt": "2026-12-23"
     }
    }

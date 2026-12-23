@@ -608,6 +608,6410 @@
   ]
  },
  {
+  "code": "grocery_loose_brinjal",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Small Brinjal",
+   "HI": "छोटा बैंगन",
+   "GU": "નાના રીંગણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baingan"
+   },
+   {
+    "language": "EN",
+    "value": "ringan"
+   },
+   {
+    "language": "EN",
+    "value": "ringna"
+   },
+   {
+    "language": "EN",
+    "value": "eggplant"
+   },
+   {
+    "language": "EN",
+    "value": "ravaiya"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_brinjal_big",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Big Brinjal (Bharta)",
+   "HI": "भरता बैंगन",
+   "GU": "ઓળાના રીંગણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baingan bharta"
+   },
+   {
+    "language": "EN",
+    "value": "ringan"
+   },
+   {
+    "language": "EN",
+    "value": "olo"
+   },
+   {
+    "language": "EN",
+    "value": "eggplant"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_bottle_gourd",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bottle Gourd (Dudhi)",
+   "HI": "लौकी",
+   "GU": "દૂધી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lauki"
+   },
+   {
+    "language": "EN",
+    "value": "dudhi"
+   },
+   {
+    "language": "EN",
+    "value": "doodhi"
+   },
+   {
+    "language": "EN",
+    "value": "ghiya"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_bitter_gourd",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bitter Gourd (Karela)",
+   "HI": "करेला",
+   "GU": "કારેલા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "karela"
+   },
+   {
+    "language": "EN",
+    "value": "karella"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_ridge_gourd",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ridge Gourd (Turiya)",
+   "HI": "तोरई",
+   "GU": "તુરિયા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "turai"
+   },
+   {
+    "language": "EN",
+    "value": "tori"
+   },
+   {
+    "language": "EN",
+    "value": "turiya"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_sponge_gourd",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sponge Gourd (Galka)",
+   "HI": "गिलकी",
+   "GU": "ગલકા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "gilki"
+   },
+   {
+    "language": "EN",
+    "value": "galka"
+   },
+   {
+    "language": "EN",
+    "value": "nenua"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_ivy_gourd",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ivy Gourd (Tindora)",
+   "HI": "कुंदरू",
+   "GU": "ટીંડોળા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tindora"
+   },
+   {
+    "language": "EN",
+    "value": "tendli"
+   },
+   {
+    "language": "EN",
+    "value": "kundru"
+   },
+   {
+    "language": "EN",
+    "value": "ghiloda"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_pointed_gourd",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pointed Gourd (Parwal)",
+   "HI": "परवल",
+   "GU": "પરવળ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "parwal"
+   },
+   {
+    "language": "EN",
+    "value": "parval"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_spine_gourd",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Spine Gourd (Kantola)",
+   "HI": "ककोड़ा",
+   "GU": "કંટોલા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kantola"
+   },
+   {
+    "language": "EN",
+    "value": "kankoda"
+   },
+   {
+    "language": "EN",
+    "value": "kakoda"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_cluster_beans",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cluster Beans (Guvar)",
+   "HI": "ग्वार फली",
+   "GU": "ગુવાર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "guvar"
+   },
+   {
+    "language": "EN",
+    "value": "gawar"
+   },
+   {
+    "language": "EN",
+    "value": "gavar"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_long_beans",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Long Beans (Chori)",
+   "HI": "लोबिया फली",
+   "GU": "ચોળી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chori"
+   },
+   {
+    "language": "EN",
+    "value": "choli"
+   },
+   {
+    "language": "EN",
+    "value": "barbati"
+   },
+   {
+    "language": "EN",
+    "value": "chodi"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_flat_beans",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Flat Beans (Valor Papdi)",
+   "HI": "सेम फली",
+   "GU": "વાલોળ પાપડી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "valor"
+   },
+   {
+    "language": "EN",
+    "value": "papdi"
+   },
+   {
+    "language": "EN",
+    "value": "sem"
+   },
+   {
+    "language": "EN",
+    "value": "surti papdi"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_french_beans",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "French Beans",
+   "HI": "फ्रेंच बीन्स",
+   "GU": "ફણસી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "fansi"
+   },
+   {
+    "language": "EN",
+    "value": "beans"
+   },
+   {
+    "language": "EN",
+    "value": "phansi"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_green_peas",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Green Peas (Matar)",
+   "HI": "हरी मटर",
+   "GU": "લીલા વટાણા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "matar"
+   },
+   {
+    "language": "EN",
+    "value": "vatana"
+   },
+   {
+    "language": "EN",
+    "value": "mutter"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_cauliflower",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cauliflower",
+   "HI": "फूलगोभी",
+   "GU": "ફ્લાવર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "gobi"
+   },
+   {
+    "language": "EN",
+    "value": "phool gobi"
+   },
+   {
+    "language": "EN",
+    "value": "fulavar"
+   },
+   {
+    "language": "EN",
+    "value": "flower"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_cabbage",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cabbage",
+   "HI": "पत्ता गोभी",
+   "GU": "કોબીજ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "patta gobi"
+   },
+   {
+    "language": "EN",
+    "value": "kobi"
+   },
+   {
+    "language": "EN",
+    "value": "kobij"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_capsicum",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Green Capsicum",
+   "HI": "शिमला मिर्च",
+   "GU": "શિમલા મરચાં"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shimla mirch"
+   },
+   {
+    "language": "EN",
+    "value": "simla marcha"
+   },
+   {
+    "language": "EN",
+    "value": "bell pepper"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_carrot",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Carrot",
+   "HI": "गाजर",
+   "GU": "ગાજર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "gajar"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_radish",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "White Radish (Mooli)",
+   "HI": "मूली",
+   "GU": "મૂળા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mooli"
+   },
+   {
+    "language": "EN",
+    "value": "mula"
+   },
+   {
+    "language": "EN",
+    "value": "muli"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_beetroot",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Beetroot",
+   "HI": "चुकंदर",
+   "GU": "બીટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chukandar"
+   },
+   {
+    "language": "EN",
+    "value": "beet"
+   },
+   {
+    "language": "EN",
+    "value": "bit"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_cucumber",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cucumber",
+   "HI": "खीरा",
+   "GU": "કાકડી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kheera"
+   },
+   {
+    "language": "EN",
+    "value": "kakdi"
+   },
+   {
+    "language": "EN",
+    "value": "kakadi"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_green_chilli",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Green Chilli",
+   "HI": "हरी मिर्च",
+   "GU": "લીલા મરચાં"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "hari mirch"
+   },
+   {
+    "language": "EN",
+    "value": "lila marcha"
+   },
+   {
+    "language": "EN",
+    "value": "marcha"
+   },
+   {
+    "language": "EN",
+    "value": "mirchi"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_bhavnagri_chilli",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bhavnagari Chilli",
+   "HI": "भावनगरी मिर्च",
+   "GU": "ભાવનગરી મરચાં"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bhavnagri marcha"
+   },
+   {
+    "language": "EN",
+    "value": "bhajiya marcha"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_ginger",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ginger",
+   "HI": "अदरक",
+   "GU": "આદુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "adrak"
+   },
+   {
+    "language": "EN",
+    "value": "adu"
+   },
+   {
+    "language": "EN",
+    "value": "aadu"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_garlic",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Garlic",
+   "HI": "लहसुन",
+   "GU": "લસણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lahsun"
+   },
+   {
+    "language": "EN",
+    "value": "lasan"
+   },
+   {
+    "language": "EN",
+    "value": "lehsun"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_lemon",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Lemon",
+   "HI": "नींबू",
+   "GU": "લીંબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "nimbu"
+   },
+   {
+    "language": "EN",
+    "value": "limbu"
+   },
+   {
+    "language": "EN",
+    "value": "nimboo"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_sweet_corn",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sweet Corn",
+   "HI": "मक्का",
+   "GU": "મકાઈ ડોડા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bhutta"
+   },
+   {
+    "language": "EN",
+    "value": "makai"
+   },
+   {
+    "language": "EN",
+    "value": "makkai"
+   },
+   {
+    "language": "EN",
+    "value": "corn"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_sweet_potato",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sweet Potato",
+   "HI": "शकरकंद",
+   "GU": "શક્કરિયા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shakarkand"
+   },
+   {
+    "language": "EN",
+    "value": "shakkariya"
+   },
+   {
+    "language": "EN",
+    "value": "sakariya"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_yam",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Elephant Foot Yam (Suran)",
+   "HI": "जिमीकंद",
+   "GU": "સૂરણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "suran"
+   },
+   {
+    "language": "EN",
+    "value": "jimikand"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_purple_yam",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Purple Yam (Ratalu)",
+   "HI": "रतालू",
+   "GU": "રતાળુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ratalu"
+   },
+   {
+    "language": "EN",
+    "value": "kand"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_taro_root",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Taro Root (Arvi)",
+   "HI": "अरबी",
+   "GU": "અળવી ગાંઠ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "arbi"
+   },
+   {
+    "language": "EN",
+    "value": "arvi"
+   },
+   {
+    "language": "EN",
+    "value": "alvi"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_pumpkin",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pumpkin",
+   "HI": "कद्दू",
+   "GU": "કોળું"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kaddu"
+   },
+   {
+    "language": "EN",
+    "value": "kolu"
+   },
+   {
+    "language": "EN",
+    "value": "kolum"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_raw_banana",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Raw Banana",
+   "HI": "कच्चा केला",
+   "GU": "કાચા કેળા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kaccha kela"
+   },
+   {
+    "language": "EN",
+    "value": "kacha kela"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_raw_mango",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Raw Mango",
+   "HI": "कच्चा आम",
+   "GU": "કાચી કેરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kachi keri"
+   },
+   {
+    "language": "EN",
+    "value": "kairi"
+   },
+   {
+    "language": "EN",
+    "value": "kacchi keri"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_drumstick",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Drumstick (Saragva)",
+   "HI": "सहजन",
+   "GU": "સરગવો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "saragvo"
+   },
+   {
+    "language": "EN",
+    "value": "saragavo"
+   },
+   {
+    "language": "EN",
+    "value": "sahjan"
+   },
+   {
+    "language": "EN",
+    "value": "moringa"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_broccoli",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Broccoli",
+   "HI": "ब्रोकली",
+   "GU": "બ્રોકોલી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "brokoli"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_mushroom",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Button Mushroom",
+   "HI": "मशरूम",
+   "GU": "મશરૂમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khumbi"
+   },
+   {
+    "language": "EN",
+    "value": "mashroom"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_baby_corn",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Baby Corn",
+   "HI": "बेबी कॉर्न",
+   "GU": "બેબી કોર્ન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "babycorn"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_zucchini",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Zucchini",
+   "HI": "ज़ुकीनी",
+   "GU": "ઝુકીની"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "zucini"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_fresh_turmeric",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fresh Turmeric",
+   "HI": "कच्ची हल्दी",
+   "GU": "લીલી હળદર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kachi haldi"
+   },
+   {
+    "language": "EN",
+    "value": "lili haldar"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_green_tuver",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Green Pigeon Peas (Tuver)",
+   "HI": "हरी तुवर",
+   "GU": "લીલી તુવેર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lili tuver"
+   },
+   {
+    "language": "EN",
+    "value": "tuvar"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_green_chana",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Green Chickpeas (Jinjra)",
+   "HI": "हरा चना",
+   "GU": "લીલા ચણા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "jinjra"
+   },
+   {
+    "language": "EN",
+    "value": "lila chana"
+   },
+   {
+    "language": "EN",
+    "value": "hara chana"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_amla",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amla (Gooseberry)",
+   "HI": "आंवला",
+   "GU": "આમળા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "amla"
+   },
+   {
+    "language": "EN",
+    "value": "aamla"
+   },
+   {
+    "language": "EN",
+    "value": "gooseberry"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_turnip",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Turnip",
+   "HI": "शलगम",
+   "GU": "શલગમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shalgam"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_coriander",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Coriander Leaves",
+   "HI": "हरा धनिया",
+   "GU": "કોથમીર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dhaniya"
+   },
+   {
+    "language": "EN",
+    "value": "dhana"
+   },
+   {
+    "language": "EN",
+    "value": "kothmir"
+   },
+   {
+    "language": "EN",
+    "value": "kothmeer"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_mint",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Mint Leaves",
+   "HI": "पुदीना",
+   "GU": "ફુદીનો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "pudina"
+   },
+   {
+    "language": "EN",
+    "value": "fudino"
+   },
+   {
+    "language": "EN",
+    "value": "phudino"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_spinach",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Spinach (Palak)",
+   "HI": "पालक",
+   "GU": "પાલક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "palak"
+   },
+   {
+    "language": "EN",
+    "value": "paalak"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_fenugreek",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fenugreek Leaves (Methi)",
+   "HI": "मेथी",
+   "GU": "મેથીની ભાજી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "methi"
+   },
+   {
+    "language": "EN",
+    "value": "methi bhaji"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dill",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dill Leaves (Suva)",
+   "HI": "सोया भाजी",
+   "GU": "સુવાની ભાજી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "suva"
+   },
+   {
+    "language": "EN",
+    "value": "sowa"
+   },
+   {
+    "language": "EN",
+    "value": "suva bhaji"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_curry_leaves",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Curry Leaves",
+   "HI": "करी पत्ता",
+   "GU": "મીઠો લીમડો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kadi patta"
+   },
+   {
+    "language": "EN",
+    "value": "limdo"
+   },
+   {
+    "language": "EN",
+    "value": "mitho limdo"
+   },
+   {
+    "language": "EN",
+    "value": "meetha neem"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_amaranth_leaves",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amaranth Leaves (Tandaljo)",
+   "HI": "चौलाई",
+   "GU": "તાંદળજો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tandaljo"
+   },
+   {
+    "language": "EN",
+    "value": "chaulai"
+   },
+   {
+    "language": "EN",
+    "value": "tandaljani bhaji"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_spring_onion",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Spring Onion",
+   "HI": "हरा प्याज",
+   "GU": "લીલી ડુંગળી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lili dungli"
+   },
+   {
+    "language": "EN",
+    "value": "hara pyaz"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_green_garlic",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Green Garlic",
+   "HI": "हरा लहसुन",
+   "GU": "લીલું લસણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lilu lasan"
+   },
+   {
+    "language": "EN",
+    "value": "hara lahsun"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_colocasia_leaves",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Colocasia Leaves (Patra)",
+   "HI": "अरबी के पत्ते",
+   "GU": "પાતરાં"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "patra"
+   },
+   {
+    "language": "EN",
+    "value": "alvi na pan"
+   },
+   {
+    "language": "EN",
+    "value": "arbi patta"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_lemongrass",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Lemongrass",
+   "HI": "लेमनग्रास",
+   "GU": "લીલી ચા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lili cha"
+   },
+   {
+    "language": "EN",
+    "value": "hari chai"
+   },
+   {
+    "language": "EN",
+    "value": "lemon grass"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_mustard_greens",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Mustard Greens (Sarson)",
+   "HI": "सरसों का साग",
+   "GU": "સરસવની ભાજી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sarson"
+   },
+   {
+    "language": "EN",
+    "value": "sarso saag"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1BUNCH",
+    "names": {
+     "EN": "1 bunch",
+     "HI": "1 गुच्छा",
+     "GU": "1 ઝૂડી"
+    },
+    "skuSuffix": "1BUNCH",
+    "barcode": null,
+    "attributes": {
+     "size": "1 bunch",
+     "netQuantity": 1.0,
+     "netUnit": "bunch"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_lettuce",
+  "categoryCode": "grocery_fresh_leafy",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Iceberg Lettuce",
+   "HI": "लेट्यूस",
+   "GU": "લેટસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "salad patta"
+   },
+   {
+    "language": "EN",
+    "value": "letus"
+   },
+   {
+    "language": "EN",
+    "value": "bhaji"
+   },
+   {
+    "language": "HI",
+    "value": "भाजी"
+   },
+   {
+    "language": "GU",
+    "value": "ભાજી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_loose_banana",
   "categoryCode": "grocery_fresh_fruits",
   "brandCode": null,
@@ -712,6 +7116,3374 @@
     "weight": null,
     "unitCode": "pcs",
     "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_apple",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Red Apple",
+   "HI": "सेब",
+   "GU": "સફરજન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "seb"
+   },
+   {
+    "language": "EN",
+    "value": "safarjan"
+   },
+   {
+    "language": "EN",
+    "value": "saphar jan"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_green_apple",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Green Apple",
+   "HI": "हरा सेब",
+   "GU": "લીલું સફરજન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "green seb"
+   },
+   {
+    "language": "EN",
+    "value": "safarjan"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_mango_kesar",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kesar Mango",
+   "HI": "केसर आम",
+   "GU": "કેસર કેરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kesar keri"
+   },
+   {
+    "language": "EN",
+    "value": "aam"
+   },
+   {
+    "language": "EN",
+    "value": "keri"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2KG",
+    "names": {
+     "EN": "2 kg",
+     "HI": "2 किलो",
+     "GU": "2 કિલો"
+    },
+    "skuSuffix": "2KG",
+    "barcode": null,
+    "attributes": {
+     "size": "2 kg",
+     "netQuantity": 2000.0,
+     "netUnit": "g"
+    },
+    "weight": 2000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": null,
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_mango_alphonso",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Alphonso Mango (Hafus)",
+   "HI": "हापुस आम",
+   "GU": "હાફુસ કેરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "hafus"
+   },
+   {
+    "language": "EN",
+    "value": "hapus"
+   },
+   {
+    "language": "EN",
+    "value": "aam"
+   },
+   {
+    "language": "EN",
+    "value": "keri"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1DOZEN",
+    "names": {
+     "EN": "1 dozen",
+     "HI": "1 दर्जन",
+     "GU": "1 ડઝન"
+    },
+    "skuSuffix": "1DOZEN",
+    "barcode": null,
+    "attributes": {
+     "size": "1 dozen",
+     "netQuantity": 1.0,
+     "netUnit": "dozen"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_mango_totapuri",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Totapuri Mango",
+   "HI": "तोतापुरी आम",
+   "GU": "તોતાપુરી કેરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "totapuri"
+   },
+   {
+    "language": "EN",
+    "value": "aam"
+   },
+   {
+    "language": "EN",
+    "value": "keri"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_orange",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Orange",
+   "HI": "संतरा",
+   "GU": "સંતરા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "santra"
+   },
+   {
+    "language": "EN",
+    "value": "narangi"
+   },
+   {
+    "language": "EN",
+    "value": "santara"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_mosambi",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sweet Lime (Mosambi)",
+   "HI": "मोसंबी",
+   "GU": "મોસંબી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mosambi"
+   },
+   {
+    "language": "EN",
+    "value": "musambi"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_green_grapes",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Green Grapes",
+   "HI": "हरे अंगूर",
+   "GU": "લીલી દ્રાક્ષ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "angur"
+   },
+   {
+    "language": "EN",
+    "value": "draksh"
+   },
+   {
+    "language": "EN",
+    "value": "drax"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_black_grapes",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Black Grapes",
+   "HI": "काले अंगूर",
+   "GU": "કાળી દ્રાક્ષ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kala angur"
+   },
+   {
+    "language": "EN",
+    "value": "kali draksh"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_pomegranate",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pomegranate",
+   "HI": "अनार",
+   "GU": "દાડમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "anar"
+   },
+   {
+    "language": "EN",
+    "value": "dadam"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_papaya",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Papaya",
+   "HI": "पपीता",
+   "GU": "પપૈયું"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "papita"
+   },
+   {
+    "language": "EN",
+    "value": "papaiyu"
+   },
+   {
+    "language": "EN",
+    "value": "papaya"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_watermelon",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Watermelon",
+   "HI": "तरबूज",
+   "GU": "તરબૂચ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tarbuj"
+   },
+   {
+    "language": "EN",
+    "value": "tarbuch"
+   },
+   {
+    "language": "EN",
+    "value": "kalingar"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_muskmelon",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Muskmelon",
+   "HI": "खरबूजा",
+   "GU": "શકરટેટી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kharbuja"
+   },
+   {
+    "language": "EN",
+    "value": "sakkar teti"
+   },
+   {
+    "language": "EN",
+    "value": "teti"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_guava",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Guava",
+   "HI": "अमरूद",
+   "GU": "જામફળ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "amrud"
+   },
+   {
+    "language": "EN",
+    "value": "jamfal"
+   },
+   {
+    "language": "EN",
+    "value": "peru"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_chikoo",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Chikoo (Sapota)",
+   "HI": "चीकू",
+   "GU": "ચીકુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chiku"
+   },
+   {
+    "language": "EN",
+    "value": "sapota"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_pineapple",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pineapple",
+   "HI": "अनानास",
+   "GU": "અનાનસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ananas"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_custard_apple",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Custard Apple (Sitafal)",
+   "HI": "शरीफा",
+   "GU": "સીતાફળ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sitafal"
+   },
+   {
+    "language": "EN",
+    "value": "sharifa"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_pear",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pear",
+   "HI": "नाशपाती",
+   "GU": "નાસપતી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "nashpati"
+   },
+   {
+    "language": "EN",
+    "value": "naspati"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_kiwi",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kiwi",
+   "HI": "कीवी",
+   "GU": "કીવી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kivi"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "3PCS",
+    "names": {
+     "EN": "3 pcs",
+     "HI": "3 पीस",
+     "GU": "3 પીસ"
+    },
+    "skuSuffix": "3PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "3 pcs",
+     "netQuantity": 3.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_strawberry",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Strawberry",
+   "HI": "स्ट्रॉबेरी",
+   "GU": "સ્ટ્રોબેરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "stroberi"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dragon_fruit",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dragon Fruit (Kamalam)",
+   "HI": "ड्रैगन फ्रूट",
+   "GU": "કમલમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kamalam"
+   },
+   {
+    "language": "EN",
+    "value": "dragonfruit"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_litchi",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Litchi",
+   "HI": "लीची",
+   "GU": "લીચી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lychee"
+   },
+   {
+    "language": "EN",
+    "value": "lichi"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_plum",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Plum",
+   "HI": "आलूबुखारा",
+   "GU": "પ્લમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "aloo bukhara"
+   },
+   {
+    "language": "EN",
+    "value": "plam"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_peach",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Peach",
+   "HI": "आड़ू",
+   "GU": "પીચ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "aadu"
+   },
+   {
+    "language": "EN",
+    "value": "peech"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_cherry",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cherry",
+   "HI": "चेरी",
+   "GU": "ચેરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cheri"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_jamun",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Jamun (Java Plum)",
+   "HI": "जामुन",
+   "GU": "જાંબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "jambu"
+   },
+   {
+    "language": "EN",
+    "value": "jamun"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_ber",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ber (Bor)",
+   "HI": "बेर",
+   "GU": "બોર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bor"
+   },
+   {
+    "language": "EN",
+    "value": "ber"
+   },
+   {
+    "language": "EN",
+    "value": "jujube"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_fresh_fig",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fresh Fig",
+   "HI": "ताज़ा अंजीर",
+   "GU": "તાજા અંજીર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "anjeer"
+   },
+   {
+    "language": "EN",
+    "value": "anjir"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_coconut",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Coconut",
+   "HI": "नारियल",
+   "GU": "નાળિયેર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "nariyal"
+   },
+   {
+    "language": "EN",
+    "value": "nariyel"
+   },
+   {
+    "language": "EN",
+    "value": "shrifal"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_tender_coconut",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tender Coconut",
+   "HI": "कच्चा नारियल",
+   "GU": "લીલું નાળિયેર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "nariyal pani"
+   },
+   {
+    "language": "EN",
+    "value": "daab"
+   },
+   {
+    "language": "EN",
+    "value": "lilu nariyel"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_avocado",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Avocado",
+   "HI": "एवोकाडो",
+   "GU": "એવોકાડો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "butter fruit"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,

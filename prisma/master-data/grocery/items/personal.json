@@ -744,6 +744,234 @@
   ]
  },
  {
+  "code": "grocery_colgate_visible_white_purple_toothpaste",
+  "categoryCode": "grocery_personal_oral",
+  "brandCode": "colgate",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Colgate Visible White Purple Toothpaste",
+   "HI": "कोलगेट विज़िबल व्हाइट पर्पल",
+   "GU": "કોલગેટ વિઝિબલ વ્હાઇટ પર્પલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tuthpest"
+   },
+   {
+    "language": "EN",
+    "value": "kolget"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/885/000/695/9527/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/885/000/695/9527/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8850006959527"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8850006959527",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "60G",
+    "names": {
+     "EN": "60 g",
+     "HI": "60 ग्राम",
+     "GU": "60 ગ્રામ"
+    },
+    "skuSuffix": "60G",
+    "barcode": "8850006959527",
+    "attributes": {
+     "size": "60 g",
+     "netQuantity": 60.0,
+     "netUnit": "g"
+    },
+    "weight": 60.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/885/000/695/9527/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/885/000/695/9527/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8850006959527"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8850006959527",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_colgate_total_toothpaste",
+  "categoryCode": "grocery_personal_oral",
+  "brandCode": "colgate",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Colgate Total Toothpaste",
+   "HI": "कोलगेट टोटल टूथपेस्ट",
+   "GU": "કોલગેટ ટોટલ ટૂથપેસ્ટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tuthpest"
+   },
+   {
+    "language": "EN",
+    "value": "kolget"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/131/485/7583/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/485/7583/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901314857583"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901314857583",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "120G",
+    "names": {
+     "EN": "120 g",
+     "HI": "120 ग्राम",
+     "GU": "120 ગ્રામ"
+    },
+    "skuSuffix": "120G",
+    "barcode": "8901314857583",
+    "attributes": {
+     "size": "120 g",
+     "netQuantity": 120.0,
+     "netUnit": "g"
+    },
+    "weight": 120.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/131/485/7583/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/485/7583/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901314857583"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901314857583",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_colgate_total_charcoal_deep_clean_toothpaste",
+  "categoryCode": "grocery_personal_oral",
+  "brandCode": "colgate",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Colgate Total Charcoal Deep Clean Toothpaste",
+   "HI": "कोलगेट टोटल चारकोल टूथपेस्ट",
+   "GU": "કોલગેટ ટોટલ ચારકોલ ટૂથપેસ્ટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tuthpest"
+   },
+   {
+    "language": "EN",
+    "value": "kolget"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/131/430/7613/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/430/7613/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901314307613"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901314307613",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "120G",
+    "names": {
+     "EN": "120 g",
+     "HI": "120 ग्राम",
+     "GU": "120 ગ્રામ"
+    },
+    "skuSuffix": "120G",
+    "barcode": "8901314307613",
+    "attributes": {
+     "size": "120 g",
+     "netQuantity": 120.0,
+     "netUnit": "g"
+    },
+    "weight": 120.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/131/430/7613/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/430/7613/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901314307613"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901314307613",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_colgate_toothpowder",
   "categoryCode": "grocery_personal_oral",
   "brandCode": "colgate",
@@ -817,6 +1045,74 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901314013798",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901314013392",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/131/401/3392/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/401/3392/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901314013392"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901314013392",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8901314013194",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/131/401/3194/front_en.6.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/401/3194/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901314013194"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901314013194",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -1190,6 +1486,40 @@
   },
   "variants": [
    {
+    "code": "80G",
+    "names": {
+     "EN": "80 g",
+     "HI": "80 ग्राम",
+     "GU": "80 ગ્રામ"
+    },
+    "skuSuffix": "80G",
+    "barcode": "8906073148033",
+    "attributes": {
+     "size": "80 g",
+     "netQuantity": 80.0,
+     "netUnit": "g"
+    },
+    "weight": 80.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/607/314/8033/front_en.5.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/607/314/8033/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8906073148033"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8906073148033",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "150G",
     "names": {
      "EN": "150 g",
@@ -1206,7 +1536,7 @@
     "weight": 150.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 10,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -2477,6 +2807,34 @@
   },
   "variants": [
    {
+    "code": "20G",
+    "names": {
+     "EN": "20 g",
+     "HI": "20 ग्राम",
+     "GU": "20 ગ્રામ"
+    },
+    "skuSuffix": "20G",
+    "barcode": "8901288202020",
+    "attributes": {
+     "size": "20 g",
+     "netQuantity": 20.0,
+     "netUnit": "g"
+    },
+    "weight": 20.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901288202020",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "50G",
     "names": {
      "EN": "50 g",
@@ -2493,7 +2851,7 @@
     "weight": 50.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 10,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -2887,6 +3245,40 @@
   },
   "variants": [
    {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": "4987176130051",
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/498/717/613/0051/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/613/0051/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/4987176130051"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/4987176130051",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "4PCS",
     "names": {
      "EN": "4 pcs",
@@ -2903,7 +3295,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 10,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -3711,6 +4103,34 @@
     }
    },
    {
+    "code": "240ML",
+    "names": {
+     "EN": "240 ml",
+     "HI": "240 मिली",
+     "GU": "240 મિલી"
+    },
+    "skuSuffix": "240ML",
+    "barcode": "8901030813252",
+    "attributes": {
+     "size": "240 ml",
+     "netQuantity": 240.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901030813252",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "750ML",
     "names": {
      "EN": "750 ml",
@@ -3727,7 +4147,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 20,
+    "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -3761,7 +4181,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 30,
+    "sortOrder": 40,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -5388,6 +5808,99 @@
   ]
  },
  {
+  "code": "grocery_margo_neem_soap",
+  "categoryCode": "grocery_personal_soap",
+  "brandCode": "margo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Margo Neem Soap",
+   "HI": "मार्गो नीम साबुन",
+   "GU": "માર્ગો લીમડા સાબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sabun"
+   },
+   {
+    "language": "EN",
+    "value": "sabu"
+   },
+   {
+    "language": "EN",
+    "value": "limdo"
+   },
+   {
+    "language": "EN",
+    "value": "saboon"
+   },
+   {
+    "language": "HI",
+    "value": "साबुन"
+   },
+   {
+    "language": "GU",
+    "value": "સાબુ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/210/223/1042/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/210/223/1042/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8902102231042"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8902102231042",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "8X125G",
+    "names": {
+     "EN": "8 x 125 g",
+     "HI": "8 x 125 ग्राम",
+     "GU": "8 x 125 ગ્રામ"
+    },
+    "skuSuffix": "8X125G",
+    "barcode": "8902102231042",
+    "attributes": {
+     "size": "8 x 125 g",
+     "netQuantity": 1000.0,
+     "netUnit": "g",
+     "packCount": 8
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/210/223/1042/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/210/223/1042/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8902102231042"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8902102231042",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_mysore_sandal_soap",
   "categoryCode": "grocery_personal_soap",
   "brandCode": "mysore_sandal",
@@ -5762,6 +6275,95 @@
   ]
  },
  {
+  "code": "grocery_fiama_gel_bar_lemongrass_jojoba",
+  "categoryCode": "grocery_personal_soap",
+  "brandCode": "fiama",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fiama Gel Bar Lemongrass & Jojoba",
+   "HI": "फियामा जेल बार",
+   "GU": "ફિયામા જેલ બાર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sabun"
+   },
+   {
+    "language": "EN",
+    "value": "sabu"
+   },
+   {
+    "language": "EN",
+    "value": "saboon"
+   },
+   {
+    "language": "HI",
+    "value": "साबुन"
+   },
+   {
+    "language": "GU",
+    "value": "સાબુ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/511/000/1232/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/511/000/1232/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8905110001232"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8905110001232",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "125G",
+    "names": {
+     "EN": "125 g",
+     "HI": "125 ग्राम",
+     "GU": "125 ગ્રામ"
+    },
+    "skuSuffix": "125G",
+    "barcode": null,
+    "attributes": {
+     "size": "125 g",
+     "netQuantity": 125.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 125.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/511/000/1232/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/511/000/1232/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8905110001232"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8905110001232",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_gokul_santol_sandal_soap",
   "categoryCode": "grocery_personal_soap",
   "brandCode": "gokul_santol",
@@ -5961,6 +6563,223 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8906014523004",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_chandrika_ayurvedic_soap",
+  "categoryCode": "grocery_personal_soap",
+  "brandCode": "chandrika",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Chandrika Ayurvedic Soap",
+   "HI": "चंद्रिका आयुर्वेदिक साबुन",
+   "GU": "ચંદ્રિકા આયુર્વેદિક સાબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sabun"
+   },
+   {
+    "language": "EN",
+    "value": "sabu"
+   },
+   {
+    "language": "EN",
+    "value": "saboon"
+   },
+   {
+    "language": "HI",
+    "value": "साबुन"
+   },
+   {
+    "language": "GU",
+    "value": "સાબુ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/137/000/0015/front_en.10.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/137/000/0015/front_en.10.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901370000015"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901370000015",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "75G",
+    "names": {
+     "EN": "75 g",
+     "HI": "75 ग्राम",
+     "GU": "75 ગ્રામ"
+    },
+    "skuSuffix": "75G",
+    "barcode": null,
+    "attributes": {
+     "size": "75 g",
+     "netQuantity": 75.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 75.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/137/000/0015/front_en.10.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/137/000/0015/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901370000015"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901370000015",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_himalaya_neem_turmeric_soap",
+  "categoryCode": "grocery_personal_soap",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Neem & Turmeric Soap",
+   "HI": "हिमालया नीम हल्दी साबुन",
+   "GU": "હિમાલયા લીમડો હળદર સાબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sabun"
+   },
+   {
+    "language": "EN",
+    "value": "sabu"
+   },
+   {
+    "language": "EN",
+    "value": "saboon"
+   },
+   {
+    "language": "HI",
+    "value": "साबुन"
+   },
+   {
+    "language": "GU",
+    "value": "સાબુ"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/883/4081/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/883/4081/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138834081"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138834081",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "75G",
+    "names": {
+     "EN": "75 g",
+     "HI": "75 ग्राम",
+     "GU": "75 ગ્રામ"
+    },
+    "skuSuffix": "75G",
+    "barcode": null,
+    "attributes": {
+     "size": "75 g",
+     "netQuantity": 75.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 75.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/871/1962/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/871/1962/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138711962"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138711962",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "4X125G",
+    "names": {
+     "EN": "4 x 125 g",
+     "HI": "4 x 125 ग्राम",
+     "GU": "4 x 125 ગ્રામ"
+    },
+    "skuSuffix": "4X125G",
+    "barcode": "8901138834081",
+    "attributes": {
+     "size": "4 x 125 g",
+     "netQuantity": 500.0,
+     "netUnit": "g",
+     "packCount": 4
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/883/4081/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/883/4081/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138834081"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138834081",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -7106,6 +7925,78 @@
   ]
  },
  {
+  "code": "grocery_patanjali_herbal_handwash",
+  "categoryCode": "grocery_personal_handwash",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Herbal Handwash",
+   "HI": "पतंजलि हर्बल हैंडवॉश",
+   "GU": "પતંજલિ હર્બલ હેન્ડવોશ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "hand wash"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/442/270/8037/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/442/270/8037/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8904422708037"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8904422708037",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250ML",
+    "names": {
+     "EN": "250 ml",
+     "HI": "250 मिली",
+     "GU": "250 મિલી"
+    },
+    "skuSuffix": "250ML",
+    "barcode": "8904422708037",
+    "attributes": {
+     "size": "250 ml",
+     "netQuantity": 250.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/442/270/8037/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/442/270/8037/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8904422708037"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8904422708037",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_nivea_waterlily_oil_shower_gel",
   "categoryCode": "grocery_personal_soap",
   "brandCode": "nivea",
@@ -7191,6 +8082,98 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8904256000659",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nivea_fresh_pure_shower_gel",
+  "categoryCode": "grocery_personal_soap",
+  "brandCode": "nivea",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nivea Fresh Pure Shower Gel",
+   "HI": "निविया फ्रेश प्योर शॉवर जेल",
+   "GU": "નિવિયા ફ્રેશ પ્યોર શાવર જેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "body wash"
+   },
+   {
+    "language": "EN",
+    "value": "sabun"
+   },
+   {
+    "language": "EN",
+    "value": "sabu"
+   },
+   {
+    "language": "EN",
+    "value": "saboon"
+   },
+   {
+    "language": "HI",
+    "value": "साबुन"
+   },
+   {
+    "language": "GU",
+    "value": "સાબુ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/425/600/7917/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/425/600/7917/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8904256007917"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8904256007917",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "125ML",
+    "names": {
+     "EN": "125 ml",
+     "HI": "125 मिली",
+     "GU": "125 મિલી"
+    },
+    "skuSuffix": "125ML",
+    "barcode": "8904256007917",
+    "attributes": {
+     "size": "125 ml",
+     "netQuantity": 125.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/425/600/7917/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/425/600/7917/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8904256007917"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8904256007917",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -7500,6 +8483,338 @@
   ]
  },
  {
+  "code": "grocery_sunsilk_black_shine_shampoo",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "sunsilk",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sunsilk Black Shine Shampoo",
+   "HI": "सनसिल्क ब्लैक शाइन शैंपू",
+   "GU": "સનસિલ્ક બ્લેક શાઇન શેમ્પૂ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "EN",
+    "value": "champu"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/910/602/3772/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/602/3772/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8909106023772"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8909106023772",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": null,
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/602/3772/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/602/3772/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106023772"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106023772",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_sunsilk_hairfall_solution_shampoo",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "sunsilk",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sunsilk Hairfall Solution Shampoo",
+   "HI": "सनसिल्क हेयरफॉल सॉल्यूशन शैंपू",
+   "GU": "સનસિલ્ક હેરફોલ સોલ્યુશન શેમ્પૂ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "EN",
+    "value": "champu"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/896/101/427/0006/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/896/101/427/0006/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8961014270006"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8961014270006",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": null,
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/896/101/427/0006/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/896/101/427/0006/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8961014270006"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8961014270006",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_sunsilk_thick_long_conditioner",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "sunsilk",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sunsilk Thick & Long Conditioner",
+   "HI": "सनसिल्क थिक एंड लॉन्ग कंडीशनर",
+   "GU": "સનસિલ્ક થિક એન્ડ લોંગ કન્ડિશનર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/910/603/4037/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/4037/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8909106034037"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8909106034037",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": null,
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/603/4037/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/4037/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106034037"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106034037",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_sunsilk_black_shine_conditioner",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "sunsilk",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sunsilk Black Shine Conditioner",
+   "HI": "सनसिल्क ब्लैक शाइन कंडीशनर",
+   "GU": "સનસિલ્ક બ્લેક શાઇન કન્ડિશનર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/910/603/4051/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/4051/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8909106034051"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8909106034051",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": null,
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/603/4051/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/4051/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106034051"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106034051",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_sunsilk_jojoba_onion_shampoo",
   "categoryCode": "grocery_personal_shampoo",
   "brandCode": "sunsilk",
@@ -7736,6 +9051,40 @@
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8909106035836",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/603/5836/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/5836/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106035836"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106035836",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
    }
   ]
  },
@@ -7774,19 +9123,54 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/103/094/5373/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/094/5373/front_en.3.400.jpg",
+   "url": "https://images.openbeautyfacts.org/images/products/890/607/314/7319/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/607/314/7319/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901030945373"
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8906073147319"
   },
   "source": {
-   "name": "Open Food Facts",
-   "url": "https://world.openfoodfacts.org/product/8901030945373",
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8906073147319",
    "licence": "ODbL 1.0",
    "fetchedAt": "2026-12-23"
   },
   "variants": [
+   {
+    "code": "340ML",
+    "names": {
+     "EN": "340 ml",
+     "HI": "340 मिली",
+     "GU": "340 મિલી"
+    },
+    "skuSuffix": "340ML",
+    "barcode": null,
+    "attributes": {
+     "size": "340 ml",
+     "netQuantity": 340.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/607/314/7319/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/607/314/7319/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8906073147319"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8906073147319",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
    {
     "code": "650ML",
     "names": {
@@ -7803,8 +9187,8 @@
     },
     "weight": null,
     "unitCode": "pack",
-    "isDefault": true,
-    "sortOrder": 10,
+    "isDefault": false,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -7817,6 +9201,40 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901030945373",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8909106035812",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/603/5812/front_en.5.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/5812/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106035812"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106035812",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -7938,6 +9356,489 @@
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8909106035829",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/603/5829/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/5829/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106035829"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106035829",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dove_dryness_care_shampoo",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "dove",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dove Dryness Care Shampoo",
+   "HI": "डव ड्राइनेस केयर शैंपू",
+   "GU": "ડવ ડ્રાયનેસ કેર શેમ્પૂ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "EN",
+    "value": "champu"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/910/603/5706/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/5706/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8909106035706"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8909106035706",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "340ML",
+    "names": {
+     "EN": "340 ml",
+     "HI": "340 मिली",
+     "GU": "340 મિલી"
+    },
+    "skuSuffix": "340ML",
+    "barcode": "8909106035706",
+    "attributes": {
+     "size": "340 ml",
+     "netQuantity": 340.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/603/5706/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/5706/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106035706"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106035706",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dove_anti_dandruff_shampoo",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "dove",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dove Anti-Dandruff Shampoo",
+   "HI": "डव एंटी डैंड्रफ शैंपू",
+   "GU": "ડવ એન્ટી ડેન્ડ્રફ શેમ્પૂ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "EN",
+    "value": "champu"
+   },
+   {
+    "language": "EN",
+    "value": "khoda"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/910/603/5782/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/5782/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8909106035782"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8909106035782",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": "8909106035782",
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/603/5782/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/5782/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106035782"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106035782",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "650ML",
+    "names": {
+     "EN": "650 ml",
+     "HI": "650 मिली",
+     "GU": "650 મિલી"
+    },
+    "skuSuffix": "650ML",
+    "barcode": "8909106035874",
+    "attributes": {
+     "size": "650 ml",
+     "netQuantity": 650.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/603/5874/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/603/5874/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106035874"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106035874",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dove_hair_fall_rescue_conditioner",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "dove",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dove Hair Fall Rescue Conditioner",
+   "HI": "डव हेयर फॉल रेस्क्यू कंडीशनर",
+   "GU": "ડવ હેર ફોલ રેસ્ક્યુ કન્ડિશનર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/910/601/9737/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/601/9737/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8909106019737"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8909106019737",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": null,
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/601/9737/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/601/9737/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106019737"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106019737",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dove_intense_repair_conditioner",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "dove",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dove Intense Repair Conditioner",
+   "HI": "डव इंटेंस रिपेयर कंडीशनर",
+   "GU": "ડવ ઇન્ટેન્સ રિપેર કન્ડિશનર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/910/601/9690/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/601/9690/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8909106019690"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8909106019690",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": null,
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/601/9690/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/601/9690/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106019690"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106019690",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dove_daily_shine_conditioner",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "dove",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dove Daily Shine Conditioner",
+   "HI": "डव डेली शाइन कंडीशनर",
+   "GU": "ડવ ડેલી શાઇન કન્ડિશનર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/910/601/9720/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/601/9720/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8909106019720"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8909106019720",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": null,
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/601/9720/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/601/9720/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106019720"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106019720",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
    }
   ]
  },
@@ -7988,15 +9889,15 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openbeautyfacts.org/images/products/490/243/034/5675/front_en.3.400.jpg",
-   "originalUrl": "https://images.openbeautyfacts.org/images/products/490/243/034/5675/front_en.3.400.jpg",
+   "url": "https://images.openbeautyfacts.org/images/products/498/717/607/2856/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/607/2856/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Beauty Facts contributors",
-   "sourcePage": "https://world.openbeautyfacts.org/product/4902430345675"
+   "sourcePage": "https://world.openbeautyfacts.org/product/4987176072856"
   },
   "source": {
    "name": "Open Beauty Facts",
-   "url": "https://world.openbeautyfacts.org/product/4902430345675",
+   "url": "https://world.openbeautyfacts.org/product/4987176072856",
    "licence": "ODbL 1.0",
    "fetchedAt": "2026-12-23"
   },
@@ -8017,7 +9918,7 @@
     },
     "weight": null,
     "unitCode": "pack",
-    "isDefault": true,
+    "isDefault": false,
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
@@ -8031,6 +9932,69 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/4902430345675",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": null,
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/498/717/607/2856/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/607/2856/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/4987176072856"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/4987176072856",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "340ML",
+    "names": {
+     "EN": "340 ml",
+     "HI": "340 मिली",
+     "GU": "340 મિલી"
+    },
+    "skuSuffix": "340ML",
+    "barcode": "4987176073099",
+    "attributes": {
+     "size": "340 ml",
+     "netQuantity": 340.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/4987176073099",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -8084,19 +10048,54 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openbeautyfacts.org/images/products/498/717/607/2931/front_en.3.400.jpg",
-   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/607/2931/front_en.3.400.jpg",
+   "url": "https://images.openbeautyfacts.org/images/products/498/717/607/3105/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/607/3105/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Beauty Facts contributors",
-   "sourcePage": "https://world.openbeautyfacts.org/product/4987176072931"
+   "sourcePage": "https://world.openbeautyfacts.org/product/4987176073105"
   },
   "source": {
    "name": "Open Beauty Facts",
-   "url": "https://world.openbeautyfacts.org/product/4987176072931",
+   "url": "https://world.openbeautyfacts.org/product/4987176073105",
    "licence": "ODbL 1.0",
    "fetchedAt": "2026-12-23"
   },
   "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": null,
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/498/717/607/3105/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/607/3105/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/4987176073105"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/4987176073105",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
    {
     "code": "650ML",
     "names": {
@@ -8113,8 +10112,8 @@
     },
     "weight": null,
     "unitCode": "pack",
-    "isDefault": true,
-    "sortOrder": 10,
+    "isDefault": false,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -8127,6 +10126,192 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/4987176072931",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_head_shoulders_anti_hairfall_shampoo",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "head_shoulders",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Head & Shoulders Anti-Hairfall Shampoo",
+   "HI": "हेड एंड शोल्डर्स एंटी हेयरफॉल शैंपू",
+   "GU": "હેડ એન્ડ શોલ્ડર્સ એન્ટી હેરફોલ શેમ્પૂ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "EN",
+    "value": "champu"
+   },
+   {
+    "language": "EN",
+    "value": "khoda"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   },
+   {
+    "language": "EN",
+    "value": "head and shoulder"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/498/717/607/3112/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/607/3112/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/4987176073112"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/4987176073112",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "340ML",
+    "names": {
+     "EN": "340 ml",
+     "HI": "340 मिली",
+     "GU": "340 મિલી"
+    },
+    "skuSuffix": "340ML",
+    "barcode": null,
+    "attributes": {
+     "size": "340 ml",
+     "netQuantity": 340.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/498/717/607/3112/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/607/3112/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/4987176073112"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/4987176073112",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_head_shoulders_silky_black_shampoo",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "head_shoulders",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Head & Shoulders Silky Black Shampoo",
+   "HI": "हेड एंड शोल्डर्स सिल्की ब्लैक शैंपू",
+   "GU": "હેડ એન્ડ શોલ્ડર્સ સિલ્કી બ્લેક શેમ્પૂ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "EN",
+    "value": "champu"
+   },
+   {
+    "language": "EN",
+    "value": "khoda"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   },
+   {
+    "language": "EN",
+    "value": "head and shoulder"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/498/717/607/4188/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/607/4188/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/4987176074188"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/4987176074188",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": null,
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/498/717/607/4188/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/607/4188/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/4987176074188"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/4987176074188",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -9088,6 +11273,74 @@
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
+   },
+   {
+    "code": "650ML",
+    "names": {
+     "EN": "650 ml",
+     "HI": "650 मिली",
+     "GU": "650 મિલી"
+    },
+    "skuSuffix": "650ML",
+    "barcode": "8901138002435",
+    "attributes": {
+     "size": "650 ml",
+     "netQuantity": 650.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/800/2435/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/800/2435/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138002435"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138002435",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901138002442",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/800/2442/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/800/2442/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138002442"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138002442",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
    }
   ]
  },
@@ -9126,15 +11379,15 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openbeautyfacts.org/images/products/890/410/001/8816/front_en.14.400.jpg",
-   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/410/001/8816/front_en.14.400.jpg",
+   "url": "https://images.openbeautyfacts.org/images/products/890/442/270/8365/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/442/270/8365/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Beauty Facts contributors",
-   "sourcePage": "https://world.openbeautyfacts.org/product/8904100018816"
+   "sourcePage": "https://world.openbeautyfacts.org/product/8904422708365"
   },
   "source": {
    "name": "Open Beauty Facts",
-   "url": "https://world.openbeautyfacts.org/product/8904100018816",
+   "url": "https://world.openbeautyfacts.org/product/8904422708365",
    "licence": "ODbL 1.0",
    "fetchedAt": "2026-12-23"
   },
@@ -9155,7 +11408,7 @@
     },
     "weight": null,
     "unitCode": "pack",
-    "isDefault": true,
+    "isDefault": false,
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
@@ -9169,6 +11422,129 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8904100018816",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": null,
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/442/270/8365/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/442/270/8365/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8904422708365"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8904422708365",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_patanjali_kesh_kanti_reetha_hair_cleanser",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Kesh Kanti Reetha Hair Cleanser",
+   "HI": "पतंजलि केश कांति रीठा शैंपू",
+   "GU": "પતંજલિ કેશ કાંતિ અરીઠા શેમ્પૂ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "EN",
+    "value": "aritha"
+   },
+   {
+    "language": "EN",
+    "value": "reetha"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/442/271/4441/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/442/271/4441/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8904422714441"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8904422714441",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180ML",
+    "names": {
+     "EN": "180 ml",
+     "HI": "180 मिली",
+     "GU": "180 મિલી"
+    },
+    "skuSuffix": "180ML",
+    "barcode": "8904422714441",
+    "attributes": {
+     "size": "180 ml",
+     "netQuantity": 180.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/442/271/4441/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/442/271/4441/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8904422714441"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8904422714441",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -9345,6 +11721,91 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901248240284",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_park_avenue_beer_shampoo",
+  "categoryCode": "grocery_personal_shampoo",
+  "brandCode": "park_avenue",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Park Avenue Beer Shampoo",
+   "HI": "पार्क एवेन्यू बीयर शैंपू",
+   "GU": "પાર્ક એવન્યુ બીયર શેમ્પૂ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shampu"
+   },
+   {
+    "language": "EN",
+    "value": "champu"
+   },
+   {
+    "language": "HI",
+    "value": "शैम्पू"
+   },
+   {
+    "language": "GU",
+    "value": "શેમ્પૂ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/127/701/3125/front_en.4.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/127/701/3125/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901277013125"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901277013125",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "350ML",
+    "names": {
+     "EN": "350 ml",
+     "HI": "350 मिली",
+     "GU": "350 મિલી"
+    },
+    "skuSuffix": "350ML",
+    "barcode": null,
+    "attributes": {
+     "size": "350 ml",
+     "netQuantity": 350.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/127/701/3125/front_en.4.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/127/701/3125/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901277013125"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901277013125",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -10665,6 +13126,103 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901088210577",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nihar_shanti_badam_amla_hair_oil",
+  "categoryCode": "grocery_personal_hairoil",
+  "brandCode": "nihar",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nihar Shanti Badam Amla Hair Oil",
+   "HI": "निहार शांति बादाम आंवला तेल",
+   "GU": "નિહાર શાંતિ બદામ આમળા તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "badam tel"
+   },
+   {
+    "language": "EN",
+    "value": "amla tel"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "EN",
+    "value": "hair oil"
+   },
+   {
+    "language": "EN",
+    "value": "baal ka tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/108/870/5622/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/108/870/5622/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901088705622"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901088705622",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "300ML",
+    "names": {
+     "EN": "300 ml",
+     "HI": "300 मिली",
+     "GU": "300 મિલી"
+    },
+    "skuSuffix": "300ML",
+    "barcode": null,
+    "attributes": {
+     "size": "300 ml",
+     "netQuantity": 300.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/108/870/5622/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/108/870/5622/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901088705622"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901088705622",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -12297,6 +14855,94 @@
   ]
  },
  {
+  "code": "grocery_streax_hair_serum",
+  "categoryCode": "grocery_personal_hairoil",
+  "brandCode": "streax",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Streax Hair Serum",
+   "HI": "स्ट्रीक्स हेयर सीरम",
+   "GU": "સ્ટ્રીક્સ હેર સીરમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "EN",
+    "value": "hair oil"
+   },
+   {
+    "language": "EN",
+    "value": "baal ka tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/124/757/5882/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/124/757/5882/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901247575882"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901247575882",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901247575882",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/124/757/5882/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/124/757/5882/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901247575882"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901247575882",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_livon_hair_serum",
   "categoryCode": "grocery_personal_hairoil",
   "brandCode": "livon",
@@ -12534,6 +15180,227 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901023018602",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_banjaras_natural_henna_with_herbs",
+  "categoryCode": "grocery_personal_haircolour",
+  "brandCode": "banjaras",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Banjara's Natural Henna with Herbs",
+   "HI": "बंजाराज़ मेहंदी",
+   "GU": "બંજારાઝ મહેંદી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mehendi"
+   },
+   {
+    "language": "EN",
+    "value": "mehndi"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/605/059/3528/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/605/059/3528/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8906050593528"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8906050593528",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/605/059/3528/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/605/059/3528/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8906050593528"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8906050593528",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_garnier_color_naturals_natural_black",
+  "categoryCode": "grocery_personal_haircolour",
+  "brandCode": "garnier",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Garnier Color Naturals Natural Black",
+   "HI": "गार्नियर कलर नैचुरल्स ब्लैक",
+   "GU": "ગાર્નિયર કલર નેચરલ્સ બ્લેક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "hair dye"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/152/620/4731/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/152/620/4731/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901526204731"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901526204731",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": "8901526204731",
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/152/620/4731/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/152/620/4731/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901526204731"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901526204731",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_streax_cream_hair_colour_dark_brown",
+  "categoryCode": "grocery_personal_haircolour",
+  "brandCode": "streax",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Streax Cream Hair Colour Dark Brown",
+   "HI": "स्ट्रीक्स क्रीम हेयर कलर डार्क ब्राउन",
+   "GU": "સ્ટ્રીક્સ ક્રીમ હેર કલર ડાર્ક બ્રાઉન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "hair dye"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/124/757/1921/front_en.5.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/124/757/1921/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901247571921"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901247571921",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": "8901247571921",
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/124/757/1921/front_en.5.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/124/757/1921/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901247571921"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901247571921",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -14279,6 +17146,70 @@
   ]
  },
  {
+  "code": "grocery_himalaya_neem_face_scrub",
+  "categoryCode": "grocery_personal_face",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Neem Face Scrub",
+   "HI": "हिमालया नीम फेस स्क्रब",
+   "GU": "હિમાલયા લીમડા ફેસ સ્ક્રબ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "scrub"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138821913",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": "8901138821913",
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138821913",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_himalaya_lip_balm",
   "categoryCode": "grocery_personal_face",
   "brandCode": "himalaya",
@@ -15273,6 +18204,87 @@
   ]
  },
  {
+  "code": "grocery_vicco_turmeric_skin_cream",
+  "categoryCode": "grocery_personal_face",
+  "brandCode": "vicco",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Vicco Turmeric Skin Cream",
+   "HI": "विको हल्दी क्रीम",
+   "GU": "વિકો હળદર ક્રીમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "haldi cream"
+   },
+   {
+    "language": "EN",
+    "value": "vanishing cream"
+   },
+   {
+    "language": "EN",
+    "value": "viko"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/128/803/0159/front_en.4.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/128/803/0159/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901288030159"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901288030159",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "30G",
+    "names": {
+     "EN": "30 g",
+     "HI": "30 ग्राम",
+     "GU": "30 ગ્રામ"
+    },
+    "skuSuffix": "30G",
+    "barcode": null,
+    "attributes": {
+     "size": "30 g",
+     "netQuantity": 30.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 30.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/128/803/0159/front_en.4.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/128/803/0159/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901288030159"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901288030159",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_everyuth_walnut_scrub_sachet",
   "categoryCode": "grocery_personal_face",
   "brandCode": "everyuth",
@@ -15338,6 +18350,74 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901120141043",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_everyuth_golden_glow_peel_off_mask",
+  "categoryCode": "grocery_personal_face",
+  "brandCode": "everyuth",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Everyuth Golden Glow Peel-Off Mask",
+   "HI": "एवरयूथ पील ऑफ मास्क",
+   "GU": "એવરયુથ પીલ ઓફ માસ્ક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/154/814/7184/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/154/814/7184/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901548147184"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901548147184",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": null,
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/154/814/7184/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/154/814/7184/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901548147184"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901548147184",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -16770,6 +19850,82 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901030890772",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_vaseline_lip_therapy_rosy_lips",
+  "categoryCode": "grocery_personal_skin",
+  "brandCode": "vaseline",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Vaseline Lip Therapy Rosy Lips",
+   "HI": "वैसलीन लिप थेरेपी",
+   "GU": "વેસેલિન લિપ થેરાપી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lip balm"
+   },
+   {
+    "language": "EN",
+    "value": "veslin"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/103/085/5672/front_en.9.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/103/085/5672/front_en.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901030855672"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901030855672",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "17G",
+    "names": {
+     "EN": "17 g",
+     "HI": "17 ग्राम",
+     "GU": "17 ગ્રામ"
+    },
+    "skuSuffix": "17G",
+    "barcode": "8901030855672",
+    "attributes": {
+     "size": "17 g",
+     "netQuantity": 17.0,
+     "netUnit": "g"
+    },
+    "weight": 17.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/103/085/5672/front_en.9.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/103/085/5672/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901030855672"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901030855672",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -18800,6 +21956,95 @@
   ]
  },
  {
+  "code": "grocery_engage_pocket_perfume",
+  "categoryCode": "grocery_personal_deo",
+  "brandCode": "engage",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Engage Pocket Perfume",
+   "HI": "एंगेज पॉकेट परफ्यूम",
+   "GU": "એન્ગેજ પોકેટ પરફ્યુમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "deo"
+   },
+   {
+    "language": "EN",
+    "value": "body spray"
+   },
+   {
+    "language": "EN",
+    "value": "scent"
+   },
+   {
+    "language": "HI",
+    "value": "डियो"
+   },
+   {
+    "language": "GU",
+    "value": "ડિઓ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/172/595/8084/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/172/595/8084/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901725958084"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901725958084",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "18ML",
+    "names": {
+     "EN": "18 ml",
+     "HI": "18 मिली",
+     "GU": "18 મિલી"
+    },
+    "skuSuffix": "18ML",
+    "barcode": null,
+    "attributes": {
+     "size": "18 ml",
+     "netQuantity": 18.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/172/595/8084/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/172/595/8084/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901725958084"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901725958084",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_fogg_imperial_body_spray",
   "categoryCode": "grocery_personal_deo",
   "brandCode": "fogg",
@@ -18984,6 +22229,91 @@
   ]
  },
  {
+  "code": "grocery_old_spice_after_shave_lotion",
+  "categoryCode": "grocery_personal_shaving",
+  "brandCode": "old_spice",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Old Spice After Shave Lotion",
+   "HI": "ओल्ड स्पाइस आफ्टर शेव लोशन",
+   "GU": "ઓલ્ડ સ્પાઇસ આફ્ટર શેવ લોશન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "shaving"
+   },
+   {
+    "language": "EN",
+    "value": "dadhi"
+   },
+   {
+    "language": "HI",
+    "value": "शेविंग"
+   },
+   {
+    "language": "GU",
+    "value": "શેવિંગ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/498/717/617/6837/front_en.4.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/617/6837/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/4987176176837"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/4987176176837",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50ML",
+    "names": {
+     "EN": "50 ml",
+     "HI": "50 मिली",
+     "GU": "50 મિલી"
+    },
+    "skuSuffix": "50ML",
+    "barcode": null,
+    "attributes": {
+     "size": "50 ml",
+     "netQuantity": 50.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/498/717/617/6837/front_en.4.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/617/6837/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/4987176176837"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/4987176176837",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_gillette_classic_lemon_lime_shaving_foam",
   "categoryCode": "grocery_personal_shaving",
   "brandCode": "gillette",
@@ -19144,15 +22474,15 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openbeautyfacts.org/images/products/498/717/628/0558/front_en.3.400.jpg",
-   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/628/0558/front_en.3.400.jpg",
+   "url": "https://images.openbeautyfacts.org/images/products/498/717/610/2041/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/610/2041/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Beauty Facts contributors",
-   "sourcePage": "https://world.openbeautyfacts.org/product/4987176280558"
+   "sourcePage": "https://world.openbeautyfacts.org/product/4987176102041"
   },
   "source": {
    "name": "Open Beauty Facts",
-   "url": "https://world.openbeautyfacts.org/product/4987176280558",
+   "url": "https://world.openbeautyfacts.org/product/4987176102041",
    "licence": "ODbL 1.0",
    "fetchedAt": "2026-12-23"
   },
@@ -19165,7 +22495,7 @@
      "GU": "1 પીસ"
     },
     "skuSuffix": "1PCS",
-    "barcode": "4987176280558",
+    "barcode": "4987176102041",
     "attributes": {
      "size": "1 pc",
      "netQuantity": 1.0,
@@ -19178,15 +22508,15 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/498/717/628/0558/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/628/0558/front_en.3.400.jpg",
+     "url": "https://images.openbeautyfacts.org/images/products/498/717/610/2041/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/610/2041/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
      "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/4987176280558"
+     "sourcePage": "https://world.openbeautyfacts.org/product/4987176102041"
     },
     "source": {
      "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/4987176280558",
+     "url": "https://world.openbeautyfacts.org/product/4987176102041",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }

@@ -17,7 +17,6 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { PrismaLibSql } from "@prisma/adapter-libsql";
 import { LanguageCode, Prisma, PrismaClient, ProductType, TrackMethod } from "@prisma/client";
@@ -99,7 +98,7 @@ const option = (name: string) => {
 };
 
 const KNOWN_FLAGS = new Set(["--apply", "--dir", "--industry", "--deactivate-missing", "--allow-remote", "--allow-source-photos"]);
-const here = path.dirname(fileURLToPath(import.meta.url));
+const here = __dirname;
 const dataDir = path.resolve(option("dir") ?? path.join(here, "master-data"));
 const apply = flag("apply");
 

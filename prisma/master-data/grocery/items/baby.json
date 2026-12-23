@@ -240,6 +240,40 @@
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
+   },
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8901012100578",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/210/0578/front_en.6.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/210/0578/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012100578"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012100578",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
    }
   ]
  },
@@ -580,6 +614,94 @@
   ]
  },
  {
+  "code": "grocery_johnsons_baby_lotion",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Lotion",
+   "HI": "जॉनसन बेबी लोशन",
+   "GU": "જોહ્ન્સન બેબી લોશન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby lotion"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6852/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6852/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012116852"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012116852",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901012116852",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6852/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6852/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116852"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116852",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_johnsons_baby_milk_rice_cream",
   "categoryCode": "grocery_baby_care",
   "brandCode": "johnsons_baby",
@@ -749,6 +871,95 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901012116678",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_top_to_toe_bath",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Top-to-Toe Bath",
+   "HI": "जॉनसन बेबी टॉप टू टो बाथ",
+   "GU": "જોહ્ન્સન બેબી ટોપ ટુ ટો બાથ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby wash"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6890/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6890/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012116890"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012116890",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": null,
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6890/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6890/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116890"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116890",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -1624,6 +1835,94 @@
   ]
  },
  {
+  "code": "grocery_himalaya_gentle_baby_wipes",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Gentle Baby Wipes",
+   "HI": "हिमालया बेबी वाइप्स",
+   "GU": "હિમાલયા બેબી વાઇપ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "wipes"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/851/3184/front_en.16.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/3184/front_en.16.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138513184"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138513184",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "72PCS",
+    "names": {
+     "EN": "72 pcs",
+     "HI": "72 पीस",
+     "GU": "72 પીસ"
+    },
+    "skuSuffix": "72PCS",
+    "barcode": "8901138513184",
+    "attributes": {
+     "size": "72 pcs",
+     "netQuantity": 72.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/851/3184/front_en.16.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/3184/front_en.16.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138513184"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138513184",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_himalaya_diaper_rash_cream",
   "categoryCode": "grocery_baby_care",
   "brandCode": "himalaya",
@@ -1796,6 +2095,128 @@
   ]
  },
  {
+  "code": "grocery_pampers_premium_care_pants_xl",
+  "categoryCode": "grocery_baby_diapers",
+  "brandCode": "pampers",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pampers Premium Care Pants XL",
+   "HI": "पैम्पर्स प्रीमियम केयर डायपर XL",
+   "GU": "પેમ્પર્સ પ્રીમિયમ કેર ડાયપર XL"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "diaper"
+   },
+   {
+    "language": "EN",
+    "value": "nappy"
+   },
+   {
+    "language": "EN",
+    "value": "pampers"
+   },
+   {
+    "language": "HI",
+    "value": "डायपर"
+   },
+   {
+    "language": "GU",
+    "value": "ડાયપર"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/498/717/630/3721/front_en.4.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/630/3721/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/4987176303721"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/4987176303721",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "14PCS",
+    "names": {
+     "EN": "14 pcs",
+     "HI": "14 पीस",
+     "GU": "14 પીસ"
+    },
+    "skuSuffix": "14PCS",
+    "barcode": "4987176303721",
+    "attributes": {
+     "size": "14 pcs",
+     "netQuantity": 14.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/498/717/630/3721/front_en.4.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/630/3721/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/4987176303721"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/4987176303721",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "26PCS",
+    "names": {
+     "EN": "26 pcs",
+     "HI": "26 पीस",
+     "GU": "26 પીસ"
+    },
+    "skuSuffix": "26PCS",
+    "barcode": "4987176056337",
+    "attributes": {
+     "size": "26 pcs",
+     "netQuantity": 26.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/498/717/605/6337/front_en.12.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/605/6337/front_en.12.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/4987176056337"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/4987176056337",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "grocery_pampers_baby_diaper_pants_xl",
   "categoryCode": "grocery_baby_diapers",
   "brandCode": "pampers",
@@ -1877,6 +2298,98 @@
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/4987176164155",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_mamypoko_extra_absorb_pants_m",
+  "categoryCode": "grocery_baby_diapers",
+  "brandCode": "mamypoko",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "MamyPoko Extra Absorb Pants M",
+   "HI": "मैमीपोको एक्स्ट्रा एब्ज़ॉर्ब डायपर M",
+   "GU": "મેમીપોકો એક્સ્ટ્રા એબ્ઝોર્બ ડાયપર M"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "diaper"
+   },
+   {
+    "language": "EN",
+    "value": "nappy"
+   },
+   {
+    "language": "EN",
+    "value": "pampers"
+   },
+   {
+    "language": "HI",
+    "value": "डायपर"
+   },
+   {
+    "language": "GU",
+    "value": "ડાયપર"
+   },
+   {
+    "language": "EN",
+    "value": "mamy poko"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/362/200/2792/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/362/200/2792/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8903622002792"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8903622002792",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "44PCS",
+    "names": {
+     "EN": "44 pcs",
+     "HI": "44 पीस",
+     "GU": "44 પીસ"
+    },
+    "skuSuffix": "44PCS",
+    "barcode": "8903622002792",
+    "attributes": {
+     "size": "44 pcs",
+     "netQuantity": 44.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/362/200/2792/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/362/200/2792/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8903622002792"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8903622002792",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }

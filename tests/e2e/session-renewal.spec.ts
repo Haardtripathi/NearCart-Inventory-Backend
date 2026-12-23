@@ -32,7 +32,7 @@ describe("staying signed in", () => {
   afterAll(clearPasswordChange);
 
   it("gives a working new login during normal use, readable by the website", async () => {
-    expect((await me((await agedToken(0)).token)).headers[HEADER]).toBeUndefined();
+    expect((await me((await agedToken(0)).token)).headers[HEADER]).toBeFalsy();
 
     const response = await me((await agedToken(6)).token);
     expect(response.status).toBe(200);
@@ -42,18 +42,31 @@ describe("staying signed in", () => {
     expect((jwt.decode(renewed) as jwt.JwtPayload).exp! - Date.now() / 1000).toBeGreaterThan(6.9 * DAY);
     const again = await me(renewed);
     expect(again.status).toBe(200);
-    expect(again.headers[HEADER]).toBeUndefined();
+    expect(again.headers[HEADER]).toBeFalsy();
   });
 
   it("gives nothing for an expired login or a sign-out", async () => {
     const expired = await me((await agedToken(8)).token);
     expect(expired.status).toBe(401);
-    expect(expired.headers[HEADER]).toBeUndefined();
+    expect(expired.headers[HEADER]).toBeFalsy();
 
     const { token } = await agedToken(3);
     const signOut = await request(app).post("/api/auth/logout").set("Authorization", `Bearer ${token}`);
     expect(signOut.status).toBe(204);
-    expect(signOut.headers[HEADER]).toBeUndefined();
+    expect(signOut.headers[HEADER]).toBeFalsy();
+  });
+
+  // Phones and browsers keep a cached answer's old headers when the server says "304 not modified".
+  // A renewed login cached by one account was then handed to the next account on the same phone.
+  it("never leaves a renewed login in the device's cache for the next account", async () => {
+    const first = await me((await agedToken(6)).token);
+    expect(first.headers[HEADER]).toBeTruthy();
+    expect(first.headers["cache-control"]).toBe("no-store");
+
+    // The next account's unchanged answer names the header, so it replaces a cached one.
+    const next = await me((await agedToken(0)).token).set("If-None-Match", first.headers.etag!);
+    expect(next.status).toBe(304);
+    expect(next.headers[HEADER]).toBe("");
   });
 
   it("stops renewing logins from before a password change", async () => {
@@ -61,6 +74,6 @@ describe("staying signed in", () => {
     await prisma.user.update({ where: { id: userId }, data: { passwordChangedAt: new Date() } });
     const response = await me(token);
     expect(response.status).toBe(200);
-    expect(response.headers[HEADER]).toBeUndefined();
+    expect(response.headers[HEADER]).toBeFalsy();
   });
 });

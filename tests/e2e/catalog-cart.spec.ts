@@ -528,10 +528,13 @@ describe("adding a catalog cart to a shop", () => {
     expect(taken.body.data.results[0]).toMatchObject({
       status: "ALREADY_IN_SHOP", productId: own.id, variantId: own.variants[0]!.id, reason: 'You already sell this as "My noodles"',
     });
-    expect((await browse(shop, { q: `noodles ${tag}` })).body.data.items.map((listed: { inShop: unknown }) => listed.inShop)).toEqual([
-      { productId: own.id, variantTemplateIds: [item.variantTemplates[0]!.id] },
-      { productId: own.id, variantTemplateIds: [lookalike.variantTemplates[0]!.id] },
-    ]);
+    // Sorted by name, and the random tag decides which of the two names comes first.
+    const listed = (await browse(shop, { q: `noodles ${tag}` })).body.data.items as Array<{ id: string; inShop: unknown }>;
+    expect(listed).toHaveLength(2);
+    expect(Object.fromEntries(listed.map((entry) => [entry.id, entry.inShop]))).toEqual({
+      [item.id]: { productId: own.id, variantTemplateIds: [item.variantTemplates[0]!.id] },
+      [lookalike.id]: { productId: own.id, variantTemplateIds: [lookalike.variantTemplates[0]!.id] },
+    });
 
     // Once that product is deleted, its barcode is free for the new one.
     expect((await request(app).delete(`/api/products/${own.id}`).set(shop.headers)).status).toBe(200);

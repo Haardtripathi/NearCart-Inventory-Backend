@@ -1,117 +1,120 @@
-# code|parent|icon|EN|HI|GU|tax|aliases every item in it gets
+# code|slug|parent|icon|EN|HI|GU|tax|aliases every item in it gets
+# slug: becomes the slug of the category in the shop. Items join the category there that already has it, so use the
+#   common name (milk, biscuits) and never change it once live. * = prisma/seed.ts already made this category (code = the
+#   slug): the importer takes that one over, with its new name and place, so that no shop gets two.
 # Tax codes are a starting point (GST rates from 22 September 2025). Empty = not sure, or the 40% rate that has no code yet.
-grocery_dairy||milk|Dairy & Eggs|डेयरी और अंडे|ડેરી અને ઈંડા||
-grocery_dairy_milk|grocery_dairy|milk|Milk|दूध|દૂધ|GST0|doodh;dudh;दूध;દૂધ
-grocery_dairy_curd|grocery_dairy|curd|Curd, Chaas & Lassi|दही, छाछ और लस्सी|દહીં, છાશ અને લસ્સી|GST5|
-grocery_dairy_butter_cheese|grocery_dairy|cheese|Butter & Cheese|मक्खन और चीज़|માખણ અને ચીઝ|GST5|
-grocery_dairy_paneer|grocery_dairy|paneer|Paneer & Tofu|पनीर और टोफू|પનીર અને ટોફુ|GST0|paneer;पनीर;પનીર
-grocery_dairy_ghee|grocery_dairy|ghee|Ghee|घी|ઘી|GST5|ghee;ghi;घी;ઘી
-grocery_dairy_cream_powder|grocery_dairy|cream|Cream, Milkmaid & Milk Powder|क्रीम, मिल्कमेड और दूध पाउडर|ક્રીમ, મિલ્કમેડ અને દૂધ પાવડર|GST5|
-grocery_dairy_milk_drinks|grocery_dairy|milkshake|Flavoured Milk & Shakes|फ्लेवर्ड दूध और शेक|ફ્લેવર્ડ દૂધ અને શેક|GST5|flavoured milk;milkshake
-grocery_dairy_eggs|grocery_dairy|egg|Eggs|अंडे|ઈંડા|GST0|anda;anda tray;ida;अंडा;ઈંડા
-grocery_dairy_icecream|grocery_dairy|icecream|Ice Cream|आइसक्रीम|આઈસ્ક્રીમ|GST5|icecream;आइसक्रीम;આઈસ્ક્રીમ
-grocery_fresh||vegetables|Fruits & Vegetables|फल और सब्ज़ियां|ફળ અને શાકભાજી||
-grocery_fresh_vegetables|grocery_fresh|vegetables|Vegetables|सब्ज़ियां|શાકભાજી|GST0|sabzi;sabji;shaak;सब्ज़ी;શાક
-grocery_fresh_leafy|grocery_fresh|leaf|Leafy Vegetables & Herbs|पत्तेदार सब्ज़ियां|ભાજી અને લીલા પાન|GST0|bhaji;भाजी;ભાજી
-grocery_fresh_fruits|grocery_fresh|fruit|Fruits|फल|ફળ|GST0|fal;phal;fruit;फल;ફળ
-grocery_staples||wheat|Atta, Rice & Dal|आटा, चावल और दाल|લોટ, ચોખા અને દાળ||
-grocery_staples_atta|grocery_staples|flour|Atta & Flours|आटा और मैदा|લોટ અને મેંદો|GST5|
-grocery_staples_rice|grocery_staples|rice|Rice|चावल|ચોખા|GST5|chawal;chokha;chaval;चावल;ચોખા
-grocery_staples_dal|grocery_staples|dal|Dals & Pulses|दालें|દાળ અને કઠોળ|GST5|
-grocery_staples_grains|grocery_staples|grain|Poha, Sooji & Millets|पोहा, सूजी और मोटे अनाज|પૌંઆ, સોજી અને જાડા ધાન|GST5|
-grocery_oil||oil|Cooking Oil|खाने का तेल|ખાવાનું તેલ||
-grocery_oil_edible|grocery_oil|oil|Edible Oils|खाद्य तेल|ખાદ્ય તેલ|GST5|tel;तेल;તેલ
-grocery_oil_vanaspati|grocery_oil|oil|Vanaspati|वनस्पति|વનસ્પતિ ઘી|GST5|dalda;vanaspati ghee
-grocery_masala||spice|Salt, Sugar & Masala|नमक, चीनी और मसाले|મીઠું, ખાંડ અને મસાલા||
-grocery_masala_salt|grocery_masala|salt|Salt|नमक|મીઠું|GST0|namak;mithu;meethu;नमक;મીઠું
-grocery_masala_sugar|grocery_masala|sugar|Sugar & Jaggery|चीनी और गुड़|ખાંડ અને ગોળ|GST5|
-grocery_masala_whole|grocery_masala|spice|Whole Spices|साबुत मसाले|આખા મસાલા|GST5|khada masala;akha masala;garam masala
-grocery_masala_powder|grocery_masala|spice|Spice Powders|पिसे मसाले|દળેલા મસાલા|GST5|
-grocery_masala_blend|grocery_masala|spice|Mixed Masala|मिक्स मसाले|મિક્સ મસાલા|GST5|masala;मसाला;મસાલો
-grocery_dryfruit||nut|Dry Fruits & Seeds|सूखे मेवे और बीज|સૂકો મેવો અને બીજ||
-grocery_dryfruit_nuts|grocery_dryfruit|nut|Dry Fruits & Nuts|सूखे मेवे|સૂકો મેવો|GST5|dry fruit;meva;suko mevo;मेवा;સૂકો મેવો
-grocery_dryfruit_seeds|grocery_dryfruit|seed|Seeds & Makhana|बीज और मखाना|બીજ અને મખાના|GST5|
-grocery_snacks||snack|Snacks & Namkeen|नमकीन और स्नैक्स|નમકીન અને નાસ્તા||
-grocery_snacks_chips|grocery_snacks|chips|Chips & Crisps|चिप्स और वेफर्स|ચિપ્સ અને વેફર|GST5|wafer;wafers;vefar;चिप्स;વેફર
-grocery_snacks_namkeen|grocery_snacks|namkeen|Namkeen & Farsan|नमकीन और फरसाण|નમકીન અને ફરસાણ|GST5|namkin;farsan;नमकीन;ફરસાણ
-grocery_snacks_papad|grocery_snacks|papad|Papad, Khakhra & Fryums|पापड़ और खाखरा|પાપડ અને ખાખરા|GST0|
-grocery_snacks_popcorn|grocery_snacks|popcorn|Popcorn & Roasted Snacks|पॉपकॉर्न और भुने स्नैक्स|પોપકોર્ન અને શેકેલા નાસ્તા|GST5|
-grocery_bakery||biscuit|Biscuits, Bread & Cakes|बिस्किट, ब्रेड और केक|બિસ્કિટ, બ્રેડ અને કેક||
-grocery_bakery_biscuits|grocery_bakery|biscuit|Biscuits|बिस्किट|બિસ્કિટ|GST5|biscuit;biskit;बिस्कुट;બિસ્કિટ
-grocery_bakery_cookies|grocery_bakery|cookie|Cookies|कुकीज़|કૂકીઝ|GST5|biscuit;cookie;बिस्कुट;બિસ્કિટ
-grocery_bakery_bread|grocery_bakery|bread|Bread & Pav|ब्रेड और पाव|બ્રેડ અને પાઉં|GST0|bread;double roti;ब्रेड;બ્રેડ
-grocery_bakery_rusk|grocery_bakery|rusk|Rusk & Toast|रस्क और टोस्ट|રસ્ક અને ટોસ્ટ|GST5|toast;rusk;टोस्ट;ટોસ્ટ
-grocery_bakery_cakes|grocery_bakery|cake|Cakes & Muffins|केक और मफिन|કેક અને મફિન|GST5|cake;केक;કેક
-grocery_sweets||chocolate|Chocolates & Sweets|चॉकलेट और मिठाई|ચોકલેટ અને મીઠાઈ||
-grocery_sweets_chocolates|grocery_sweets|chocolate|Chocolates|चॉकलेट|ચોકલેટ|GST5|choclate;चॉकलेट;ચોકલેટ
-grocery_sweets_candy|grocery_sweets|candy|Toffees, Candy & Gum|टॉफी और गम|ટોફી અને ગમ|GST5|toffee;goli;pipar;टॉफी;પીપર
-grocery_sweets_mithai|grocery_sweets|sweet|Indian Sweets|मिठाई|મીઠાઈ|GST5|mithai;मिठाई;મીઠાઈ
-grocery_sweets_mukhwas|grocery_sweets|mukhwas|Mouth Fresheners|मुखवास|મુખવાસ||mukhwas;mouth freshener;मुखवास;મુખવાસ
-grocery_drinks||drink|Tea, Coffee & Drinks|चाय, कॉफी और पेय|ચા, કોફી અને પીણાં||
-grocery_drinks_tea|grocery_drinks|tea|Tea|चाय|ચા|GST5|chai;cha;chai patti;चाय पत्ती;ચાની ભૂકી;ચા
-grocery_drinks_coffee|grocery_drinks|coffee|Coffee|कॉफी|કોફી|GST5|cofee;kofi;कॉफी;કોફી
-grocery_drinks_soft|grocery_drinks|soda|Soft Drinks & Soda|कोल्ड ड्रिंक और सोडा|ઠંડા પીણાં અને સોડા||cold drink;thanda;soda;कोल्ड ड्रिंक;ઠંડુ પીણું
-grocery_drinks_juice|grocery_drinks|juice|Juices & Fruit Drinks|जूस और फ्रूट ड्रिंक|જ્યુસ અને ફ્રૂટ ડ્રિંક|GST5|juice;ras;जूस;જ્યુસ
-grocery_drinks_water|grocery_drinks|water|Drinking Water|पीने का पानी|પીવાનું પાણી|GST5|pani;paani;bislery;पानी;પાણી
-grocery_drinks_health|grocery_drinks|health|Health Drinks|हेल्थ ड्रिंक|હેલ્થ ડ્રિંક|GST5|
-grocery_drinks_energy|grocery_drinks|energy|Energy Drinks|एनर्जी ड्रिंक|એનર્જી ડ્રિંક||
-grocery_drinks_sharbat|grocery_drinks|sharbat|Sharbat, Syrups & Drink Mixes|शरबत और ड्रिंक मिक्स|શરબત અને ડ્રિંક મિક્સ|GST5|sharbat;शरबत;શરબત
-grocery_instant||noodles|Noodles & Ready to Cook|नूडल्स और रेडी टू कुक|નૂડલ્સ અને રેડી ટુ કુક||
-grocery_instant_noodles|grocery_instant|noodles|Noodles|नूडल्स|નૂડલ્સ|GST5|noodle;नूडल्स;નૂડલ્સ
-grocery_instant_pasta|grocery_instant|pasta|Pasta & Vermicelli|पास्ता और सेवई|પાસ્તા અને સેવ|GST5|
-grocery_instant_mixes|grocery_instant|mix|Instant Mixes|इंस्टेंट मिक्स|ઇન્સ્ટન્ટ મિક્સ|GST5|instant mix
-grocery_instant_ready|grocery_instant|meal|Ready to Eat|रेडी टू ईट|રેડી ટુ ઈટ|GST5|ready to eat
-grocery_instant_soup|grocery_instant|soup|Soups|सूप|સૂપ|GST5|soup;सूप;સૂપ
-grocery_instant_frozen|grocery_instant|frozen|Frozen Food|फ्रोज़न फूड|ફ્રોઝન ફૂડ||frozen
-grocery_instant_baking|grocery_instant|baking|Baking & Dessert Needs|बेकिंग और मिठाई का सामान|બેકિંગ અને ડેઝર્ટ સામાન||
-grocery_sauces||sauce|Sauces, Spreads & Pickles|सॉस, स्प्रेड और अचार|સોસ, સ્પ્રેડ અને અથાણાં||
-grocery_sauces_ketchup|grocery_sauces|ketchup|Ketchup & Sauces|केचप और सॉस|કેચઅપ અને સોસ|GST5|sauce;सॉस;સોસ
-grocery_sauces_mayo|grocery_sauces|mayo|Mayonnaise & Dips|मेयोनेज़ और डिप|મેયોનીઝ અને ડિપ|GST5|mayo
-grocery_sauces_jam|grocery_sauces|jam|Jams & Spreads|जैम और स्प्रेड|જામ અને સ્પ્રેડ|GST5|
-grocery_sauces_honey|grocery_sauces|honey|Honey|शहद|મધ|GST5|shahad;madh;shehad;शहद;મધ
-grocery_sauces_pickle|grocery_sauces|pickle|Pickles & Chutney|अचार और चटनी|અથાણાં અને ચટણી|GST5|
-grocery_sauces_paste|grocery_sauces|paste|Pastes, Vinegar & Coconut Milk|पेस्ट, सिरका और नारियल दूध|પેસ્ટ, વિનેગર અને કોકોનટ મિલ્ક||
-grocery_breakfast||cereal|Breakfast Cereals|नाश्ता|સવારનો નાસ્તો||
-grocery_breakfast_cereals|grocery_breakfast|cereal|Corn Flakes & Cereals|कॉर्न फ्लेक्स|કોર્ન ફ્લેક્સ|GST5|cereal;nashta;नाश्ता;નાસ્તો
-grocery_breakfast_oats|grocery_breakfast|oats|Oats & Muesli|ओट्स और मूसली|ઓટ્સ અને મુસલી|GST5|cereal;nashta;ओट्स;ઓટ્સ
-grocery_personal||soap|Personal Care|पर्सनल केयर|પર્સનલ કેર||
-grocery_personal_soap|grocery_personal|soap|Bath Soap|नहाने का साबुन|નહાવાનો સાબુ|GST5|sabun;sabu;saboon;साबुन;સાબુ
-grocery_personal_handwash|grocery_personal|handwash|Handwash & Body Wash|हैंडवॉश और बॉडी वॉश|હેન્ડવોશ અને બોડી વોશ|GST18|
-grocery_personal_shampoo|grocery_personal|shampoo|Shampoo & Conditioner|शैम्पू और कंडीशनर|શેમ્પૂ અને કંડિશનર||shampu;शैम्पू;શેમ્પૂ
-grocery_personal_hairoil|grocery_personal|hairoil|Hair Oil|बालों का तेल|વાળનું તેલ|GST5|tel;hair oil;baal ka tel;तेल;તેલ
-grocery_personal_haircolour|grocery_personal|haircolour|Hair Colour & Styling|हेयर कलर और स्टाइलिंग|હેર કલર અને સ્ટાઇલિંગ|GST18|
-grocery_personal_oral|grocery_personal|toothpaste|Toothpaste & Oral Care|टूथपेस्ट और दांतों की देखभाल|ટૂથપેસ્ટ અને દાંતની સંભાળ||
-grocery_personal_face|grocery_personal|face|Face Wash & Face Care|फेस वॉश और फेस केयर|ફેસ વોશ અને ફેસ કેર|GST18|
-grocery_personal_skin|grocery_personal|lotion|Creams & Lotions|क्रीम और लोशन|ક્રીમ અને લોશન|GST18|
-grocery_personal_talc|grocery_personal|powder|Talcum Powder|टैल्कम पाउडर|ટેલ્કમ પાવડર|GST5|powder;talc;पाउडर;પાવડર
-grocery_personal_deo|grocery_personal|perfume|Deodorants & Perfumes|डियो और परफ्यूम|ડિઓ અને પરફ્યુમ|GST18|deo;body spray;scent;डियो;ડિઓ
-grocery_personal_shaving|grocery_personal|razor|Shaving Needs|शेविंग का सामान|શેવિંગનો સામાન||shaving;dadhi;शेविंग;શેવિંગ
-grocery_household||cleaning|Cleaning & Household|सफाई और घरेलू सामान|સફાઈ અને ઘરવપરાશ||
-grocery_household_laundry|grocery_household|detergent|Detergents & Laundry|डिटर्जेंट और कपड़े धोना|ડિટર્જન્ટ અને કપડાં ધોવા|GST18|surf;washing powder;kapde dhone ka;कपड़े धोने का;કપડાં ધોવાનો
-grocery_household_dishwash|grocery_household|dishwash|Dishwash|बर्तन धोने का सामान|વાસણ ધોવાનો સામાન|GST18|bartan;vasan;बर्तन;વાસણ
-grocery_household_cleaners|grocery_household|cleaner|Floor & Toilet Cleaners|फ्लोर और टॉयलेट क्लीनर|ફ્લોર અને ટોઇલેટ ક્લીનર|GST18|
-grocery_household_repellent|grocery_household|repellent|Mosquito & Insect Repellents|मच्छर और कीट भगाने वाले|મચ્છર અને જીવાત ભગાડનાર|GST18|machhar;machar;machhar ni dava;मच्छर;મચ્છર
-grocery_household_freshener|grocery_household|freshener|Air Fresheners|एयर फ्रेशनर|એર ફ્રેશનર|GST18|room freshener
-grocery_household_needs|grocery_household|home|Home Needs|घर की ज़रूरतें|ઘરની જરૂરિયાતો||
-grocery_pooja||pooja|Pooja Needs|पूजा सामग्री|પૂજાનો સામાન||
-grocery_pooja_agarbatti|grocery_pooja|incense|Agarbatti & Dhoop|अगरबत्ती और धूप|અગરબત્તી અને ધૂપ|GST5|agarbati;incense;अगरबत्ती;અગરબત્તી
-grocery_pooja_samagri|grocery_pooja|pooja|Camphor & Pooja Samagri|कपूर और पूजा सामग्री|કપૂર અને પૂજાપો||puja;पूजा;પૂજા
-grocery_baby||baby|Baby Care|बेबी केयर|બેબી કેર||
-grocery_baby_food|grocery_baby|babyfood|Baby Food|बेबी फूड|બેબી ફૂડ|GST5|baby food
-grocery_baby_care|grocery_baby|baby|Baby Bath & Skin|बेबी साबुन और लोशन|બેબી સાબુ અને લોશન||baby;बेबी;બેબી
-grocery_baby_diapers|grocery_baby|diaper|Diapers & Wipes|डायपर और वाइप्स|ડાયપર અને વાઇપ્સ|GST5|diaper;pampers;डायपर;ડાયપર
-bakery_fresh||bread|Fresh Bakery|ताज़ी बेकरी|તાજી બેકરી||
-bakery_fresh_bread|bakery_fresh|bread|Bread, Pav & Buns|ब्रेड, पाव और बन|બ્રેડ, પાઉં અને બન|GST0|
-bakery_fresh_savoury|bakery_fresh|puff|Khari, Puffs & Savouries|खारी, पफ और नमकीन|ખારી, પફ અને નમકીન|GST5|
-bakery_fresh_biscuits|bakery_fresh|cookie|Bakery Biscuits & Nankhatai|बेकरी बिस्किट और नानखटाई|બેકરી બિસ્કિટ અને નાનખટાઈ|GST5|
-bakery_fresh_cakes|bakery_fresh|cake|Cakes & Pastries|केक और पेस्ट्री|કેક અને પેસ્ટ્રી|GST5|
-pharmacy_health||health|First Aid & Health|फर्स्ट एड और सेहत|ફર્સ્ટ એઇડ અને આરોગ્ય||
-pharmacy_health_firstaid|pharmacy_health|bandage|Bandages & First Aid|पट्टी और फर्स्ट एड|પાટો અને ફર્સ્ટ એઇડ|GST5|patti;पट्टी;પટ્ટી
-pharmacy_health_antiseptic|pharmacy_health|antiseptic|Antiseptic & Sanitizer|एंटीसेप्टिक और सैनिटाइज़र|એન્ટિસેપ્ટિક અને સેનિટાઇઝર||
-pharmacy_health_balm|pharmacy_health|balm|Balms & Pain Relief|बाम और दर्द निवारक|બામ અને દુખાવામાં રાહત|GST5|balm;bam;बाम;બામ
-pharmacy_health_ors|pharmacy_health|ors|ORS & Glucose|ओआरएस और ग्लूकोज़|ઓઆરએસ અને ગ્લુકોઝ|GST5|
-pharmacy_health_digestive|pharmacy_health|digestive|Digestive Care|पाचन|પાચન|GST5|
-pharmacy_health_wellness|pharmacy_health|wellness|Chyawanprash & Wellness|च्यवनप्राश और सेहत|ચ્યવનપ્રાશ અને આરોગ્ય|GST5|
-pharmacy_hygiene||hygiene|Hygiene|हाइजीन|હાઇજીન||
-pharmacy_hygiene_feminine|pharmacy_hygiene|pad|Sanitary Pads & Feminine Care|सैनिटरी पैड|સેનિટરી પેડ|GST0|pad;pads;sanitary napkin;पैड;પેડ
-pharmacy_hygiene_adult|pharmacy_hygiene|diaper|Adult Diapers|एडल्ट डायपर|એડલ્ટ ડાયપર|GST5|
+grocery_dairy|dairy*||milk|Dairy & Eggs|डेयरी और अंडे|ડેરી અને ઈંડા||
+grocery_dairy_milk|milk|grocery_dairy|milk|Milk|दूध|દૂધ|GST0|doodh;dudh;दूध;દૂધ
+grocery_dairy_curd|curd|grocery_dairy|curd|Curd, Chaas & Lassi|दही, छाछ और लस्सी|દહીં, છાશ અને લસ્સી|GST5|
+grocery_dairy_butter_cheese|butter-cheese|grocery_dairy|cheese|Butter & Cheese|मक्खन और चीज़|માખણ અને ચીઝ|GST5|
+grocery_dairy_paneer|paneer|grocery_dairy|paneer|Paneer & Tofu|पनीर और टोफू|પનીર અને ટોફુ|GST0|paneer;पनीर;પનીર
+grocery_dairy_ghee|ghee|grocery_dairy|ghee|Ghee|घी|ઘી|GST5|ghee;ghi;घी;ઘી
+grocery_dairy_cream_powder|cream-milk-powder|grocery_dairy|cream|Cream, Milkmaid & Milk Powder|क्रीम, मिल्कमेड और दूध पाउडर|ક્રીમ, મિલ્કમેડ અને દૂધ પાવડર|GST5|
+grocery_dairy_milk_drinks|flavoured-milk|grocery_dairy|milkshake|Flavoured Milk & Shakes|फ्लेवर्ड दूध और शेक|ફ્લેવર્ડ દૂધ અને શેક|GST5|flavoured milk;milkshake
+grocery_dairy_eggs|eggs|grocery_dairy|egg|Eggs|अंडे|ઈંડા|GST0|anda;anda tray;ida;अंडा;ઈંડા
+grocery_dairy_icecream|ice-cream|grocery_dairy|icecream|Ice Cream|आइसक्रीम|આઈસ્ક્રીમ|GST5|icecream;आइसक्रीम;આઈસ્ક્રીમ
+grocery_fresh|fruits-vegetables||vegetables|Fruits & Vegetables|फल और सब्ज़ियां|ફળ અને શાકભાજી||
+grocery_fresh_vegetables|vegetables|grocery_fresh|vegetables|Vegetables|सब्ज़ियां|શાકભાજી|GST0|sabzi;sabji;shaak;सब्ज़ी;શાક
+grocery_fresh_leafy|leafy-vegetables|grocery_fresh|leaf|Leafy Vegetables & Herbs|पत्तेदार सब्ज़ियां|ભાજી અને લીલા પાન|GST0|bhaji;भाजी;ભાજી
+grocery_fresh_fruits|fruits|grocery_fresh|fruit|Fruits|फल|ફળ|GST0|fal;phal;fruit;फल;ફળ
+grocery_staples|staples*||wheat|Atta, Rice & Dal|आटा, चावल और दाल|લોટ, ચોખા અને દાળ||
+grocery_staples_atta|atta|grocery_staples|flour|Atta & Flours|आटा और मैदा|લોટ અને મેંદો|GST5|
+grocery_staples_rice|rice|grocery_staples|rice|Rice|चावल|ચોખા|GST5|chawal;chokha;chaval;चावल;ચોખા
+grocery_staples_dal|dal|grocery_staples|dal|Dals & Pulses|दालें|દાળ અને કઠોળ|GST5|
+grocery_staples_grains|poha-sooji-millets|grocery_staples|grain|Poha, Sooji & Millets|पोहा, सूजी और मोटे अनाज|પૌંઆ, સોજી અને જાડા ધાન|GST5|
+grocery_oil|cooking-oil||oil|Cooking Oil|खाने का तेल|ખાવાનું તેલ||
+grocery_oil_edible|edible-oil|grocery_oil|oil|Edible Oils|खाद्य तेल|ખાદ્ય તેલ|GST5|tel;तेल;તેલ
+grocery_oil_vanaspati|vanaspati|grocery_oil|oil|Vanaspati|वनस्पति|વનસ્પતિ ઘી|GST5|dalda;vanaspati ghee
+grocery_masala|salt-sugar-masala||spice|Salt, Sugar & Masala|नमक, चीनी और मसाले|મીઠું, ખાંડ અને મસાલા||
+grocery_masala_salt|salt|grocery_masala|salt|Salt|नमक|મીઠું|GST0|namak;mithu;meethu;नमक;મીઠું
+grocery_masala_sugar|sugar|grocery_masala|sugar|Sugar & Jaggery|चीनी और गुड़|ખાંડ અને ગોળ|GST5|
+grocery_masala_whole|whole-spices|grocery_masala|spice|Whole Spices|साबुत मसाले|આખા મસાલા|GST5|khada masala;akha masala;garam masala
+grocery_masala_powder|spices|grocery_masala|spice|Spice Powders|पिसे मसाले|દળેલા મસાલા|GST5|
+grocery_masala_blend|masala|grocery_masala|spice|Mixed Masala|मिक्स मसाले|મિક્સ મસાલા|GST5|masala;मसाला;મસાલો
+grocery_dryfruit|dry-fruits-seeds||nut|Dry Fruits & Seeds|सूखे मेवे और बीज|સૂકો મેવો અને બીજ||
+grocery_dryfruit_nuts|dry-fruits|grocery_dryfruit|nut|Dry Fruits & Nuts|सूखे मेवे|સૂકો મેવો|GST5|dry fruit;meva;suko mevo;मेवा;સૂકો મેવો
+grocery_dryfruit_seeds|seeds|grocery_dryfruit|seed|Seeds & Makhana|बीज और मखाना|બીજ અને મખાના|GST5|
+grocery_snacks|snacks*||snack|Snacks & Namkeen|नमकीन और स्नैक्स|નમકીન અને નાસ્તા||
+grocery_snacks_chips|chips|grocery_snacks|chips|Chips & Crisps|चिप्स और वेफर्स|ચિપ્સ અને વેફર|GST5|wafer;wafers;vefar;चिप्स;વેફર
+grocery_snacks_namkeen|namkeen|grocery_snacks|namkeen|Namkeen & Farsan|नमकीन और फरसाण|નમકીન અને ફરસાણ|GST5|namkin;farsan;नमकीन;ફરસાણ
+grocery_snacks_papad|papad|grocery_snacks|papad|Papad, Khakhra & Fryums|पापड़ और खाखरा|પાપડ અને ખાખરા|GST0|
+grocery_snacks_popcorn|popcorn|grocery_snacks|popcorn|Popcorn & Roasted Snacks|पॉपकॉर्न और भुने स्नैक्स|પોપકોર્ન અને શેકેલા નાસ્તા|GST5|
+grocery_bakery|bakery||biscuit|Biscuits, Bread & Cakes|बिस्किट, ब्रेड और केक|બિસ્કિટ, બ્રેડ અને કેક||
+grocery_bakery_biscuits|biscuits*|grocery_bakery|biscuit|Biscuits|बिस्किट|બિસ્કિટ|GST5|biscuit;biskit;बिस्कुट;બિસ્કિટ
+grocery_bakery_cookies|cookies|grocery_bakery|cookie|Cookies|कुकीज़|કૂકીઝ|GST5|biscuit;cookie;बिस्कुट;બિસ્કિટ
+grocery_bakery_bread|bread|grocery_bakery|bread|Bread & Pav|ब्रेड और पाव|બ્રેડ અને પાઉં|GST0|bread;double roti;ब्रेड;બ્રેડ
+grocery_bakery_rusk|rusk|grocery_bakery|rusk|Rusk & Toast|रस्क और टोस्ट|રસ્ક અને ટોસ્ટ|GST5|toast;rusk;टोस्ट;ટોસ્ટ
+grocery_bakery_cakes|cakes|grocery_bakery|cake|Cakes & Muffins|केक और मफिन|કેક અને મફિન|GST5|cake;केक;કેક
+grocery_sweets|chocolates-sweets||chocolate|Chocolates & Sweets|चॉकलेट और मिठाई|ચોકલેટ અને મીઠાઈ||
+grocery_sweets_chocolates|chocolates|grocery_sweets|chocolate|Chocolates|चॉकलेट|ચોકલેટ|GST5|choclate;चॉकलेट;ચોકલેટ
+grocery_sweets_candy|candy|grocery_sweets|candy|Toffees, Candy & Gum|टॉफी और गम|ટોફી અને ગમ|GST5|toffee;goli;pipar;टॉफी;પીપર
+grocery_sweets_mithai|sweets|grocery_sweets|sweet|Indian Sweets|मिठाई|મીઠાઈ|GST5|mithai;मिठाई;મીઠાઈ
+grocery_sweets_mukhwas|mouth-fresheners|grocery_sweets|mukhwas|Mouth Fresheners|मुखवास|મુખવાસ||mukhwas;mouth freshener;मुखवास;મુખવાસ
+grocery_drinks|beverages*||drink|Tea, Coffee & Drinks|चाय, कॉफी और पेय|ચા, કોફી અને પીણાં||
+grocery_drinks_tea|tea|grocery_drinks|tea|Tea|चाय|ચા|GST5|chai;cha;chai patti;चाय पत्ती;ચાની ભૂકી;ચા
+grocery_drinks_coffee|coffee|grocery_drinks|coffee|Coffee|कॉफी|કોફી|GST5|cofee;kofi;कॉफी;કોફી
+grocery_drinks_soft|soft-drinks|grocery_drinks|soda|Soft Drinks & Soda|कोल्ड ड्रिंक और सोडा|ઠંડા પીણાં અને સોડા||cold drink;thanda;soda;कोल्ड ड्रिंक;ઠંડુ પીણું
+grocery_drinks_juice|juices|grocery_drinks|juice|Juices & Fruit Drinks|जूस और फ्रूट ड्रिंक|જ્યુસ અને ફ્રૂટ ડ્રિંક|GST5|juice;ras;जूस;જ્યુસ
+grocery_drinks_water|water|grocery_drinks|water|Drinking Water|पीने का पानी|પીવાનું પાણી|GST5|pani;paani;bislery;पानी;પાણી
+grocery_drinks_health|health-drinks|grocery_drinks|health|Health Drinks|हेल्थ ड्रिंक|હેલ્થ ડ્રિંક|GST5|
+grocery_drinks_energy|energy-drinks|grocery_drinks|energy|Energy Drinks|एनर्जी ड्रिंक|એનર્જી ડ્રિંક||
+grocery_drinks_sharbat|sharbat|grocery_drinks|sharbat|Sharbat, Syrups & Drink Mixes|शरबत और ड्रिंक मिक्स|શરબત અને ડ્રિંક મિક્સ|GST5|sharbat;शरबत;શરબત
+grocery_instant|instant-food||noodles|Noodles & Ready to Cook|नूडल्स और रेडी टू कुक|નૂડલ્સ અને રેડી ટુ કુક||
+grocery_instant_noodles|noodles|grocery_instant|noodles|Noodles|नूडल्स|નૂડલ્સ|GST5|noodle;नूडल्स;નૂડલ્સ
+grocery_instant_pasta|pasta|grocery_instant|pasta|Pasta & Vermicelli|पास्ता और सेवई|પાસ્તા અને સેવ|GST5|
+grocery_instant_mixes|instant-mixes|grocery_instant|mix|Instant Mixes|इंस्टेंट मिक्स|ઇન્સ્ટન્ટ મિક્સ|GST5|instant mix
+grocery_instant_ready|ready-to-eat|grocery_instant|meal|Ready to Eat|रेडी टू ईट|રેડી ટુ ઈટ|GST5|ready to eat
+grocery_instant_soup|soups|grocery_instant|soup|Soups|सूप|સૂપ|GST5|soup;सूप;સૂપ
+grocery_instant_frozen|frozen-food|grocery_instant|frozen|Frozen Food|फ्रोज़न फूड|ફ્રોઝન ફૂડ||frozen
+grocery_instant_baking|baking|grocery_instant|baking|Baking & Dessert Needs|बेकिंग और मिठाई का सामान|બેકિંગ અને ડેઝર્ટ સામાન||
+grocery_sauces|sauces-spreads-pickles||sauce|Sauces, Spreads & Pickles|सॉस, स्प्रेड और अचार|સોસ, સ્પ્રેડ અને અથાણાં||
+grocery_sauces_ketchup|sauces|grocery_sauces|ketchup|Ketchup & Sauces|केचप और सॉस|કેચઅપ અને સોસ|GST5|sauce;सॉस;સોસ
+grocery_sauces_mayo|mayonnaise|grocery_sauces|mayo|Mayonnaise & Dips|मेयोनेज़ और डिप|મેયોનીઝ અને ડિપ|GST5|mayo
+grocery_sauces_jam|jams-spreads|grocery_sauces|jam|Jams & Spreads|जैम और स्प्रेड|જામ અને સ્પ્રેડ|GST5|
+grocery_sauces_honey|honey|grocery_sauces|honey|Honey|शहद|મધ|GST5|shahad;madh;shehad;शहद;મધ
+grocery_sauces_pickle|pickles|grocery_sauces|pickle|Pickles & Chutney|अचार और चटनी|અથાણાં અને ચટણી|GST5|
+grocery_sauces_paste|cooking-pastes|grocery_sauces|paste|Pastes, Vinegar & Coconut Milk|पेस्ट, सिरका और नारियल दूध|પેસ્ટ, વિનેગર અને કોકોનટ મિલ્ક||
+grocery_breakfast|breakfast||cereal|Breakfast Cereals|नाश्ता|સવારનો નાસ્તો||
+grocery_breakfast_cereals|cereals|grocery_breakfast|cereal|Corn Flakes & Cereals|कॉर्न फ्लेक्स|કોર્ન ફ્લેક્સ|GST5|cereal;nashta;नाश्ता;નાસ્તો
+grocery_breakfast_oats|oats|grocery_breakfast|oats|Oats & Muesli|ओट्स और मूसली|ઓટ્સ અને મુસલી|GST5|cereal;nashta;ओट्स;ઓટ્સ
+grocery_personal|personal-care||soap|Personal Care|पर्सनल केयर|પર્સનલ કેર||
+grocery_personal_soap|soap|grocery_personal|soap|Bath Soap|नहाने का साबुन|નહાવાનો સાબુ|GST5|sabun;sabu;saboon;साबुन;સાબુ
+grocery_personal_handwash|handwash|grocery_personal|handwash|Handwash & Body Wash|हैंडवॉश और बॉडी वॉश|હેન્ડવોશ અને બોડી વોશ|GST18|
+grocery_personal_shampoo|shampoo|grocery_personal|shampoo|Shampoo & Conditioner|शैम्पू और कंडीशनर|શેમ્પૂ અને કંડિશનર||shampu;शैम्पू;શેમ્પૂ
+grocery_personal_hairoil|hair-oil|grocery_personal|hairoil|Hair Oil|बालों का तेल|વાળનું તેલ|GST5|tel;hair oil;baal ka tel;तेल;તેલ
+grocery_personal_haircolour|hair-colour|grocery_personal|haircolour|Hair Colour & Styling|हेयर कलर और स्टाइलिंग|હેર કલર અને સ્ટાઇલિંગ|GST18|
+grocery_personal_oral|oral-care|grocery_personal|toothpaste|Toothpaste & Oral Care|टूथपेस्ट और दांतों की देखभाल|ટૂથપેસ્ટ અને દાંતની સંભાળ||
+grocery_personal_face|face-care|grocery_personal|face|Face Wash & Face Care|फेस वॉश और फेस केयर|ફેસ વોશ અને ફેસ કેર|GST18|
+grocery_personal_skin|skin-care|grocery_personal|lotion|Creams & Lotions|क्रीम और लोशन|ક્રીમ અને લોશન|GST18|
+grocery_personal_talc|talcum-powder|grocery_personal|powder|Talcum Powder|टैल्कम पाउडर|ટેલ્કમ પાવડર|GST5|powder;talc;पाउडर;પાવડર
+grocery_personal_deo|deodorants|grocery_personal|perfume|Deodorants & Perfumes|डियो और परफ्यूम|ડિઓ અને પરફ્યુમ|GST18|deo;body spray;scent;डियो;ડિઓ
+grocery_personal_shaving|shaving|grocery_personal|razor|Shaving Needs|शेविंग का सामान|શેવિંગનો સામાન||shaving;dadhi;शेविंग;શેવિંગ
+grocery_household|household||cleaning|Cleaning & Household|सफाई और घरेलू सामान|સફાઈ અને ઘરવપરાશ||
+grocery_household_laundry|detergents|grocery_household|detergent|Detergents & Laundry|डिटर्जेंट और कपड़े धोना|ડિટર્જન્ટ અને કપડાં ધોવા|GST18|surf;washing powder;kapde dhone ka;कपड़े धोने का;કપડાં ધોવાનો
+grocery_household_dishwash|dishwash|grocery_household|dishwash|Dishwash|बर्तन धोने का सामान|વાસણ ધોવાનો સામાન|GST18|bartan;vasan;बर्तन;વાસણ
+grocery_household_cleaners|cleaners|grocery_household|cleaner|Floor & Toilet Cleaners|फ्लोर और टॉयलेट क्लीनर|ફ્લોર અને ટોઇલેટ ક્લીનર|GST18|
+grocery_household_repellent|repellents|grocery_household|repellent|Mosquito & Insect Repellents|मच्छर और कीट भगाने वाले|મચ્છર અને જીવાત ભગાડનાર|GST18|machhar;machar;machhar ni dava;मच्छर;મચ્છર
+grocery_household_freshener|air-fresheners|grocery_household|freshener|Air Fresheners|एयर फ्रेशनर|એર ફ્રેશનર|GST18|room freshener
+grocery_household_needs|home-needs|grocery_household|home|Home Needs|घर की ज़रूरतें|ઘરની જરૂરિયાતો||
+grocery_pooja|pooja||pooja|Pooja Needs|पूजा सामग्री|પૂજાનો સામાન||
+grocery_pooja_agarbatti|agarbatti|grocery_pooja|incense|Agarbatti & Dhoop|अगरबत्ती और धूप|અગરબત્તી અને ધૂપ|GST5|agarbati;incense;अगरबत्ती;અગરબત્તી
+grocery_pooja_samagri|pooja-samagri|grocery_pooja|pooja|Camphor & Pooja Samagri|कपूर और पूजा सामग्री|કપૂર અને પૂજાપો||puja;पूजा;પૂજા
+grocery_baby|baby-care||baby|Baby Care|बेबी केयर|બેબી કેર||
+grocery_baby_food|baby-food|grocery_baby|babyfood|Baby Food|बेबी फूड|બેબી ફૂડ|GST5|baby food
+grocery_baby_care|baby-bath-skin|grocery_baby|baby|Baby Bath & Skin|बेबी साबुन और लोशन|બેબી સાબુ અને લોશન||baby;बेबी;બેબી
+grocery_baby_diapers|diapers|grocery_baby|diaper|Diapers & Wipes|डायपर और वाइप्स|ડાયપર અને વાઇપ્સ|GST5|diaper;pampers;डायपर;ડાયપર
+bakery_fresh|bakery||bread|Fresh Bakery|ताज़ी बेकरी|તાજી બેકરી||
+bakery_fresh_bread|bread*|bakery_fresh|bread|Bread, Pav & Buns|ब्रेड, पाव और बन|બ્રેડ, પાઉં અને બન|GST0|
+bakery_fresh_savoury|snacks*|bakery_fresh|puff|Khari, Puffs & Savouries|खारी, पफ और नमकीन|ખારી, પફ અને નમકીન|GST5|
+bakery_fresh_biscuits|bakery-biscuits|bakery_fresh|cookie|Bakery Biscuits & Nankhatai|बेकरी बिस्किट और नानखटाई|બેકરી બિસ્કિટ અને નાનખટાઈ|GST5|
+bakery_fresh_cakes|cakes*|bakery_fresh|cake|Cakes & Pastries|केक और पेस्ट्री|કેક અને પેસ્ટ્રી|GST5|
+pharmacy_health|first-aid-health||health|First Aid & Health|फर्स्ट एड और सेहत|ફર્સ્ટ એઇડ અને આરોગ્ય||
+pharmacy_health_firstaid|first-aid|pharmacy_health|bandage|Bandages & First Aid|पट्टी और फर्स्ट एड|પાટો અને ફર્સ્ટ એઇડ|GST5|patti;पट्टी;પટ્ટી
+pharmacy_health_antiseptic|antiseptic|pharmacy_health|antiseptic|Antiseptic & Sanitizer|एंटीसेप्टिक और सैनिटाइज़र|એન્ટિસેપ્ટિક અને સેનિટાઇઝર||
+pharmacy_health_balm|pain-relief|pharmacy_health|balm|Balms & Pain Relief|बाम और दर्द निवारक|બામ અને દુખાવામાં રાહત|GST5|balm;bam;बाम;બામ
+pharmacy_health_ors|ors|pharmacy_health|ors|ORS & Glucose|ओआरएस और ग्लूकोज़|ઓઆરએસ અને ગ્લુકોઝ|GST5|
+pharmacy_health_digestive|digestive-care|pharmacy_health|digestive|Digestive Care|पाचन|પાચન|GST5|
+pharmacy_health_wellness|wellness*|pharmacy_health|wellness|Chyawanprash & Wellness|च्यवनप्राश और सेहत|ચ્યવનપ્રાશ અને આરોગ્ય|GST5|
+pharmacy_hygiene|hygiene*||hygiene|Hygiene|हाइजीन|હાઇજીન||
+pharmacy_hygiene_feminine|sanitary-pads|pharmacy_hygiene|pad|Sanitary Pads & Feminine Care|सैनिटरी पैड|સેનિટરી પેડ|GST0|pad;pads;sanitary napkin;पैड;પેડ
+pharmacy_hygiene_adult|adult-diapers|pharmacy_hygiene|diaper|Adult Diapers|एडल्ट डायपर|એડલ્ટ ડાયપર|GST5|

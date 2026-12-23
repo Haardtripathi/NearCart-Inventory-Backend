@@ -35,6 +35,10 @@ type Source = { name: string; url: string | null; licence: string; fetchedAt: st
 
 interface CategoryFile {
   code: string;
+  /** Becomes the slug of the category in a shop, so it must match the usual shop slugs (milk, biscuits) and never change. */
+  slug: string;
+  /** Code of the category prisma/seed.ts already made for the same thing: that row is used, not a second one. */
+  takesOver?: string | null;
   parentCode: string | null;
   sortOrder: number;
   iconKey?: string | null;
@@ -148,10 +152,15 @@ function validate(industries: IndustryData[]) {
     if (categories.size !== industry.categories.length) {
       problems.push(`${industry.code}: a category code is used twice`);
     }
+    const categorySlugs = new Set<string>();
     for (const category of industry.categories) {
       if (!category.code.startsWith(`${industry.code}_`)) {
         problems.push(`category ${category.code}: code must start with ${industry.code}_`);
       }
+      if (!category.slug || slugify(category.slug) !== category.slug || categorySlugs.has(category.slug)) {
+        problems.push(`category ${category.code}: slug ${category.slug} is not valid or used twice`);
+      }
+      categorySlugs.add(category.slug);
       if (!category.names.EN) {
         problems.push(`category ${category.code}: no English name`);
       }
@@ -352,6 +361,8 @@ function syncTranslations(
   return operations;
 }
 
+const databaseCode = (category: CategoryFile) => category.takesOver ?? category.code;
+
 async function importCategories(prisma: PrismaClient, industryId: string, data: IndustryData) {
   const existing = await prisma.masterCatalogCategory.findMany({ where: { industryId }, include: { translations: true } });
   const byCode = new Map(existing.map((row) => [row.code, row]));
@@ -359,13 +370,13 @@ async function importCategories(prisma: PrismaClient, industryId: string, data: 
   const idByCode = new Map(existing.map((row) => [row.code, row.id]));
 
   for (const category of data.categories) {
-    const row = byCode.get(category.code);
-    if (row && !importedByUs(row.metadata)) {
+    const row = byCode.get(databaseCode(category));
+    if (row && !category.takesOver && !importedByUs(row.metadata)) {
       problems.push(`category ${category.code} already exists and was not made by this importer`);
     }
-    const owner = slugOwner.get(slugify(category.code));
-    if (owner && owner !== category.code) {
-      problems.push(`category ${category.code}: slug is taken by ${owner}`);
+    const owner = slugOwner.get(category.slug);
+    if (owner && owner !== databaseCode(category)) {
+      problems.push(`category ${category.code}: slug ${category.slug} is taken by ${owner}`);
     }
   }
   if (problems.length > 0) {
@@ -377,15 +388,16 @@ async function importCategories(prisma: PrismaClient, industryId: string, data: 
   for (const category of ordered) {
     const wanted = {
       parentId: category.parentCode ? idByCode.get(category.parentCode) ?? null : null,
-      slug: slugify(category.code),
+      slug: category.slug,
       sortOrder: category.sortOrder,
       iconKey: category.iconKey ?? null,
       imageUrl: category.imageUrl ?? null,
       isActive: true,
-      metadata: { importedBy: IMPORTER } as Prisma.InputJsonValue,
+      // Rows of prisma/seed.ts are not marked as ours, so --deactivate-missing never switches them off.
+      ...(category.takesOver ? {} : { metadata: { importedBy: IMPORTER } as Prisma.InputJsonValue }),
     };
     const translations = translationRows(category.names, undefined, category.descriptions);
-    const row = byCode.get(category.code);
+    const row = byCode.get(databaseCode(category));
     if (!row) {
       count("categories", "created");
       count("categoryTranslations", "created", translations.length);
@@ -394,7 +406,7 @@ async function importCategories(prisma: PrismaClient, industryId: string, data: 
           data: {
             ...wanted,
             industryId,
-            code: category.code,
+            code: databaseCode(category),
             translations: { create: translations.map(({ language, name, description }) => ({ language, name, description })) },
           },
         });
@@ -402,6 +414,7 @@ async function importCategories(prisma: PrismaClient, industryId: string, data: 
       }
       continue;
     }
+    idByCode.set(category.code, row.id);
     const operations: Operation[] = [];
     const changes = changedFields(row as unknown as Record<string, unknown>, wanted);
     count("categories", changes ? "updated" : "unchanged");

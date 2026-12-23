@@ -1,6 +1,8 @@
 [
  {
   "code": "bakery_fresh",
+  "slug": "bakery",
+  "takesOver": null,
   "parentCode": null,
   "sortOrder": 180,
   "iconKey": "bread",
@@ -14,6 +16,8 @@
  },
  {
   "code": "bakery_fresh_bread",
+  "slug": "bread",
+  "takesOver": "bread",
   "parentCode": "bakery_fresh",
   "sortOrder": 10,
   "iconKey": "bread",
@@ -27,6 +31,8 @@
  },
  {
   "code": "bakery_fresh_savoury",
+  "slug": "snacks",
+  "takesOver": "snacks",
   "parentCode": "bakery_fresh",
   "sortOrder": 20,
   "iconKey": "puff",
@@ -40,6 +46,8 @@
  },
  {
   "code": "bakery_fresh_biscuits",
+  "slug": "bakery-biscuits",
+  "takesOver": null,
   "parentCode": "bakery_fresh",
   "sortOrder": 30,
   "iconKey": "cookie",
@@ -53,6 +61,8 @@
  },
  {
   "code": "bakery_fresh_cakes",
+  "slug": "cakes",
+  "takesOver": "cakes",
   "parentCode": "bakery_fresh",
   "sortOrder": 40,
   "iconKey": "cake",

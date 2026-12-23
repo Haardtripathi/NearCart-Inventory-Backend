@@ -185,14 +185,18 @@ def load_categories():
     result = collections.OrderedDict()
     order = collections.Counter()
     for number, parts in read_table("categories.txt"):
-        code, parent, icon, en, hi, gu, tax, aliases = (parts + [""] * 8)[:8]
-        industry = parts[8] if len(parts) > 8 and parts[8] else code.split("_")[0]
+        code, slug, parent, icon, en, hi, gu, tax, aliases = (parts + [""] * 9)[:9]
+        industry = code.split("_")[0]
+        taken_over = slug.endswith("*")
+        slug = slug.rstrip("*")
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug) or any(c["industry"] == industry and c["slug"] == slug for c in result.values()):
+            errors.append(f"categories.txt:{number}: slug {slug!r} is not valid or used twice")
         order[parent] += 1
         if code in result:
             errors.append(f"categories.txt:{number}: duplicate {code}")
         if parent and (parent not in result or result[parent]["parentCode"]):
             errors.append(f"categories.txt:{number}: parent {parent} missing or too deep")
-        result[code] = {"industry": industry, "code": code, "parentCode": parent or None, "sortOrder": order[parent] * 10,
+        result[code] = {"industry": industry, "code": code, "slug": slug, "takesOver": slug if taken_over else None, "parentCode": parent or None, "sortOrder": order[parent] * 10,
                         "iconKey": icon or None, "imageUrl": None, "names": {"EN": en, "HI": hi, "GU": gu}, "descriptions": {},
                         "_tax": tax or None, "_aliases": split_aliases(aliases)}
     return result

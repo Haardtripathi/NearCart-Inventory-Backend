@@ -1,6 +1,8 @@
 [
  {
   "code": "pharmacy_health",
+  "slug": "first-aid-health",
+  "takesOver": null,
   "parentCode": null,
   "sortOrder": 190,
   "iconKey": "health",
@@ -14,6 +16,8 @@
  },
  {
   "code": "pharmacy_health_firstaid",
+  "slug": "first-aid",
+  "takesOver": null,
   "parentCode": "pharmacy_health",
   "sortOrder": 10,
   "iconKey": "bandage",
@@ -27,6 +31,8 @@
  },
  {
   "code": "pharmacy_health_antiseptic",
+  "slug": "antiseptic",
+  "takesOver": null,
   "parentCode": "pharmacy_health",
   "sortOrder": 20,
   "iconKey": "antiseptic",
@@ -40,6 +46,8 @@
  },
  {
   "code": "pharmacy_health_balm",
+  "slug": "pain-relief",
+  "takesOver": null,
   "parentCode": "pharmacy_health",
   "sortOrder": 30,
   "iconKey": "balm",
@@ -53,6 +61,8 @@
  },
  {
   "code": "pharmacy_health_ors",
+  "slug": "ors",
+  "takesOver": null,
   "parentCode": "pharmacy_health",
   "sortOrder": 40,
   "iconKey": "ors",
@@ -66,6 +76,8 @@
  },
  {
   "code": "pharmacy_health_digestive",
+  "slug": "digestive-care",
+  "takesOver": null,
   "parentCode": "pharmacy_health",
   "sortOrder": 50,
   "iconKey": "digestive",
@@ -79,6 +91,8 @@
  },
  {
   "code": "pharmacy_health_wellness",
+  "slug": "wellness",
+  "takesOver": "wellness",
   "parentCode": "pharmacy_health",
   "sortOrder": 60,
   "iconKey": "wellness",
@@ -92,6 +106,8 @@
  },
  {
   "code": "pharmacy_hygiene",
+  "slug": "hygiene",
+  "takesOver": "hygiene",
   "parentCode": null,
   "sortOrder": 200,
   "iconKey": "hygiene",
@@ -105,6 +121,8 @@
  },
  {
   "code": "pharmacy_hygiene_feminine",
+  "slug": "sanitary-pads",
+  "takesOver": null,
   "parentCode": "pharmacy_hygiene",
   "sortOrder": 10,
   "iconKey": "pad",

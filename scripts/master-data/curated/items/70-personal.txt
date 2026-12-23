@@ -1,0 +1,247 @@
+colgate_strong_teeth_toothpaste|grocery_personal_oral|colgate|~ Strong Teeth Toothpaste|~ स्ट्रॉन्ग टीथ टूथपेस्ट|~ સ્ટ્રોંગ ટીથ ટૂથપેસ્ટ|tuthpest;manjan|8850006962503=20g 8901314765352=100g* 8901314765314=200g
+colgate_maxfresh_red_gel_toothpaste|grocery_personal_oral|colgate|~ MaxFresh Red Gel Toothpaste|~ मैक्सफ्रेश टूथपेस्ट|~ મેક્સફ્રેશ ટૂથપેસ્ટ|tuthpest|8850006962480=20g 8901314543653=450g 8901314786531=17g 8901314553065=46g
+colgate_active_salt_toothpaste|grocery_personal_oral|colgate|~ Active Salt Toothpaste|~ एक्टिव साल्ट टूथपेस्ट|~ એક્ટિવ સોલ્ટ ટૂથપેસ્ટ|namak;tuthpest|8901314009081=200g
+colgate_herbal_toothpaste|grocery_personal_oral|colgate|~ Herbal Toothpaste|~ हर्बल टूथपेस्ट|~ હર્બલ ટૂથપેસ્ટ|tuthpest|8901314644312=200g
+colgate_sensitive_toothpaste|grocery_personal_oral|colgate|~ Sensitive Toothpaste|~ सेंसिटिव टूथपेस्ट|~ સેન્સિટિવ ટૂથપેસ્ટ|tuthpest|8901314311832=160g
+colgate_sensitive_plus_toothpaste|grocery_personal_oral|colgate|~ Sensitive Plus Toothpaste|~ सेंसिटिव प्लस टूथपेस्ट|~ સેન્સિટિવ પ્લસ ટૂથપેસ્ટ|tuthpest|8901314012401=70g
+colgate_visible_white_toothpaste|grocery_personal_oral|colgate|~ Visible White Toothpaste|~ विज़िबल व्हाइट टूथपेस्ट|~ વિઝિબલ વ્હાઇટ ટૂથપેસ્ટ|tuthpest|8901314011183=50g 8901314078216=200g*
+colgate_visible_white_purple_toothpaste|grocery_personal_oral|colgate|~ Visible White Purple Toothpaste|~ विज़िबल व्हाइट पर्पल|~ વિઝિબલ વ્હાઇટ પર્પલ|tuthpest|8850006959527=60g
+colgate_total_toothpaste|grocery_personal_oral|colgate|~ Total Toothpaste|~ टोटल टूथपेस्ट|~ ટોટલ ટૂથપેસ્ટ|tuthpest|8901314857583=120g
+colgate_total_charcoal_deep_clean_toothpaste|grocery_personal_oral|colgate|~ Total Charcoal Deep Clean Toothpaste|~ टोटल चारकोल टूथपेस्ट|~ ટોટલ ચારકોલ ટૂથપેસ્ટ|tuthpest|8901314307613=120g
+colgate_toothpowder|grocery_personal_oral|colgate|~ Toothpowder|~ टूथ पाउडर|~ ટૂથ પાવડર|dant manjan;manjan|8901314013798=50g 8901314013392=100g 8901314013194=200g
+colgate_maxfresh_plax_mouthwash|grocery_personal_oral|colgate|~ MaxFresh Plax Mouthwash|~ प्लैक्स माउथवॉश|~ પ્લેક્સ માઉથવોશ||8901314077998=250ml 8901314077059=500ml
+colgate_slimsoft_charcoal_toothbrush|grocery_personal_oral|colgate|~ SlimSoft Charcoal Toothbrush|~ चारकोल टूथब्रश|~ ચારકોલ ટૂથબ્રશ|brush;tuthbrash|8901314305527=1pcs
+pepsodent_germicheck_toothpaste|grocery_personal_oral|pepsodent|~ Germicheck Toothpaste|~ जर्मीचेक टूथपेस्ट|~ જર્મીચેક ટૂથપેસ્ટ|tuthpest|8901030926587=150g 8901030970351=200g* 8901030970368=300g
+closeup_red_hot_gel_toothpaste|grocery_personal_oral|closeup|~ Red Hot Gel Toothpaste|~ रेड जेल टूथपेस्ट|~ રેડ જેલ ટૂથપેસ્ટ|tuthpest|8906073148040=150g 8906073148033=80g
+dabur_red_paste|grocery_personal_oral|dabur|~ Red Paste|~ लाल पेस्ट|~ લાલ પેસ્ટ|dabur lal;tuthpest|8901207049644=36g 8901207027253=100g* 8901207027420=300g 8901207027383=600g
+dabur_meswak_toothpaste|grocery_personal_oral|dabur|~ Meswak Toothpaste|~ मेसवाक टूथपेस्ट|~ મેસવાક ટૂથપેસ્ટ|miswak;datun|8901009111631=170g 8901207033414=300g* 8901207041679=500g
+dabur_lal_dant_manjan|grocery_personal_oral|dabur|~ Lal Dant Manjan|~ लाल दंत मंजन|~ લાલ દંત મંજન|tooth powder|89009741=50g* 89009574=55g
+dabur_dant_rakshak_toothpaste|grocery_personal_oral|dabur|~ Dant Rakshak Toothpaste|~ दंत रक्षक|~ દંત રક્ષક|tuthpest|8901207036712=350g
+patanjali_dant_kanti_natural_toothpaste|grocery_personal_oral|patanjali|~ Dant Kanti Natural Toothpaste|~ दंत कांति टूथपेस्ट|~ દંત કાંતિ ટૂથપેસ્ટ|dantkanti;tuthpest|8904109451560=100g 8904109450679=150g 8904109450327=200g*
+sensodyne_mouthwash|grocery_personal_oral|sensodyne|~ Mouthwash|~ माउथवॉश|~ માઉથવોશ||8901571013272=100ml
+sensodyne_fresh_mint_toothpaste|grocery_personal_oral|sensodyne|~ Fresh Mint Toothpaste|~ फ्रेश मिंट टूथपेस्ट|~ ફ્રેશ મિન્ટ ટૂથપેસ્ટ|tuthpest|8901571004096=75g* 8901571005666=150g 8901571013388=300g
+sensodyne_fresh_gel_toothpaste|grocery_personal_oral|sensodyne|~ Fresh Gel Toothpaste|~ फ्रेश जेल टूथपेस्ट|~ ફ્રેશ જેલ ટૂથપેસ્ટ|tuthpest|4901971004614=75g
+sensodyne_rapid_relief_toothpaste|grocery_personal_oral|sensodyne|~ Rapid Relief Toothpaste|~ रैपिड रिलीफ टूथपेस्ट|~ રેપિડ રિલીફ ટૂથપેસ્ટ|tuthpest|8901571004829=40g 8901571004836=80g*
+sensodyne_repair_protect_toothpaste|grocery_personal_oral|sensodyne|~ Repair & Protect Toothpaste|~ रिपेयर एंड प्रोटेक्ट|~ રિપેર એન્ડ પ્રોટેક્ટ|tuthpest|8901571010844=100g
+vicco_vajradanti_toothpaste|grocery_personal_oral|vicco|~ Vajradanti Toothpaste|~ वज्रदंती टूथपेस्ट|~ વજ્રદંતી ટૂથપેસ્ટ|tuthpest|8901288011004=100g 8901288012001=200g*
+vicco_vajradanti_tooth_powder|grocery_personal_oral|vicco|~ Vajradanti Tooth Powder|~ वज्रदंती दंत मंजन|~ વજ્રદંતી દંત મંજન|manjan|8901288020501=50g 8901288202020=20g-
+vicco_vajradanti_saunf_toothpaste|grocery_personal_oral|vicco|~ Vajradanti Saunf Toothpaste|~ वज्रदंती सौंफ टूथपेस्ट|~ વજ્રદંતી વરિયાળી ટૂથપેસ્ટ|variyali|8901288310206=20g
+himalaya_complete_care_toothpaste|grocery_personal_oral|himalaya|~ Complete Care Toothpaste|~ कम्प्लीट केयर टूथपेस्ट|~ કમ્પ્લીટ કેર ટૂથપેસ્ટ|tuthpest|8901138836108=150g* 8901138836306=300g
+himalaya_neem_pomegranate_toothpaste|grocery_personal_oral|himalaya|~ Neem & Pomegranate Toothpaste|~ नीम अनार टूथपेस्ट|~ લીમડો દાડમ ટૂથપેસ્ટ|tuthpest|8901138816629=150g
+himalaya_saunf_mouthwash|grocery_personal_oral|himalaya|~ Saunf Mouthwash|~ सौंफ माउथवॉश|~ વરિયાળી માઉથવોશ||8901138847920=215ml
+oral_b_crisscross_deep_clean_toothbrush|grocery_personal_oral|oral_b|~ CrissCross Deep Clean Toothbrush|~ क्रिसक्रॉस टूथब्रश|~ ક્રિસક્રોસ ટૂથબ્રશ|brush;tuthbrash|4987176239976=4pcs 4987176130051=1pcs
+ajay_medium_soft_toothbrush|grocery_personal_oral|ajay|~ Medium Soft Toothbrush|~ मीडियम सॉफ्ट टूथब्रश|~ મીડિયમ સોફ્ટ ટૂથબ્રશ|brush;tuthbrash|8908003630007=1pcs
+listerine_cool_mint_mouthwash|grocery_personal_oral|listerine|~ Cool Mint Mouthwash|~ कूल मिंट माउथवॉश|~ કૂલ મિન્ટ માઉથવોશ||8901012136010=80ml 8901012133064=500ml*
+listerine_original_mouthwash|grocery_personal_oral|listerine|~ Original Mouthwash|~ ओरिजिनल माउथवॉश|~ ઓરિજિનલ માઉથવોશ||8901012132050=250ml
+listerine_freshburst_mouthwash|grocery_personal_oral|listerine|~ Freshburst Mouthwash|~ फ्रेशबर्स्ट माउथवॉश|~ ફ્રેશબર્સ્ટ માઉથવોશ||8901012131060=500ml
+listerine_total_care_mouthwash|grocery_personal_oral|listerine|~ Total Care Mouthwash|~ टोटल केयर माउथवॉश|~ ટોટલ કેર માઉથવોશ||8850007817734=100ml
+lux_rose_vitamin_e_soap|grocery_personal_soap|lux|~ Rose & Vitamin E Soap|~ रोज़ साबुन|~ રોઝ સાબુ|sabun;sabu;nahane ka sabun|8901030539749=100g*
+lux_radiant_glow_vitamin_c_e_soap|grocery_personal_soap|lux|~ Radiant Glow Vitamin C+E Soap|~ विटामिन सी+ई साबुन|~ વિટામિન સી+ઈ સાબુ|sabun;sabu|8901030653667=3x150g
+lifebuoy_total_10_soap|grocery_personal_soap|lifebuoy|~ Total 10 Soap|~ टोटल 10 साबुन|~ ટોટલ 10 સાબુ|sabun;sabu;lal sabun|8901030971419=125g
+lifebuoy_lemon_fresh_soap|grocery_personal_soap|lifebuoy|~ Lemon Fresh Soap|~ लेमन फ्रेश साबुन|~ લેમન ફ્રેશ સાબુ|sabun;sabu|8906189773341=150g
+lifebuoy_total_10_handwash|grocery_personal_handwash|lifebuoy|~ Total 10 Handwash|~ टोटल 10 हैंडवॉश|~ ટોટલ 10 હેન્ડવોશ|hand wash|8901030904486=190ml 8901030904523=750ml* 8901030953262=1l 8901030813252=240ml-
+dove_cream_beauty_bar|grocery_personal_soap|dove|~ Cream Beauty Bar|~ क्रीम ब्यूटी साबुन|~ ક્રીમ બ્યુટી સાબુ|sabun;sabu|8901030795589=100g 8901030824968=125g* 8901030833960=3x125g 8901030838552=3x75g
+pears_pure_gentle_soap|grocery_personal_soap|pears|~ Pure & Gentle Soap|~ प्योर एंड जेंटल साबुन|~ પ્યોર એન્ડ જેન્ટલ સાબુ|sabun;sabu;glycerine|8901030766947=100g 8901030623790=125g*
+pears_oil_clear_glow_soap|grocery_personal_soap|pears|~ Oil-Clear & Glow Soap|~ ऑयल क्लियर साबुन|~ ઓઇલ ક્લિયર સાબુ|sabun;sabu|8901030871030=75g
+santoor_sandal_turmeric_soap|grocery_personal_soap|santoor|~ Sandal & Turmeric Soap|~ चंदन हल्दी साबुन|~ ચંદન હળદર સાબુ|sabun;sabu;chandan|8901399049101=60g 8901399005992=150g 8901399006715=4x75g 8901399005305=4x100g* 8901399105166=4x150g
+santoor_classic_handwash_sandalwood_tulsi|grocery_personal_handwash|santoor|~ Classic Handwash Sandalwood & Tulsi|~ क्लासिक हैंडवॉश|~ ક્લાસિક હેન્ડવોશ|hand wash|8901399241697=215ml 8901399241086=750ml*
+santoor_fresh_handwash|grocery_personal_handwash|santoor|~ Fresh Handwash|~ फ्रेश हैंडवॉश|~ ફ્રેશ હેન્ડવોશ|hand wash|8901399248092=750ml
+cinthol_original_soap|grocery_personal_soap|cinthol|~ Original Soap|~ ओरिजिनल साबुन|~ ઓરિજિનલ સાબુ|sabun;sabu|8901023000034=100g
+cinthol_lime_soap|grocery_personal_soap|cinthol|~ Lime Soap|~ लाइम साबुन|~ લાઇમ સાબુ|sabun;sabu;nimbu|8901023003622=75g 8901023010484=100g*
+godrej_no_1_lime_aloe_vera_soap|grocery_personal_soap|godrej|~ No.1 Lime & Aloe Vera Soap|~ नं.1 लाइम एलोवेरा साबुन|~ નં.1 લાઇમ એલોવેરા સાબુ|sabun;sabu;number one|8901023007477=100g
+godrej_shikakai_soap|grocery_personal_soap|godrej|~ Shikakai Soap|~ शिकाकाई साबुन|~ શિકાકાઈ સાબુ|aritha;sabu;baal dhone ka|8901023005398=50g
+godrej_magic_powder_to_liquid_handwash|grocery_personal_handwash|godrej|~ Magic Powder-to-Liquid Handwash|~ मैजिक हैंडवॉश|~ મેજિક હેન્ડવોશ|hand wash refill|8901023023460=9g 8901023029547=45g*
+hamam_neem_tulsi_aloe_soap|grocery_personal_soap|hamam|~ Neem Tulsi Aloe Soap|~ नीम साबुन|~ લીમડા સાબુ|sabun;sabu;limdo|8909106059160=100g
+medimix_classic_18_herbs_soap|grocery_personal_soap|medimix|~ Classic 18 Herbs Soap|~ आयुर्वेदिक साबुन|~ આયુર્વેદિક સાબુ|sabun;sabu|8906057533336=28g 8904018300249=125g*
+margo_neem_soap|grocery_personal_soap|margo|~ Neem Soap|~ नीम साबुन|~ લીમડા સાબુ|sabun;sabu;limdo|8902102231042=8x125g
+mysore_sandal_soap|grocery_personal_soap|mysore_sandal|~ Soap|~ साबुन|~ સાબુ|sabun;sabu;chandan|8901287100013=75g* 8901287100518=450g
+mysore_sandal_herbal_handwash|grocery_personal_handwash|mysore_sandal|~ Herbal Handwash|~ हर्बल हैंडवॉश|~ હર્બલ હેન્ડવોશ|hand wash|8901287208894=250ml
+vivel_aloe_vera_soap|grocery_personal_soap|vivel|~ Aloe Vera Soap|~ एलोवेरा साबुन|~ એલોવેરા સાબુ|sabun;sabu|8901725931773=150g
+vivel_lime_aloe_vera_soap|grocery_personal_soap|vivel|~ Lime & Aloe Vera Soap|~ लाइम एलोवेरा साबुन|~ લાઇમ એલોવેરા સાબુ|sabun;sabu|8905110008347=150g
+fiama_gel_bar_lemongrass_jojoba|grocery_personal_soap|fiama|~ Gel Bar Lemongrass & Jojoba|~ जेल बार|~ જેલ બાર|sabun;sabu|8905110001232=125g^
+gokul_santol_sandalwood_talcum_powder|grocery_personal_talc|gokul_santol|~ Sandalwood Talcum Powder|~ चंदन टैल्कम पाउडर|~ ચંદન ટેલ્કમ પાવડર|powder;talc|8906014520706=70g 8906014521406=140g* 8906014523004=300g
+chandrika_ayurvedic_soap|grocery_personal_soap|chandrika|~ Ayurvedic Soap|~ आयुर्वेदिक साबुन|~ આયુર્વેદિક સાબુ|sabun;sabu|8901370000015=75g^
+himalaya_neem_turmeric_soap|grocery_personal_soap|himalaya|~ Neem & Turmeric Soap|~ नीम हल्दी साबुन|~ લીમડો હળદર સાબુ|sabun;sabu|8901138834081=4x125g 8901138711962=75g^
+himalaya_almond_rose_soap|grocery_personal_soap|himalaya|~ Almond & Rose Soap|~ बादाम गुलाब साबुन|~ બદામ ગુલાબ સાબુ|sabun;sabu|8901138714611=125g
+dabur_germ_protection_soap|grocery_personal_soap|dabur|~ Germ Protection Soap|~ जर्म प्रोटेक्शन साबुन|~ જર્મ પ્રોટેક્શન સાબુ|sabun;sabu|8901207051340=125g
+dettol_original_soap|grocery_personal_soap|dettol|~ Original Soap|~ ओरिजिनल साबुन|~ ઓરિજિનલ સાબુ|sabun;sabu|03318643=100g*
+dettol_lime_soap|grocery_personal_soap|dettol|~ Lime Soap|~ लाइम साबुन|~ લાઇમ સાબુ|sabun;sabu|8901396389712=75g
+dettol_liquid_handwash|grocery_personal_handwash|dettol|~ Original Liquid Handwash|~ ओरिजिनल लिक्विड हैंडवॉश|~ ઓરિજિનલ લિક્વિડ હેન્ડવોશ|hand wash;haath dhone ka|8901396324584=200ml 8901396389675=675ml* 8901396387701=875ml
+dettol_skincare_liquid_handwash|grocery_personal_handwash|dettol|~ Skincare Liquid Handwash|~ स्किनकेयर हैंडवॉश|~ સ્કિનકેર હેન્ડવોશ|hand wash|8901396389682=675ml
+dettol_hand_sanitizer|grocery_personal_handwash|dettol|~ Hand Sanitizer|~ हैंड सैनिटाइज़र|~ હેન્ડ સેનિટાઇઝર|sanitiser|8901396602361=47ml
+dettol_icy_cool_body_wash|grocery_personal_soap|dettol|~ Icy Cool Body Wash|~ बॉडी वॉश|~ બોડી વોશ|shower gel|8901396368205=250ml
+savlon_moisture_shield_handwash|grocery_personal_handwash|savlon|~ Moisture Shield Handwash|~ हैंडवॉश|~ હેન્ડવોશ|hand wash|8901725971816=80ml 8901725971250=200ml*
+savlon_herbal_sensitive_handwash|grocery_personal_handwash|savlon|~ Herbal Sensitive Handwash|~ हर्बल सेंसिटिव हैंडवॉश|~ હર્બલ સેન્સિટિવ હેન્ડવોશ|hand wash|8901725971502=460ml
+savlon_germ_protection_wipes|grocery_personal_handwash|savlon|~ Germ Protection Wipes|~ वेट वाइप्स|~ વેટ વાઇપ્સ|wipes|8905110003168=72pcs
+himalaya_pure_hands_tulsi_aloe_handwash|grocery_personal_handwash|himalaya|~ Pure Hands Tulsi & Aloe Handwash|~ प्योर हैंड्स हैंडवॉश|~ પ્યોર હેન્ડ્સ હેન્ડવોશ|hand wash|8901138009991=675ml
+himalaya_pure_hands_orange_sanitizer|grocery_personal_handwash|himalaya|~ Pure Hands Orange Sanitizer|~ प्योर हैंड्स सैनिटाइज़र|~ પ્યોર હેન્ડ્સ સેનિટાઇઝર|sanitiser|8901138847326=85ml
+patanjali_herbal_handwash|grocery_personal_handwash|patanjali|~ Herbal Handwash|~ हर्बल हैंडवॉश|~ હર્બલ હેન્ડવોશ|hand wash|8904422708037=250ml
+nivea_waterlily_oil_shower_gel|grocery_personal_soap|nivea|~ Waterlily & Oil Shower Gel|~ शॉवर जेल|~ શાવર જેલ|body wash|8904256000659=250ml
+nivea_fresh_pure_shower_gel|grocery_personal_soap|nivea|~ Fresh Pure Shower Gel|~ फ्रेश प्योर शॉवर जेल|~ ફ્રેશ પ્યોર શાવર જેલ|body wash|8904256007917=125ml
+pears_naturale_body_wash|grocery_personal_soap|pears|~ Naturale Body Wash|~ बॉडी वॉश|~ બોડી વોશ|shower gel|8901030753992=250ml
+clinic_plus_strong_long_shampoo|grocery_personal_shampoo|clinic_plus|~ Strong & Long Shampoo|~ स्ट्रॉन्ग एंड लॉन्ग शैंपू|~ સ્ટ્રોંગ એન્ડ લોંગ શેમ્પૂ|shampu;champu|8901030984709=50ml 8901030937163=80ml*
+clinic_plus_coconut_hair_oil|grocery_personal_hairoil|clinic_plus|~ Coconut Hair Oil|~ नारियल तेल|~ નાળિયેર તેલ|nariyal tel|8901030558924=100ml
+sunsilk_black_shine_shampoo|grocery_personal_shampoo|sunsilk|~ Black Shine Shampoo|~ ब्लैक शाइन शैंपू|~ બ્લેક શાઇન શેમ્પૂ|shampu;champu|8909106023772=180ml^
+sunsilk_hairfall_solution_shampoo|grocery_personal_shampoo|sunsilk|~ Hairfall Solution Shampoo|~ हेयरफॉल सॉल्यूशन शैंपू|~ હેરફોલ સોલ્યુશન શેમ્પૂ|shampu;champu|8961014270006=180ml^
+sunsilk_thick_long_conditioner|grocery_personal_shampoo|sunsilk|~ Thick & Long Conditioner|~ थिक एंड लॉन्ग कंडीशनर|~ થિક એન્ડ લોંગ કન્ડિશનર||8909106034037=180ml^
+sunsilk_black_shine_conditioner|grocery_personal_shampoo|sunsilk|~ Black Shine Conditioner|~ ब्लैक शाइन कंडीशनर|~ બ્લેક શાઇન કન્ડિશનર||8909106034051=180ml^
+sunsilk_jojoba_onion_shampoo|grocery_personal_shampoo|sunsilk|~ Jojoba & Onion Shampoo|~ अनियन जोजोबा शैंपू|~ ઓનિયન જોજોબા શેમ્પૂ|shampu;champu;sachet|8901030902628=6ml
+dove_daily_shine_shampoo|grocery_personal_shampoo|dove|~ Daily Shine Shampoo|~ डेली शाइन शैंपू|~ ડેલી શાઇન શેમ્પૂ|shampu;champu|8901030703805=180ml* 8909106035836=1l 8901030962653=6ml 8901030945359=650ml
+dove_hair_fall_rescue_shampoo|grocery_personal_shampoo|dove|~ Hair Fall Rescue Shampoo|~ हेयर फॉल रेस्क्यू शैंपू|~ હેર ફોલ રેસ્ક્યુ શેમ્પૂ|shampu;champu|8906073147319=340ml^ 8909106035812=1l 8901030945373=650ml
+dove_intense_repair_shampoo|grocery_personal_shampoo|dove|~ Intense Repair Shampoo|~ इंटेंस रिपेयर शैंपू|~ ઇન્ટેન્સ રિપેર શેમ્પૂ|shampu;champu|8901030945489=340ml* 8901030945366=650ml 8909106035829=1l
+dove_dryness_care_shampoo|grocery_personal_shampoo|dove|~ Dryness Care Shampoo|~ ड्राइनेस केयर शैंपू|~ ડ્રાયનેસ કેર શેમ્પૂ|shampu;champu|8909106035706=340ml
+dove_anti_dandruff_shampoo|grocery_personal_shampoo|dove|~ Anti-Dandruff Shampoo|~ एंटी डैंड्रफ शैंपू|~ એન્ટી ડેન્ડ્રફ શેમ્પૂ|shampu;champu;khoda|8909106035782=180ml 8909106035874=650ml
+dove_hair_fall_rescue_conditioner|grocery_personal_shampoo|dove|~ Hair Fall Rescue Conditioner|~ हेयर फॉल रेस्क्यू कंडीशनर|~ હેર ફોલ રેસ્ક્યુ કન્ડિશનર||8909106019737=180ml^
+dove_intense_repair_conditioner|grocery_personal_shampoo|dove|~ Intense Repair Conditioner|~ इंटेंस रिपेयर कंडीशनर|~ ઇન્ટેન્સ રિપેર કન્ડિશનર||8909106019690=180ml^
+dove_daily_shine_conditioner|grocery_personal_shampoo|dove|~ Daily Shine Conditioner|~ डेली शाइन कंडीशनर|~ ડેલી શાઇન કન્ડિશનર||8909106019720=180ml^
+head_shoulders_cool_menthol_shampoo|grocery_personal_shampoo|head_shoulders|~ Cool Menthol Shampoo|~ कूल मेंथॉल शैंपू|~ કૂલ મેન્થોલ શેમ્પૂ|shampu;champu;khoda;dandruff|4902430345675=5ml 4987176073099=340ml- 4987176072856=180ml^*
+head_shoulders_smooth_silky_shampoo|grocery_personal_shampoo|head_shoulders|~ Smooth & Silky Shampoo|~ स्मूद एंड सिल्की शैंपू|~ સ્મૂધ એન્ડ સિલ્કી શેમ્પૂ|shampu;champu;khoda;dandruff|4987176073105=180ml^ 4987176072931=650ml
+head_shoulders_anti_hairfall_shampoo|grocery_personal_shampoo|head_shoulders|~ Anti-Hairfall Shampoo|~ एंटी हेयरफॉल शैंपू|~ એન્ટી હેરફોલ શેમ્પૂ|shampu;champu;khoda|4987176073112=340ml^
+head_shoulders_silky_black_shampoo|grocery_personal_shampoo|head_shoulders|~ Silky Black Shampoo|~ सिल्की ब्लैक शैंपू|~ સિલ્કી બ્લેક શેમ્પૂ|shampu;champu;khoda|4987176074188=180ml^
+chik_shampoo|grocery_personal_shampoo|chik|~ Shampoo|~ शैंपू|~ શેમ્પૂ|shampu;champu;sachet|8902979002035=6ml 8902979025867=340ml*
+nyle_anti_hairfall_shampoo|grocery_personal_shampoo|nyle|~ Anti-Hairfall Shampoo|~ एंटी हेयरफॉल शैंपू|~ એન્ટી હેરફોલ શેમ્પૂ|shampu;champu|8902979053990=400ml
+nyle_anti_dandruff_shampoo|grocery_personal_shampoo|nyle|~ Anti-Dandruff Shampoo|~ एंटी डैंड्रफ शैंपू|~ એન્ટી ડેન્ડ્રફ શેમ્પૂ|shampu;champu|8902979027724=400ml
+nyle_dryness_hydration_shampoo|grocery_personal_shampoo|nyle|~ Dryness Hydration Shampoo|~ ड्राइनेस हाइड्रेशन शैंपू|~ ડ્રાયનેસ હાઇડ્રેશન શેમ્પૂ|shampu;champu|8902979054058=300ml
+meera_shampoo_shikakai_badam|grocery_personal_shampoo|meera|~ Shampoo Shikakai & Badam|~ शैंपू शिकाकाई बादाम|~ શેમ્પૂ શિકાકાઈ બદામ|shampu;champu|8902979015332=80ml 8902979022781=180ml 8902979026840=650ml*
+meera_anti_dandruff_shampoo|grocery_personal_shampoo|meera|~ Anti-Dandruff Shampoo|~ एंटी डैंड्रफ शैंपू|~ એન્ટી ડેન્ડ્રફ શેમ્પૂ|shampu;sachet|8902979029025=5.5ml
+meera_herbal_hairwash_powder|grocery_personal_shampoo|meera|~ Herbal Hairwash Powder|~ हर्बल हेयरवॉश पाउडर|~ હર્બલ હેરવોશ પાવડર|shikakai powder;aritha|8902979023177=120g
+vatika_health_shampoo|grocery_personal_shampoo|vatika|~ Health Shampoo|~ हेल्थ शैंपू|~ હેલ્થ શેમ્પૂ|shampu;champu|3948207023156=6.6ml
+dabur_almond_shampoo|grocery_personal_shampoo|dabur|~ Almond Shampoo|~ बादाम शैंपू|~ બદામ શેમ્પૂ|badam;shampu|8901207025563=650ml
+himalaya_anti_hair_fall_bhringaraja_shampoo|grocery_personal_shampoo|himalaya|~ Anti-Hair Fall Bhringaraja Shampoo|~ भृंगराज शैंपू|~ ભૃંગરાજ શેમ્પૂ|shampu;champu;bhringraj|8901138002428=340ml 8901138002435=650ml 8901138002442=1l
+patanjali_kesh_kanti_hair_cleanser|grocery_personal_shampoo|patanjali|~ Kesh Kanti Hair Cleanser|~ केश कांति शैंपू|~ કેશ કાંતિ શેમ્પૂ|shampu;champu|8904100018816=5.5ml 8904422708365=200ml^*
+patanjali_kesh_kanti_reetha_hair_cleanser|grocery_personal_shampoo|patanjali|~ Kesh Kanti Reetha Hair Cleanser|~ केश कांति रीठा शैंपू|~ કેશ કાંતિ અરીઠા શેમ્પૂ|shampu;aritha;reetha|8904422714441=180ml
+mamaearth_onion_shampoo|grocery_personal_shampoo|mamaearth|~ Onion Shampoo|~ अनियन शैंपू|~ ઓનિયન શેમ્પૂ|shampu;pyaz;dungli|8906087775829=200ml
+kesh_king_anti_hairfall_shampoo|grocery_personal_shampoo|kesh_king|~ Anti-Hairfall Shampoo|~ शैंपू|~ શેમ્પૂ|shampu;champu|8901248240284=340ml* 8901248240314=600ml
+park_avenue_beer_shampoo|grocery_personal_shampoo|park_avenue|~ Beer Shampoo|~ बीयर शैंपू|~ બીયર શેમ્પૂ|shampu;champu|8901277013125=350ml^
+parachute_pure_coconut_oil|grocery_personal_hairoil|parachute|~ Pure Coconut Oil|~ नारियल तेल|~ નાળિયેર તેલ|nariyal tel;kopra tel;khopra;tel|89007426=25ml 89002940=100ml 8901088167956=200ml 8901088047142=250ml 8901200200073=300ml 8901088150521=500ml* 8901088102872=600ml 8901088043953=1l
+parachute_advansed_gold_coconut_hair_oil|grocery_personal_hairoil|parachute|~ Advansed Gold Coconut Hair Oil|~ एडवांस्ड गोल्ड नारियल तेल|~ એડવાન્સ્ડ ગોલ્ડ નાળિયેર તેલ|nariyal tel;kopra tel|8901088150729=190ml 8901088150095=280ml*
+parachute_advansed_aloe_vera_hair_oil|grocery_personal_hairoil|parachute|~ Advansed Aloe Vera Hair Oil|~ एलोवेरा नारियल तेल|~ એલોવેરા નાળિયેર તેલ|nariyal tel;kopra tel|8901088209885=75ml 8901088210393=400ml*
+parachute_advansed_jasmine_gold_hair_oil|grocery_personal_hairoil|parachute|~ Advansed Jasmine Gold Hair Oil|~ जैस्मिन नारियल तेल|~ જાસ્મિન નાળિયેર તેલ|nariyal tel;chameli|8901088157674=90ml 8901088045674=190ml*
+parachute_advansed_ayurvedic_hot_oil|grocery_personal_hairoil|parachute|~ Advansed Ayurvedic Hot Oil|~ आयुर्वेदिक हॉट ऑयल|~ આયુર્વેદિક હોટ ઓઇલ|nariyal tel|8901088047265=300ml
+parachute_advansed_body_lotion|grocery_personal_skin|parachute|~ Advansed Body Lotion|~ बॉडी लोशन|~ બોડી લોશન|cream|8901088051613=250ml 8901088064590=400ml*
+parachute_advansed_men_hair_cream|grocery_personal_shaving|parachute|~ Advansed Men Hair Cream|~ मेन हेयर क्रीम|~ મેન હેર ક્રીમ|hair cream|8901088023573=100g
+keo_karpin_hair_oil|grocery_personal_hairoil|keo_karpin|~ Hair Oil|~ हेयर ऑयल|~ હેર ઓઇલ|tel|8906014201100=50ml 8906014201209=100ml*
+parachute_advansed_amla_hair_oil|grocery_personal_hairoil|parachute|~ Advansed Amla Hair Oil|~ आंवला तेल|~ આમળા તેલ|amla tel|8901200200097=300ml
+nihar_naturals_hair_oil|grocery_personal_hairoil|nihar|~ Naturals Hair Oil|~ नेचुरल्स हेयर ऑयल|~ નેચરલ્સ હેર ઓઇલ|tel;nariyal tel|8901088210577=175ml
+nihar_shanti_badam_amla_hair_oil|grocery_personal_hairoil|nihar|~ Shanti Badam Amla Hair Oil|~ शांति बादाम आंवला तेल|~ શાંતિ બદામ આમળા તેલ|badam tel;amla tel|8901088705622=300ml^
+bajaj_almond_drops_hair_oil|grocery_personal_hairoil|bajaj|~ Almond Drops Hair Oil|~ आलमंड ड्रॉप्स तेल|~ આલ્મન્ડ ડ્રોપ્સ તેલ|badam tel;tel|8906014765916=20ml 8906014765947=45ml 8906014765961=95ml 8906014765978=190ml*
+bajaj_coconut_oil|grocery_personal_hairoil|bajaj|~ Coconut Oil|~ नारियल तेल|~ નાળિયેર તેલ|nariyal tel;kopra tel|8906014762830=300ml 8906014762465=600ml*
+bajaj_almond_drops_moisturising_soap|grocery_personal_soap|bajaj|~ Almond Drops Moisturising Soap|~ आलमंड ड्रॉप्स साबुन|~ આલ્મન્ડ ડ્રોપ્સ સાબુ|badam sabun;sabu|8906014764827=5x125g
+dabur_amla_hair_oil|grocery_personal_hairoil|dabur|~ Amla Hair Oil|~ आंवला तेल|~ આમળા તેલ|amla tel;aamla;tel|8901207038389=180ml 8901207050466=450ml* 8901207031717=550ml
+dabur_brahmi_amla_hair_oil|grocery_personal_hairoil|dabur|~ Brahmi Amla Hair Oil|~ ब्राह्मी आंवला तेल|~ બ્રાહ્મી આમળા તેલ|amla tel|8901207028809=500ml
+dabur_anmol_gold_coconut_oil|grocery_personal_hairoil|dabur|~ Anmol Gold Coconut Oil|~ अनमोल गोल्ड नारियल तेल|~ અનમોલ ગોલ્ડ નાળિયેર તેલ|nariyal tel;kopra tel|8901207045813=175ml 8901207038334=550ml* 8901207034459=900ml
+dabur_badam_tel|grocery_personal_hairoil|dabur|~ Badam Tel|~ रोगन बादाम|~ બદામ તેલ|roghan badam shirin;almond oil|8901207040450=100ml
+vatika_enriched_coconut_hair_oil|grocery_personal_hairoil|vatika|~ Enriched Coconut Hair Oil|~ एनरिच्ड नारियल तेल|~ એનરિચ્ડ નાળિયેર તેલ|nariyal tel;tel|8901207096662=300ml 8901207038457=405ml*
+navratna_ayurvedic_oil|grocery_personal_hairoil|navratna|~ Ayurvedic Oil|~ आयुर्वेदिक तेल|~ આયુર્વેદિક તેલ|thanda tel;navratan|8901248104906=90ml
+kesh_king_ayurvedic_hair_oil|grocery_personal_hairoil|kesh_king|~ Ayurvedic Hair Oil|~ आयुर्वेदिक तेल|~ આયુર્વેદિક તેલ|tel|8901248456005=100ml 8901248297127=300ml*
+indulekha_bringha_hair_oil|grocery_personal_hairoil|indulekha|~ Bringha Hair Oil|~ भृंगा तेल|~ ભૃંગા તેલ|bhringraj tel|8901030586101=100ml
+patanjali_kesh_kanti_hair_oil|grocery_personal_hairoil|patanjali|~ Kesh Kanti Hair Oil|~ केश कांति तेल|~ કેશ કાંતિ તેલ|tel|8904109463082=300ml
+mamaearth_onion_hair_oil|grocery_personal_hairoil|mamaearth|~ Onion Hair Oil|~ अनियन हेयर ऑयल|~ ઓનિયન હેર ઓઇલ|pyaz tel;dungli|8906087771883=150ml 8906087772491=250ml*
+streax_hair_serum|grocery_personal_hairoil|streax|~ Hair Serum|~ हेयर सीरम|~ હેર સીરમ||8901247575882=200ml
+livon_hair_serum|grocery_personal_hairoil|livon|~ Hair Serum|~ हेयर सीरम|~ હેર સીરમ||8901088200073=50ml
+godrej_expert_rich_creme_black_brown|grocery_personal_haircolour|godrej|~ Expert Rich Creme Black Brown|~ एक्सपर्ट हेयर कलर|~ એક્સપર્ટ હેર કલર|hair dye;mehendi|8901023019883=20g
+nupur_henna|grocery_personal_haircolour|nupur|~ Henna|~ मेहंदी|~ મહેંદી|mehendi;mehndi;hair colour|8901023018602=75g
+banjaras_natural_henna_with_herbs|grocery_personal_haircolour|banjaras|~ Natural Henna with Herbs|~ मेहंदी|~ મહેંદી|mehendi;mehndi|8906050593528=100g^
+garnier_color_naturals_natural_black|grocery_personal_haircolour|garnier|~ Color Naturals Natural Black|~ कलर नैचुरल्स ब्लैक|~ કલર નેચરલ્સ બ્લેક|hair dye|8901526204731=1pcs
+streax_cream_hair_colour_dark_brown|grocery_personal_haircolour|streax|~ Cream Hair Colour Dark Brown|~ क्रीम हेयर कलर डार्क ब्राउन|~ ક્રીમ હેર કલર ડાર્ક બ્રાઉન|hair dye|8901247571921=1pcs
+ponds_bright_beauty_serum_cream|grocery_personal_face|ponds|~ Bright Beauty Serum Cream|~ ब्राइट ब्यूटी क्रीम|~ બ્રાઇટ બ્યુટી ક્રીમ|face cream|8901030997105=35g 8901030997112=50g*
+ponds_super_light_gel|grocery_personal_face|ponds|~ Super Light Gel|~ सुपर लाइट जेल|~ સુપર લાઇટ જેલ|face cream|8901030702884=50ml* 8901030865381=100ml 8901030883255=200ml
+ponds_light_moisturiser|grocery_personal_face|ponds|~ Light Moisturiser|~ लाइट मॉइस्चराइज़र|~ લાઇટ મોઇશ્ચરાઇઝર|cream|8901030865466=50ml 8901030865411=200ml*
+ponds_cold_cream|grocery_personal_face|ponds|~ Cold Cream|~ कोल्ड क्रीम|~ કોલ્ડ ક્રીમ|cream|8901030865480=55ml
+ponds_pure_detox_face_wash|grocery_personal_face|ponds|~ Pure Detox Face Wash|~ प्योर डिटॉक्स फेस वॉश|~ પ્યોર ડિટોક્સ ફેસ વોશ|facewash|8901030937521=100g
+ponds_bright_beauty_face_wash|grocery_personal_face|ponds|~ Bright Beauty Face Wash|~ ब्राइट ब्यूटी फेस वॉश|~ બ્રાઇટ બ્યુટી ફેસ વોશ|facewash|8901030989827=50g
+ponds_dreamflower_talcum_powder|grocery_personal_talc|ponds|~ Dreamflower Talcum Powder|~ ड्रीमफ्लावर पाउडर|~ ડ્રીમફ્લાવર પાવડર|powder;talc|8909106010772=19g 8901030869013=100g* 8901030531897=200g 8901030868993=400g
+ponds_sandal_talcum_powder|grocery_personal_talc|ponds|~ Sandal Talcum Powder|~ सैंडल पाउडर|~ સેન્ડલ પાવડર|chandan powder;talc|8901030869129=50g 8901030524042=100g* 8901030869105=300g
+ponds_magic_talcum_powder|grocery_personal_talc|ponds|~ Magic Talcum Powder|~ मैजिक पाउडर|~ મેજિક પાવડર|powder;talc|8901030868979=50g
+ponds_starlight_talcum_powder|grocery_personal_talc|ponds|~ Starlight Talcum Powder|~ स्टारलाइट पाउडर|~ સ્ટારલાઇટ પાવડર|powder;talc|8901030869082=50g
+glow_lovely_advanced_multivitamin_cream|grocery_personal_face|glow_lovely|~ Advanced Multivitamin Cream|~ मल्टीविटामिन क्रीम|~ મલ્ટીવિટામિન ક્રીમ|fair lovely;face cream|8901030022951=25g 8901030942709=80g* 8901030942693=110g
+himalaya_purifying_neem_face_wash|grocery_personal_face|himalaya|~ Purifying Neem Face Wash|~ नीम फेस वॉश|~ લીમડા ફેસ વોશ|facewash;limdo|8901138513627=15ml 8901138512187=50ml 8901138511784=150ml* 8901138851248=200ml
+himalaya_moisturizing_aloe_vera_face_wash|grocery_personal_face|himalaya|~ Moisturizing Aloe Vera Face Wash|~ एलोवेरा फेस वॉश|~ એલોવેરા ફેસ વોશ|facewash|8901138505530=100ml 8901138500054=150ml*
+himalaya_oil_clear_lemon_face_wash|grocery_personal_face|himalaya|~ Oil Clear Lemon Face Wash|~ लेमन फेस वॉश|~ લેમન ફેસ વોશ|facewash|8901138509217=50ml 8901138505547=100ml*
+himalaya_natural_glow_kesar_face_wash|grocery_personal_face|himalaya|~ Natural Glow Kesar Face Wash|~ केसर फेस वॉश|~ કેસર ફેસ વોશ|facewash|8901138819668=100ml
+himalaya_neem_face_scrub|grocery_personal_face|himalaya|~ Neem Face Scrub|~ नीम फेस स्क्रब|~ લીમડા ફેસ સ્ક્રબ|scrub|8901138821913=50g-
+himalaya_lip_balm|grocery_personal_face|himalaya|~ Lip Balm|~ लिप बाम|~ લિપ બામ||8901138509231=10g
+himalaya_nourishing_body_lotion|grocery_personal_skin|himalaya|~ Nourishing Body Lotion|~ नरिशिंग बॉडी लोशन|~ નરિશિંગ બોડી લોશન|cream|8901138508166=400ml
+himalaya_cocoa_butter_intensive_body_lotion|grocery_personal_skin|himalaya|~ Cocoa Butter Intensive Body Lotion|~ कोको बटर बॉडी लोशन|~ કોકો બટર બોડી લોશન|cream|8901138508142=200ml
+himalaya_nourishing_skin_cream|grocery_personal_skin|himalaya|~ Nourishing Skin Cream|~ नरिशिंग स्किन क्रीम|~ નરિશિંગ સ્કિન ક્રીમ|cream|8901138835286=200ml
+himalaya_foot_care_cream|grocery_personal_skin|himalaya|~ Foot Care Cream|~ फुट केयर क्रीम|~ ફુટ કેર ક્રીમ|crack heel;fati edi|8901138815448=50g 8901138500481=75g*
+garnier_men_turbo_bright_face_wash|grocery_personal_face|garnier|~ Men Turbo Bright Face Wash|~ मेन टर्बो ब्राइट फेस वॉश|~ મેન ટર્બો બ્રાઇટ ફેસ વોશ|facewash|8901526600274=50g
+garnier_bright_complete_vitamin_c_serum_cream|grocery_personal_face|garnier|~ Bright Complete Vitamin C Serum Cream|~ ब्राइट कम्प्लीट क्रीम|~ બ્રાઇટ કમ્પ્લીટ ક્રીમ|face cream|8901526005178=45g
+mamaearth_ubtan_face_wash|grocery_personal_face|mamaearth|~ Ubtan Face Wash|~ उबटन फेस वॉश|~ ઉબટન ફેસ વોશ|facewash|8906087770671=100g
+mamaearth_vitamin_c_face_wash|grocery_personal_face|mamaearth|~ Vitamin C Face Wash|~ विटामिन सी फेस वॉश|~ વિટામિન સી ફેસ વોશ|facewash|8906087777762=100g* 8906087773924=250ml
+mamaearth_vitamin_c_daily_glow_sunscreen|grocery_personal_face|mamaearth|~ Vitamin C Daily Glow Sunscreen|~ सनस्क्रीन|~ સનસ્ક્રીન||8904417305258=50g
+patanjali_saundarya_aloe_vera_gel|grocery_personal_face|patanjali|~ Saundarya Aloe Vera Gel|~ सौंदर्य एलोवेरा जेल|~ સૌંદર્ય એલોવેરા જેલ|kunvarpathu;gwarpatha|8904109400643=150ml
+patanjali_saundarya_face_wash|grocery_personal_face|patanjali|~ Saundarya Face Wash|~ सौंदर्य फेस वॉश|~ સૌંદર્ય ફેસ વોશ|facewash|8904109450426=60g
+patanjali_beauty_cream|grocery_personal_face|patanjali|~ Beauty Cream|~ ब्यूटी क्रीम|~ બ્યુટી ક્રીમ|face cream|8904109450167=50g
+vicco_turmeric_skin_cream|grocery_personal_face|vicco|~ Turmeric Skin Cream|~ हल्दी क्रीम|~ હળદર ક્રીમ|haldi cream;vanishing cream|8901288030159=30g^
+everyuth_walnut_scrub_sachet|grocery_personal_face|everyuth|~ Walnut Scrub Sachet|~ वॉलनट स्क्रब|~ વોલનટ સ્ક્રબ|scrub|8901120141043=7g
+everyuth_golden_glow_peel_off_mask|grocery_personal_face|everyuth|~ Golden Glow Peel-Off Mask|~ पील ऑफ मास्क|~ પીલ ઓફ માસ્ક||8901548147184=50g^
+dabur_gulabari_rose_water|grocery_personal_face|dabur|~ Gulabari Rose Water|~ गुलाबरी गुलाब जल|~ ગુલાબરી ગુલાબ જળ|gulab jal;gulabjal|8901207040795=120ml
+nivea_soft_cream|grocery_personal_skin|nivea|~ Soft Cream|~ सॉफ्ट क्रीम|~ સોફ્ટ ક્રીમ|cream|42420002=100ml* 42204084=200ml
+nivea_creme|grocery_personal_skin|nivea|~ Creme|~ क्रीम|~ ક્રીમ|cream|42204244=60ml
+nivea_nourishing_body_lotion|grocery_personal_skin|nivea|~ Nourishing Body Lotion|~ नरिशिंग बॉडी लोशन|~ નરિશિંગ બોડી લોશન|body milk|42316718=120ml
+nivea_aloe_hydration_body_lotion|grocery_personal_skin|nivea|~ Aloe Hydration Body Lotion|~ एलो बॉडी लोशन|~ એલો બોડી લોશન|cream|8904256021234=75ml 8904256010139=120ml* 8904256002479=200ml 8904256009812=600ml
+nivea_cocoa_nourish_body_lotion|grocery_personal_skin|nivea|~ Cocoa Nourish Body Lotion|~ कोको बॉडी लोशन|~ કોકો બોડી લોશન|cream|8904256000109=400ml
+nivea_pearl_beauty_roll_on|grocery_personal_deo|nivea|~ Pearl & Beauty Roll-On|~ पर्ल एंड ब्यूटी रोल ऑन|~ પર્લ એન્ડ બ્યુટી રોલ ઓન|deo|8904256018159=50ml
+nivea_men_fresh_active_roll_on|grocery_personal_deo|nivea|~ Men Fresh Active Roll-On|~ मेन फ्रेश एक्टिव रोल ऑन|~ મેન ફ્રેશ એક્ટિવ રોલ ઓન|deo|4005900294456=50ml
+nivea_men_fresh_active_deodorant|grocery_personal_deo|nivea|~ Men Fresh Active Deodorant|~ मेन फ्रेश एक्टिव डियो|~ મેન ફ્રેશ એક્ટિવ ડિયો|deo|8904256002820=150ml
+nivea_men_silver_protect_roll_on|grocery_personal_deo|nivea|~ Men Silver Protect Roll-On|~ मेन सिल्वर प्रोटेक्ट रोल ऑन|~ મેન સિલ્વર પ્રોટેક્ટ રોલ ઓન|deo|4005900354242=50ml
+vaseline_original_petroleum_jelly|grocery_personal_skin|vaseline|~ Original Petroleum Jelly|~ पेट्रोलियम जेली|~ પેટ્રોલિયમ જેલી|jelly;veslin|8901030916267=20g 8901030734168=85g*
+vaseline_deep_moisture_body_lotion|grocery_personal_skin|vaseline|~ Deep Moisture Body Lotion|~ डीप मॉइस्चर लोशन|~ ડીપ મોઇશ્ચર લોશન|cream|8901030978449=90ml 8901030971839=400ml* 8901030971877=600ml
+vaseline_cocoa_glow_body_lotion|grocery_personal_skin|vaseline|~ Cocoa Glow Body Lotion|~ कोको ग्लो लोशन|~ કોકો ગ્લો લોશન|cream|8901030912344=100ml* 8901030971921=600ml
+vaseline_healthy_bright_body_lotion|grocery_personal_skin|vaseline|~ Healthy Bright Body Lotion|~ हेल्दी ब्राइट लोशन|~ હેલ્ધી બ્રાઇટ લોશન|cream|8901030560842=40ml 8901030890772=400ml*
+vaseline_lip_therapy_rosy_lips|grocery_personal_skin|vaseline|~ Lip Therapy Rosy Lips|~ लिप थेरेपी|~ લિપ થેરાપી|lip balm|8901030855672=17g
+vaseline_cocoa_lip_therapy|grocery_personal_skin|vaseline|~ Cocoa Lip Therapy|~ कोको लिप थेरेपी|~ કોકો લિપ થેરાપી|lip balm|8901030840821=17g
+boroplus_aloe_neem_body_lotion|grocery_personal_skin|boroplus|~ Aloe Neem Body Lotion|~ बॉडी लोशन|~ બોડી લોશન|cream|8901248126489=100ml 8901248126359=400ml*
+boroplus_aloe_vera_gel|grocery_personal_skin|boroplus|~ Aloe Vera Gel|~ एलोवेरा जेल|~ એલોવેરા જેલ||8901248154130=150ml
+boroline_antiseptic_cream|grocery_personal_skin|boroline|~ Antiseptic Cream|~ एंटीसेप्टिक क्रीम|~ એન્ટિસેપ્ટિક ક્રીમ|cream|8901531300305=6g
+joy_honey_almonds_body_lotion|grocery_personal_skin|joy|~ Honey & Almonds Body Lotion|~ हनी आलमंड बॉडी लोशन|~ હની આલ્મન્ડ બોડી લોશન|cream|8904035416039=300ml* 8904035422092=750ml
+joy_skin_fruits_face_wash|grocery_personal_skin|joy|~ Skin Fruits Face Wash|~ फ्रूट फेस वॉश|~ ફ્રૂટ ફેસ વોશ|facewash|8904035416411=50ml
+patanjali_body_lotion|grocery_personal_skin|patanjali|~ Body Lotion|~ बॉडी लोशन|~ બોડી લોશન|cream|8904109400049=100ml
+veet_hair_removal_cream|grocery_personal_skin|veet|~ Hair Removal Cream|~ हेयर रिमूवल क्रीम|~ હેર રિમૂવલ ક્રીમ|baal hatane ki cream|8901396368007=25g
+dermicool_prickly_heat_powder|grocery_personal_talc|dermicool|~ Prickly Heat Powder|~ घमौरी पाउडर|~ અળાઈ પાવડર|alai powder;ghamori|8901248164207=150g
+eva_perfumed_talc|grocery_personal_talc|eva|~ Perfumed Talc|~ टैल्कम पाउडर|~ ટેલ્કમ પાવડર|powder|8902618000378=50g
+yardley_english_lavender_talc|grocery_personal_talc|yardley|~ English Lavender Talc|~ लैवेंडर टैल्क|~ લેવેન્ડર ટેલ્ક|powder|8903105010269=100g
+yardley_morning_dew_talc|grocery_personal_talc|yardley|~ Morning Dew Talc|~ मॉर्निंग ड्यू टैल्क|~ મોર્નિંગ ડ્યૂ ટેલ્ક|powder|9909205010818=100g
+yardley_gold_deodorizing_talc|grocery_personal_talc|yardley|~ Gold Deodorizing Talc|~ गोल्ड टैल्क|~ ગોલ્ડ ટેલ્ક|powder|01018111=250g
+wild_stone_red_deodorant|grocery_personal_deo|wild_stone|~ Red Deodorant|~ रेड डियो|~ રેડ ડિયો|deo;perfume|8904006307267=225ml
+wild_stone_ultra_sensual_deodorant|grocery_personal_deo|wild_stone|~ Ultra Sensual Deodorant|~ अल्ट्रा सेंशुअल डियो|~ અલ્ટ્રા સેન્સ્યુઅલ ડિયો|deo;perfume|8904006307151=225ml
+wild_stone_deodorant_soap|grocery_personal_soap|wild_stone|~ Deodorant Soap|~ डियो साबुन|~ ડિયો સાબુ|sabun;sabu|8904006303290=125g
+park_avenue_voyage_deodorant|grocery_personal_deo|park_avenue|~ Voyage Deodorant|~ वॉयेज डियो|~ વોયેજ ડિયો|deo;perfume|8901277014481=220ml
+park_avenue_neo_deodorant|grocery_personal_deo|park_avenue|~ Neo Deodorant|~ नियो डियो|~ નિયો ડિયો|deo;perfume|8901277015327=220ml
+park_avenue_deodorant_soap|grocery_personal_soap|park_avenue|~ Deodorant Soap|~ डियो साबुन|~ ડિયો સાબુ|sabun;sabu|8901277018922=4x125g
+denver_hamilton_deodorant|grocery_personal_deo|denver|~ Hamilton Deodorant|~ हैमिल्टन डियो|~ હેમિલ્ટન ડિયો|deo;perfume|8901450001246=165g
+axe_dark_temptation_deodorant|grocery_personal_deo|axe|~ Dark Temptation Deodorant|~ डार्क टेम्पटेशन डियो|~ ડાર્ક ટેમ્પટેશન ડિયો|deo;perfume|8901030912771=215ml
+set_wet_bali_bliss_perfume_spray|grocery_personal_deo|set_wet|~ Bali Bliss Perfume Spray|~ बाली ब्लिस|~ બાલી બ્લિસ|deo|8901088139199=120ml
+set_wet_las_vegas_perfume_spray|grocery_personal_deo|set_wet|~ Las Vegas Perfume Spray|~ लास वेगास|~ લાસ વેગાસ|deo|8901088139182=120ml
+engage_pocket_perfume|grocery_personal_deo|engage|~ Pocket Perfume|~ पॉकेट परफ्यूम|~ પોકેટ પરફ્યુમ|deo|8901725958084=18ml^
+fogg_imperial_body_spray|grocery_personal_deo|fogg|~ Imperial Body Spray|~ इम्पीरियल बॉडी स्प्रे|~ ઇમ્પિરિયલ બોડી સ્પ્રે|deo;perfume|8908001158480=120ml
+old_spice_original_deodorant_spray|grocery_personal_deo|old_spice|~ Original Deodorant Spray|~ ओरिजिनल डियो|~ ઓરિજિનલ ડિયો|deo;perfume|4987176177773=140ml
+old_spice_after_shave_lotion|grocery_personal_shaving|old_spice|~ After Shave Lotion|~ आफ्टर शेव लोशन|~ આફ્ટર શેવ લોશન|shaving|4987176176837=50ml^
+gillette_classic_lemon_lime_shaving_foam|grocery_personal_shaving|gillette|~ Classic Lemon Lime Shaving Foam|~ शेविंग फोम|~ શેવિંગ ફોમ|dadhi;shave foam|4987176177674=196g* 4987176278586=418g
+gillette_guard_razor|grocery_personal_shaving|gillette|~ Guard Razor|~ गार्ड रेज़र|~ ગાર્ડ રેઝર|dadhi;razor|4987176102041=1pcs
+gillette_guard_cartridges|grocery_personal_shaving|gillette|~ Guard Cartridges|~ गार्ड ब्लेड|~ ગાર્ડ બ્લેડ|blade;cartridge|4987176335166=8pcs
+johnsons_baby_powder|grocery_baby_care|johnsons_baby|~ Powder|~ पाउडर|~ પાવડર|baby powder|8901012116562=100g 8901012100578=200g
+johnsons_baby_cream|grocery_baby_care|johnsons_baby|~ Cream|~ क्रीम|~ ક્રીમ|baby cream|8901012116807=30g 8901012116814=50g*
+johnsons_baby_no_more_tears_shampoo|grocery_baby_care|johnsons_baby|~ No More Tears Shampoo|~ शैंपू|~ શેમ્પૂ|baby shampoo|8901012116913=50ml 8901012116920=100ml*
+johnsons_baby_oil_with_vitamin_e|grocery_baby_care|johnsons_baby|~ Oil with Vitamin E|~ तेल|~ તેલ|baby oil;malish|8901012116715=100ml
+johnsons_baby_lotion|grocery_baby_care|johnsons_baby|~ Lotion|~ लोशन|~ લોશન|baby lotion|8901012116852=200ml
+johnsons_baby_milk_rice_cream|grocery_baby_care|johnsons_baby|~ Milk + Rice Cream|~ मिल्क राइस क्रीम|~ મિલ્ક રાઇસ ક્રીમ|baby cream|8901012117019=100g
+johnsons_baby_blossoms_soap|grocery_baby_care|johnsons_baby|~ Blossoms Soap|~ ब्लॉसम साबुन|~ બ્લોસમ સાબુ|baby soap|8901012116678=75g
+johnsons_baby_top_to_toe_bath|grocery_baby_care|johnsons_baby|~ Top-to-Toe Bath|~ टॉप टू टो बाथ|~ ટોપ ટુ ટો બાથ|baby wash|8901012116890=200ml^
+johnsons_baby_skincare_wipes|grocery_baby_care|johnsons_baby|~ Skincare Wipes|~ वाइप्स|~ વાઇપ્સ|baby wipes|8901012119259=72pcs
+johnsons_baby_cotton_buds|grocery_baby_care|johnsons_baby|~ Cotton Buds|~ कॉटन बड्स|~ કોટન બડ્સ|ear buds;kaan|8901012155080=75pcs
+johnsons_baby_soap|grocery_baby_care|johnsons_baby|~ Soap|~ साबुन|~ સાબુ|sabun;sabu|8901012116647
+himalaya_baby_powder|grocery_baby_care|himalaya|~ Baby Powder|~ बेबी पाउडर|~ બેબી પાવડર||8901138513153=200g
+himalaya_baby_cream|grocery_baby_care|himalaya|~ Baby Cream|~ बेबी क्रीम|~ બેબી ક્રીમ||8901138511494=100ml
+himalaya_baby_lotion|grocery_baby_care|himalaya|~ Baby Lotion|~ बेबी लोशन|~ બેબી લોશન||8901138511470=200ml
+himalaya_baby_massage_oil|grocery_baby_care|himalaya|~ Baby Massage Oil|~ बेबी मसाज ऑयल|~ બેબી મસાજ ઓઇલ|malish tel|8901138511739=100ml
+himalaya_gentle_baby_shampoo|grocery_baby_care|himalaya|~ Gentle Baby Shampoo|~ बेबी शैंपू|~ બેબી શેમ્પૂ||8901138511449=100ml
+himalaya_gentle_baby_bath|grocery_baby_care|himalaya|~ Gentle Baby Bath|~ बेबी बाथ|~ બેબી બાથ|baby wash|8901138512903=200ml
+himalaya_baby_soap|grocery_baby_care|himalaya|~ Baby Soap|~ बेबी साबुन|~ બેબી સાબુ||8901138822217=75g
+himalaya_gentle_baby_wipes|grocery_baby_care|himalaya|~ Gentle Baby Wipes|~ बेबी वाइप्स|~ બેબી વાઇપ્સ|wipes|8901138513184=72pcs
+himalaya_diaper_rash_cream|grocery_baby_care|himalaya|~ Diaper Rash Cream|~ डायपर रैश क्रीम|~ ડાયપર રેશ ક્રીમ||8901138845001=100g
+tulips_cotton_buds|grocery_baby_care|tulips|~ Cotton Buds|~ कॉटन बड्स|~ કોટન બડ્સ|ear buds;kaan|8904117400734=100pcs
+pampers_premium_care_pants_xl|grocery_baby_diapers|pampers|~ Premium Care Pants XL|~ प्रीमियम केयर डायपर XL|~ પ્રીમિયમ કેર ડાયપર XL|diaper;nappy|4987176303721=14pcs 4987176056337=26pcs
+pampers_baby_diaper_pants_xl|grocery_baby_diapers|pampers|~ Baby Diaper Pants XL|~ डायपर XL|~ ડાયપર XL|diaper;nappy|4987176164155=2pcs
+mamypoko_extra_absorb_pants_m|grocery_baby_diapers|mamypoko|~ Extra Absorb Pants M|~ एक्स्ट्रा एब्ज़ॉर्ब डायपर M|~ એક્સ્ટ્રા એબ્ઝોર્બ ડાયપર M|diaper;nappy|8903622002792=44pcs

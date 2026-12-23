@@ -1,0 +1,355 @@
+# code|EN|HI|GU|aliases
+amul|Amul|अमूल|અમૂલ|
+parle|Parle|पारले|પારલે|parle g
+britannia|Britannia|ब्रिटानिया|બ્રિટાનિયા|
+tata|Tata|टाटा|ટાટા|
+aashirvaad|Aashirvaad|आशीर्वाद|આશીર્વાદ|ashirvad;aashirwad
+maggi|Maggi|मैगी|મેગી|maggie
+fortune|Fortune|फॉर्च्यून|ફોર્ચ્યુન|
+kissan|Kissan|किसान|કિસાન|
+everest|Everest|एवरेस्ट|એવરેસ્ટ|
+coca_cola|Coca-Cola|कोका-कोला|કોકા-કોલા|coke
+thums_up|Thums Up|थम्स अप|થમ્સ અપ|thumbs up
+sprite|Sprite|स्प्राइट|સ્પ્રાઇટ|
+kinley|Kinley|किनले|કિનલે|
+dettol|Dettol|डेटॉल|ડેટોલ|
+johnsons_baby|Johnson's Baby|जॉनसन बेबी|જોહ્ન્સન બેબી|johnson
+sagar|Sagar|सागर|સાગર|
+sumul|Sumul|सुमुल|સુમુલ|
+mother_dairy|Mother Dairy|मदर डेयरी|મધર ડેરી|
+gowardhan|Gowardhan|गोवर्धन|ગોવર્ધન|
+go_cheese|Go|गो|ગો|go cheese
+dlecta|D'lecta|डीलेक्टा|ડીલેક્ટા|dlecta
+milky_mist|Milky Mist|मिल्की मिस्ट|મિલ્કી મિસ્ટ|milkymist
+epigamia|Epigamia|एपिगेमिया|એપિગામિયા|
+vadilal|Vadilal|वाडीलाल|વાડીલાલ|
+havmor|Havmor|हैवमोर|હેવમોર|havemore
+kwality_walls|Kwality Wall's|क्वालिटी वॉल्स|ક્વોલિટી વોલ્સ|kwality walls;quality walls
+cream_bell|Cream Bell|क्रीम बेल|ક્રીમ બેલ|
+sunfeast|Sunfeast|सनफीस्ट|સનફીસ્ટ|sun feast
+unibic|Unibic|यूनिबिक|યુનિબિક|
+priyagold|Priyagold|प्रियागोल्ड|પ્રિયાગોલ્ડ|priya gold
+anmol|Anmol|अनमोल|અનમોલ|
+mcvities|McVitie's|मैकविटीज़|મેકવિટીઝ|mcvities
+dukes|Dukes|ड्यूक्स|ડ્યુક્સ|
+cremica|Cremica|क्रेमिका|ક્રેમિકા|
+haldirams|Haldiram's|हल्दीराम|હલ્દીરામ|haldiram;haldirams
+bikaji|Bikaji|बीकाजी|બિકાજી|
+bikano|Bikano|बीकानो|બિકાનો|
+balaji|Balaji|बालाजी|બાલાજી|balaji wafers
+gopal|Gopal|गोपाल|ગોપાલ|
+jaimin|Jaimin|जैमिन|જૈમિન|
+induben|Induben|इंदुबेन|ઇન્દુબેન|
+samrat|Samrat|सम्राट|સમ્રાટ|
+lays|Lay's|लेज़|લેઝ|lays
+kurkure|Kurkure|कुरकुरे|કુરકુરે|kurkura
+uncle_chipps|Uncle Chipps|अंकल चिप्स|અંકલ ચિપ્સ|uncle chips
+doritos|Doritos|डोरिटोस|ડોરિટોસ|
+bingo|Bingo!|बिंगो|બિંગો|bingo
+too_yumm|Too Yumm!|टू यम|ટૂ યમ|too yum
+cornitos|Cornitos|कॉर्निटोस|કોર્નિટોસ|
+crax|Crax|क्रैक्स|ક્રેક્સ|
+jabsons|Jabsons|जैबसन्स|જબસન્સ|jabson;bharuch sing
+act_ii|ACT II|एक्ट टू|એક્ટ ટુ|act 2;act ii
+chhedas|Chheda's|छेड़ा|છેડા|chheda
+lijjat|Lijjat|लिज्जत|લિજ્જત|lijat
+nissin|Nissin|निसिन|નિસિન|
+chings|Ching's Secret|चिंग्स सीक्रेट|ચિંગ્સ સિક્રેટ|chings
+knorr|Knorr|नॉर|નોર|
+wai_wai|Wai Wai|वाई वाई|વાઈ વાઈ|
+weikfield|Weikfield|वीकफील्ड|વીકફિલ્ડ|
+bambino|Bambino|बैम्बिनो|બેમ્બિનો|
+gits|Gits|गिट्स|ગિટ્સ|
+mtr|MTR|एमटीआर|એમટીઆર|
+mothers_recipe|Mother's Recipe|मदर्स रेसिपी|મધર્સ રેસિપી|mothers recipe
+id_fresh|iD Fresh|आईडी फ्रेश|આઈડી ફ્રેશ|
+saffola|Saffola|सफोला|સફોલા|safola
+sundrop|Sundrop|सनड्रॉप|સનડ્રોપ|
+patanjali|Patanjali|पतंजलि|પતંજલિ|
+india_gate|India Gate|इंडिया गेट|ઇન્ડિયા ગેટ|
+daawat|Daawat|दावत|દાવત|dawat
+kohinoor|Kohinoor|कोहिनूर|કોહિનૂર|
+lal_qilla|Lal Qilla|लाल किला|લાલ કિલ્લા|
+tata_sampann|Tata Sampann|टाटा संपन्न|ટાટા સંપન્ન|
+tata_soulfull|Tata Soulfull|टाटा सोलफुल|ટાટા સોલફુલ|soulful
+dhara|Dhara|धारा|ધારા|
+emami|Emami|इमामी|ઇમામી|
+gemini|Gemini|जेमिनी|જેમિની|
+engine|Engine|इंजन|એન્જિન|
+dalda|Dalda|डालडा|ડાલડા|
+nutrela|Nutrela|न्यूट्रेला|ન્યુટ્રેલા|
+pillsbury|Pillsbury|पिल्सबरी|પિલ્સબરી|
+rajdhani|Rajdhani|राजधानी|રાજધાની|
+mantra24|24 Mantra Organic|24 मंत्र ऑर्गेनिक|24 મંત્ર ઓર્ગેનિક|24 mantra
+organic_tattva|Organic Tattva|ऑर्गेनिक तत्त्व|ઓર્ગેનિક તત્વ|
+catch|Catch|कैच|કેચ|
+mdh|MDH|एमडीएच|એમડીએચ|
+badshah|Badshah|बादशाह|બાદશાહ|
+ramdev|Ramdev|रामदेव|રામદેવ|
+suhana|Suhana|सुहाना|સુહાના|
+vandevi|Vandevi|वनदेवी|વનદેવી|
+madhur|Madhur|मधुर|મધુર|
+uttam|Uttam|उत्तम|ઉત્તમ|
+fanta|Fanta|फैंटा|ફેન્ટા|
+limca|Limca|लिम्का|લિમ્કા|
+maaza|Maaza|माज़ा|માઝા|maza
+minute_maid|Minute Maid|मिनट मेड|મિનિટ મેડ|
+schweppes|Schweppes|श्वेप्स|શ્વેપ્સ|
+pepsi|Pepsi|पेप्सी|પેપ્સી|
+seven_up|7UP|7अप|7અપ|seven up
+mirinda|Mirinda|मिरिंडा|મિરિન્ડા|
+mountain_dew|Mountain Dew|माउंटेन ड्यू|માઉન્ટેન ડ્યૂ|dew
+aquafina|Aquafina|एक्वाफिना|એક્વાફિના|
+gatorade|Gatorade|गेटोरेड|ગેટોરેડ|
+slice|Slice|स्लाइस|સ્લાઇસ|
+sting|Sting|स्टिंग|સ્ટિંગ|
+nimbooz|Nimbooz|निम्बूज़|નિમ્બૂઝ|
+frooti|Frooti|फ्रूटी|ફ્રૂટી|fruti
+appy|Appy|एप्पी|એપ્પી|appi
+bailley|Bailley|बेली|બેઇલી|
+smoodh|Smoodh|स्मूद|સ્મૂધ|smooth
+tropicana|Tropicana|ट्रॉपिकाना|ટ્રોપિકાના|
+real|Real|रियल|રિયલ|
+paper_boat|Paper Boat|पेपर बोट|પેપર બોટ|
+b_natural|B Natural|बी नेचुरल|બી નેચરલ|
+bisleri|Bisleri|बिसलेरी|બિસ્લેરી|bislery;bisleri pani
+sosyo|Sosyo|सोस्यो|સોસ્યો|
+campa|Campa|कैम्पा|કેમ્પા|
+monster|Monster|मॉन्स्टर|મોન્સ્ટર|
+wagh_bakri|Wagh Bakri|वाघ बकरी|વાઘ બકરી|vagh bakri;waghbakri
+red_label|Brooke Bond Red Label|ब्रुक बॉन्ड रेड लेबल|બ્રુક બોન્ડ રેડ લેબલ|red lebal
+taj_mahal|Brooke Bond Taj Mahal|ब्रुक बॉन्ड ताज महल|બ્રુક બોન્ડ તાજ મહલ|
+brooke_bond|Brooke Bond|ब्रुक बॉन्ड|બ્રુક બોન્ડ|
+lipton|Lipton|लिप्टन|લિપ્ટન|
+tetley|Tetley|टेटली|ટેટલી|
+girnar|Girnar|गिरनार|ગિરનાર|
+society_tea|Society|सोसाइटी|સોસાયટી|
+nescafe|Nescafé|नेस्कैफे|નેસ્કાફે|nescafe;nescoffee
+bru|Bru|ब्रू|બ્રૂ|
+continental|Continental|कॉन्टिनेंटल|કોન્ટિનેન્ટલ|
+horlicks|Horlicks|हॉर्लिक्स|હોર્લિક્સ|
+bournvita|Cadbury Bournvita|कैडबरी बॉर्नविटा|કેડબરી બોર્નવિટા|bornvita
+boost|Boost|बूस्ट|બૂસ્ટ|
+complan|Complan|कॉम्प्लान|કોમ્પ્લાન|
+pediasure|PediaSure|पीडियाश्योर|પીડિયાશ્યોર|
+ensure|Ensure|एंश्योर|એન્શ્યોર|
+protinex|Protinex|प्रोटीनेक्स|પ્રોટીનેક્સ|
+hamdard|Hamdard|हमदर्द|હમદર્દ|
+rasna|Rasna|रसना|રસના|
+tang|Tang|टैंग|ટેંગ|
+glucon_d|Glucon-D|ग्लूकोन-डी|ગ્લુકોન-ડી|glucose;glucon d
+mapro|Mapro|मैप्रो|મેપ્રો|
+malas|Mala's|मालाज़|માલાઝ|
+b_fizz|B Fizz|बी फ़िज़|બી ફિઝ|bfizz
+cadbury|Cadbury|कैडबरी|કેડબરી|cadbary;dairy milk
+kitkat|Nestlé KitKat|नेस्ले किटकैट|નેસ્લે કિટકેટ|kit kat
+munch|Nestlé Munch|नेस्ले मंच|નેસ્લે મંચ|
+nestle|Nestlé|नेस्ले|નેસ્લે|nestle
+everyday|Nestlé Everyday|नेस्ले एवरीडे|નેસ્લે એવરીડે|nestle everyday
+milkmaid|Nestlé Milkmaid|नेस्ले मिल्कमेड|નેસ્લે મિલ્કમેડ|condensed milk
+snickers|Snickers|स्निकर्स|સ્નિકર્સ|
+galaxy|Galaxy|गैलेक्सी|ગેલેક્સી|
+bounty|Bounty|बाउंटी|બાઉન્ટી|
+hersheys|Hershey's|हर्शीज़|હર્શીઝ|hershey
+sofit|Sofit|सोफिट|સોફિટ|soya milk
+schmitten|Schmitten|श्मिटन|શ્મિટન|
+luvit|LuvIt|लविट|લવઇટ|
+alpenliebe|Alpenliebe|अल्पेनलिबे|આલ્પેનલીબે|alpenlibe
+chupa_chups|Chupa Chups|चुपा चुप्स|ચુપા ચુપ્સ|chupachups
+center_fresh|Center Fresh|सेंटर फ्रेश|સેન્ટર ફ્રેશ|
+happydent|Happydent|हैप्पीडेंट|હેપ્પીડેન્ટ|
+mentos|Mentos|मेंटोस|મેન્ટોસ|
+boomer|Boomer|बूमर|બૂમર|
+orbit|Orbit|ऑर्बिट|ઓર્બિટ|
+pulse|Pass Pass Pulse|पास पास पल्स|પાસ પાસ પલ્સ|pulse candy
+kopiko|Kopiko|कोपिको|કોપિકો|
+coffy_bite|Coffy Bite|कॉफी बाइट|કોફી બાઇટ|coffee bite
+polo|Nestlé Polo|नेस्ले पोलो|નેસ્લે પોલો|
+lotte|Lotte|लोटे|લોટે|
+orion|Orion|ओरियन|ઓરિયન|
+candyman|Candyman|कैंडीमैन|કેન્ડીમેન|
+fabelle|Fabelle|फैबेल|ફેબેલ|
+veeba|Veeba|वीबा|વીબા|
+del_monte|Del Monte|डेल मोंटे|ડેલ મોન્ટે|
+funfoods|FunFoods by Dr. Oetker|फनफूड्स|ફનફૂડ્સ|dr oetker;fun foods
+tops|Tops|टॉप्स|ટોપ્સ|
+heinz|Heinz|हाइंज़|હાઇન્ઝ|
+smith_jones|Smith & Jones|स्मिथ एंड जोन्स|સ્મિથ એન્ડ જોન્સ|smith and jones
+nilons|Nilon's|निलोन्स|નિલોન્સ|
+priya|Priya|प्रिया|પ્રિયા|
+apis|Apis|एपिस|એપિસ|
+pintola|Pintola|पिंटोला|પિન્ટોલા|
+myfitness|MyFitness|माय फिटनेस|માય ફિટનેસ|
+kelloggs|Kellogg's|केलॉग्स|કેલોગ્સ|kellogs
+quaker|Quaker|क्वेकर|ક્વેકર|
+bagrrys|Bagrry's|बगरीज़|બગરીઝ|
+mccain|McCain|मैक्केन|મેકકેન|mccain
+lion|Lion|लायन|લાયન|
+happilo|Happilo|हैपिलो|હેપીલો|
+tulsi|Tulsi|तुलसी|તુલસી|
+nutraj|Nutraj|नटराज|નટરાજ|
+farmley|Farmley|फार्मली|ફાર્મલી|
+wonderland|Wonderland|वंडरलैंड|વન્ડરલેન્ડ|
+dabur|Dabur|डाबर|ડાબર|
+hajmola|Dabur Hajmola|डाबर हाजमोला|ડાબર હાજમોલા|hajmola
+zandu|Zandu|ज़ंडू|ઝંડુ|jhandu
+baidyanath|Baidyanath|बैद्यनाथ|બૈદ્યનાથ|vaidyanath
+eno|Eno|ईनो|ઈનો|
+yummiez|Godrej Yummiez|गोदरेज यमीज़|ગોદરેજ યમીઝ|
+jersey|Godrej Jersey|गोदरेज जर्सी|ગોદરેજ જર્સી|
+alpino|Alpino|अल्पिनो|આલ્પિનો|
+disano|Disano|डिसानो|ડિસાનો|
+true_elements|True Elements|ट्रू एलिमेंट्स|ટ્રુ એલિમેન્ટ્સ|
+gaia|Gaia|गाइया|ગાઇયા|
+morton|Morton|मॉर्टन|મોર્ટન|
+goldiee|Goldiee|गोल्डी|ગોલ્ડી|goldie
+ram_bandhu|Ram Bandhu|राम बंधु|રામ બંધુ|
+pravin|Pravin|प्रवीण|પ્રવિણ|
+eastern|Eastern|ईस्टर्न|ઈસ્ટર્ન|
+aachi|Aachi|आची|આચી|
+ashoka|Ashoka|अशोका|અશોકા|
+keya|Keya|कीया|કેયા|
+hellmanns|Hellmann's|हेलमैन्स|હેલમેન્સ|
+nutralite|Nutralite|न्यूट्रालाइट|ન્યૂટ્રાલાઇટ|
+cocon_d|Cocon D|कोकॉन डी|કોકોન ડી|
+country_delight|Country Delight|कंट्री डिलाइट|કન્ટ્રી ડિલાઇટ|
+modern|Modern|मॉडर्न|મોડર્ન|
+harvest_gold|Harvest Gold|हार्वेस्ट गोल्ड|હાર્વેસ્ટ ગોલ્ડ|
+bonn|Bonn|बॉन|બોન|
+winkies|Winkies|विंकीज़|વિંકીઝ|
+yellow_diamond|Yellow Diamond|येलो डायमंड|યલો ડાયમંડ|
+himalaya|Himalaya|हिमालया|હિમાલયા|himalya
+colgate|Colgate|कोलगेट|કોલગેટ|kolget
+pepsodent|Pepsodent|पेप्सोडेंट|પેપ્સોડેન્ટ|
+closeup|Closeup|क्लोज़अप|ક્લોઝઅપ|close up
+sensodyne|Sensodyne|सेंसोडाइन|સેન્સોડાઈન|
+vicco|Vicco|विको|વિકો|viko
+oral_b|Oral-B|ओरल-बी|ઓરલ-બી|
+ajay|Ajay|अजय|અજય|
+listerine|Listerine|लिस्टरीन|લિસ્ટરીન|
+lux|Lux|लक्स|લક્સ|
+lifebuoy|Lifebuoy|लाइफबॉय|લાઈફબોય|lifeboy
+dove|Dove|डव|ડવ|
+pears|Pears|पियर्स|પિયર્સ|
+santoor|Santoor|संतूर|સંતૂર|
+cinthol|Cinthol|सिंथॉल|સિન્થોલ|
+godrej|Godrej|गोदरेज|ગોદરેજ|
+hamam|Hamam|हमाम|હમામ|
+medimix|Medimix|मेडिमिक्स|મેડિમિક્સ|
+margo|Margo|मार्गो|માર્ગો|
+mysore_sandal|Mysore Sandal|मैसूर सैंडल|મૈસૂર સેન્ડલ|
+vivel|Vivel|विवेल|વિવેલ|
+fiama|Fiama|फियामा|ફિયામા|
+gokul_santol|Gokul Santol|गोकुल संतोल|ગોકુલ સંતોલ|
+chandrika|Chandrika|चंद्रिका|ચંદ્રિકા|
+savlon|Savlon|सैवलॉन|સેવલોન|
+clinic_plus|Clinic Plus|क्लिनिक प्लस|ક્લિનિક પ્લસ|
+sunsilk|Sunsilk|सनसिल्क|સનસિલ્ક|
+head_shoulders|Head & Shoulders|हेड एंड शोल्डर्स|હેડ એન્ડ શોલ્ડર્સ|head and shoulder
+pantene|Pantene|पैंटीन|પેન્ટીન|
+chik|Chik|चिक|ચિક|
+nyle|Nyle|नाइल|નાઇલ|
+meera|Meera|मीरा|મીરા|
+tresemme|TRESemmé|ट्रेसेमे|ટ્રેસેમે|tresemme
+vatika|Dabur Vatika|डाबर वाटिका|ડાબર વાટિકા|
+kesh_king|Kesh King|केश किंग|કેશ કિંગ|
+parachute|Parachute|पैराशूट|પેરાશૂટ|
+nihar|Nihar|निहार|નિહાર|
+bajaj|Bajaj|बजाज|બજાજ|
+navratna|Navratna|नवरत्न|નવરત્ન|
+indulekha|Indulekha|इंदुलेखा|ઇન્દુલેખા|
+streax|Streax|स्ट्रीक्स|સ્ટ્રીક્સ|
+livon|Livon|लिवॉन|લિવોન|
+garnier|Garnier|गार्नियर|ગાર્નિયર|
+ponds|Pond's|पॉन्ड्स|પોન્ડ્સ|
+glow_lovely|Glow & Lovely|ग्लो एंड लवली|ગ્લો એન્ડ લવલી|fair and lovely
+nivea|Nivea|निविया|નિવિયા|
+vaseline|Vaseline|वैसलीन|વેસેલિન|veslin
+boroplus|BoroPlus|बोरोप्लस|બોરોપ્લસ|boro plus
+boroline|Boroline|बोरोलीन|બોરોલીન|
+joy|Joy|जॉय|જોય|
+mamaearth|Mamaearth|मामाअर्थ|મામાઅર્થ|mama earth
+veet|Veet|वीट|વીટ|
+dermicool|Dermi Cool|डर्मी कूल|ડર્મી કૂલ|dermicool
+eva|Eva|ईवा|ઈવા|
+spinz|Spinz|स्पिंज़|સ્પિન્ઝ|
+yardley|Yardley London|यार्डली|યાર્ડલી|
+set_wet|Set Wet|सेट वेट|સેટ વેટ|
+park_avenue|Park Avenue|पार्क एवेन्यू|પાર્ક એવન્યુ|
+wild_stone|Wild Stone|वाइल्ड स्टोन|વાઇલ્ડ સ્ટોન|
+engage|Engage|एंगेज|એન્ગેજ|
+fogg|Fogg|फॉग|ફોગ|
+denver|Denver|डेनवर|ડેનવર|
+old_spice|Old Spice|ओल्ड स्पाइस|ઓલ્ડ સ્પાઇસ|
+axe|Axe|एक्स|એક્સ|
+gillette|Gillette|जिलेट|જિલેટ|
+whisper|Whisper|व्हिस्पर|વ્હિસ્પર|
+stayfree|Stayfree|स्टेफ्री|સ્ટેફ્રી|
+pampers|Pampers|पैम्पर्स|પેમ્પર્સ|
+mamypoko|MamyPoko|मैमीपोको|મેમીપોકો|mamy poko
+surf_excel|Surf Excel|सर्फ एक्सेल|સર્ફ એક્સેલ|surf
+rin|Rin|रिन|રિન|
+wheel|Wheel|व्हील|વ્હીલ|
+tide|Tide|टाइड|ટાઇડ|
+ariel|Ariel|एरियल|એરિયલ|
+comfort|Comfort|कम्फर्ट|કમ્ફર્ટ|
+genteel|Genteel|जेंटील|જેન્ટીલ|
+ezee|Godrej Ezee|गोदरेज ईज़ी|ગોદરેજ ઈઝી|
+safewash|Safewash|सेफवॉश|સેફવોશ|
+softouch|Softouch|सॉफ्टटच|સોફ્ટટચ|
+henko|Henko|हेंको|હેન્કો|
+vanish|Vanish|वैनिश|વેનિશ|
+revive|Revive|रिवाइव|રિવાઇવ|
+vim|Vim|विम|વિમ|
+exo|Exo|एक्सो|એક્સો|
+pril|Pril|प्रिल|પ્રિલ|
+harpic|Harpic|हार्पिक|હાર્પિક|
+domex|Domex|डोमेक्स|ડોમેક્સ|
+sanifresh|Sanifresh|सैनीफ्रेश|સેનીફ્રેશ|
+lizol|Lizol|लाइज़ॉल|લાઇઝોલ|laizol
+colin|Colin|कॉलिन|કોલિન|
+nimyle|Nimyle|निमाइल|નિમાઇલ|neemyle
+drainex|Kiwi Dranex|कीवी ड्रेनेक्स|કીવી ડ્રેનેક્સ|dranex
+hit|Hit|हिट|હિટ|
+good_knight|Good Knight|गुडनाइट|ગુડનાઇટ|goodnight
+all_out|All Out|ऑल आउट|ઓલ આઉટ|allout
+mortein|Mortein|मॉर्टीन|મોર્ટીન|
+odomos|Odomos|ओडोमोस|ઓડોમોસ|
+odonil|Odonil|ओडोनिल|ઓડોનિલ|
+aer|Godrej Aer|गोदरेज एयर|ગોદરેજ એર|
+cherry_blossom|Cherry Blossom|चेरी ब्लॉसम|ચેરી બ્લોસમ|
+kiwi|Kiwi|कीवी|કીવી|
+scotch_brite|Scotch-Brite|स्कॉच-ब्राइट|સ્કોચ-બ્રાઇટ|scotch brite
+gala|Gala|गाला|ગાલા|
+duracell|Duracell|ड्यूरासेल|ડ્યુરાસેલ|
+eveready|Eveready|एवरेडी|એવરેડી|
+nippo|Nippo|निप्पो|નિપ્પો|
+fevicol|Fevicol|फेविकोल|ફેવિકોલ|
+fevikwik|Fevikwik|फेविक्विक|ફેવિક્વિક|
+mangaldeep|Mangaldeep|मंगलदीप|મંગલદીપ|
+cycle|Cycle|साइकिल|સાયકલ|cycle agarbatti
+mangalam|Mangalam|मंगलम|મંગલમ|
+hari_darshan|Hari Darshan|हरि दर्शन|હરિ દર્શન|
+hem|Hem|हेम|હેમ|
+vicks|Vicks|विक्स|વિક્સ|vix
+zandu_balm|Zandu Balm|ज़ंडू बाम|ઝંડુ બામ|jhandu balm
+amrutanjan|Amrutanjan|अमृतांजन|અમૃતાંજન|
+iodex|Iodex|आयोडेक्स|આયોડેક્સ|
+moov|Moov|मूव|મૂવ|
+volini|Volini|वोलिनी|વોલિની|
+strepsils|Strepsils|स्ट्रेप्सिल्स|સ્ટ્રેપ્સિલ્સ|
+hansaplast|Hansaplast|हैंसाप्लास्ट|હેન્સાપ્લાસ્ટ|bandaid
+vwash|VWash|वीवॉश|વીવોશ|v wash
+woodwards|Woodward's|वुडवर्ड्स|વુડવર્ડ્સ|
+nupur|Godrej Nupur|गोदरेज नूपुर|ગોદરેજ નુપૂર|
+banjaras|Banjara's|बंजाराज़|બંજારાઝ|
+everyuth|Everyuth|एवरयूथ|એવરયુથ|
+mentho_plus|Mentho Plus|मेंथो प्लस|મેન્થો પ્લસ|
+electral|Electral|इलेक्ट्राल|ઇલેક્ટ્રાલ|ors
+prolyte|Cipla Prolyte|सिप्ला प्रोलाइट|સિપ્લા પ્રોલાઇટ|ors
+oralyte|Oralyte|ओरालाइट|ઓરાલાઇટ|ors
+ujala|Ujala|उजाला|ઉજાલા|
+sabena|Sabena|सबीना|સબીના|
+tulips|Tulips|ट्यूलिप्स|ટ્યુલિપ્સ|
+keo_karpin|Keo Karpin|केओ कार्पिन|કેઓ કાર્પિન|
+air_karpure|Air Karpure|एयर कर्पूर|એર કર્પૂર|

@@ -1,0 +1,976 @@
+[
+ {
+  "code": "grocery_hem_violet_incense_sticks",
+  "categoryCode": "grocery_pooja_agarbatti",
+  "brandCode": "hem",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Hem Violet Incense Sticks",
+   "HI": "हेम वायलेट अगरबत्ती",
+   "GU": "હેમ વાયોલેટ અગરબત્તી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "agarbati"
+   },
+   {
+    "language": "EN",
+    "value": "incense"
+   },
+   {
+    "language": "HI",
+    "value": "अगरबत्ती"
+   },
+   {
+    "language": "GU",
+    "value": "અગરબત્તી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/181/000/1596/front_en.6.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/181/000/1596/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901810001596"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901810001596",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "20PCS",
+    "names": {
+     "EN": "20 pcs",
+     "HI": "20 पीस",
+     "GU": "20 પીસ"
+    },
+    "skuSuffix": "20PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "20 pcs",
+     "netQuantity": 20.0,
+     "netUnit": "pcs",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/181/000/1596/front_en.6.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/181/000/1596/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901810001596"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901810001596",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_hem_wild_orchids_incense_sticks",
+  "categoryCode": "grocery_pooja_agarbatti",
+  "brandCode": "hem",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Hem Wild Orchids Incense Sticks",
+   "HI": "हेम वाइल्ड ऑर्किड अगरबत्ती",
+   "GU": "હેમ વાઇલ્ડ ઓર્કિડ અગરબત્તી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "agarbati"
+   },
+   {
+    "language": "EN",
+    "value": "incense"
+   },
+   {
+    "language": "HI",
+    "value": "अगरबत्ती"
+   },
+   {
+    "language": "GU",
+    "value": "અગરબત્તી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901810004498"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901810004498",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "20PCS",
+    "names": {
+     "EN": "20 pcs",
+     "HI": "20 पीस",
+     "GU": "20 પીસ"
+    },
+    "skuSuffix": "20PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "20 pcs",
+     "netQuantity": 20.0,
+     "netUnit": "pcs",
+     "sizeNote": "usual pack size, not read from the pack"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901810004498"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901810004498",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_hari_darshan_bhimseni_camphor",
+  "categoryCode": "grocery_pooja_samagri",
+  "brandCode": "hari_darshan",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Hari Darshan Bhimseni Camphor",
+   "HI": "हरि दर्शन भीमसेनी कपूर",
+   "GU": "હરિ દર્શન ભીમસેની કપૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kapoor"
+   },
+   {
+    "language": "EN",
+    "value": "kapur"
+   },
+   {
+    "language": "EN",
+    "value": "puja"
+   },
+   {
+    "language": "HI",
+    "value": "पूजा"
+   },
+   {
+    "language": "GU",
+    "value": "પૂજા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/168/400/0121/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/168/400/0121/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901684000121"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901684000121",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901684000121",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/168/400/0121/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/168/400/0121/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901684000121"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901684000121",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_mangalam_bhimseni_camphor",
+  "categoryCode": "grocery_pooja_samagri",
+  "brandCode": "mangalam",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Mangalam Bhimseni Camphor",
+   "HI": "मंगलम भीमसेनी कपूर",
+   "GU": "મંગલમ ભીમસેની કપૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kapoor"
+   },
+   {
+    "language": "EN",
+    "value": "kapur"
+   },
+   {
+    "language": "EN",
+    "value": "puja"
+   },
+   {
+    "language": "HI",
+    "value": "पूजा"
+   },
+   {
+    "language": "GU",
+    "value": "પૂજા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/800/438/3896/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/800/438/3896/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8908004383896"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8908004383896",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": "8908004383896",
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/800/438/3896/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/800/438/3896/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8908004383896"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8908004383896",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_cycle_safety_matches",
+  "categoryCode": "grocery_pooja_samagri",
+  "brandCode": "cycle",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cycle Safety Matches",
+   "HI": "साइकिल माचिस",
+   "GU": "સાયકલ દીવાસળી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "maachis"
+   },
+   {
+    "language": "EN",
+    "value": "matchbox"
+   },
+   {
+    "language": "EN",
+    "value": "bakas"
+   },
+   {
+    "language": "EN",
+    "value": "divasali"
+   },
+   {
+    "language": "EN",
+    "value": "puja"
+   },
+   {
+    "language": "HI",
+    "value": "पूजा"
+   },
+   {
+    "language": "GU",
+    "value": "પૂજા"
+   },
+   {
+    "language": "EN",
+    "value": "cycle agarbatti"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/175/103/5803/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/175/103/5803/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901751035803"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901751035803",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": "8901751035803",
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/175/103/5803/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/175/103/5803/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901751035803"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901751035803",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_kumkum",
+  "categoryCode": "grocery_pooja_samagri",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kumkum (Kanku)",
+   "HI": "कुमकुम",
+   "GU": "કંકુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kanku"
+   },
+   {
+    "language": "EN",
+    "value": "kumkum"
+   },
+   {
+    "language": "EN",
+    "value": "roli"
+   },
+   {
+    "language": "EN",
+    "value": "puja"
+   },
+   {
+    "language": "HI",
+    "value": "पूजा"
+   },
+   {
+    "language": "GU",
+    "value": "પૂજા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/A_depiction_of_Kumkum_in_a_bowl.JPG/500px-A_depiction_of_Kumkum_in_a_bowl.JPG",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/A_depiction_of_Kumkum_in_a_bowl.JPG",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Thamizhpparithi Maari",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:A_depiction_of_Kumkum_in_a_bowl.JPG"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": null,
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_cotton_wicks",
+  "categoryCode": "grocery_pooja_samagri",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cotton Wicks (Divet)",
+   "HI": "रुई की बत्ती",
+   "GU": "દીવાની વાટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "divet"
+   },
+   {
+    "language": "EN",
+    "value": "diva ni vat"
+   },
+   {
+    "language": "EN",
+    "value": "batti"
+   },
+   {
+    "language": "EN",
+    "value": "puja"
+   },
+   {
+    "language": "HI",
+    "value": "पूजा"
+   },
+   {
+    "language": "GU",
+    "value": "પૂજા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100PCS",
+    "names": {
+     "EN": "100 pcs",
+     "HI": "100 पीस",
+     "GU": "100 પીસ"
+    },
+    "skuSuffix": "100PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "100 pcs",
+     "netQuantity": 100.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_clay_diya",
+  "categoryCode": "grocery_pooja_samagri",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Clay Diya",
+   "HI": "मिट्टी का दीया",
+   "GU": "માટીના દીવા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "diva"
+   },
+   {
+    "language": "EN",
+    "value": "diya"
+   },
+   {
+    "language": "EN",
+    "value": "kodiyu"
+   },
+   {
+    "language": "EN",
+    "value": "puja"
+   },
+   {
+    "language": "HI",
+    "value": "पूजा"
+   },
+   {
+    "language": "GU",
+    "value": "પૂજા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/A_Deeya_Diya_oil_lamp_with_a_swastika_sign%2C_Hinduism_Varanasi_India.jpg/500px-A_Deeya_Diya_oil_lamp_with_a_swastika_sign%2C_Hinduism_Varanasi_India.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/A_Deeya_Diya_oil_lamp_with_a_swastika_sign%2C_Hinduism_Varanasi_India.jpg",
+   "licence": "CC BY-SA 2.0",
+   "attribution": "Ajay Tallam from Milpitas, USA",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:A_Deeya_Diya_oil_lamp_with_a_swastika_sign,_Hinduism_Varanasi_India.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "6PCS",
+    "names": {
+     "EN": "6 pcs",
+     "HI": "6 पीस",
+     "GU": "6 પીસ"
+    },
+    "skuSuffix": "6PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "6 pcs",
+     "netQuantity": 6.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "12PCS",
+    "names": {
+     "EN": "12 pcs",
+     "HI": "12 पीस",
+     "GU": "12 પીસ"
+    },
+    "skuSuffix": "12PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "12 pcs",
+     "netQuantity": 12.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_puja_supari",
+  "categoryCode": "grocery_pooja_samagri",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Betel Nut for Puja",
+   "HI": "पूजा सुपारी",
+   "GU": "પૂજાની સોપારી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sopari"
+   },
+   {
+    "language": "EN",
+    "value": "supari"
+   },
+   {
+    "language": "EN",
+    "value": "puja"
+   },
+   {
+    "language": "HI",
+    "value": "पूजा"
+   },
+   {
+    "language": "GU",
+    "value": "પૂજા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/%22Areca_nut_of_Salem%22.jpg/500px-%22Areca_nut_of_Salem%22.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/%22Areca_nut_of_Salem%22.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Thamizhpparithi Maari",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:%22Areca_nut_of_Salem%22.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": null,
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_camphor",
+  "categoryCode": "grocery_pooja_samagri",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Camphor (Kapur)",
+   "HI": "कपूर",
+   "GU": "કપૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kapur"
+   },
+   {
+    "language": "EN",
+    "value": "kapoor"
+   },
+   {
+    "language": "EN",
+    "value": "puja"
+   },
+   {
+    "language": "HI",
+    "value": "पूजा"
+   },
+   {
+    "language": "GU",
+    "value": "પૂજા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Camphor_%284926772724%29.jpg/500px-Camphor_%284926772724%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Camphor_%284926772724%29.jpg",
+   "licence": "CC BY 2.0",
+   "attribution": "carrotmadman6 from Mauritius",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Camphor_(4926772724).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": null,
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

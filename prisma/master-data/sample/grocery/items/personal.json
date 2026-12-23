@@ -1,0 +1,146 @@
+[
+ {
+  "code": "grocery_dettol_liquid_handwash",
+  "categoryCode": "grocery_personal_handwash",
+  "brandCode": "dettol",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dettol Original Liquid Handwash",
+   "HI": "डेटॉल ओरिजिनल लिक्विड हैंडवॉश",
+   "GU": "ડેટોલ ઓરિજિનલ લિક્વિડ હેન્ડવોશ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "hand wash"
+   },
+   {
+    "language": "EN",
+    "value": "haath dhone ka"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/139/638/9675/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/638/9675/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901396389675"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901396389675",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901396324584",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/139/632/4584/front_en.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/139/632/4584/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901396324584"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901396324584",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "675ML",
+    "names": {
+     "EN": "675 ml",
+     "HI": "675 मिली",
+     "GU": "675 મિલી"
+    },
+    "skuSuffix": "675ML",
+    "barcode": "8901396389675",
+    "attributes": {
+     "size": "675 ml",
+     "netQuantity": 675.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/139/638/9675/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/638/9675/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901396389675"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901396389675",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "875ML",
+    "names": {
+     "EN": "875 ml",
+     "HI": "875 मिली",
+     "GU": "875 મિલી"
+    },
+    "skuSuffix": "875ML",
+    "barcode": "8901396387701",
+    "attributes": {
+     "size": "875 ml",
+     "netQuantity": 875.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/139/638/7701/front_en.6.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/638/7701/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901396387701"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901396387701",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

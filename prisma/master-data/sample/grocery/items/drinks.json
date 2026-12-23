@@ -1,0 +1,908 @@
+[
+ {
+  "code": "grocery_tata_tea_premium",
+  "categoryCode": "grocery_drinks_tea",
+  "brandCode": "tata",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Tea Premium",
+   "HI": "टाटा टी प्रीमियम",
+   "GU": "ટાટા ટી પ્રીમિયમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tata chai"
+   },
+   {
+    "language": "EN",
+    "value": "chai"
+   },
+   {
+    "language": "EN",
+    "value": "cha"
+   },
+   {
+    "language": "EN",
+    "value": "chai patti"
+   },
+   {
+    "language": "HI",
+    "value": "चाय पत्ती"
+   },
+   {
+    "language": "GU",
+    "value": "ચાની ભૂકી"
+   },
+   {
+    "language": "GU",
+    "value": "ચા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/105/201/0424/front_de.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/201/0424/front_de.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901052010424"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901052010424",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8901052030330",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/203/0330/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/203/0330/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901052030330"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901052030330",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901052010424",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/201/0424/front_de.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/201/0424/front_de.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901052010424"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901052010424",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901052010615",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/201/0615/front_en.18.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/201/0615/front_en.18.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901052010615"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901052010615",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_thums_up",
+  "categoryCode": "grocery_drinks_soft",
+  "brandCode": "thums_up",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Thums Up",
+   "HI": "थम्स अप",
+   "GU": "થમ્સ અપ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cola"
+   },
+   {
+    "language": "EN",
+    "value": "toofan"
+   },
+   {
+    "language": "EN",
+    "value": "cold drink"
+   },
+   {
+    "language": "EN",
+    "value": "thanda"
+   },
+   {
+    "language": "EN",
+    "value": "soda"
+   },
+   {
+    "language": "HI",
+    "value": "कोल्ड ड्रिंक"
+   },
+   {
+    "language": "GU",
+    "value": "ઠંડુ પીણું"
+   },
+   {
+    "language": "EN",
+    "value": "thumbs up"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/176/404/2270/front_en.61.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/404/2270/front_en.61.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901764042270"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901764042270",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250ML",
+    "names": {
+     "EN": "250 ml",
+     "HI": "250 मिली",
+     "GU": "250 મિલી"
+    },
+    "skuSuffix": "250ML",
+    "barcode": "8901764042911",
+    "attributes": {
+     "size": "250 ml",
+     "netQuantity": 250.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764042911",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "300ML",
+    "names": {
+     "EN": "300 ml",
+     "HI": "300 मिली",
+     "GU": "300 મિલી"
+    },
+    "skuSuffix": "300ML",
+    "barcode": "8901764041259",
+    "attributes": {
+     "size": "300 ml",
+     "netQuantity": 300.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/404/1259/front_en.29.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/404/1259/front_en.29.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764041259"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764041259",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "750ML",
+    "names": {
+     "EN": "750 ml",
+     "HI": "750 मिली",
+     "GU": "750 મિલી"
+    },
+    "skuSuffix": "750ML",
+    "barcode": "8901764042270",
+    "attributes": {
+     "size": "750 ml",
+     "netQuantity": 750.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/404/2270/front_en.61.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/404/2270/front_en.61.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764042270"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764042270",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1_25L",
+    "names": {
+     "EN": "1.25 L",
+     "HI": "1.25 लीटर",
+     "GU": "1.25 લિટર"
+    },
+    "skuSuffix": "1_25L",
+    "barcode": "8901764042805",
+    "attributes": {
+     "size": "1.25 L",
+     "netQuantity": 1250.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764042805",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2L",
+    "names": {
+     "EN": "2 L",
+     "HI": "2 लीटर",
+     "GU": "2 લિટર"
+    },
+    "skuSuffix": "2L",
+    "barcode": "8901764042508",
+    "attributes": {
+     "size": "2 L",
+     "netQuantity": 2000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 50,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/404/2508/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/404/2508/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764042508"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764042508",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_sprite",
+  "categoryCode": "grocery_drinks_soft",
+  "brandCode": "sprite",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sprite",
+   "HI": "स्प्राइट",
+   "GU": "સ્પ્રાઇટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lemon soda"
+   },
+   {
+    "language": "EN",
+    "value": "cold drink"
+   },
+   {
+    "language": "EN",
+    "value": "thanda"
+   },
+   {
+    "language": "EN",
+    "value": "soda"
+   },
+   {
+    "language": "HI",
+    "value": "कोल्ड ड्रिंक"
+   },
+   {
+    "language": "GU",
+    "value": "ઠંડુ પીણું"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/176/403/2271/front_en.108.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2271/front_en.108.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901764032271"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901764032271",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250ML",
+    "names": {
+     "EN": "250 ml",
+     "HI": "250 मिली",
+     "GU": "250 મિલી"
+    },
+    "skuSuffix": "250ML",
+    "barcode": "8901764032912",
+    "attributes": {
+     "size": "250 ml",
+     "netQuantity": 250.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/403/2912/front_en.48.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2912/front_en.48.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764032912"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764032912",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "300ML",
+    "names": {
+     "EN": "300 ml",
+     "HI": "300 मिली",
+     "GU": "300 મિલી"
+    },
+    "skuSuffix": "300ML",
+    "barcode": "8901764031250",
+    "attributes": {
+     "size": "300 ml",
+     "netQuantity": 300.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/403/1250/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/1250/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764031250"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764031250",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "390ML",
+    "names": {
+     "EN": "390 ml",
+     "HI": "390 मिली",
+     "GU": "390 મિલી"
+    },
+    "skuSuffix": "390ML",
+    "barcode": "8992761002022",
+    "attributes": {
+     "size": "390 ml",
+     "netQuantity": 390.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/899/276/100/2022/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/899/276/100/2022/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8992761002022"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8992761002022",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "600ML",
+    "names": {
+     "EN": "600 ml",
+     "HI": "600 मिली",
+     "GU": "600 મિલી"
+    },
+    "skuSuffix": "600ML",
+    "barcode": "8901764032707",
+    "attributes": {
+     "size": "600 ml",
+     "netQuantity": 600.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/403/2707/front_en.20.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2707/front_en.20.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764032707"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764032707",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "750ML",
+    "names": {
+     "EN": "750 ml",
+     "HI": "750 मिली",
+     "GU": "750 મિલી"
+    },
+    "skuSuffix": "750ML",
+    "barcode": "8901764032271",
+    "attributes": {
+     "size": "750 ml",
+     "netQuantity": 750.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 50,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/403/2271/front_en.108.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2271/front_en.108.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764032271"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764032271",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901764032301",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 60,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764032301",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1_25L",
+    "names": {
+     "EN": "1.25 L",
+     "HI": "1.25 लीटर",
+     "GU": "1.25 લિટર"
+    },
+    "skuSuffix": "1_25L",
+    "barcode": "8901764032806",
+    "attributes": {
+     "size": "1.25 L",
+     "netQuantity": 1250.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 70,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/403/2806/front_en.19.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2806/front_en.19.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764032806"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764032806",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1_75L",
+    "names": {
+     "EN": "1.75 L",
+     "HI": "1.75 लीटर",
+     "GU": "1.75 લિટર"
+    },
+    "skuSuffix": "1_75L",
+    "barcode": "8901764032158",
+    "attributes": {
+     "size": "1.75 L",
+     "netQuantity": 1750.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 80,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/403/2158/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2158/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764032158"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764032158",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2L",
+    "names": {
+     "EN": "2 L",
+     "HI": "2 लीटर",
+     "GU": "2 લિટર"
+    },
+    "skuSuffix": "2L",
+    "barcode": "8901764032400",
+    "attributes": {
+     "size": "2 L",
+     "netQuantity": 2000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 90,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/403/2400/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2400/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764032400"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764032400",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2_25L",
+    "names": {
+     "EN": "2.25 L",
+     "HI": "2.25 लीटर",
+     "GU": "2.25 લિટર"
+    },
+    "skuSuffix": "2_25L",
+    "barcode": "8901764032905",
+    "attributes": {
+     "size": "2.25 L",
+     "netQuantity": 2250.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 100,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/403/2905/front_en.28.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2905/front_en.28.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764032905"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764032905",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kinley_water",
+  "categoryCode": "grocery_drinks_water",
+  "brandCode": "kinley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kinley Packaged Drinking Water",
+   "HI": "किनले पैक्ड पानी",
+   "GU": "કિનલે પેકેજ્ડ પાણી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mineral water"
+   },
+   {
+    "language": "EN",
+    "value": "pani"
+   },
+   {
+    "language": "EN",
+    "value": "paani"
+   },
+   {
+    "language": "EN",
+    "value": "bislery"
+   },
+   {
+    "language": "HI",
+    "value": "पानी"
+   },
+   {
+    "language": "GU",
+    "value": "પાણી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/176/408/2405/front_en.40.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/408/2405/front_en.40.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901764082405"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901764082405",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500ML",
+    "names": {
+     "EN": "500 ml",
+     "HI": "500 मिली",
+     "GU": "500 મિલી"
+    },
+    "skuSuffix": "500ML",
+    "barcode": "89000724",
+    "attributes": {
+     "size": "500 ml",
+     "netQuantity": 500.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/000/008/900/0724/front_en.26.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/000/008/900/0724/front_en.26.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/89000724"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/89000724",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901764082405",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/408/2405/front_en.40.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/408/2405/front_en.40.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764082405"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764082405",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

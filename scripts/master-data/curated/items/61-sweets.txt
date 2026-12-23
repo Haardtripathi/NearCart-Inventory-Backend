@@ -1,0 +1,106 @@
+cadbury_dairy_milk_chocolate|grocery_sweets_chocolates|cadbury|~ Dairy Milk Chocolate|~ डेयरी मिल्क चॉकलेट|~ ડેરી મિલ્ક ચોકલેટ|dairymilk;choklet|8901233030548=13.2g 8901233030517=20g 8901233025636=52g*
+cadbury_dairy_milk_shots|grocery_sweets_chocolates|cadbury|~ Dairy Milk Shots|~ डेयरी मिल्क शॉट्स|~ ડેરી મિલ્ક શોટ્સ|dairymilk|8901233028637=18g
+cadbury_dairy_milk_silk_chocolate|grocery_sweets_chocolates|cadbury|~ Dairy Milk Silk Chocolate|~ डेयरी मिल्क सिल्क|~ ડેરી મિલ્ક સિલ્ક|silk;dairymilk|8901233028859=60g^ 8901233033570=250g
+cadbury_dairy_milk_silk_bubbly|grocery_sweets_chocolates|cadbury|~ Dairy Milk Silk Bubbly|~ डेयरी मिल्क सिल्क बबली|~ ડેરી મિલ્ક સિલ્ક બબલી|silk;dairymilk|8901233022086=50g
+cadbury_dairy_milk_silk_fruit_nut|grocery_sweets_chocolates|cadbury|~ Dairy Milk Silk Fruit & Nut|~ सिल्क फ्रूट एंड नट|~ સિલ્ક ફ્રૂટ એન્ડ નટ|silk;dairymilk|8901233025476=137g
+cadbury_dairy_milk_silk_roast_almond|grocery_sweets_chocolates|cadbury|~ Dairy Milk Silk Roast Almond|~ सिल्क रोस्ट आल्मंड|~ સિલ્ક રોસ્ટ આલ્મન્ડ|silk;badam;dairymilk|8901233034263=58g^
+cadbury_dairy_milk_silk_oreo|grocery_sweets_chocolates|cadbury|~ Dairy Milk Silk Oreo|~ सिल्क ओरियो|~ સિલ્ક ઓરિયો|silk;dairymilk|8901233024233=60g
+cadbury_5_star_chocolate|grocery_sweets_chocolates|cadbury|~ 5 Star Chocolate|~ 5 स्टार चॉकलेट|~ 5 સ્ટાર ચોકલેટ|five star|8901233020273=5g 8901233036625=25g*
+cadbury_perk_chocolate|grocery_sweets_chocolates|cadbury|~ Perk Chocolate|~ पर्क चॉकलेट|~ પર્ક ચોકલેટ||8901233024042=13g* 8901233030272=14.3g
+cadbury_nutties|grocery_sweets_chocolates|cadbury|~ Nutties|~ नटीज़|~ નટીઝ||8901233028651=30g
+cadbury_bournville_dark_chocolate|grocery_sweets_chocolates|cadbury|~ Bournville Dark Chocolate|~ बॉर्नविल डार्क चॉकलेट|~ બોર્નવિલ ડાર્ક ચોકલેટ||8901233021645=31g
+cadbury_lickables|grocery_sweets_chocolates|cadbury|~ Lickables|~ लिकेबल्स|~ લિકેબલ્સ||8901233026510=20g
+cadbury_hot_chocolate_powder|grocery_drinks_health|cadbury|~ Hot Chocolate Powder|~ हॉट चॉकलेट|~ હોટ ચોકલેટ|drinking chocolate|8901233028507=200g
+kitkat_chocolate|grocery_sweets_chocolates|kitkat|~ Chocolate|~ चॉकलेट|~ ચોકલેટ|wafer chocolate|8901058016116=19g 8901058904741=28.5g 8901058903164=38.5g 8901058868036=55g*
+kitkat_delights_caramel|grocery_sweets_chocolates|kitkat|~ Delights Caramel|~ डिलाइट्स कैरामल|~ ડિલાઇટ્સ કેરેમલ||8901058852141=50g
+kitkat_delights_dark|grocery_sweets_chocolates|kitkat|~ Delights Dark|~ डिलाइट्स डार्क|~ ડિલાઇટ્સ ડાર્ક||8901058014341=50g
+kitkat_dark_chocolate|grocery_sweets_chocolates|kitkat|~ Dark Chocolate|~ डार्क चॉकलेट|~ ડાર્ક ચોકલેટ||8901058005905=150g
+munch_chocolate_wafer|grocery_sweets_chocolates|munch|~ Chocolate Wafer|~ चॉकलेट वेफर|~ ચોકલેટ વેફર||89009802=8.9g 89008294=10.4g 8901058022179=17.4g*
+munch_max|grocery_sweets_chocolates|munch|~ Max|~ मैक्स|~ મેક્સ||8901058005080=38.5g 8901058904093=42g*
+munch_bites|grocery_sweets_chocolates|munch|~ Bites|~ बाइट्स|~ બાઇટ્સ||8901058022162=168.3g
+munch_nuts|grocery_sweets_chocolates|munch|~ Nuts|~ नट्स|~ નટ્સ||8901058900361=30g
+nestle_milkybar|grocery_sweets_chocolates|nestle|~ Milkybar|~ मिल्कीबार|~ મિલ્કીબાર|white chocolate;milky bar|89008492=10g 8901058018639=24.5g* 8901058861921=42g
+nestle_milkybar_moosha|grocery_sweets_chocolates|nestle|~ Milkybar Moosha|~ मिल्कीबार मूशा|~ મિલ્કીબાર મૂશા||8901058903966=38g
+polo_mint|grocery_sweets_candy|polo|~ Mint|~ मिंट|~ મિન્ટ|mint candy;goli|0089000498871=12g* 8901058894967=24g
+everyday_dairy_whitener|grocery_dairy_cream_powder|everyday|~ Dairy Whitener|~ मिल्क पाउडर|~ મિલ્ક પાવડર|milk powder;doodh powder|8901058003802=15g 8901058869408=400g* 8901058869460=1kg
+milkmaid_condensed_milk|grocery_dairy_cream_powder|milkmaid|~ Condensed Milk|~ कंडेंस्ड मिल्क|~ કન્ડેન્સ્ડ મિલ્ક|mithai mate|8901058021950=190g 8901058903959=380g*
+snickers_peanut_chocolate_bar|grocery_sweets_chocolates|snickers|~ Peanut Chocolate Bar|~ मूंगफली चॉकलेट|~ સીંગ ચોકલેટ||8906002484003=12g 8906002482481=22g 8906002482450=45g*
+snickers_butterscotch|grocery_sweets_chocolates|snickers|~ Butterscotch|~ बटरस्कॉच|~ બટરસ્કોચ||8902433003134=40g
+snickers_kesar_pista|grocery_sweets_chocolates|snickers|~ Kesar Pista|~ केसर पिस्ता|~ કેસર પિસ્તા||8902433003998=42g
+snickers_miniatures|grocery_sweets_chocolates|snickers|~ Miniatures|~ मिनिएचर्स|~ મિનિએચર્સ||8902433007699=120g
+galaxy_smooth_milk_chocolate|grocery_sweets_chocolates|galaxy|~ Smooth Milk Chocolate|~ स्मूद मिल्क चॉकलेट|~ સ્મૂધ મિલ્ક ચોકલેટ||8902433003615=20g 8902433003677=30g 8902433003707=56g* 8902433003790=110g
+galaxy_crispy|grocery_sweets_chocolates|galaxy|~ Crispy|~ क्रिस्पी|~ ક્રિસ્પી||8902433003585=9g 8902433003646=18g*
+galaxy_fruit_nut|grocery_sweets_chocolates|galaxy|~ Fruit & Nut|~ फ्रूट एंड नट|~ ફ્રૂટ એન્ડ નટ||8902433003882=100g
+galaxy_fusions_dark_chocolate|grocery_sweets_chocolates|galaxy|~ Fusions Dark Chocolate|~ फ्यूज़न्स डार्क चॉकलेट|~ ફ્યુઝન્સ ડાર્ક ચોકલેટ||8902433005688=110g
+bounty_miniatures|grocery_sweets_chocolates|bounty|~ Miniatures|~ मिनिएचर्स|~ મિનિએચર્સ|coconut chocolate|8902433002014=130g
+hersheys_kisses_special_dark_n_almonds|grocery_sweets_chocolates|hersheys|~ Kisses Special Dark n Almonds|~ किसेज़ स्पेशल डार्क आमंड|~ કિસીઝ સ્પેશિયલ ડાર્ક આલ્મન્ડ||8901071704496=100.8g
+hersheys_kisses_assorted|grocery_sweets_chocolates|hersheys|~ Kisses Assorted|~ किसेज़ असॉर्टेड|~ કિસીઝ એસોર્ટેડ||8901071702638=129g
+hersheys_milk_chocolate_bar|grocery_sweets_chocolates|hersheys|~ Milk Chocolate Bar|~ मिल्क चॉकलेट|~ મિલ્ક ચોકલેટ||8901071705646=38g
+hersheys_cookies_n_creme_bar|grocery_sweets_chocolates|hersheys|~ Cookies 'n' Creme Bar|~ कुकीज़ एन क्रीम|~ કુકીઝ એન ક્રીમ||8901071705783=38g 8901071705806=90g*
+hersheys_exotic_dark_chocolate|grocery_sweets_chocolates|hersheys|~ Exotic Dark Chocolate|~ एक्ज़ॉटिक डार्क|~ એક્ઝોટિક ડાર્ક||8901071702201=100g
+hersheys_special_dark_chocolate|grocery_sweets_chocolates|hersheys|~ Special Dark Chocolate|~ स्पेशल डार्क|~ સ્પેશિયલ ડાર્ક||8901071705745=90g
+hersheys_chocolate_syrup|grocery_instant_baking|hersheys|~ Chocolate Syrup|~ चॉकलेट सिरप|~ ચોકલેટ સિરપ|choco syrup|8901071211307=200g 8901071706834=623g*
+hersheys_cocoa_powder|grocery_instant_baking|hersheys|~ Cocoa Powder|~ कोको पाउडर|~ કોકો પાવડર|coco powder|8901071702102=70g 8901031211163=225g*
+hersheys_cocoa_spread|grocery_sauces_jam|hersheys|~ Cocoa Spread|~ कोको स्प्रेड|~ કોકો સ્પ્રેડ|chocolate spread|8901071701372=350g
+hersheys_cocoa_spread_with_almond|grocery_sauces_jam|hersheys|~ Cocoa Spread with Almond|~ कोको स्प्रेड बादाम|~ કોકો સ્પ્રેડ બદામ|chocolate spread|8901071701396=150g
+hersheys_milkshake_chocolate|grocery_dairy_milk_drinks|hersheys|~ Milkshake Chocolate|~ मिल्कशेक चॉकलेट|~ મિલ્કશેક ચોકલેટ||8901071732413=180ml
+hersheys_milkshake_strawberry|grocery_dairy_milk_drinks|hersheys|~ Milkshake Strawberry|~ मिल्कशेक स्ट्रॉबेरी|~ મિલ્કશેક સ્ટ્રોબેરી||8901071732437=180ml
+hersheys_milkshake_almond|grocery_dairy_milk_drinks|hersheys|~ Milkshake Almond|~ मिल्कशेक बादाम|~ મિલ્કશેક બદામ||8901071732451=180ml
+hersheys_milkshake_cookies_n_creme|grocery_dairy_milk_drinks|hersheys|~ Milkshake Cookies 'n' Creme|~ मिल्कशेक कुकीज़ एन क्रीम|~ મિલ્કશેક કુકીઝ એન ક્રીમ||8901071732444=180ml
+hersheys_hot_chocolate_powder|grocery_drinks_health|hersheys|~ Hot Chocolate Powder|~ हॉट चॉकलेट|~ હોટ ચોકલેટ||8901071702744=240g
+sofit_soya_drink_vanilla|grocery_dairy_milk_drinks|sofit|~ Soya Drink Vanilla|~ सोया ड्रिंक वनीला|~ સોયા ડ્રિંક વેનિલા|soy milk|8901071359108=1l
+sofit_soya_drink_kesar_pista|grocery_dairy_milk_drinks|sofit|~ Soya Drink Kesar Pista|~ सोया ड्रिंक केसर पिस्ता|~ સોયા ડ્રિંક કેસર પિસ્તા|soy milk|8901071306119=1l
+sofit_soya_drink_chocolate|grocery_dairy_milk_drinks|sofit|~ Soya Drink Chocolate|~ सोया ड्रिंक चॉकलेट|~ સોયા ડ્રિંક ચોકલેટ|soy milk|8901071302111=1l
+amul_milk_chocolate|grocery_sweets_chocolates|amul|~ Milk Chocolate|~ मिल्क चॉकलेट|~ મિલ્ક ચોકલેટ||8901262071307=100g
+amul_dark_chocolate|grocery_sweets_chocolates|amul|~ Dark Chocolate|~ डार्क चॉकलेट|~ ડાર્ક ચોકલેટ||8901262070454=40g 8901262072670=125g 8901262070676=150g*
+amul_bitter_chocolate_75_cacao|grocery_sweets_chocolates|amul|~ Bitter Chocolate 75% Cacao|~ बिटर चॉकलेट|~ બિટર ચોકલેટ|dark chocolate|8901262070836=150g
+amul_bitter_90_dark_chocolate|grocery_sweets_chocolates|amul|~ Bitter 90% Dark Chocolate|~ 90% डार्क चॉकलेट|~ 90% ડાર્ક ચોકલેટ|dark chocolate|8901262071130=150g
+amul_99_cacao_dark_chocolate|grocery_sweets_chocolates|amul|~ 99% Cacao Dark Chocolate|~ 99% डार्क चॉकलेट|~ 99% ડાર્ક ચોકલેટ|dark chocolate|8901262071864=125g
+amul_fruit_n_nut_dark_chocolate|grocery_sweets_chocolates|amul|~ Fruit N Nut Dark Chocolate|~ फ्रूट एन नट डार्क चॉकलेट|~ ફ્રૂટ એન નટ ડાર્ક ચોકલેટ||8901262070539=150g
+amul_sugar_free_dark_chocolate|grocery_sweets_chocolates|amul|~ Sugar Free Dark Chocolate|~ शुगर फ्री डार्क चॉकलेट|~ શુગર ફ્રી ડાર્ક ચોકલેટ||8901262070324=35g 8901262071048=150g*
+amul_belgian_chocolate|grocery_sweets_chocolates|amul|~ Belgian Chocolate|~ बेल्जियन चॉकलेट|~ બેલ્જિયન ચોકલેટ||8901262071017=125g
+amul_white_chocolate|grocery_sweets_chocolates|amul|~ White Chocolate|~ व्हाइट चॉकलेट|~ વ્હાઇટ ચોકલેટ||8901262072267=150g
+amul_almond_bar|grocery_sweets_chocolates|amul|~ Almond Bar|~ आल्मंड बार|~ આલ્મન્ડ બાર|badam|8901262070096=35g
+amul_chocominis|grocery_sweets_chocolates|amul|~ Chocominis|~ चोकोमिनिस|~ ચોકોમિનિસ||8901262070546=250g
+amul_chocolate_spread_hazelnut|grocery_sauces_jam|amul|~ Chocolate Spread Hazelnut|~ चॉकलेट स्प्रेड|~ ચોકલેટ સ્પ્રેડ||8901262152938=300g
+amul_peanut_spread_creamy|grocery_sauces_jam|amul|~ Peanut Spread Creamy|~ पीनट स्प्रेड|~ પીનટ સ્પ્રેડ|peanut butter|8901262010511=300g
+amul_jiralu_masala_ghee_khakhra|grocery_snacks_papad|amul|~ Jiralu Masala Ghee Khakhra|~ जीरालु मसाला घी खाखरा|~ જીરાળુ મસાલા ઘી ખાખરા|khakhra;jeeralu|8901262223379=200g
+schmitten_creamy_milk_chocolate|grocery_sweets_chocolates|schmitten|~ Creamy Milk Chocolate|~ मिल्क चॉकलेट|~ મિલ્ક ચોકલેટ||8906058710002=20g
+schmitten_hoppits|grocery_sweets_chocolates|schmitten|~ Hoppits|~ हॉपिट्स|~ હોપિટ્સ||8906058710255=40g
+schmitten_hoppits_nougat|grocery_sweets_chocolates|schmitten|~ Hoppits Nougat|~ हॉपिट्स नूगा|~ હોપિટ્સ નૂગા||8906058710309=40g
+schmitten_hoppits_nuts|grocery_sweets_chocolates|schmitten|~ Hoppits Nuts|~ हॉपिट्स नट्स|~ હોપિટ્સ નટ્સ||8906058710262=40g
+luvit_luscious_chocolate|grocery_sweets_chocolates|luvit|~ Luscious Chocolate|~ लशियस चॉकलेट|~ લશિયસ ચોકલેટ||8906079010624=50g
+luvit_luscious_fruit_nut|grocery_sweets_chocolates|luvit|~ Luscious Fruit & Nut|~ लशियस फ्रूट एंड नट|~ લશિયસ ફ્રૂટ એન્ડ નટ||8906079010808=52g
+fabelle_dessert_inspired_minis|grocery_sweets_chocolates|fabelle|~ Dessert Inspired Minis|~ मिनीज़|~ મિનીઝ||8909081002380=63g
+parle_mango_bite|grocery_sweets_candy|parle|~ Mango Bite|~ मैंगो बाइट|~ મેંગો બાઇટ|candy;goli;pipar|8901719119286=195g* 8901719210419=333.8g
+parle_kaccha_mango_bite|grocery_sweets_candy|parle|~ Kaccha Mango Bite|~ कच्चा मैंगो बाइट|~ કાચી મેંગો બાઇટ|kachi keri candy|8901719119279=198g
+parle_melody_chocolaty|grocery_sweets_candy|parle|~ Melody Chocolaty|~ मेलोडी चॉकलेटी|~ મેલોડી ચોકલેટી|toffee|8901719127786=175.95g
+parle_kismi_assorted_toffee|grocery_sweets_candy|parle|~ Kismi Assorted Toffee|~ किस्मी टॉफी|~ કિસ્મી ટોફી|kismi|8901719119248=245.5g
+parle_mango_bite_orange_bite_candy|grocery_sweets_candy|parle|~ Mango Bite & Orange Bite Candy|~ मैंगो बाइट और ऑरेंज बाइट|~ મેંગો બાઇટ અને ઓરેન્જ બાઇટ|candy;goli|8901719119026=195g
+parle_mazelo_candy|grocery_sweets_candy|parle|~ Mazelo Candy|~ मज़ेलो|~ મઝેલો||8901719119040=198g
+alpenliebe_gold_caramel_candy|grocery_sweets_candy|alpenliebe|~ Gold Caramel Candy|~ गोल्ड कैरामल|~ ગોલ્ડ કેરેમલ|toffee|8901393015829=156g
+alpenliebe_gold_cream_strawberry|grocery_sweets_candy|alpenliebe|~ Gold Cream Strawberry|~ गोल्ड क्रीम स्ट्रॉबेरी|~ ગોલ્ડ ક્રીમ સ્ટ્રોબેરી|toffee|8901393015836=152g
+alpenliebe_creamfills_butter_toffee|grocery_sweets_candy|alpenliebe|~ Creamfills Butter Toffee|~ क्रीमफिल्स|~ ક્રીમફિલ્સ|toffee|8901393024401=144g
+alpenliebe_juzt_jelly|grocery_sweets_candy|alpenliebe|~ Juzt Jelly|~ जस्ट जेली|~ જસ્ટ જેલી|jelly candy|8901393012828=140g
+alpenliebe_juzt_jelly_cars_planes|grocery_sweets_candy|alpenliebe|~ Juzt Jelly Cars & Planes|~ जस्ट जेली कार|~ જસ્ટ જેલી કાર|jelly candy|8901393019889=71.5g
+chupa_chups_lollipop|grocery_sweets_candy|chupa_chups|~ Lollipop|~ लॉलीपॉप|~ લોલીપોપ|lolipop|8901393019483=10g
+chupa_chups_sour_bites|grocery_sweets_candy|chupa_chups|~ Sour Bites|~ बाइट्स|~ બાઇટ્સ||8901393018134=61.6g
+chupa_chups_sour_tubes|grocery_sweets_candy|chupa_chups|~ Sour Tubes|~ ट्यूब्स|~ ટ્યુબ્સ||8901393025804=80g
+center_fresh_chewing_gum|grocery_sweets_candy|center_fresh|~ Chewing Gum|~ च्युइंग गम|~ ચ્યુઇંગ ગમ|chingam|8901393019049=7.2g
+happydent_white_gum|grocery_sweets_candy|happydent|~ White Gum|~ व्हाइट गम|~ વ્હાઇટ ગમ|chingam|8901393020373=15.4g
+happydent_wave_gum|grocery_sweets_candy|happydent|~ Wave Gum|~ वेव गम|~ વેવ ગમ|chingam|8901393004007=14.7g* 8901393019469=28.9g
+mentos_mint_chewy_toffee|grocery_sweets_candy|mentos|~ Mint Chewy Toffee|~ मिंट|~ મિન્ટ||8901393017953=36.4g
+mentos_pure_fresh_gum|grocery_sweets_candy|mentos|~ Pure Fresh Gum|~ प्योर फ्रेश गम|~ પ્યોર ફ્રેશ ગમ|chingam|8901393016192=54.6g
+boomer_bubble_gum|grocery_sweets_candy|boomer|~ Bubble Gum|~ बबल गम|~ બબલ ગમ|chingam|8902433040207=18.6g
+boomer_krunch_strawberry|grocery_sweets_candy|boomer|~ Krunch Strawberry|~ क्रंच स्ट्रॉबेरी|~ ક્રંચ સ્ટ્રોબેરી|chingam|8902433007217=28.8g
+orbit_sweet_mint_gum|grocery_sweets_candy|orbit|~ Sweet Mint Gum|~ स्वीट मिंट गम|~ સ્વીટ મિન્ટ ગમ|chingam|89007716=22g
+orbit_mixed_fruit_gum|grocery_sweets_candy|orbit|~ Mixed Fruit Gum|~ मिक्स फ्रूट गम|~ મિક્સ ફ્રૂટ ગમ|chingam|89006627=22g* 8902433030499=59.4g
+pulse_kachcha_aam_candy|grocery_sweets_candy|pulse|~ Kachcha Aam Candy|~ कच्चा आम|~ કાચી કેરી|goli;candy|8904340503288=209g
+kopiko_coffee_candy|grocery_sweets_candy|kopiko|~ Coffee Candy|~ कॉफी कैंडी|~ કોફી કેન્ડી|toffee|8907459000587=161g
+coffy_bite_toffee|grocery_sweets_candy|coffy_bite|~ Toffee|~ टॉफी|~ ટોફી|coffee toffee|8901123005724=23g
+candyman_choco_double_eclairs_jar|grocery_sweets_candy|candyman|~ Choco Double Eclairs Jar|~ चोको डबल एक्लेयर्स|~ ચોકો ડબલ એક્લેર્સ|eclairs;toffee|8901725003487=875g
+candyman_fruitee_fun|grocery_sweets_candy|candyman|~ Fruitee Fun|~ फ्रूटी फन|~ ફ્રૂટી ફન|candy;goli|8901725106782=250g
+lotte_choco_pie|grocery_bakery_cakes|lotte|~ Choco Pie|~ चोको पाई|~ ચોકો પાઈ|chocopie|8901123001214=23g 8901123005380=56g 8901123005397=168g* 8901123005403=336g 8901123005410=504g
+lotte_fruto_pie_strawberry|grocery_bakery_cakes|lotte|~ Fruto Pie Strawberry|~ फ्रूटो पाई|~ ફ્રૂટો પાઈ||8901123001306=276g
+orion_choco_pie|grocery_bakery_cakes|orion|~ Choco Pie|~ चोको पाई|~ ચોકો પાઈ|chocopie|8906130900130=56g 8906130900093=336g*
+orion_choco_pie_strawberry|grocery_bakery_cakes|orion|~ Choco Pie Strawberry|~ चोको पाई स्ट्रॉबेरी|~ ચોકો પાઈ સ્ટ્રોબેરી|chocopie|8906130900116=168g

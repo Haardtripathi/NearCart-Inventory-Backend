@@ -1,0 +1,35 @@
+# Fresh bakery goods and first-aid needs without a brand, written by hand.
+loose_white_bread|bakery_fresh_bread||Fresh White Bread|ताज़ी ब्रेड|તાજી બ્રેડ|bred;double roti;sandwich bread|@200g @400g*
+loose_brown_bread|bakery_fresh_bread||Fresh Brown Bread|ब्राउन ब्रेड|બ્રાઉન બ્રેડ|bred;wheat bread|@400g*
+loose_ladi_pav|bakery_fresh_bread||Ladi Pav|लादी पाव|લાદી પાઉં|pav;pau;paav bhaji pav|@6pcs* @12pcs
+loose_burger_bun|bakery_fresh_bread||Burger Buns|बर्गर बन|બર્ગર બન|bun;dabeli bun|@2pcs @4pcs*
+loose_pizza_base|bakery_fresh_bread||Pizza Base|पिज़्ज़ा बेस|પિઝા બેઝ|pizza roti;pizza no rotlo|@2pcs* @4pcs
+loose_kulcha|bakery_fresh_bread||Kulcha|कुलचा|કુલચા|kulcha;naan|@4pcs*
+loose_garlic_bread|bakery_fresh_bread||Garlic Bread|गार्लिक ब्रेड|ગાર્લિક બ્રેડ|lasan bread|@1pcs*
+loose_khari|bakery_fresh_savoury||Khari|खारी बिस्कुट|ખારી|khari biscuit;puff khari|@200g* @500g
+loose_jeera_butter|bakery_fresh_savoury||Jeera Butter|जीरा बटर|જીરા બટર|butter;jira butter|@200g* @500g
+loose_toast|bakery_fresh_savoury||Bakery Toast (Rusk)|टोस्ट|ટોસ્ટ|tost;rusk;elaichi toast|@200g* @500g
+loose_veg_puff|bakery_fresh_savoury||Veg Puff|वेज पफ|વેજ પફ|puff;pattice;patties|@1pcs* @2pcs
+loose_bread_sticks|bakery_fresh_savoury||Bread Sticks (Soup Sticks)|सूप स्टिक|સૂપ સ્ટિક|soup stick|@200g*
+loose_nankhatai|bakery_fresh_biscuits||Nankhatai|नानखटाई|નાનખટાઈ|nan khatai;biscuit|@250g* @500g
+loose_jeera_biscuits|bakery_fresh_biscuits||Jeera Biscuits|जीरा बिस्कुट|જીરા બિસ્કિટ|jira biscuit|@250g* @500g
+loose_coconut_cookies|bakery_fresh_biscuits||Coconut Cookies|नारियल कुकीज़|કોપરા બિસ્કિટ|nariyal biscuit;kopra biscuit|@250g* @500g
+loose_atta_biscuits|bakery_fresh_biscuits||Wheat Bakery Biscuits|आटा बिस्कुट|ઘઉંના બિસ્કિટ|atta biscuit;ghau biscuit|@250g* @500g
+loose_choco_cookies|bakery_fresh_biscuits||Chocolate Chip Cookies|चॉकलेट कुकीज़|ચોકલેટ કૂકીઝ|cookies;biscuit|@250g*
+loose_chocolate_cake|bakery_fresh_cakes||Chocolate Cake|चॉकलेट केक|ચોકલેટ કેક|cake;birthday cake|@500g* @1kg
+loose_black_forest_cake|bakery_fresh_cakes||Black Forest Cake|ब्लैक फॉरेस्ट केक|બ્લેક ફોરેસ્ટ કેક|cake;birthday cake|@500g* @1kg
+loose_pineapple_cake|bakery_fresh_cakes||Pineapple Cake|पाइनएप्पल केक|પાઈનેપલ કેક|cake;birthday cake|@500g* @1kg
+loose_pastry|bakery_fresh_cakes||Pastry|पेस्ट्री|પેસ્ટ્રી|cake piece;pestry|@1pcs* @2pcs
+loose_cupcake|bakery_fresh_cakes||Cupcakes|कप केक|કપ કેક|muffin;mawa cake|@4pcs* @6pcs
+loose_plum_cake|bakery_fresh_cakes||Plum Cake|प्लम केक|પ્લમ કેક|cake;fruit cake;christmas cake|@250g @500g*
+loose_cream_roll|bakery_fresh_cakes||Cream Roll|क्रीम रोल|ક્રીમ રોલ|kreem roll|@1pcs @2pcs*
+loose_donut|bakery_fresh_cakes||Doughnut|डोनट|ડોનટ|donut|@1pcs* @2pcs
+loose_brownie|bakery_fresh_cakes||Chocolate Brownie|ब्राउनी|બ્રાઉની|brauni|@1pcs* @2pcs
+loose_cotton_roll|pharmacy_health_firstaid||Absorbent Cotton Roll|रुई|રૂ (કોટન)|rui;roo;cotton wool|@50g @100g* @500g
+loose_roller_bandage|pharmacy_health_firstaid||Roller Bandage|पट्टी|પાટો|patti;pato;gauze bandage|@1pcs*
+loose_crepe_bandage|pharmacy_health_firstaid||Crepe Bandage|क्रेप बैंडेज|ક્રેપ બેન્ડેજ|garam patta;crape bandage;moch|@1pcs*
+loose_adhesive_bandage|pharmacy_health_firstaid||Adhesive Bandage Strips|चिपकने वाली पट्टी|ચોંટાડવાની પટ્ટી|bandaid;band aid;patti|@10pcs* @20pcs
+loose_surgical_mask|pharmacy_health_firstaid||Surgical Face Mask|सर्जिकल मास्क|સર્જિકલ માસ્ક|mask;face mask|@10pcs* @50pcs
+loose_digital_thermometer|pharmacy_health_firstaid||Digital Thermometer|डिजिटल थर्मामीटर|ડિજિટલ થર્મોમીટર|thermometer;taav mapvanu;bukhar|@1pcs*
+loose_hot_water_bag|pharmacy_health_firstaid||Hot Water Bag|गर्म पानी की थैली|ગરમ પાણીની કોથળી|garam pani thaili;shek|@1pcs*
+loose_medical_gloves|pharmacy_health_firstaid||Disposable Gloves|दस्ताने|હાથમોજાં|gloves;hathmoja;dastane|@10pcs* @100pcs

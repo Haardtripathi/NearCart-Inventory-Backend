@@ -1,0 +1,226 @@
+[
+ {
+  "code": "grocery_kissan_ketchup",
+  "categoryCode": "grocery_sauces_ketchup",
+  "brandCode": "kissan",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kissan Fresh Tomato Ketchup",
+   "HI": "किसान फ्रेश टमाटर केचप",
+   "GU": "કિસાન ફ્રેશ ટામેટા કેચઅપ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tomato sauce"
+   },
+   {
+    "language": "EN",
+    "value": "tameta sauce"
+   },
+   {
+    "language": "EN",
+    "value": "sauce"
+   },
+   {
+    "language": "HI",
+    "value": "सॉस"
+   },
+   {
+    "language": "GU",
+    "value": "સોસ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/103/065/3407/front_en.6.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/065/3407/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901030653407"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901030653407",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "90G",
+    "names": {
+     "EN": "90 g",
+     "HI": "90 ग्राम",
+     "GU": "90 ગ્રામ"
+    },
+    "skuSuffix": "90G",
+    "barcode": "8901030897542",
+    "attributes": {
+     "size": "90 g",
+     "netQuantity": 90.0,
+     "netUnit": "g"
+    },
+    "weight": 90.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/103/089/7542/front_en.22.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/089/7542/front_en.22.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901030897542"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901030897542",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901030532719",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/103/053/2719/front_en.27.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/053/2719/front_en.27.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901030532719"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901030532719",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "850G",
+    "names": {
+     "EN": "850 g",
+     "HI": "850 ग्राम",
+     "GU": "850 ગ્રામ"
+    },
+    "skuSuffix": "850G",
+    "barcode": "8901030902932",
+    "attributes": {
+     "size": "850 g",
+     "netQuantity": 850.0,
+     "netUnit": "g"
+    },
+    "weight": 850.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/103/090/2932/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/090/2932/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901030902932"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901030902932",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "950G",
+    "names": {
+     "EN": "950 g",
+     "HI": "950 ग्राम",
+     "GU": "950 ગ્રામ"
+    },
+    "skuSuffix": "950G",
+    "barcode": "8901030653407",
+    "attributes": {
+     "size": "950 g",
+     "netQuantity": 950.0,
+     "netUnit": "g"
+    },
+    "weight": 950.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/103/065/3407/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/065/3407/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901030653407"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901030653407",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1_2KG",
+    "names": {
+     "EN": "1.2 kg",
+     "HI": "1.2 किलो",
+     "GU": "1.2 કિલો"
+    },
+    "skuSuffix": "1_2KG",
+    "barcode": "8901030865237",
+    "attributes": {
+     "size": "1.2 kg",
+     "netQuantity": 1200.0,
+     "netUnit": "g"
+    },
+    "weight": 1200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 50,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/103/086/5237/front_fr.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/086/5237/front_fr.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901030865237"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901030865237",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

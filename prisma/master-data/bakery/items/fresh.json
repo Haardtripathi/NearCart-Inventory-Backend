@@ -1,0 +1,2376 @@
+[
+ {
+  "code": "bakery_loose_white_bread",
+  "categoryCode": "bakery_fresh_bread",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fresh White Bread",
+   "HI": "ताज़ी ब्रेड",
+   "GU": "તાજી બ્રેડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bred"
+   },
+   {
+    "language": "EN",
+    "value": "double roti"
+   },
+   {
+    "language": "EN",
+    "value": "sandwich bread"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Bread_slices.jpg/500px-Bread_slices.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Bread_slices.jpg",
+   "licence": "CC0",
+   "attribution": "Saral Shots",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Bread_slices.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "400G",
+    "names": {
+     "EN": "400 g",
+     "HI": "400 ग्राम",
+     "GU": "400 ગ્રામ"
+    },
+    "skuSuffix": "400G",
+    "barcode": null,
+    "attributes": {
+     "size": "400 g",
+     "netQuantity": 400.0,
+     "netUnit": "g"
+    },
+    "weight": 400.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_brown_bread",
+  "categoryCode": "bakery_fresh_bread",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fresh Brown Bread",
+   "HI": "ब्राउन ब्रेड",
+   "GU": "બ્રાઉન બ્રેડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bred"
+   },
+   {
+    "language": "EN",
+    "value": "wheat bread"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Boterham_0205.jpg/500px-Boterham_0205.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Boterham_0205.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Vijverln at Dutch Wikipedia",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Boterham_0205.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "400G",
+    "names": {
+     "EN": "400 g",
+     "HI": "400 ग्राम",
+     "GU": "400 ગ્રામ"
+    },
+    "skuSuffix": "400G",
+    "barcode": null,
+    "attributes": {
+     "size": "400 g",
+     "netQuantity": 400.0,
+     "netUnit": "g"
+    },
+    "weight": 400.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_ladi_pav",
+  "categoryCode": "bakery_fresh_bread",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ladi Pav",
+   "HI": "लादी पाव",
+   "GU": "લાદી પાઉં"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "pav"
+   },
+   {
+    "language": "EN",
+    "value": "pau"
+   },
+   {
+    "language": "EN",
+    "value": "paav bhaji pav"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Pav_Bread.jpg/500px-Pav_Bread.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Pav_Bread.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Shraddha.kacha",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Pav_Bread.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "6PCS",
+    "names": {
+     "EN": "6 pcs",
+     "HI": "6 पीस",
+     "GU": "6 પીસ"
+    },
+    "skuSuffix": "6PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "6 pcs",
+     "netQuantity": 6.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "12PCS",
+    "names": {
+     "EN": "12 pcs",
+     "HI": "12 पीस",
+     "GU": "12 પીસ"
+    },
+    "skuSuffix": "12PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "12 pcs",
+     "netQuantity": 12.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_burger_bun",
+  "categoryCode": "bakery_fresh_bread",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Burger Buns",
+   "HI": "बर्गर बन",
+   "GU": "બર્ગર બન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bun"
+   },
+   {
+    "language": "EN",
+    "value": "dabeli bun"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/2250Malhacan_Meycauayan_City_15.jpg/500px-2250Malhacan_Meycauayan_City_15.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/2250Malhacan_Meycauayan_City_15.jpg",
+   "licence": "CC0",
+   "attribution": "Judgefloro",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:2250Malhacan_Meycauayan_City_15.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "4PCS",
+    "names": {
+     "EN": "4 pcs",
+     "HI": "4 पीस",
+     "GU": "4 પીસ"
+    },
+    "skuSuffix": "4PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "4 pcs",
+     "netQuantity": 4.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_pizza_base",
+  "categoryCode": "bakery_fresh_bread",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pizza Base",
+   "HI": "पिज़्ज़ा बेस",
+   "GU": "પિઝા બેઝ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "pizza roti"
+   },
+   {
+    "language": "EN",
+    "value": "pizza no rotlo"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "4PCS",
+    "names": {
+     "EN": "4 pcs",
+     "HI": "4 पीस",
+     "GU": "4 પીસ"
+    },
+    "skuSuffix": "4PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "4 pcs",
+     "netQuantity": 4.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_kulcha",
+  "categoryCode": "bakery_fresh_bread",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kulcha",
+   "HI": "कुलचा",
+   "GU": "કુલચા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kulcha"
+   },
+   {
+    "language": "EN",
+    "value": "naan"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Kulcha.jpg/500px-Kulcha.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Kulcha.jpg",
+   "licence": "CC BY-SA 2.0",
+   "attribution": "Charles Haynes",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Kulcha.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "4PCS",
+    "names": {
+     "EN": "4 pcs",
+     "HI": "4 पीस",
+     "GU": "4 પીસ"
+    },
+    "skuSuffix": "4PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "4 pcs",
+     "netQuantity": 4.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_garlic_bread",
+  "categoryCode": "bakery_fresh_bread",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Garlic Bread",
+   "HI": "गार्लिक ब्रेड",
+   "GU": "ગાર્લિક બ્રેડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lasan bread"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/B%C3%A1nh_m%C3%AC_b%C6%A1_t%E1%BB%8Fi_%E1%BB%9F_Pizza_compani_T%C3%A2n_Ph%C3%BA_n%C4%83m_2016_%284%29.jpg/500px-B%C3%A1nh_m%C3%AC_b%C6%A1_t%E1%BB%8Fi_%E1%BB%9F_Pizza_compani_T%C3%A2n_Ph%C3%BA_n%C4%83m_2016_%284%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/B%C3%A1nh_m%C3%AC_b%C6%A1_t%E1%BB%8Fi_%E1%BB%9F_Pizza_compani_T%C3%A2n_Ph%C3%BA_n%C4%83m_2016_%284%29.jpg",
+   "licence": "Public domain",
+   "attribution": "Phương Huy ( thảo luận )",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_b%C6%A1_t%E1%BB%8Fi_%E1%BB%9F_Pizza_compani_T%C3%A2n_Ph%C3%BA_n%C4%83m_2016_(4).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_khari",
+  "categoryCode": "bakery_fresh_savoury",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Khari",
+   "HI": "खारी बिस्कुट",
+   "GU": "ખારી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khari biscuit"
+   },
+   {
+    "language": "EN",
+    "value": "puff khari"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_jeera_butter",
+  "categoryCode": "bakery_fresh_savoury",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Jeera Butter",
+   "HI": "जीरा बटर",
+   "GU": "જીરા બટર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "butter"
+   },
+   {
+    "language": "EN",
+    "value": "jira butter"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_toast",
+  "categoryCode": "bakery_fresh_savoury",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bakery Toast (Rusk)",
+   "HI": "टोस्ट",
+   "GU": "ટોસ્ટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tost"
+   },
+   {
+    "language": "EN",
+    "value": "rusk"
+   },
+   {
+    "language": "EN",
+    "value": "elaichi toast"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/23012008-biscottes_CL_J_Weber01-2.jpg/500px-23012008-biscottes_CL_J_Weber01-2.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/23012008-biscottes_CL_J_Weber01-2.jpg",
+   "licence": "CC BY 2.0",
+   "attribution": "Jean Weber",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:23012008-biscottes_CL_J_Weber01-2.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_veg_puff",
+  "categoryCode": "bakery_fresh_savoury",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Veg Puff",
+   "HI": "वेज पफ",
+   "GU": "વેજ પફ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "puff"
+   },
+   {
+    "language": "EN",
+    "value": "pattice"
+   },
+   {
+    "language": "EN",
+    "value": "patties"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Bangalore_Egg_puff.jpg/500px-Bangalore_Egg_puff.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Bangalore_Egg_puff.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Ajaycarnet",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Bangalore_Egg_puff.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_bread_sticks",
+  "categoryCode": "bakery_fresh_savoury",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bread Sticks (Soup Sticks)",
+   "HI": "सूप स्टिक",
+   "GU": "સૂપ સ્ટિક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "soup stick"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Soepstengels_%283871017999%29.jpg/500px-Soepstengels_%283871017999%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Soepstengels_%283871017999%29.jpg",
+   "licence": "CC BY-SA 2.0",
+   "attribution": "Sander van der Wel from Netherlands",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Soepstengels_(3871017999).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": null,
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_nankhatai",
+  "categoryCode": "bakery_fresh_biscuits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nankhatai",
+   "HI": "नानखटाई",
+   "GU": "નાનખટાઈ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "nan khatai"
+   },
+   {
+    "language": "EN",
+    "value": "biscuit"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Nankhatai.jpg/500px-Nankhatai.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Nankhatai.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "S.M. Samee",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Nankhatai.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_jeera_biscuits",
+  "categoryCode": "bakery_fresh_biscuits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Jeera Biscuits",
+   "HI": "जीरा बिस्कुट",
+   "GU": "જીરા બિસ્કિટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "jira biscuit"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_coconut_cookies",
+  "categoryCode": "bakery_fresh_biscuits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Coconut Cookies",
+   "HI": "नारियल कुकीज़",
+   "GU": "કોપરા બિસ્કિટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "nariyal biscuit"
+   },
+   {
+    "language": "EN",
+    "value": "kopra biscuit"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Cocadas-L%C3%A1grimas_de_San_Isidro.jpg/500px-Cocadas-L%C3%A1grimas_de_San_Isidro.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Cocadas-L%C3%A1grimas_de_San_Isidro.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Tamorlan",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Cocadas-L%C3%A1grimas_de_San_Isidro.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_atta_biscuits",
+  "categoryCode": "bakery_fresh_biscuits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wheat Bakery Biscuits",
+   "HI": "आटा बिस्कुट",
+   "GU": "ઘઉંના બિસ્કિટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "atta biscuit"
+   },
+   {
+    "language": "EN",
+    "value": "ghau biscuit"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/BakeryBiscuits-moradabad-uttarpradesh-PS_%287%29.jpg/500px-BakeryBiscuits-moradabad-uttarpradesh-PS_%287%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/BakeryBiscuits-moradabad-uttarpradesh-PS_%287%29.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Whosachdeva",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:BakeryBiscuits-moradabad-uttarpradesh-PS_(7).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_choco_cookies",
+  "categoryCode": "bakery_fresh_biscuits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Chocolate Chip Cookies",
+   "HI": "चॉकलेट कुकीज़",
+   "GU": "ચોકલેટ કૂકીઝ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cookies"
+   },
+   {
+    "language": "EN",
+    "value": "biscuit"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/2018.12.30_Low_Carbohydrate_Cookies%2C_Rehoboth_Beach_DE%2C_USA_09402_%2845872859195%29.jpg/500px-2018.12.30_Low_Carbohydrate_Cookies%2C_Rehoboth_Beach_DE%2C_USA_09402_%2845872859195%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/2018.12.30_Low_Carbohydrate_Cookies%2C_Rehoboth_Beach_DE%2C_USA_09402_%2845872859195%29.jpg",
+   "licence": "CC BY-SA 2.0",
+   "attribution": "Ted Eytan",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:2018.12.30_Low_Carbohydrate_Cookies,_Rehoboth_Beach_DE,_USA_09402_(45872859195).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_chocolate_cake",
+  "categoryCode": "bakery_fresh_cakes",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Chocolate Cake",
+   "HI": "चॉकलेट केक",
+   "GU": "ચોકલેટ કેક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cake"
+   },
+   {
+    "language": "EN",
+    "value": "birthday cake"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/001_Portuguese_cuisine_-_Brigadeiro_chocolate_cake_in_Portugal.jpg/500px-001_Portuguese_cuisine_-_Brigadeiro_chocolate_cake_in_Portugal.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/001_Portuguese_cuisine_-_Brigadeiro_chocolate_cake_in_Portugal.jpg",
+   "licence": "CC BY 3.0",
+   "attribution": "Marek Ślusarczyk ( Tupungato ) Photo portfolio",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:001_Portuguese_cuisine_-_Brigadeiro_chocolate_cake_in_Portugal.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_black_forest_cake",
+  "categoryCode": "bakery_fresh_cakes",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Black Forest Cake",
+   "HI": "ब्लैक फॉरेस्ट केक",
+   "GU": "બ્લેક ફોરેસ્ટ કેક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cake"
+   },
+   {
+    "language": "EN",
+    "value": "birthday cake"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Black_Forest_gateau.jpg/500px-Black_Forest_gateau.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Black_Forest_gateau.jpg",
+   "licence": "CC BY-SA 2.0",
+   "attribution": "Mikelo",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Black_Forest_gateau.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_pineapple_cake",
+  "categoryCode": "bakery_fresh_cakes",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pineapple Cake",
+   "HI": "पाइनएप्पल केक",
+   "GU": "પાઈનેપલ કેક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cake"
+   },
+   {
+    "language": "EN",
+    "value": "birthday cake"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_pastry",
+  "categoryCode": "bakery_fresh_cakes",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pastry",
+   "HI": "पेस्ट्री",
+   "GU": "પેસ્ટ્રી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cake piece"
+   },
+   {
+    "language": "EN",
+    "value": "pestry"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Butterscotch_pastery_cake.jpg/500px-Butterscotch_pastery_cake.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Butterscotch_pastery_cake.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "K. SAI SINDHU",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Butterscotch_pastery_cake.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_cupcake",
+  "categoryCode": "bakery_fresh_cakes",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cupcakes",
+   "HI": "कप केक",
+   "GU": "કપ કેક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "muffin"
+   },
+   {
+    "language": "EN",
+    "value": "mawa cake"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Banana_nut_cupcakes.jpg/500px-Banana_nut_cupcakes.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Banana_nut_cupcakes.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Jessicaxcampos",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Banana_nut_cupcakes.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "4PCS",
+    "names": {
+     "EN": "4 pcs",
+     "HI": "4 पीस",
+     "GU": "4 પીસ"
+    },
+    "skuSuffix": "4PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "4 pcs",
+     "netQuantity": 4.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "6PCS",
+    "names": {
+     "EN": "6 pcs",
+     "HI": "6 पीस",
+     "GU": "6 પીસ"
+    },
+    "skuSuffix": "6PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "6 pcs",
+     "netQuantity": 6.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_plum_cake",
+  "categoryCode": "bakery_fresh_cakes",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Plum Cake",
+   "HI": "प्लम केक",
+   "GU": "પ્લમ કેક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cake"
+   },
+   {
+    "language": "EN",
+    "value": "fruit cake"
+   },
+   {
+    "language": "EN",
+    "value": "christmas cake"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Fruit_cake_%2812687031114%29.jpg/500px-Fruit_cake_%2812687031114%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Fruit_cake_%2812687031114%29.jpg",
+   "licence": "CC BY-SA 2.0",
+   "attribution": "James Petts from London, England",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Fruit_cake_(12687031114).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_cream_roll",
+  "categoryCode": "bakery_fresh_cakes",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cream Roll",
+   "HI": "क्रीम रोल",
+   "GU": "ક્રીમ રોલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kreem roll"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Cream_horns_%2815466292759%29.jpg/500px-Cream_horns_%2815466292759%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Cream_horns_%2815466292759%29.jpg",
+   "licence": "CC BY 2.0",
+   "attribution": "jeffreyw",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Cream_horns_(15466292759).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_donut",
+  "categoryCode": "bakery_fresh_cakes",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Doughnut",
+   "HI": "डोनट",
+   "GU": "ડોનટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "donut"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/2021-10-05_11_31_49_Glazed_doughnut_from_Dunkin%27_Donuts_at_Councourse_D_of_Washington_Dulles_International_Airport_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg/500px-thumbnail.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/2021-10-05_11_31_49_Glazed_doughnut_from_Dunkin%27_Donuts_at_Councourse_D_of_Washington_Dulles_International_Airport_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Famartin",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:2021-10-05_11_31_49_Glazed_doughnut_from_Dunkin%27_Donuts_at_Councourse_D_of_Washington_Dulles_International_Airport_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "bakery_loose_brownie",
+  "categoryCode": "bakery_fresh_cakes",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Chocolate Brownie",
+   "HI": "ब्राउनी",
+   "GU": "બ્રાઉની"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "brauni"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2021-10-25_07_00_16_A_chocolate_brownie_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg/500px-2021-10-25_07_00_16_A_chocolate_brownie_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/2021-10-25_07_00_16_A_chocolate_brownie_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Famartin",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:2021-10-25_07_00_16_A_chocolate_brownie_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1PCS",
+    "names": {
+     "EN": "1 pc",
+     "HI": "1 पीस",
+     "GU": "1 પીસ"
+    },
+    "skuSuffix": "1PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "1 pc",
+     "netQuantity": 1.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

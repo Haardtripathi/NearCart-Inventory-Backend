@@ -1,0 +1,7061 @@
+[
+ {
+  "code": "grocery_tata_sampann_california_almonds",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "tata_sampann",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Sampann California Almonds",
+   "HI": "टाटा संपन्न बादाम",
+   "GU": "ટાટા સંપન્ન બદામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "badam"
+   },
+   {
+    "language": "EN",
+    "value": "almonds"
+   },
+   {
+    "language": "HI",
+    "value": "बादाम"
+   },
+   {
+    "language": "GU",
+    "value": "બદામ"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/404/390/4627/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/4627/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904043904627"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904043904627",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8904043904627",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/404/390/4627/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/4627/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904043904627"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904043904627",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_sampann_whole_cashews",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "tata_sampann",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Sampann Whole Cashews",
+   "HI": "टाटा संपन्न साबुत काजू",
+   "GU": "ટાટા સંપન્ન આખા કાજુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kaju"
+   },
+   {
+    "language": "EN",
+    "value": "cashew"
+   },
+   {
+    "language": "HI",
+    "value": "काजू"
+   },
+   {
+    "language": "GU",
+    "value": "કાજુ"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/404/390/4634/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/4634/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904043904634"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904043904634",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8904043904634",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/404/390/4634/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/4634/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904043904634"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904043904634",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_sampann_chia_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "tata_sampann",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Sampann Chia Seeds",
+   "HI": "टाटा संपन्न चिया सीड्स",
+   "GU": "ટાટા સંપન્ન ચિયા સીડ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chia"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/404/390/6584/front_en.6.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/6584/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904043906584"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904043906584",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8904043906584",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/404/390/6584/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/6584/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904043906584"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904043906584",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_apis_royal_zahidi_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "apis",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Apis Royal Zahidi Dates",
+   "HI": "एपिस रॉयल ज़ाहिदी खजूर",
+   "GU": "એપિસ રોયલ ઝાહિદી ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/613/509/2021/front_en.13.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/509/2021/front_en.13.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906135092021"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906135092021",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8906021924894",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/602/192/4894/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/192/4894/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906021924894"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906021924894",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906135092021",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/613/509/2021/front_en.13.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/509/2021/front_en.13.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906135092021"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906135092021",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_apis_classic_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "apis",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Apis Classic Dates",
+   "HI": "एपिस क्लासिक खजूर",
+   "GU": "એપિસ ક્લાસિક ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8908015394638",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8908015394638",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8908015394638",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_apis_deseeded_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "apis",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Apis Deseeded Dates",
+   "HI": "एपिस बीज रहित खजूर",
+   "GU": "એપિસ બી વગરની ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906021927062",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906021927062",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906021927062",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_true_elements_roasted_flax_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "true_elements",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "True Elements Roasted Flax Seeds",
+   "HI": "ट्रू एलिमेंट्स भुनी अलसी",
+   "GU": "ટ્રુ એલિમેન્ટ્સ શેકેલી અળસી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "alsi"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/611/266/2995/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/266/2995/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906112662995"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906112662995",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "125G",
+    "names": {
+     "EN": "125 g",
+     "HI": "125 ग्राम",
+     "GU": "125 ગ્રામ"
+    },
+    "skuSuffix": "125G",
+    "barcode": "8906112662995",
+    "attributes": {
+     "size": "125 g",
+     "netQuantity": 125.0,
+     "netUnit": "g"
+    },
+    "weight": 125.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/611/266/2995/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/266/2995/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906112662995"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906112662995",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_lion_desert_king_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "lion",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Lion Desert King Dates",
+   "HI": "लायन डेज़र्ट किंग खजूर",
+   "GU": "લાયન ડેઝર્ટ કિંગ ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/672/0183/front_en.6.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/0183/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906006720183"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906006720183",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8906006720183",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/672/0183/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/0183/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906006720183"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906006720183",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_lion_qyno_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "lion",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Lion Qyno Dates",
+   "HI": "लायन क्यूनो खजूर",
+   "GU": "લાયન ક્યૂનો ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/672/0138/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/0138/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906006720138"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906006720138",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8906006720107",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/672/0107/front_en.110.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/0107/front_en.110.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906006720107"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906006720107",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906006720138",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/672/0138/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/0138/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906006720138"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906006720138",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_lion_qyno_deseeded_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "lion",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Lion Qyno Deseeded Dates",
+   "HI": "लायन बीज रहित खजूर",
+   "GU": "લાયન બી વગરની ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/672/0046/front_en.12.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/0046/front_en.12.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906006720046"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906006720046",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8906006720015",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/672/0015/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/0015/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906006720015"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906006720015",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906006720039",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/672/0039/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/0039/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906006720039"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906006720039",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906006720046",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/672/0046/front_en.12.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/0046/front_en.12.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906006720046"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906006720046",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_lion_arabian_deseeded_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "lion",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Lion Arabian Deseeded Dates",
+   "HI": "लायन अरेबियन खजूर",
+   "GU": "લાયન અરેબિયન ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/672/2903/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/2903/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906006722903"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906006722903",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906006722903",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/672/2903/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/2903/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906006722903"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906006722903",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_lion_kimjo_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "lion",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Lion Kimjo Dates",
+   "HI": "लायन किमजो खजूर",
+   "GU": "લાયન કિમજો ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/672/1821/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/1821/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906006721821"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906006721821",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906006721821",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/672/1821/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/1821/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906006721821"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906006721821",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_happilo_california_almonds",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "happilo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Happilo California Almonds",
+   "HI": "हैपिलो बादाम",
+   "GU": "હેપીલો બદામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "badam"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/404/390/4702/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/4702/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904043904702"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904043904702",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8904043904702",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/404/390/4702/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/4702/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904043904702"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904043904702",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_happilo_whole_cashews",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "happilo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Happilo Whole Cashews",
+   "HI": "हैपिलो काजू",
+   "GU": "હેપીલો કાજુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kaju"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/608/112/3626/front_fr.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/3626/front_fr.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906081123626"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906081123626",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906081123626",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/608/112/3626/front_fr.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/3626/front_fr.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906081123626"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906081123626",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_happilo_salted_cashews",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "happilo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Happilo Salted Cashews",
+   "HI": "हैपिलो नमकीन काजू",
+   "GU": "હેપીલો ખારા કાજુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kaju"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/608/112/0083/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/0083/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906081120083"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906081120083",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906081120083",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/608/112/0083/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/0083/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906081120083"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906081120083",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_happilo_salted_california_almonds",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "happilo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Happilo Salted California Almonds",
+   "HI": "हैपिलो नमकीन बादाम",
+   "GU": "હેપીલો ખારી બદામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "badam"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/608/112/0021/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/0021/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906081120021"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906081120021",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906081120021",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/608/112/0021/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/0021/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906081120021"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906081120021",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_happilo_afghani_seedless_black_raisins",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "happilo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Happilo Afghani Seedless Black Raisins",
+   "HI": "हैपिलो काली किशमिश",
+   "GU": "હેપીલો કાળી દ્રાક્ષ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kishmish"
+   },
+   {
+    "language": "EN",
+    "value": "kali draksh"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/608/112/0434/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/0434/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906081120434"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906081120434",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8906081120434",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/608/112/0434/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/0434/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906081120434"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906081120434",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_happilo_arabian_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "happilo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Happilo Arabian Dates",
+   "HI": "हैपिलो अरेबियन खजूर",
+   "GU": "હેપીલો અરેબિયન ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/608/112/6900/front_en.11.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/6900/front_en.11.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906081126900"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906081126900",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8904424807240",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904424807240",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906081126900",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/608/112/6900/front_en.11.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/6900/front_en.11.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906081126900"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906081126900",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_happilo_california_inshell_walnuts",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "happilo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Happilo California Inshell Walnuts",
+   "HI": "हैपिलो अखरोट",
+   "GU": "હેપીલો અખરોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "akhrot"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/608/112/0212/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/0212/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906081120212"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906081120212",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906081120212",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/608/112/0212/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/0212/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906081120212"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906081120212",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_happilo_premium_international_nutmix",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "happilo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Happilo Premium International Nutmix",
+   "HI": "हैपिलो नटमिक्स",
+   "GU": "હેપીલો નટમિક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mix dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/608/112/0090/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/0090/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906081120090"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906081120090",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906081120090",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/608/112/0090/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/0090/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906081120090"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906081120090",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_happilo_chia_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "happilo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Happilo Chia Seeds",
+   "HI": "हैपिलो चिया सीड्स",
+   "GU": "હેપીલો ચિયા સીડ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/608/112/2421/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/2421/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906081122421"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906081122421",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8906081122421",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/608/112/2421/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/2421/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906081122421"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906081122421",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_happilo_flax_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "happilo",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Happilo Flax Seeds",
+   "HI": "हैपिलो अलसी",
+   "GU": "હેપીલો અળસી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "alsi"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/608/112/2469/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/2469/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906081122469"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906081122469",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8906081122469",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/608/112/2469/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/112/2469/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906081122469"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906081122469",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tulsi_california_almonds",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "tulsi",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tulsi California Almonds",
+   "HI": "तुलसी बादाम",
+   "GU": "તુલસી બદામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "badam"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/601/0083/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/601/0083/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906016010083"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906016010083",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8906016010083",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/601/0083/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/601/0083/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906016010083"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906016010083",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tulsi_chia_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "tulsi",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tulsi Chia Seeds",
+   "HI": "तुलसी चिया सीड्स",
+   "GU": "તુલસી ચિયા સીડ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/601/6153/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/601/6153/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906016016153"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906016016153",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906016016153",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/601/6153/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/601/6153/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906016016153"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906016016153",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_california_almonds",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj California Almonds",
+   "HI": "नटराज बादाम",
+   "GU": "નટરાજ બદામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "badam"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/1400/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/1400/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019771400"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019771400",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906019771400",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/1400/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/1400/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019771400"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019771400",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_california_walnut_inshell",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj California Walnut Inshell",
+   "HI": "नटराज साबुत अखरोट",
+   "GU": "નટરાજ આખા અખરોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "akhrot"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/3008/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/3008/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019773008"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019773008",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906019773008",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/3008/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/3008/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019773008"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019773008",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906019772728",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019772728",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_walnut_kernels",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Walnut Kernels",
+   "HI": "नटराज अखरोट गिरी",
+   "GU": "નટરાજ અખરોટ મીંજ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "akhrot"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/0328/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/0328/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019770328"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019770328",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906019770052",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/0052/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/0052/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019770052"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019770052",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8906019770328",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/0328/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/0328/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019770328"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019770328",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_cashew_nuts",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Cashew Nuts",
+   "HI": "नटराज काजू",
+   "GU": "નટરાજ કાજુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kaju"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/2186/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/2186/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019772186"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019772186",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906019779208",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/9208/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/9208/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019779208"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019779208",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906019772186",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/2186/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/2186/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019772186"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019772186",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_round_raisins",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Round Raisins",
+   "HI": "नटराज किशमिश",
+   "GU": "નટરાજ દ્રાક્ષ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kishmish"
+   },
+   {
+    "language": "EN",
+    "value": "draksh"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/0236/front_en.10.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/0236/front_en.10.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019770236"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019770236",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906019770236",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/0236/front_en.10.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/0236/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019770236"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019770236",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_long_raisins",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Long Raisins",
+   "HI": "नटराज लंबी किशमिश",
+   "GU": "નટરાજ લાંબી દ્રાક્ષ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kishmish"
+   },
+   {
+    "language": "EN",
+    "value": "draksh"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/0243/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/0243/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019770243"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019770243",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906019770243",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/0243/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/0243/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019770243"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019770243",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_pista",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Pista",
+   "HI": "नटराज पिस्ता",
+   "GU": "નટરાજ પિસ્તા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "pistachio"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/1097/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/1097/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019771097"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019771097",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8906019771097",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/1097/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/1097/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019771097"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019771097",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_dry_dates_chhuhara",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Dry Dates (Chhuhara)",
+   "HI": "नटराज छुहारा",
+   "GU": "નટરાજ ખારેક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chuara"
+   },
+   {
+    "language": "EN",
+    "value": "kharek"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/6641/front_en.6.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/6641/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019776641"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019776641",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906019776641",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/6641/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/6641/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019776641"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019776641",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_arabian_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Arabian Dates",
+   "HI": "नटराज अरेबियन खजूर",
+   "GU": "નટરાજ અરેબિયન ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/6092/front_en.14.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/6092/front_en.14.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019776092"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019776092",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906019776092",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/6092/front_en.14.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/6092/front_en.14.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019776092"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019776092",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_turkish_apricots",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Turkish Apricots",
+   "HI": "नटराज सूखी खुबानी",
+   "GU": "નટરાજ જરદાળુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khumani"
+   },
+   {
+    "language": "EN",
+    "value": "jardalu"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/0625/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/0625/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019770625"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019770625",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906019770625",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/0625/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/0625/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019770625"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019770625",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_dried_cranberries",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Dried Cranberries",
+   "HI": "नटराज सूखी क्रैनबेरी",
+   "GU": "નટરાજ સૂકી ક્રેનબેરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/5118/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/5118/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019775118"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019775118",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180G",
+    "names": {
+     "EN": "180 g",
+     "HI": "180 ग्राम",
+     "GU": "180 ગ્રામ"
+    },
+    "skuSuffix": "180G",
+    "barcode": "8906019775118",
+    "attributes": {
+     "size": "180 g",
+     "netQuantity": 180.0,
+     "netUnit": "g"
+    },
+    "weight": 180.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/5118/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/5118/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019775118"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019775118",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_pumpkin_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Pumpkin Seeds",
+   "HI": "नटराज कद्दू के बीज",
+   "GU": "નટરાજ કોળાના બી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "magaj"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/2032/front_en.7.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/2032/front_en.7.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019772032"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019772032",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906019772032",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/2032/front_en.7.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/2032/front_en.7.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019772032"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019772032",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_sunflower_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Sunflower Seeds",
+   "HI": "नटराज सूरजमुखी के बीज",
+   "GU": "નટરાજ સૂરજમુખીના બી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/2056/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/2056/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019772056"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019772056",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906019772056",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/2056/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/2056/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019772056"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019772056",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_nutraj_chia_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "nutraj",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Nutraj Chia Seeds",
+   "HI": "नटराज चिया सीड्स",
+   "GU": "નટરાજ ચિયા સીડ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/977/9659/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/9659/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906019779659"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906019779659",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8906019779659",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/977/9659/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/977/9659/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906019779659"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906019779659",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_farmley_california_almonds",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "farmley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Farmley California Almonds",
+   "HI": "फार्मली बादाम",
+   "GU": "ફાર્મલી બદામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "badam"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/612/010/1653/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/1653/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906120101653"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906120101653",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8906120101653",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/612/010/1653/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/1653/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906120101653"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906120101653",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_farmley_premium_raisins",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "farmley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Farmley Premium Raisins",
+   "HI": "फार्मली किशमिश",
+   "GU": "ફાર્મલી દ્રાક્ષ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kishmish"
+   },
+   {
+    "language": "EN",
+    "value": "draksh"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906120101721",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906120101721",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906120101721",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_farmley_premium_figs_anjeer",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "farmley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Farmley Premium Figs (Anjeer)",
+   "HI": "फार्मली अंजीर",
+   "GU": "ફાર્મલી અંજીર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "anjir"
+   },
+   {
+    "language": "EN",
+    "value": "fig"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/612/010/0427/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/0427/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906120100427"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906120100427",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906120100427",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/612/010/0427/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/0427/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906120100427"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906120100427",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_farmley_chia_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "farmley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Farmley Chia Seeds",
+   "HI": "फार्मली चिया सीड्स",
+   "GU": "ફાર્મલી ચિયા સીડ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/612/010/0137/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/0137/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906120100137"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906120100137",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906120100137",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/612/010/0137/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/0137/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906120100137"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906120100137",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_farmley_flax_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "farmley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Farmley Flax Seeds",
+   "HI": "फार्मली अलसी",
+   "GU": "ફાર્મલી અળસી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "alsi"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/612/010/6849/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/6849/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906120106849"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906120106849",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906120106849",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/612/010/6849/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/6849/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906120106849"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906120106849",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_farmley_pumpkin_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "farmley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Farmley Pumpkin Seeds",
+   "HI": "फार्मली कद्दू के बीज",
+   "GU": "ફાર્મલી કોળાના બી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "magaj"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/612/010/0151/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/0151/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906120100151"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906120100151",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906120100151",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/612/010/0151/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/0151/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906120100151"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906120100151",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_farmley_peri_peri_makhana",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "farmley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Farmley Peri Peri Makhana",
+   "HI": "फार्मली पेरी पेरी मखाना",
+   "GU": "ફાર્મલી પેરી પેરી મખાના"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "makhana"
+   },
+   {
+    "language": "EN",
+    "value": "lotus seeds"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/612/010/0830/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/0830/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906120100830"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906120100830",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "77G",
+    "names": {
+     "EN": "77 g",
+     "HI": "77 ग्राम",
+     "GU": "77 ગ્રામ"
+    },
+    "skuSuffix": "77G",
+    "barcode": "8906120100830",
+    "attributes": {
+     "size": "77 g",
+     "netQuantity": 77.0,
+     "netUnit": "g"
+    },
+    "weight": 77.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/612/010/0830/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/0830/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906120100830"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906120100830",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_farmley_cream_onion_makhana",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": "farmley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Farmley Cream & Onion Makhana",
+   "HI": "फार्मली क्रीम एंड अनियन मखाना",
+   "GU": "ફાર્મલી ક્રીમ એન્ડ ઓનિયન મખાના"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "makhana"
+   },
+   {
+    "language": "EN",
+    "value": "lotus seeds"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/612/010/8119/front_fr.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/8119/front_fr.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906120108119"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906120108119",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "20G",
+    "names": {
+     "EN": "20 g",
+     "HI": "20 ग्राम",
+     "GU": "20 ગ્રામ"
+    },
+    "skuSuffix": "20G",
+    "barcode": "8906120108119",
+    "attributes": {
+     "size": "20 g",
+     "netQuantity": 20.0,
+     "netUnit": "g"
+    },
+    "weight": 20.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/612/010/8119/front_fr.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/010/8119/front_fr.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906120108119"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906120108119",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_wonderland_almonds",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "wonderland",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wonderland Almonds",
+   "HI": "वंडरलैंड बादाम",
+   "GU": "વન્ડરલેન્ડ બદામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "badam"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/609/512/3629/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/3629/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906095123629"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906095123629",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906095123629",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/609/512/3629/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/3629/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906095123629"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906095123629",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_wonderland_mamra_badam",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "wonderland",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wonderland Mamra Badam",
+   "HI": "वंडरलैंड मामरा बादाम",
+   "GU": "વન્ડરલેન્ડ મામરા બદામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "badam"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/609/512/5111/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/5111/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906095125111"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906095125111",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906095125111",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/609/512/5111/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/5111/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906095125111"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906095125111",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_wonderland_cashew_nuts",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "wonderland",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wonderland Cashew Nuts",
+   "HI": "वंडरलैंड काजू",
+   "GU": "વન્ડરલેન્ડ કાજુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kaju"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/609/512/1434/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/1434/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906095121434"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906095121434",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8908004114193",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/800/411/4193/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/411/4193/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8908004114193"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8908004114193",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906095121434",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/609/512/1434/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/1434/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906095121434"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906095121434",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_wonderland_medjool_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "wonderland",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wonderland Medjool Dates",
+   "HI": "वंडरलैंड मेडजूल खजूर",
+   "GU": "વન્ડરલેન્ડ મેડજૂલ ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/609/512/4473/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/4473/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906095124473"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906095124473",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906095124473",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/609/512/4473/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/4473/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906095124473"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906095124473",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_wonderland_zahidi_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "wonderland",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wonderland Zahidi Dates",
+   "HI": "वंडरलैंड ज़ाहिदी खजूर",
+   "GU": "વન્ડરલેન્ડ ઝાહિદી ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/609/512/6927/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/6927/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906095126927"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906095126927",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906095126927",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/609/512/6927/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/6927/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906095126927"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906095126927",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_wonderland_walnuts_in_shell",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": "wonderland",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Wonderland Walnuts in Shell",
+   "HI": "वंडरलैंड साबुत अखरोट",
+   "GU": "વન્ડરલેન્ડ આખા અખરોટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "akhrot"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/609/512/3872/front_en.12.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/3872/front_en.12.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906095123872"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906095123872",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906095123872",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/609/512/3872/front_en.12.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/609/512/3872/front_en.12.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906095123872"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906095123872",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_almonds",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Almonds (Badam)",
+   "HI": "बादाम",
+   "GU": "બદામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "badam"
+   },
+   {
+    "language": "EN",
+    "value": "almond"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/20220601_shelled_almonds.jpg/500px-20220601_shelled_almonds.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/20220601_shelled_almonds.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Abraham",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:20220601_shelled_almonds.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_cashews",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Whole Cashews (Kaju)",
+   "HI": "काजू",
+   "GU": "કાજુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kaju"
+   },
+   {
+    "language": "EN",
+    "value": "cashew"
+   },
+   {
+    "language": "EN",
+    "value": "cashewnut"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Cashew_nuts_with_skin.jpg/500px-Cashew_nuts_with_skin.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Cashew_nuts_with_skin.jpg",
+   "licence": "CC0",
+   "attribution": "Fumikas Sagisavas",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Cashew_nuts_with_skin.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_cashew_pieces",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cashew Pieces",
+   "HI": "काजू टुकड़ा",
+   "GU": "કાજુ ટુકડા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kaju tukda"
+   },
+   {
+    "language": "EN",
+    "value": "cashew tukdi"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_raisins",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Raisins (Kishmish)",
+   "HI": "किशमिश",
+   "GU": "સૂકી દ્રાક્ષ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kishmish"
+   },
+   {
+    "language": "EN",
+    "value": "draksh"
+   },
+   {
+    "language": "EN",
+    "value": "suki draksh"
+   },
+   {
+    "language": "EN",
+    "value": "kismis"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/2023_Rodzynki_%281%29.jpg/500px-2023_Rodzynki_%281%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/2023_Rodzynki_%281%29.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Jacek Halicki",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:2023_Rodzynki_(1).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_black_raisins",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Black Raisins",
+   "HI": "काली किशमिश",
+   "GU": "કાળી સૂકી દ્રાક્ષ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kali draksh"
+   },
+   {
+    "language": "EN",
+    "value": "munakka"
+   },
+   {
+    "language": "EN",
+    "value": "kishmish"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Brown_fruit_%28edible%29_03.jpg/500px-Brown_fruit_%28edible%29_03.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Brown_fruit_%28edible%29_03.jpg",
+   "licence": "CC0",
+   "attribution": "Shams948",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Brown_fruit_(edible)_03.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_pistachios",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Salted Pistachios",
+   "HI": "नमकीन पिस्ता",
+   "GU": "ખારા પિસ્તા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "pista"
+   },
+   {
+    "language": "EN",
+    "value": "khara pista"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/123_365_Pistachios_%2851156298304%29.jpg/500px-123_365_Pistachios_%2851156298304%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/123_365_Pistachios_%2851156298304%29.jpg",
+   "licence": "CC BY 2.0",
+   "attribution": "Judy Gallagher",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:123_365_Pistachios_(51156298304).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_walnut_kernels",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Walnut Kernels",
+   "HI": "अखरोट गिरी",
+   "GU": "અખરોટ મીંજ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "akhrot"
+   },
+   {
+    "language": "EN",
+    "value": "walnut"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": null,
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dried_figs",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dried Figs (Anjeer)",
+   "HI": "सूखा अंजीर",
+   "GU": "સૂકા અંજીર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "anjeer"
+   },
+   {
+    "language": "EN",
+    "value": "anjir"
+   },
+   {
+    "language": "EN",
+    "value": "fig"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Ary-chri7a_setch%C3%A8s_fikes.jpg/500px-Ary-chri7a_setch%C3%A8s_fikes.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Ary-chri7a_setch%C3%A8s_fikes.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Lucyin",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Ary-chri7a_setch%C3%A8s_fikes.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dates (Khajur)",
+   "HI": "खजूर",
+   "GU": "ખજૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "khajur"
+   },
+   {
+    "language": "EN",
+    "value": "khajoor"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Date_Palm_-_%E0%B4%88%E0%B4%A8%E0%B5%8D%E0%B4%A4%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B4%A8_02.JPG/500px-Date_Palm_-_%E0%B4%88%E0%B4%A8%E0%B5%8D%E0%B4%A4%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B4%A8_02.JPG",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Date_Palm_-_%E0%B4%88%E0%B4%A8%E0%B5%8D%E0%B4%A4%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B4%A8_02.JPG",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "കാക്കര",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Date_Palm_-_%E0%B4%88%E0%B4%A8%E0%B5%8D%E0%B4%A4%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B4%A8_02.JPG"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dry_dates",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dry Dates (Kharek)",
+   "HI": "छुहारा",
+   "GU": "ખારેક"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kharek"
+   },
+   {
+    "language": "EN",
+    "value": "chuara"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Dry_Dates_%28Debino%29.jpg/500px-Dry_Dates_%28Debino%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Dry_Dates_%28Debino%29.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Ogalihillary",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Dry_Dates_(Debino).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dried_apricots",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dried Apricots (Jardalu)",
+   "HI": "खुबानी",
+   "GU": "જરદાળુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "jardalu"
+   },
+   {
+    "language": "EN",
+    "value": "khubani"
+   },
+   {
+    "language": "EN",
+    "value": "khumani"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Albaricoques.JPG/500px-Albaricoques.JPG",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Albaricoques.JPG",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Feranza",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Albaricoques.JPG"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_dry_coconut",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dry Coconut (Topra)",
+   "HI": "सूखा नारियल",
+   "GU": "સૂકું કોપરું"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kopra"
+   },
+   {
+    "language": "EN",
+    "value": "topru"
+   },
+   {
+    "language": "EN",
+    "value": "copra"
+   },
+   {
+    "language": "EN",
+    "value": "sukha nariyal"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Coconut_copra.JPG/500px-Coconut_copra.JPG",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Coconut_copra.JPG",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Ks.mini",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Coconut_copra.JPG"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_desiccated_coconut",
+  "categoryCode": "grocery_dryfruit_nuts",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Desiccated Coconut",
+   "HI": "नारियल बूरा",
+   "GU": "કોપરાનું છીણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kopra chhin"
+   },
+   {
+    "language": "EN",
+    "value": "nariyal bura"
+   },
+   {
+    "language": "EN",
+    "value": "dry fruit"
+   },
+   {
+    "language": "EN",
+    "value": "meva"
+   },
+   {
+    "language": "EN",
+    "value": "suko mevo"
+   },
+   {
+    "language": "HI",
+    "value": "मेवा"
+   },
+   {
+    "language": "GU",
+    "value": "સૂકો મેવો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/9850Foods_Fruits_Baliuag_Bulacan_Philippines_02.jpg/500px-9850Foods_Fruits_Baliuag_Bulacan_Philippines_02.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/9850Foods_Fruits_Baliuag_Bulacan_Philippines_02.jpg",
+   "licence": "CC0",
+   "attribution": "Judgefloro",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:9850Foods_Fruits_Baliuag_Bulacan_Philippines_02.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_makhana",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Makhana (Fox Nuts)",
+   "HI": "मखाना",
+   "GU": "મખાના"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "makhana"
+   },
+   {
+    "language": "EN",
+    "value": "lotus seeds"
+   },
+   {
+    "language": "EN",
+    "value": "foxnut"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Foxnut_Makhana_-_Nawada_District_-_Bihar_-_1.jpg/500px-Foxnut_Makhana_-_Nawada_District_-_Bihar_-_1.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Foxnut_Makhana_-_Nawada_District_-_Bihar_-_1.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "FacetsOfNonStickPans",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Foxnut_Makhana_-_Nawada_District_-_Bihar_-_1.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_melon_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Melon Seeds (Magaj)",
+   "HI": "मगज",
+   "GU": "મગજતરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "magaj"
+   },
+   {
+    "language": "EN",
+    "value": "magajtari"
+   },
+   {
+    "language": "EN",
+    "value": "charmagaz"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/WATERMELON_SEEDS.jpg/500px-WATERMELON_SEEDS.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/WATERMELON_SEEDS.jpg",
+   "licence": "CC0",
+   "attribution": "Ranjithkumar Murugesan",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:WATERMELON_SEEDS.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": null,
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_flax_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Flax Seeds (Alsi)",
+   "HI": "अलसी",
+   "GU": "અળસી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "alsi"
+   },
+   {
+    "language": "EN",
+    "value": "alasi"
+   },
+   {
+    "language": "EN",
+    "value": "flaxseed"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Brown_Flax_Seeds.jpg/500px-Brown_Flax_Seeds.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Brown_Flax_Seeds.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Sanjay Acharya",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Brown_Flax_Seeds.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_basil_seeds",
+  "categoryCode": "grocery_dryfruit_seeds",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Basil Seeds (Takmariya)",
+   "HI": "सब्जा",
+   "GU": "તકમરિયાં"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sabja"
+   },
+   {
+    "language": "EN",
+    "value": "takmariya"
+   },
+   {
+    "language": "EN",
+    "value": "tukmaria"
+   },
+   {
+    "language": "EN",
+    "value": "falooda"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Basilseeds.jpg/500px-Basilseeds.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Basilseeds.jpg",
+   "licence": "CC BY 3.0",
+   "attribution": "Badagnani",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Basilseeds.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": null,
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": null,
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

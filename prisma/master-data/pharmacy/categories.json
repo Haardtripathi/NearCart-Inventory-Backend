@@ -1,0 +1,137 @@
+[
+ {
+  "code": "pharmacy_health",
+  "slug": "first-aid-health",
+  "takesOver": null,
+  "parentCode": null,
+  "sortOrder": 190,
+  "iconKey": "health",
+  "imageUrl": null,
+  "names": {
+   "EN": "First Aid & Health",
+   "HI": "फर्स्ट एड और सेहत",
+   "GU": "ફર્સ્ટ એઇડ અને આરોગ્ય"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "pharmacy_health_firstaid",
+  "slug": "first-aid",
+  "takesOver": null,
+  "parentCode": "pharmacy_health",
+  "sortOrder": 10,
+  "iconKey": "bandage",
+  "imageUrl": null,
+  "names": {
+   "EN": "Bandages & First Aid",
+   "HI": "पट्टी और फर्स्ट एड",
+   "GU": "પાટો અને ફર્સ્ટ એઇડ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "pharmacy_health_antiseptic",
+  "slug": "antiseptic",
+  "takesOver": null,
+  "parentCode": "pharmacy_health",
+  "sortOrder": 20,
+  "iconKey": "antiseptic",
+  "imageUrl": null,
+  "names": {
+   "EN": "Antiseptic & Sanitizer",
+   "HI": "एंटीसेप्टिक और सैनिटाइज़र",
+   "GU": "એન્ટિસેપ્ટિક અને સેનિટાઇઝર"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "pharmacy_health_balm",
+  "slug": "pain-relief",
+  "takesOver": null,
+  "parentCode": "pharmacy_health",
+  "sortOrder": 30,
+  "iconKey": "balm",
+  "imageUrl": null,
+  "names": {
+   "EN": "Balms & Pain Relief",
+   "HI": "बाम और दर्द निवारक",
+   "GU": "બામ અને દુખાવામાં રાહત"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "pharmacy_health_ors",
+  "slug": "ors",
+  "takesOver": null,
+  "parentCode": "pharmacy_health",
+  "sortOrder": 40,
+  "iconKey": "ors",
+  "imageUrl": null,
+  "names": {
+   "EN": "ORS & Glucose",
+   "HI": "ओआरएस और ग्लूकोज़",
+   "GU": "ઓઆરએસ અને ગ્લુકોઝ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "pharmacy_health_digestive",
+  "slug": "digestive-care",
+  "takesOver": null,
+  "parentCode": "pharmacy_health",
+  "sortOrder": 50,
+  "iconKey": "digestive",
+  "imageUrl": null,
+  "names": {
+   "EN": "Digestive Care",
+   "HI": "पाचन",
+   "GU": "પાચન"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "pharmacy_health_wellness",
+  "slug": "wellness",
+  "takesOver": "wellness",
+  "parentCode": "pharmacy_health",
+  "sortOrder": 60,
+  "iconKey": "wellness",
+  "imageUrl": null,
+  "names": {
+   "EN": "Chyawanprash & Wellness",
+   "HI": "च्यवनप्राश और सेहत",
+   "GU": "ચ્યવનપ્રાશ અને આરોગ્ય"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "pharmacy_hygiene",
+  "slug": "hygiene",
+  "takesOver": "hygiene",
+  "parentCode": null,
+  "sortOrder": 200,
+  "iconKey": "hygiene",
+  "imageUrl": null,
+  "names": {
+   "EN": "Hygiene",
+   "HI": "हाइजीन",
+   "GU": "હાઇજીન"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "pharmacy_hygiene_feminine",
+  "slug": "sanitary-pads",
+  "takesOver": null,
+  "parentCode": "pharmacy_hygiene",
+  "sortOrder": 10,
+  "iconKey": "pad",
+  "imageUrl": null,
+  "names": {
+   "EN": "Sanitary Pads & Feminine Care",
+   "HI": "सैनिटरी पैड",
+   "GU": "સેનિટરી પેડ"
+  },
+  "descriptions": {}
+ }
+]

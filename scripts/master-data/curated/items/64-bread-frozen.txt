@@ -1,0 +1,27 @@
+modern_milk_bread|grocery_bakery_bread|modern|~ Milk Bread|~ मिल्क ब्रेड|~ મિલ્ક બ્રેડ|bred;double roti|8904043551609=350g 8904043553054=450g*
+modern_brown_bread|grocery_bakery_bread|modern|~ Brown Bread|~ ब्राउन ब्रेड|~ બ્રાઉન બ્રેડ|bred|8904043500065=400g
+modern_100_whole_wheat_bread|grocery_bakery_bread|modern|~ 100% Whole Wheat Bread|~ होल व्हीट ब्रेड|~ હોલ વ્હીટ બ્રેડ|atta bread;bred|8904043551548=400g
+modern_atta_shakti_bread|grocery_bakery_bread|modern|~ Atta Shakti Bread|~ आटा शक्ति ब्रेड|~ આટા શક્તિ બ્રેડ|bred|8904043551555=400g
+modern_multigrain_bread|grocery_bakery_bread|modern|~ Multigrain Bread|~ मल्टीग्रेन ब्रेड|~ મલ્ટીગ્રેન બ્રેડ|bred|8904043551579=400g
+modern_sandwich_supreme_bread|grocery_bakery_bread|modern|~ Sandwich Supreme Bread|~ सैंडविच ब्रेड|~ સેન્ડવિચ બ્રેડ|bred|8904043552347=600g
+modern_fruity_bread|grocery_bakery_bread|modern|~ Fruity Bread|~ फ्रूटी ब्रेड|~ ફ્રૂટી બ્રેડ|bred|8904043551494=200g
+modern_wow_pav|grocery_bakery_bread|modern|~ Wow Pav|~ पाव|~ પાઉં|pav;pau;bun|8904043553085=200g* 8904043551876=280g
+modern_milk_rusk|grocery_bakery_rusk|modern|~ Milk Rusk|~ मिल्क रस्क|~ મિલ્ક રસ્ક|toast|8904043551951=200g
+modern_royal_plum_cake|grocery_bakery_cakes|modern|~ Royal Plum Cake|~ प्लम केक|~ પ્લમ કેક|cake|8904043550305=650g
+harvest_gold_white_bread|grocery_bakery_bread|harvest_gold|~ White Bread|~ व्हाइट ब्रेड|~ વ્હાઇટ બ્રેડ|bred|8906020461055=200g 8906020460010=700g*
+harvest_gold_suji_rusk|grocery_bakery_rusk|harvest_gold|~ Suji Rusk|~ सूजी रस्क|~ સૂજી રસ્ક|toast|8906020461185=250g
+bonn_white_bread|grocery_bakery_bread|bonn|~ White Bread|~ व्हाइट ब्रेड|~ વ્હાઇટ બ્રેડ|bred|8904474000059=400g
+bonn_sandwich_bread|grocery_bakery_bread|bonn|~ Sandwich Bread|~ सैंडविच ब्रेड|~ સેન્ડવિચ બ્રેડ|bred|8904474000257=400g
+bonn_brown_bread|grocery_bakery_bread|bonn|~ Brown Bread|~ ब्राउन ब्रेड|~ બ્રાઉન બ્રેડ|bred|8904474000530=400g
+bonn_multigrain_bread|grocery_bakery_bread|bonn|~ Multigrain Bread|~ मल्टीग्रेन ब्रेड|~ મલ્ટીગ્રેન બ્રેડ|bred|8904474000332=200g
+winkies_fruit_cake|grocery_bakery_cakes|winkies|~ Fruit Cake|~ फ्रूट केक|~ ફ્રૂટ કેક|cake|8906005611147=125g
+winkies_rich_butter_fruit_cake|grocery_bakery_cakes|winkies|~ Rich Butter Fruit Cake|~ बटर फ्रूट केक|~ બટર ફ્રૂટ કેક|cake|8906005618580=250g
+winkies_choco_cake_sliced|grocery_bakery_cakes|winkies|~ Choco Cake Sliced|~ चोको केक|~ ચોકો કેક|cake|8906005618368=110g
+winkies_marble_cake_sliced|grocery_bakery_cakes|winkies|~ Marble Cake Sliced|~ मार्बल केक|~ માર્બલ કેક|cake|8906005610683=120g
+winkies_chocolate_swiss_roll|grocery_bakery_cakes|winkies|~ Chocolate Swiss Roll|~ स्विस रोल|~ સ્વિસ રોલ|cake|8906005618030=165g
+yellow_diamond_plain_salted_potato_chips|grocery_snacks_chips|yellow_diamond|~ Plain Salted Potato Chips|~ सॉल्टेड चिप्स|~ સોલ્ટેડ ચિપ્સ|wafer;vefar|8906004560682=35g
+yellow_diamond_wheels_chatpata_masala|grocery_snacks_chips|yellow_diamond|~ Wheels Chatpata Masala|~ व्हील्स मसाला|~ વ્હીલ્સ મસાલા|fryums|8906004561900=20g
+vadilal_quick_treat_methi_thepla|grocery_instant_frozen|vadilal|~ Quick Treat Methi Thepla|~ मेथी थेपला|~ મેથી થેપલા|thepla|8901777418642=240g
+vadilal_quick_treat_roti_chapati|grocery_instant_frozen|vadilal|~ Quick Treat Roti Chapati|~ रोटी|~ રોટલી|rotli;chapati|8901777798126=400g
+vadilal_quick_treat_gobhi_paratha|grocery_instant_frozen|vadilal|~ Quick Treat Gobhi Paratha|~ गोभी पराठा|~ ફ્લાવર પરોઠા|paratha;parotha|8901777407127=400g
+vadilal_quick_treat_bhindi_cuts|grocery_instant_frozen|vadilal|~ Quick Treat Bhindi Cuts|~ कटी भिंडी|~ સમારેલા ભીંડા|okra;bhinda|8901777024669=312g

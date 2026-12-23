@@ -1,0 +1,120 @@
+haldirams_aloo_bhujia|grocery_snacks_namkeen|haldirams|~ Aloo Bhujia|~ आलू भुजिया|~ આલુ ભુજિયા|alu bhujia;aloo sev;bataka sev;आलू भुजिया;આલુ સેવ|8904063240057=42g 8904063200013=200g* 8904063218155=410g 8904063240279=1kg
+haldirams_bhujia|grocery_snacks_namkeen|haldirams|~ Bhujia|~ भुजिया|~ ભુજિયા|bhujia sev;bikaneri sev|8904004400021=35g 8904063200051=200g* 8904004400083=400g 8904063240248=1kg
+haldirams_moong_dal|grocery_snacks_namkeen|haldirams|~ Moong Dal|~ मूंग दाल|~ મગ દાળ|mung dal;moongdal;mag ni dal|8904004403725=35g 8904004403732=200g* 8904004403800=400g 8904063200969=1kg
+haldirams_chana_dal|grocery_snacks_namkeen|haldirams|~ Chana Dal|~ चना दाल|~ ચણા દાળ|chana dal|8904063200457=200g
+haldirams_khatta_meetha|grocery_snacks_namkeen|haldirams|~ Khatta Meetha|~ खट्टा मीठा|~ ખાટું મીઠું|khatta mitha;khatu mithu;tikha mitha|8904004401066=23g 8904063200181=200g* 8904063230140=400g 8904063240262=1kg
+haldirams_navratan_mixture|grocery_snacks_namkeen|haldirams|~ Navratan Mixture|~ नवरत्न मिक्सचर|~ નવરત્ન મિક્સચર|navrattan;chevdo|8904063200204=200g* 8904063230126=400g 8904063216397=1kg
+haldirams_all_in_one_mixture|grocery_snacks_namkeen|haldirams|~ All In One Mixture|~ ऑल इन वन मिक्सचर|~ ઓલ ઇન વન મિક્સચર|chevdo|8904063200020=200g* 8904004402032=400g
+haldirams_punjabi_tadka|grocery_snacks_namkeen|haldirams|~ Punjabi Tadka|~ पंजाबी तड़का|~ પંજાબી તડકા||8904063214386=220g 8904063206039=400g
+haldirams_nut_cracker|grocery_snacks_namkeen|haldirams|~ Nut Cracker|~ नट क्रैकर|~ નટ ક્રેકર|masala sing;coated peanuts;masala shing|8904063240019=42g 8904063200198=200g* 8904063214454=500g 8904063253255=1kg
+haldirams_salted_peanuts|grocery_snacks_namkeen|haldirams|~ Salted Peanuts|~ नमकीन मूंगफली|~ ખારી શીંગ|khari sing;khari shing;mungfali|8904004404630=25g 8904063253842=200g*
+haldirams_tasty_nuts|grocery_snacks_namkeen|haldirams|~ Tasty Nuts|~ टेस्टी नट्स|~ ટેસ્ટી નટ્સ|peanuts;sing|8904004800371=40g 8904004403633=200g*
+haldirams_panchrattan_mix|grocery_snacks_namkeen|haldirams|~ Panchrattan Mix|~ पंचरत्न मिक्स|~ પંચરત્ન મિક્સ||8904004402803=37g 8904063200044=200g 8904063230058=400g
+haldirams_cornflakes_mixture|grocery_snacks_namkeen|haldirams|~ Cornflakes Mixture|~ कॉर्नफ्लेक्स मिक्सचर|~ કોર્નફ્લેક્સ મિક્સચર|makai chevdo;chivda|8904063200105=200g 8904063230133=400g
+haldirams_lite_chiwda|grocery_snacks_namkeen|haldirams|~ Lite Chiwda|~ लाइट चिवड़ा|~ લાઇટ ચેવડો|chevdo;chivda|8904004400588=57g 8904004400601=200g*
+haldirams_lite_mixture|grocery_snacks_namkeen|haldirams|~ Lite Mixture|~ लाइट मिक्सचर|~ લાઇટ મિક્સચર||8904063257581=42g 8904063260512=250g*
+haldirams_hara_chiwda|grocery_snacks_namkeen|haldirams|~ Hara Chiwda|~ हरा चिवड़ा|~ લીલો ચેવડો|chevdo;chivda|8904063200150=200g
+haldirams_farali_chiwda|grocery_snacks_namkeen|haldirams|~ Farali Chiwda|~ फलाहारी चिवड़ा|~ ફરાળી ચેવડો|farali chevdo;vrat;upvas;फलाहारी;ફરાળી|8904004402261=45g 8904004402247=200g*
+haldirams_gujarati_mixture|grocery_snacks_namkeen|haldirams|~ Gujarati Mixture|~ गुजराती मिक्सचर|~ ગુજરાતી મિક્સચર|chevdo|8904063200556=200g
+haldirams_kashmiri_mixture|grocery_snacks_namkeen|haldirams|~ Kashmiri Mixture|~ कश्मीरी मिक्सचर|~ કાશ્મીરી મિક્સચર||8904063200174=200g
+haldirams_shahi_mixture|grocery_snacks_namkeen|haldirams|~ Shahi Mixture|~ शाही मिक्सचर|~ શાહી મિક્સચર||8904063200211=200g
+haldirams_ratlami_mixture|grocery_snacks_namkeen|haldirams|~ Ratlami Mixture|~ रतलामी मिक्सचर|~ રતલામી મિક્સચર|ratlami sev|8904063203441=200g
+haldirams_ratlami_sev|grocery_snacks_namkeen|haldirams|~ Ratlami Sev|~ रतलामी सेव|~ રતલામી સેવ|sev|8904004400410=22g
+haldirams_long_sev|grocery_snacks_namkeen|haldirams|~ Long Sev|~ लौंग सेव|~ લવિંગ સેવ|laung sev;sev|8904063200488=200g
+haldirams_kaju_mixture|grocery_snacks_namkeen|haldirams|~ Kaju Mixture|~ काजू मिक्सचर|~ કાજુ મિક્સચર|dry fruit mix|8904063200167=200g 8904063230157=400g
+haldirams_boondi_plain|grocery_snacks_namkeen|haldirams|~ Boondi Plain|~ सादी बूंदी|~ સાદી બુંદી|raita boondi;bundi|8904063200464=200g
+haldirams_boondi_masala|grocery_snacks_namkeen|haldirams|~ Boondi Masala|~ मसाला बूंदी|~ મસાલા બુંદી|bundi|8904063200471=200g
+haldirams_mini_bhakarwadi|grocery_snacks_namkeen|haldirams|~ Mini Bhakarwadi|~ मिनी भाकरवड़ी|~ મીની ભાખરવડી|bhakarwadi;bhakharwadi|8904004402513=200g
+haldirams_chana_jor_garam|grocery_snacks_namkeen|haldirams|~ Chana Jor Garam|~ चना जोर गरम|~ ચના જોર ગરમ||8904063200501=200g 8904063230188=400g
+haldirams_dal_biji|grocery_snacks_namkeen|haldirams|~ Dal Biji|~ दाल बीजी|~ દાળ બીજી||8904063230027=200g
+haldirams_chatpata_matar|grocery_snacks_namkeen|haldirams|~ Chatpata Matar|~ चटपटा मटर|~ ચટપટા વટાણા|matar;vatana|8904004407860=18g 8904063253286=400g
+haldirams_nimbu_masala|grocery_snacks_namkeen|haldirams|~ Nimbu Masala|~ नींबू मसाला|~ લીંબુ મસાલા||8904063200679=200g 8904063214799=220g
+haldirams_soya_sticks|grocery_snacks_namkeen|haldirams|~ Soya Sticks|~ सोया स्टिक्स|~ સોયા સ્ટિક્સ||8904004400236=22g 8904004400250=200g 8904004420111=400g
+haldirams_murukku|grocery_snacks_namkeen|haldirams|~ Murukku|~ मुरुक्कू|~ ચકરી|chakri;chakli|8904063200419=200g
+haldirams_kachori|grocery_snacks_namkeen|haldirams|~ Kachori|~ कचौरी|~ કચોરી|dry kachori|8904063253217=200g
+haldirams_papad_chavanu|grocery_snacks_namkeen|haldirams|~ Papad Chavanu|~ पापड़ चवाणु|~ પાપડ ચવાણું|chavanu|8904004417524=200g
+haldirams_bhelpuri|grocery_snacks_namkeen|haldirams|~ Bhelpuri|~ भेलपूरी|~ ભેળપૂરી|bhel|8904063253309=1kg
+haldirams_gup_shup_coated_peanuts|grocery_snacks_namkeen|haldirams|~ Gup Shup Coated Peanuts|~ गपशप मूंगफली|~ ગપશપ શીંગ|sing;coated peanuts|8904063251480=18g 8904063251497=200g*
+haldirams_roasted_chana_cracker_hing_jeera|grocery_snacks_popcorn|haldirams|~ Roasted Chana Cracker Hing Jeera|~ भुना चना हींग जीरा|~ શેકેલા ચણા હિંગ જીરું|roasted chana;daliya;bhuna chana|8904063253354=18g 8904063253415=42g
+haldirams_takatak_chatpata_masala|grocery_snacks_chips|haldirams|~ Takatak Chatpata Masala|~ टकाटक चटपटा मसाला|~ ટકાટક ચટપટા મસાલા|kurkure|8904063258762=71g
+haldirams_halke_fulke_salted_chips|grocery_snacks_chips|haldirams|~ Halke Fulke Salted Chips|~ हल्के फुल्के नमकीन चिप्स|~ હલકે ફુલકે સોલ્ટેડ ચિપ્સ||8904004402421=15g
+haldirams_whoopies|grocery_snacks_chips|haldirams|~ Whoopies|~ व्हूपीज़|~ વ્હુપીઝ||8904063255518=45g
+haldirams_soan_papdi|grocery_sweets_mithai|haldirams|~ Soan Papdi|~ सोन पापड़ी|~ સોન પાપડી|son papdi;sohan papdi;सोन पापड़ी;સોન પાપડી|8904063251077=250g* 8904004405125=500g 8902592000739=1kg
+haldirams_soan_papdi_desi_ghee|grocery_sweets_mithai|haldirams|~ Soan Papdi Desi Ghee|~ सोन पापड़ी देसी घी|~ સોન પાપડી દેશી ઘી|son papdi;સોન પાપડી|8904063205001=500g
+haldirams_soan_cake|grocery_sweets_mithai|haldirams|~ Soan Cake|~ सोन केक|~ સોન કેક||8904004405224=200g 8904063210142=500g
+haldirams_gulab_jamun|grocery_sweets_mithai|haldirams|~ Gulab Jamun|~ गुलाब जामुन|~ ગુલાબ જાંબુ|gulab jambu;गुलाब जामुन;ગુલાબ જાંબુ|8904004405934=500g 8904063210012=1kg*
+haldirams_rasgulla|grocery_sweets_mithai|haldirams|~ Rasgulla|~ रसगुल्ला|~ રસગુલ્લા|rasogolla;रसगुल्ला;રસગુલ્લા|8904004405729=1kg
+haldirams_rasmalai|grocery_sweets_mithai|haldirams|~ Rasmalai|~ रसमलाई|~ રસમલાઈ||8904063281494=1kg
+haldirams_kaju_katli|grocery_sweets_mithai|haldirams|~ Kaju Katli|~ काजू कतली|~ કાજુ કતરી|kaju katri;kaju barfi|8904319302102=200g 8906146030555=500g*
+haldirams_besan_ladoo|grocery_sweets_mithai|haldirams|~ Besan Ladoo|~ बेसन लड्डू|~ બેસન લાડુ|laddu;ladu|8904319300238=200g
+haldirams_patisa|grocery_sweets_mithai|haldirams|~ Patisa|~ पतीसा|~ પતીસા|soan papdi|8904063207371=200g 8904063203229=400g
+bikaji_bikaneri_bhujia|grocery_snacks_namkeen|bikaji|~ Bikaneri Bhujia|~ बीकानेरी भुजिया|~ બિકાનેરી ભુજિયા|bhujia sev|8905950002819=36g 8905950003434=400g* 8906005500090=1kg
+bikaji_aloo_bhujia|grocery_snacks_namkeen|bikaji|~ Aloo Bhujia|~ आलू भुजिया|~ આલુ ભુજિયા|alu bhujia;aloo sev|8906005500335=40g 8906005500397=1kg*
+bikaji_moong_dal|grocery_snacks_namkeen|bikaji|~ Moong Dal|~ मूंग दाल|~ મગ દાળ|mung dal;moongdal|8906005501059=200g 8906005501080=400g
+bikaji_khatta_meetha|grocery_snacks_namkeen|bikaji|~ Khatta Meetha|~ खट्टा मीठा|~ ખાટું મીઠું|khatta mitha;tana bana;ताना बाना;તાના બાના|8906005500786=400g 8906005504395=1kg
+bikaji_kuch_kuch_all_in_one|grocery_snacks_namkeen|bikaji|~ Kuch Kuch All In One|~ कुछ कुछ ऑल इन वन|~ કુછ કુછ ઓલ ઇન વન|mixture|8905950003533=59g 8905950003502=1kg*
+bikaji_soya_sticks|grocery_snacks_namkeen|bikaji|~ Soya Sticks|~ सोया स्टिक्स|~ સોયા સ્ટિક્સ||8905950003892=200g
+bikaji_masala_boondi|grocery_snacks_namkeen|bikaji|~ Masala Boondi|~ मसाला बूंदी|~ મસાલા બુંદી|bundi|8906005502155=150g
+bikaji_urad_papad|grocery_snacks_papad|bikaji|~ Urad Papad|~ उड़द पापड़|~ અડદ પાપડ|papad;पापड़;પાપડ|8906005502759=200g
+bikaji_gulab_jamun|grocery_sweets_mithai|bikaji|~ Gulab Jamun|~ गुलाब जामुन|~ ગુલાબ જાંબુ|gulab jambu;ગુલાબ જાંબુ|8906005502704=500g 8906005502049=1kg*
+bikaji_soan_papdi|grocery_sweets_mithai|bikaji|~ Soan Papdi|~ सोन पापड़ी|~ સોન પાપડી|son papdi;સોન પાપડી|8906005503268=250g
+bikaji_kaju_katli|grocery_sweets_mithai|bikaji|~ Kaju Katli|~ काजू कतली|~ કાજુ કતરી|kaju katri|8905950003229=200g 8906005508867=340g
+bikaji_rasgulla|grocery_sweets_mithai|bikaji|~ Rasgulla|~ रसगुल्ला|~ રસગુલ્લા|rasogolla|8906005505484=1kg
+bikano_aloo_bhujia|grocery_snacks_namkeen|bikano|~ Aloo Bhujia|~ आलू भुजिया|~ આલુ ભુજિયા|alu bhujia;aloo sev|8901414010451=250g 8901414000063=1kg
+bikano_bikaneri_bhujia|grocery_snacks_namkeen|bikano|~ Bikaneri Bhujia|~ बीकानेरी भुजिया|~ બિકાનેરી ભુજિયા|bhujia sev|8901414004467=90g 8901414000650=1kg*
+bikano_khatta_meetha|grocery_snacks_namkeen|bikano|~ Khatta Meetha|~ खट्टा मीठा|~ ખાટું મીઠું|khatta mitha|8901414000292=35g 8901414000278=200g* 8901414000285=500g 8901414003286=1kg
+bikano_navratan_mixture|grocery_snacks_namkeen|bikano|~ Navratan Mixture|~ नवरत्न मिक्सचर|~ નવરત્ન મિક્સચર||8901414000827=500g 8901414000438=1kg
+bikano_moong_dal_masala|grocery_snacks_namkeen|bikano|~ Moong Dal Masala|~ मूंग दाल मसाला|~ મગ દાળ મસાલા|mung dal|8901414000087=200g 8901414000360=400g
+bikano_moong_dal|grocery_snacks_namkeen|bikano|~ Moong Dal|~ मूंग दाल|~ મગ દાળ|mung dal|8901414001190=1kg
+bikano_all_time_mixture|grocery_snacks_namkeen|bikano|~ All Time Mixture|~ ऑल टाइम मिक्सचर|~ ઓલ ટાઇમ મિક્સચર||8901414001640=250g 8901414016415=1kg
+bikano_tasty_coated_peanuts|grocery_snacks_namkeen|bikano|~ Tasty Coated Peanuts|~ टेस्टी मूंगफली|~ ટેસ્ટી શીંગ|coated peanuts;sing|8901414000766=200g
+bikano_bhelpuri_mixture|grocery_snacks_namkeen|bikano|~ Bhelpuri Mixture|~ भेलपूरी मिक्सचर|~ ભેળપૂરી મિક્સચર|bhel|8901414001008=200g
+bikano_gulab_jamun|grocery_sweets_mithai|bikano|~ Gulab Jamun|~ गुलाब जामुन|~ ગુલાબ જાંબુ|gulab jambu|8901414001510=1kg
+bikano_soan_papdi|grocery_sweets_mithai|bikano|~ Soan Papdi|~ सोन पापड़ी|~ સોન પાપડી|son papdi|8901414000551=250g
+bikano_rasgulla|grocery_sweets_mithai|bikano|~ Rasgulla|~ रसगुल्ला|~ રસગુલ્લા|rasogolla|8901414001503=1kg
+balaji_wafers_simply_salted|grocery_snacks_chips|balaji|~ Wafers Simply Salted|~ वेफर्स सिंपली सॉल्टेड|~ વેફર્સ સિમ્પલી સોલ્ટેડ|salted wafer;khari wafer|8906010500016=30g 8906010500818=100g 8906010503512=135g
+balaji_wafers_masala_masti|grocery_snacks_chips|balaji|~ Wafers Masala Masti|~ वेफर्स मसाला मस्ती|~ વેફર્સ મસાલા મસ્તી|masala wafer;crunchem|8906010500047=15g 8906010500030=30g* 8906010500139=35g
+balaji_wafers_chaat_chaska|grocery_snacks_chips|balaji|~ Wafers Chaat Chaska|~ वेफर्स चाट चस्का|~ વેફર્સ ચાટ ચસ્કા|chat chaska|8906010500535=35g 8906010505479=135g*
+balaji_wafers_cream_onion|grocery_snacks_chips|balaji|~ Wafers Cream & Onion|~ वेफर्स क्रीम एंड अनियन|~ વેફર્સ ક્રીમ એન્ડ ઓનિયન||8906010500870=32g
+balaji_wafers_tomato_twist|grocery_snacks_chips|balaji|~ Wafers Tomato Twist|~ वेफर्स टोमेटो ट्विस्ट|~ વેફર્સ ટોમેટો ટ્વિસ્ટ|tomato wafer|8906010500498=30g-
+balaji_crunchex_wafers|grocery_snacks_chips|balaji|~ Crunchex Wafers|~ क्रंचेक्स वेफर्स|~ ક્રન્ચેક્સ વેફર્સ||8906010501570=32g 8906010503611=135g*
+balaji_crunchem_peri_peri|grocery_snacks_chips|balaji|~ Crunchem Peri Peri|~ क्रंचेम पेरी पेरी|~ ક્રન્ચેમ પેરી પેરી||8906010502508=35g
+balaji_crunchem_chaat_chaska|grocery_snacks_chips|balaji|~ Crunchem Chaat Chaska|~ क्रंचेम चाट चस्का|~ ક્રન્ચેમ ચાટ ચસ્કા||8906010500474=15g
+balaji_rumbles_pudina_twist|grocery_snacks_chips|balaji|~ Rumbles Pudina Twist|~ रंबल्स पुदीना ट्विस्ट|~ રમ્બલ્સ ફુદીના ટ્વિસ્ટ|fudina|8906010501952=40g
+balaji_banana_wafers|grocery_snacks_chips|balaji|~ Banana Wafers|~ केला वेफर्स|~ કેળા વેફર|kela wafer;kela chips|8906010504441=150g
+balaji_chataka_pataka_masala_masti|grocery_snacks_chips|balaji|~ Chataka Pataka Masala Masti|~ चटाका पटाका मसाला मस्ती|~ ચટાકા પટાકા મસાલા મસ્તી|kurkure|8906010500894=25g 8906010500511=48g 8906010505127=65g*
+balaji_chataka_pataka_flaming_hot|grocery_snacks_chips|balaji|~ Chataka Pataka Flaming Hot|~ चटाका पटाका फ्लेमिंग हॉट|~ ચટાકા પટાકા ફ્લેમિંગ હોટ|kurkure|8906010505424=65g
+balaji_pop_rings_masala|grocery_snacks_chips|balaji|~ Pop Rings Masala|~ पॉप रिंग्स मसाला|~ પોપ રિંગ્સ મસાલા|poprings;ring|8906010500269=22g 8906010501419=30g*
+balaji_wheelos_masala|grocery_snacks_chips|balaji|~ Wheelos Masala|~ व्हीलोस मसाला|~ વ્હીલોઝ મસાલા||8906010500900=22g
+balaji_stack_up_simply_salted|grocery_snacks_chips|balaji|~ Stack Up Simply Salted|~ स्टैक अप सिंपली सॉल्टेड|~ સ્ટેક અપ સિમ્પલી સોલ્ટેડ||8906010502782=60g
+balaji_aloo_sev|grocery_snacks_namkeen|balaji|~ Aloo Sev|~ आलू सेव|~ આલુ સેવ|alu sev;bataka sev;sev|8906010500337=22g 8906010500344=48g 8906010500351=200g*
+balaji_ratlami_sev|grocery_snacks_namkeen|balaji|~ Ratlami Sev|~ रतलामी सेव|~ રતલામી સેવ|sev|8906010500313=50g
+balaji_masala_sev_murmura|grocery_snacks_namkeen|balaji|~ Masala Sev Murmura|~ मसाला सेव मुरमुरा|~ મસાલા સેવ મમરા|sev mamra;bhel|8906010500245=40g 8906010501259=48g*
+balaji_sev_murmura|grocery_snacks_namkeen|balaji|~ Sev Murmura|~ सेव मुरमुरा|~ સેવ મમરા|sev mamra|8906010500214=25g 8906010501853=240g*
+balaji_bhel_mix|grocery_snacks_namkeen|balaji|~ Bhel Mix|~ भेल मिक्स|~ ભેળ મિક્સ|bhel|8906010502041=22g
+balaji_tikha_mitha_mix|grocery_snacks_namkeen|balaji|~ Tikha Mitha Mix|~ तीखा मीठा मिक्स|~ તીખું મીઠું મિક્સ|khatta meetha;chavanu|8906010500368=30g 8906010500375=48g 8906010500566=500g*
+balaji_farali_chevdo|grocery_snacks_namkeen|balaji|~ Farali Chevdo|~ फलाहारी चिवड़ा|~ ફરાળી ચેવડો|farali chivda;upvas;vrat;ફરાળી|8906010500078=22g 8906010505295=400g*
+balaji_gathiya|grocery_snacks_namkeen|balaji|~ Gathiya|~ गाठिया|~ ગાંઠિયા|ganthiya;gathia;gathiya|8906010502171=300g
+balaji_mung_dal|grocery_snacks_namkeen|balaji|~ Mung Dal|~ मूंग दाल|~ મગ દાળ|moong dal|8906010500559=25g
+balaji_chana_dal|grocery_snacks_namkeen|balaji|~ Chana Dal|~ चना दाल|~ ચણા દાળ|chana dal|8906010500702=24g
+balaji_shing_bhujia|grocery_snacks_namkeen|balaji|~ Shing Bhujia|~ सिंग भुजिया|~ શીંગ ભુજિયા|sing bhujiya;sing bhajiya;coated peanuts|8906010500276=25g 8906010500290=210g*
+balaji_shing_bhujia_nimbu_chatka|grocery_snacks_namkeen|balaji|~ Shing Bhujia Nimbu Chatka|~ सिंग भुजिया नींबू चटका|~ શીંગ ભુજિયા લીંબુ ચટકા|sing bhujiya|8906010500863=24g
+balaji_masala_shing|grocery_snacks_namkeen|balaji|~ Masala Shing|~ मसाला सिंग|~ મસાલા શીંગ|masala sing;masala peanuts|8906010500443=40g
+balaji_chana_jor_garam|grocery_snacks_namkeen|balaji|~ Chana Jor Garam|~ चना जोर गरम|~ ચના જોર ગરમ||8906010502201=250g
+balaji_punjabi_tadka|grocery_snacks_namkeen|balaji|~ Punjabi Tadka|~ पंजाबी तड़का|~ પંજાબી તડકા||8906010502232=22g
+balaji_katak_batak_chilli_lemon|grocery_snacks_namkeen|balaji|~ Katak Batak Chilli Lemon|~ कटक बटक चिली लेमन|~ કટક બટક ચિલી લેમન|chana chor|8906010502164=48g
+balaji_masala_khakhra|grocery_snacks_papad|balaji|~ Masala Khakhra|~ मसाला खाखरा|~ મસાલા ખાખરા|khakhra;khakhara;खाखरा;ખાખરા|8906010500832=200g
+balaji_gippi_masala_noodles|grocery_instant_noodles|balaji|~ Gippi Masala Noodles|~ गिप्पी मसाला नूडल्स|~ ગિપ્પી મસાલા નૂડલ્સ|gippi;maggi|8906010501822=70g- 8906010503581=420g*
+gopal_bhavnagari_gathiya|grocery_snacks_namkeen|gopal|~ Bhavnagari Gathiya|~ भावनगरी गाठिया|~ ભાવનગરી ગાંઠિયા|ganthiya;gathia|8908000861039=22g 8908000861619=500g*
+gopal_nylon_sev|grocery_snacks_namkeen|gopal|~ Nylon Sev|~ नायलॉन सेव|~ નાયલોન સેવ|sev|8908000861589=500g
+gopal_garlic_sev_murmura|grocery_snacks_namkeen|gopal|~ Garlic Sev Murmura|~ गार्लिक सेव मुरमुरा|~ લસણ સેવ મમરા|sev mamra;lasan mamra|8906078720289=250g
+gopal_bhakharwadi|grocery_snacks_namkeen|gopal|~ Bhakharwadi|~ भाकरवड़ी|~ ભાખરવડી|bhakarwadi|8906078720098=250g
+gopal_nylon_chivda|grocery_snacks_namkeen|gopal|~ Nylon Chivda|~ नायलॉन चिवड़ा|~ નાયલોન ચેવડો|chevdo;poha chevdo|8908000861947=250g
+gopal_tasty_peanuts|grocery_snacks_namkeen|gopal|~ Tasty Peanuts|~ टेस्टी मूंगफली|~ ટેસ્ટી શીંગ|sing|8906078724591=250g
+gopal_sing_bhujia|grocery_snacks_namkeen|gopal|~ Sing Bhujia|~ सिंग भुजिया|~ શીંગ ભુજિયા|sing bhujiya|8908000861671=500g
+gopal_chips_cream_onion|grocery_snacks_chips|gopal|~ Chips Cream & Onion|~ चिप्स क्रीम एंड अनियन|~ ચિપ્સ ક્રીમ એન્ડ ઓનિયન||8906078721026=30g 8906078723396=120g*
+jaimin_methi_khakhra|grocery_snacks_papad|jaimin|~ Methi Khakhra|~ मेथी खाखरा|~ મેથી ખાખરા|khakhra;khakhara;ખાખરા|8908000870017=200g
+jaimin_sesame_chikki|grocery_sweets_mithai|jaimin|~ Sesame Chikki|~ तिल चिक्की|~ તલ ચીકી|chikki;tal chikki;til chikki|8908000870376=200g
+jaimin_jeera_khari|grocery_bakery_rusk|jaimin|~ Jeera Khari|~ जीरा खारी|~ જીરા ખારી|khari biscuit;khari|8906077361469=200g
+samrat_mp_chakki_atta|grocery_staples_atta|samrat|~ MP Chakki Atta|~ एमपी चक्की आटा|~ એમપી ચક્કી આટા|atta;gehu ka atta;ghau no lot;आटा;ઘઉંનો લોટ|8906016350141=5kg 8906016350011=10kg
+samrat_maida|grocery_staples_atta|samrat|~ Maida|~ मैदा|~ મેંદો|maida;mendo;मैदा;મેંદો|8906016355719=1kg

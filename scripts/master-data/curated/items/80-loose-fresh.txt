@@ -1,0 +1,104 @@
+# Loose goods without a brand, written by hand. Sizes are usual portions, not packs.
+loose_tomato|grocery_fresh_vegetables||Tomato|टमाटर|ટામેટા|tamatar;tameta|@250g @500g* @1kg
+loose_onion|grocery_fresh_vegetables||Onion|प्याज|ડુંગળી|pyaz;pyaj;dungli;kanda|@500g @1kg* @2kg
+loose_potato|grocery_fresh_vegetables||Potato|आलू|બટાકા|aloo;alu;bataka;batata|@500g @1kg* @2kg
+loose_okra|grocery_fresh_vegetables||Okra (Bhindi)|भिंडी|ભીંડા|bhindi;bhinda;ladyfinger;lady finger|@250g* @500g @1kg
+loose_brinjal|grocery_fresh_vegetables||Small Brinjal|छोटा बैंगन|નાના રીંગણ|baingan;ringan;ringna;eggplant;ravaiya|@250g @500g* @1kg
+loose_brinjal_big|grocery_fresh_vegetables||Big Brinjal (Bharta)|भरता बैंगन|ઓળાના રીંગણ|baingan bharta;ringan;olo;eggplant|@500g* @1kg
+loose_bottle_gourd|grocery_fresh_vegetables||Bottle Gourd (Dudhi)|लौकी|દૂધી|lauki;dudhi;doodhi;ghiya|@500g* @1kg
+loose_bitter_gourd|grocery_fresh_vegetables||Bitter Gourd (Karela)|करेला|કારેલા|karela;karella|@250g* @500g
+loose_ridge_gourd|grocery_fresh_vegetables||Ridge Gourd (Turiya)|तोरई|તુરિયા|turai;tori;turiya|@250g @500g*
+loose_sponge_gourd|grocery_fresh_vegetables||Sponge Gourd (Galka)|गिलकी|ગલકા|gilki;galka;nenua|@250g @500g*
+loose_ivy_gourd|grocery_fresh_vegetables||Ivy Gourd (Tindora)|कुंदरू|ટીંડોળા|tindora;tendli;kundru;ghiloda|@250g* @500g
+loose_pointed_gourd|grocery_fresh_vegetables||Pointed Gourd (Parwal)|परवल|પરવળ|parwal;parval|@250g* @500g
+loose_spine_gourd|grocery_fresh_vegetables||Spine Gourd (Kantola)|ककोड़ा|કંટોલા|kantola;kankoda;kakoda|@250g* @500g
+loose_cluster_beans|grocery_fresh_vegetables||Cluster Beans (Guvar)|ग्वार फली|ગુવાર|guvar;gawar;gavar|@250g* @500g
+loose_long_beans|grocery_fresh_vegetables||Long Beans (Chori)|लोबिया फली|ચોળી|chori;choli;barbati;chodi|@250g* @500g
+loose_flat_beans|grocery_fresh_vegetables||Flat Beans (Valor Papdi)|सेम फली|વાલોળ પાપડી|valor;papdi;sem;surti papdi|@250g* @500g
+loose_french_beans|grocery_fresh_vegetables||French Beans|फ्रेंच बीन्स|ફણસી|fansi;beans;phansi|@250g* @500g
+loose_green_peas|grocery_fresh_vegetables||Green Peas (Matar)|हरी मटर|લીલા વટાણા|matar;vatana;mutter|@250g @500g* @1kg
+loose_cauliflower|grocery_fresh_vegetables||Cauliflower|फूलगोभी|ફ્લાવર|gobi;phool gobi;fulavar;flower|@500g* @1kg
+loose_cabbage|grocery_fresh_vegetables||Cabbage|पत्ता गोभी|કોબીજ|patta gobi;kobi;kobij|@500g* @1kg
+loose_capsicum|grocery_fresh_vegetables||Green Capsicum|शिमला मिर्च|શિમલા મરચાં|shimla mirch;simla marcha;bell pepper|@250g* @500g
+loose_carrot|grocery_fresh_vegetables||Carrot|गाजर|ગાજર|gajar|@250g @500g* @1kg
+loose_radish|grocery_fresh_vegetables||White Radish (Mooli)|मूली|મૂળા|mooli;mula;muli|@250g @500g*
+loose_beetroot|grocery_fresh_vegetables||Beetroot|चुकंदर|બીટ|chukandar;beet;bit|@250g @500g*
+loose_cucumber|grocery_fresh_vegetables||Cucumber|खीरा|કાકડી|kheera;kakdi;kakadi|@250g @500g* @1kg
+loose_green_chilli|grocery_fresh_vegetables||Green Chilli|हरी मिर्च|લીલા મરચાં|hari mirch;lila marcha;marcha;mirchi|@100g* @250g
+loose_bhavnagri_chilli|grocery_fresh_vegetables||Bhavnagari Chilli|भावनगरी मिर्च|ભાવનગરી મરચાં|bhavnagri marcha;bhajiya marcha|@250g* @500g
+loose_ginger|grocery_fresh_vegetables||Ginger|अदरक|આદુ|adrak;adu;aadu|@100g* @250g
+loose_garlic|grocery_fresh_vegetables||Garlic|लहसुन|લસણ|lahsun;lasan;lehsun|@100g* @250g @500g
+loose_lemon|grocery_fresh_vegetables||Lemon|नींबू|લીંબુ|nimbu;limbu;nimboo|@100g @250g* @500g
+loose_sweet_corn|grocery_fresh_vegetables||Sweet Corn|मक्का|મકાઈ ડોડા|bhutta;makai;makkai;corn|@1pcs @2pcs*
+loose_sweet_potato|grocery_fresh_vegetables||Sweet Potato|शकरकंद|શક્કરિયા|shakarkand;shakkariya;sakariya|@500g* @1kg
+loose_yam|grocery_fresh_vegetables||Elephant Foot Yam (Suran)|जिमीकंद|સૂરણ|suran;jimikand|@250g @500g*
+loose_purple_yam|grocery_fresh_vegetables||Purple Yam (Ratalu)|रतालू|રતાળુ|ratalu;kand|@250g @500g*
+loose_taro_root|grocery_fresh_vegetables||Taro Root (Arvi)|अरबी|અળવી ગાંઠ|arbi;arvi;alvi|@250g* @500g
+loose_pumpkin|grocery_fresh_vegetables||Pumpkin|कद्दू|કોળું|kaddu;kolu;kolum|@500g* @1kg
+loose_raw_banana|grocery_fresh_vegetables||Raw Banana|कच्चा केला|કાચા કેળા|kaccha kela;kacha kela|@500g* @1kg
+loose_raw_mango|grocery_fresh_vegetables||Raw Mango|कच्चा आम|કાચી કેરી|kachi keri;kairi;kacchi keri|@250g @500g* @1kg
+loose_drumstick|grocery_fresh_vegetables||Drumstick (Saragva)|सहजन|સરગવો|saragvo;saragavo;sahjan;moringa|@250g* @500g
+loose_broccoli|grocery_fresh_vegetables||Broccoli|ब्रोकली|બ્રોકોલી|brokoli|@250g* @500g
+loose_mushroom|grocery_fresh_vegetables||Button Mushroom|मशरूम|મશરૂમ|khumbi;mashroom|@200g*
+loose_baby_corn|grocery_fresh_vegetables||Baby Corn|बेबी कॉर्न|બેબી કોર્ન|babycorn|@200g*
+loose_zucchini|grocery_fresh_vegetables||Zucchini|ज़ुकीनी|ઝુકીની|zucini|@250g* @500g
+loose_fresh_turmeric|grocery_fresh_vegetables||Fresh Turmeric|कच्ची हल्दी|લીલી હળદર|kachi haldi;lili haldar|@100g @250g*
+loose_green_tuver|grocery_fresh_vegetables||Green Pigeon Peas (Tuver)|हरी तुवर|લીલી તુવેર|lili tuver;tuvar|@250g @500g*
+loose_green_chana|grocery_fresh_vegetables||Green Chickpeas (Jinjra)|हरा चना|લીલા ચણા|jinjra;lila chana;hara chana|@250g @500g*
+loose_amla|grocery_fresh_vegetables||Amla (Gooseberry)|आंवला|આમળા|amla;aamla;gooseberry|@250g* @500g
+loose_turnip|grocery_fresh_vegetables||Turnip|शलगम|શલગમ|shalgam|@250g @500g*
+loose_coriander|grocery_fresh_leafy||Coriander Leaves|हरा धनिया|કોથમીર|dhaniya;dhana;kothmir;kothmeer|@1bunch* @100g
+loose_mint|grocery_fresh_leafy||Mint Leaves|पुदीना|ફુદીનો|pudina;fudino;phudino|@1bunch*
+loose_spinach|grocery_fresh_leafy||Spinach (Palak)|पालक|પાલક|palak;paalak|@1bunch* @250g @500g
+loose_fenugreek|grocery_fresh_leafy||Fenugreek Leaves (Methi)|मेथी|મેથીની ભાજી|methi;methi bhaji|@1bunch* @250g
+loose_dill|grocery_fresh_leafy||Dill Leaves (Suva)|सोया भाजी|સુવાની ભાજી|suva;sowa;suva bhaji|@1bunch*
+loose_curry_leaves|grocery_fresh_leafy||Curry Leaves|करी पत्ता|મીઠો લીમડો|kadi patta;limdo;mitho limdo;meetha neem|@1bunch*
+loose_amaranth_leaves|grocery_fresh_leafy||Amaranth Leaves (Tandaljo)|चौलाई|તાંદળજો|tandaljo;chaulai;tandaljani bhaji|@1bunch*
+loose_spring_onion|grocery_fresh_leafy||Spring Onion|हरा प्याज|લીલી ડુંગળી|lili dungli;hara pyaz|@1bunch* @250g
+loose_green_garlic|grocery_fresh_leafy||Green Garlic|हरा लहसुन|લીલું લસણ|lilu lasan;hara lahsun|@1bunch* @250g
+loose_colocasia_leaves|grocery_fresh_leafy||Colocasia Leaves (Patra)|अरबी के पत्ते|પાતરાં|patra;alvi na pan;arbi patta|@1bunch*
+loose_lemongrass|grocery_fresh_leafy||Lemongrass|लेमनग्रास|લીલી ચા|lili cha;hari chai;lemon grass|@1bunch*
+loose_mustard_greens|grocery_fresh_leafy||Mustard Greens (Sarson)|सरसों का साग|સરસવની ભાજી|sarson;sarso saag|@1bunch*
+loose_lettuce|grocery_fresh_leafy||Iceberg Lettuce|लेट्यूस|લેટસ|salad patta;letus|@1pcs*
+loose_banana|grocery_fresh_fruits||Banana|केला|કેળા|kela;kelu|@6pcs @12pcs*
+loose_apple|grocery_fresh_fruits||Red Apple|सेब|સફરજન|seb;safarjan;saphar jan|@500g* @1kg
+loose_green_apple|grocery_fresh_fruits||Green Apple|हरा सेब|લીલું સફરજન|green seb;safarjan|@500g* @1kg
+loose_mango_kesar|grocery_fresh_fruits||Kesar Mango|केसर आम|કેસર કેરી|kesar keri;aam;keri|@1kg* @2kg @5kg
+loose_mango_alphonso|grocery_fresh_fruits||Alphonso Mango (Hafus)|हापुस आम|હાફુસ કેરી|hafus;hapus;aam;keri|@1kg @1dozen*
+loose_mango_totapuri|grocery_fresh_fruits||Totapuri Mango|तोतापुरी आम|તોતાપુરી કેરી|totapuri;aam;keri|@500g @1kg*
+loose_orange|grocery_fresh_fruits||Orange|संतरा|સંતરા|santra;narangi;santara|@500g @1kg*
+loose_mosambi|grocery_fresh_fruits||Sweet Lime (Mosambi)|मोसंबी|મોસંબી|mosambi;musambi|@500g @1kg*
+loose_green_grapes|grocery_fresh_fruits||Green Grapes|हरे अंगूर|લીલી દ્રાક્ષ|angur;draksh;drax|@250g @500g* @1kg
+loose_black_grapes|grocery_fresh_fruits||Black Grapes|काले अंगूर|કાળી દ્રાક્ષ|kala angur;kali draksh|@250g @500g* @1kg
+loose_pomegranate|grocery_fresh_fruits||Pomegranate|अनार|દાડમ|anar;dadam|@500g* @1kg
+loose_papaya|grocery_fresh_fruits||Papaya|पपीता|પપૈયું|papita;papaiyu;papaya|@500g @1kg*
+loose_watermelon|grocery_fresh_fruits||Watermelon|तरबूज|તરબૂચ|tarbuj;tarbuch;kalingar|@1pcs* @1kg
+loose_muskmelon|grocery_fresh_fruits||Muskmelon|खरबूजा|શકરટેટી|kharbuja;sakkar teti;teti|@1pcs* @1kg
+loose_guava|grocery_fresh_fruits||Guava|अमरूद|જામફળ|amrud;jamfal;peru|@500g* @1kg
+loose_chikoo|grocery_fresh_fruits||Chikoo (Sapota)|चीकू|ચીકુ|chiku;sapota|@500g* @1kg
+loose_pineapple|grocery_fresh_fruits||Pineapple|अनानास|અનાનસ|ananas|@1pcs*
+loose_custard_apple|grocery_fresh_fruits||Custard Apple (Sitafal)|शरीफा|સીતાફળ|sitafal;sharifa|@500g* @1kg
+loose_pear|grocery_fresh_fruits||Pear|नाशपाती|નાસપતી|nashpati;naspati|@500g* @1kg
+loose_kiwi|grocery_fresh_fruits||Kiwi|कीवी|કીવી|kivi|@3pcs*
+loose_strawberry|grocery_fresh_fruits||Strawberry|स्ट्रॉबेरी|સ્ટ્રોબેરી|stroberi|@200g*
+loose_dragon_fruit|grocery_fresh_fruits||Dragon Fruit (Kamalam)|ड्रैगन फ्रूट|કમલમ|kamalam;dragonfruit|@1pcs*
+loose_litchi|grocery_fresh_fruits||Litchi|लीची|લીચી|lychee;lichi|@500g* @1kg
+loose_plum|grocery_fresh_fruits||Plum|आलूबुखारा|પ્લમ|aloo bukhara;plam|@250g* @500g
+loose_peach|grocery_fresh_fruits||Peach|आड़ू|પીચ|aadu;peech|@250g* @500g
+loose_cherry|grocery_fresh_fruits||Cherry|चेरी|ચેરી|cheri|@250g*
+loose_jamun|grocery_fresh_fruits||Jamun (Java Plum)|जामुन|જાંબુ|jambu;jamun|@250g* @500g
+loose_ber|grocery_fresh_fruits||Ber (Bor)|बेर|બોર|bor;ber;jujube|@250g @500g*
+loose_fresh_fig|grocery_fresh_fruits||Fresh Fig|ताज़ा अंजीर|તાજા અંજીર|anjeer;anjir|@250g*
+loose_coconut|grocery_fresh_fruits||Coconut|नारियल|નાળિયેર|nariyal;nariyel;shrifal|@1pcs*
+loose_tender_coconut|grocery_fresh_fruits||Tender Coconut|कच्चा नारियल|લીલું નાળિયેર|nariyal pani;daab;lilu nariyel|@1pcs*
+loose_avocado|grocery_fresh_fruits||Avocado|एवोकाडो|એવોકાડો|butter fruit|@1pcs* @2pcs
+loose_eggs|grocery_dairy_eggs||White Eggs|सफेद अंडे|સફેદ ઈંડા|anda;ande;inda;egg|@6pcs* @12pcs @30pcs
+loose_brown_eggs|grocery_dairy_eggs||Brown Eggs|भूरे अंडे|બ્રાઉન ઈંડા|desi anda;ande;inda;egg|@6pcs* @12pcs
+loose_cow_milk|grocery_dairy_milk||Loose Cow Milk|गाय का दूध|ગાયનું દૂધ|gay ka doodh;gaay nu dudh;chuttu dudh|@500ml @1l*
+loose_buffalo_milk|grocery_dairy_milk||Loose Buffalo Milk|भैंस का दूध|ભેંસનું દૂધ|bhains ka doodh;bhens nu dudh;chuttu dudh|@500ml @1l*
+loose_curd|grocery_dairy_curd||Loose Curd (Dahi)|खुला दही|છૂટું દહીં|dahi;dahin;curd|@250g @500g* @1kg
+loose_chaas|grocery_dairy_curd||Loose Chaas (Buttermilk)|छाछ|છાશ|chhas;chaas;mattha;buttermilk|@500ml* @1l
+loose_paneer|grocery_dairy_paneer||Loose Paneer|खुला पनीर|છૂટું પનીર|paneer;cottage cheese|@200g* @500g @1kg
+loose_mawa|grocery_dairy_cream_powder||Mawa (Khoya)|मावा|માવો|khoya;mavo;khoa|@250g* @500g @1kg
+loose_ghee|grocery_dairy_ghee||Loose Desi Ghee|देसी घी|દેસી ઘી|ghee;ghi;gay nu ghee|@250g @500g* @1kg
+loose_white_butter|grocery_dairy_butter_cheese||White Butter (Makhan)|सफेद मक्खन|સફેદ માખણ|makhan;makhkhan;loni|@100g* @250g

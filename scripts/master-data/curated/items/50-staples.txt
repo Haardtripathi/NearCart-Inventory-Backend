@@ -1,0 +1,163 @@
+aashirvaad_atta|grocery_staples_atta|aashirvaad|~ Shudh Chakki Whole Wheat Atta|~ शुद्ध चक्की आटा|~ શુદ્ધ ચક્કી આટા|atta;gehu ka atta;ghau no lot;wheat flour;आटा;ઘઉંનો લોટ|8901725121143=1kg 8901725121136=2kg 8901725150105=5kg* 8901725121112=10kg
+fortune_mustard_oil|grocery_oil_edible|fortune|~ Premium Kachi Ghani Mustard Oil|~ प्रीमियम कच्ची घानी सरसों तेल|~ પ્રીમિયમ કચ્ચી ઘાણી સરસવ તેલ|sarson ka tel;rai nu tel;सरसों का तेल;રાઈનું તેલ|8906007280945 8906007280952* 8906007280990=5l
+fortune_sunflower_oil|grocery_oil_edible|fortune|~ Refined Sunflower Oil|~ रिफाइंड सनफ्लावर तेल|~ રિફાઇન્ડ સનફ્લાવર તેલ|surajmukhi;suryamukhi;सूरजमुखी तेल;સૂર્યમુખી તેલ|8906007280242* 8906007280280=5l 8906007280310=15l
+tata_salt|grocery_masala_salt|tata|~ Salt|~ नमक|~ મીઠું|iodised salt|8904043901015
+aashirvaad_select_sharbati_atta|grocery_staples_atta|aashirvaad|~ Select Sharbati Atta|~ सेलेक्ट शरबती आटा|~ સિલેક્ટ શરબતી આટા|atta;gehu ka atta;ghau no lot;आटा;ઘઉંનો લોટ|8901725121228=5kg 8901725121211=10kg
+aashirvaad_superior_mp_atta|grocery_staples_atta|aashirvaad|~ Superior MP Atta|~ सुपीरियर एमपी आटा|~ સુપીરિયર એમપી આટા|atta;ghau no lot;आटा;ઘઉંનો લોટ|8909081001567=500g 8901725121747=1kg 8901725121723=5kg*
+aashirvaad_atta_with_multigrains|grocery_staples_atta|aashirvaad|~ Atta with Multigrains|~ मल्टीग्रेन आटा|~ મલ્ટિગ્રેન આટા|atta;आटा;લોટ|8901725006679=5.5kg
+aashirvaad_organic_whole_wheat_atta|grocery_staples_atta|aashirvaad|~ Organic Whole Wheat Atta|~ ऑर्गेनिक आटा|~ ઓર્ગેનિક આટા|atta;आटा;ઘઉંનો લોટ|8901725019730=1kg
+aashirvaad_double_roasted_suji_rava|grocery_staples_grains|aashirvaad|~ Double Roasted Suji Rava|~ भुनी सूजी रवा|~ શેકેલો સોજી રવો|sooji;suji;rava;ravo;सूजी;સોજી|8901725001070=500g 8901725001063=1kg
+aashirvaad_bansi_rava|grocery_staples_grains|aashirvaad|~ Bansi Rava|~ बंसी रवा|~ બંસી રવો|sooji;suji;rava;ravo;સોજી|8901725001094=500g 8901725001087=1kg
+aashirvaad_iodised_salt|grocery_masala_salt|aashirvaad|~ Iodised Salt|~ आयोडाइज़्ड नमक|~ આયોડાઇઝ્ડ મીઠું||8901725123123=1kg
+aashirvaad_iodised_crystal_salt|grocery_masala_salt|aashirvaad|~ Iodised Crystal Salt|~ क्रिस्टल नमक|~ ક્રિસ્ટલ મીઠું|akhu mithu;khada namak|8901725110611=1kg
+aashirvaad_chilli_powder|grocery_masala_powder|aashirvaad|~ Chilli Powder|~ लाल मिर्च पाउडर|~ લાલ મરચું પાવડર|lal mirch;marchu;marcha powder;मिर्च;મરચું|8901725125141=100g 8901725125165=200g
+aashirvaad_turmeric_powder|grocery_masala_powder|aashirvaad|~ Turmeric Powder|~ हल्दी पाउडर|~ હળદર પાવડર|haldi;haldar;हल्दी;હળદર|8901725125349=100g 8901725125370=500g
+aashirvaad_coriander_powder|grocery_masala_powder|aashirvaad|~ Coriander Powder|~ धनिया पाउडर|~ ધાણા પાવડર|dhaniya;dhana;धनिया;ધાણા|8901725125264=200g
+aashirvaad_svasti_pure_cow_ghee|grocery_dairy_ghee|aashirvaad|~ Svasti Pure Cow Ghee|~ स्वस्ति शुद्ध गाय का घी|~ સ્વસ્તિ શુદ્ધ ગાયનું ઘી|desi ghee|8901725100339=200ml
+aashirvaad_vermicelli|grocery_instant_pasta|aashirvaad|~ Vermicelli|~ सेवई|~ સેવ|sevai;seviyan;सेवई|8901725118846=850g
+fortune_chakki_fresh_atta|grocery_staples_atta|fortune|~ Chakki Fresh Atta|~ चक्की फ्रेश आटा|~ ચક્કી ફ્રેશ આટા|atta;gehu ka atta;ghau no lot;आटा;ઘઉંનો લોટ|8906007289139=1kg 8906007289085=5kg*
+fortune_besan|grocery_staples_atta|fortune|~ Besan|~ बेसन|~ બેસન|besan;chana no lot;चना आटा;ચણાનો લોટ|8906007285018=500g 8906007285025=1kg*
+fortune_maida|grocery_staples_atta|fortune|~ Maida|~ मैदा|~ મેંદો|maida;mendo;refined flour|8906008811117=500g 8906008811568=1kg*
+fortune_suji_rawa|grocery_staples_grains|fortune|~ Suji Rawa|~ सूजी रवा|~ સોજી રવો|sooji;suji;rava;ravo;semolina|8906008811131=500g
+fortune_thick_poha|grocery_staples_grains|fortune|~ Thick Poha|~ मोटा पोहा|~ જાડા પૌંઆ|poha;pauva;pohe;पोहा;પૌંઆ|8906008812824=500g 8906008815511=1kg
+fortune_soya_chunks|grocery_staples_grains|fortune|~ Soya Chunks|~ सोया चंक्स|~ સોયા ચંક્સ|soya badi;soyabean;soya vadi|8906007283144=225g 8906007283120=1kg
+fortune_everyday_basmati_rice|grocery_staples_rice|fortune|~ Everyday Basmati Rice|~ एवरीडे बासमती चावल|~ એવરીડે બાસમતી ચોખા|basmati|8906007287012=1kg* 8906007287029=5kg
+fortune_biryani_special_basmati_rice|grocery_staples_rice|fortune|~ Biryani Special Basmati Rice|~ बिरयानी स्पेशल बासमती चावल|~ બિરયાની સ્પેશિયલ બાસમતી ચોખા|basmati|8906007283205=1kg
+fortune_biryani_classic_basmati_rice|grocery_staples_rice|fortune|~ Biryani Classic Basmati Rice|~ बिरयानी क्लासिक बासमती चावल|~ બિરયાની ક્લાસિક બાસમતી ચોખા|basmati|8906007289504=1kg
+fortune_rozana_basmati_rice|grocery_staples_rice|fortune|~ Rozana Basmati Rice|~ रोज़ाना बासमती चावल|~ રોજાના બાસમતી ચોખા|basmati|8906007287883=1kg* 8906007287890=5kg
+fortune_super_basmati_rice|grocery_staples_rice|fortune|~ Super Basmati Rice|~ सुपर बासमती चावल|~ સુપર બાસમતી ચોખા|basmati|8906007282475=1kg* 8906008817041=5kg
+fortune_dubar_basmati_rice|grocery_staples_rice|fortune|~ Dubar Basmati Rice|~ दुबार बासमती चावल|~ દુબાર બાસમતી ચોખા|basmati|8906007288408=1kg
+fortune_sona_masuri_rice|grocery_staples_rice|fortune|~ Sona Masuri Rice|~ सोना मसूरी चावल|~ સોના મસૂરી ચોખા||8906007289238=5kg
+fortune_arhar_dal_toor|grocery_staples_dal|fortune|~ Arhar Dal (Toor)|~ अरहर दाल|~ તુવેર દાળ|toor dal;tuver;tuvar;arhar;तूर दाल;તુવેર|8906008815160=500g 8906008815153=1kg*
+fortune_chana_dal|grocery_staples_dal|fortune|~ Chana Dal|~ चना दाल|~ ચણાની દાળ|chana dal|8906007286039=500g
+fortune_kabuli_chana|grocery_staples_dal|fortune|~ Kabuli Chana|~ काबुली चना|~ કાબુલી ચણા|chole;chhole;chickpeas|8906008815184=500g
+fortune_gujarati_khichdi|grocery_instant_mixes|fortune|~ Gujarati Khichdi|~ गुजराती खिचड़ी|~ ગુજરાતી ખીચડી|khichdi;khichadi|8906008810844=200g
+fortune_sugar|grocery_masala_sugar|fortune|~ Sugar|~ चीनी|~ ખાંડ|chini;khand;shakkar;cheeni;शक्कर;ખાંડ|8906008812190=1kg
+fortune_refined_soyabean_oil|grocery_oil_edible|fortune|~ Refined Soyabean Oil|~ रिफाइंड सोयाबीन तेल|~ રિફાઇન્ડ સોયાબીન તેલ|soyabean oil|8906007280037=1l* 8906007280068=5l 8906007280105=15kg
+fortune_rice_bran_health_oil|grocery_oil_edible|fortune|~ Rice Bran Health Oil|~ राइस ब्रान तेल|~ રાઇસ બ્રાન તેલ||8906007280693=1l* 8906008815993=3l 8906007280716=5l
+fortune_xpert_pro_immunity_oil|grocery_oil_edible|fortune|~ Xpert Pro Immunity Oil|~ एक्सपर्ट प्रो इम्युनिटी तेल|~ એક્સપર્ટ પ્રો ઇમ્યુનિટી તેલ|blended oil|8906008811902=1l
+saffola_gold_blended_oil|grocery_oil_edible|saffola|~ Gold Blended Oil|~ गोल्ड ब्लेंडेड तेल|~ ગોલ્ડ બ્લેન્ડેડ તેલ||8901088017381=1l* 8901088155458=3l 8901088017411=5l
+saffola_active_blended_oil|grocery_oil_edible|saffola|~ Active Blended Oil|~ एक्टिव ब्लेंडेड तेल|~ એક્ટિવ બ્લેન્ડેડ તેલ||8901088034593=1l
+saffola_tasty_blended_oil|grocery_oil_edible|saffola|~ Tasty Blended Oil|~ टेस्टी ब्लेंडेड तेल|~ ટેસ્ટી બ્લેન્ડેડ તેલ||8901088002530=820g
+saffola_soya_chunks|grocery_staples_grains|saffola|~ Soya Chunks|~ सोया चंक्स|~ સોયા ચંક્સ|soya badi;soyabean|8901088072236=200g 8901088072267=1kg
+saffola_masala_oats_classic_masala|grocery_breakfast_oats|saffola|~ Masala Oats Classic Masala|~ मसाला ओट्स क्लासिक मसाला|~ મસાલા ઓટ્સ ક્લાસિક મસાલા||8901088068734=38g 8901088129800=500g* 8901088194839=1kg
+saffola_masala_oats_peppy_tomato|grocery_breakfast_oats|saffola|~ Masala Oats Peppy Tomato|~ मसाला ओट्स पेपी टोमेटो|~ મસાલા ઓટ્સ પેપી ટોમેટો||8901088068741=38g
+saffola_masala_oats_veggie_twist|grocery_breakfast_oats|saffola|~ Masala Oats Veggie Twist|~ मसाला ओट्स वेजी ट्विस्ट|~ મસાલા ઓટ્સ વેજી ટ્વિસ્ટ||8901088068758=38g 8901088745109=1kg
+saffola_oats|grocery_breakfast_oats|saffola|~ Oats|~ ओट्स|~ ઓટ્સ||8901088050562=400g 8901088055772=1kg*
+saffola_muesli_berry_crunch|grocery_breakfast_oats|saffola|~ Muesli Berry Crunch|~ मूसली बेरी क्रंच|~ મુસલી બેરી ક્રન્ચ||8901088897648=450g
+saffola_honey|grocery_sauces_honey|saffola|~ Honey|~ शहद|~ મધ||8901088069083=1kg
+saffola_honey_active|grocery_sauces_honey|saffola|~ Honey Active|~ हनी एक्टिव|~ હની એક્ટિવ||8901088069120=1kg
+saffola_eggless_mayonnaise|grocery_sauces_mayo|saffola|~ Eggless Mayonnaise|~ एगलेस मेयोनेज़|~ એગલેસ મેયોનીઝ||8901088081191=90g 8901088081184=250g* 8901088081276=700g
+saffola_peanut_butter_creamy|grocery_sauces_jam|saffola|~ Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી|peanut butter;sing butter|8901088081344=350g 8901088081320=850g
+saffola_oodles_masala|grocery_instant_noodles|saffola|~ Oodles Masala|~ ऊडल्स मसाला|~ ઊડલ્સ મસાલા||8901088205221=53g 8901088205740=212g
+sundrop_peanut_butter_creamy|grocery_sauces_jam|sundrop|~ Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી|peanut butter;sing butter|8901512931702=320g 8901512881106=462g* 8901512144706=924g
+sundrop_natural_peanut_butter_crunchy|grocery_sauces_jam|sundrop|~ Natural Peanut Butter Crunchy|~ नैचुरल पीनट बटर क्रंची|~ નેચરલ પીનટ બટર ક્રન્ચી|peanut butter|8901512144904=924g
+sundrop_jaggery_peanut_butter_creamy|grocery_sauces_jam|sundrop|~ Jaggery Peanut Butter Creamy|~ गुड़ पीनट बटर क्रीमी|~ ગોળ પીનટ બટર ક્રીમી|peanut butter|8901512949707=900g
+sundrop_superlite_advanced_sunflower_oil|grocery_oil_edible|sundrop|~ Superlite Advanced Sunflower Oil|~ सुपरलाइट एडवांस्ड सनफ्लावर तेल|~ સુપરલાઇટ એડવાન્સ્ડ સનફ્લાવર તેલ|suryamukhi|8901512102904=1l
+sundrop_heart_blended_oil|grocery_oil_edible|sundrop|~ Heart Blended Oil|~ हार्ट ब्लेंडेड तेल|~ હાર્ટ બ્લેન્ડેડ તેલ||8901512680204=1l* 8901512681201=3l
+sundrop_rolled_oats|grocery_breakfast_oats|sundrop|~ Rolled Oats|~ रोल्ड ओट्स|~ રોલ્ડ ઓટ્સ||8901512927804=1kg
+patanjali_whole_wheat_atta|grocery_staples_atta|patanjali|~ Whole Wheat Atta|~ गेहूं का आटा|~ ઘઉંનો આટો|atta;gehu ka atta;ghau no lot;आटा;ઘઉંનો લોટ|8904422700727=5kg* 8904422700710=10kg
+patanjali_chana_sattu|grocery_staples_atta|patanjali|~ Chana Sattu|~ चना सत्तू|~ ચણા સત્તુ|sattu|8904422701281=500g
+patanjali_dalia|grocery_staples_grains|patanjali|~ Dalia|~ दलिया|~ ઘઉંના ફાડા|daliya;fada;lapsi;दलिया;ફાડા|8904422700901=500g
+patanjali_iodised_salt|grocery_masala_salt|patanjali|~ Iodised Salt|~ आयोडाइज़्ड नमक|~ આયોડાઇઝ્ડ મીઠું||8904422701083=1kg
+patanjali_rock_salt_sendha_namak|grocery_masala_salt|patanjali|~ Rock Salt (Sendha Namak)|~ सेंधा नमक|~ સિંધવ મીઠું|sindhav;sendha;vrat namak;सेंधा;સિંધવ|8904422701151=1kg
+patanjali_black_salt|grocery_masala_salt|patanjali|~ Black Salt|~ काला नमक|~ સંચળ|kala namak;sanchal;काला नमक;સંચળ|8904422701106=100g
+patanjali_desi_khand|grocery_masala_sugar|patanjali|~ Desi Khand|~ देसी खांड|~ દેશી ખાંડ|khand;shakkar;bura|8904422700376=1kg
+patanjali_cow_ghee|grocery_dairy_ghee|patanjali|~ Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|desi ghee|8904422700215=500ml 8904422702233=1l*
+patanjali_honey|grocery_sauces_honey|patanjali|~ Honey|~ शहद|~ મધ||8904422700819=100g 8904422700826=250g 8904109401589=500g* 8904109449239=1kg
+patanjali_kachi_ghani_mustard_oil|grocery_oil_edible|patanjali|~ Kachi Ghani Mustard Oil|~ कच्ची घानी सरसों तेल|~ કચ્ચી ઘાણી સરસવ તેલ|sarson ka tel;rai nu tel|8904422700963=1l* 8904422706361=2l
+patanjali_groundnut_oil|grocery_oil_edible|patanjali|~ Groundnut Oil|~ मूंगफली तेल|~ સીંગતેલ|singtel;sing tel;mungfali tel;સીંગતેલ|8904422712119=750g
+patanjali_rice_bran_oil|grocery_oil_edible|patanjali|~ Rice Bran Oil|~ राइस ब्रान तेल|~ રાઇસ બ્રાન તેલ||8904422712089=750g
+patanjali_chyawanprash|pharmacy_health_wellness|patanjali|~ Chyawanprash|~ च्यवनप्राश|~ ચ્યવનપ્રાશ|chavanprash;chyavanprash;चवनप्राश|8904109471490=750g 8904109470196=1kg*
+patanjali_special_chyawanprash_with_saffron|pharmacy_health_wellness|patanjali|~ Special Chyawanprash with Saffron|~ स्पेशल च्यवनप्राश केसर|~ સ્પેશિયલ ચ્યવનપ્રાશ કેસર|chavanprash|8904109465826=500g
+patanjali_aloe_vera_juice|pharmacy_health_wellness|patanjali|~ Aloe Vera Juice|~ एलोवेरा जूस|~ એલોવેરા જ્યુસ|kunvarpathu;gwarpatha|8904422700284=1l
+patanjali_giloy_juice|pharmacy_health_wellness|patanjali|~ Giloy Juice|~ गिलोय जूस|~ ગળો જ્યુસ|galo;giloi|8904422702998=500ml
+patanjali_pineapple_jam|grocery_sauces_jam|patanjali|~ Pineapple Jam|~ पाइनएप्पल जैम|~ પાઇનેપલ જામ|jam|8904109445309=500g
+patanjali_doodh_biscuits|grocery_bakery_biscuits|patanjali|~ Doodh Biscuits|~ दूध बिस्किट|~ દૂધ બિસ્કિટ||8906032018513=35g 8906032018933=150g* 8906032018810=800g
+patanjali_marie_biscuits|grocery_bakery_biscuits|patanjali|~ Marie Biscuits|~ मारी बिस्किट|~ મારી બિસ્કિટ||8906032019787=250g
+patanjali_nariyal_biscuits|grocery_bakery_biscuits|patanjali|~ Nariyal Biscuits|~ नारियल बिस्किट|~ નાળિયેર બિસ્કિટ|coconut|8904422711365=68g 8904422711372=204g
+patanjali_aarogya_multigrain_biscuits|grocery_bakery_biscuits|patanjali|~ Aarogya Multigrain Biscuits|~ आरोग्य मल्टीग्रेन बिस्किट|~ આરોગ્ય મલ્ટિગ્રેન બિસ્કિટ||8904422711303=68g
+patanjali_rolled_oats|grocery_breakfast_oats|patanjali|~ Rolled Oats|~ रोल्ड ओट्स|~ રોલ્ડ ઓટ્સ||8906032019282=200g 8906032019299=500g*
+patanjali_pachak_hing_peda|grocery_sweets_mukhwas|patanjali|~ Pachak Hing Peda|~ पाचक हींग पेड़ा|~ પાચક હિંગ પેંડા|churan;hingoli|8904109465246=200g
+patanjali_amla_chatpata_candy|grocery_sweets_mukhwas|patanjali|~ Amla Chatpata Candy|~ आंवला चटपटा कैंडी|~ આમળા ચટપટા કેન્ડી|amla candy|8904109463549=250g
+daawat_rozana_gold_basmati_rice|grocery_staples_rice|daawat|~ Rozana Gold Basmati Rice|~ रोज़ाना गोल्ड बासमती चावल|~ રોજાના ગોલ્ડ બાસમતી ચોખા|basmati|8901537006027=5kg
+daawat_rozana_super_basmati_rice|grocery_staples_rice|daawat|~ Rozana Super Basmati Rice|~ रोज़ाना सुपर बासमती चावल|~ રોજાના સુપર બાસમતી ચોખા|basmati|8901537007123=1kg* 8901537007116=5kg
+daawat_biryani_basmati_rice|grocery_staples_rice|daawat|~ Biryani Basmati Rice|~ बिरयानी बासमती चावल|~ બિરયાની બાસમતી ચોખા|basmati|8901537071018=1kg* 8901537071025=5kg
+daawat_pulav_basmati_rice|grocery_staples_rice|daawat|~ Pulav Basmati Rice|~ पुलाव बासमती चावल|~ પુલાવ બાસમતી ચોખા|basmati|8901537074934=500g 8901537074231=1kg*
+daawat_dubar_basmati_rice|grocery_staples_rice|daawat|~ Dubar Basmati Rice|~ दुबार बासमती चावल|~ દુબાર બાસમતી ચોખા|basmati|8901537032019=1kg
+daawat_brown_basmati_rice|grocery_staples_rice|daawat|~ Brown Basmati Rice|~ ब्राउन बासमती चावल|~ બ્રાઉન બાસમતી ચોખા|basmati|8901537074354=1kg
+daawat_rozana_mini_mogra_rice|grocery_staples_rice|daawat|~ Rozana Mini Mogra Rice|~ रोज़ाना मिनी मोगरा चावल|~ રોજાના મિની મોગરા ચોખા|basmati;mogra|8901537021631=5kg
+daawat_sona_masoori_rice|grocery_staples_rice|daawat|~ Sona Masoori Rice|~ सोना मसूरी चावल|~ સોના મસૂરી ચોખા||8901537074415=5kg
+kohinoor_charminar_rozana_basmati_rice|grocery_staples_rice|kohinoor|~ Charminar Rozana Basmati Rice|~ चारमीनार रोज़ाना बासमती चावल|~ ચારમિનાર રોજાના બાસમતી ચોખા|basmati|8906008813869=5kg
+kohinoor_charminar_select_basmati_rice|grocery_staples_rice|kohinoor|~ Charminar Select Basmati Rice|~ चारमीनार सेलेक्ट बासमती चावल|~ ચારમિનાર સિલેક્ટ બાસમતી ચોખા|basmati|8906008813913=1kg* 8906008813852=5kg
+kohinoor_everyday_basmati_rice|grocery_staples_rice|kohinoor|~ Everyday Basmati Rice|~ एवरीडे बासमती चावल|~ એવરીડે બાસમતી ચોખા|basmati|8901047065057=5kg
+india_gate_rozana_basmati_rice|grocery_staples_rice|india_gate|~ Rozana Basmati Rice|~ रोज़ाना बासमती चावल|~ રોજાના બાસમતી ચોખા|basmati|8908014100360=10kg
+lal_qilla_basmati_rice|grocery_staples_rice|lal_qilla|~ Basmati Rice|~ बासमती चावल|~ બાસમતી ચોખા|basmati|8901161104564=5kg
+tata_sampann_unpolished_toor_dal|grocery_staples_dal|tata_sampann|~ Unpolished Toor Dal|~ अनपॉलिश्ड तूर दाल|~ અનપોલિશ્ડ તુવેર દાળ|toor dal;tuver;tuvar;arhar;अरहर;તુવેર|8904043926223=500g 8904043926216=1kg*
+tata_sampann_unpolished_moong_dal|grocery_staples_dal|tata_sampann|~ Unpolished Moong Dal|~ अनपॉलिश्ड मूंग दाल|~ અનપોલિશ્ડ મગ દાળ|mung dal;mag dal;mogar;મગની દાળ|8904043926322=500g 8904043926315=1kg*
+tata_sampann_unpolished_moong_dal_chilka|grocery_staples_dal|tata_sampann|~ Unpolished Moong Dal Chilka|~ अनपॉलिश्ड मूंग दाल छिलका|~ અનપોલિશ્ડ મગ દાળ ફોતરાવાળી|chilka;fotravali;mag|8904043926520=500g
+tata_sampann_unpolished_green_moong|grocery_staples_dal|tata_sampann|~ Unpolished Green Moong|~ अनपॉलिश्ड साबुत मूंग|~ અનપોલિશ્ડ મગ|mag;sabut moong;મગ|8904043926421=500g
+tata_sampann_unpolished_chana_dal|grocery_staples_dal|tata_sampann|~ Unpolished Chana Dal|~ अनपॉलिश्ड चना दाल|~ અનપોલિશ્ડ ચણાની દાળ|chana dal|8904043926629=500g 8904043926643=1kg*
+tata_sampann_unpolished_urad_dal|grocery_staples_dal|tata_sampann|~ Unpolished Urad Dal|~ अनपॉलिश्ड उड़द दाल|~ અનપોલિશ્ડ અડદની દાળ|udad;adad;उड़द;અડદ|8904043926124=500g 8904043926117=1kg*
+tata_sampann_urad_whole|grocery_staples_dal|tata_sampann|~ Urad Whole|~ साबुत उड़द|~ આખા અડદ|kali urad;adad;udad;અડદ|8904043926025=500g 8904043926018=1kg
+tata_sampann_unpolished_masoor_dal|grocery_staples_dal|tata_sampann|~ Unpolished Masoor Dal|~ अनपॉलिश्ड मसूर दाल|~ અનપોલિશ્ડ મસૂર દાળ|masur|8904043926582=500g 8904043926575=1kg
+tata_sampann_kabuli_chana|grocery_staples_dal|tata_sampann|~ Kabuli Chana|~ काबुली चना|~ કાબુલી ચણા|chole;chhole;chickpeas|8904043926704=500g
+tata_sampann_kala_chana|grocery_staples_dal|tata_sampann|~ Kala Chana|~ काला चना|~ દેશી ચણા|desi chana;kala chana;કાળા ચણા|8904043926308=500g
+tata_sampann_rajma_chitra|grocery_staples_dal|tata_sampann|~ Rajma Chitra|~ राजमा चित्रा|~ રાજમા ચિત્રા|rajma;kidney beans|8904043926681=500g
+tata_sampann_besan|grocery_staples_atta|tata_sampann|~ Besan|~ बेसन|~ બેસન|besan;chana no lot;ચણાનો લોટ|8904043926728=500g 8904043926711=1kg
+tata_sampann_thick_poha|grocery_staples_grains|tata_sampann|~ Thick Poha|~ मोटा पोहा|~ જાડા પૌંઆ|poha;pauva;पोहा;પૌંઆ|8904043902326=1kg
+tata_sampann_thin_poha|grocery_staples_grains|tata_sampann|~ Thin Poha|~ पतला पोहा|~ પાતળા પૌંઆ|poha;pauva;nylon poha;पोहा;પૌંઆ|8904043904054=500g
+tata_sampann_dalia|grocery_staples_grains|tata_sampann|~ Dalia|~ दलिया|~ ઘઉંના ફાડા|daliya;fada;lapsi;ફાડા|8904043906508=400g
+tata_sampann_red_chilli_powder|grocery_masala_powder|tata_sampann|~ Red Chilli Powder|~ लाल मिर्च पाउडर|~ લાલ મરચું પાવડર|lal mirch;marchu;मिर्च;મરચું|8904043927152=100g 8904043927220=200g*
+tata_sampann_coriander_powder|grocery_masala_powder|tata_sampann|~ Coriander Powder|~ धनिया पाउडर|~ ધાણા પાવડર|dhaniya;dhana;धनिया;ધાણા|8904043927299=200g
+tata_sampann_garam_masala|grocery_masala_blend|tata_sampann|~ Garam Masala|~ गरम मसाला|~ ગરમ મસાલો|garam masala|8904043927015=100g
+tata_sampann_sambar_masala|grocery_masala_blend|tata_sampann|~ Sambar Masala|~ सांभर मसाला|~ સાંભાર મસાલો|sambhar|8904043905129=100g
+tata_sampann_dal_tadka_masala|grocery_masala_blend|tata_sampann|~ Dal Tadka Masala|~ दाल तड़का मसाला|~ દાળ તડકા મસાલો||8904043927114=100g
+tata_sampann_california_almonds|grocery_dryfruit_nuts|tata_sampann|~ California Almonds|~ बादाम|~ બદામ|badam;almonds;बादाम;બદામ|8904043904627=200g
+tata_sampann_whole_cashews|grocery_dryfruit_nuts|tata_sampann|~ Whole Cashews|~ साबुत काजू|~ આખા કાજુ|kaju;cashew;काजू;કાજુ|8904043904634=500g
+tata_sampann_chia_seeds|grocery_dryfruit_seeds|tata_sampann|~ Chia Seeds|~ चिया सीड्स|~ ચિયા સીડ્સ|chia|8904043906584=200g
+tata_salt_lite|grocery_masala_salt|tata|~ Salt Lite|~ नमक लाइट|~ મીઠું લાઇટ|low sodium salt|8904043901077=1kg
+tata_himalayan_rock_salt|grocery_masala_salt|tata|~ Himalayan Rock Salt|~ हिमालयन सेंधा नमक|~ હિમાલયન સિંધવ મીઠું|sindhav;sendha namak;pink salt;સિંધવ|8904043926605=500g 8904043926612=1kg*
+tata_cooking_soda|grocery_instant_baking|tata|~ Cooking Soda|~ खाने का सोडा|~ ખાવાનો સોડા|meetha soda;baking soda;soda bicarb;khavano soda|8904043511023=100g
+tata_simply_better_cold_pressed_groundnut_oil|grocery_oil_edible|tata|Tata Simply Better Cold Pressed Groundnut Oil|टाटा कोल्ड प्रेस्ड मूंगफली तेल|ટાટા કોલ્ડ પ્રેસ્ડ સીંગતેલ|singtel;sing tel;સીંગતેલ|8904043906928=1l
+tata_simply_better_cold_pressed_sesame_oil|grocery_oil_edible|tata|Tata Simply Better Cold Pressed Sesame Oil|टाटा कोल्ड प्रेस्ड तिल का तेल|ટાટા કોલ્ડ પ્રેસ્ડ તલનું તેલ|til oil;tal nu tel|8904043906935=1l
+tata_soulfull_millet_muesli_crunchy|grocery_breakfast_oats|tata_soulfull|~ Millet Muesli Crunchy|~ मिलेट मूसली क्रंची|~ મિલેટ મુસલી ક્રન્ચી||8906113490788=500g
+tata_soulfull_millet_muesli_chocolate_cranberry|grocery_breakfast_oats|tata_soulfull|~ Millet Muesli Chocolate Cranberry|~ मिलेट मूसली चॉकलेट क्रैनबेरी|~ મિલેટ મુસલી ચોકલેટ ક્રેનબેરી||8906113490337=500g
+tata_soulfull_millet_muesli_fruit_nut|grocery_breakfast_oats|tata_soulfull|~ Millet Muesli Fruit & Nut|~ मिलेट मूसली फ्रूट एंड नट|~ મિલેટ મુસલી ફ્રૂટ એન્ડ નટ||8908002984958=700g
+tata_soulfull_ragi_bites_choco_fills|grocery_breakfast_cereals|tata_soulfull|~ Ragi Bites Choco Fills|~ रागी बाइट्स चोको फिल्स|~ રાગી બાઇટ્સ ચોકો ફિલ્સ||8906113491150=500g
+tata_soulfull_ragi_bites_crunchy_choco|grocery_breakfast_cereals|tata_soulfull|~ Ragi Bites Crunchy Choco|~ रागी बाइट्स क्रंची चोको|~ રાગી બાઇટ્સ ક્રન્ચી ચોકો||8906113491143=500g
+dhara_groundnut_oil|grocery_oil_edible|dhara|~ Groundnut Oil|~ मूंगफली तेल|~ સીંગતેલ|singtel;sing tel;mungfali tel;સીંગતેલ|8906004620171=1l
+dhara_kachi_ghani_mustard_oil|grocery_oil_edible|dhara|~ Kachi Ghani Mustard Oil|~ कच्ची घानी सरसों तेल|~ કચ્ચી ઘાણી સરસવ તેલ|sarson ka tel;rai nu tel|8943440002833=1l
+dhara_refined_sunflower_oil|grocery_oil_edible|dhara|~ Refined Sunflower Oil|~ रिफाइंड सनफ्लावर तेल|~ રિફાઇન્ડ સનફ્લાવર તેલ|suryamukhi|8906004620485=5l
+emami_healthy_tasty_mustard_oil|grocery_oil_edible|emami|~ Healthy & Tasty Mustard Oil|~ हेल्दी एंड टेस्टी सरसों तेल|~ હેલ્ધી એન્ડ ટેસ્ટી સરસવ તેલ|sarson ka tel;rai nu tel|8901248270298=1l
+emami_healthy_tasty_sunflower_oil|grocery_oil_edible|emami|~ Healthy & Tasty Sunflower Oil|~ हेल्दी एंड टेस्टी सनफ्लावर तेल|~ હેલ્ધી એન્ડ ટેસ્ટી સનફ્લાવર તેલ|suryamukhi|8901248270212=900g
+engine_filtered_groundnut_oil|grocery_oil_edible|engine|~ Filtered Groundnut Oil|~ फिल्टर्ड मूंगफली तेल|~ ફિલ્ટર્ડ સીંગતેલ|singtel;sing tel;સીંગતેલ|8906020937079=1l
+gemini_soyabean_oil|grocery_oil_edible|gemini|~ Soyabean Oil|~ सोयाबीन तेल|~ સોયાબીન તેલ|soyabean|8906006330184=1l
+gemini_vanaspati|grocery_oil_vanaspati|gemini|~ Vanaspati|~ वनस्पति|~ વનસ્પતિ||8906006330436=1l
+dalda_vanaspati|grocery_oil_vanaspati|dalda|~ Vanaspati|~ वनस्पति|~ વનસ્પતિ||8906014640046=500ml 8906014640053=1kg
+nutrela_soya_chunks|grocery_staples_grains|nutrela|~ Soya Chunks|~ सोया चंक्स|~ સોયા ચંક્સ|soya badi;soyabean;soya vadi|8906032018926=100g* 8906032010982=1kg
+nutrela_soya_mini_chunks|grocery_staples_grains|nutrela|~ Soya Mini Chunks|~ सोया मिनी चंक्स|~ સોયા મિની ચંક્સ|soya badi|8906032018919=50g 8906032016984=200g 8906032011019=220g*
+nutrela_soya_granules|grocery_staples_grains|nutrela|~ Soya Granules|~ सोया ग्रेन्यूल्स|~ સોયા ગ્રેન્યુલ્સ|soya|8906032010999=220g
+pillsbury_chakki_fresh_atta|grocery_staples_atta|pillsbury|~ Chakki Fresh Atta|~ चक्की फ्रेश आटा|~ ચક્કી ફ્રેશ આટા|atta;gehu ka atta;ghau no lot;आटा;ઘઉંનો લોટ|8906000210291=1kg 8906000210314=5kg*
+pillsbury_gold_atta|grocery_staples_atta|pillsbury|~ Gold Atta|~ गोल्ड आटा|~ ગોલ્ડ આટા|atta;आटा;લોટ|8904150503638=5kg
+pillsbury_multigrain_atta|grocery_staples_atta|pillsbury|~ Multigrain Atta|~ मल्टीग्रेन आटा|~ મલ્ટિગ્રેન આટા|atta;आटा;લોટ|8906000212240=5kg
+pillsbury_pancake_mix|grocery_instant_mixes|pillsbury|~ Pancake Mix|~ पैनकेक मिक्स|~ પેનકેક મિક્સ|pancake|8904150503843=500g
+rajdhani_kabuli_chana|grocery_staples_dal|rajdhani|~ Kabuli Chana|~ काबुली चना|~ કાબુલી ચણા|chole;chhole|8906002345885=1kg
+rajdhani_white_matar|grocery_staples_dal|rajdhani|~ White Matar|~ सफेद मटर|~ સફેદ વટાણા|vatana;matar;suka vatana|8906002348541=1kg
+rajdhani_thick_poha|grocery_staples_grains|rajdhani|~ Thick Poha|~ मोटा पोहा|~ જાડા પૌંઆ|poha;pauva;પૌંઆ|8906002348169=500g
+rajdhani_suji|grocery_staples_grains|rajdhani|~ Suji|~ सूजी|~ સોજી|sooji;rava;ravo|8906002340279=1kg
+rajdhani_roasted_chana|grocery_snacks_popcorn|rajdhani|~ Roasted Chana|~ भुना चना|~ શેકેલા ચણા|daliya;bhuna chana;દાળિયા|8906055100455=200g
+mantra24_tur_dal|grocery_staples_dal|mantra24|~ Tur Dal|~ तूर दाल|~ તુવેર દાળ|toor dal;tuver;arhar|8904083505808=1kg
+mantra24_moong_dal|grocery_staples_dal|mantra24|~ Moong Dal|~ मूंग दाल|~ મગ દાળ|mung dal|8904083505570=500g 8904083505549=1kg
+mantra24_whole_wheat_atta|grocery_staples_atta|mantra24|~ Whole Wheat Atta|~ गेहूं का आटा|~ ઘઉંનો આટો|atta;ghau no lot|8904083506485=5kg
+mantra24_ragi_flour|grocery_staples_atta|mantra24|~ Ragi Flour|~ रागी आटा|~ રાગીનો લોટ|nachni;ragi|8904083506218=500g
+mantra24_jowar_flour|grocery_staples_atta|mantra24|~ Jowar Flour|~ ज्वार का आटा|~ જુવારનો લોટ|jowar;juvar|8904083506188=500g
+mantra24_turmeric_powder|grocery_masala_powder|mantra24|~ Turmeric Powder|~ हल्दी पाउडर|~ હળદર પાવડર|haldi;haldar|8904083515241=200g
+mantra24_chilli_powder|grocery_masala_powder|mantra24|~ Chilli Powder|~ लाल मिर्च पाउडर|~ લાલ મરચું પાવડર|lal mirch;marchu|8904083503972=200g
+mantra24_jaggery_powder|grocery_masala_sugar|mantra24|~ Jaggery Powder|~ गुड़ पाउडर|~ ગોળ પાવડર|gud;gol;jaggery;गुड़;ગોળ|8904083506911=500g
+organic_tattva_besan|grocery_staples_atta|organic_tattva|~ Besan|~ बेसन|~ બેસન|besan;chana no lot|8906055440278=500g
+organic_tattva_poha|grocery_staples_grains|organic_tattva|~ Poha|~ पोहा|~ પૌંઆ|poha;pauva|8906055440513=500g
+organic_tattva_brown_sugar|grocery_masala_sugar|organic_tattva|~ Brown Sugar|~ ब्राउन शुगर|~ બ્રાઉન સુગર|khand|8906055440643=500g
+madhur_pure_hygienic_sugar|grocery_masala_sugar|madhur|~ Pure & Hygienic Sugar|~ चीनी|~ ખાંડ|chini;khand;cheeni;shakkar;शक्कर;ખાંડ|8906026900022=1kg* 8906026900053=5kg
+uttam_maida|grocery_staples_atta|uttam|~ Maida|~ मैदा|~ મેંદો|mendo|8904082760406=500g
+uttam_suji|grocery_staples_grains|uttam|~ Suji|~ सूजी|~ સોજી|sooji;rava;ravo|8904082760178=500g

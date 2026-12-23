@@ -1,0 +1,122 @@
+maggi_masala_noodles|grocery_instant_noodles|maggi|~ 2-Minute Masala Noodles|~ 2-मिनट मसाला नूडल्स|~ 2-મિનિટ મસાલા નૂડલ્સ|megi|8901058018219=32g 8901058851298 8901058851304 8901058851311* 8901058890631=420g 8901058000191=560g
+maggi_atta_noodles|grocery_instant_noodles|maggi|~ Atta Masala Noodles|~ आटा मसाला नूडल्स|~ આટા મસાલા નૂડલ્સ|megi|8901058007213=72.5g 8901058866711=290g 8901058858860=300g*
+maggi_special_masala_noodles|grocery_instant_noodles|maggi|~ Special Masala Noodles|~ स्पेशल मसाला नूडल्स|~ સ્પેશિયલ મસાલા નૂડલ્સ|megi|8901058860726=70g
+maggi_spicy_garlic_noodles|grocery_instant_noodles|maggi|~ Spicy Garlic Noodles|~ स्पाइसी गार्लिक नूडल्स|~ સ્પાઇસી ગાર્લિક નૂડલ્સ|megi;lasan|8901058002683=248g
+maggi_double_masala_noodles|grocery_instant_noodles|maggi|~ Double Masala Noodles|~ डबल मसाला नूडल्स|~ ડબલ મસાલા નૂડલ્સ|megi|8901058024425=95g
+maggi_oats_masala_noodles|grocery_instant_noodles|maggi|~ Oats Masala Noodles|~ ओट्स मसाला नूडल्स|~ ઓટ્સ મસાલા નૂડલ્સ|megi|8901058904697=73.5g
+maggi_cuppa_noodles_masala|grocery_instant_noodles|maggi|~ Cuppa Noodles Masala|~ कप्पा नूडल्स मसाला|~ કપ્પા નૂડલ્સ મસાલા|cup noodles|8901058006025=70.5g
+maggi_cuppa_noodles_chilli_chow|grocery_instant_noodles|maggi|~ Cuppa Noodles Chilli Chow|~ कप्पा नूडल्स चिली चाउ|~ કપ્પા નૂડલ્સ ચિલી ચાઉ|cup noodles|8901058845617=70g
+maggi_korean_noodles|grocery_instant_noodles|maggi|~ Korean Noodles|~ कोरियन नूडल्स|~ કોરિયન નૂડલ્સ|megi|8901058003734=90g
+maggi_pazzta_cheese_macaroni|grocery_instant_pasta|maggi|~ Pazzta Cheese Macaroni|~ पाज़्टा चीज़ मैकरोनी|~ પાઝ્ટા ચીઝ મેકરોની|pasta;macaroni|8901058003000=75g
+maggi_pazzta_masala_penne|grocery_instant_pasta|maggi|~ Pazzta Masala Penne|~ पाज़्टा मसाला पेने|~ પાઝ્ટા મસાલા પેને|pasta|8901058890020=65g 8901058003017=69.5g
+maggi_masala_ae_magic|grocery_masala_blend|maggi|~ Masala-ae-Magic|~ मसाला-ए-मैजिक|~ મસાલા-એ-મેજિક|sabji masala;maggi masala|89080153=6g
+maggi_hot_sweet_tomato_chilli_sauce|grocery_sauces_ketchup|maggi|~ Hot & Sweet Tomato Chilli Sauce|~ हॉट एंड स्वीट टोमेटो चिली सॉस|~ હોટ એન્ડ સ્વીટ ટોમેટો ચિલી સોસ|ketchup|8901058904949=80g 8901058895780=500g 8901058895773=1kg*
+maggi_rich_tomato_ketchup|grocery_sauces_ketchup|maggi|~ Rich Tomato Ketchup|~ रिच टोमेटो केचप|~ રિચ ટોમેટો કેચઅપ|tomato sauce;tameta sauce|8901058016222=75g 8901058903812=120g 8901058001198=485g 8901058008425=1kg*
+maggi_rich_tomato_sauce_no_onion_no_garlic|grocery_sauces_ketchup|maggi|~ Rich Tomato Sauce No Onion No Garlic|~ टोमेटो सॉस बिना प्याज लहसुन|~ ટોમેટો સોસ કાંદા લસણ વગર|jain sauce|8901058000597=500g
+maggi_imli_sauce_pichkoo|grocery_sauces_ketchup|maggi|~ Imli Sauce Pichkoo|~ इमली सॉस पिचकू|~ આંબલી સોસ પિચકુ|imli chutney;amli|8901058012637=75g
+sunfeast_yippee_magic_masala_noodles|grocery_instant_noodles|sunfeast|Sunfeast YiPPee! Magic Masala Noodles|सनफीस्ट यिप्पी मैजिक मसाला नूडल्स|સનફીસ્ટ યિપ્પી મેજિક મસાલા નૂડલ્સ|yippee;yipee;yippi|8901725005863=60g 8901725181673=280g* 8901725005948=360g 8901725116729=405g 8901725005986=560g
+sunfeast_yippee_mood_masala_noodles|grocery_instant_noodles|sunfeast|Sunfeast YiPPee! Mood Masala Noodles|सनफीस्ट यिप्पी मूड मसाला नूडल्स|સનફીસ્ટ યિપ્પી મૂડ મસાલા નૂડલ્સ|yippee;yipee|8901725119195=70g
+sunfeast_yippee_power_up_atta_noodles|grocery_instant_noodles|sunfeast|Sunfeast YiPPee! Power Up Atta Noodles|सनफीस्ट यिप्पी पावर अप आटा नूडल्स|સનફીસ્ટ યિપ્પી પાવર અપ આટા નૂડલ્સ|yippee;yipee|8901725005214=298.8g
+sunfeast_yippee_tricolor_pasta_masala|grocery_instant_pasta|sunfeast|Sunfeast YiPPee! Tricolor Pasta Masala|सनफीस्ट यिप्पी ट्राइकलर पास्ता मसाला|સનફીસ્ટ યિપ્પી ટ્રાઇકલર પાસ્તા મસાલા|yippee|8909081001475=70g
+sunfeast_yippee_pasta_creamy_corn|grocery_instant_pasta|sunfeast|Sunfeast YiPPee! Pasta Creamy Corn|सनफीस्ट यिप्पी पास्ता क्रीमी कॉर्न|સનફીસ્ટ યિપ્પી પાસ્તા ક્રીમી કોર્ન|yippee|8901725111663=65g
+nissin_cup_noodles_mazedaar_masala|grocery_instant_noodles|nissin|~ Cup Noodles Mazedaar Masala|~ कप नूडल्स मज़ेदार मसाला|~ કપ નૂડલ્સ મઝેદાર મસાલા|cup noodles|8901014004744=45g 8901014004737=70g*
+nissin_cup_noodles_veggie_manchow|grocery_instant_noodles|nissin|~ Cup Noodles Veggie Manchow|~ कप नूडल्स वेजी मंचाऊ|~ કપ નૂડલ્સ વેજી મનચાઉ|cup noodles|8901014004843=50g
+nissin_cup_noodles_tangy_tomato|grocery_instant_noodles|nissin|~ Cup Noodles Tangy Tomato|~ कप नूडल्स टैंगी टोमेटो|~ કપ નૂડલ્સ ટેન્ગી ટોમેટો|cup noodles|8901014012312=70g
+nissin_cup_noodles_italiano|grocery_instant_noodles|nissin|~ Cup Noodles Italiano|~ कप नूडल्स इटैलियानो|~ કપ નૂડલ્સ ઇટાલિયાનો|cup noodles|8901014004133=70g
+nissin_top_ramen_masala_noodles|grocery_instant_noodles|nissin|~ Top Ramen Masala Noodles|~ टॉप रेमन मसाला नूडल्स|~ ટોપ રેમન મસાલા નૂડલ્સ|top raman|8901014003181=280g 8901014002054=360g 8901014002566=500g
+nissin_top_ramen_atta_masala_noodles|grocery_instant_noodles|nissin|~ Top Ramen Atta Masala Noodles|~ टॉप रेमन आटा मसाला नूडल्स|~ ટોપ રેમન આટા મસાલા નૂડલ્સ|top raman|8901014011124=280g
+nissin_top_ramen_curry_noodles|grocery_instant_noodles|nissin|~ Top Ramen Curry Noodles|~ टॉप रेमन करी नूडल्स|~ ટોપ રેમન કરી નૂડલ્સ|top raman|8901014003174=70g
+nissin_geki_hot_spicy_noodles|grocery_instant_noodles|nissin|~ Geki Hot & Spicy Noodles|~ गेकी हॉट एंड स्पाइसी नूडल्स|~ ગેકી હોટ એન્ડ સ્પાઇસી નૂડલ્સ|korean|8901014000166=80g
+chings_veg_hakka_noodles|grocery_instant_noodles|chings|~ Veg Hakka Noodles|~ वेज हक्का नूडल्स|~ વેજ હક્કા નૂડલ્સ|chowmein|8901595851218=140g* 8901595853403=600g
+chings_whole_wheat_hakka_noodles|grocery_instant_noodles|chings|~ Whole Wheat Hakka Noodles|~ होल व्हीट हक्का नूडल्स|~ હોલ વ્હીટ હક્કા નૂડલ્સ|atta noodles|8901595853861=150g
+chings_singapore_curry_instant_noodles|grocery_instant_noodles|chings|~ Singapore Curry Instant Noodles|~ सिंगापुर करी इंस्टेंट नूडल्स|~ સિંગાપોર કરી ઇન્સ્ટન્ટ નૂડલ્સ||8901595963409=60g
+chings_schezwan_instant_noodles|grocery_instant_noodles|chings|~ Schezwan Instant Noodles|~ शेज़वान इंस्टेंट नूडल्स|~ શેઝવાન ઇન્સ્ટન્ટ નૂડલ્સ||8901595963355=240g
+chings_hot_garlic_instant_noodles|grocery_instant_noodles|chings|~ Hot Garlic Instant Noodles|~ हॉट गार्लिक इंस्टेंट नूडल्स|~ હોટ ગાર્લિક ઇન્સ્ટન્ટ નૂડલ્સ||8901595963331=60g
+chings_hakka_noodles_masala|grocery_masala_blend|chings|~ Hakka Noodles Masala|~ हक्का नूडल्स मसाला|~ હક્કા નૂડલ્સ મસાલા|chowmein masala|8901595972159=20g* 8901595972548=100g
+chings_veg_manchurian_masala|grocery_masala_blend|chings|~ Veg Manchurian Masala|~ वेज मंचूरियन मसाला|~ વેજ મંચુરિયન મસાલા|manchurian|8901595972142=20g
+chings_schezwan_chutney|grocery_sauces_ketchup|chings|~ Schezwan Chutney|~ शेज़वान चटनी|~ શેઝવાન ચટણી|sezwan;szechuan|8901595863013=30g 8901595862962=250g* 8901595863280=600g 8901595863044=1kg
+chings_dark_soy_sauce|grocery_sauces_ketchup|chings|~ Dark Soy Sauce|~ डार्क सोया सॉस|~ ડાર્ક સોયા સોસ|soya sauce|8901595862818=90g 8901595862726=210g*
+chings_green_chilli_sauce|grocery_sauces_ketchup|chings|~ Green Chilli Sauce|~ ग्रीन चिली सॉस|~ ગ્રીન ચિલી સોસ|mirchi sauce|8901595862801=90g 8901595685233=680g*
+chings_red_chilli_sauce|grocery_sauces_ketchup|chings|~ Red Chilli Sauce|~ रेड चिली सॉस|~ રેડ ચિલી સોસ|mirchi sauce|8901595862740=200g
+chings_momo_chutney|grocery_sauces_ketchup|chings|~ Momo Chutney|~ मोमो चटनी|~ મોમો ચટણી||8901595864287=250g
+chings_chilli_vinegar|grocery_sauces_paste|chings|~ Chilli Vinegar|~ चिली विनेगर|~ ચિલી વિનેગર|sirka;vinegar|8901595852321=170ml
+chings_tomato_soup|grocery_instant_soup|chings|~ Tomato Soup|~ टोमेटो सूप|~ ટોમેટો સૂપ||8901595965427=55g
+chings_hot_sour_soup|grocery_instant_soup|chings|~ Hot & Sour Soup|~ हॉट एंड सॉर सूप|~ હોટ એન્ડ સોર સૂપ||8901595961412=55g
+knorr_classic_thick_tomato_soup|grocery_instant_soup|knorr|~ Classic Thick Tomato Soup|~ क्लासिक थिक टोमेटो सूप|~ ક્લાસિક થિક ટોમેટો સૂપ||8901030900105=51g 8901030618581=61g*
+knorr_sweet_corn_veg_soup|grocery_instant_soup|knorr|~ Sweet Corn Veg Soup|~ स्वीट कॉर्न वेज सूप|~ સ્વીટ કોર્ન વેજ સૂપ||8901030900129=42g 8901030516283=44g*
+knorr_mixed_vegetable_soup|grocery_instant_soup|knorr|~ Mixed Vegetable Soup|~ मिक्स्ड वेजिटेबल सूप|~ મિક્સ્ડ વેજિટેબલ સૂપ||8901030900136=40g
+knorr_cup_a_soup_tomato_chatpata|grocery_instant_soup|knorr|~ Cup-a-Soup Tomato Chatpata|~ कप-ए-सूप टोमेटो चटपटा|~ કપ-એ-સૂપ ટોમેટો ચટપટા||8909106048553=13.5g
+knorr_cup_a_soup_manchow_veg|grocery_instant_soup|knorr|~ Cup-a-Soup Manchow Veg|~ कप-ए-सूप मंचाऊ वेज|~ કપ-એ-સૂપ મનચાઉ વેજ||8901030530333=12g
+knorr_cup_a_soup_hot_sour_veg|grocery_instant_soup|knorr|~ Cup-a-Soup Hot & Sour Veg|~ कप-ए-सूप हॉट एंड सॉर वेज|~ કપ-એ-સૂપ હોટ એન્ડ સોર વેજ||8901030555442=11g
+knorr_cup_a_soup_sweet_corn_veg|grocery_instant_soup|knorr|~ Cup-a-Soup Sweet Corn Veg|~ कप-ए-सूप स्वीट कॉर्न वेज|~ કપ-એ-સૂપ સ્વીટ કોર્ન વેજ||8901030518232=12g
+knorr_hong_kong_manchow_noodle_soup|grocery_instant_soup|knorr|~ Hong Kong Manchow Noodle Soup|~ हांगकांग मंचाऊ नूडल सूप|~ હોંગકોંગ મનચાઉ નૂડલ સૂપ||8901030609275=46g
+knorr_soupy_noodles_mast_masala|grocery_instant_noodles|knorr|~ Soupy Noodles Mast Masala|~ सूपी नूडल्स मस्त मसाला|~ સૂપી નૂડલ્સ મસ્ત મસાલા||8901030865855=79g 8901030865862=280g*
+knorr_schezwan_sauce|grocery_sauces_ketchup|knorr|~ Schezwan Sauce|~ शेज़वान सॉस|~ શેઝવાન સોસ|sezwan|8901030987007=200g
+knorr_pizza_pasta_sauce|grocery_sauces_ketchup|knorr|~ Pizza & Pasta Sauce|~ पिज़्ज़ा एंड पास्ता सॉस|~ પિઝા એન્ડ પાસ્તા સોસ||8901030919305=200g
+wai_wai_veg_masala_instant_noodles|grocery_instant_noodles|wai_wai|~ Veg Masala Instant Noodles|~ वेज मसाला इंस्टेंट नूडल्स|~ વેજ મસાલા ઇન્સ્ટન્ટ નૂડલ્સ||8906013030947=70g
+weikfield_baking_powder|grocery_instant_baking|weikfield|~ Baking Powder|~ बेकिंग पाउडर|~ બેકિંગ પાવડર||8901808000013=50g 8901808000020=100g
+weikfield_cocoa_powder|grocery_instant_baking|weikfield|~ Cocoa Powder|~ कोको पाउडर|~ કોકો પાવડર||8901808000785=50g
+weikfield_corn_flour|grocery_instant_baking|weikfield|~ Corn Flour|~ कॉर्न फ्लोर|~ કોર્ન ફ્લોર|makai no lot;corn starch|8901808007715=500g
+weikfield_custard_powder_vanilla|grocery_instant_baking|weikfield|~ Custard Powder Vanilla|~ कस्टर्ड पाउडर वनीला|~ કસ્ટર્ડ પાવડર વેનીલા|custard|8901808000181=500g
+weikfield_custard_powder_mango|grocery_instant_baking|weikfield|~ Custard Powder Mango|~ कस्टर्ड पाउडर मैंगो|~ કસ્ટર્ડ પાવડર મેંગો|custard|8901808003830=75g
+weikfield_falooda_mix_kesar_pista|grocery_instant_baking|weikfield|~ Falooda Mix Kesar Pista|~ फालूदा मिक्स केसर पिस्ता|~ ફાલુદા મિક્સ કેસર પિસ્તા|faluda|8901808008842=200g
+weikfield_falooda_mix_strawberry|grocery_instant_baking|weikfield|~ Falooda Mix Strawberry|~ फालूदा मिक्स स्ट्रॉबेरी|~ ફાલુદા મિક્સ સ્ટ્રોબેરી|faluda|8901808004783=200g
+weikfield_mango_jelly|grocery_instant_baking|weikfield|~ Mango Jelly|~ मैंगो जेली|~ મેંગો જેલી|jelly crystals|8901808003045=75g
+weikfield_caramel_custard|grocery_instant_baking|weikfield|~ Caramel Custard|~ कैरामल कस्टर्ड|~ કેરેમલ કસ્ટર્ડ|custard|8901808000990=70g
+weikfield_vanilla_cooker_cake_mix|grocery_instant_baking|weikfield|~ Vanilla Cooker Cake Mix|~ वनीला कुकर केक मिक्स|~ વેનીલા કુકર કેક મિક્સ|cake mix|8901808004561=400g
+weikfield_macaroni_pasta|grocery_instant_pasta|weikfield|~ Macaroni Pasta|~ मैकरोनी पास्ता|~ મેકરોની પાસ્તા|macaroni|8901808006275=900g
+weikfield_red_chilli_sauce|grocery_sauces_ketchup|weikfield|~ Red Chilli Sauce|~ रेड चिली सॉस|~ રેડ ચિલી સોસ|mirchi sauce|8901808004912=265g
+weikfield_peri_peri_sauce|grocery_sauces_ketchup|weikfield|~ Peri Peri Sauce|~ पेरी पेरी सॉस|~ પેરી પેરી સોસ||8901808007616=265g
+bambino_roasted_vermicelli|grocery_instant_pasta|bambino|~ Roasted Vermicelli|~ भुनी सेवई|~ શેકેલી સેવ|sevai;seviyan;sev;vermicelli;सेवई|8901242107415=350g* 8901242107408=425g
+bambino_vermicelli|grocery_instant_pasta|bambino|~ Vermicelli|~ सेवई|~ સેવ|sevai;seviyan;सेवई|8901242101406=400g 8901242114406=425g
+gits_khaman_dhokla_mix|grocery_instant_mixes|gits|~ Khaman Dhokla Mix|~ खमण ढोकला मिक्स|~ ખમણ ઢોકળા મિક્સ|khaman;dhokla;ખમણ|8901155107212=180g
+gits_nylon_khaman_mix|grocery_instant_mixes|gits|~ Nylon Khaman Mix|~ नायलॉन खमण मिक्स|~ નાયલોન ખમણ મિક્સ|khaman;dhokla;ખમણ|8901155133310=500g
+gits_khatta_dhokla_mix|grocery_instant_mixes|gits|~ Khatta Dhokla Mix|~ खट्टा ढोकला मिक्स|~ ખાટા ઢોકળા મિક્સ|dhokla;khatta dhokla;ઢોકળા|8901155106550=200g 8901155106321=500g
+gits_gulab_jamun_mix|grocery_instant_mixes|gits|~ Gulab Jamun Mix|~ गुलाब जामुन मिक्स|~ ગુલાબ જાંબુ મિક્સ|gulab jambu|8901155101111=100g 8901155101210=200g* 8901155101418=1kg
+gits_rice_idli_mix|grocery_instant_mixes|gits|~ Rice Idli Mix|~ राइस इडली मिक्स|~ રાઇસ ઇડલી મિક્સ|idli|8901155102217=200g 8901155102323=500g
+gits_rava_idli_mix|grocery_instant_mixes|gits|~ Rava Idli Mix|~ रवा इडली मिक्स|~ રવા ઇડલી મિક્સ|idli|8901155109216=200g
+gits_medu_vada_mix|grocery_instant_mixes|gits|~ Medu Vada Mix|~ मेदु वड़ा मिक्स|~ મેંદુ વડા મિક્સ|vada|8901155104211=200g
+gits_jalebi_mix|grocery_instant_mixes|gits|~ Jalebi Mix|~ जलेबी मिक्स|~ જલેબી મિક્સ|jalebi|8901155105225=100g
+gits_basundi_mix|grocery_instant_mixes|gits|~ Basundi Mix|~ बासुंदी मिक्स|~ બાસુંદી મિક્સ|basundi|8901155123113=125g
+gits_sambar_mix|grocery_instant_mixes|gits|~ Sambar Mix|~ सांभर मिक्स|~ સાંભાર મિક્સ|sambhar|8901155108219=200g
+gits_dal_makhani|grocery_instant_ready|gits|~ Dal Makhani|~ दाल मखनी|~ દાળ મખની||8901155402317=300g
+gits_dal_tadka|grocery_instant_ready|gits|~ Dal Tadka|~ दाल तड़का|~ દાળ તડકા||8901155401310=300g
+gits_palak_paneer|grocery_instant_ready|gits|~ Palak Paneer|~ पालक पनीर|~ પાલક પનીર||8901155410312=285g
+gits_matar_paneer|grocery_instant_ready|gits|~ Matar Paneer|~ मटर पनीर|~ મટર પનીર||8901155426313=285g
+gits_pav_bhaji|grocery_instant_ready|gits|~ Pav Bhaji|~ पाव भाजी|~ પાઉંભાજી||8901155406315=300g
+gits_rajma_masala|grocery_instant_ready|gits|~ Rajma Masala|~ राजमा मसाला|~ રાજમા મસાલા||8901155427310=300g
+gits_punjabi_chole|grocery_instant_ready|gits|~ Punjabi Chole|~ पंजाबी छोले|~ પંજાબી છોલે|chole|8901155422315=300g
+mtr_gulab_jamun_mix|grocery_instant_mixes|mtr|~ Gulab Jamun Mix|~ गुलाब जामुन मिक्स|~ ગુલાબ જાંબુ મિક્સ|gulab jambu|8901042969725=175g
+mtr_khaman_dhokla_mix|grocery_instant_mixes|mtr|~ Khaman Dhokla Mix|~ खमण ढोकला मिक्स|~ ખમણ ઢોકળા મિક્સ|khaman;dhokla|8901042958286=200g 8901042960593=500g
+mtr_rava_idli_mix|grocery_instant_mixes|mtr|~ Rava Idli Mix|~ रवा इडली मिक्स|~ રવા ઇડલી મિક્સ|idli|8901042954516=500g* 8901042957074=1kg
+mtr_dosa_mix|grocery_instant_mixes|mtr|~ Dosa Mix|~ डोसा मिक्स|~ ઢોસા મિક્સ|dosa;dhosa|8901042958279=200g 8901042957968=500g*
+mtr_rava_dosa_mix|grocery_instant_mixes|mtr|~ Rava Dosa Mix|~ रवा डोसा मिक्स|~ રવા ઢોસા મિક્સ|dosa;dhosa|8901042954530=500g
+mtr_uttapam_mix|grocery_instant_mixes|mtr|~ Uttapam Mix|~ उत्तपम मिक्स|~ ઉત્તપમ મિક્સ||8901042958439=500g
+mtr_vada_mix|grocery_instant_mixes|mtr|~ Vada Mix|~ वड़ा मिक्स|~ વડા મિક્સ|medu vada|8901042954653=200g
+mtr_breakfast_poha|grocery_instant_mixes|mtr|~ Breakfast Poha|~ पोहा|~ પૌંઆ|poha;pauva|8901042967325=60g 8901042969039=230g
+mtr_breakfast_upma|grocery_instant_mixes|mtr|~ Breakfast Upma|~ उपमा|~ ઉપમા|upma|8901042968940=60g 8901042969046=230g
+mtr_paneer_butter_masala|grocery_instant_ready|mtr|~ Paneer Butter Masala|~ पनीर बटर मसाला|~ પનીર બટર મસાલા||8901042957319=300g
+mtr_palak_paneer|grocery_instant_ready|mtr|~ Palak Paneer|~ पालक पनीर|~ પાલક પનીર||8901042955995=300g
+mtr_dal_makhani|grocery_instant_ready|mtr|~ Dal Makhani|~ दाल मखनी|~ દાળ મખની||8901042957517=300g
+mtr_dal_fry|grocery_instant_ready|mtr|~ Dal Fry|~ दाल फ्राई|~ દાળ ફ્રાય||8901042955988=300g
+mtr_rajma_masala|grocery_instant_ready|mtr|~ Rajma Masala|~ राजमा मसाला|~ રાજમા મસાલા||8901042956213=300g
+mtr_chana_masala|grocery_instant_ready|mtr|~ Chana Masala|~ चना मसाला|~ ચણા મસાલા|chole|8901042956008=300g
+mtr_roasted_vermicelli|grocery_instant_pasta|mtr|~ Roasted Vermicelli|~ भुनी सेवई|~ શેકેલી સેવ|sevai;seviyan;सेवई|8901042962047=180g 8901042963549=440g*
+mtr_sambar_powder|grocery_masala_blend|mtr|~ Sambar Powder|~ सांभर पाउडर|~ સાંભાર પાવડર|sambhar masala|8901042954721=100g 8901042968926=200g*
+mtr_rasam_powder|grocery_masala_blend|mtr|~ Rasam Powder|~ रसम पाउडर|~ રસમ પાવડર|rasam|8901042954738=200g
+mtr_badam_drink_mix|grocery_drinks_sharbat|mtr|~ Badam Drink Mix|~ बादाम ड्रिंक मिक्स|~ બદામ ડ્રિંક મિક્સ|badam milk powder|8901042954677=500g
+mothers_recipe_mixed_pickle|grocery_sauces_pickle|mothers_recipe|~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu;अचार;અથાણું|8906001050711=500g* 8906001050742=1kg 8906001050704=200g
+mothers_recipe_mango_pickle|grocery_sauces_pickle|mothers_recipe|~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu;keri;अचार;અથાણું|8906001050698=400g
+mothers_recipe_green_chilli_pickle|grocery_sauces_pickle|mothers_recipe|~ Green Chilli Pickle|~ हरी मिर्च का अचार|~ લીલા મરચાંનું અથાણું|achar;athanu;marcha;अचार;અથાણું|8906001050865=400g
+mothers_recipe_lime_pickle|grocery_sauces_pickle|mothers_recipe|~ Lime Pickle|~ नींबू का अचार|~ લીંબુનું અથાણું|achar;athanu;limbu;अचार;અથાણું|8906001055365=500g
+mothers_recipe_gujarati_chhundo|grocery_sauces_pickle|mothers_recipe|~ Gujarati Chhundo|~ गुजराती छुंदो|~ ગુજરાતી છૂંદો|chhundo;chundo;athanu;છૂંદો|8906001051145=350g
+mothers_recipe_ginger_garlic_paste|grocery_sauces_paste|mothers_recipe|~ Ginger Garlic Paste|~ अदरक लहसुन पेस्ट|~ આદુ લસણ પેસ્ટ|adu lasan;adrak lahsun|8906001056379=300g
+mothers_recipe_tamarind_paste|grocery_sauces_paste|mothers_recipe|~ Tamarind Paste|~ इमली पेस्ट|~ આંબલી પેસ્ટ|imli;amli|8907316003973=200g
+mothers_recipe_chana_masala_papad|grocery_snacks_papad|mothers_recipe|~ Chana Masala Papad|~ चना मसाला पापड़|~ ચણા મસાલા પાપડ|papad|8906001054306=200g
+mothers_recipe_paneer_butter_masala_spice_mix|grocery_masala_blend|mothers_recipe|~ Paneer Butter Masala Spice Mix|~ पनीर बटर मसाला मिक्स|~ પનીર બટર મસાલા મિક્સ||8906001052005=75g
+mothers_recipe_kadai_paneer_spice_mix|grocery_masala_blend|mothers_recipe|~ Kadai Paneer Spice Mix|~ कड़ाही पनीर मसाला मिक्स|~ કડાઈ પનીર મસાલા મિક્સ||8906001052807=80g
+id_fresh_idli_dosa_batter|grocery_instant_mixes|id_fresh|~ Idli Dosa Batter|~ इडली डोसा बैटर|~ ઇડલી ઢોસા ખીરું|khiru;kheeru;batter;ખીરું|8906020580015=1kg 8906020580541=2kg
+id_fresh_malabar_parota|grocery_instant_frozen|id_fresh|~ Malabar Parota|~ मालाबार परोटा|~ મલબાર પરોઠા|paratha;parotha|8906020580121=400g
+id_fresh_wheat_lachha_paratha|grocery_instant_frozen|id_fresh|~ Wheat Lachha Paratha|~ आटा लच्छा पराठा|~ ઘઉં લચ્છા પરોઠા|paratha;parotha|8906020580145=400g
+id_fresh_whole_wheat_chapati|grocery_instant_frozen|id_fresh|~ Whole Wheat Chapati|~ आटा चपाती|~ ઘઉંની રોટલી|roti;rotli;chapati|8906020580138=400g
+id_fresh_paneer|grocery_dairy_paneer|id_fresh|~ Paneer|~ पनीर|~ પનીર||8906020580572=200g

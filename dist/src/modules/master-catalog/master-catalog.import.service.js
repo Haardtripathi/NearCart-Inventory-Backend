@@ -8,6 +8,7 @@ const ApiError_1 = require("../../utils/ApiError");
 const guards_1 = require("../../utils/guards");
 const decimal_1 = require("../../utils/decimal");
 const json_1 = require("../../utils/json");
+const masterCatalog_1 = require("../../utils/masterCatalog");
 const slug_1 = require("../../utils/slug");
 const audit_service_1 = require("../audit/audit.service");
 const products_service_1 = require("../products/products.service");
@@ -296,12 +297,55 @@ async function resolveAvailableBarcode(db, organizationId, barcode) {
         },
         select: {
             id: true,
+            deletedAt: true,
+            product: {
+                select: {
+                    deletedAt: true,
+                },
+            },
         },
     });
-    return existing ? null : barcode;
+    if (!existing) {
+        return barcode;
+    }
+    if (!existing.deletedAt && !existing.product.deletedAt) {
+        return null;
+    }
+    // Only a deleted product still has it, which must not keep the shop from scanning the new one.
+    await db.productVariant.update({
+        where: {
+            id: existing.id,
+        },
+        data: {
+            barcode: null,
+        },
+    });
+    return barcode;
 }
 function getVariantPriceOverride(pricingOverrides, masterVariantTemplateId) {
     return pricingOverrides?.variantPrices?.find((price) => masterVariantTemplateId ? price.masterVariantTemplateId === masterVariantTemplateId : !price.masterVariantTemplateId);
+}
+function hasPrice(value) {
+    return value !== undefined && value !== null && (0, decimal_1.toDecimal)(value).greaterThan(0);
+}
+/**
+ * The item with only the sizes this shop will sell. A product must never be saved at ₹0, so a size
+ * without a price is left out, and an item with no price at all is refused. A size the request lists
+ * without a selling price is one the shop doesn't sell ("leave the price blank"), even when the
+ * catalog suggests a price for it.
+ */
+function keepPricedSizes(masterItem, pricingOverrides) {
+    const variantTemplates = masterItem.variantTemplates.filter((template) => {
+        const override = getVariantPriceOverride(pricingOverrides, template.id);
+        return hasPrice(override ? override.sellingPrice : template.defaultSellingPrice);
+    });
+    const isPriced = masterItem.variantTemplates.length > 0
+        ? variantTemplates.length > 0
+        : hasPrice(getVariantPriceOverride(pricingOverrides)?.sellingPrice);
+    if (!isPriced) {
+        throw ApiError_1.ApiError.badRequest(`Enter the selling price for ${masterItem.canonicalName}`);
+    }
+    return { ...masterItem, variantTemplates };
 }
 async function validateIndustryCompatibility(organizationId, masterItem, input) {
     const compatibleIndustry = await prisma_1.prisma.organizationIndustryConfig.findFirst({
@@ -427,7 +471,7 @@ async function createImportedVariants(db, organizationId, productId, productName
                 unitId: templateUnit?.id ?? primaryUnitId,
                 isDefault: template.isDefault,
                 isActive: template.isActive,
-                imageUrl: masterItem.defaultImageUrl,
+                imageUrl: (0, masterCatalog_1.getMasterPhotoUrl)(template.metadata) ?? masterItem.defaultImageUrl,
                 customFields: undefined,
                 metadata: (0, json_1.toNullableJsonValue)({
                     masterCatalogVariantTemplateId: template.id,
@@ -480,6 +524,7 @@ async function importMasterCatalogItem(masterItemId, actorUserId, activeOrganiza
             product: await (0, products_service_1.getProductById)(organizationId, existingProduct.id, localeContext),
         };
     }
+    const pricedItem = keepPricedSizes(masterItem, input.pricingOverrides);
     const product = await prisma_1.prisma.$transaction(async (tx) => {
         const categoryId = await ensureImportCategory(tx, organizationId, input, masterItem);
         const primaryUnit = await resolveUnitByCode(tx, organizationId, masterItem.defaultUnitCode);
@@ -489,9 +534,9 @@ async function importMasterCatalogItem(masterItemId, actorUserId, activeOrganiza
         // A name the shop typed itself must show in every language: the catalog's translations are what
         // people actually see, so copying them unchanged would hide the shop's own name.
         const namedItem = productName === masterItem.canonicalName
-            ? masterItem
+            ? pricedItem
             : {
-                ...masterItem,
+                ...pricedItem,
                 translations: masterItem.translations.map((translation) => ({ ...translation, name: productName })),
             };
         const slug = await generateUniqueProductSlug(tx, organizationId, productName);
@@ -561,24 +606,46 @@ async function importMasterCatalogItem(masterItemId, actorUserId, activeOrganiza
 }
 async function importManyMasterCatalogItems(actorUserId, activeOrganizationId, input, localeContext) {
     const results = [];
+    const failed = [];
+    let firstError;
     for (const item of input.items) {
-        const result = await importMasterCatalogItem(item.masterItemId, actorUserId, activeOrganizationId, {
-            organizationId: input.organizationId,
-            categoryMode: input.categoryMode,
-            existingCategoryId: input.existingCategoryId,
-            allowDuplicate: input.allowDuplicate,
-            strictIndustryMatch: input.strictIndustryMatch,
-            forceImport: input.forceImport,
-            defaultVariantTemplateId: item.defaultVariantTemplateId,
-            pricingOverrides: item.pricingOverrides,
-            namingOverrides: item.namingOverrides,
-        }, localeContext);
+        let result;
+        try {
+            result = await importMasterCatalogItem(item.masterItemId, actorUserId, activeOrganizationId, {
+                organizationId: input.organizationId,
+                categoryMode: input.categoryMode,
+                existingCategoryId: input.existingCategoryId,
+                allowDuplicate: input.allowDuplicate,
+                strictIndustryMatch: input.strictIndustryMatch,
+                forceImport: input.forceImport,
+                defaultVariantTemplateId: item.defaultVariantTemplateId,
+                pricingOverrides: item.pricingOverrides,
+                namingOverrides: item.namingOverrides,
+            }, localeContext);
+        }
+        catch (error) {
+            firstError ??= error;
+            failed.push({
+                masterItemId: item.masterItemId,
+                reason: error instanceof ApiError_1.ApiError ? error.message : "Could not add this product. Please try again.",
+            });
+            if (!(error instanceof ApiError_1.ApiError)) {
+                console.error(`[master-catalog] Import of ${item.masterItemId} failed`, error);
+            }
+            continue;
+        }
         results.push({
             masterItemId: item.masterItemId,
             ...result,
         });
     }
+    // Nothing was saved, so an error response hides nothing.
+    if (results.length === 0) {
+        throw firstError;
+    }
+    // Each item is saved on its own: say what was added even when others failed.
     return {
         items: results,
+        ...(failed.length > 0 ? { failed } : {}),
     };
 }

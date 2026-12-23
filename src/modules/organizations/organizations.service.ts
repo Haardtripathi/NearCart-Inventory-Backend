@@ -74,7 +74,6 @@ interface ResolvedOrganizationOwner {
   passwordSetupRequired: boolean;
 }
 
-const defaultBrandTranslationLanguages: LanguageCode[] = [LanguageCode.EN, LanguageCode.HI, LanguageCode.GU];
 const defaultOrganizationTaxRates = [
   { code: "GST0", name: "GST 0%", rate: "0" },
   { code: "GST5", name: "GST 5%", rate: "5" },
@@ -160,45 +159,47 @@ async function ensureOrganizationDefaultTaxRates(
   tx: DbClient,
   organizationId: string,
 ) {
-  for (const taxRate of defaultOrganizationTaxRates) {
-    const existing = await tx.taxRate.findFirst({
-      where: {
-        organizationId,
-        code: taxRate.code,
+  const existing = await tx.taxRate.findMany({
+    where: {
+      organizationId,
+      code: {
+        in: defaultOrganizationTaxRates.map((taxRate) => taxRate.code),
       },
-      select: {
-        id: true,
-      },
-    });
+    },
+    select: {
+      code: true,
+    },
+  });
+  const existingCodes = new Set(existing.map((taxRate) => taxRate.code));
+  // Only what is missing: a rate the shop already has may have been changed by the shop.
+  const missing = defaultOrganizationTaxRates.filter((taxRate) => !existingCodes.has(taxRate.code));
 
-    if (existing) {
-      await tx.taxRate.update({
-        where: {
-          id: existing.id,
-        },
-        data: {
-          name: taxRate.name,
-          rate: taxRate.rate,
-          isInclusive: false,
-          isActive: true,
-        },
-      });
-      continue;
-    }
-
-    await tx.taxRate.create({
-      data: {
+  if (missing.length > 0) {
+    await tx.taxRate.createMany({
+      data: missing.map((taxRate) => ({
         organizationId,
         code: taxRate.code,
         name: taxRate.name,
         rate: taxRate.rate,
         isInclusive: false,
         isActive: true,
-      },
+      })),
     });
   }
 }
 
+/**
+ * Gives a shop what it needs before it has any product: the tax rates and the industry's MAIN
+ * categories, so a product typed in by hand has a category to go in.
+ *
+ * Subcategories and brands are left out on purpose. They are created the moment a product that uses
+ * them is added from the master catalog, and copying them all would leave a new shop (and its
+ * customers' filters) with 60 empty categories and 150 brands it doesn't sell.
+ *
+ * Must stay a handful of statements whatever the size of the catalog: it runs inside the
+ * registration transaction, each statement is a round trip to the remote database, and no other
+ * request of this server can use the database until the transaction ends.
+ */
 async function seedOrganizationCatalogDefaultsForIndustry(
   tx: DbClient,
   organizationId: string,
@@ -210,6 +211,7 @@ async function seedOrganizationCatalogDefaultsForIndustry(
     where: {
       industryId,
       isActive: true,
+      parentId: null,
     },
     include: {
       translations: {
@@ -221,161 +223,77 @@ async function seedOrganizationCatalogDefaultsForIndustry(
     orderBy: [{ sortOrder: "asc" }, { code: "asc" }],
   });
 
-  const masterCategoryById = new Map(masterCategories.map((category) => [category.id, category]));
-  const organizationCategoryIdByMasterId = new Map<string, string>();
-
-  const ensureCategory = async (masterCategoryId: string): Promise<string> => {
-    const cachedCategoryId = organizationCategoryIdByMasterId.get(masterCategoryId);
-
-    if (cachedCategoryId) {
-      return cachedCategoryId;
-    }
-
-    const masterCategory = masterCategoryById.get(masterCategoryId);
-
-    if (!masterCategory) {
-      throw ApiError.notFound("Master catalog category not found for industry bootstrap");
-    }
-
-    const parentId = masterCategory.parentId ? await ensureCategory(masterCategory.parentId) : null;
-    const canonicalFields = getMasterCategoryCanonicalFields(masterCategory);
-    const existingCategory = await tx.category.findFirst({
-      where: {
-        organizationId,
-        slug: masterCategory.slug,
-      },
-      select: {
-        id: true,
-      },
-    });
-
-    const category = existingCategory
-      ? await tx.category.update({
-          where: {
-            id: existingCategory.id,
-          },
-          data: {
-            parentId,
-            name: canonicalFields.name,
-            description: canonicalFields.description,
-            sortOrder: masterCategory.sortOrder,
-            isActive: true,
-            deletedAt: null,
-            customFields: toNullableJsonValue({
-              masterCatalogCategoryId: masterCategory.id,
-              importedFromMasterCatalog: true,
-              importedFromIndustryDefaults: true,
-            }),
-          },
-        })
-      : await tx.category.create({
-          data: {
-            organizationId,
-            parentId,
-            name: canonicalFields.name,
-            slug: masterCategory.slug,
-            description: canonicalFields.description,
-            isActive: true,
-            sortOrder: masterCategory.sortOrder,
-            customFields: toNullableJsonValue({
-              masterCatalogCategoryId: masterCategory.id,
-              importedFromMasterCatalog: true,
-              importedFromIndustryDefaults: true,
-            }),
-          },
-        });
-
-    await tx.categoryTranslation.deleteMany({
-      where: {
-        categoryId: category.id,
-      },
-    });
-
-    if (masterCategory.translations.length > 0) {
-      await tx.categoryTranslation.createMany({
-        data: masterCategory.translations.map((translation) => ({
-          categoryId: category.id,
-          language: translation.language,
-          name: translation.name,
-          description: translation.description,
-        })),
-      });
-    }
-
-    organizationCategoryIdByMasterId.set(masterCategoryId, category.id);
-    return category.id;
-  };
-
-  for (const masterCategory of masterCategories) {
-    await ensureCategory(masterCategory.id);
+  if (masterCategories.length === 0) {
+    return;
   }
 
-  const distinctBrandNames = Array.from(
-    new Set(
-      (
-        await tx.masterCatalogItem.findMany({
-          where: {
-            industryId,
-            isActive: true,
-            NOT: {
-              defaultBrandName: null,
-            },
-          },
-          select: {
-            defaultBrandName: true,
-          },
-        })
-      )
-        .map((item) => item.defaultBrandName?.trim())
-        .filter((brandName): brandName is string => Boolean(brandName)),
-    ),
-  );
-
-  for (const brandName of distinctBrandNames) {
-    const existingBrand = await tx.brand.findFirst({
-      where: {
-        organizationId,
-        slug: slugify(brandName),
+  const existingCategories = await tx.category.findMany({
+    where: {
+      organizationId,
+      slug: {
+        in: masterCategories.map((category) => category.slug),
       },
-      select: {
-        id: true,
+    },
+    select: {
+      id: true,
+      slug: true,
+      deletedAt: true,
+    },
+  });
+  const existingSlugs = new Set(existingCategories.map((category) => category.slug));
+  const deletedIds = existingCategories.filter((category) => category.deletedAt).map((category) => category.id);
+
+  // A category the shop still has keeps the shop's own name and settings.
+  if (deletedIds.length > 0) {
+    await tx.category.updateMany({
+      where: {
+        id: {
+          in: deletedIds,
+        },
+      },
+      data: {
+        isActive: true,
+        deletedAt: null,
       },
     });
+  }
 
-    const brand = existingBrand
-      ? await tx.brand.update({
-          where: {
-            id: existingBrand.id,
-          },
-          data: {
-            name: brandName,
-            isActive: true,
-            deletedAt: null,
-          },
-        })
-      : await tx.brand.create({
-          data: {
-            organizationId,
-            name: brandName,
-            slug: slugify(brandName),
-            isActive: true,
-          },
-        });
+  const missing = masterCategories.filter((category) => !existingSlugs.has(category.slug));
 
-    await tx.brandTranslation.deleteMany({
-      where: {
-        brandId: brand.id,
+  if (missing.length === 0) {
+    return;
+  }
+
+  const created = await tx.category.createManyAndReturn({
+    data: missing.map((masterCategory) => ({
+      organizationId,
+      ...getMasterCategoryCanonicalFields(masterCategory),
+      slug: masterCategory.slug,
+      isActive: true,
+      sortOrder: masterCategory.sortOrder,
+      customFields: {
+        masterCatalogCategoryId: masterCategory.id,
+        importedFromMasterCatalog: true,
+        importedFromIndustryDefaults: true,
       },
-    });
+    })),
+    select: {
+      id: true,
+      slug: true,
+    },
+  });
+  const createdIdBySlug = new Map(created.map((category) => [category.slug, category.id]));
 
-    await tx.brandTranslation.createMany({
-      data: defaultBrandTranslationLanguages.map((language) => ({
-        brandId: brand.id,
-        language,
-        name: brandName,
+  await tx.categoryTranslation.createMany({
+    data: missing.flatMap((masterCategory) =>
+      masterCategory.translations.map((translation) => ({
+        categoryId: createdIdBySlug.get(masterCategory.slug)!,
+        language: translation.language,
+        name: translation.name,
+        description: translation.description,
       })),
-    });
-  }
+    ),
+  });
 }
 
 async function assertOrganizationManageAccess(

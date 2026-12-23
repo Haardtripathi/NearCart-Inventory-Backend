@@ -2,7 +2,7 @@
 """Finds free photos on Wikimedia Commons for goods without a brand.
 
   python3 -I commons.py search "<item code>=<what>" ... --out DIR           # candidates + thumbnails
-        <what> is search words, or  cat:<Commons category>  page:<English Wikipedia page>  file:<file name>
+        <what> is search words, or  cat:<Commons category>  page:<English Wikipedia page>  file:<file name>;  several searches: a|b
   python3 -I commons.py pick candidates.json "<item code>=<n>" ...          # save chosen ones to curated/commons-photos.json
 
 Only CC0, public domain, CC BY and CC BY-SA files are offered. One request at a time.
@@ -88,12 +88,15 @@ def main():
             code, words = arg.split("=", 1)
             if options.skip_known and known.get(code):
                 continue
-            known[code] = search(words, options.limit)
-            time.sleep(1)
+            known[code] = []
+            for query in words.split("|"):  # several searches for one code: --limit photos from each
+                have = {found["title"] for found in known[code]}
+                known[code] += [found for found in search(query, options.limit) if found["title"] not in have]
+                time.sleep(1)
             for index, item in enumerate(known[code]):
                 target = os.path.join(options.out, f"{code}__{index}.jpg")
                 try:
-                    open(target, "wb").write(fetch(item["thumb"]))
+                    open(target, "wb").write(fetch(re.sub(r"/\d+px-", "/250px-", item["thumb"])))
                 except Exception as error:
                     print("skip", item["title"], error)
                 time.sleep(1)

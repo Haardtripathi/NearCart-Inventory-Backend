@@ -1261,19 +1261,6 @@
   "descriptions": {}
  },
  {
-  "code": "grocery_baby_food",
-  "parentCode": "grocery_baby",
-  "sortOrder": 10,
-  "iconKey": "babyfood",
-  "imageUrl": null,
-  "names": {
-   "EN": "Baby Food",
-   "HI": "बेबी फूड",
-   "GU": "બેબી ફૂડ"
-  },
-  "descriptions": {}
- },
- {
   "code": "grocery_baby_care",
   "parentCode": "grocery_baby",
   "sortOrder": 20,

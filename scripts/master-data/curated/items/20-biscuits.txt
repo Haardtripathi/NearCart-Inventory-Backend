@@ -5,7 +5,6 @@ Parle-G Gold Biscuits|पारले-जी गोल्ड बिस्कि�
 Parle-G Royale Biscuits|पारले-जी रॉयल बिस्किट|પારલે-જી રોયલ બિસ્કિટ|glucose;parleji|f20719=48g f26261=360g
 Parle-G Oats & Berries Biscuits|पारले-जी ओट्स एंड बेरीज़ बिस्किट|પારલે-જી ઓટ્સ એન્ડ બેરીઝ બિસ્કિટ|parleji|f11103=93.75g
 ~ Monaco Classic Salted Biscuits|~ मोनैको नमकीन बिस्किट|~ મોનેકો નમકીન બિસ્કિટ|monaco;namkeen biscuit;kharo biscuit|f17868=69.6g f8387=200g* f10341=250g f7169=400g f8674=700g
-~ Monaco Piri Piri Biscuits|~ मोनैको पेरी पेरी बिस्किट|~ મોનેકો પેરી પેરી બિસ્કિટ|monaco|f24227=1kg
 ~ Monaco Cheeslings|~ मोनैको चीज़लिंग्स|~ મોનેકો ચીઝલિંગ્સ|cheeseling|f352=150g f7145=300g
 ~ KrackJack Sweet & Salty Biscuits|~ क्रैकजैक मीठे नमकीन बिस्किट|~ ક્રેકજેક મીઠા નમકીન બિસ્કિટ|krack jack|f21007=69.3g f8008=200g* f4440=250g f7901=400g f21949=700g f8098=800g
 ~ KrackJack Butter Masala Biscuits|~ क्रैकजैक बटर मसाला बिस्किट|~ ક્રેકજેક બટર મસાલા બિસ્કિટ|krack jack|f17513=40g
@@ -187,7 +186,8 @@ Parle-G Oats & Berries Biscuits|पारले-जी ओट्स एंड �
 ~ Happy Happy Cake Tutti Frutti|~ हैप्पी हैप्पी केक टूटी फ्रूटी|~ હેપ્પી હેપ્પી કેક ટૂટી ફ્રૂટી|fruit cake|f8675=30g f9464=100g
 ~ Happy Happy Cake Vanilla|~ हैप्पी हैप्पी केक वनीला|~ હેપ્પી હેપ્પી કેક વેનીલા||f23567=35g
 @bakery_cakes sunfeast
-~ Caker Swiss Roll Choco|~ केकर स्विस रोल चोको|~ કેકર સ્વિસ રોલ ચોકો||f11898=23g f16430=115g
+~ Caker Swiss Roll Choco|~ केकर स्विस रोल चोको|~ કેકર સ્વિસ રોલ ચોકો||f16430=115g
+~ Caker Trinity Choco Cake|~ केकर ट्रिनिटी चोको केक|~ કેકર ટ્રિનિટી ચોકો કેક||f11898=23g
 @bakery_cakes anmol
 ~ Pineapple Cake|~ पाइनएप्पल केक|~ પાઇનેપલ કેક||f22547=30g
 ~ Fruit Cake|~ फ्रूट केक|~ ફ્રૂટ કેક||f16557=35g

@@ -115,8 +115,6 @@ Go Pizza Cheese|गो पिज़्ज़ा चीज़|ગો પિઝા
 ~ Fresh Cream|~ फ्रेश क्रीम|~ ફ્રેશ ક્રીમ|malai|f14328=250ml
 ~ Dairy Whitener|~ डेयरी व्हाइटनर|~ ડેરી વ્હાઇટનર|milk powder;दूध पाउडर;દૂધ પાવડર|f21477=200g f9132=500g
 ~ Condensed Milk|~ कंडेंस्ड मिल्क|~ કન્ડેન્સ્ડ મિલ્ક|milkmaid|f24612=200g
-@baby_food amul
-Amulspray Infant Milk Food|अमूलस्प्रे इन्फैंट मिल्क फूड|અમૂલસ્પ્રે ઇન્ફન્ટ મિલ્ક ફૂડ|amul spray;milk powder;दूध पाउडर;દૂધ પાવડર|f13314=500g* f12767=200g f14565=21g
 @dairy_milk_drinks amul
 ~ Kool Kesar|~ कूल केसर|~ કૂલ કેસર|kesar milk;kesar doodh|f6773=180ml
 ~ Kool Elaichi|~ कूल इलायची|~ કૂલ ઇલાયચી|elaichi milk|f4718=180ml

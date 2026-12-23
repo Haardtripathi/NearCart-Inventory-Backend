@@ -689,6 +689,8 @@ function isWorthRetrying(error: unknown) {
   return (
     error instanceof ShopChangedError ||
     isUniqueConstraintError(error) ||
+    // P1008 "Operation has timed out" is what Prisma makes of SQLITE_BUSY: another server is writing.
+    (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P1008") ||
     (error instanceof Error && /SQLITE_BUSY|database (table )?is locked/i.test(error.message))
   );
 }
@@ -707,7 +709,7 @@ export async function importMasterCatalogCart(organizationId: string, actorUserI
           throw error;
         }
 
-        await new Promise((resolve) => setTimeout(resolve, Math.random() * 100 * attempt));
+        await new Promise((resolve) => setTimeout(resolve, (1 + Math.random()) * 100 * attempt));
         continue;
       }
 

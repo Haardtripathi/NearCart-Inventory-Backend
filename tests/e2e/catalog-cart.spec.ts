@@ -1,3 +1,4 @@
+import { createClient } from "@libsql/client";
 import bcrypt from "bcrypt";
 import request from "supertest";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -365,6 +366,22 @@ describe("adding a catalog cart to a shop", () => {
     expect(await prisma.brand.count({ where: { organizationId: shop.organizationId } })).toBe(1);
     const balances = await prisma.inventoryBalance.findMany({ where: { organizationId: shop.organizationId } });
     expect(balances.map((balance) => Number(balance.onHand))).toEqual([3, 3, 3, 3, 3]);
+  });
+
+  it("waits when another server is writing to the database", async () => {
+    const shop = await createShop();
+    const item = await createItem({ name: `Waiting ${tag}` });
+    const otherServer = createClient({ url: env.DATABASE_URL });
+    const writing = await otherServer.transaction("write");
+    const release = setTimeout(() => void writing.commit(), 300);
+
+    const response = await addToShop(shop, [{ masterItemId: item.id, sellingPrice: 10, openingStock: 1 }]);
+    clearTimeout(release);
+    otherServer.close();
+
+    expect(response.status).toBe(201);
+    expect(response.body.data).toMatchObject({ added: 1, failed: 0 });
+    expect(await prisma.product.count({ where: { organizationId: shop.organizationId } })).toBe(1);
   });
 
   it("puts a new size into the product the shop already has", async () => {

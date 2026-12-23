@@ -17824,7 +17824,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Chicken_eggs_20101113.jpg/500px-Chicken_eggs_20101113.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Chicken_eggs_20101113.jpg",
+   "licence": "Public domain",
+   "attribution": "Batholith ( talk )",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicken_eggs_20101113.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -18936,7 +18942,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Desi_makhan.jpg/500px-Desi_makhan.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Desi_makhan.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Rajeeb ( Marajozkee )",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Desi_makhan.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

@@ -11215,13 +11215,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/A_box_full_of_burfis%2C_Mithai_Indian_Sweets_London_November_2009.jpg/500px-A_box_full_of_burfis%2C_Mithai_Indian_Sweets_London_November_2009.jpg",
-   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/A_box_full_of_burfis%2C_Mithai_Indian_Sweets_London_November_2009.jpg",
-   "licence": "CC BY-SA 2.0",
-   "attribution": "secretlondon123",
-   "sourcePage": "https://commons.wikimedia.org/wiki/File:A_box_full_of_burfis,_Mithai_Indian_Sweets_London_November_2009.jpg"
-  },
+  "photo": null,
   "source": {
    "name": "NearCart",
    "url": null,

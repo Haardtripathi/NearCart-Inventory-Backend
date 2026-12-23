@@ -1,6 +1,8 @@
 [
  {
   "code": "grocery_dairy",
+  "slug": "dairy",
+  "takesOver": "dairy",
   "parentCode": null,
   "sortOrder": 10,
   "iconKey": "milk",
@@ -14,6 +16,8 @@
  },
  {
   "code": "grocery_dairy_milk",
+  "slug": "milk",
+  "takesOver": null,
   "parentCode": "grocery_dairy",
   "sortOrder": 10,
   "iconKey": "milk",
@@ -27,6 +31,8 @@
  },
  {
   "code": "grocery_dairy_curd",
+  "slug": "curd",
+  "takesOver": null,
   "parentCode": "grocery_dairy",
   "sortOrder": 20,
   "iconKey": "curd",
@@ -40,6 +46,8 @@
  },
  {
   "code": "grocery_dairy_butter_cheese",
+  "slug": "butter-cheese",
+  "takesOver": null,
   "parentCode": "grocery_dairy",
   "sortOrder": 30,
   "iconKey": "cheese",
@@ -53,6 +61,8 @@
  },
  {
   "code": "grocery_fresh",
+  "slug": "fruits-vegetables",
+  "takesOver": null,
   "parentCode": null,
   "sortOrder": 20,
   "iconKey": "vegetables",
@@ -66,6 +76,8 @@
  },
  {
   "code": "grocery_fresh_vegetables",
+  "slug": "vegetables",
+  "takesOver": null,
   "parentCode": "grocery_fresh",
   "sortOrder": 10,
   "iconKey": "vegetables",
@@ -79,6 +91,8 @@
  },
  {
   "code": "grocery_fresh_fruits",
+  "slug": "fruits",
+  "takesOver": null,
   "parentCode": "grocery_fresh",
   "sortOrder": 30,
   "iconKey": "fruit",
@@ -92,6 +106,8 @@
  },
  {
   "code": "grocery_staples",
+  "slug": "staples",
+  "takesOver": "staples",
   "parentCode": null,
   "sortOrder": 30,
   "iconKey": "wheat",
@@ -105,6 +121,8 @@
  },
  {
   "code": "grocery_staples_atta",
+  "slug": "atta",
+  "takesOver": null,
   "parentCode": "grocery_staples",
   "sortOrder": 10,
   "iconKey": "flour",
@@ -118,6 +136,8 @@
  },
  {
   "code": "grocery_oil",
+  "slug": "cooking-oil",
+  "takesOver": null,
   "parentCode": null,
   "sortOrder": 40,
   "iconKey": "oil",
@@ -131,6 +151,8 @@
  },
  {
   "code": "grocery_oil_edible",
+  "slug": "edible-oil",
+  "takesOver": null,
   "parentCode": "grocery_oil",
   "sortOrder": 10,
   "iconKey": "oil",
@@ -144,6 +166,8 @@
  },
  {
   "code": "grocery_masala",
+  "slug": "salt-sugar-masala",
+  "takesOver": null,
   "parentCode": null,
   "sortOrder": 50,
   "iconKey": "spice",
@@ -157,6 +181,8 @@
  },
  {
   "code": "grocery_masala_salt",
+  "slug": "salt",
+  "takesOver": null,
   "parentCode": "grocery_masala",
   "sortOrder": 10,
   "iconKey": "salt",
@@ -170,6 +196,8 @@
  },
  {
   "code": "grocery_masala_blend",
+  "slug": "masala",
+  "takesOver": null,
   "parentCode": "grocery_masala",
   "sortOrder": 50,
   "iconKey": "spice",
@@ -183,6 +211,8 @@
  },
  {
   "code": "grocery_bakery",
+  "slug": "bakery",
+  "takesOver": null,
   "parentCode": null,
   "sortOrder": 80,
   "iconKey": "biscuit",
@@ -196,6 +226,8 @@
  },
  {
   "code": "grocery_bakery_biscuits",
+  "slug": "biscuits",
+  "takesOver": "biscuits",
   "parentCode": "grocery_bakery",
   "sortOrder": 10,
   "iconKey": "biscuit",
@@ -209,6 +241,8 @@
  },
  {
   "code": "grocery_drinks",
+  "slug": "beverages",
+  "takesOver": "beverages",
   "parentCode": null,
   "sortOrder": 100,
   "iconKey": "drink",
@@ -222,6 +256,8 @@
  },
  {
   "code": "grocery_drinks_tea",
+  "slug": "tea",
+  "takesOver": null,
   "parentCode": "grocery_drinks",
   "sortOrder": 10,
   "iconKey": "tea",
@@ -235,6 +271,8 @@
  },
  {
   "code": "grocery_drinks_soft",
+  "slug": "soft-drinks",
+  "takesOver": null,
   "parentCode": "grocery_drinks",
   "sortOrder": 30,
   "iconKey": "soda",
@@ -248,6 +286,8 @@
  },
  {
   "code": "grocery_drinks_water",
+  "slug": "water",
+  "takesOver": null,
   "parentCode": "grocery_drinks",
   "sortOrder": 50,
   "iconKey": "water",
@@ -261,6 +301,8 @@
  },
  {
   "code": "grocery_instant",
+  "slug": "instant-food",
+  "takesOver": null,
   "parentCode": null,
   "sortOrder": 110,
   "iconKey": "noodles",
@@ -274,6 +316,8 @@
  },
  {
   "code": "grocery_instant_noodles",
+  "slug": "noodles",
+  "takesOver": null,
   "parentCode": "grocery_instant",
   "sortOrder": 10,
   "iconKey": "noodles",
@@ -287,6 +331,8 @@
  },
  {
   "code": "grocery_sauces",
+  "slug": "sauces-spreads-pickles",
+  "takesOver": null,
   "parentCode": null,
   "sortOrder": 120,
   "iconKey": "sauce",
@@ -300,6 +346,8 @@
  },
  {
   "code": "grocery_sauces_ketchup",
+  "slug": "sauces",
+  "takesOver": null,
   "parentCode": "grocery_sauces",
   "sortOrder": 10,
   "iconKey": "ketchup",
@@ -313,6 +361,8 @@
  },
  {
   "code": "grocery_personal",
+  "slug": "personal-care",
+  "takesOver": null,
   "parentCode": null,
   "sortOrder": 140,
   "iconKey": "soap",
@@ -326,6 +376,8 @@
  },
  {
   "code": "grocery_personal_handwash",
+  "slug": "handwash",
+  "takesOver": null,
   "parentCode": "grocery_personal",
   "sortOrder": 20,
   "iconKey": "handwash",
@@ -339,6 +391,8 @@
  },
  {
   "code": "grocery_baby",
+  "slug": "baby-care",
+  "takesOver": null,
   "parentCode": null,
   "sortOrder": 170,
   "iconKey": "baby",
@@ -352,6 +406,8 @@
  },
  {
   "code": "grocery_baby_care",
+  "slug": "baby-bath-skin",
+  "takesOver": null,
   "parentCode": "grocery_baby",
   "sortOrder": 20,
   "iconKey": "baby",

@@ -118,6 +118,13 @@
   "attribution": "K. SAI SINDHU",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Butterscotch_pastery_cake.jpg"
  },
+ "bakery_loose_plum_cake": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Fruit_cake_%2812687031114%29.jpg/500px-Fruit_cake_%2812687031114%29.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Fruit_cake_%2812687031114%29.jpg",
+  "licence": "CC BY-SA 2.0",
+  "attribution": "James Petts from London, England",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Fruit_cake_(12687031114).jpg"
+ },
  "bakery_loose_toast": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/23012008-biscottes_CL_J_Weber01-2.jpg/500px-23012008-biscottes_CL_J_Weber01-2.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/23012008-biscottes_CL_J_Weber01-2.jpg",
@@ -132,12 +139,33 @@
   "attribution": "Ajaycarnet",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Bangalore_Egg_puff.jpg"
  },
+ "bakery_loose_white_bread": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Bread_slices.jpg/500px-Bread_slices.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Bread_slices.jpg",
+  "licence": "CC0",
+  "attribution": "Saral Shots",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Bread_slices.jpg"
+ },
  "grocery_loose_ajwain": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ajowan.jpg/500px-Ajowan.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Ajowan.jpg",
   "licence": "CC BY 2.0",
   "attribution": "Mon Œil",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Ajowan.jpg"
+ },
+ "grocery_loose_almonds": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/20220601_shelled_almonds.jpg/500px-20220601_shelled_almonds.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/20220601_shelled_almonds.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Abraham",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:20220601_shelled_almonds.jpg"
+ },
+ "grocery_loose_amla": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Amla.jpg/500px-Amla.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Amla.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Parvathisri",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Amla.jpg"
  },
  "grocery_loose_apple": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Apple_%284573302424%29.jpg/500px-Apple_%284573302424%29.jpg",
@@ -167,6 +195,13 @@
   "attribution": "Miquel Pujol Palol",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:LPCC-992-Pan%C3%ADs_negre_(gra).jpg"
  },
+ "grocery_loose_bajra_flour": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Farine_de_mil.jpg/500px-Farine_de_mil.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Farine_de_mil.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Kalsoum17",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Farine_de_mil.jpg"
+ },
  "grocery_loose_banana": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Banana-Single.jpg/500px-Banana-Single.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg",
@@ -181,13 +216,6 @@
   "attribution": "Thamizhpparithi Maari",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:%22Nenthran_Chips%22.jpg"
  },
- "grocery_loose_barfi": {
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/A_box_full_of_burfis%2C_Mithai_Indian_Sweets_London_November_2009.jpg/500px-A_box_full_of_burfis%2C_Mithai_Indian_Sweets_London_November_2009.jpg",
-  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/A_box_full_of_burfis%2C_Mithai_Indian_Sweets_London_November_2009.jpg",
-  "licence": "CC BY-SA 2.0",
-  "attribution": "secretlondon123",
-  "sourcePage": "https://commons.wikimedia.org/wiki/File:A_box_full_of_burfis,_Mithai_Indian_Sweets_London_November_2009.jpg"
- },
  "grocery_loose_barley": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Barley_%28Jo%29.JPG/500px-Barley_%28Jo%29.JPG",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Barley_%28Jo%29.JPG",
@@ -201,6 +229,13 @@
   "licence": "CC BY 3.0",
   "attribution": "Badagnani",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Basilseeds.jpg"
+ },
+ "grocery_loose_basmati_rice": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Basmati_Rice_India%2C_raw.jpg/500px-Basmati_Rice_India%2C_raw.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Basmati_Rice_India%2C_raw.jpg",
+  "licence": "CC BY 2.0",
+  "attribution": "cookbookman17",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Basmati_Rice_India,_raw.jpg"
  },
  "grocery_loose_beetroot": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/A_basket_of_Beetroot.jpg/500px-A_basket_of_Beetroot.jpg",
@@ -266,11 +301,11 @@
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Black_seedless_grapes_4300175324717_pack_02.jpg"
  },
  "grocery_loose_black_pepper": {
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Pestle_and_Mortar_with_peppercorns.jpg/500px-Pestle_and_Mortar_with_peppercorns.jpg",
-  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Pestle_and_Mortar_with_peppercorns.jpg",
-  "licence": "CC BY 3.0",
-  "attribution": "Gisela Francisco",
-  "sourcePage": "https://commons.wikimedia.org/wiki/File:Pestle_and_Mortar_with_peppercorns.jpg"
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Black_pepper_grains.jpg/500px-Black_pepper_grains.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Black_pepper_grains.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Mauro Cateb",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Black_pepper_grains.jpg"
  },
  "grocery_loose_black_raisins": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Brown_fruit_%28edible%29_03.jpg/500px-Brown_fruit_%28edible%29_03.jpg",
@@ -371,11 +406,11 @@
   "sourcePage": "https://commons.wikimedia.org/wiki/File:CCDC_ICB-USP_25.jpg"
  },
  "grocery_loose_capsicum": {
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Green-Yellow-Red-Pepper-2009.jpg/500px-Green-Yellow-Red-Pepper-2009.jpg",
-  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Green-Yellow-Red-Pepper-2009.jpg",
-  "licence": "CC BY-SA 3.0",
-  "attribution": "Kham Tran - www.khamtran.com",
-  "sourcePage": "https://commons.wikimedia.org/wiki/File:Green-Yellow-Red-Pepper-2009.jpg"
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/370Photos_taken_during_the_2020_coronavirus_pandemic_in_Baliuag_05.jpg/500px-370Photos_taken_during_the_2020_coronavirus_pandemic_in_Baliuag_05.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/370Photos_taken_during_the_2020_coronavirus_pandemic_in_Baliuag_05.jpg",
+  "licence": "CC0",
+  "attribution": "Judgefloro",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:370Photos_taken_during_the_2020_coronavirus_pandemic_in_Baliuag_05.jpg"
  },
  "grocery_loose_carrot": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/500px-Vegetable-Carrot-Bundle-wStalks.jpg",
@@ -636,6 +671,20 @@
   "attribution": "BNALEC83",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:HK_food_yellow_%E7%8E%89%E7%B1%B3%E7%B2%92_cooked_Maize_kernel_June_2019_SSG_01.jpg"
  },
+ "grocery_loose_dry_red_chilli": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Dried_chili_peppers.jpg/500px-Dried_chili_peppers.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Dried_chili_peppers.jpg",
+  "licence": "CC BY-SA 2.0",
+  "attribution": "Twentyfour Students from Bangkok, Thailand",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Dried_chili_peppers.jpg"
+ },
+ "grocery_loose_eggs": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Chicken_eggs_20101113.jpg/500px-Chicken_eggs_20101113.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Chicken_eggs_20101113.jpg",
+  "licence": "Public domain",
+  "attribution": "Batholith ( talk )",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicken_eggs_20101113.jpg"
+ },
  "grocery_loose_fafda": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Fafdaaa.jpg/500px-Fafdaaa.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Fafdaaa.jpg",
@@ -881,6 +930,13 @@
   "attribution": "rajucreddy",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Kiwi_Kaleidoscope_Nature%27s_Circular_Elegance_by_Raju_C_Reddy.jpg"
  },
+ "grocery_loose_kolam_rice": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/White_rice_on_a_brown_table.jpg/500px-White_rice_on_a_brown_table.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/White_rice_on_a_brown_table.jpg",
+  "licence": "CC0",
+  "attribution": "ImageParty",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:White_rice_on_a_brown_table.jpg"
+ },
  "grocery_loose_kumkum": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/A_depiction_of_Kumkum_in_a_bowl.JPG/500px-A_depiction_of_Kumkum_in_a_bowl.JPG",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/A_depiction_of_Kumkum_in_a_bowl.JPG",
@@ -923,6 +979,13 @@
   "attribution": "Jud McCranie",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Black-eyed_peas_close_up.jpg"
  },
+ "grocery_loose_long_beans": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/0497jfHighway_Churches_Dinalupihan_Hermosa_Bridges_Bataan_Landmarksfvf_14.JPG/500px-0497jfHighway_Churches_Dinalupihan_Hermosa_Bridges_Bataan_Landmarksfvf_14.JPG",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/0497jfHighway_Churches_Dinalupihan_Hermosa_Bridges_Bataan_Landmarksfvf_14.JPG",
+  "licence": "Public domain",
+  "attribution": "Judgefloro",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:0497jfHighway_Churches_Dinalupihan_Hermosa_Bridges_Bataan_Landmarksfvf_14.JPG"
+ },
  "grocery_loose_mace": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Mace_1.JPG/500px-Mace_1.JPG",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Mace_1.JPG",
@@ -937,12 +1000,26 @@
   "attribution": "MOs810",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:2015_Rumpuc_in_Rokietnica,_stoisko_solectwa_Krzyszkowo_(6).JPG"
  },
+ "grocery_loose_maize_flour": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Farine_de_ma%C3%AFs_dans_un_r%C3%A9cipient_03.jpg/500px-Farine_de_ma%C3%AFs_dans_un_r%C3%A9cipient_03.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Farine_de_ma%C3%AFs_dans_un_r%C3%A9cipient_03.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "SMKMAYER",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Farine_de_ma%C3%AFs_dans_un_r%C3%A9cipient_03.jpg"
+ },
  "grocery_loose_makhana": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Foxnut_Makhana_-_Nawada_District_-_Bihar_-_1.jpg/500px-Foxnut_Makhana_-_Nawada_District_-_Bihar_-_1.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Foxnut_Makhana_-_Nawada_District_-_Bihar_-_1.jpg",
   "licence": "CC BY-SA 4.0",
   "attribution": "FacetsOfNonStickPans",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Foxnut_Makhana_-_Nawada_District_-_Bihar_-_1.jpg"
+ },
+ "grocery_loose_mamra": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/A_closeup_of_puffed_rice.JPG/500px-A_closeup_of_puffed_rice.JPG",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/A_closeup_of_puffed_rice.JPG",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Thamizhpparithi Maari",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:A_closeup_of_puffed_rice.JPG"
  },
  "grocery_loose_mango_alphonso": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Mangoes_in_Bangalore_%282025%29_19.jpg/500px-Mangoes_in_Bangalore_%282025%29_19.jpg",
@@ -1006,6 +1083,13 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Dkgohil",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Mohanthal2.jpg"
+ },
+ "grocery_loose_moong_dal": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Moong_Dal.jpg/500px-Moong_Dal.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Moong_Dal.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Sudeshna Banerjee",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Moong_Dal.jpg"
  },
  "grocery_loose_moong_whole": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Green_Mung_Beans.jpg/500px-Green_Mung_Beans.jpg",
@@ -1147,6 +1231,13 @@
   "attribution": "Tim Reckmann from Hamm, Deutschland",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Ananas_(14237107280).jpg"
  },
+ "grocery_loose_pistachios": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/123_365_Pistachios_%2851156298304%29.jpg/500px-123_365_Pistachios_%2851156298304%29.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/123_365_Pistachios_%2851156298304%29.jpg",
+  "licence": "CC BY 2.0",
+  "attribution": "Judy Gallagher",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:123_365_Pistachios_(51156298304).jpg"
+ },
  "grocery_loose_plum": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Aran_gorria.jpg/500px-Aran_gorria.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Aran_gorria.jpg",
@@ -1160,6 +1251,13 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Mashkawat.ahsan",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Flattened_rice.jpg"
+ },
+ "grocery_loose_poha_chevdo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Poha_Chivda_-_Homemade_-_Maharashtra_-_The_healthy%2C_tasty_snack.jpg/500px-Poha_Chivda_-_Homemade_-_Maharashtra_-_The_healthy%2C_tasty_snack.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Poha_Chivda_-_Homemade_-_Maharashtra_-_The_healthy%2C_tasty_snack.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Sheetal Rabindran",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Poha_Chivda_-_Homemade_-_Maharashtra_-_The_healthy,_tasty_snack.jpg"
  },
  "grocery_loose_pointed_gourd": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pointed_gourd.jpg/500px-Pointed_gourd.jpg",
@@ -1196,6 +1294,13 @@
   "attribution": "Thamizhpparithi Maari",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:%22Aesthetic_Potato_Chips%22.jpg"
  },
+ "grocery_loose_puja_supari": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/%22Areca_nut_of_Salem%22.jpg/500px-%22Areca_nut_of_Salem%22.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/%22Areca_nut_of_Salem%22.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Thamizhpparithi Maari",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:%22Areca_nut_of_Salem%22.jpg"
+ },
  "grocery_loose_pumpkin": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/FrenchMarketPumpkinsB.jpg/500px-FrenchMarketPumpkinsB.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/FrenchMarketPumpkinsB.jpg",
@@ -1223,6 +1328,13 @@
   "licence": "CC BY-SA 3.0",
   "attribution": "Bhaskaranaidu",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Raagulu.JPG"
+ },
+ "grocery_loose_raisins": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/2023_Rodzynki_%281%29.jpg/500px-2023_Rodzynki_%281%29.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/2023_Rodzynki_%281%29.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Jacek Halicki",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:2023_Rodzynki_(1).jpg"
  },
  "grocery_loose_rajgira": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Amaranth_Grain.jpg/500px-Amaranth_Grain.jpg",
@@ -1273,6 +1385,13 @@
   "attribution": "Unknown author",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Pilipili-spice.jpg"
  },
+ "grocery_loose_rice_flour": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Rice_Flour_%28Pitha_Guri%29.jpg/500px-Rice_Flour_%28Pitha_Guri%29.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Rice_Flour_%28Pitha_Guri%29.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "দিব্য দত্ত",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Rice_Flour_(Pitha_Guri).jpg"
+ },
  "grocery_loose_ridge_gourd": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Beerakaayalu_1.JPG/500px-Beerakaayalu_1.JPG",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Beerakaayalu_1.JPG",
@@ -1286,6 +1405,13 @@
   "licence": "CC BY 2.0",
   "attribution": "Elizabeth from Lansing, MI, USA",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Chunk_of_Pink_Himalayan_Rock_Salt_from_Salt_Rox_(6979595515).jpg"
+ },
+ "grocery_loose_sabudana": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Guangxi_big_sago.jpg/500px-Guangxi_big_sago.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Guangxi_big_sago.jpg",
+  "licence": "CC0",
+  "attribution": "Fumikas Sagisavas",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Guangxi_big_sago.jpg"
  },
  "grocery_loose_sev": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Shew_mothi.jpg/500px-Shew_mothi.jpg",
@@ -1399,6 +1525,13 @@
   "attribution": "Thiamlanaa",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Tamarin_au_S%C3%A9n%C3%A9gal_02.jpg"
  },
+ "grocery_loose_taro_root": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Taro_Root%2C_Eddoe_or_Colocasia_Esculenta.jpg/500px-Taro_Root%2C_Eddoe_or_Colocasia_Esculenta.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Taro_Root%2C_Eddoe_or_Colocasia_Esculenta.jpg",
+  "licence": "CC0",
+  "attribution": "စာကလေး",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Taro_Root,_Eddoe_or_Colocasia_Esculenta.jpg"
+ },
  "grocery_loose_tender_coconut": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/2011-06-05_TTF_30.jpg/500px-2011-06-05_TTF_30.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/2011-06-05_TTF_30.jpg",
@@ -1426,6 +1559,13 @@
   "licence": "CC BY 2.0",
   "attribution": "spurekar",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Hakurei_turnips_(49856034022).jpg"
+ },
+ "grocery_loose_tuver_dal": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Tur_Dal.JPG/500px-Tur_Dal.JPG",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Tur_Dal.JPG",
+  "licence": "Public domain",
+  "attribution": "Miansari66",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Tur_Dal.JPG"
  },
  "grocery_loose_urad_whole": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Black_gram.jpg/500px-Black_gram.jpg",
@@ -1461,6 +1601,20 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Nga Ahorangi",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Atta_flour.jpg"
+ },
+ "grocery_loose_white_butter": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Desi_makhan.jpg/500px-Desi_makhan.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Desi_makhan.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Rajeeb ( Marajozkee )",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Desi_makhan.jpg"
+ },
+ "grocery_loose_white_sesame": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Nigerian_Sesame_seeds_the_superfood_rich_in_livegiving_nutrients.jpg/500px-Nigerian_Sesame_seeds_the_superfood_rich_in_livegiving_nutrients.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Nigerian_Sesame_seeds_the_superfood_rich_in_livegiving_nutrients.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Zend2020",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Nigerian_Sesame_seeds_the_superfood_rich_in_livegiving_nutrients.jpg"
  },
  "grocery_loose_yam": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/%E0%B4%9A%E0%B5%87%E0%B4%A8.JPG/500px-%E0%B4%9A%E0%B5%87%E0%B4%A8.JPG",

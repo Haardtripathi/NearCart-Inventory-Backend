@@ -1,186 +1,128 @@
-kissan_ketchup|grocery_sauces_ketchup|kissan|~ Fresh Tomato Ketchup|~ फ्रेश टमाटर केचप|~ ફ્રેશ ટામેટા કેચઅપ|tomato sauce;tameta sauce|f7690=90g f6542 f10155=850g f1027* f4345=1.2kg
-@sauces_ketchup kissan
-~ No Onion No Garlic Tomato Sauce|~ टमाटर सॉस बिना प्याज लहसुन|~ ટામેટા સોસ કાંદા લસણ વગર|jain sauce;ketchup|f9662=425g* f20733=850g
-~ Chilli Tomato Sauce|~ चिली टमाटर सॉस|~ ચિલી ટામેટા સોસ|ketchup|f6117=500g
-~ Sweet & Spicy Sauce|~ स्वीट एंड स्पाइसी सॉस|~ સ્વીટ એન્ડ સ્પાઇસી સોસ|ketchup|f14498=850g
-@sauces_pickle kissan
-~ Chatpati Hari Chutney|~ चटपटी हरी चटनी|~ ચટપટી લીલી ચટણી|green chutney;lili chutney|f30585=100g
-@sauces_jam kissan
-~ Mixed Fruit Jam|~ मिक्स फ्रूट जैम|~ મિક્સ ફ્રૂટ જામ|jem;jaam|f13000=11g f7653=90g f4473=200g f122=500g* f5437=700g f7547=1kg
-~ Pineapple Jam|~ पाइनएप्पल जैम|~ પાઈનેપલ જામ|jem|f15054=500g
-~ Orange Marmalade|~ ऑरेंज मार्मलेड|~ ઓરેન્જ માર્મલેડ|jam|f10989=500g
-~ Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી||f3724=350g
-~ Peanut Butter Crunchy|~ पीनट बटर क्रंची|~ પીનટ બટર ક્રંચી||f16467=350g
-~ Hazelnut Choco Peanut Spread|~ चोको पीनट स्प्रेड|~ ચોકો પીનટ સ્પ્રેડ|chocolate spread|f10852=350g
-@sauces_ketchup veeba
-~ Tomato Ketchup|~ टमाटर केचप|~ ટામેટા કેચઅપ|tomato sauce|f3192=900g* f18796=1kg
-~ Pizza & Pasta Sauce Marinara|~ पिज़्ज़ा पास्ता सॉस|~ પિઝા પાસ્તા સોસ|pizza sauce|f9117=310g
-~ Chef's Special Pasta & Pizza Sauce|~ शेफ्स स्पेशल पास्ता पिज़्ज़ा सॉस|~ શેફ્સ સ્પેશિયલ પાસ્તા પિઝા સોસ|pizza sauce|f10774=100g
-~ Barbeque Sauce|~ बार्बेक्यू सॉस|~ બાર્બેક્યુ સોસ|bbq|f8917=330g
-~ Sweet Onion Sauce|~ स्वीट अनियन सॉस|~ સ્વીટ ઓનિયન સોસ||f17134=350g
-@sauces_mayo veeba
-~ Eggless Mayonnaise|~ एगलेस मेयोनेज़|~ એગલેસ મેયોનીઝ|mayo;veg mayo|f8223=100g f2718=250g*
-~ Olive Oil Mayonnaise|~ ऑलिव ऑयल मेयोनेज़|~ ઓલિવ ઓઇલ મેયોનીઝ|mayo|f11259=300g
-~ Cheese & Jalapeno Dip|~ चीज़ जलपीनो डिप|~ ચીઝ જલપીનો ડિપ||f15757=300g
-~ Southwest Chipotle Dressing|~ चिपोटले ड्रेसिंग|~ ચિપોટલે ડ્રેસિંગ||f11122=300g
-~ Honey Mustard Dressing|~ हनी मस्टर्ड|~ હની મસ્ટર્ડ||f20472=300g
-~ White Pasta Dressing|~ व्हाइट पास्ता सॉस|~ વ્હાઇટ પાસ્તા સોસ|white sauce|f4852=285g
-@sauces_jam veeba
-~ Peanut Butter|~ पीनट बटर|~ પીનટ બટર||f4597=340g* f3562=925g
-@sauces_ketchup del_monte
-~ Tomato Ketchup|~ टमाटर केचप|~ ટામેટા કેચઅપ|tomato sauce|f14980=900g* f241=1kg
-~ Pizza & Pasta Sauce|~ पिज़्ज़ा पास्ता सॉस|~ પિઝા પાસ્તા સોસ|pizza sauce|f4733=100g f10995=400g*
-@sauces_mayo del_monte
-~ Eggless Mayonnaise|~ एगलेस मेयोनेज़|~ એગલેસ મેયોનીઝ|mayo;veg mayo|f30545=450g* f3617=900g
-@sauces_paste del_monte
-~ Sliced Black Olives|~ काले ऑलिव|~ કાળા ઓલિવ|olives|f17133=450g
-~ Sliced Green Olives|~ हरे ऑलिव|~ લીલા ઓલિવ|olives|f18718=450g
-~ Brewed Vinegar|~ सिरका|~ વિનેગર|sirka;sarko|f788=180g
-@oil_edible del_monte
-~ Extra Virgin Olive Oil|~ एक्स्ट्रा वर्जिन ऑलिव ऑयल|~ એક્સ્ટ્રા વર્જિન ઓલિવ ઓઇલ|jaitun|f4864=250ml
-~ Classic Olive Oil|~ क्लासिक ऑलिव ऑयल|~ ક્લાસિક ઓલિવ ઓઇલ|jaitun|f18050=100ml
-@instant_pasta del_monte
-~ Penne Rigate Pasta|~ पेने पास्ता|~ પેને પાસ્તા||f14986=1kg
-~ Spirali Pasta|~ स्पिराली पास्ता|~ સ્પિરાલી પાસ્તા||f29601=400g
-@sauces_mayo funfoods
-~ Veg Mayonnaise|~ वेज मेयोनेज़|~ વેજ મેયોનીઝ|mayo;eggless|f3677=100g f4596=250g* f10837=400g f14497=750g
-~ Burger Mayonnaise|~ बर्गर मेयोनेज़|~ બર્ગર મેયોનીઝ|mayo;eggless|f4727=250g
-~ Sandwich Spread|~ सैंडविच स्प्रेड|~ સેન્ડવિચ સ્પ્રેડ|mayo|f594=300g
-~ Sandwich Spread Cucumber & Carrot|~ सैंडविच स्प्रेड खीरा गाजर|~ સેન્ડવિચ સ્પ્રેડ કાકડી ગાજર|mayo|f8858=250g
-@sauces_ketchup funfoods
-~ Pasta & Pizza Sauce|~ पास्ता पिज़्ज़ा सॉस|~ પાસ્તા પિઝા સોસ|pizza sauce|f23554=100g f5985=325g* f2138=800g
-~ Pizza Topping|~ पिज़्ज़ा टॉपिंग|~ પિઝા ટોપિંગ|pizza sauce|f597=100g
-~ Salsa|~ साल्सा|~ સાલસા|nachos dip|f596=300g
-~ Tomato Ketchup|~ टमाटर केचप|~ ટામેટા કેચઅપ|tomato sauce|f18753=1kg
-@sauces_jam funfoods
-~ Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી||f17406=125g f3725=400g* f12388=750g f595=925g
-~ Peanut Butter Crunchy|~ पीनट बटर क्रंची|~ પીનટ બટર ક્રંચી||f8748=125g f3478=400g*
-~ Chocolate Spread Fudge|~ चॉकलेट स्प्रेड|~ ચોકલેટ સ્પ્રેડ||f1163=350g
-@sauces_ketchup tops
-~ Tomato Ketchup|~ टमाटर केचप|~ ટામેટા કેચઅપ|tomato sauce|f14283=850g f9120=950g*
-~ Mustard Sauce|~ मस्टर्ड सॉस|~ મસ્ટર્ડ સોસ|rai sauce|f10992=300g
-@sauces_pickle tops
-~ Gold Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|f9172=375g
-~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|f28999=900g
-@sauces_paste tops
-~ White Vinegar|~ सफेद सिरका|~ સફેદ વિનેગર|sirka;sarko|f10489=610ml
-@sauces_ketchup heinz
-~ Tomato Ketchup|~ टमाटर केचप|~ ટામેટા કેચઅપ|tomato sauce|f9886=450g f304=900g*
-@sauces_paste smith_jones
-~ Ginger Garlic Paste|~ अदरक लहसुन पेस्ट|~ આદુ લસણ પેસ્ટ|adu lasan;adrak lahsun|f27402=300g
-@masala_blend smith_jones
-~ Pasta Masala|~ पास्ता मसाला|~ પાસ્તા મસાલા||f10071=7g
-@sauces_paste nilons
-~ Ginger Garlic Paste|~ अदरक लहसुन पेस्ट|~ આદુ લસણ પેસ્ટ|adu lasan;adrak lahsun|f8844=25g
-@sauces_ketchup nilons
-~ Green Chilli Sauce|~ ग्रीन चिली सॉस|~ ગ્રીન ચિલી સોસ|chilly sauce|f11088=80g
-@sauces_pickle nilons
-~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|f28736=1kg
-~ Green Chilli Pickle|~ हरी मिर्च अचार|~ લીલા મરચાંનું અથાણું|achar;athanu;marcha|f24194=400g
-@staples_dal nilons
-~ Soya Chunks|~ सोया चंक्स|~ સોયા ચંક્સ|soya badi;soyabean vadi|f2484=100g
-@sauces_pickle priya
-~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|f12957=300g
-~ Cut Mango Pickle Without Garlic|~ कटा आम अचार|~ કટ કેરી અથાણું|achar;athanu|f33352=300g
-~ Ginger Pickle|~ अदरक अचार|~ આદુનું અથાણું|achar;athanu;adrak|f860=300g
-~ Amla Pickle|~ आंवला अचार|~ આમળાનું અથાણું|achar;athanu;amla|f8577=300g
-@sauces_honey apis
-~ Himalaya Honey|~ हिमालय शहद|~ હિમાલય મધ|madh|f9782=25g f9092=100g f10052=500g* f11716=1kg
-@dryfruit_nuts apis
-~ Royal Zahidi Dates|~ रॉयल ज़ाहिदी खजूर|~ રોયલ ઝાહિદી ખજૂર|khajur|f1574=250g f15341=500g*
-~ Classic Dates|~ क्लासिक खजूर|~ ક્લાસિક ખજૂર|khajur|f4012=500g
-~ Deseeded Dates|~ बीज रहित खजूर|~ બી વગરની ખજૂર|khajur|f17918=500g
-@sauces_jam apis
-~ Mixed Fruit Jam|~ मिक्स फ्रूट जैम|~ મિક્સ ફ્રૂટ જામ|jem|f1390=450g
-@breakfast_cereals apis
-~ Corn Flakes|~ कॉर्न फ्लेक्स|~ કોર્ન ફ્લેક્સ|cornflakes|f15508=1kg
-@sauces_jam pintola
-~ All Natural Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી||f2436=350g* f4943=1kg
-~ Peanut Butter Unsweetened Crunchy|~ पीनट बटर क्रंची|~ પીનટ બટર ક્રંચી||f4525=350g
-~ Classic Peanut Butter Crunchy|~ क्लासिक पीनट बटर क्रंची|~ ક્લાસિક પીનટ બટર ક્રંચી||f10823=510g
-~ Dark Chocolate Peanut Butter|~ डार्क चॉकलेट पीनट बटर|~ ડાર્ક ચોકલેટ પીનટ બટર||f21069=350g* f11603=1kg
-~ High Protein Peanut Butter|~ हाई प्रोटीन पीनट बटर|~ હાઈ પ્રોટીન પીનટ બટર||f20595=510g* f5328=1kg
-~ Organic Jaggery Peanut Butter|~ गुड़ पीनट बटर|~ ગોળ પીનટ બટર|gud;gol|f18956=510g* f11540=1kg
-~ Organic Peanut Butter|~ ऑर्गेनिक पीनट बटर|~ ઓર્ગેનિક પીનટ બટર||f1477=350g
-~ Almond Butter|~ बादाम बटर|~ બદામ બટર|badam|f24653=200g
-@breakfast_oats pintola
-~ High Protein Muesli|~ हाई प्रोटीन मूसली|~ હાઈ પ્રોટીન મુસલી||f22368=1kg
-~ High Protein Oats Dark Chocolate|~ हाई प्रोटीन ओट्स|~ હાઈ પ્રોટીન ઓટ્સ||f16503=400g* f18296=1kg
-~ Jumbo Rolled Oats|~ जंबो रोल्ड ओट्स|~ જમ્બો રોલ્ડ ઓટ્સ||f17793=1kg
-@sauces_jam myfitness
-~ Original Peanut Butter Smooth|~ ओरिजिनल पीनट बटर|~ ઓરિજિનલ પીનટ બટર||f24430=227g f11651=510g*
-~ Original Peanut Butter Crunchy|~ ओरिजिनल क्रंची पीनट बटर|~ ઓરિજિનલ ક્રંચી પીનટ બટર||f5507=1.25kg
-~ Chocolate Peanut Butter|~ चॉकलेट पीनट बटर|~ ચોકલેટ પીનટ બટર||f11657=227g f5909=510g*
-~ Unsweetened Peanut Butter Crunchy|~ बिना चीनी पीनट बटर|~ ખાંડ વગર પીનટ બટર||f25367=510g* f29345=1.25kg
-@sauces_mayo cremica
-~ Veg Mayo|~ वेज मेयो|~ વેજ મેયો|mayonnaise;eggless|f33127=275g
-@instant_baking cremica
-~ Chocolate Syrup|~ चॉकलेट सिरप|~ ચોકલેટ સિરપ||f8918=625g
-@sauces_jam alpino
-~ Natural Peanut Butter Crunch|~ नैचुरल पीनट बटर|~ નેચરલ પીનટ બટર||f6939=400g* f18598=1kg
-@breakfast_oats alpino
-~ Super Muesli Fruits Nuts & Seeds|~ सुपर मूसली|~ સુપર મુસલી||f32617=400g
-~ Unsweetened Super Oats|~ सुपर ओट्स|~ સુપર ઓટ્સ||f16398=1kg
-@sauces_jam disano
-~ Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી||f6709=350g* f13967=924g
-~ Peanut Butter Crunchy|~ पीनट बटर क्रंची|~ પીનટ બટર ક્રંચી||f13843=924g
-@sauces_honey disano
-~ Honey|~ शहद|~ મધ|madh;shahad|f12174=250g f7631=500g*
-@sauces_paste disano
-~ Apple Cider Vinegar|~ एप्पल साइडर विनेगर|~ એપલ સાઇડર વિનેગર|sirka|f6710=500ml
-@sauces_pickle ram_bandhu
-~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|f16420=200g f16367=350g f16419=500g* f2754=1kg
-~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|f21703=350g f30129=500g*
-~ Lime Pickle|~ नींबू अचार|~ લીંબુનું અથાણું|achar;athanu;limbu|f16421=200g f16418=500g*
-@sauces_pickle pravin
-~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|f9374=500g* f14651=1kg
-~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|f9372=200g f17987=500g*
-@sauces_pickle goldiee
-~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|f16598=1kg
-@sauces_pickle eastern
-~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|f11752=400g
-~ Lime Pickle|~ नींबू अचार|~ લીંબુનું અથાણું|achar;athanu;limbu|f13813=400g
-@sauces_paste eastern
-~ Ginger Garlic Paste|~ अदरक लहसुन पेस्ट|~ આદુ લસણ પેસ્ટ|adu lasan;adrak lahsun|f8889=400g
-@sauces_pickle aachi
-~ Mixed Vegetable Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|f12765=1kg
-~ Lemon Pickle|~ नींबू अचार|~ લીંબુનું અથાણું|achar;athanu;limbu|f8579=1kg
-~ Mango Ginger Pickle|~ आम अदरक अचार|~ કેરી આદુ અથાણું|achar;athanu|f15294=300g
-@sauces_pickle ashoka
-~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|f1335=500g
-~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|f322=300g f305=500g*
-~ Garlic Pickle|~ लहसुन अचार|~ લસણનું અથાણું|achar;athanu;lasan|f4976=300g
-~ Gor Keri Pickle|~ गोर केरी अचार|~ ગોળ કેરીનું અથાણું|gol keri;athanu;meethu athanu|f4659=575g
-~ Fresh Turmeric Pickle|~ हल्दी अचार|~ લીલી હળદરનું અથાણું|haldar;athanu|f306=500g
-~ Date & Tamarind Chutney|~ खजूर इमली चटनी|~ ખજૂર આંબલીની ચટણી|khajur amli;meethi chutney|f5967=230g
-~ Coriander Chutney|~ हरा धनिया चटनी|~ લીલા ધાણાની ચટણી|green chutney;kothmir|f7605=265g
-@sauces_pickle keya
-~ Schezwan Chilli Garlic Chutney|~ शेज़वान चटनी|~ સેઝવાન ચટણી|sezwan;schezuan|f7030=250g
-@sauces_mayo hellmanns
-~ Real Mayonnaise|~ रियल मेयोनेज़|~ રિયલ મેયોનીઝ|mayo|f6567=275g
-~ Veg Mayonnaise|~ वेज मेयोनेज़|~ વેજ મેયોનીઝ|mayo;eggless|f8978=85g f12733=250g* f10466=800g
-@sauces_jam nutralite
-~ Creamy Peanut Butter|~ पीनट बटर|~ પીનટ બટર||f32180=340g
-@sauces_paste cocon_d
-~ Coconut Milk|~ नारियल दूध|~ નાળિયેરનું દૂધ|nariyal milk|f13030=400ml
-@sauces_paste dabur
-~ Hommade Coconut Milk|~ होममेड नारियल दूध|~ હોમમેડ નાળિયેરનું દૂધ|nariyal milk|f776=200ml
-~ Hommade Tomato Puree|~ होममेड टमाटर प्यूरी|~ હોમમેડ ટામેટા પ્યુરી|tomato paste|f2096=200g
-~ Himalayan Apple Cider Vinegar|~ एप्पल साइडर विनेगर|~ એપલ સાઇડર વિનેગર|sirka|f22408=500ml
-@sauces_pickle dabur
-~ Hommade Garlic Chutney|~ होममेड लहसुन चटनी|~ હોમમેડ લસણની ચટણી|lasan chutney|f6790=200g
-~ Hommade Imli Sauce|~ होममेड इमली सॉस|~ હોમમેડ આંબલી સોસ|imli chutney;amli|f6064=100g
-@sauces_honey dabur
-~ Honey|~ शहद|~ મધ|madh;shahad|f2439=50g f225=250g f3161=500g* f11477=1kg
-~ Honey Squeezy|~ शहद स्क्वीज़ी|~ મધ સ્ક્વીઝી|madh;shahad|f17018=225g f10076=400g*
-@drinks_sharbat dabur
-~ Glucose-D|~ ग्लूकोज़-डी|~ ગ્લુકોઝ-ડી|glucon d;glukoj|f6717=125g f5773=1kg*
-~ GlucoPlus-C|~ ग्लूकोप्लस-सी|~ ગ્લુકોપ્લસ-સી|glucon d;glukoj|f11838=200g f6531=400g*
-@oil_edible dabur
-~ Cold Pressed Groundnut Oil|~ मूंगफली तेल|~ સીંગતેલ|singtel;sing tel|f31002=1l
-@dairy_ghee dabur
-~ Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|ghee;desi ghee|f16069=1l
-@sauces_honey zandu
-~ Pure Honey|~ शुद्ध शहद|~ શુદ્ધ મધ|madh;shahad|f9598=250g f9656=500g* f26705=1kg
-@dairy_ghee baidyanath
-~ Premium Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|ghee|f18208=100ml f18204=200ml f25118=500ml*
+kissan_ketchup|grocery_sauces_ketchup|kissan|~ Fresh Tomato Ketchup|~ फ्रेश टमाटर केचप|~ ફ્રેશ ટામેટા કેચઅપ|tomato sauce;tameta sauce|8901030897542=90g 8901030532719 8901030902932=850g 8901030653407* 8901030865237=1.2kg
+kissan_no_onion_no_garlic_tomato_sauce|grocery_sauces_ketchup|kissan|~ No Onion No Garlic Tomato Sauce|~ टमाटर सॉस बिना प्याज लहसुन|~ ટામેટા સોસ કાંદા લસણ વગર|jain sauce;ketchup|8901030922565=425g* 8901030953200=850g
+kissan_chilli_tomato_sauce|grocery_sauces_ketchup|kissan|~ Chilli Tomato Sauce|~ चिली टमाटर सॉस|~ ચિલી ટામેટા સોસ|ketchup|8901030660283=500g
+kissan_sweet_spicy_sauce|grocery_sauces_ketchup|kissan|~ Sweet & Spicy Sauce|~ स्वीट एंड स्पाइसी सॉस|~ સ્વીટ એન્ડ સ્પાઇસી સોસ|ketchup|8901030953217=850g
+kissan_chatpati_hari_chutney|grocery_sauces_pickle|kissan|~ Chatpati Hari Chutney|~ चटपटी हरी चटनी|~ ચટપટી લીલી ચટણી|green chutney;lili chutney|8909106069084=100g
+kissan_mixed_fruit_jam|grocery_sauces_jam|kissan|~ Mixed Fruit Jam|~ मिक्स फ्रूट जैम|~ મિક્સ ફ્રૂટ જામ|jem;jaam|8901030922770=11g 8901030922787=90g 8901030831690=200g 8901030535048=500g* 8901030831720=700g 8901030851070=1kg
+kissan_pineapple_jam|grocery_sauces_jam|kissan|~ Pineapple Jam|~ पाइनएप्पल जैम|~ પાઈનેપલ જામ|jem|8901030117213=500g
+kissan_orange_marmalade|grocery_sauces_jam|kissan|~ Orange Marmalade|~ ऑरेंज मार्मलेड|~ ઓરેન્જ માર્મલેડ|jam|8901030926457=500g
+kissan_peanut_butter_creamy|grocery_sauces_jam|kissan|~ Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી||8901030857973=350g
+kissan_peanut_butter_crunchy|grocery_sauces_jam|kissan|~ Peanut Butter Crunchy|~ पीनट बटर क्रंची|~ પીનટ બટર ક્રંચી||8901030959776=350g
+kissan_hazelnut_choco_peanut_spread|grocery_sauces_jam|kissan|~ Hazelnut Choco Peanut Spread|~ चोको पीनट स्प्रेड|~ ચોકો પીનટ સ્પ્રેડ|chocolate spread|8901030926549=350g
+veeba_tomato_ketchup|grocery_sauces_ketchup|veeba|~ Tomato Ketchup|~ टमाटर केचप|~ ટામેટા કેચઅપ|tomato sauce|8906069402989=900g* 8906069402910=1kg
+veeba_pizza_pasta_sauce_marinara|grocery_sauces_ketchup|veeba|~ Pizza & Pasta Sauce Marinara|~ पिज़्ज़ा पास्ता सॉस|~ પિઝા પાસ્તા સોસ|pizza sauce|8906069400091=310g
+veeba_chefs_special_pasta_pizza_sauce|grocery_sauces_ketchup|veeba|~ Chef's Special Pasta & Pizza Sauce|~ शेफ्स स्पेशल पास्ता पिज़्ज़ा सॉस|~ શેફ્સ સ્પેશિયલ પાસ્તા પિઝા સોસ|pizza sauce|8906069401869=100g
+veeba_barbeque_sauce|grocery_sauces_ketchup|veeba|~ Barbeque Sauce|~ बार्बेक्यू सॉस|~ બાર્બેક્યુ સોસ|bbq|8906069400077=330g
+veeba_sweet_onion_sauce|grocery_sauces_ketchup|veeba|~ Sweet Onion Sauce|~ स्वीट अनियन सॉस|~ સ્વીટ ઓનિયન સોસ||8906069400084=350g
+veeba_eggless_mayonnaise|grocery_sauces_mayo|veeba|~ Eggless Mayonnaise|~ एगलेस मेयोनेज़|~ એગલેસ મેયોનીઝ|mayo;veg mayo|8906069401746=100g 8906069402644=250g*
+veeba_olive_oil_mayonnaise|grocery_sauces_mayo|veeba|~ Olive Oil Mayonnaise|~ ऑलिव ऑयल मेयोनेज़|~ ઓલિવ ઓઇલ મેયોનીઝ|mayo|8906069400008=300g
+veeba_cheese_jalapeno_dip|grocery_sauces_mayo|veeba|~ Cheese & Jalapeno Dip|~ चीज़ जलपीनो डिप|~ ચીઝ જલપીનો ડિપ||8906069400473=300g
+veeba_southwest_chipotle_dressing|grocery_sauces_mayo|veeba|~ Southwest Chipotle Dressing|~ चिपोटले ड्रेसिंग|~ ચિપોટલે ડ્રેસિંગ||8906069400060=300g
+veeba_honey_mustard_dressing|grocery_sauces_mayo|veeba|~ Honey Mustard Dressing|~ हनी मस्टर्ड|~ હની મસ્ટર્ડ||8906069400039=300g
+veeba_white_pasta_dressing|grocery_sauces_mayo|veeba|~ White Pasta Dressing|~ व्हाइट पास्ता सॉस|~ વ્હાઇટ પાસ્તા સોસ|white sauce|8906069400619=285g
+veeba_peanut_butter|grocery_sauces_jam|veeba|~ Peanut Butter|~ पीनट बटर|~ પીનટ બટર||8906069401111=340g* 8906069401210=925g
+del_monte_tomato_ketchup|grocery_sauces_ketchup|del_monte|~ Tomato Ketchup|~ टमाटर केचप|~ ટામેટા કેચઅપ|tomato sauce|8901246006394=900g* 8901246002075=1kg
+del_monte_pizza_pasta_sauce|grocery_sauces_ketchup|del_monte|~ Pizza & Pasta Sauce|~ पिज़्ज़ा पास्ता सॉस|~ પિઝા પાસ્તા સોસ|pizza sauce|8901246006189=100g 8901246004963=400g*
+del_monte_eggless_mayonnaise|grocery_sauces_mayo|del_monte|~ Eggless Mayonnaise|~ एगलेस मेयोनेज़|~ એગલેસ મેયોનીઝ|mayo;veg mayo|8901246004444=450g* 8901246003508=900g
+del_monte_sliced_black_olives|grocery_sauces_paste|del_monte|~ Sliced Black Olives|~ काले ऑलिव|~ કાળા ઓલિવ|olives|8901246003614=450g
+del_monte_sliced_green_olives|grocery_sauces_paste|del_monte|~ Sliced Green Olives|~ हरे ऑलिव|~ લીલા ઓલિવ|olives|8901246003621=450g
+del_monte_brewed_vinegar|grocery_sauces_paste|del_monte|~ Brewed Vinegar|~ सिरका|~ વિનેગર|sirka;sarko|8901246003058=180g
+del_monte_extra_virgin_olive_oil|grocery_oil_edible|del_monte|~ Extra Virgin Olive Oil|~ एक्स्ट्रा वर्जिन ऑलिव ऑयल|~ એક્સ્ટ્રા વર્જિન ઓલિવ ઓઇલ|jaitun|8901246003591=250ml
+del_monte_classic_olive_oil|grocery_oil_edible|del_monte|~ Classic Olive Oil|~ क्लासिक ऑलिव ऑयल|~ ક્લાસિક ઓલિવ ઓઇલ|jaitun|8901246003386=100ml
+del_monte_penne_rigate_pasta|grocery_instant_pasta|del_monte|~ Penne Rigate Pasta|~ पेने पास्ता|~ પેને પાસ્તા||8901246003140=1kg
+del_monte_spirali_pasta|grocery_instant_pasta|del_monte|~ Spirali Pasta|~ स्पिराली पास्ता|~ સ્પિરાલી પાસ્તા||8901246007377=400g
+funfoods_veg_mayonnaise|grocery_sauces_mayo|funfoods|~ Veg Mayonnaise|~ वेज मेयोनेज़|~ વેજ મેયોનીઝ|mayo;eggless|8906002004430=100g 8906002003242=250g* 8906002006113=400g 8906002007332=750g
+funfoods_burger_mayonnaise|grocery_sauces_mayo|funfoods|~ Burger Mayonnaise|~ बर्गर मेयोनेज़|~ બર્ગર મેયોનીઝ|mayo;eggless|8906002000876=250g
+funfoods_sandwich_spread|grocery_sauces_mayo|funfoods|~ Sandwich Spread|~ सैंडविच स्प्रेड|~ સેન્ડવિચ સ્પ્રેડ|mayo|8906002000104=300g
+funfoods_sandwich_spread_cucumber_carrot|grocery_sauces_mayo|funfoods|~ Sandwich Spread Cucumber & Carrot|~ सैंडविच स्प्रेड खीरा गाजर|~ સેન્ડવિચ સ્પ્રેડ કાકડી ગાજર|mayo|8906002006472=250g
+funfoods_pasta_pizza_sauce|grocery_sauces_ketchup|funfoods|~ Pasta & Pizza Sauce|~ पास्ता पिज़्ज़ा सॉस|~ પાસ્તા પિઝા સોસ|pizza sauce|8906002008551=100g 8906002001118=325g* 8906002004331=800g
+funfoods_pizza_topping|grocery_sauces_ketchup|funfoods|~ Pizza Topping|~ पिज़्ज़ा टॉपिंग|~ પિઝા ટોપિંગ|pizza sauce|8906002005284=100g
+funfoods_salsa|grocery_sauces_ketchup|funfoods|~ Salsa|~ साल्सा|~ સાલસા|nachos dip|8906002004553=300g
+funfoods_tomato_ketchup|grocery_sauces_ketchup|funfoods|~ Tomato Ketchup|~ टमाटर केचप|~ ટામેટા કેચઅપ|tomato sauce|8906002005222=1kg
+funfoods_peanut_butter_creamy|grocery_sauces_jam|funfoods|~ Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી||8906002006076=125g 8906002006236=400g* 8906002008537=750g 8906002001156=925g
+funfoods_peanut_butter_crunchy|grocery_sauces_jam|funfoods|~ Peanut Butter Crunchy|~ पीनट बटर क्रंची|~ પીનટ બટર ક્રંચી||8906002006083=125g 8906002006243=400g*
+funfoods_chocolate_spread_fudge|grocery_sauces_jam|funfoods|~ Chocolate Spread Fudge|~ चॉकलेट स्प्रेड|~ ચોકલેટ સ્પ્રેડ||8906002004133=350g
+tops_tomato_ketchup|grocery_sauces_ketchup|tops|~ Tomato Ketchup|~ टमाटर केचप|~ ટામેટા કેચઅપ|tomato sauce|8904288603613=850g 8904288601183=950g*
+tops_mustard_sauce|grocery_sauces_ketchup|tops|~ Mustard Sauce|~ मस्टर्ड सॉस|~ મસ્ટર્ડ સોસ|rai sauce|8904288601855=300g
+tops_gold_mango_pickle|grocery_sauces_pickle|tops|~ Gold Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|8904288612301=375g
+tops_mixed_pickle|grocery_sauces_pickle|tops|~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|8904288612028=900g
+tops_white_vinegar|grocery_sauces_paste|tops|~ White Vinegar|~ सफेद सिरका|~ સફેદ વિનેગર|sirka;sarko|8904288601275=610ml
+heinz_tomato_ketchup|grocery_sauces_ketchup|heinz|~ Tomato Ketchup|~ टमाटर केचप|~ ટામેટા કેચઅપ|tomato sauce|8908012605010=450g 8901542013157=900g*
+smith_jones_ginger_garlic_paste|grocery_sauces_paste|smith_jones|~ Ginger Garlic Paste|~ अदरक लहसुन पेस्ट|~ આદુ લસણ પેસ્ટ|adu lasan;adrak lahsun|8901595864348=300g
+smith_jones_pasta_masala|grocery_masala_blend|smith_jones|~ Pasta Masala|~ पास्ता मसाला|~ પાસ્તા મસાલા||8901595863051=7g
+nilons_ginger_garlic_paste|grocery_sauces_paste|nilons|~ Ginger Garlic Paste|~ अदरक लहसुन पेस्ट|~ આદુ લસણ પેસ્ટ|adu lasan;adrak lahsun|8901560273144=25g
+nilons_green_chilli_sauce|grocery_sauces_ketchup|nilons|~ Green Chilli Sauce|~ ग्रीन चिली सॉस|~ ગ્રીન ચિલી સોસ|chilly sauce|8901560053036=80g
+nilons_mixed_pickle|grocery_sauces_pickle|nilons|~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|8901560170641=1kg
+nilons_green_chilli_pickle|grocery_sauces_pickle|nilons|~ Green Chilli Pickle|~ हरी मिर्च अचार|~ લીલા મરચાંનું અથાણું|achar;athanu;marcha|8901560000436=400g
+nilons_soya_chunks|grocery_staples_dal|nilons|~ Soya Chunks|~ सोया चंक्स|~ સોયા ચંક્સ|soya badi;soyabean vadi|8901560600223=100g
+priya_mango_pickle|grocery_sauces_pickle|priya|~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|8904246910333=300g
+priya_cut_mango_pickle_without_garlic|grocery_sauces_pickle|priya|~ Cut Mango Pickle Without Garlic|~ कटा आम अचार|~ કટ કેરી અથાણું|achar;athanu|8904246910111=300g
+priya_ginger_pickle|grocery_sauces_pickle|priya|~ Ginger Pickle|~ अदरक अचार|~ આદુનું અથાણું|achar;athanu;adrak|8904246910173=300g
+priya_amla_pickle|grocery_sauces_pickle|priya|~ Amla Pickle|~ आंवला अचार|~ આમળાનું અથાણું|achar;athanu;amla|8904246910012=300g
+apis_himalaya_honey|grocery_sauces_honey|apis|~ Himalaya Honey|~ हिमालय शहद|~ હિમાલય મધ|madh|8906021922814=25g 8906135091079=100g 8906135090713=500g* 8906021922494=1kg
+apis_royal_zahidi_dates|grocery_dryfruit_nuts|apis|~ Royal Zahidi Dates|~ रॉयल ज़ाहिदी खजूर|~ રોયલ ઝાહિદી ખજૂર|khajur|8906021924894=250g 8906135092021=500g*
+apis_classic_dates|grocery_dryfruit_nuts|apis|~ Classic Dates|~ क्लासिक खजूर|~ ક્લાસિક ખજૂર|khajur|8908015394638=500g
+apis_deseeded_dates|grocery_dryfruit_nuts|apis|~ Deseeded Dates|~ बीज रहित खजूर|~ બી વગરની ખજૂર|khajur|8906021927062=500g
+apis_mixed_fruit_jam|grocery_sauces_jam|apis|~ Mixed Fruit Jam|~ मिक्स फ्रूट जैम|~ મિક્સ ફ્રૂટ જામ|jem|8906021924344=450g
+apis_corn_flakes|grocery_breakfast_cereals|apis|~ Corn Flakes|~ कॉर्न फ्लेक्स|~ કોર્ન ફ્લેક્સ|cornflakes|8906135091048=1kg
+pintola_all_natural_peanut_butter_creamy|grocery_sauces_jam|pintola|~ All Natural Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી||8908010900049=350g* 8908010900063=1kg
+pintola_peanut_butter_unsweetened_crunchy|grocery_sauces_jam|pintola|~ Peanut Butter Unsweetened Crunchy|~ पीनट बटर क्रंची|~ પીનટ બટર ક્રંચી||8908010900056=350g
+pintola_classic_peanut_butter_crunchy|grocery_sauces_jam|pintola|~ Classic Peanut Butter Crunchy|~ क्लासिक पीनट बटर क्रंची|~ ક્લાસિક પીનટ બટર ક્રંચી||8908010900964=510g
+pintola_dark_chocolate_peanut_butter|grocery_sauces_jam|pintola|~ Dark Chocolate Peanut Butter|~ डार्क चॉकलेट पीनट बटर|~ ડાર્ક ચોકલેટ પીનટ બટર||8908010900209=350g* 8908010900230=1kg
+pintola_high_protein_peanut_butter|grocery_sauces_jam|pintola|~ High Protein Peanut Butter|~ हाई प्रोटीन पीनट बटर|~ હાઈ પ્રોટીન પીનટ બટર||8908010900971=510g* 8908010900995=1kg
+pintola_organic_jaggery_peanut_butter|grocery_sauces_jam|pintola|~ Organic Jaggery Peanut Butter|~ गुड़ पीनट बटर|~ ગોળ પીનટ બટર|gud;gol|8908010900568=510g* 8908010900988=1kg
+pintola_organic_peanut_butter|grocery_sauces_jam|pintola|~ Organic Peanut Butter|~ ऑर्गेनिक पीनट बटर|~ ઓર્ગેનિક પીનટ બટર||8908010900087=350g
+pintola_almond_butter|grocery_sauces_jam|pintola|~ Almond Butter|~ बादाम बटर|~ બદામ બટર|badam|8908010900346=200g
+pintola_high_protein_muesli|grocery_breakfast_oats|pintola|~ High Protein Muesli|~ हाई प्रोटीन मूसली|~ હાઈ પ્રોટીન મુસલી||8906136651982=1kg
+pintola_high_protein_oats_dark_chocolate|grocery_breakfast_oats|pintola|~ High Protein Oats Dark Chocolate|~ हाई प्रोटीन ओट्स|~ હાઈ પ્રોટીન ઓટ્સ||8906136651951=400g* 8906136651968=1kg
+pintola_jumbo_rolled_oats|grocery_breakfast_oats|pintola|~ Jumbo Rolled Oats|~ जंबो रोल्ड ओट्स|~ જમ્બો રોલ્ડ ઓટ્સ||8906136651456=1kg
+myfitness_original_peanut_butter_smooth|grocery_sauces_jam|myfitness|~ Original Peanut Butter Smooth|~ ओरिजिनल पीनट बटर|~ ઓરિજિનલ પીનટ બટર||8904327600412=227g 8904327600382=510g*
+myfitness_original_peanut_butter_crunchy|grocery_sauces_jam|myfitness|~ Original Peanut Butter Crunchy|~ ओरिजिनल क्रंची पीनट बटर|~ ઓરિજિનલ ક્રંચી પીનટ બટર||8904327600450=1.25kg
+myfitness_chocolate_peanut_butter|grocery_sauces_jam|myfitness|~ Chocolate Peanut Butter|~ चॉकलेट पीनट बटर|~ ચોકલેટ પીનટ બટર||8904327600436=227g 8904327600931=510g*
+myfitness_unsweetened_peanut_butter_crunchy|grocery_sauces_jam|myfitness|~ Unsweetened Peanut Butter Crunchy|~ बिना चीनी पीनट बटर|~ ખાંડ વગર પીનટ બટર||8904327602348=510g* 8904327600917=1.25kg
+cremica_veg_mayo|grocery_sauces_mayo|cremica|~ Veg Mayo|~ वेज मेयो|~ વેજ મેયો|mayonnaise;eggless|8904234102481=275g
+cremica_chocolate_syrup|grocery_instant_baking|cremica|~ Chocolate Syrup|~ चॉकलेट सिरप|~ ચોકલેટ સિરપ||8904234100470=625g
+alpino_natural_peanut_butter_crunch|grocery_sauces_jam|alpino|~ Natural Peanut Butter Crunch|~ नैचुरल पीनट बटर|~ નેચરલ પીનટ બટર||8906127550140=400g* 8906127550010=1kg
+alpino_super_muesli_fruits_nuts_seeds|grocery_breakfast_oats|alpino|~ Super Muesli Fruits Nuts & Seeds|~ सुपर मूसली|~ સુપર મુસલી||8906127550393=400g
+alpino_unsweetened_super_oats|grocery_breakfast_oats|alpino|~ Unsweetened Super Oats|~ सुपर ओट्स|~ સુપર ઓટ્સ||8906127550294=1kg
+disano_peanut_butter_creamy|grocery_sauces_jam|disano|~ Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી||8906047529523=350g* 8904320015398=924g
+disano_peanut_butter_crunchy|grocery_sauces_jam|disano|~ Peanut Butter Crunchy|~ पीनट बटर क्रंची|~ પીનટ બટર ક્રંચી||8904320015404=924g
+disano_honey|grocery_sauces_honey|disano|~ Honey|~ शहद|~ મધ|madh;shahad|8904320007027=250g 8904320007034=500g*
+disano_apple_cider_vinegar|grocery_sauces_paste|disano|~ Apple Cider Vinegar|~ एप्पल साइडर विनेगर|~ એપલ સાઇડર વિનેગર|sirka|8906047529578=500ml
+ram_bandhu_mango_pickle|grocery_sauces_pickle|ram_bandhu|~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|8903553601439=200g 8903553601460=350g 8903553601491=500g* 8903553601613=1kg
+ram_bandhu_mixed_pickle|grocery_sauces_pickle|ram_bandhu|~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|8903553645464=350g 8903553645495=500g*
+ram_bandhu_lime_pickle|grocery_sauces_pickle|ram_bandhu|~ Lime Pickle|~ नींबू अचार|~ લીંબુનું અથાણું|achar;athanu;limbu|8903553649431=200g 8903553000409=500g*
+pravin_mango_pickle|grocery_sauces_pickle|pravin|~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|8903241110045=500g* 8903241110076=1kg
+pravin_mixed_pickle|grocery_sauces_pickle|pravin|~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|8903241110090=200g 8903241110984=500g*
+goldiee_mixed_pickle|grocery_sauces_pickle|goldiee|~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|8904053502493=1kg
+eastern_mango_pickle|grocery_sauces_pickle|eastern|~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|8901440031017=400g
+eastern_lime_pickle|grocery_sauces_pickle|eastern|~ Lime Pickle|~ नींबू अचार|~ લીંબુનું અથાણું|achar;athanu;limbu|8901440031055=400g
+eastern_ginger_garlic_paste|grocery_sauces_paste|eastern|~ Ginger Garlic Paste|~ अदरक लहसुन पेस्ट|~ આદુ લસણ પેસ્ટ|adu lasan;adrak lahsun|8901440200710=400g
+aachi_mixed_vegetable_pickle|grocery_sauces_pickle|aachi|~ Mixed Vegetable Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|8906021129992=1kg
+aachi_lemon_pickle|grocery_sauces_pickle|aachi|~ Lemon Pickle|~ नींबू अचार|~ લીંબુનું અથાણું|achar;athanu;limbu|8906021129961=1kg
+aachi_mango_ginger_pickle|grocery_sauces_pickle|aachi|~ Mango Ginger Pickle|~ आम अदरक अचार|~ કેરી આદુ અથાણું|achar;athanu|8906021128735=300g
+ashoka_mango_pickle|grocery_sauces_pickle|ashoka|~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|8901552000628=500g
+ashoka_mixed_pickle|grocery_sauces_pickle|ashoka|~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|8901552014403=300g 8901552000680=500g*
+ashoka_garlic_pickle|grocery_sauces_pickle|ashoka|~ Garlic Pickle|~ लहसुन अचार|~ લસણનું અથાણું|achar;athanu;lasan|8901552014434=300g
+ashoka_gor_keri_pickle|grocery_sauces_pickle|ashoka|~ Gor Keri Pickle|~ गोर केरी अचार|~ ગોળ કેરીનું અથાણું|gol keri;athanu;meethu athanu|8901552000772=575g
+ashoka_fresh_turmeric_pickle|grocery_sauces_pickle|ashoka|~ Fresh Turmeric Pickle|~ हल्दी अचार|~ લીલી હળદરનું અથાણું|haldar;athanu|8901552000727=500g
+ashoka_date_tamarind_chutney|grocery_sauces_pickle|ashoka|~ Date & Tamarind Chutney|~ खजूर इमली चटनी|~ ખજૂર આંબલીની ચટણી|khajur amli;meethi chutney|8901552023382=230g
+ashoka_coriander_chutney|grocery_sauces_pickle|ashoka|~ Coriander Chutney|~ हरा धनिया चटनी|~ લીલા ધાણાની ચટણી|green chutney;kothmir|8901552020183=265g
+keya_schezwan_chilli_garlic_chutney|grocery_sauces_pickle|keya|~ Schezwan Chilli Garlic Chutney|~ शेज़वान चटनी|~ સેઝવાન ચટણી|sezwan;schezuan|8906066207648=250g
+hellmanns_real_mayonnaise|grocery_sauces_mayo|hellmanns|~ Real Mayonnaise|~ रियल मेयोनेज़|~ રિયલ મેયોનીઝ|mayo|8901030833892=275g
+hellmanns_veg_mayonnaise|grocery_sauces_mayo|hellmanns|~ Veg Mayonnaise|~ वेज मेयोनेज़|~ વેજ મેયોનીઝ|mayo;eggless|8901030877131=85g 8901030898105=250g* 8901030872693=800g
+nutralite_creamy_peanut_butter|grocery_sauces_jam|nutralite|~ Creamy Peanut Butter|~ पीनट बटर|~ પીનટ બટર||8901548101148=340g
+cocon_d_coconut_milk|grocery_sauces_paste|cocon_d|~ Coconut Milk|~ नारियल दूध|~ નાળિયેરનું દૂધ|nariyal milk|8906002661169=400ml
+dabur_hommade_coconut_milk|grocery_sauces_paste|dabur|~ Hommade Coconut Milk|~ होममेड नारियल दूध|~ હોમમેડ નાળિયેરનું દૂધ|nariyal milk|8901207014147=200ml
+dabur_hommade_tomato_puree|grocery_sauces_paste|dabur|~ Hommade Tomato Puree|~ होममेड टमाटर प्यूरी|~ હોમમેડ ટામેટા પ્યુરી|tomato paste|8901207014642=200g
+dabur_himalayan_apple_cider_vinegar|grocery_sauces_paste|dabur|~ Himalayan Apple Cider Vinegar|~ एप्पल साइडर विनेगर|~ એપલ સાઇડર વિનેગર|sirka|8901207035838=500ml
+dabur_hommade_garlic_chutney|grocery_sauces_pickle|dabur|~ Hommade Garlic Chutney|~ होममेड लहसुन चटनी|~ હોમમેડ લસણની ચટણી|lasan chutney|8901207035517=200g
+dabur_hommade_imli_sauce|grocery_sauces_pickle|dabur|~ Hommade Imli Sauce|~ होममेड इमली सॉस|~ હોમમેડ આંબલી સોસ|imli chutney;amli|8901207033551=100g
+dabur_honey|grocery_sauces_honey|dabur|~ Honey|~ शहद|~ મધ|madh;shahad|8901207045370=50g 8901207035364=250g 8901207025372=500g* 8901207047473=1kg
+dabur_honey_squeezy|grocery_sauces_honey|dabur|~ Honey Squeezy|~ शहद स्क्वीज़ी|~ મધ સ્ક્વીઝી|madh;shahad|8901207047879=225g 8901888001504=400g*
+dabur_glucose_d|grocery_drinks_sharbat|dabur|~ Glucose-D|~ ग्लूकोज़-डी|~ ગ્લુકોઝ-ડી|glucon d;glukoj|8901207032424=125g 8901207028304=1kg*
+dabur_glucoplus_c|grocery_drinks_sharbat|dabur|~ GlucoPlus-C|~ ग्लूकोप्लस-सी|~ ગ્લુકોપ્લસ-સી|glucon d;glukoj|8901207050015=200g 8901207019999=400g*
+dabur_cold_pressed_groundnut_oil|grocery_oil_edible|dabur|~ Cold Pressed Groundnut Oil|~ मूंगफली तेल|~ સીંગતેલ|singtel;sing tel|8901207039577=1l
+dabur_cow_ghee|grocery_dairy_ghee|dabur|~ Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|ghee;desi ghee|8901207039348=1l
+zandu_pure_honey|grocery_sauces_honey|zandu|~ Pure Honey|~ शुद्ध शहद|~ શુદ્ધ મધ|madh;shahad|8901248749022=250g 8901248749039=500g* 8901248749275=1kg
+baidyanath_premium_cow_ghee|grocery_dairy_ghee|baidyanath|~ Premium Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|ghee|8904084511372=100ml 8904084511396=200ml 8904084503551=500ml*

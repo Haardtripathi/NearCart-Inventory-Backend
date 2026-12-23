@@ -1,215 +1,187 @@
-parle_g|grocery_bakery_biscuits|parle|Parle-G Original Gluco Biscuits|पारले-जी ओरिजिनल ग्लूको बिस्किट|પારલે-જી ઓરિજિનલ ગ્લુકો બિસ્કિટ|glucose;parleji|f350 f976 f7219=100g f21939=250g f1461* f8375=800g
-britannia_bourbon|grocery_bakery_biscuits|britannia|~ Bourbon Chocolate Cream Biscuits|~ बॉर्बन चॉकलेट क्रीम बिस्किट|~ બોર્બન ચોકલેટ ક્રીમ બિસ્કિટ|borbon|f811* f5109 f2323=60g f2124=150g f2719=390g
-@bakery_biscuits parle
-Parle-G Gold Biscuits|पारले-जी गोल्ड बिस्किट|પારલે-જી ગોલ્ડ બિસ્કિટ|glucose;parleji|f5513=75g f18449=200g f10502=500g f6962=1kg*
-Parle-G Royale Biscuits|पारले-जी रॉयल बिस्किट|પારલે-જી રોયલ બિસ્કિટ|glucose;parleji|f20719=48g f26261=360g
-Parle-G Oats & Berries Biscuits|पारले-जी ओट्स एंड बेरीज़ बिस्किट|પારલે-જી ઓટ્સ એન્ડ બેરીઝ બિસ્કિટ|parleji|f11103=93.75g
-~ Monaco Classic Salted Biscuits|~ मोनैको नमकीन बिस्किट|~ મોનેકો નમકીન બિસ્કિટ|monaco;namkeen biscuit;kharo biscuit|f17868=69.6g f8387=200g* f10341=250g f7169=400g f8674=700g
-~ Monaco Cheeslings|~ मोनैको चीज़लिंग्स|~ મોનેકો ચીઝલિંગ્સ|cheeseling|f352=150g f7145=300g
-~ KrackJack Sweet & Salty Biscuits|~ क्रैकजैक मीठे नमकीन बिस्किट|~ ક્રેકજેક મીઠા નમકીન બિસ્કિટ|krack jack|f21007=69.3g f8008=200g* f4440=250g f7901=400g f21949=700g f8098=800g
-~ KrackJack Butter Masala Biscuits|~ क्रैकजैक बटर मसाला बिस्किट|~ ક્રેકજેક બટર મસાલા બિસ્કિટ|krack jack|f17513=40g
-~ Marie Biscuits|~ मारी बिस्किट|~ મારી બિસ્કિટ|mari;chai biscuit|f5468=150g f6123=250g* f22036=800g
-~ Magix Choco Cream Biscuits|~ मैजिक्स चोको क्रीम बिस्किट|~ મેજિક્સ ચોકો ક્રીમ બિસ્કિટ|magic|f16076=183.6g
-~ Magix Orange Cream Biscuits|~ मैजिक्स ऑरेंज क्रीम बिस्किट|~ મેજિક્સ ઓરેન્જ ક્રીમ બિસ્કિટ|magic|f31035=34g
-~ Hide & Seek Black Bourbon|~ हाइड एंड सीक ब्लैक बॉर्बन|~ હાઇડ એન્ડ સીક બ્લેક બોર્બન|borbon|f1683=100g f9811=300g
-~ Hide & Seek Black Bourbon Vanilla|~ हाइड एंड सीक ब्लैक बॉर्बन वनीला|~ હાઇડ એન્ડ સીક બ્લેક બોર્બન વેનીલા|borbon|f4169=100g
-~ Fab Bourbon Biscuits|~ फैब बॉर्बन बिस्किट|~ ફેબ બોર્બન બિસ્કિટ|borbon|f795=150g f7079=500g
-~ Fab Jam-In Biscuits|~ फैब जैम-इन बिस्किट|~ ફેબ જામ-ઇન બિસ્કિટ|jam biscuit|f10329=150g
-~ Fab Strawberry Cream Biscuits|~ फैब स्ट्रॉबेरी क्रीम बिस्किट|~ ફેબ સ્ટ્રોબેરી ક્રીમ બિસ્કિટ||f4903=112g
-~ Fab Vanilla Cream Biscuits|~ फैब वनीला क्रीम बिस्किट|~ ફેબ વેનીલા ક્રીમ બિસ્કિટ||f2518=112g
-~ Kreams Bourbon Biscuits|~ क्रीम्स बॉर्बन बिस्किट|~ ક્રીમ્સ બોર્બન બિસ્કિટ|borbon|f5672=75g
-~ Kreams Gold Mango Biscuits|~ क्रीम्स गोल्ड मैंगो बिस्किट|~ ક્રીમ્સ ગોલ્ડ મેંગો બિસ્કિટ||f12993=66.7g
-~ Nutricrunch Lite Cracker Sugar Free|~ न्यूट्रीक्रंच लाइट क्रैकर शुगर फ्री|~ ન્યુટ્રીક્રન્ચ લાઇટ ક્રેકર સુગર ફ્રી|sugar free biscuit|f32924=100g
-~ Nutricrunch Digestive Biscuits|~ न्यूट्रीक्रंच डाइजेस्टिव बिस्किट|~ ન્યુટ્રીક્રન્ચ ડાયજેસ્ટિવ બિસ્કિટ||f22823=75g
-~ Milk Shakti Biscuits|~ मिल्क शक्ति बिस्किट|~ મિલ્ક શક્તિ બિસ્કિટ||f16143=75g
-~ Top Cracker Biscuits|~ टॉप क्रैकर बिस्किट|~ ટોપ ક્રેકર બિસ્કિટ||f13402=250g
-@bakery_cookies parle
-~ 20-20 Butter Cookies|~ 20-20 बटर कुकीज़|~ 20-20 બટર કૂકીઝ|twenty twenty|f23518=35g f6422=200g*
-~ 20-20 Cashew Cookies|~ 20-20 काजू कुकीज़|~ 20-20 કાજુ કૂકીઝ|twenty twenty;kaju biscuit|f12581=35g f7008=604g*
-~ 20-20 Nice Sugar Biscuits|~ 20-20 नाइस शुगर बिस्किट|~ 20-20 નાઇસ સુગર બિસ્કિટ|coconut;nariyal|f9978=68.75g f10620=100g f8174=150g*
-~ Happy Happy Choco Chip Cookies|~ हैप्पी हैप्पी चोको चिप कुकीज़|~ હેપ્પી હેપ્પી ચોકો ચિપ કૂકીઝ|chocolate biscuit|f5003=60g f6400=400g*
-~ Hide & Seek Choco Chip Cookies|~ हाइड एंड सीक चोको चिप कुकीज़|~ હાઇડ એન્ડ સીક ચોકો ચિપ કૂકીઝ|chocolate biscuit;hide and seek|f2129=33g f3705=82.5g f349=120g* f8115=200g f6125=400g
-~ Hide & Seek Caffe Mocha Cookies|~ हाइड एंड सीक कैफे मोका कुकीज़|~ હાઇડ એન્ડ સીક કેફે મોકા કૂકીઝ|coffee biscuit|f362=75g f12015=100g f8107=250g
-~ Hide & Seek Fab Choco Chip Cream Biscuits|~ हाइड एंड सीक फैब चोको चिप क्रीम बिस्किट|~ હાઇડ એન્ડ સીક ફેબ ચોકો ચિપ ક્રીમ બિસ્કિટ||f35743=100g f7920=120g
-~ Hide & Seek Fab Orange Cream Biscuits|~ हाइड एंड सीक फैब ऑरेंज क्रीम बिस्किट|~ હાઇડ એન્ડ સીક ફેબ ઓરેન્જ ક્રીમ બિસ્કિટ||f7919=120g
-~ Hide & Seek Choco Rolls|~ हाइड एंड सीक चोको रोल्स|~ હાઇડ એન્ડ સીક ચોકો રોલ્સ|wafer roll|f9552=125g f12802=250g
-~ Milano Choco Chip Cookies|~ मिलानो चोको चिप कुकीज़|~ મિલાનો ચોકો ચિપ કૂકીઝ|milano|f8292=75g f16280=150g
-~ Milano Choco Filled Cookies|~ मिलानो चोको फिल्ड कुकीज़|~ મિલાનો ચોકો ફિલ્ડ કૂકીઝ|milano|f8633=75g f13869=250g
-~ Milano Hazelnut Cookies|~ मिलानो हेज़लनट कुकीज़|~ મિલાનો હેઝલનટ કૂકીઝ|milano|f11385=60g
-~ Milano Vanilla Filled Cookies|~ मिलानो वनीला फिल्ड कुकीज़|~ મિલાનો વેનીલા ફિલ્ડ કૂકીઝ|milano|f15781=75g
-@bakery_biscuits britannia
-~ 50-50 Sweet & Salty Biscuits|~ 50-50 मीठे नमकीन बिस्किट|~ 50-50 મીઠા નમકીન બિસ્કિટ|fifty fifty|f10581=38g f184=62g* f8390=72g f6498=76g
-~ 50-50 Maska Chaska Biscuits|~ 50-50 मस्का चस्का बिस्किट|~ 50-50 મસ્કા ચસ્કા બિસ્કિટ|fifty fifty;maska chaska|f7984=40g f4430=45.5g* f8391=300g f7067=105g
-~ 50-50 Golmaal Biscuits|~ 50-50 गोलमाल बिस्किट|~ 50-50 ગોલમાલ બિસ્કિટ|fifty fifty|f8683=110g
-~ 50-50 Timepass Biscuits|~ 50-50 टाइमपास बिस्किट|~ 50-50 ટાઇમપાસ બિસ્કિટ|time pass|f8388=63g
-~ Potazos Masala Biscuits|~ पोटेज़ोस मसाला बिस्किट|~ પોટેઝોસ મસાલા બિસ્કિટ|aloo biscuit|f5079=71.5g f14055=300g
-~ Biscafe Coffee Biscuits|~ बिस्कैफे कॉफी बिस्किट|~ બિસ્કેફે કોફી બિસ્કિટ||f10249=29.5g f6716=100g*
-~ Jim Jam Cream Biscuits|~ जिम जैम क्रीम बिस्किट|~ જિમ જેમ ક્રીમ બિસ્કિટ|jimjam|f5339=25g f28462=62g f7205=92g* f6808=138g f27772=150g f8283=460g
-~ Jim Jam Pops|~ जिम जैम पॉप्स|~ જિમ જેમ પોપ્સ|jimjam|f9199=70g f8493=350g
-~ Little Hearts|~ लिटिल हार्ट्स|~ લિટલ હાર્ટ્સ|little heart|f28512=15g f3758=75g*
-~ Marie Gold Biscuits|~ मारी गोल्ड बिस्किट|~ મારી ગોલ્ડ બિસ્કિટ|mari;chai biscuit|f5089=73g f192=89g f7945=117g f3323=250g* f2033=300g f6444=400g f3178=600g f2306=1kg
-~ Vita Marie Gold Biscuits|~ वीटा मारी गोल्ड बिस्किट|~ વીટા મારી ગોલ્ડ બિસ્કિટ|mari|f20894=150g f8245=248g f11094=400g
-~ Milk Bikis|~ मिल्क बिकिस|~ મિલ્ક બિકિસ|milk bikis;doodh biscuit|f7343=33.5g f10556=67g f1756=100g* f8376=500g
-~ Milk Bikis Milk Sandwich Biscuits|~ मिल्क बिकिस मिल्क सैंडविच बिस्किट|~ મિલ્ક બિકિસ મિલ્ક સેન્ડવિચ બિસ્કિટ||f23233=112.8g
-~ Nice Time Coconut Biscuits|~ नाइस टाइम नारियल बिस्किट|~ નાઇસ ટાઇમ નાળિયેર બિસ્કિટ|nice;nariyal|f10316=59.4g f3852=80g f14201=143g* f8389=300g
-~ NutriChoice Digestive Biscuits|~ न्यूट्रीचॉइस डाइजेस्टिव बिस्किट|~ ન્યુટ્રીચોઇસ ડાયજેસ્ટિવ બિસ્કિટ|nutri choice|f4246=50g f188=100g* f8106=200g f906=250g f4813=1kg
-~ NutriChoice Hi-Fibre Digestive Zero|~ न्यूट्रीचॉइस डाइजेस्टिव ज़ीरो|~ ન્યુટ્રીચોઇસ ડાયજેસ્ટિવ ઝીરો|sugar free biscuit;nutri choice|f5595=100g
-~ NutriChoice Sugar Free Cracker|~ न्यूट्रीचॉइस शुगर फ्री क्रैकर|~ ન્યુટ્રીચોઇસ સુગર ફ્રી ક્રેકર|sugar free biscuit;nutri choice|f1752=300g
-~ NutriChoice Arrowroot Biscuits|~ न्यूट्रीचॉइस अरारोट बिस्किट|~ ન્યુટ્રીચોઇસ એરોરૂટ બિસ્કિટ|nutri choice|f5075=300g
-~ NutriChoice Herbs Biscuits|~ न्यूट्रीचॉइस हर्ब्स बिस्किट|~ ન્યુટ્રીચોઇસ હર્બ્સ બિસ્કિટ|nutri choice|f7308=100g
-~ NutriChoice 5 Grain Digestive|~ न्यूट्रीचॉइस 5 ग्रेन डाइजेस्टिव|~ ન્યુટ્રીચોઇસ 5 ગ્રેન ડાયજેસ્ટિવ|nutri choice|f2736=300g
-~ NutriChoice Oats Cookies|~ न्यूट्रीचॉइस ओट्स कुकीज़|~ ન્યુટ્રીચોઇસ ઓટ્સ કૂકીઝ|nutri choice|f10821=75g
-~ NutriChoice Seeds Biscuits|~ न्यूट्रीचॉइस सीड्स बिस्किट|~ ન્યુટ્રીચોઇસ સીડ્સ બિસ્કિટ|nutri choice|f10196=75g
-~ NutriChoice Thin Arrowroot|~ न्यूट्रीचॉइस थिन अरारोट|~ ન્યુટ્રીચોઇસ થિન એરોરૂટ||f10670=150g
-~ Digestive Original Biscuits|~ डाइजेस्टिव ओरिजिनल बिस्किट|~ ડાયજેસ્ટિવ ઓરિજિનલ બિસ્કિટ||f189=225g f4059=250g f190=400g
-~ Tiger Glucose Biscuits|~ टाइगर ग्लूकोज़ बिस्किट|~ ટાઇગર ગ્લુકોઝ બિસ્કિટ|glucose|f1946=50g
-~ Tiger Krunch Chocochips Biscuits|~ टाइगर क्रंच चोको चिप्स बिस्किट|~ ટાઇગર ક્રન્ચ ચોકો ચિપ્સ બિસ્કિટ||f7643=31.5g f21021=60g* f6280=400g
-~ Tiger Krunch Coconut Biscuits|~ टाइगर क्रंच कोकोनट बिस्किट|~ ટાઇગર ક્રન્ચ કોકોનટ બિસ્કિટ||f14226=75g
-~ Treat Orange Cream Biscuits|~ ट्रीट ऑरेंज क्रीम बिस्किट|~ ટ્રીટ ઓરેન્જ ક્રીમ બિસ્કિટ||f15076=51g
-~ Treat Vanilla Cream Biscuits|~ ट्रीट वनीला क्रीम बिस्किट|~ ટ્રીટ વેનીલા ક્રીમ બિસ્કિટ||f9672=60g
-~ Treat Chocolate Cream Biscuits|~ ट्रीट चॉकलेट क्रीम बिस्किट|~ ટ્રીટ ચોકલેટ ક્રીમ બિસ્કિટ||f17005=103g
-~ Pure Magic Chocolush|~ प्योर मैजिक चोकोलश|~ પ્યોર મેજિક ચોકોલશ|chocolush|f6734=75g f2082=300g
-~ Pure Magic Choco Frames|~ प्योर मैजिक चोको फ्रेम्स|~ પ્યોર મેજિક ચોકો ફ્રેમ્સ||f20239=50g
-~ Pure Magic Vanilla Creme|~ प्योर मैजिक वनीला क्रीम|~ પ્યોર મેજિક વેનીલા ક્રીમ||f21626=100g
-~ Treat Chocolate Cream Wafers|~ ट्रीट चॉकलेट क्रीम वेफर्स|~ ટ્રીટ ચોકલેટ ક્રીમ વેફર્સ|wafer biscuit|f5170=80g f4564=175g
-~ Treat Hazelnut Cream Wafers|~ ट्रीट हेज़लनट क्रीम वेफर्स|~ ટ્રીટ હેઝલનટ ક્રીમ વેફર્સ|wafer biscuit|f2974=175g
-~ Treat Strawberry Wafers|~ ट्रीट स्ट्रॉबेरी वेफर्स|~ ટ્રીટ સ્ટ્રોબેરી વેફર્સ|wafer biscuit|f20240=55g
-~ Treat Coconut Wafers|~ ट्रीट कोकोनट वेफर्स|~ ટ્રીટ કોકોનટ વેફર્સ|wafer biscuit|f16074=55g
-@bakery_cookies britannia
-~ Good Day Butter Cookies|~ गुड डे बटर कुकीज़|~ ગુડ ડે બટર કૂકીઝ|gudday;good day|f7025=30g f7572=60g f2133=75g f3641=231g f2556=600g*
-~ Good Day Cashew Cookies|~ गुड डे काजू कुकीज़|~ ગુડ ડે કાજુ કૂકીઝ|gudday;good day;kaju biscuit|f8597=52.5g f2125=120g* f180=200g f2414=231g f181=600g f18445=250g
-~ Good Day Choco Chip Cookies|~ गुड डे चोको चिप कुकीज़|~ ગુડ ડે ચોકો ચિપ કૂકીઝ|gudday;good day;chocolate biscuit|f18314=33.4g f178=100g f6321=111g f3235=120g*
-~ Good Day Chocolate Cookies|~ गुड डे चॉकलेट कुकीज़|~ ગુડ ડે ચોકલેટ કૂકીઝ|gudday;good day|f5345=400g
-~ Good Day Pista Badam Cookies|~ गुड डे पिस्ता बादाम कुकीज़|~ ગુડ ડે પિસ્તા બદામ કૂકીઝ|gudday;good day|f5081=200g f7978=600g
-~ Good Day Harmony Cookies|~ गुड डे हार्मनी कुकीज़|~ ગુડ ડે હાર્મની કૂકીઝ|gudday;good day|f4880=120g
-~ Good Day Butter Jeera Biscuits|~ गुड डे बटर जीरा बिस्किट|~ ગુડ ડે બટર જીરા બિસ્કિટ|gudday;good day|f21866=90g
-~ Chunkies Choco Chip Cookies|~ चंकीज़ चोको चिप कुकीज़|~ ચંકીઝ ચોકો ચિપ કૂકીઝ||f14915=60g
-~ NutriChoice Oats Chocolate Almond Cookies|~ न्यूट्रीचॉइस ओट्स चॉकलेट आलमंड कुकीज़|~ ન્યુટ્રીચોઇસ ઓટ્સ ચોકલેટ આલ્મન્ડ કૂકીઝ||f7988=75g* f2360=450g
-~ NutriChoice Oats Almond Milk Cookies|~ न्यूट्रीचॉइस ओट्स आलमंड मिल्क कुकीज़|~ ન્યુટ્રીચોઇસ ઓટ્સ આલ્મન્ડ મિલ્ક કૂકીઝ||f16000=100g f7828=450g
-@bakery_biscuits sunfeast
-~ Marie Light Biscuits|~ मारी लाइट बिस्किट|~ મારી લાઇટ બિસ્કિટ|mari;chai biscuit|f30444=71.7g f2751=200g* f13400=300g f8644=600g f10500=924g f7671=1kg
-~ Marie Light Vita Orange|~ मारी लाइट वीटा ऑरेंज|~ મારી લાઇટ વીટા ઓરેન્જ|mari|f13125=95.6g
-~ Dark Fantasy Choco Fills|~ डार्क फैंटेसी चोको फिल्स|~ ડાર્ક ફેન્ટસી ચોકો ફિલ્સ|darkfantasy|f370=20g f10595=69g f8186=75g* f10605=300g
-~ Dark Fantasy Choco Fills Luxuria|~ डार्क फैंटेसी लग्ज़ूरिया|~ ડાર્ક ફેન્ટસી લક્ઝુરિયા|darkfantasy|f24299=150g
-~ Dark Fantasy Bourbon|~ डार्क फैंटेसी बॉर्बन|~ ડાર્ક ફેન્ટસી બોર્બન|darkfantasy;borbon|f4510=50g f8291=120g*
-~ Dark Fantasy Vanilla Creme|~ डार्क फैंटेसी वनीला क्रीम|~ ડાર્ક ફેન્ટસી વેનીલા ક્રીમ|darkfantasy|f15684=83g
-~ Dark Fantasy Big Choco Meltz|~ डार्क फैंटेसी बिग चोको मेल्ट्ज़|~ ડાર્ક ફેન્ટસી બિગ ચોકો મેલ્ટ્ઝ|darkfantasy|f28622=150g
-~ Bounce Orange Cream Biscuits|~ बाउंस ऑरेंज क्रीम बिस्किट|~ બાઉન્સ ઓરેન્જ ક્રીમ બિસ્કિટ||f15671=62g
-~ Bounce Choco Twist|~ बाउंस चोको ट्विस्ट|~ બાઉન્સ ચોકો ટ્વિસ્ટ||f373=82g
-~ All Rounder Biscuits|~ ऑल राउंडर बिस्किट|~ ઓલ રાઉન્ડર બિસ્કિટ|aloo biscuit|f4427=75g
-~ Glucose Biscuits|~ ग्लूकोज़ बिस्किट|~ ગ્લુકોઝ બિસ્કિટ|glucose|f2778=100g f10276=1kg
-~ Nice Coconut Biscuits|~ नाइस नारियल बिस्किट|~ નાઇસ નાળિયેર બિસ્કિટ||f14202=64g f2999=75g
-~ Farmlite Digestive High Fibre|~ फार्मलाइट डाइजेस्टिव हाई फाइबर|~ ફાર્મલાઇટ ડાયજેસ્ટિવ હાઈ ફાઇબર||f29804=133g f10814=800g
-~ Farmlite 5 Grain Digestive|~ फार्मलाइट 5 ग्रेन डाइजेस्टिव|~ ફાર્મલાઇટ 5 ગ્રેન ડાયજેસ્ટિવ||f17260=800g
-~ Super Milk Biscuits|~ सुपर मिल्क बिस्किट|~ સુપર મિલ્ક બિસ્કિટ||f29651=37.7g
-@bakery_cookies sunfeast
-~ Mom's Magic Butter Cookies|~ मॉम्स मैजिक बटर कुकीज़|~ મોમ્સ મેજિક બટર કૂકીઝ|moms magic|f6401=150g
-~ Mom's Magic Cashew & Almond Cookies|~ मॉम्स मैजिक काजू बादाम कुकीज़|~ મોમ્સ મેજિક કાજુ બદામ કૂકીઝ|moms magic|f25462=54.4g f5072=197g* f8642=584g
-~ Farmlite Oats & Chocolate Cookies|~ फार्मलाइट ओट्स चॉकलेट कुकीज़|~ ફાર્મલાઇટ ઓટ્સ ચોકલેટ કૂકીઝ||f13736=150g
-~ Farmlite Oats & Raisins Cookies|~ फार्मलाइट ओट्स किशमिश कुकीज़|~ ફાર્મલાઇટ ઓટ્સ કિસમિસ કૂકીઝ||f8365=150g
-~ Super Millets Ragi Jowar Cookies|~ सुपर मिलेट्स रागी ज्वार कुकीज़|~ સુપર મિલેટ્સ રાગી જુવાર કૂકીઝ||f11124=75g
-@bakery_cookies unibic
-~ Cashew Badam Cookies|~ काजू बादाम कुकीज़|~ કાજુ બદામ કૂકીઝ||f17639=270g f4290=450g
-~ Cashew Cookies|~ काजू कुकीज़|~ કાજુ કૂકીઝ||f6510=75g
-~ Choco Chip Cookies|~ चोको चिप कुकीज़|~ ચોકો ચિપ કૂકીઝ||f24945=67.5g f7579=135g* f4294=600g
-~ Fruit & Nut Cookies|~ फ्रूट एंड नट कुकीज़|~ ફ્રૂટ એન્ડ નટ કૂકીઝ||f7499=75g f7208=150g* f4295=500g
-~ Choco Nut Cookies|~ चोको नट कुकीज़|~ ચોકો નટ કૂકીઝ||f621=75g
-~ Choco Ripple Cookies|~ चोको रिपल कुकीज़|~ ચોકો રિપલ કૂકીઝ||f27368=98.8g
-~ Choco Kiss Cookies|~ चोको किस कुकीज़|~ ચોકો કિસ કૂકીઝ||f10339=75g
-~ Milk Cookies|~ मिल्क कुकीज़|~ મિલ્ક કૂકીઝ||f7026=30g f4293=500g*
-~ Honey Oatmeal Cookies|~ हनी ओटमील कुकीज़|~ હની ઓટમીલ કૂકીઝ||f620=75g
-~ Multigrain Cookies|~ मल्टीग्रेन कुकीज़|~ મલ્ટિગ્રેન કૂકીઝ||f10217=75g
-~ Pista Badam Cookies|~ पिस्ता बादाम कुकीज़|~ પિસ્તા બદામ કૂકીઝ||f9663=135g
-~ Jeera Cookies|~ जीरा कुकीज़|~ જીરા કૂકીઝ||f34243=67.5g
-~ Butter Cookies Sugar Free|~ बटर कुकीज़ शुगर फ्री|~ બટર કૂકીઝ સુગર ફ્રી|sugar free biscuit|f3973=75g
-~ Danish Coconut Cookies|~ डेनिश कोकोनट कुकीज़|~ ડેનિશ કોકોનટ કૂકીઝ||f10608=300g
-~ Oats Digestive Cookies|~ ओट्स डाइजेस्टिव कुकीज़|~ ઓટ્સ ડાયજેસ્ટિવ કૂકીઝ||f13867=600g
-@bakery_biscuits priyagold
-~ Butter Bite Biscuits|~ बटर बाइट बिस्किट|~ બટર બાઇટ બિસ્કિટ||f12037=520g
-~ Marie Lite Biscuits|~ मारी लाइट बिस्किट|~ મારી લાઇટ બિસ્કિટ||f11933=40g
-@bakery_biscuits anmol
-~ Marie Biscuits|~ मारी बिस्किट|~ મારી બિસ્કિટ||f13868=234g
-~ Dream Lite Biscuits|~ ड्रीम लाइट बिस्किट|~ ડ્રીમ લાઇટ બિસ્કિટ||f427=200g
-~ Yummy Elaichi Cream Biscuits|~ यमी इलायची क्रीम बिस्किट|~ યમી ઇલાયચી ક્રીમ બિસ્કિટ||f429=100g
-~ Yummy Orange Cream Biscuits|~ यमी ऑरेंज क्रीम बिस्किट|~ યમી ઓરેન્જ ક્રીમ બિસ્કિટ||f428=100g
-@bakery_biscuits mcvities
-~ Digestive Biscuits|~ डाइजेस्टिव बिस्किट|~ ડાયજેસ્ટિવ બિસ્કિટ||f7834=400g* f14211=959.1g
-~ Digestive 0% Added Sugar Biscuits|~ डाइजेस्टिव 0% ऐडेड शुगर बिस्किट|~ ડાયજેસ્ટિવ 0% એડેડ સુગર બિસ્કિટ|sugar free digestive|f9036=75g f16520=150g*
-~ Bourbon Biscuits|~ बॉर्बन बिस्किट|~ બોર્બન બિસ્કિટ|borbon|f16041=100g
-~ Wholewheat Marie Biscuits|~ होलव्हीट मारी बिस्किट|~ હોલવ્હીટ મારી બિસ્કિટ||f3131=100g
-~ Tasties Butter Cookies|~ टेस्टीज़ बटर कुकीज़|~ ટેસ્ટીઝ બટર કૂકીઝ||f18322=52.6g f660=68g
-@bakery_biscuits dukes
-~ Waffy Chocolate Wafers|~ वैफी चॉकलेट वेफर्स|~ વેફી ચોકલેટ વેફર્સ|wafer biscuit|f1659=60g f10337=360g
-~ Waffy Orange Wafers|~ वैफी ऑरेंज वेफर्स|~ વેફી ઓરેન્જ વેફર્સ|wafer biscuit|f16699=100g
-~ Waffy Strawberry Wafers|~ वैफी स्ट्रॉबेरी वेफर्स|~ વેફી સ્ટ્રોબેરી વેફર્સ|wafer biscuit|f5743=250g
-~ Waffy Choco Wafer Rolls|~ वैफी चोको वेफर रोल्स|~ વેફી ચોકો વેફર રોલ્સ|wafer roll|f624=250g
-~ Nice Sugar Coconut Biscuits|~ नाइस शुगर नारियल बिस्किट|~ નાઇસ સુગર નાળિયેર બિસ્કિટ||f4858=150g
-~ Nibbles Jeera Biscuits|~ निबल्स जीरा बिस्किट|~ નિબલ્સ જીરા બિસ્કિટ||f30941=150g
-~ Nibbles Masala Biscuits|~ निबल्स मसाला बिस्किट|~ નિબલ્સ મસાલા બિસ્કિટ||f6754=150g
-@bakery_biscuits cremica
-~ Digestive High Bran Biscuits|~ डाइजेस्टिव हाई ब्रान बिस्किट|~ ડાયજેસ્ટિવ હાઈ બ્રાન બિસ્કિટ||f24773=400g f9096=1kg
-~ Oatmeal Digestive Biscuits|~ ओटमील डाइजेस्टिव बिस्किट|~ ઓટમીલ ડાયજેસ્ટિવ બિસ્કિટ||f3474=150g
-@bakery_rusk parle
-~ Rusk Real Elaichi|~ रस्क इलायची|~ રસ્ક ઇલાયચી|elaichi toast|f7563=182g f11398=200g* f2887=400g f2283=600g f14304=1kg
-~ Milk Rusk|~ मिल्क रस्क|~ મિલ્ક રસ્ક|toast|f13479=182g f3701=273g*
-@bakery_rusk britannia
-~ Toastea Premium Bake Rusk|~ टोस्टी प्रीमियम रस्क|~ ટોસ્ટી પ્રીમિયમ રસ્ક|toastea|f4426=200g f2769=273g* f9218=400g f8003=700g
-~ Toastea Milk Rusk|~ टोस्टी मिल्क रस्क|~ ટોસ્ટી મિલ્ક રસ્ક|toastea|f3518=207g f924=280g*
-~ Toastea Elaichi Rusk|~ टोस्टी इलायची रस्क|~ ટોસ્ટી ઇલાયચી રસ્ક|toastea|f16612=183g f17527=1kg
-~ Toastea Butter Rusk|~ टोस्टी बटर रस्क|~ ટોસ્ટી બટર રસ્ક|toastea|f16611=183g
-@bakery_rusk amul
-@bakery_bread britannia
-~ 100% Whole Wheat Bread|~ 100% होल व्हीट ब्रेड|~ 100% હોલ વ્હીટ બ્રેડ|atta bread|f5329=450g
-~ Atta Bread|~ आटा ब्रेड|~ આટા બ્રેડ|wheat bread|f26832=400g
-~ Brown Bread|~ ब्राउन ब्रेड|~ બ્રાઉન બ્રેડ||f24461=200g f2733=400g* f8546=450g
-~ Multigrain Bread|~ मल्टीग्रेन ब्रेड|~ મલ્ટિગ્રેન બ્રેડ||f1520=400g* f6701=450g
-~ Sandwich White Bread|~ सैंडविच व्हाइट ब्रेड|~ સેન્ડવિચ વ્હાઇટ બ્રેડ|safed bread|f8998=450g
-~ Premium White Bread|~ प्रीमियम व्हाइट ब्रेड|~ પ્રીમિયમ વ્હાઇટ બ્રેડ|safed bread;milk bread|f7249=400g
-~ Fruit Bread|~ फ्रूट ब्रेड|~ ફ્રૂટ બ્રેડ|tutti frutti bread|f31683=150g
-~ Pav|~ पाव|~ પાઉં|pao;pau;bun;पाव;પાઉં|f11481=200g
-~ Atta Kulcha|~ आटा कुलचा|~ આટા કુલચા|kulcha|f11337=250g
-@bakery_cakes britannia
-~ Gobbles Fruity Fun Cake|~ गोबल्स फ्रूटी फन केक|~ ગોબલ્સ ફ્રૂટી ફન કેક|fruit cake|f28229=35g f20614=45g f6712=50g f6366=110g*
-~ Gobbles Choco Chill Cake|~ गोबल्स चोको चिल केक|~ ગોબલ્સ ચોકો ચિલ કેક|chocolate cake|f9465=50g f6614=110g*
-~ Gobbles Marble Cake|~ गोबल्स मार्बल केक|~ ગોબલ્સ માર્બલ કેક||f15823=110g
-~ Gobbles Butter Blast Cake|~ गोबल्स बटर ब्लास्ट केक|~ ગોબલ્સ બટર બ્લાસ્ટ કેક||f22545=28g
-~ Gobbles Orange Cake|~ गोबल्स ऑरेंज केक|~ ગોબલ્સ ઓરેન્જ કેક||f20613=45g f6946=50g
-~ Gobbles Pineapple Cake|~ गोबल्स पाइनएप्पल केक|~ ગોબલ્સ પાઇનેપલ કેક||f20999=28g f6711=50g
-~ Nut & Raisin Cake|~ नट एंड रेज़िन केक|~ નટ એન્ડ રેઝિન કેક||f2464=60g
-~ Muffills Strawberry Cake|~ मफिल्स स्ट्रॉबेरी केक|~ મફિલ્સ સ્ટ્રોબેરી કેક|muffin|f20615=30g
-~ Fudge It Choco Brownie|~ फज इट चोको ब्राउनी|~ ફજ ઇટ ચોકો બ્રાઉની|brownie|f13911=120g
-~ Rollyo Swiss Roll|~ रोलयो स्विस रोल|~ રોલયો સ્વિસ રોલ||f20992=24g
-~ Treat Croissant Choco|~ ट्रीट क्रोइसां चोको|~ ટ્રીટ ક્રોસોં ચોકો|croissant|f9687=45g f14034=225g
-~ Treat Croissant Vanilla|~ ट्रीट क्रोइसां वनीला|~ ટ્રીટ ક્રોસોં વેનીલા|croissant|f7156=45g
-~ Treat Croissant Mixed Fruit|~ ट्रीट क्रोइसां मिक्स्ड फ्रूट|~ ટ્રીટ ક્રોસોં મિક્સ્ડ ફ્રૂટ|croissant|f5370=47g
-@bakery_cakes parle
-~ Happy Happy Cake Tutti Frutti|~ हैप्पी हैप्पी केक टूटी फ्रूटी|~ હેપ્પી હેપ્પી કેક ટૂટી ફ્રૂટી|fruit cake|f8675=30g f9464=100g
-~ Happy Happy Cake Vanilla|~ हैप्पी हैप्पी केक वनीला|~ હેપ્પી હેપ્પી કેક વેનીલા||f23567=35g
-@bakery_cakes sunfeast
-~ Caker Swiss Roll Choco|~ केकर स्विस रोल चोको|~ કેકર સ્વિસ રોલ ચોકો||f16430=115g
-~ Caker Trinity Choco Cake|~ केकर ट्रिनिटी चोको केक|~ કેકર ટ્રિનિટી ચોકો કેક||f11898=23g
-@bakery_cakes anmol
-~ Pineapple Cake|~ पाइनएप्पल केक|~ પાઇનેપલ કેક||f22547=30g
-~ Fruit Cake|~ फ्रूट केक|~ ફ્રૂટ કેક||f16557=35g
-@bakery_cakes unibic
-~ Royal Vanilla Cake|~ रॉयल वनीला केक|~ રોયલ વેનીલા કેક||f16329=140g
-~ Dates & Carrot Cake|~ खजूर गाजर केक|~ ખજૂર ગાજર કેક||f16331=140g
-@dairy_butter_cheese britannia
-~ Cheese Cubes|~ चीज़ क्यूब्स|~ ચીઝ ક્યુબ્સ|cheese|f7462=200g
-@dairy_paneer britannia
-~ Paneer|~ पनीर|~ પનીર||f30738=200g
-@dairy_ghee britannia
-~ Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|desi ghee|f2731=1l
-@dairy_cream_powder britannia
-~ Dairy Whitener|~ डेयरी व्हाइटनर|~ ડેરી વ્હાઇટનર|milk powder;दूध पाउडर;દૂધ પાવડર|f12839=1kg
-@dairy_milk_drinks britannia
-~ Winkin Cow Thick Shake Chocolate|~ विंकिन काउ थिक शेक चॉकलेट|~ વિન્કિન કાઉ થિક શેક ચોકલેટ||f8168=180ml
-~ Winkin Cow Thick Shake Strawberry|~ विंकिन काउ थिक शेक स्ट्रॉबेरी|~ વિન્કિન કાઉ થિક શેક સ્ટ્રોબેરી||f8215=180ml
-~ Winkin Cow Thick Shake Vanilla|~ विंकिन काउ थिक शेक वनीला|~ વિન્કિન કાઉ થિક શેક વેનીલા||f9008=180ml
-@dairy_curd britannia
-~ Winkin Cow Thick Lassi|~ विंकिन काउ थिक लस्सी|~ વિન્કિન કાઉ થિક લસ્સી|lassi|f7056=180ml
-@dairy_milk_drinks sunfeast
-~ Dark Fantasy Chocolate Shake|~ डार्क फैंटेसी चॉकलेट शेक|~ ડાર્ક ફેન્ટસી ચોકલેટ શેક||f6713=180ml f10273=300ml
-~ Kesar Badam Milkshake|~ केसर बादाम मिल्कशेक|~ કેસર બદામ મિલ્કશેક|badam milk|f25316=300ml
-~ Mango Smoothie|~ मैंगो स्मूदी|~ મેંગો સ્મૂધી||f4643=300ml
-~ Strawberry Smoothie|~ स्ट्रॉबेरी स्मूदी|~ સ્ટ્રોબેરી સ્મૂધી||f29230=300ml
+parle_g|grocery_bakery_biscuits|parle|Parle-G Original Gluco Biscuits|पारले-जी ओरिजिनल ग्लूको बिस्किट|પારલે-જી ઓરિજિનલ ગ્લુકો બિસ્કિટ|glucose;parleji|8901719100956 8901719112393 8901719128462=100g 8901719123870=250g 8901719902413* 8901719123894=800g
+britannia_bourbon|grocery_bakery_biscuits|britannia|~ Bourbon Chocolate Cream Biscuits|~ बॉर्बन चॉकलेट क्रीम बिस्किट|~ બોર્બન ચોકલેટ ક્રીમ બિસ્કિટ|borbon|8901063139206* 8901063139336 8901063139190=60g 8901063139213=150g 8901063136441=390g
+parle_g_gold_biscuits|grocery_bakery_biscuits|parle|Parle-G Gold Biscuits|पारले-जी गोल्ड बिस्किट|પારલે-જી ગોલ્ડ બિસ્કિટ|glucose;parleji|8901719124143=75g 8901719121906=200g 8901719123948=500g 8901719123900=1kg*
+parle_g_royale_biscuits|grocery_bakery_biscuits|parle|Parle-G Royale Biscuits|पारले-जी रॉयल बिस्किट|પારલે-જી રોયલ બિસ્કિટ|glucose;parleji|8901719135767=48g 8901719135491=360g
+parle_g_oats_berries_biscuits|grocery_bakery_biscuits|parle|Parle-G Oats & Berries Biscuits|पारले-जी ओट्स एंड बेरीज़ बिस्किट|પારલે-જી ઓટ્સ એન્ડ બેરીઝ બિસ્કિટ|parleji|8901719128004=93.75g
+parle_monaco_classic_salted_biscuits|grocery_bakery_biscuits|parle|~ Monaco Classic Salted Biscuits|~ मोनैको नमकीन बिस्किट|~ મોનેકો નમકીન બિસ્કિટ|monaco;namkeen biscuit;kharo biscuit|8901719121425=69.6g 8901719123795=200g* 8901719123788=250g 8901719123801=400g 8901719122781=700g
+parle_monaco_cheeslings|grocery_bakery_biscuits|parle|~ Monaco Cheeslings|~ मोनैको चीज़लिंग्स|~ મોનેકો ચીઝલિંગ્સ|cheeseling|8901719103520=150g 8901719414084=300g
+parle_krackjack_sweet_salty_biscuits|grocery_bakery_biscuits|parle|~ KrackJack Sweet & Salty Biscuits|~ क्रैकजैक मीठे नमकीन बिस्किट|~ ક્રેકજેક મીઠા નમકીન બિસ્કિટ|krack jack|8901719135255=69.3g 8901719124006=200g* 8901719120732=250g 8901719123979=400g 8901719129285=700g 8901719122774=800g
+parle_krackjack_butter_masala_biscuits|grocery_bakery_biscuits|parle|~ KrackJack Butter Masala Biscuits|~ क्रैकजैक बटर मसाला बिस्किट|~ ક્રેકજેક બટર મસાલા બિસ્કિટ|krack jack|8901719124297=40g
+parle_marie_biscuits|grocery_bakery_biscuits|parle|~ Marie Biscuits|~ मारी बिस्किट|~ મારી બિસ્કિટ|mari;chai biscuit|8901719105067=150g 8901719124877=250g* 8901719134975=800g
+parle_magix_choco_cream_biscuits|grocery_bakery_biscuits|parle|~ Magix Choco Cream Biscuits|~ मैजिक्स चोको क्रीम बिस्किट|~ મેજિક્સ ચોકો ક્રીમ બિસ્કિટ|magic|8901719126130=183.6g
+parle_magix_orange_cream_biscuits|grocery_bakery_biscuits|parle|~ Magix Orange Cream Biscuits|~ मैजिक्स ऑरेंज क्रीम बिस्किट|~ મેજિક્સ ઓરેન્જ ક્રીમ બિસ્કિટ|magic|8901719124358=34g
+parle_hide_seek_black_bourbon|grocery_bakery_biscuits|parle|~ Hide & Seek Black Bourbon|~ हाइड एंड सीक ब्लैक बॉर्बन|~ હાઇડ એન્ડ સીક બ્લેક બોર્બન|borbon|8901719112492=100g 8901719123085=300g
+parle_hide_seek_black_bourbon_vanilla|grocery_bakery_biscuits|parle|~ Hide & Seek Black Bourbon Vanilla|~ हाइड एंड सीक ब्लैक बॉर्बन वनीला|~ હાઇડ એન્ડ સીક બ્લેક બોર્બન વેનીલા|borbon|8901719101397=100g
+parle_fab_bourbon_biscuits|grocery_bakery_biscuits|parle|~ Fab Bourbon Biscuits|~ फैब बॉर्बन बिस्किट|~ ફેબ બોર્બન બિસ્કિટ|borbon|8901719107474=150g 8901719123597=500g
+parle_fab_jam_in_biscuits|grocery_bakery_biscuits|parle|~ Fab Jam-In Biscuits|~ फैब जैम-इन बिस्किट|~ ફેબ જામ-ઇન બિસ્કિટ|jam biscuit|8901719114038=150g
+parle_fab_strawberry_cream_biscuits|grocery_bakery_biscuits|parle|~ Fab Strawberry Cream Biscuits|~ फैब स्ट्रॉबेरी क्रीम बिस्किट|~ ફેબ સ્ટ્રોબેરી ક્રીમ બિસ્કિટ||8901719656712=112g
+parle_fab_vanilla_cream_biscuits|grocery_bakery_biscuits|parle|~ Fab Vanilla Cream Biscuits|~ फैब वनीला क्रीम बिस्किट|~ ફેબ વેનીલા ક્રીમ બિસ્કિટ||8901719656811=112g
+parle_kreams_bourbon_biscuits|grocery_bakery_biscuits|parle|~ Kreams Bourbon Biscuits|~ क्रीम्स बॉर्बन बिस्किट|~ ક્રીમ્સ બોર્બન બિસ્કિટ|borbon|8901719306846=75g
+parle_kreams_gold_mango_biscuits|grocery_bakery_biscuits|parle|~ Kreams Gold Mango Biscuits|~ क्रीम्स गोल्ड मैंगो बिस्किट|~ ક્રીમ્સ ગોલ્ડ મેંગો બિસ્કિટ||8901719911743=66.7g
+parle_nutricrunch_lite_cracker_sugar_free|grocery_bakery_biscuits|parle|~ Nutricrunch Lite Cracker Sugar Free|~ न्यूट्रीक्रंच लाइट क्रैकर शुगर फ्री|~ ન્યુટ્રીક્રન્ચ લાઇટ ક્રેકર સુગર ફ્રી|sugar free biscuit|8901719107757=100g
+parle_nutricrunch_digestive_biscuits|grocery_bakery_biscuits|parle|~ Nutricrunch Digestive Biscuits|~ न्यूट्रीक्रंच डाइजेस्टिव बिस्किट|~ ન્યુટ્રીક્રન્ચ ડાયજેસ્ટિવ બિસ્કિટ||8901719130403=75g
+parle_milk_shakti_biscuits|grocery_bakery_biscuits|parle|~ Milk Shakti Biscuits|~ मिल्क शक्ति बिस्किट|~ મિલ્ક શક્તિ બિસ્કિટ||8901719128325=75g
+parle_top_cracker_biscuits|grocery_bakery_biscuits|parle|~ Top Cracker Biscuits|~ टॉप क्रैकर बिस्किट|~ ટોપ ક્રેકર બિસ્કિટ||8901719119903=250g
+parle_20_20_butter_cookies|grocery_bakery_cookies|parle|~ 20-20 Butter Cookies|~ 20-20 बटर कुकीज़|~ 20-20 બટર કૂકીઝ|twenty twenty|8901719121647=35g 8901719121685=200g*
+parle_20_20_cashew_cookies|grocery_bakery_cookies|parle|~ 20-20 Cashew Cookies|~ 20-20 काजू कुकीज़|~ 20-20 કાજુ કૂકીઝ|twenty twenty;kaju biscuit|8901719131141=35g 8901719126970=604g*
+parle_20_20_nice_sugar_biscuits|grocery_bakery_cookies|parle|~ 20-20 Nice Sugar Biscuits|~ 20-20 नाइस शुगर बिस्किट|~ 20-20 નાઇસ સુગર બિસ્કિટ|coconut;nariyal|8901719119385=68.75g 8901719124754=100g 8901719122682=150g*
+parle_happy_happy_choco_chip_cookies|grocery_bakery_cookies|parle|~ Happy Happy Choco Chip Cookies|~ हैप्पी हैप्पी चोको चिप कुकीज़|~ હેપ્પી હેપ્પી ચોકો ચિપ કૂકીઝ|chocolate biscuit|8901719124044=60g 8901719122644=400g*
+parle_hide_seek_choco_chip_cookies|grocery_bakery_cookies|parle|~ Hide & Seek Choco Chip Cookies|~ हाइड एंड सीक चोको चिप कुकीज़|~ હાઇડ એન્ડ સીક ચોકો ચિપ કૂકીઝ|chocolate biscuit;hide and seek|8901719100369=33g 8901719104046=82.5g 8901719100826=120g* 8901719117220=200g 8901719123122=400g
+parle_hide_seek_caffe_mocha_cookies|grocery_bakery_cookies|parle|~ Hide & Seek Caffe Mocha Cookies|~ हाइड एंड सीक कैफे मोका कुकीज़|~ હાઇડ એન્ડ સીક કેફે મોકા કૂકીઝ|coffee biscuit|8901719404412=75g 8901719117206=100g 8901719116520=250g
+parle_hide_seek_fab_choco_chip_cream_biscuits|grocery_bakery_cookies|parle|~ Hide & Seek Fab Choco Chip Cream Biscuits|~ हाइड एंड सीक फैब चोको चिप क्रीम बिस्किट|~ હાઇડ એન્ડ સીક ફેબ ચોકો ચિપ ક્રીમ બિસ્કિટ||8901719920752=100g 8901719115639=120g
+parle_hide_seek_fab_orange_cream_biscuits|grocery_bakery_cookies|parle|~ Hide & Seek Fab Orange Cream Biscuits|~ हाइड एंड सीक फैब ऑरेंज क्रीम बिस्किट|~ હાઇડ એન્ડ સીક ફેબ ઓરેન્જ ક્રીમ બિસ્કિટ||8901719115608=120g
+parle_hide_seek_choco_rolls|grocery_bakery_cookies|parle|~ Hide & Seek Choco Rolls|~ हाइड एंड सीक चोको रोल्स|~ હાઇડ એન્ડ સીક ચોકો રોલ્સ|wafer roll|8901719126505=125g 8901719127366=250g
+parle_milano_choco_chip_cookies|grocery_bakery_cookies|parle|~ Milano Choco Chip Cookies|~ मिलानो चोको चिप कुकीज़|~ મિલાનો ચોકો ચિપ કૂકીઝ|milano|8901719125768=75g 8901719127113=150g
+parle_milano_choco_filled_cookies|grocery_bakery_cookies|parle|~ Milano Choco Filled Cookies|~ मिलानो चोको फिल्ड कुकीज़|~ મિલાનો ચોકો ફિલ્ડ કૂકીઝ|milano|8901719125812=75g 8901719130069=250g
+parle_milano_hazelnut_cookies|grocery_bakery_cookies|parle|~ Milano Hazelnut Cookies|~ मिलानो हेज़लनट कुकीज़|~ મિલાનો હેઝલનટ કૂકીઝ|milano|8901719125799=60g
+parle_milano_vanilla_filled_cookies|grocery_bakery_cookies|parle|~ Milano Vanilla Filled Cookies|~ मिलानो वनीला फिल्ड कुकीज़|~ મિલાનો વેનીલા ફિલ્ડ કૂકીઝ|milano|8901719129117=75g
+britannia_50_50_sweet_salty_biscuits|grocery_bakery_biscuits|britannia|~ 50-50 Sweet & Salty Biscuits|~ 50-50 मीठे नमकीन बिस्किट|~ 50-50 મીઠા નમકીન બિસ્કિટ|fifty fifty|8901063016682=38g 8901063136700=62g* 8901063016781=72g 8901063016842=76g
+britannia_50_50_maska_chaska_biscuits|grocery_bakery_biscuits|britannia|~ 50-50 Maska Chaska Biscuits|~ 50-50 मस्का चस्का बिस्किट|~ 50-50 મસ્કા ચસ્કા બિસ્કિટ|fifty fifty;maska chaska|8901063017627=40g 8901063017481=45.5g* 8901063017399=300g 8901063017634=105g
+britannia_50_50_golmaal_biscuits|grocery_bakery_biscuits|britannia|~ 50-50 Golmaal Biscuits|~ 50-50 गोलमाल बिस्किट|~ 50-50 ગોલમાલ બિસ્કિટ|fifty fifty|8901063017719=110g
+britannia_50_50_timepass_biscuits|grocery_bakery_biscuits|britannia|~ 50-50 Timepass Biscuits|~ 50-50 टाइमपास बिस्किट|~ 50-50 ટાઇમપાસ બિસ્કિટ|time pass|8901063018341=63g
+britannia_potazos_masala_biscuits|grocery_bakery_biscuits|britannia|~ Potazos Masala Biscuits|~ पोटेज़ोस मसाला बिस्किट|~ પોટેઝોસ મસાલા બિસ્કિટ|aloo biscuit|8901063017559=71.5g 8901063166493=300g
+britannia_biscafe_coffee_biscuits|grocery_bakery_biscuits|britannia|~ Biscafe Coffee Biscuits|~ बिस्कैफे कॉफी बिस्किट|~ બિસ્કેફે કોફી બિસ્કિટ||8901063365216=29.5g 8901063166592=100g*
+britannia_jim_jam_cream_biscuits|grocery_bakery_biscuits|britannia|~ Jim Jam Cream Biscuits|~ जिम जैम क्रीम बिस्किट|~ જિમ જેમ ક્રીમ બિસ્કિટ|jimjam|8901063029217=25g 8901063029408=62g 8901063242029=92g* 8901063029279=138g 8901063029415=150g 8901063029286=460g
+britannia_jim_jam_pops|grocery_bakery_biscuits|britannia|~ Jim Jam Pops|~ जिम जैम पॉप्स|~ જિમ જેમ પોપ્સ|jimjam|8901063029309=70g 8901063029316=350g
+britannia_little_hearts|grocery_bakery_biscuits|britannia|~ Little Hearts|~ लिटिल हार्ट्स|~ લિટલ હાર્ટ્સ|little heart|8901063019225=15g 8901063136250=75g*
+britannia_marie_gold_biscuits|grocery_bakery_biscuits|britannia|~ Marie Gold Biscuits|~ मारी गोल्ड बिस्किट|~ મારી ગોલ્ડ બિસ્કિટ|mari;chai biscuit|8901063162426=73g 8901063162143=89g 8901063162525=117g 8901063151383=250g* 8901063023949=300g 8901063023956=400g 8901063151741=600g 8901063162242=1kg
+britannia_vita_marie_gold_biscuits|grocery_bakery_biscuits|britannia|~ Vita Marie Gold Biscuits|~ वीटा मारी गोल्ड बिस्किट|~ વીટા મારી ગોલ્ડ બિસ્કિટ|mari|8901063014145=150g 8901063014299=248g 8901063014206=400g
+britannia_milk_bikis|grocery_bakery_biscuits|britannia|~ Milk Bikis|~ मिल्क बिकिस|~ મિલ્ક બિકિસ|milk bikis;doodh biscuit|8901063012608=33.5g 8901063012622=67g 8901063136434=100g* 8901063012431=500g
+britannia_milk_bikis_milk_sandwich_biscuits|grocery_bakery_biscuits|britannia|~ Milk Bikis Milk Sandwich Biscuits|~ मिल्क बिकिस मिल्क सैंडविच बिस्किट|~ મિલ્ક બિકિસ મિલ્ક સેન્ડવિચ બિસ્કિટ||8901063035232=112.8g
+britannia_nice_time_coconut_biscuits|grocery_bakery_biscuits|britannia|~ Nice Time Coconut Biscuits|~ नाइस टाइम नारियल बिस्किट|~ નાઇસ ટાઇમ નાળિયેર બિસ્કિટ|nice;nariyal|8901063028210=59.4g 8901063136687=80g 8901063028821=143g* 8901063028197=300g
+britannia_nutrichoice_digestive_biscuits|grocery_bakery_biscuits|britannia|~ NutriChoice Digestive Biscuits|~ न्यूट्रीचॉइस डाइजेस्टिव बिस्किट|~ ન્યુટ્રીચોઇસ ડાયજેસ્ટિવ બિસ્કિટ|nutri choice|8901063142466=50g 8901063142015=100g* 8901063142541=200g 8901063142022=250g 8901063142305=1kg
+britannia_nutrichoice_hi_fibre_digestive_zero|grocery_bakery_biscuits|britannia|~ NutriChoice Hi-Fibre Digestive Zero|~ न्यूट्रीचॉइस डाइजेस्टिव ज़ीरो|~ ન્યુટ્રીચોઇસ ડાયજેસ્ટિવ ઝીરો|sugar free biscuit;nutri choice|8901063142244=100g
+britannia_nutrichoice_sugar_free_cracker|grocery_bakery_biscuits|britannia|~ NutriChoice Sugar Free Cracker|~ न्यूट्रीचॉइस शुगर फ्री क्रैकर|~ ન્યુટ્રીચોઇસ સુગર ફ્રી ક્રેકર|sugar free biscuit;nutri choice|8901063026162=300g
+britannia_nutrichoice_arrowroot_biscuits|grocery_bakery_biscuits|britannia|~ NutriChoice Arrowroot Biscuits|~ न्यूट्रीचॉइस अरारोट बिस्किट|~ ન્યુટ્રીચોઇસ એરોરૂટ બિસ્કિટ|nutri choice|8901063138162=300g
+britannia_nutrichoice_herbs_biscuits|grocery_bakery_biscuits|britannia|~ NutriChoice Herbs Biscuits|~ न्यूट्रीचॉइस हर्ब्स बिस्किट|~ ન્યુટ્રીચોઇસ હર્બ્સ બિસ્કિટ|nutri choice|8901063142459=100g
+britannia_nutrichoice_5_grain_digestive|grocery_bakery_biscuits|britannia|~ NutriChoice 5 Grain Digestive|~ न्यूट्रीचॉइस 5 ग्रेन डाइजेस्टिव|~ ન્યુટ્રીચોઇસ 5 ગ્રેન ડાયજેસ્ટિવ|nutri choice|8901063136403=300g
+britannia_nutrichoice_oats_cookies|grocery_bakery_biscuits|britannia|~ NutriChoice Oats Cookies|~ न्यूट्रीचॉइस ओट्स कुकीज़|~ ન્યુટ્રીચોઇસ ઓટ્સ કૂકીઝ|nutri choice|8901063142114=75g
+britannia_nutrichoice_seeds_biscuits|grocery_bakery_biscuits|britannia|~ NutriChoice Seeds Biscuits|~ न्यूट्रीचॉइस सीड्स बिस्किट|~ ન્યુટ્રીચોઇસ સીડ્સ બિસ્કિટ|nutri choice|8901063142442=75g
+britannia_nutrichoice_thin_arrowroot|grocery_bakery_biscuits|britannia|~ NutriChoice Thin Arrowroot|~ न्यूट्रीचॉइस थिन अरारोट|~ ન્યુટ્રીચોઇસ થિન એરોરૂટ||8901063138469=150g
+britannia_digestive_original_biscuits|grocery_bakery_biscuits|britannia|~ Digestive Original Biscuits|~ डाइजेस्टिव ओरिजिनल बिस्किट|~ ડાયજેસ્ટિવ ઓરિજિનલ બિસ્કિટ||8901063151017=225g 8901063136809=250g 8901063151024=400g
+britannia_tiger_glucose_biscuits|grocery_bakery_biscuits|britannia|~ Tiger Glucose Biscuits|~ टाइगर ग्लूकोज़ बिस्किट|~ ટાઇગર ગ્લુકોઝ બિસ્કિટ|glucose|8901063136632=50g
+britannia_tiger_krunch_chocochips_biscuits|grocery_bakery_biscuits|britannia|~ Tiger Krunch Chocochips Biscuits|~ टाइगर क्रंच चोको चिप्स बिस्किट|~ ટાઇગર ક્રન્ચ ચોકો ચિપ્સ બિસ્કિટ||8901063155442=31.5g 8901063155534=60g* 8901063155329=400g
+britannia_tiger_krunch_coconut_biscuits|grocery_bakery_biscuits|britannia|~ Tiger Krunch Coconut Biscuits|~ टाइगर क्रंच कोकोनट बिस्किट|~ ટાઇગર ક્રન્ચ કોકોનટ બિસ્કિટ||8901063155497=75g
+britannia_treat_orange_cream_biscuits|grocery_bakery_biscuits|britannia|~ Treat Orange Cream Biscuits|~ ट्रीट ऑरेंज क्रीम बिस्किट|~ ટ્રીટ ઓરેન્જ ક્રીમ બિસ્કિટ||8901063033306=51g
+britannia_treat_vanilla_cream_biscuits|grocery_bakery_biscuits|britannia|~ Treat Vanilla Cream Biscuits|~ ट्रीट वनीला क्रीम बिस्किट|~ ટ્રીટ વેનીલા ક્રીમ બિસ્કિટ||8901063033399=60g
+britannia_treat_chocolate_cream_biscuits|grocery_bakery_biscuits|britannia|~ Treat Chocolate Cream Biscuits|~ ट्रीट चॉकलेट क्रीम बिस्किट|~ ટ્રીટ ચોકલેટ ક્રીમ બિસ્કિટ||8901063033382=103g
+britannia_pure_magic_chocolush|grocery_bakery_biscuits|britannia|~ Pure Magic Chocolush|~ प्योर मैजिक चोकोलश|~ પ્યોર મેજિક ચોકોલશ|chocolush|8901063160088=75g 8901063161429=300g
+britannia_pure_magic_choco_frames|grocery_bakery_biscuits|britannia|~ Pure Magic Choco Frames|~ प्योर मैजिक चोको फ्रेम्स|~ પ્યોર મેજિક ચોકો ફ્રેમ્સ||8901063160361=50g
+britannia_pure_magic_vanilla_creme|grocery_bakery_biscuits|britannia|~ Pure Magic Vanilla Creme|~ प्योर मैजिक वनीला क्रीम|~ પ્યોર મેજિક વેનીલા ક્રીમ||8901063140066=100g
+britannia_treat_chocolate_cream_wafers|grocery_bakery_biscuits|britannia|~ Treat Chocolate Cream Wafers|~ ट्रीट चॉकलेट क्रीम वेफर्स|~ ટ્રીટ ચોકલેટ ક્રીમ વેફર્સ|wafer biscuit|8901063151079=80g 8901063151048=175g
+britannia_treat_hazelnut_cream_wafers|grocery_bakery_biscuits|britannia|~ Treat Hazelnut Cream Wafers|~ ट्रीट हेज़लनट क्रीम वेफर्स|~ ટ્રીટ હેઝલનટ ક્રીમ વેફર્સ|wafer biscuit|8901063151031=175g
+britannia_treat_strawberry_wafers|grocery_bakery_biscuits|britannia|~ Treat Strawberry Wafers|~ ट्रीट स्ट्रॉबेरी वेफर्स|~ ટ્રીટ સ્ટ્રોબેરી વેફર્સ|wafer biscuit|8901063032699=55g
+britannia_treat_coconut_wafers|grocery_bakery_biscuits|britannia|~ Treat Coconut Wafers|~ ट्रीट कोकोनट वेफर्स|~ ટ્રીટ કોકોનટ વેફર્સ|wafer biscuit|8901063032729=55g
+britannia_good_day_butter_cookies|grocery_bakery_cookies|britannia|~ Good Day Butter Cookies|~ गुड डे बटर कुकीज़|~ ગુડ ડે બટર કૂકીઝ|gudday;good day|8901063092709=30g 8901063092686=60g 8901063092280=75g 8901063151369=231g 8901063151499=600g*
+britannia_good_day_cashew_cookies|grocery_bakery_cookies|britannia|~ Good Day Cashew Cookies|~ गुड डे काजू कुकीज़|~ ગુડ ડે કાજુ કૂકીઝ|gudday;good day;kaju biscuit|8901063093522=52.5g 8901063093409=120g* 8901063093287=200g 8901063151352=231g 8901063093355=600g 8901063093294=250g
+britannia_good_day_choco_chip_cookies|grocery_bakery_cookies|britannia|~ Good Day Choco Chip Cookies|~ गुड डे चोको चिप कुकीज़|~ ગુડ ડે ચોકો ચિપ કૂકીઝ|gudday;good day;chocolate biscuit|8901063004177=33.4g 8901063004122=100g 8901063004207=111g 8901063165359=120g*
+britannia_good_day_chocolate_cookies|grocery_bakery_cookies|britannia|~ Good Day Chocolate Cookies|~ गुड डे चॉकलेट कुकीज़|~ ગુડ ડે ચોકલેટ કૂકીઝ|gudday;good day|8901063004139=400g
+britannia_good_day_pista_badam_cookies|grocery_bakery_cookies|britannia|~ Good Day Pista Badam Cookies|~ गुड डे पिस्ता बादाम कुकीज़|~ ગુડ ડે પિસ્તા બદામ કૂકીઝ|gudday;good day|8901063094154=200g 8901063094246=600g
+britannia_good_day_harmony_cookies|grocery_bakery_cookies|britannia|~ Good Day Harmony Cookies|~ गुड डे हार्मनी कुकीज़|~ ગુડ ડે હાર્મની કૂકીઝ|gudday;good day|8901063091023=120g
+britannia_good_day_butter_jeera_biscuits|grocery_bakery_cookies|britannia|~ Good Day Butter Jeera Biscuits|~ गुड डे बटर जीरा बिस्किट|~ ગુડ ડે બટર જીરા બિસ્કિટ|gudday;good day|8901063092792=90g
+britannia_chunkies_choco_chip_cookies|grocery_bakery_cookies|britannia|~ Chunkies Choco Chip Cookies|~ चंकीज़ चोको चिप कुकीज़|~ ચંકીઝ ચોકો ચિપ કૂકીઝ||8901063165809=60g
+britannia_nutrichoice_oats_chocolate_almond_cookies|grocery_bakery_cookies|britannia|~ NutriChoice Oats Chocolate Almond Cookies|~ न्यूट्रीचॉइस ओट्स चॉकलेट आलमंड कुकीज़|~ ન્યુટ્રીચોઇસ ઓટ્સ ચોકલેટ આલ્મન્ડ કૂકીઝ||8901063142367=75g* 8901063165694=450g
+britannia_nutrichoice_oats_almond_milk_cookies|grocery_bakery_cookies|britannia|~ NutriChoice Oats Almond Milk Cookies|~ न्यूट्रीचॉइस ओट्स आलमंड मिल्क कुकीज़|~ ન્યુટ્રીચોઇસ ઓટ્સ આલ્મન્ડ મિલ્ક કૂકીઝ||8901063151963=100g 8901063165687=450g
+sunfeast_marie_light_biscuits|grocery_bakery_biscuits|sunfeast|~ Marie Light Biscuits|~ मारी लाइट बिस्किट|~ મારી લાઇટ બિસ્કિટ|mari;chai biscuit|8909081011962=71.7g 8901725114916=200g* 8901725006167=300g 8901725000370=600g 8901725013004=924g 8901725114961=1kg
+sunfeast_marie_light_vita_orange|grocery_bakery_biscuits|sunfeast|~ Marie Light Vita Orange|~ मारी लाइट वीटा ऑरेंज|~ મારી લાઇટ વીટા ઓરેન્જ|mari|8901725015435=95.6g
+sunfeast_dark_fantasy_choco_fills|grocery_bakery_biscuits|sunfeast|~ Dark Fantasy Choco Fills|~ डार्क फैंटेसी चोको फिल्स|~ ડાર્ક ફેન્ટસી ચોકો ફિલ્સ|darkfantasy|8901725132859=20g 8901725015275=69g 8901725132934=75g* 8901725015879=300g
+sunfeast_dark_fantasy_choco_fills_luxuria|grocery_bakery_biscuits|sunfeast|~ Dark Fantasy Choco Fills Luxuria|~ डार्क फैंटेसी लग्ज़ूरिया|~ ડાર્ક ફેન્ટસી લક્ઝુરિયા|darkfantasy|8901725132903=150g
+sunfeast_dark_fantasy_bourbon|grocery_bakery_biscuits|sunfeast|~ Dark Fantasy Bourbon|~ डार्क फैंटेसी बॉर्बन|~ ડાર્ક ફેન્ટસી બોર્બન|darkfantasy;borbon|8901725133979=50g 8901725000844=120g*
+sunfeast_dark_fantasy_vanilla_creme|grocery_bakery_biscuits|sunfeast|~ Dark Fantasy Vanilla Creme|~ डार्क फैंटेसी वनीला क्रीम|~ ડાર્ક ફેન્ટસી વેનીલા ક્રીમ|darkfantasy|8909081000300=83g
+sunfeast_dark_fantasy_big_choco_meltz|grocery_bakery_biscuits|sunfeast|~ Dark Fantasy Big Choco Meltz|~ डार्क फैंटेसी बिग चोको मेल्ट्ज़|~ ડાર્ક ફેન્ટસી બિગ ચોકો મેલ્ટ્ઝ|darkfantasy|8901725101442=150g
+sunfeast_bounce_orange_cream_biscuits|grocery_bakery_biscuits|sunfeast|~ Bounce Orange Cream Biscuits|~ बाउंस ऑरेंज क्रीम बिस्किट|~ બાઉન્સ ઓરેન્જ ક્રીમ બિસ્કિટ||8909081001185=62g
+sunfeast_bounce_choco_twist|grocery_bakery_biscuits|sunfeast|~ Bounce Choco Twist|~ बाउंस चोको ट्विस्ट|~ બાઉન્સ ચોકો ટ્વિસ્ટ||8901725134723=82g
+sunfeast_all_rounder_biscuits|grocery_bakery_biscuits|sunfeast|~ All Rounder Biscuits|~ ऑल राउंडर बिस्किट|~ ઓલ રાઉન્ડર બિસ્કિટ|aloo biscuit|8901725116071=75g
+sunfeast_glucose_biscuits|grocery_bakery_biscuits|sunfeast|~ Glucose Biscuits|~ ग्लूकोज़ बिस्किट|~ ગ્લુકોઝ બિસ્કિટ|glucose|8901725113520=100g 8901725000295=1kg
+sunfeast_nice_coconut_biscuits|grocery_bakery_biscuits|sunfeast|~ Nice Coconut Biscuits|~ नाइस नारियल बिस्किट|~ નાઇસ નાળિયેર બિસ્કિટ||8901725017545=64g 8901725134310=75g
+sunfeast_farmlite_digestive_high_fibre|grocery_bakery_biscuits|sunfeast|~ Farmlite Digestive High Fibre|~ फार्मलाइट डाइजेस्टिव हाई फाइबर|~ ફાર્મલાઇટ ડાયજેસ્ટિવ હાઈ ફાઇબર||8909081001550=133g 8901725015565=800g
+sunfeast_farmlite_5_grain_digestive|grocery_bakery_biscuits|sunfeast|~ Farmlite 5 Grain Digestive|~ फार्मलाइट 5 ग्रेन डाइजेस्टिव|~ ફાર્મલાઇટ 5 ગ્રેન ડાયજેસ્ટિવ||8901725016562=800g
+sunfeast_super_milk_biscuits|grocery_bakery_biscuits|sunfeast|~ Super Milk Biscuits|~ सुपर मिल्क बिस्किट|~ સુપર મિલ્ક બિસ્કિટ||8909081012235=37.7g
+sunfeast_moms_magic_butter_cookies|grocery_bakery_cookies|sunfeast|~ Mom's Magic Butter Cookies|~ मॉम्स मैजिक बटर कुकीज़|~ મોમ્સ મેજિક બટર કૂકીઝ|moms magic|8901725135430=150g
+sunfeast_moms_magic_cashew_almond_cookies|grocery_bakery_cookies|sunfeast|~ Mom's Magic Cashew & Almond Cookies|~ मॉम्स मैजिक काजू बादाम कुकीज़|~ મોમ્સ મેજિક કાજુ બદામ કૂકીઝ|moms magic|8909081008238=54.4g 8901725119423=197g* 8901725104641=584g
+sunfeast_farmlite_oats_chocolate_cookies|grocery_bakery_cookies|sunfeast|~ Farmlite Oats & Chocolate Cookies|~ फार्मलाइट ओट्स चॉकलेट कुकीज़|~ ફાર્મલાઇટ ઓટ્સ ચોકલેટ કૂકીઝ||8901725004682=150g
+sunfeast_farmlite_oats_raisins_cookies|grocery_bakery_cookies|sunfeast|~ Farmlite Oats & Raisins Cookies|~ फार्मलाइट ओट्स किशमिश कुकीज़|~ ફાર્મલાઇટ ઓટ્સ કિસમિસ કૂકીઝ||8901725004675=150g
+sunfeast_super_millets_ragi_jowar_cookies|grocery_bakery_cookies|sunfeast|~ Super Millets Ragi Jowar Cookies|~ सुपर मिलेट्स रागी ज्वार कुकीज़|~ સુપર મિલેટ્સ રાગી જુવાર કૂકીઝ||8901725010805=75g
+unibic_cashew_badam_cookies|grocery_bakery_cookies|unibic|~ Cashew Badam Cookies|~ काजू बादाम कुकीज़|~ કાજુ બદામ કૂકીઝ||8906009071626=270g 8906009070834=450g
+unibic_cashew_cookies|grocery_bakery_cookies|unibic|~ Cashew Cookies|~ काजू कुकीज़|~ કાજુ કૂકીઝ||8906009078021=75g
+unibic_choco_chip_cookies|grocery_bakery_cookies|unibic|~ Choco Chip Cookies|~ चोको चिप कुकीज़|~ ચોકો ચિપ કૂકીઝ||8906188960025=67.5g 8906009071800=135g* 8906009079813=600g
+unibic_fruit_nut_cookies|grocery_bakery_cookies|unibic|~ Fruit & Nut Cookies|~ फ्रूट एंड नट कुकीज़|~ ફ્રૂટ એન્ડ નટ કૂકીઝ||8906009077017=75g 8906009078670=150g* 8906009070636=500g
+unibic_choco_nut_cookies|grocery_bakery_cookies|unibic|~ Choco Nut Cookies|~ चोको नट कुकीज़|~ ચોકો નટ કૂકીઝ||8906009071602=75g
+unibic_choco_ripple_cookies|grocery_bakery_cookies|unibic|~ Choco Ripple Cookies|~ चोको रिपल कुकीज़|~ ચોકો રિપલ કૂકીઝ||8906009076744=98.8g
+unibic_choco_kiss_cookies|grocery_bakery_cookies|unibic|~ Choco Kiss Cookies|~ चोको किस कुकीज़|~ ચોકો કિસ કૂકીઝ||8906009077581=75g
+unibic_milk_cookies|grocery_bakery_cookies|unibic|~ Milk Cookies|~ मिल्क कुकीज़|~ મિલ્ક કૂકીઝ||8906009070766=30g 8906009070759=500g*
+unibic_honey_oatmeal_cookies|grocery_bakery_cookies|unibic|~ Honey Oatmeal Cookies|~ हनी ओटमील कुकीज़|~ હની ઓટમીલ કૂકીઝ||8906009070902=75g
+unibic_multigrain_cookies|grocery_bakery_cookies|unibic|~ Multigrain Cookies|~ मल्टीग्रेन कुकीज़|~ મલ્ટિગ્રેન કૂકીઝ||8906009077543=75g
+unibic_pista_badam_cookies|grocery_bakery_cookies|unibic|~ Pista Badam Cookies|~ पिस्ता बादाम कुकीज़|~ પિસ્તા બદામ કૂકીઝ||8906009072029=135g
+unibic_jeera_cookies|grocery_bakery_cookies|unibic|~ Jeera Cookies|~ जीरा कुकीज़|~ જીરા કૂકીઝ||8906009072036=67.5g
+unibic_butter_cookies_sugar_free|grocery_bakery_cookies|unibic|~ Butter Cookies Sugar Free|~ बटर कुकीज़ शुगर फ्री|~ બટર કૂકીઝ સુગર ફ્રી|sugar free biscuit|8906009077277=75g
+unibic_danish_coconut_cookies|grocery_bakery_cookies|unibic|~ Danish Coconut Cookies|~ डेनिश कोकोनट कुकीज़|~ ડેનિશ કોકોનટ કૂકીઝ||8906009073972=300g
+unibic_oats_digestive_cookies|grocery_bakery_cookies|unibic|~ Oats Digestive Cookies|~ ओट्स डाइजेस्टिव कुकीज़|~ ઓટ્સ ડાયજેસ્ટિવ કૂકીઝ||8906009079462=600g
+priyagold_butter_bite_biscuits|grocery_bakery_biscuits|priyagold|~ Butter Bite Biscuits|~ बटर बाइट बिस्किट|~ બટર બાઇટ બિસ્કિટ||8901652142044=520g
+priyagold_marie_lite_biscuits|grocery_bakery_biscuits|priyagold|~ Marie Lite Biscuits|~ मारी लाइट बिस्किट|~ મારી લાઇટ બિસ્કિટ||8901652140897=40g
+anmol_marie_biscuits|grocery_bakery_biscuits|anmol|~ Marie Biscuits|~ मारी बिस्किट|~ મારી બિસ્કિટ||8902268013537=234g
+anmol_dream_lite_biscuits|grocery_bakery_biscuits|anmol|~ Dream Lite Biscuits|~ ड्रीम लाइट बिस्किट|~ ડ્રીમ લાઇટ બિસ્કિટ||8902268002326=200g
+anmol_yummy_elaichi_cream_biscuits|grocery_bakery_biscuits|anmol|~ Yummy Elaichi Cream Biscuits|~ यमी इलायची क्रीम बिस्किट|~ યમી ઇલાયચી ક્રીમ બિસ્કિટ||8902268003972=100g
+anmol_yummy_orange_cream_biscuits|grocery_bakery_biscuits|anmol|~ Yummy Orange Cream Biscuits|~ यमी ऑरेंज क्रीम बिस्किट|~ યમી ઓરેન્જ ક્રીમ બિસ્કિટ||8902268002753=100g
+mcvities_digestive_biscuits|grocery_bakery_biscuits|mcvities|~ Digestive Biscuits|~ डाइजेस्टिव बिस्किट|~ ડાયજેસ્ટિવ બિસ્કિટ||8906033740833=400g* 8906033741465=959.1g
+mcvities_digestive_0_added_sugar_biscuits|grocery_bakery_biscuits|mcvities|~ Digestive 0% Added Sugar Biscuits|~ डाइजेस्टिव 0% ऐडेड शुगर बिस्किट|~ ડાયજેસ્ટિવ 0% એડેડ સુગર બિસ્કિટ|sugar free digestive|8906033742455=75g 8906033741366=150g*
+mcvities_bourbon_biscuits|grocery_bakery_biscuits|mcvities|~ Bourbon Biscuits|~ बॉर्बन बिस्किट|~ બોર્બન બિસ્કિટ|borbon|8906033740963=100g
+mcvities_wholewheat_marie_biscuits|grocery_bakery_biscuits|mcvities|~ Wholewheat Marie Biscuits|~ होलव्हीट मारी बिस्किट|~ હોલવ્હીટ મારી બિસ્કિટ||8906033741595=100g
+mcvities_tasties_butter_cookies|grocery_bakery_biscuits|mcvities|~ Tasties Butter Cookies|~ टेस्टीज़ बटर कुकीज़|~ ટેસ્ટીઝ બટર કૂકીઝ||8906033740208=52.6g 8906033745050=68g
+dukes_waffy_chocolate_wafers|grocery_bakery_biscuits|dukes|~ Waffy Chocolate Wafers|~ वैफी चॉकलेट वेफर्स|~ વેફી ચોકલેટ વેફર્સ|wafer biscuit|8901972058612=60g 8901972055161=360g
+dukes_waffy_orange_wafers|grocery_bakery_biscuits|dukes|~ Waffy Orange Wafers|~ वैफी ऑरेंज वेफर्स|~ વેફી ઓરેન્જ વેફર્સ|wafer biscuit|8906009809663=100g
+dukes_waffy_strawberry_wafers|grocery_bakery_biscuits|dukes|~ Waffy Strawberry Wafers|~ वैफी स्ट्रॉबेरी वेफर्स|~ વેફી સ્ટ્રોબેરી વેફર્સ|wafer biscuit|8906009803784=250g
+dukes_waffy_choco_wafer_rolls|grocery_bakery_biscuits|dukes|~ Waffy Choco Wafer Rolls|~ वैफी चोको वेफर रोल्स|~ વેફી ચોકો વેફર રોલ્સ|wafer roll|8906009803777=250g
+dukes_nice_sugar_coconut_biscuits|grocery_bakery_biscuits|dukes|~ Nice Sugar Coconut Biscuits|~ नाइस शुगर नारियल बिस्किट|~ નાઇસ સુગર નાળિયેર બિસ્કિટ||8901972006040=150g
+dukes_nibbles_jeera_biscuits|grocery_bakery_biscuits|dukes|~ Nibbles Jeera Biscuits|~ निबल्स जीरा बिस्किट|~ નિબલ્સ જીરા બિસ્કિટ||8901972068826=150g
+dukes_nibbles_masala_biscuits|grocery_bakery_biscuits|dukes|~ Nibbles Masala Biscuits|~ निबल्स मसाला बिस्किट|~ નિબલ્સ મસાલા બિસ્કિટ||8901972053525=150g
+cremica_digestive_high_bran_biscuits|grocery_bakery_biscuits|cremica|~ Digestive High Bran Biscuits|~ डाइजेस्टिव हाई ब्रान बिस्किट|~ ડાયજેસ્ટિવ હાઈ બ્રાન બિસ્કિટ||8906001388906=400g 8906078263588=1kg
+cremica_oatmeal_digestive_biscuits|grocery_bakery_biscuits|cremica|~ Oatmeal Digestive Biscuits|~ ओटमील डाइजेस्टिव बिस्किट|~ ઓટમીલ ડાયજેસ્ટિવ બિસ્કિટ||8906078262635=150g
+parle_rusk_real_elaichi|grocery_bakery_rusk|parle|~ Rusk Real Elaichi|~ रस्क इलायची|~ રસ્ક ઇલાયચી|elaichi toast|8901719122910=182g 8901719125638=200g* 8901719117251=400g 8901719901881=600g 8901719127236=1kg
+parle_milk_rusk|grocery_bakery_rusk|parle|~ Milk Rusk|~ मिल्क रस्क|~ મિલ્ક રસ્ક|toast|8901719122927=182g 8901719902482=273g*
+britannia_toastea_premium_bake_rusk|grocery_bakery_rusk|britannia|~ Toastea Premium Bake Rusk|~ टोस्टी प्रीमियम रस्क|~ ટોસ્ટી પ્રીમિયમ રસ્ક|toastea|8901063325609=200g 8901063325364=273g* 8901063325463=400g 8901063325616=700g
+britannia_toastea_milk_rusk|grocery_bakery_rusk|britannia|~ Toastea Milk Rusk|~ टोस्टी मिल्क रस्क|~ ટોસ્ટી મિલ્ક રસ્ક|toastea|8901063151574=207g 8901063136762=280g*
+britannia_toastea_elaichi_rusk|grocery_bakery_rusk|britannia|~ Toastea Elaichi Rusk|~ टोस्टी इलायची रस्क|~ ટોસ્ટી ઇલાયચી રસ્ક|toastea|8901063325753=183g 8901063325920=1kg
+britannia_toastea_butter_rusk|grocery_bakery_rusk|britannia|~ Toastea Butter Rusk|~ टोस्टी बटर रस्क|~ ટોસ્ટી બટર રસ્ક|toastea|8901063325708=183g
+britannia_100_whole_wheat_bread|grocery_bakery_bread|britannia|~ 100% Whole Wheat Bread|~ 100% होल व्हीट ब्रेड|~ 100% હોલ વ્હીટ બ્રેડ|atta bread|8901063342934=450g
+britannia_atta_bread|grocery_bakery_bread|britannia|~ Atta Bread|~ आटा ब्रेड|~ આટા બ્રેડ|wheat bread|8901063344617=400g
+britannia_brown_bread|grocery_bakery_bread|britannia|~ Brown Bread|~ ब्राउन ब्रेड|~ બ્રાઉન બ્રેડ||8901063338838=200g 8901063342910=400g* 8901063338685=450g
+britannia_multigrain_bread|grocery_bakery_bread|britannia|~ Multigrain Bread|~ मल्टीग्रेन ब्रेड|~ મલ્ટિગ્રેન બ્રેડ||8901063338623=400g* 8901063343276=450g
+britannia_sandwich_white_bread|grocery_bakery_bread|britannia|~ Sandwich White Bread|~ सैंडविच व्हाइट ब्रेड|~ સેન્ડવિચ વ્હાઇટ બ્રેડ|safed bread|8901063342354=450g
+britannia_premium_white_bread|grocery_bakery_bread|britannia|~ Premium White Bread|~ प्रीमियम व्हाइट ब्रेड|~ પ્રીમિયમ વ્હાઇટ બ્રેડ|safed bread;milk bread|8901063342026=400g
+britannia_fruit_bread|grocery_bakery_bread|britannia|~ Fruit Bread|~ फ्रूट ब्रेड|~ ફ્રૂટ બ્રેડ|tutti frutti bread|8901063342408=150g
+britannia_pav|grocery_bakery_bread|britannia|~ Pav|~ पाव|~ પાઉં|pao;pau;bun;पाव;પાઉં|8901063338494=200g
+britannia_atta_kulcha|grocery_bakery_bread|britannia|~ Atta Kulcha|~ आटा कुलचा|~ આટા કુલચા|kulcha|8901063341241=250g
+britannia_gobbles_fruity_fun_cake|grocery_bakery_cakes|britannia|~ Gobbles Fruity Fun Cake|~ गोबल्स फ्रूटी फन केक|~ ગોબલ્સ ફ્રૂટી ફન કેક|fruit cake|8901063363526=35g 8901063362741=45g 8901063363779=50g 8901063363977=110g*
+britannia_gobbles_choco_chill_cake|grocery_bakery_cakes|britannia|~ Gobbles Choco Chill Cake|~ गोबल्स चोको चिल केक|~ ગોબલ્સ ચોકો ચિલ કેક|chocolate cake|8901063363809=50g 8901063363960=110g*
+britannia_gobbles_marble_cake|grocery_bakery_cakes|britannia|~ Gobbles Marble Cake|~ गोबल्स मार्बल केक|~ ગોબલ્સ માર્બલ કેક||8901063365100=110g
+britannia_gobbles_butter_blast_cake|grocery_bakery_cakes|britannia|~ Gobbles Butter Blast Cake|~ गोबल्स बटर ब्लास्ट केक|~ ગોબલ્સ બટર બ્લાસ્ટ કેક||8901063365919=28g
+britannia_gobbles_orange_cake|grocery_bakery_cakes|britannia|~ Gobbles Orange Cake|~ गोबल्स ऑरेंज केक|~ ગોબલ્સ ઓરેન્જ કેક||8901063362758=45g 8901063363786=50g
+britannia_gobbles_pineapple_cake|grocery_bakery_cakes|britannia|~ Gobbles Pineapple Cake|~ गोबल्स पाइनएप्पल केक|~ ગોબલ્સ પાઇનેપલ કેક||8901063365896=28g 8901063363793=50g
+britannia_nut_raisin_cake|grocery_bakery_cakes|britannia|~ Nut & Raisin Cake|~ नट एंड रेज़िन केक|~ નટ એન્ડ રેઝિન કેક||8901063362871=60g
+britannia_muffills_strawberry_cake|grocery_bakery_cakes|britannia|~ Muffills Strawberry Cake|~ मफिल्स स्ट्रॉबेरी केक|~ મફિલ્સ સ્ટ્રોબેરી કેક|muffin|8901063363922=30g
+britannia_fudge_it_choco_brownie|grocery_bakery_cakes|britannia|~ Fudge It Choco Brownie|~ फज इट चोको ब्राउनी|~ ફજ ઇટ ચોકો બ્રાઉની|brownie|8901063363359=120g
+britannia_rollyo_swiss_roll|grocery_bakery_cakes|britannia|~ Rollyo Swiss Roll|~ रोलयो स्विस रोल|~ રોલયો સ્વિસ રોલ||8901063365285=24g
+britannia_treat_croissant_choco|grocery_bakery_cakes|britannia|~ Treat Croissant Choco|~ ट्रीट क्रोइसां चोको|~ ટ્રીટ ક્રોસોં ચોકો|croissant|8901063023453=45g 8901063032866=225g
+britannia_treat_croissant_vanilla|grocery_bakery_cakes|britannia|~ Treat Croissant Vanilla|~ ट्रीट क्रोइसां वनीला|~ ટ્રીટ ક્રોસોં વેનીલા|croissant|8901063032453=45g
+britannia_treat_croissant_mixed_fruit|grocery_bakery_cakes|britannia|~ Treat Croissant Mixed Fruit|~ ट्रीट क्रोइसां मिक्स्ड फ्रूट|~ ટ્રીટ ક્રોસોં મિક્સ્ડ ફ્રૂટ|croissant|8901063032484=47g
+parle_happy_happy_cake_tutti_frutti|grocery_bakery_cakes|parle|~ Happy Happy Cake Tutti Frutti|~ हैप्पी हैप्पी केक टूटी फ्रूटी|~ હેપ્પી હેપ્પી કેક ટૂટી ફ્રૂટી|fruit cake|8901719128837=30g 8901719128547=100g
+parle_happy_happy_cake_vanilla|grocery_bakery_cakes|parle|~ Happy Happy Cake Vanilla|~ हैप्पी हैप्पी केक वनीला|~ હેપ્પી હેપ્પી કેક વેનીલા||8901719121944=35g
+sunfeast_caker_swiss_roll_choco|grocery_bakery_cakes|sunfeast|~ Caker Swiss Roll Choco|~ केकर स्विस रोल चोको|~ કેકર સ્વિસ રોલ ચોકો||8901725012878=115g
+sunfeast_caker_trinity_choco_cake|grocery_bakery_cakes|sunfeast|~ Caker Trinity Choco Cake|~ केकर ट्रिनिटी चोको केक|~ કેકર ટ્રિનિટી ચોકો કેક||8901725112776=23g
+anmol_pineapple_cake|grocery_bakery_cakes|anmol|~ Pineapple Cake|~ पाइनएप्पल केक|~ પાઇનેપલ કેક||8902268012554=30g
+anmol_fruit_cake|grocery_bakery_cakes|anmol|~ Fruit Cake|~ फ्रूट केक|~ ફ્રૂટ કેક||8902268012547=35g
+unibic_royal_vanilla_cake|grocery_bakery_cakes|unibic|~ Royal Vanilla Cake|~ रॉयल वनीला केक|~ રોયલ વેનીલા કેક||8906009075167=140g
+unibic_dates_carrot_cake|grocery_bakery_cakes|unibic|~ Dates & Carrot Cake|~ खजूर गाजर केक|~ ખજૂર ગાજર કેક||8906009075204=140g
+britannia_cheese_cubes|grocery_dairy_butter_cheese|britannia|~ Cheese Cubes|~ चीज़ क्यूब्स|~ ચીઝ ક્યુબ્સ|cheese|8901063401082=200g
+britannia_paneer|grocery_dairy_paneer|britannia|~ Paneer|~ पनीर|~ પનીર||8901063406025=200g
+britannia_cow_ghee|grocery_dairy_ghee|britannia|~ Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|desi ghee|8901063405011=1l
+britannia_dairy_whitener|grocery_dairy_cream_powder|britannia|~ Dairy Whitener|~ डेयरी व्हाइटनर|~ ડેરી વ્હાઇટનર|milk powder;दूध पाउडर;દૂધ પાવડર|8901063402089=1kg
+britannia_winkin_cow_thick_shake_chocolate|grocery_dairy_milk_drinks|britannia|~ Winkin Cow Thick Shake Chocolate|~ विंकिन काउ थिक शेक चॉकलेट|~ વિન્કિન કાઉ થિક શેક ચોકલેટ||8901063146457=180ml
+britannia_winkin_cow_thick_shake_strawberry|grocery_dairy_milk_drinks|britannia|~ Winkin Cow Thick Shake Strawberry|~ विंकिन काउ थिक शेक स्ट्रॉबेरी|~ વિન્કિન કાઉ થિક શેક સ્ટ્રોબેરી||8901063146464=180ml
+britannia_winkin_cow_thick_shake_vanilla|grocery_dairy_milk_drinks|britannia|~ Winkin Cow Thick Shake Vanilla|~ विंकिन काउ थिक शेक वनीला|~ વિન્કિન કાઉ થિક શેક વેનીલા||8901063146488=180ml
+britannia_winkin_cow_thick_lassi|grocery_dairy_curd|britannia|~ Winkin Cow Thick Lassi|~ विंकिन काउ थिक लस्सी|~ વિન્કિન કાઉ થિક લસ્સી|lassi|8901063146297=180ml
+sunfeast_dark_fantasy_chocolate_shake|grocery_dairy_milk_drinks|sunfeast|~ Dark Fantasy Chocolate Shake|~ डार्क फैंटेसी चॉकलेट शेक|~ ડાર્ક ફેન્ટસી ચોકલેટ શેક||8901725116149=180ml 8901725001124=300ml
+sunfeast_kesar_badam_milkshake|grocery_dairy_milk_drinks|sunfeast|~ Kesar Badam Milkshake|~ केसर बादाम मिल्कशेक|~ કેસર બદામ મિલ્કશેક|badam milk|8901725008376=300ml
+sunfeast_mango_smoothie|grocery_dairy_milk_drinks|sunfeast|~ Mango Smoothie|~ मैंगो स्मूदी|~ મેંગો સ્મૂધી||8901725001230=300ml
+sunfeast_strawberry_smoothie|grocery_dairy_milk_drinks|sunfeast|~ Strawberry Smoothie|~ स्ट्रॉबेरी स्मूदी|~ સ્ટ્રોબેરી સ્મૂધી||8909081013737=300ml

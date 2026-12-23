@@ -119,15 +119,15 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openproductsfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
-   "originalUrl": "https://images.openproductsfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Products Facts contributors",
-   "sourcePage": "https://world.openproductsfacts.org/product/8901810004498"
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901810004498"
   },
   "source": {
-   "name": "Open Products Facts",
-   "url": "https://world.openproductsfacts.org/product/8901810004498",
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901810004498",
    "licence": "ODbL 1.0",
    "fetchedAt": "2026-12-23"
   },
@@ -154,15 +154,15 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/181/000/4498/front_en.5.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901810004498"
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901810004498"
     },
     "source": {
-     "name": "Open Products Facts",
-     "url": "https://world.openproductsfacts.org/product/8901810004498",
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901810004498",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -791,7 +791,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/%22Areca_nut_of_Salem%22.jpg/500px-%22Areca_nut_of_Salem%22.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/%22Areca_nut_of_Salem%22.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Thamizhpparithi Maari",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:%22Areca_nut_of_Salem%22.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

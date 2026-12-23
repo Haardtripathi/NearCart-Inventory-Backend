@@ -19822,7 +19822,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Poha_Chivda_-_Homemade_-_Maharashtra_-_The_healthy%2C_tasty_snack.jpg/500px-Poha_Chivda_-_Homemade_-_Maharashtra_-_The_healthy%2C_tasty_snack.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Poha_Chivda_-_Homemade_-_Maharashtra_-_The_healthy%2C_tasty_snack.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Sheetal Rabindran",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Poha_Chivda_-_Homemade_-_Maharashtra_-_The_healthy,_tasty_snack.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

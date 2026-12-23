@@ -29,7 +29,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Bread_slices.jpg/500px-Bread_slices.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Bread_slices.jpg",
+   "licence": "CC0",
+   "attribution": "Saral Shots",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Bread_slices.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -2013,7 +2019,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Fruit_cake_%2812687031114%29.jpg/500px-Fruit_cake_%2812687031114%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Fruit_cake_%2812687031114%29.jpg",
+   "licence": "CC BY-SA 2.0",
+   "attribution": "James Petts from London, England",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Fruit_cake_(12687031114).jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

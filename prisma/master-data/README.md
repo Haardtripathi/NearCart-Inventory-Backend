@@ -20,6 +20,36 @@ npx tsx prisma/import-master-data.ts --apply          # writes; safe to run agai
 - Nothing is deleted. `--deactivate-missing` hides master data rows that are no longer in the files.
 - A database that is not a local file needs `--allow-remote`. It also needs hosted photos, or `--allow-source-photos`.
 
+- Stopped halfway? Run the same command again: it writes only what is missing.
+
+### Category slugs
+
+- A category's `slug` is the common shop name (`milk`, `biscuits`, `chocolates`), so a shop that already has such a category keeps using it.
+- `takesOver` marks ten categories that `prisma/seed.ts` also makes (such as `dairy` and `biscuits`). The import updates that row and keeps its id, so there are no doubles. `--deactivate-missing` never hides them.
+- **`prisma/seed.ts` resets those ten. Run the import again after every seed.**
+
+## Load into the live database
+
+The migration that adds the barcode index must be in place first.
+
+1. On the computer that has the photo copies, with `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` set:
+
+   ```sh
+   npx tsx scripts/master-data/upload-photos.ts            # must say "0 without a local copy"
+   npx tsx scripts/master-data/upload-photos.ts --upload   # run again until it says "0 sent, 0 failed"
+   ```
+
+   It saves its progress every 50 photos in `hosted-photos.json`. Commit that file.
+2. Where `DATABASE_URL` and `DATABASE_AUTH_TOKEN` point at the live database, with that commit checked out:
+
+   ```sh
+   npx tsx prisma/import-master-data.ts --allow-remote             # dry run: read the counts
+   npx tsx prisma/import-master-data.ts --allow-remote --apply
+   npx tsx prisma/import-master-data.ts --allow-remote --apply     # must say "0 rows written"
+   ```
+
+`CLOUDINARY_UPLOAD_FOLDER` sets the folder; the photos go into its `master-catalog` subfolder.
+
 ## Change the data
 
 ```sh

@@ -4858,7 +4858,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/20220601_shelled_almonds.jpg/500px-20220601_shelled_almonds.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/20220601_shelled_almonds.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Abraham",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:20220601_shelled_almonds.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -5352,7 +5358,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/2023_Rodzynki_%281%29.jpg/500px-2023_Rodzynki_%281%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/2023_Rodzynki_%281%29.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Jacek Halicki",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:2023_Rodzynki_(1).jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -5614,7 +5626,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/123_365_Pistachios_%2851156298304%29.jpg/500px-123_365_Pistachios_%2851156298304%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/123_365_Pistachios_%2851156298304%29.jpg",
+   "licence": "CC BY 2.0",
+   "attribution": "Judy Gallagher",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:123_365_Pistachios_(51156298304).jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

@@ -1,0 +1,94 @@
+[
+ {
+  "code": "grocery_johnsons_baby_soap",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Soap",
+   "HI": "जॉनसन बेबी साबुन",
+   "GU": "જોહ્ન્સન બેબી સાબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sabun"
+   },
+   {
+    "language": "EN",
+    "value": "sabu"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012116647"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012116647",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "75G",
+    "names": {
+     "EN": "75 g",
+     "HI": "75 ग्राम",
+     "GU": "75 ગ્રામ"
+    },
+    "skuSuffix": "75G",
+    "barcode": "8901012116647",
+    "attributes": {
+     "size": "75 g",
+     "netQuantity": 75.0,
+     "netUnit": "g"
+    },
+    "weight": 75.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116647"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116647",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

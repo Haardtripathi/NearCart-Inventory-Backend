@@ -1,55 +1,33 @@
-@pharmacy_health_antiseptic dettol
-~ Antiseptic Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|detol;first aid|b1461=25ml p408=125ml b1462=250ml* p409=550ml
-@pharmacy_health_antiseptic savlon
-~ Antiseptic Disinfectant Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|first aid|p471=50ml f13170=100ml b2977=500ml*
-@pharmacy_health_antiseptic himalaya
-~ Antiseptic Cream|~ एंटीसेप्टिक क्रीम|~ એન્ટિસેપ્ટિક ક્રીમ|first aid|p300=20g
-@pharmacy_health_firstaid hansaplast
-~ Wash Proof Plaster|~ वॉश प्रूफ पट्टी|~ વોશ પ્રૂફ પટ્ટી|bandaid;band aid;patti;bandage|p739=8pcs
-~ Corn Removal Plaster|~ कॉर्न प्लास्टर|~ કોર્ન પ્લાસ્ટર|kapasi;corn cap|p740=4pcs-
-~ Fixation Tape Soft|~ फिक्सेशन टेप|~ ફિક્સેશન ટેપ|patti;tape|p741=1pcs
-~ Pain Relief Patch|~ पेन रिलीफ पैच|~ પેઇન રિલીફ પેચ|dard patti|p738=10pcs
-@pharmacy_health_balm vicks
-~ VapoRub|~ वेपोरब|~ વેપોરબ|balm;bam;sardi|p135=25ml p139=50ml*
-~ VapoRub Xtra Strong|~ वेपोरब एक्स्ट्रा स्ट्रॉन्ग|~ વેપોરબ એક્સ્ટ્રા સ્ટ્રોંગ|balm;bam|p130=50ml
-~ BabyRub|~ बेबीरब|~ બેબીરબ|baby balm|p133=25ml p132=50ml*
-~ Inhaler|~ इनहेलर|~ ઇન્હેલર|nak;sardi|b346=0.5ml b353=2pcs
-@pharmacy_health_digestive vicks
-~ Cough Drops Ginger|~ कफ ड्रॉप्स अदरक|~ કફ ડ્રોપ્સ આદુ|goli;khansi;udhras|p122=20pcs
-~ Medicated Throat Lozenges|~ थ्रोट लोज़ेंजेस|~ થ્રોટ લોઝેન્જીસ|goli;khansi;udhras|b366=40g
-@pharmacy_health_balm zandu_balm
-~|~|~|bam;headache;sir dard|b1364=50ml
-@pharmacy_health_balm amrutanjan
-~ Extra Power Pain Balm|~ एक्स्ट्रा पावर बाम|~ એક્સ્ટ્રા પાવર બામ|bam;headache|b1661=50ml
-~ Headache Roll-On|~ रोल ऑन|~ રોલ ઓન|bam;headache|p489=10ml^
-@pharmacy_health_balm iodex
-~ Balm|~ बाम|~ બામ|bam;dard;dukhavo|b1641=40g
-@pharmacy_health_balm moov
-~ Pain Relief Cream|~ पेन रिलीफ क्रीम|~ પેઇન રિલીફ ક્રીમ|dard;kamar dard;muv|p313=15g b1283=30g p312=50g*
-@pharmacy_health_balm volini
-~ Pain Relief Gel|~ पेन रिलीफ जेल|~ પેઇન રિલીફ જેલ|dard;dukhavo|b1397=50g
-~ Pain Relief Spray|~ पेन रिलीफ स्प्रे|~ પેઇન રિલીફ સ્પ્રે|dard|p99=15g b1398=40g*
-@pharmacy_health_balm mentho_plus
-~ Balm|~ बाम|~ બામ|bam;headache|b1344=9ml
-@pharmacy_health_balm himalaya
-~ Cold Balm|~ कोल्ड बाम|~ કોલ્ડ બામ|bam;sardi|b1146=45g
-@pharmacy_health_digestive woodwards
-~ Gripe Water|~ ग्राइप वॉटर|~ ગ્રાઇપ વોટર|baby gas|p545=200ml
-@pharmacy_health_digestive patanjali
-~ Lavan Bhaskar Churna|~ लवणभास्कर चूर्ण|~ લવણભાસ્કર ચૂર્ણ|churan;gas|p598=100g
-@pharmacy_health_wellness patanjali
-~ Ashwagandha Powder|~ अश्वगंधा पाउडर|~ અશ્વગંધા પાવડર|asgandh|p597=100g
-~ Shunthi Churna|~ शुंठी चूर्ण|~ સૂંઠ ચૂર્ણ|sonth;sunth;dry ginger|p599=100g
-@pharmacy_hygiene_feminine whisper
-~ Ultra Clean Sanitary Pads XL+|~ अल्ट्रा क्लीन सैनिटरी पैड XL+|~ અલ્ટ્રા ક્લીન સેનિટરી પેડ XL+|napkin;pads;period|p126=15pcs^
-@pharmacy_hygiene_feminine stayfree
-@pharmacy_hygiene_feminine vwash
-~ Intimate Hygiene Wash|~ इंटिमेट वॉश|~ ઇન્ટિમેટ વોશ|vagina wash|p251=200ml b832=350ml*
-@pharmacy_health_ors electral
-~ ORS Powder|~ ओआरएस पाउडर|~ ઓઆરએસ પાવડર|ors;dehydration;namak cheeni;loose motion|f6481=21.8g
-~ ORS Orange|~ ओआरएस ऑरेंज|~ ઓઆરએસ ઓરેન્જ|ors;dehydration|f15191=4.4g
-@pharmacy_health_ors prolyte
-~ ORS Drink Orange|~ ओआरएस ऑरेंज|~ ઓઆરએસ ઓરેન્જ|ors;dehydration|f9949=200ml
-~ ORS Drink Apple|~ ओआरएस एप्पल|~ ઓઆરએસ એપલ|ors;dehydration|f12018=200ml
-@pharmacy_health_ors oralyte
-~ ORS Powder Orange|~ ओआरएस ऑरेंज|~ ઓઆરએસ ઓરેન્જ|ors;dehydration|f12256=21g
+dettol_antiseptic_liquid|pharmacy_health_antiseptic|dettol|~ Antiseptic Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|detol;first aid|8901396350101=25ml 8901396350200=125ml 8901396350309=250ml* 8901396354604=550ml
+savlon_antiseptic_disinfectant_liquid|pharmacy_health_antiseptic|savlon|~ Antiseptic Disinfectant Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|first aid|8901725973117=50ml 8901725973124=100ml 8911725073106=500ml*
+himalaya_antiseptic_cream|pharmacy_health_antiseptic|himalaya|~ Antiseptic Cream|~ एंटीसेप्टिक क्रीम|~ એન્ટિસેપ્ટિક ક્રીમ|first aid|8901138509026=20g
+hansaplast_wash_proof_plaster|pharmacy_health_firstaid|hansaplast|~ Wash Proof Plaster|~ वॉश प्रूफ पट्टी|~ વોશ પ્રૂફ પટ્ટી|bandaid;band aid;patti;bandage|8906004680472=8pcs
+hansaplast_corn_removal_plaster|pharmacy_health_firstaid|hansaplast|~ Corn Removal Plaster|~ कॉर्न प्लास्टर|~ કોર્ન પ્લાસ્ટર|kapasi;corn cap|8906004680502=4pcs-
+hansaplast_fixation_tape_soft|pharmacy_health_firstaid|hansaplast|~ Fixation Tape Soft|~ फिक्सेशन टेप|~ ફિક્સેશન ટેપ|patti;tape|8906004680939=1pcs
+hansaplast_pain_relief_patch|pharmacy_health_firstaid|hansaplast|~ Pain Relief Patch|~ पेन रिलीफ पैच|~ પેઇન રિલીફ પેચ|dard patti|8906004680274=10pcs
+vicks_vaporub|pharmacy_health_balm|vicks|~ VapoRub|~ वेपोरब|~ વેપોરબ|balm;bam;sardi|4987176191205=25ml 4987176244987=50ml*
+vicks_vaporub_xtra_strong|pharmacy_health_balm|vicks|~ VapoRub Xtra Strong|~ वेपोरब एक्स्ट्रा स्ट्रॉन्ग|~ વેપોરબ એક્સ્ટ્રા સ્ટ્રોંગ|balm;bam|4987176147349=50ml
+vicks_babyrub|pharmacy_health_balm|vicks|~ BabyRub|~ बेबीरब|~ બેબીરબ|baby balm|4987176168405=25ml 4987176168399=50ml*
+vicks_inhaler|pharmacy_health_balm|vicks|~ Inhaler|~ इनहेलर|~ ઇન્હેલર|nak;sardi|4987176131331=0.5ml 4987176191380=2pcs
+vicks_cough_drops_ginger|pharmacy_health_digestive|vicks|~ Cough Drops Ginger|~ कफ ड्रॉप्स अदरक|~ કફ ડ્રોપ્સ આદુ|goli;khansi;udhras|4987176033697=20pcs
+vicks_medicated_throat_lozenges|pharmacy_health_digestive|vicks|~ Medicated Throat Lozenges|~ थ्रोट लोज़ेंजेस|~ થ્રોટ લોઝેન્જીસ|goli;khansi;udhras|4987176265395=40g
+zandu_balm|pharmacy_health_balm|zandu_balm|~|~|~|bam;headache;sir dard|8901248701488=50ml
+amrutanjan_extra_power_pain_balm|pharmacy_health_balm|amrutanjan|~ Extra Power Pain Balm|~ एक्स्ट्रा पावर बाम|~ એક્સ્ટ્રા પાવર બામ|bam;headache|8901803001404=50ml
+amrutanjan_headache_roll_on|pharmacy_health_balm|amrutanjan|~ Headache Roll-On|~ रोल ऑन|~ રોલ ઓન|bam;headache|8901803000162=10ml^
+iodex_balm|pharmacy_health_balm|iodex|~ Balm|~ बाम|~ બામ|bam;dard;dukhavo|8901571012459=40g
+moov_pain_relief_cream|pharmacy_health_balm|moov|~ Pain Relief Cream|~ पेन रिलीफ क्रीम|~ પેઇન રિલીફ ક્રીમ|dard;kamar dard;muv|8901177100857=15g 8901177104008=30g 8901177100505=50g*
+volini_pain_relief_gel|pharmacy_health_balm|volini|~ Pain Relief Gel|~ पेन रिलीफ जेल|~ પેઇન રિલીફ જેલ|dard;dukhavo|8901296016961=50g
+volini_pain_relief_spray|pharmacy_health_balm|volini|~ Pain Relief Spray|~ पेन रिलीफ स्प्रे|~ પેઇન રિલીફ સ્પ્રે|dard|3948296024690=15g 8901296038550=40g*
+mentho_plus_balm|pharmacy_health_balm|mentho_plus|~ Balm|~ बाम|~ બામ|bam;headache|8901248226141=9ml
+himalaya_cold_balm|pharmacy_health_balm|himalaya|~ Cold Balm|~ कोल्ड बाम|~ કોલ્ડ બામ|bam;sardi|8901138500443=45g
+woodwards_gripe_water|pharmacy_health_digestive|woodwards|~ Gripe Water|~ ग्राइप वॉटर|~ ગ્રાઇપ વોટર|baby gas|8902618000026=200ml
+patanjali_lavan_bhaskar_churna|pharmacy_health_digestive|patanjali|~ Lavan Bhaskar Churna|~ लवणभास्कर चूर्ण|~ લવણભાસ્કર ચૂર્ણ|churan;gas|8904049110855=100g
+patanjali_ashwagandha_powder|pharmacy_health_wellness|patanjali|~ Ashwagandha Powder|~ अश्वगंधा पाउडर|~ અશ્વગંધા પાવડર|asgandh|8904049110183=100g
+patanjali_shunthi_churna|pharmacy_health_wellness|patanjali|~ Shunthi Churna|~ शुंठी चूर्ण|~ સૂંઠ ચૂર્ણ|sonth;sunth;dry ginger|8904049112156=100g
+whisper_ultra_clean_sanitary_pads_xl|pharmacy_hygiene_feminine|whisper|~ Ultra Clean Sanitary Pads XL+|~ अल्ट्रा क्लीन सैनिटरी पैड XL+|~ અલ્ટ્રા ક્લીન સેનિટરી પેડ XL+|napkin;pads;period|4987176087584=15pcs^
+vwash_intimate_hygiene_wash|pharmacy_hygiene_feminine|vwash|~ Intimate Hygiene Wash|~ इंटिमेट वॉश|~ ઇન્ટિમેટ વોશ|vagina wash|8901030815928=200ml 8901030815935=350ml*
+electral_ors_powder|pharmacy_health_ors|electral|~ ORS Powder|~ ओआरएस पाउडर|~ ઓઆરએસ પાવડર|ors;dehydration;namak cheeni;loose motion|8902346012353=21.8g
+electral_ors_orange|pharmacy_health_ors|electral|~ ORS Orange|~ ओआरएस ऑरेंज|~ ઓઆરએસ ઓરેન્જ|ors;dehydration|8902346012414=4.4g
+prolyte_ors_drink_orange|pharmacy_health_ors|prolyte|~ ORS Drink Orange|~ ओआरएस ऑरेंज|~ ઓઆરએસ ઓરેન્જ|ors;dehydration|8901117250000=200ml
+prolyte_ors_drink_apple|pharmacy_health_ors|prolyte|~ ORS Drink Apple|~ ओआरएस एप्पल|~ ઓઆરએસ એપલ|ors;dehydration|8901117249998=200ml
+oralyte_ors_powder_orange|pharmacy_health_ors|oralyte|~ ORS Powder Orange|~ ओआरएस ऑरेंज|~ ઓઆરએસ ઓરેન્જ|ors;dehydration|8904250603962=21g

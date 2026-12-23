@@ -8709,7 +8709,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/A_closeup_of_puffed_rice.JPG/500px-A_closeup_of_puffed_rice.JPG",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/A_closeup_of_puffed_rice.JPG",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Thamizhpparithi Maari",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:A_closeup_of_puffed_rice.JPG"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -8801,7 +8807,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Guangxi_big_sago.jpg/500px-Guangxi_big_sago.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Guangxi_big_sago.jpg",
+   "licence": "CC0",
+   "attribution": "Fumikas Sagisavas",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Guangxi_big_sago.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -9861,7 +9873,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Farine_de_mil.jpg/500px-Farine_de_mil.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Farine_de_mil.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Kalsoum17",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Farine_de_mil.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -10045,7 +10063,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Rice_Flour_%28Pitha_Guri%29.jpg/500px-Rice_Flour_%28Pitha_Guri%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Rice_Flour_%28Pitha_Guri%29.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "দিব্য দত্ত",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Rice_Flour_(Pitha_Guri).jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -10137,7 +10161,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Farine_de_ma%C3%AFs_dans_un_r%C3%A9cipient_03.jpg/500px-Farine_de_ma%C3%AFs_dans_un_r%C3%A9cipient_03.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Farine_de_ma%C3%AFs_dans_un_r%C3%A9cipient_03.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "SMKMAYER",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Farine_de_ma%C3%AFs_dans_un_r%C3%A9cipient_03.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -10793,7 +10823,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/White_rice_on_a_brown_table.jpg/500px-White_rice_on_a_brown_table.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/White_rice_on_a_brown_table.jpg",
+   "licence": "CC0",
+   "attribution": "ImageParty",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:White_rice_on_a_brown_table.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -10929,7 +10965,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Basmati_Rice_India%2C_raw.jpg/500px-Basmati_Rice_India%2C_raw.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Basmati_Rice_India%2C_raw.jpg",
+   "licence": "CC BY 2.0",
+   "attribution": "cookbookman17",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Basmati_Rice_India,_raw.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -11601,7 +11643,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Tur_Dal.JPG/500px-Tur_Dal.JPG",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Tur_Dal.JPG",
+   "licence": "Public domain",
+   "attribution": "Miansari66",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Tur_Dal.JPG"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -11817,7 +11865,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Moong_Dal.jpg/500px-Moong_Dal.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Moong_Dal.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Sudeshna Banerjee",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Moong_Dal.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

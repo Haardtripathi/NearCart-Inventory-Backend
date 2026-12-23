@@ -1,0 +1,486 @@
+[
+ {
+  "code": "grocery_parle_g",
+  "categoryCode": "grocery_bakery_biscuits",
+  "brandCode": "parle",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Parle-G Original Gluco Biscuits",
+   "HI": "पारले-जी ओरिजिनल ग्लूको बिस्किट",
+   "GU": "પારલે-જી ઓરિજિનલ ગ્લુકો બિસ્કિટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "glucose"
+   },
+   {
+    "language": "EN",
+    "value": "parleji"
+   },
+   {
+    "language": "EN",
+    "value": "biscuit"
+   },
+   {
+    "language": "EN",
+    "value": "biskit"
+   },
+   {
+    "language": "HI",
+    "value": "बिस्कुट"
+   },
+   {
+    "language": "GU",
+    "value": "બિસ્કિટ"
+   },
+   {
+    "language": "EN",
+    "value": "parle g"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/171/990/2413/front_en.23.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/990/2413/front_en.23.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901719902413"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901719902413",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "55G",
+    "names": {
+     "EN": "55 g",
+     "HI": "55 ग्राम",
+     "GU": "55 ગ્રામ"
+    },
+    "skuSuffix": "55G",
+    "barcode": "8901719112393",
+    "attributes": {
+     "size": "55 g",
+     "netQuantity": 55.0,
+     "netUnit": "g"
+    },
+    "weight": 55.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/171/911/2393/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/911/2393/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901719112393"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901719112393",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "80G",
+    "names": {
+     "EN": "80 g",
+     "HI": "80 ग्राम",
+     "GU": "80 ગ્રામ"
+    },
+    "skuSuffix": "80G",
+    "barcode": "8901719100956",
+    "attributes": {
+     "size": "80 g",
+     "netQuantity": 80.0,
+     "netUnit": "g"
+    },
+    "weight": 80.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/171/910/0956/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/910/0956/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901719100956"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901719100956",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901719128462",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/171/912/8462/front_en.10.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/912/8462/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901719128462"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901719128462",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8901719123870",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/171/912/3870/front_en.27.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/912/3870/front_en.27.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901719123870"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901719123870",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "300G",
+    "names": {
+     "EN": "300 g",
+     "HI": "300 ग्राम",
+     "GU": "300 ગ્રામ"
+    },
+    "skuSuffix": "300G",
+    "barcode": "8901719902413",
+    "attributes": {
+     "size": "300 g",
+     "netQuantity": 300.0,
+     "netUnit": "g"
+    },
+    "weight": 300.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 50,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/171/990/2413/front_en.23.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/990/2413/front_en.23.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901719902413"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901719902413",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "800G",
+    "names": {
+     "EN": "800 g",
+     "HI": "800 ग्राम",
+     "GU": "800 ગ્રામ"
+    },
+    "skuSuffix": "800G",
+    "barcode": "8901719123894",
+    "attributes": {
+     "size": "800 g",
+     "netQuantity": 800.0,
+     "netUnit": "g"
+    },
+    "weight": 800.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 60,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/171/912/3894/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/912/3894/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901719123894"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901719123894",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_britannia_bourbon",
+  "categoryCode": "grocery_bakery_biscuits",
+  "brandCode": "britannia",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Britannia Bourbon Chocolate Cream Biscuits",
+   "HI": "ब्रिटानिया बॉर्बन चॉकलेट क्रीम बिस्किट",
+   "GU": "બ્રિટાનિયા બોર્બન ચોકલેટ ક્રીમ બિસ્કિટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "borbon"
+   },
+   {
+    "language": "EN",
+    "value": "biscuit"
+   },
+   {
+    "language": "EN",
+    "value": "biskit"
+   },
+   {
+    "language": "HI",
+    "value": "बिस्कुट"
+   },
+   {
+    "language": "GU",
+    "value": "બિસ્કિટ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/106/313/9206/front_en.20.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/313/9206/front_en.20.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901063139206"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901063139206",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "60G",
+    "names": {
+     "EN": "60 g",
+     "HI": "60 ग्राम",
+     "GU": "60 ગ્રામ"
+    },
+    "skuSuffix": "60G",
+    "barcode": "8901063139190",
+    "attributes": {
+     "size": "60 g",
+     "netQuantity": 60.0,
+     "netUnit": "g"
+    },
+    "weight": 60.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/106/313/9190/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/313/9190/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901063139190"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901063139190",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901063139336",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/106/313/9336/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/313/9336/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901063139336"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901063139336",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "120G",
+    "names": {
+     "EN": "120 g",
+     "HI": "120 ग्राम",
+     "GU": "120 ગ્રામ"
+    },
+    "skuSuffix": "120G",
+    "barcode": "8901063139206",
+    "attributes": {
+     "size": "120 g",
+     "netQuantity": 120.0,
+     "netUnit": "g"
+    },
+    "weight": 120.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/106/313/9206/front_en.20.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/313/9206/front_en.20.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901063139206"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901063139206",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "150G",
+    "names": {
+     "EN": "150 g",
+     "HI": "150 ग्राम",
+     "GU": "150 ગ્રામ"
+    },
+    "skuSuffix": "150G",
+    "barcode": "8901063139213",
+    "attributes": {
+     "size": "150 g",
+     "netQuantity": 150.0,
+     "netUnit": "g"
+    },
+    "weight": 150.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/106/313/9213/front_en.24.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/313/9213/front_en.24.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901063139213"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901063139213",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "390G",
+    "names": {
+     "EN": "390 g",
+     "HI": "390 ग्राम",
+     "GU": "390 ગ્રામ"
+    },
+    "skuSuffix": "390G",
+    "barcode": "8901063136441",
+    "attributes": {
+     "size": "390 g",
+     "netQuantity": 390.0,
+     "netUnit": "g"
+    },
+    "weight": 390.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 50,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901063136441",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

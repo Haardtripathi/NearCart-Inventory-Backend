@@ -194,15 +194,15 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6807/front_xx.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6807/front_xx.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/101/211/6807/front_xx.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/101/211/6807/front_xx.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116807"
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901012116807"
     },
     "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/8901012116807",
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901012116807",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -941,15 +941,15 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openproductsfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
-   "originalUrl": "https://images.openproductsfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Products Facts contributors",
-   "sourcePage": "https://world.openproductsfacts.org/product/8901012155080"
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901012155080"
   },
   "source": {
-   "name": "Open Products Facts",
-   "url": "https://world.openproductsfacts.org/product/8901012155080",
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901012155080",
    "licence": "ODbL 1.0",
    "fetchedAt": "2026-12-23"
   },
@@ -975,15 +975,15 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901012155080"
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901012155080"
     },
     "source": {
-     "name": "Open Products Facts",
-     "url": "https://world.openproductsfacts.org/product/8901012155080",
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901012155080",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -1117,15 +1117,15 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openbeautyfacts.org/images/products/890/113/851/3153/front_en.17.400.jpg",
-   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/3153/front_en.17.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/113/851/3153/front_en.6.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/113/851/3153/front_en.6.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Beauty Facts contributors",
-   "sourcePage": "https://world.openbeautyfacts.org/product/8901138513153"
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901138513153"
   },
   "source": {
-   "name": "Open Beauty Facts",
-   "url": "https://world.openbeautyfacts.org/product/8901138513153",
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901138513153",
    "licence": "ODbL 1.0",
    "fetchedAt": "2026-12-23"
   },
@@ -1151,15 +1151,15 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/113/851/3153/front_en.17.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/3153/front_en.17.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/113/851/3153/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/113/851/3153/front_en.6.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901138513153"
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901138513153"
     },
     "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/8901138513153",
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901138513153",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }

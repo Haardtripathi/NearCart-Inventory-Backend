@@ -13691,7 +13691,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Nigerian_Sesame_seeds_the_superfood_rich_in_livegiving_nutrients.jpg/500px-Nigerian_Sesame_seeds_the_superfood_rich_in_livegiving_nutrients.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Nigerian_Sesame_seeds_the_superfood_rich_in_livegiving_nutrients.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Zend2020",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Nigerian_Sesame_seeds_the_superfood_rich_in_livegiving_nutrients.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -14774,11 +14780,11 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Pestle_and_Mortar_with_peppercorns.jpg/500px-Pestle_and_Mortar_with_peppercorns.jpg",
-   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Pestle_and_Mortar_with_peppercorns.jpg",
-   "licence": "CC BY 3.0",
-   "attribution": "Gisela Francisco",
-   "sourcePage": "https://commons.wikimedia.org/wiki/File:Pestle_and_Mortar_with_peppercorns.jpg"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Black_pepper_grains.jpg/500px-Black_pepper_grains.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Black_pepper_grains.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Mauro Cateb",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Black_pepper_grains.jpg"
   },
   "source": {
    "name": "NearCart",
@@ -15347,7 +15353,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Dried_chili_peppers.jpg/500px-Dried_chili_peppers.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Dried_chili_peppers.jpg",
+   "licence": "CC BY-SA 2.0",
+   "attribution": "Twentyfour Students from Bangkok, Thailand",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Dried_chili_peppers.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

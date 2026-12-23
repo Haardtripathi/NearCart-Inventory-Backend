@@ -141,3 +141,31 @@ glucon_d|Glucon-D|ग्लूकोन-डी|ગ્લુકોન-ડી|gluc
 mapro|Mapro|मैप्रो|મેપ્રો|
 malas|Mala's|मालाज़|માલાઝ|
 b_fizz|B Fizz|बी फ़िज़|બી ફિઝ|bfizz
+cadbury|Cadbury|कैडबरी|કેડબરી|cadbary;dairy milk
+kitkat|Nestlé KitKat|नेस्ले किटकैट|નેસ્લે કિટકેટ|kit kat
+munch|Nestlé Munch|नेस्ले मंच|નેસ્લે મંચ|
+nestle|Nestlé|नेस्ले|નેસ્લે|nestle
+everyday|Nestlé Everyday|नेस्ले एवरीडे|નેસ્લે એવરીડે|nestle everyday
+milkmaid|Nestlé Milkmaid|नेस्ले मिल्कमेड|નેસ્લે મિલ્કમેડ|condensed milk
+snickers|Snickers|स्निकर्स|સ્નિકર્સ|
+galaxy|Galaxy|गैलेक्सी|ગેલેક્સી|
+bounty|Bounty|बाउंटी|બાઉન્ટી|
+hersheys|Hershey's|हर्शीज़|હર્શીઝ|hershey
+sofit|Sofit|सोफिट|સોફિટ|soya milk
+schmitten|Schmitten|श्मिटन|શ્મિટન|
+luvit|LuvIt|लविट|લવઇટ|
+alpenliebe|Alpenliebe|अल्पेनलिबे|આલ્પેનલીબે|alpenlibe
+chupa_chups|Chupa Chups|चुपा चुप्स|ચુપા ચુપ્સ|chupachups
+center_fresh|Center Fresh|सेंटर फ्रेश|સેન્ટર ફ્રેશ|
+happydent|Happydent|हैप्पीडेंट|હેપ્પીડેન્ટ|
+mentos|Mentos|मेंटोस|મેન્ટોસ|
+boomer|Boomer|बूमर|બૂમર|
+orbit|Orbit|ऑर्बिट|ઓર્બિટ|
+pulse|Pass Pass Pulse|पास पास पल्स|પાસ પાસ પલ્સ|pulse candy
+kopiko|Kopiko|कोपिको|કોપિકો|
+coffy_bite|Coffy Bite|कॉफी बाइट|કોફી બાઇટ|coffee bite
+polo|Nestlé Polo|नेस्ले पोलो|નેસ્લે પોલો|
+lotte|Lotte|लोटे|લોટે|
+orion|Orion|ओरियन|ઓરિયન|
+candyman|Candyman|कैंडीमैन|કેન્ડીમેન|
+fabelle|Fabelle|फैबेल|ફેબેલ|

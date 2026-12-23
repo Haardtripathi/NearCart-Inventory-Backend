@@ -1,0 +1,145 @@
+@sweets_chocolates cadbury
+~ Dairy Milk Chocolate|~ डेयरी मिल्क चॉकलेट|~ ડેરી મિલ્ક ચોકલેટ|dairymilk;choklet|f985=13.2g f782=20g f1522=52g*
+~ Dairy Milk Shots|~ डेयरी मिल्क शॉट्स|~ ડેરી મિલ્ક શોટ્સ|dairymilk|f5184=18g
+~ Dairy Milk Silk Chocolate|~ डेयरी मिल्क सिल्क|~ ડેરી મિલ્ક સિલ્ક|silk;dairymilk|f908=? f1596=250g
+~ Dairy Milk Silk Bubbly|~ डेयरी मिल्क सिल्क बबली|~ ડેરી મિલ્ક સિલ્ક બબલી|silk;dairymilk|f234=50g
+~ Dairy Milk Silk Fruit & Nut|~ सिल्क फ्रूट एंड नट|~ સિલ્ક ફ્રૂટ એન્ડ નટ|silk;dairymilk|f4629=137g
+~ Dairy Milk Silk Roast Almond|~ सिल्क रोस्ट आल्मंड|~ સિલ્ક રોસ્ટ આલ્મન્ડ|silk;badam;dairymilk|f1181=?
+~ Dairy Milk Silk Oreo|~ सिल्क ओरियो|~ સિલ્ક ઓરિયો|silk;dairymilk|f2775=60g
+~ Dairy Milk Crackle|~ डेयरी मिल्क क्रैकल|~ ડેરી મિલ્ક ક્રેકલ|dairymilk|f4608=?
+~ 5 Star Chocolate|~ 5 स्टार चॉकलेट|~ 5 સ્ટાર ચોકલેટ|five star|f7378=5g f1532=25g*
+~ Perk Chocolate|~ पर्क चॉकलेट|~ પર્ક ચોકલેટ||f237=13g* f239=14.3g
+~ Nutties|~ नटीज़|~ નટીઝ||f3946=30g
+~ Bournville Dark Chocolate|~ बॉर्नविल डार्क चॉकलेट|~ બોર્નવિલ ડાર્ક ચોકલેટ||f963=31g
+~ Lickables|~ लिकेबल्स|~ લિકેબલ્સ||f27052=20g
+@drinks_health cadbury
+~ Hot Chocolate Powder|~ हॉट चॉकलेट|~ હોટ ચોકલેટ|drinking chocolate|f997=200g
+@sweets_chocolates kitkat
+~ Chocolate|~ चॉकलेट|~ ચોકલેટ|wafer chocolate|f17351=19g f7553=28.5g f4714=38.5g f4005=55g*
+~ Delights Caramel|~ डिलाइट्स कैरामल|~ ડિલાઇટ્સ કેરેમલ||f13477=50g
+~ Delights Dark|~ डिलाइट्स डार्क|~ ડિલાઇટ્સ ડાર્ક||f25476=50g
+~ Dark Chocolate|~ डार्क चॉकलेट|~ ડાર્ક ચોકલેટ||f11422=150g
+@sweets_chocolates munch
+~ Chocolate Wafer|~ चॉकलेट वेफर|~ ચોકલેટ વેફર||f6593=8.9g f3386=10.4g f22430=17.4g* f24839=168.3g
+~ Max|~ मैक्स|~ મેક્સ||f14427=38.5g f8311=42g*
+~ Nuts|~ नट्स|~ નટ્સ||f6046=30g
+@sweets_chocolates nestle
+~ Milkybar|~ मिल्कीबार|~ મિલ્કીબાર|white chocolate;milky bar|f21124=10g f22078=24.5g* f4977=42g
+~ Milkybar Moosha|~ मिल्कीबार मूशा|~ મિલ્કીબાર મૂશા||f9340=38g
+@sweets_candy polo
+~ Mint|~ मिंट|~ મિન્ટ|mint candy;goli|f10058=12g* f22354=24g
+@dairy_cream_powder everyday
+~ Dairy Whitener|~ मिल्क पाउडर|~ મિલ્ક પાવડર|milk powder;doodh powder|f13660=15g f13288=400g* f14278=1kg
+@dairy_cream_powder milkmaid
+~ Condensed Milk|~ कंडेंस्ड मिल्क|~ કન્ડેન્સ્ડ મિલ્ક|mithai mate|f28686=190g f9080=380g*
+@sweets_chocolates snickers
+~ Peanut Chocolate Bar|~ मूंगफली चॉकलेट|~ સીંગ ચોકલેટ||f11007=12g f2516=22g f9700=45g*
+~ Butterscotch|~ बटरस्कॉच|~ બટરસ્કોચ||f9888=40g
+~ Kesar Pista|~ केसर पिस्ता|~ કેસર પિસ્તા||f6201=42g
+~ Miniatures|~ मिनिएचर्स|~ મિનિએચર્સ||f19438=120g
+@sweets_chocolates galaxy
+~ Smooth Milk Chocolate|~ स्मूद मिल्क चॉकलेट|~ સ્મૂધ મિલ્ક ચોકલેટ||f8463=20g f6142=30g f8458=56g* f8460=110g
+~ Crispy|~ क्रिस्पी|~ ક્રિસ્પી||f6135=9g f8462=18g*
+~ Fruit & Nut|~ फ्रूट एंड नट|~ ફ્રૂટ એન્ડ નટ||f8459=100g
+~ Fusions Dark Chocolate|~ फ्यूज़न्स डार्क चॉकलेट|~ ફ્યુઝન્સ ડાર્ક ચોકલેટ||f9823=110g
+@sweets_chocolates bounty
+~ Miniatures|~ मिनिएचर्स|~ મિનિએચર્સ|coconut chocolate|f6129=130g
+@sweets_chocolates hersheys
+~ Kisses Milk Chocolate|~ किसेज़|~ કિસીઝ||f16204=100.8g
+~ Kisses Assorted|~ किसेज़ असॉर्टेड|~ કિસીઝ એસોર્ટેડ||f19221=129g
+~ Milk Chocolate Bar|~ मिल्क चॉकलेट|~ મિલ્ક ચોકલેટ||f29338=38g
+~ Cookies 'n' Creme Bar|~ कुकीज़ एन क्रीम|~ કુકીઝ એન ક્રીમ||f32434=38g f27434=90g*
+~ Exotic Dark Chocolate|~ एक्ज़ॉटिक डार्क|~ એક્ઝોટિક ડાર્ક||f10669=100g
+~ Special Dark Chocolate|~ स्पेशल डार्क|~ સ્પેશિયલ ડાર્ક||f37290=90g
+@instant_baking hersheys
+~ Chocolate Syrup|~ चॉकलेट सिरप|~ ચોકલેટ સિરપ|choco syrup|f3477=200g f195=623g*
+~ Cocoa Powder|~ कोको पाउडर|~ કોકો પાવડર|coco powder|f10463=70g f20777=225g*
+@sauces_jam hersheys
+~ Cocoa Spread|~ कोको स्प्रेड|~ કોકો સ્પ્રેડ|chocolate spread|f1759=350g
+~ Cocoa Spread with Almond|~ कोको स्प्रेड बादाम|~ કોકો સ્પ્રેડ બદામ|chocolate spread|f5646=150g
+@dairy_milk_drinks hersheys
+~ Milkshake Chocolate|~ मिल्कशेक चॉकलेट|~ મિલ્કશેક ચોકલેટ||f4313=180ml
+~ Milkshake Strawberry|~ मिल्कशेक स्ट्रॉबेरी|~ મિલ્કશેક સ્ટ્રોબેરી||f6934=180ml
+~ Milkshake Almond|~ मिल्कशेक बादाम|~ મિલ્કશેક બદામ||f8634=180ml
+~ Milkshake Cookies 'n' Creme|~ मिल्कशेक कुकीज़ एन क्रीम|~ મિલ્કશેક કુકીઝ એન ક્રીમ||f14036=180ml
+@drinks_health hersheys
+~ Hot Chocolate Powder|~ हॉट चॉकलेट|~ હોટ ચોકલેટ||f9506=240g
+@dairy_milk_drinks sofit
+~ Soya Drink Vanilla|~ सोया ड्रिंक वनीला|~ સોયા ડ્રિંક વેનિલા|soy milk|f6700=1l
+~ Soya Drink Kesar Pista|~ सोया ड्रिंक केसर पिस्ता|~ સોયા ડ્રિંક કેસર પિસ્તા|soy milk|f5756=1l
+~ Soya Drink Chocolate|~ सोया ड्रिंक चॉकलेट|~ સોયા ડ્રિંક ચોકલેટ|soy milk|f6765=1l
+@sweets_chocolates amul
+~ Milk Chocolate|~ मिल्क चॉकलेट|~ મિલ્ક ચોકલેટ||f9940=100g
+~ Dark Chocolate|~ डार्क चॉकलेट|~ ડાર્ક ચોકલેટ||f843=40g f246=150g*
+~ Bitter Chocolate 75% Cacao|~ बिटर चॉकलेट|~ બિટર ચોકલેટ|dark chocolate|f22797=150g
+~ Bitter 90% Dark Chocolate|~ 90% डार्क चॉकलेट|~ 90% ડાર્ક ચોકલેટ|dark chocolate|f13662=150g
+~ 99% Cacao Dark Chocolate|~ 99% डार्क चॉकलेट|~ 99% ડાર્ક ચોકલેટ|dark chocolate|f4484=125g
+~ 55% Dark Chocolate|~ 55% डार्क चॉकलेट|~ 55% ડાર્ક ચોકલેટ||f17694=125g
+~ Fruit N Nut Dark Chocolate|~ फ्रूट एन नट डार्क चॉकलेट|~ ફ્રૂટ એન નટ ડાર્ક ચોકલેટ||f2739=150g
+~ Sugar Free Dark Chocolate|~ शुगर फ्री डार्क चॉकलेट|~ શુગર ફ્રી ડાર્ક ચોકલેટ||f18762=35g f1008=150g*
+~ Belgian Chocolate|~ बेल्जियन चॉकलेट|~ બેલ્જિયન ચોકલેટ||f1648=125g
+~ White Chocolate|~ व्हाइट चॉकलेट|~ વ્હાઇટ ચોકલેટ||f18045=150g
+~ Almond Bar|~ आल्मंड बार|~ આલ્મન્ડ બાર|badam|f22325=35g
+~ Chocominis|~ चोकोमिनिस|~ ચોકોમિનિસ||f2311=250g
+@sauces_jam amul
+~ Chocolate Spread Hazelnut|~ चॉकलेट स्प्रेड|~ ચોકલેટ સ્પ્રેડ||f27004=300g
+~ Peanut Spread Creamy|~ पीनट स्प्रेड|~ પીનટ સ્પ્રેડ|peanut butter|f6877=300g
+@snacks_papad amul
+~ Jiralu Masala Ghee Khakhra|~ जीरालु मसाला घी खाखरा|~ જીરાળુ મસાલા ઘી ખાખરા|khakhra;jeeralu|f26166=200g
+@sweets_chocolates schmitten
+~ Creamy Milk Chocolate|~ मिल्क चॉकलेट|~ મિલ્ક ચોકલેટ||f16490=20g
+~ Hoppits|~ हॉपिट्स|~ હોપિટ્સ||f18427=40g
+~ Hoppits Nougat|~ हॉपिट्स नूगा|~ હોપિટ્સ નૂગા||f18428=40g
+~ Hoppits Nuts|~ हॉपिट्स नट्स|~ હોપિટ્સ નટ્સ||f18429=40g
+@sweets_chocolates luvit
+~ Luscious Chocolate|~ लशियस चॉकलेट|~ લશિયસ ચોકલેટ||f12442=50g
+~ Luscious Fruit & Nut|~ लशियस फ्रूट एंड नट|~ લશિયસ ફ્રૂટ એન્ડ નટ||f30715=52g
+@sweets_chocolates fabelle
+~ Dessert Inspired Minis|~ मिनीज़|~ મિનીઝ||f17740=63g
+@sweets_candy parle
+~ Mango Bite|~ मैंगो बाइट|~ મેંગો બાઇટ|candy;goli;pipar|f8456=195g* f920=333.8g
+~ Kaccha Mango Bite|~ कच्चा मैंगो बाइट|~ કાચી મેંગો બાઇટ|kachi keri candy|f4706=198g
+~ Melody Chocolaty|~ मेलोडी चॉकलेटी|~ મેલોડી ચોકલેટી|toffee|f8469=175.95g
+~ Kismi Assorted Toffee|~ किस्मी टॉफी|~ કિસ્મી ટોફી|kismi|f4705=245.5g
+~ Poppins|~ पॉपिन्स|~ પોપિન્સ||f19637=?
+~ Orange Bite Candy|~ ऑरेंज बाइट|~ ઓરેન્જ બાઇટ|candy;goli|f6971=195g
+~ Mazelo Candy|~ मज़ेलो|~ મઝેલો||f4076=198g
+@sweets_candy alpenliebe
+~ Gold Caramel Candy|~ गोल्ड कैरामल|~ ગોલ્ડ કેરેમલ|toffee|f8372=156g
+~ Gold Cream Strawberry|~ गोल्ड क्रीम स्ट्रॉबेरी|~ ગોલ્ડ ક્રીમ સ્ટ્રોબેરી|toffee|f3740=152g
+~ Creamfills Butter Toffee|~ क्रीमफिल्स|~ ક્રીમફિલ્સ|toffee|f8466=144g
+~ Juzt Jelly|~ जस्ट जेली|~ જસ્ટ જેલી|jelly candy|f8467=140g
+~ Juzt Jelly Cars & Planes|~ जस्ट जेली कार|~ જસ્ટ જેલી કાર|jelly candy|f11399=71.5g
+@sweets_candy chupa_chups
+~ Lollipop|~ लॉलीपॉप|~ લોલીપોપ|lolipop|f5619=10g
+~ Sour Bites|~ बाइट्स|~ બાઇટ્સ||f2383=61.6g
+~ Sour Tubes|~ ट्यूब्स|~ ટ્યુબ્સ||f17913=80g
+@sweets_candy center_fresh
+~ Chewing Gum|~ च्युइंग गम|~ ચ્યુઇંગ ગમ|chingam|f4824=7.2g
+@sweets_candy happydent
+~ White Gum|~ व्हाइट गम|~ વ્હાઇટ ગમ|chingam|f29532=15.4g
+~ Wave Gum|~ वेव गम|~ વેવ ગમ|chingam|f7020=14.7g* f6806=28.9g
+@sweets_candy mentos
+~ Mint Chewy Toffee|~ मिंट|~ મિન્ટ||f10059=36.4g
+~ Pure Fresh Gum|~ प्योर फ्रेश गम|~ પ્યોર ફ્રેશ ગમ|chingam|f6670=54.6g
+@sweets_candy boomer
+~ Bubble Gum|~ बबल गम|~ બબલ ગમ|chingam|f11102=18.6g
+~ Krunch Strawberry|~ क्रंच स्ट्रॉबेरी|~ ક્રંચ સ્ટ્રોબેરી|chingam|f19211=28.8g
+@sweets_candy orbit
+~ Sweet Mint Gum|~ स्वीट मिंट गम|~ સ્વીટ મિન્ટ ગમ|chingam|f6141=22g
+~ Mixed Fruit Gum|~ मिक्स फ्रूट गम|~ મિક્સ ફ્રૂટ ગમ|chingam|f15267=22g* f28068=59.4g
+@sweets_candy pulse
+~ Kachcha Aam Candy|~ कच्चा आम|~ કાચી કેરી|goli;candy|f8455=209g
+@sweets_candy kopiko
+~ Coffee Candy|~ कॉफी कैंडी|~ કોફી કેન્ડી|toffee|f7503=161g
+@sweets_candy coffy_bite
+~ Toffee|~ टॉफी|~ ટોફી|coffee toffee|f8312=23g
+@sweets_candy candyman
+~ Choco Double Eclairs Jar|~ चोको डबल एक्लेयर्स|~ ચોકો ડબલ એક્લેર્સ|eclairs;toffee|f33938=875g
+~ Fruitee Fun|~ फ्रूटी फन|~ ફ્રૂટી ફન|candy;goli|f25987=250g
+@bakery_cakes lotte
+~ Choco Pie|~ चोको पाई|~ ચોકો પાઈ|chocopie|f12176=23g f4432=56g f201=168g* f6001=336g f9942=504g
+~ Fruto Pie Strawberry|~ फ्रूटो पाई|~ ફ્રૂટો પાઈ||f6972=276g
+@bakery_cakes orion
+~ Choco Pie|~ चोको पाई|~ ચોકો પાઈ|chocopie|f18977=28g f9915=56g f19200=336g*
+~ Choco Pie Strawberry|~ चोको पाई स्ट्रॉबेरी|~ ચોકો પાઈ સ્ટ્રોબેરી|chocopie|f16933=168g

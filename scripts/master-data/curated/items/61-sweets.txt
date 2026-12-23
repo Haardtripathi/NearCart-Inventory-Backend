@@ -19,8 +19,9 @@
 ~ Delights Dark|~ डिलाइट्स डार्क|~ ડિલાઇટ્સ ડાર્ક||f25476=50g
 ~ Dark Chocolate|~ डार्क चॉकलेट|~ ડાર્ક ચોકલેટ||f11422=150g
 @sweets_chocolates munch
-~ Chocolate Wafer|~ चॉकलेट वेफर|~ ચોકલેટ વેફર||f6593=8.9g f3386=10.4g f22430=17.4g* f24839=168.3g
+~ Chocolate Wafer|~ चॉकलेट वेफर|~ ચોકલેટ વેફર||f6593=8.9g f3386=10.4g f22430=17.4g*
 ~ Max|~ मैक्स|~ મેક્સ||f14427=38.5g f8311=42g*
+~ Bites|~ बाइट्स|~ બાઇટ્સ||f24839=168.3g
 ~ Nuts|~ नट्स|~ નટ્સ||f6046=30g
 @sweets_chocolates nestle
 ~ Milkybar|~ मिल्कीबार|~ મિલ્કીબાર|white chocolate;milky bar|f21124=10g f22078=24.5g* f4977=42g
@@ -138,5 +139,5 @@
 ~ Choco Pie|~ चोको पाई|~ ચોકો પાઈ|chocopie|f12176=23g f4432=56g f201=168g* f6001=336g f9942=504g
 ~ Fruto Pie Strawberry|~ फ्रूटो पाई|~ ફ્રૂટો પાઈ||f6972=276g
 @bakery_cakes orion
-~ Choco Pie|~ चोको पाई|~ ચોકો પાઈ|chocopie|f18977=28g f9915=56g f19200=336g*
+~ Choco Pie|~ चोको पाई|~ ચોકો પાઈ|chocopie|f9915=56g f19200=336g*
 ~ Choco Pie Strawberry|~ चोको पाई स्ट्रॉबेरी|~ ચોકો પાઈ સ્ટ્રોબેરી|chocopie|f16933=168g

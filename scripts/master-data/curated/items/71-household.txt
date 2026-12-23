@@ -1,7 +1,7 @@
 @household_laundry surf_excel
-~ Easy Wash Detergent Powder|~ ईज़ी वॉश पाउडर|~ ઈઝી વોશ પાવડર|sarf;washing powder;kapda dhova no powder|p921=500g b2876=1kg*
+~ Easy Wash Detergent Powder|~ ईज़ी वॉश पाउडर|~ ઈઝી વોશ પાવડર|sarf;washing powder;kapda dhova no powder|p921=500g b2876=1kg* b2857=80g
 ~ Quick Wash Detergent Powder|~ क्विक वॉश पाउडर|~ ક્વિક વોશ પાવડર|sarf;washing powder|p914=65g p912=1kg*
-~ Detergent Bar|~ डिटर्जेंट साबुन|~ ડિટર્જન્ટ સાબુ|kapde ka sabun;kapda no sabu|p259=75g b2857=80g p922=250g*
+~ Detergent Bar|~ डिटर्जेंट साबुन|~ ડિટર્જન્ટ સાબુ|kapde ka sabun;kapda no sabu|p259=75g p922=250g*
 ~ Matic Front Load Liquid|~ मैटिक फ्रंट लोड लिक्विड|~ મેટિક ફ્રન્ટ લોડ લિક્વિડ|machine liquid|p925=1l
 ~ Matic Top Load Liquid|~ मैटिक टॉप लोड लिक्विड|~ મેટિક ટોપ લોડ લિક્વિડ|machine liquid|p924=1l
 ~ Matic Top Load Powder|~ मैटिक टॉप लोड पाउडर|~ મેટિક ટોપ લોડ પાવડર|machine powder|p242=6kg

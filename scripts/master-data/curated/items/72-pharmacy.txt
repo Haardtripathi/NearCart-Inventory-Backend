@@ -1,5 +1,5 @@
 @pharmacy_health_antiseptic dettol
-~ Antiseptic Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|detol;first aid|b1461=25ml p408=125ml f15561=200ml b1462=250ml* p409=550ml
+~ Antiseptic Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|detol;first aid|b1461=25ml p408=125ml b1462=250ml* p409=550ml
 @pharmacy_health_antiseptic savlon
 ~ Antiseptic Disinfectant Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|first aid|p471=50ml f13170=100ml b2977=500ml*
 @pharmacy_health_antiseptic himalaya

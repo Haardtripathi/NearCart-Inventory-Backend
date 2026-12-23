@@ -1684,40 +1684,6 @@
   },
   "variants": [
    {
-    "code": "5G",
-    "names": {
-     "EN": "5 g",
-     "HI": "5 ग्राम",
-     "GU": "5 ગ્રામ"
-    },
-    "skuSuffix": "5G",
-    "barcode": "8901571010790",
-    "attributes": {
-     "size": "5 g",
-     "netQuantity": 5.0,
-     "netUnit": "g"
-    },
-    "weight": 5.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/157/101/0790/front_en.11.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/157/101/0790/front_en.11.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901571010790"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8901571010790",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "100G",
     "names": {
      "EN": "100 g",
@@ -1734,7 +1700,7 @@
     "weight": 100.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 20,
+    "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -1942,40 +1908,6 @@
     }
    },
    {
-    "code": "200ML",
-    "names": {
-     "EN": "200 ml",
-     "HI": "200 मिली",
-     "GU": "200 મિલી"
-    },
-    "skuSuffix": "200ML",
-    "barcode": "8901396324508",
-    "attributes": {
-     "size": "200 ml",
-     "netQuantity": 200.0,
-     "netUnit": "ml"
-    },
-    "weight": null,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 30,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/139/632/4508/front_en.5.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/139/632/4508/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901396324508"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8901396324508",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "250ML",
     "names": {
      "EN": "250 ml",
@@ -1992,7 +1924,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 40,
+    "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -2026,7 +1958,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 50,
+    "sortOrder": 40,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -2135,13 +2067,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/172/597/3124/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/597/3124/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901725973124"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901725973124",

@@ -44,40 +44,6 @@
   },
   "variants": [
    {
-    "code": "17G",
-    "names": {
-     "EN": "17 g",
-     "HI": "17 ग्राम",
-     "GU": "17 ગ્રામ"
-    },
-    "skuSuffix": "17G",
-    "barcode": "8901314786531",
-    "attributes": {
-     "size": "17 g",
-     "netQuantity": 17.0,
-     "netUnit": "g"
-    },
-    "weight": 17.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/131/478/6531/front_en.6.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/478/6531/front_en.6.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901314786531"
-    },
-    "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/8901314786531",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "20G",
     "names": {
      "EN": "20 g",
@@ -94,7 +60,7 @@
     "weight": 20.0,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 20,
+    "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -107,40 +73,6 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8850006962503",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
-    "code": "46G",
-    "names": {
-     "EN": "46 g",
-     "HI": "46 ग्राम",
-     "GU": "46 ગ્રામ"
-    },
-    "skuSuffix": "46G",
-    "barcode": "8901314553065",
-    "attributes": {
-     "size": "46 g",
-     "netQuantity": 46.0,
-     "netUnit": "g"
-    },
-    "weight": 46.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 30,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/131/455/3065/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/455/3065/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901314553065"
-    },
-    "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/8901314553065",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -162,7 +94,7 @@
     "weight": 100.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 40,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -196,7 +128,7 @@
     "weight": 200.0,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 50,
+    "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -256,6 +188,40 @@
   },
   "variants": [
    {
+    "code": "17G",
+    "names": {
+     "EN": "17 g",
+     "HI": "17 ग्राम",
+     "GU": "17 ગ્રામ"
+    },
+    "skuSuffix": "17G",
+    "barcode": "8901314786531",
+    "attributes": {
+     "size": "17 g",
+     "netQuantity": 17.0,
+     "netUnit": "g"
+    },
+    "weight": 17.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/131/478/6531/front_en.6.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/478/6531/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901314786531"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901314786531",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "20G",
     "names": {
      "EN": "20 g",
@@ -272,7 +238,7 @@
     "weight": 20.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 10,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -285,6 +251,40 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8850006962480",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "46G",
+    "names": {
+     "EN": "46 g",
+     "HI": "46 ग्राम",
+     "GU": "46 ગ્રામ"
+    },
+    "skuSuffix": "46G",
+    "barcode": "8901314553065",
+    "attributes": {
+     "size": "46 g",
+     "netQuantity": 46.0,
+     "netUnit": "g"
+    },
+    "weight": 46.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/131/455/3065/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/455/3065/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901314553065"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901314553065",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -306,7 +306,7 @@
     "weight": 450.0,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 20,
+    "sortOrder": 40,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -669,13 +669,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/131/401/1183/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/131/401/1183/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901314011183"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901314011183",
@@ -1594,40 +1588,6 @@
     }
    },
    {
-    "code": "55G",
-    "names": {
-     "EN": "55 g",
-     "HI": "55 ग्राम",
-     "GU": "55 ગ્રામ"
-    },
-    "skuSuffix": "55G",
-    "barcode": "89009574",
-    "attributes": {
-     "size": "55 g",
-     "netQuantity": 55.0,
-     "netUnit": "g"
-    },
-    "weight": 55.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 20,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/000/008/900/9574/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/000/008/900/9574/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/89009574"
-    },
-    "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/89009574",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "100G",
     "names": {
      "EN": "100 g",
@@ -1644,7 +1604,7 @@
     "weight": 100.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 30,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -1678,16 +1638,10 @@
     "weight": 300.0,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 40,
+    "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/120/702/7420/front_en.17.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/120/702/7420/front_en.17.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901207027420"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901207027420",
@@ -1712,7 +1666,7 @@
     "weight": 600.0,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 50,
+    "sortOrder": 40,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -1944,6 +1898,40 @@
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
+   },
+   {
+    "code": "55G",
+    "names": {
+     "EN": "55 g",
+     "HI": "55 ग्राम",
+     "GU": "55 ગ્રામ"
+    },
+    "skuSuffix": "55G",
+    "barcode": "89009574",
+    "attributes": {
+     "size": "55 g",
+     "netQuantity": 55.0,
+     "netUnit": "g"
+    },
+    "weight": 55.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/000/008/900/9574/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/000/008/900/9574/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/89009574"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/89009574",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
    }
   ]
  },
@@ -2113,13 +2101,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/410/945/0679/front_en.10.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/410/945/0679/front_en.10.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8904109450679"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8904109450679",
@@ -2342,13 +2324,7 @@
     "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/157/101/3388/front_en.10.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/157/101/3388/front_en.10.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901571013388"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901571013388",
@@ -4721,41 +4697,6 @@
     }
    },
    {
-    "code": "3X125G",
-    "names": {
-     "EN": "3 x 125 g",
-     "HI": "3 x 125 ग्राम",
-     "GU": "3 x 125 ગ્રામ"
-    },
-    "skuSuffix": "3X125G",
-    "barcode": "8901399017902",
-    "attributes": {
-     "size": "3 x 125 g",
-     "netQuantity": 375.0,
-     "netUnit": "g",
-     "packCount": 3
-    },
-    "weight": 375.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 40,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/139/901/7902/front_en.5.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/901/7902/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901399017902"
-    },
-    "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/8901399017902",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "4X100G",
     "names": {
      "EN": "4 x 100 g",
@@ -4773,7 +4714,7 @@
     "weight": 400.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 50,
+    "sortOrder": 40,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -4808,7 +4749,7 @@
     "weight": 600.0,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 60,
+    "sortOrder": 50,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -5712,41 +5653,6 @@
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
-   },
-   {
-    "code": "4X125G",
-    "names": {
-     "EN": "4 x 125 g",
-     "HI": "4 x 125 ग्राम",
-     "GU": "4 x 125 ગ્રામ"
-    },
-    "skuSuffix": "4X125G",
-    "barcode": "8904018302694",
-    "attributes": {
-     "size": "4 x 125 g",
-     "netQuantity": 500.0,
-     "netUnit": "g",
-     "packCount": 4
-    },
-    "weight": 500.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 30,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/401/830/2694/front_en.11.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/401/830/2694/front_en.11.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8904018302694"
-    },
-    "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/8904018302694",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
    }
   ]
  },
@@ -5953,13 +5859,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/128/710/0518/front_en.28.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/128/710/0518/front_en.28.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901287100518"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901287100518",
@@ -8181,13 +8081,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/103/098/4709/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/103/098/4709/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901030984709"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901030984709",
@@ -8799,13 +8693,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/103/096/2653/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/103/096/2653/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901030962653"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901030962653",
@@ -10532,11 +10420,11 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openbeautyfacts.org/images/products/890/297/901/5332/front_en.3.400.jpg",
-   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/297/901/5332/front_en.3.400.jpg",
+   "url": "https://images.openbeautyfacts.org/images/products/890/297/902/2781/front_en.4.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/297/902/2781/front_en.4.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Beauty Facts contributors",
-   "sourcePage": "https://world.openbeautyfacts.org/product/8902979015332"
+   "sourcePage": "https://world.openbeautyfacts.org/product/8902979022781"
   },
   "source": {
    "name": "Open Beauty Facts",
@@ -10565,13 +10453,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/297/901/5332/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/297/901/5332/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8902979015332"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8902979015332",
@@ -11499,6 +11381,40 @@
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
+   },
+   {
+    "code": "600ML",
+    "names": {
+     "EN": "600 ml",
+     "HI": "600 मिली",
+     "GU": "600 મિલી"
+    },
+    "skuSuffix": "600ML",
+    "barcode": "8901248240314",
+    "attributes": {
+     "size": "600 ml",
+     "netQuantity": 600.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/124/824/0314/front_en.7.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/124/824/0314/front_en.7.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901248240314"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901248240314",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
    }
   ]
  },
@@ -11807,13 +11723,7 @@
     "sortOrder": 50,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/120/020/0073/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/120/020/0073/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901200200073"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901200200073",
@@ -12135,13 +12045,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/108/820/9885/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/108/820/9885/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901088209885"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901088209885",
@@ -12463,13 +12367,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/108/805/1613/front_en.17.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/108/805/1613/front_en.17.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901088051613"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901088051613",
@@ -13783,13 +13681,7 @@
     "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/120/703/4459/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/703/4459/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901207034459"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901207034459",
@@ -14236,40 +14128,6 @@
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
-   },
-   {
-    "code": "600ML",
-    "names": {
-     "EN": "600 ml",
-     "HI": "600 मिली",
-     "GU": "600 મિલી"
-    },
-    "skuSuffix": "600ML",
-    "barcode": "8901248240314",
-    "attributes": {
-     "size": "600 ml",
-     "netQuantity": 600.0,
-     "netUnit": "ml"
-    },
-    "weight": null,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 30,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/124/824/0314/front_en.7.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/124/824/0314/front_en.7.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901248240314"
-    },
-    "source": {
-     "name": "Open Products Facts",
-     "url": "https://world.openproductsfacts.org/product/8901248240314",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
    }
   ]
  },
@@ -14525,13 +14383,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/608/777/1883/front_en.12.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/608/777/1883/front_en.12.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8906087771883"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8906087771883",
@@ -16270,13 +16122,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/103/002/2951/front_fr.15.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/103/002/2951/front_fr.15.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901030022951"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901030022951",
@@ -16418,13 +16264,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/113/851/3627/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/3627/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901138513627"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901138513627",
@@ -16467,40 +16307,6 @@
     }
    },
    {
-    "code": "100ML",
-    "names": {
-     "EN": "100 ml",
-     "HI": "100 मिली",
-     "GU": "100 મિલી"
-    },
-    "skuSuffix": "100ML",
-    "barcode": "8901138835330",
-    "attributes": {
-     "size": "100 ml",
-     "netQuantity": 100.0,
-     "netUnit": "ml"
-    },
-    "weight": null,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 30,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/113/883/5330/front_en.6.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/883/5330/front_en.6.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901138835330"
-    },
-    "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/8901138835330",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "150ML",
     "names": {
      "EN": "150 ml",
@@ -16517,7 +16323,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 40,
+    "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -16551,7 +16357,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 50,
+    "sortOrder": 40,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -17043,40 +16849,6 @@
   },
   "variants": [
    {
-    "code": "200ML",
-    "names": {
-     "EN": "200 ml",
-     "HI": "200 मिली",
-     "GU": "200 મિલી"
-    },
-    "skuSuffix": "200ML",
-    "barcode": "8901138508142",
-    "attributes": {
-     "size": "200 ml",
-     "netQuantity": 200.0,
-     "netUnit": "ml"
-    },
-    "weight": null,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/113/850/8142/front_en.8.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/113/850/8142/front_en.8.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901138508142"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8901138508142",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "400ML",
     "names": {
      "EN": "400 ml",
@@ -17093,7 +16865,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 20,
+    "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -17106,6 +16878,82 @@
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901138508166",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_himalaya_cocoa_butter_intensive_body_lotion",
+  "categoryCode": "grocery_personal_skin",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Cocoa Butter Intensive Body Lotion",
+   "HI": "हिमालया कोको बटर बॉडी लोशन",
+   "GU": "હિમાલયા કોકો બટર બોડી લોશન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cream"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/113/850/8142/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/113/850/8142/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901138508142"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901138508142",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901138508142",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/113/850/8142/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/113/850/8142/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901138508142"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901138508142",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -17252,13 +17100,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/113/881/5448/front_fr.8.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/881/5448/front_fr.8.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901138815448"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901138815448",
@@ -18246,40 +18088,6 @@
   },
   "variants": [
    {
-    "code": "50ML",
-    "names": {
-     "EN": "50 ml",
-     "HI": "50 मिली",
-     "GU": "50 મિલી"
-    },
-    "skuSuffix": "50ML",
-    "barcode": "42419976",
-    "attributes": {
-     "size": "50 ml",
-     "netQuantity": 50.0,
-     "netUnit": "ml"
-    },
-    "weight": null,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/000/004/241/9976/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/000/004/241/9976/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/42419976"
-    },
-    "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/42419976",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "100ML",
     "names": {
      "EN": "100 ml",
@@ -18296,7 +18104,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 20,
+    "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -18330,7 +18138,7 @@
     "weight": null,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 30,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -19372,11 +19180,11 @@
   "taxCode": "GST18",
   "tags": [],
   "photo": {
-   "url": "https://images.openbeautyfacts.org/images/products/890/103/091/2344/front_en.7.400.jpg",
-   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/103/091/2344/front_en.7.400.jpg",
+   "url": "https://images.openbeautyfacts.org/images/products/890/103/097/1921/front_en.18.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/103/097/1921/front_en.18.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Beauty Facts contributors",
-   "sourcePage": "https://world.openbeautyfacts.org/product/8901030912344"
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901030971921"
   },
   "source": {
    "name": "Open Beauty Facts",
@@ -19405,13 +19213,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/103/091/2344/front_en.7.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/103/091/2344/front_en.7.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901030912344"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901030912344",
@@ -21291,40 +21093,6 @@
   },
   "variants": [
    {
-    "code": "50G",
-    "names": {
-     "EN": "50 g",
-     "HI": "50 ग्राम",
-     "GU": "50 ગ્રામ"
-    },
-    "skuSuffix": "50G",
-    "barcode": "8901450011993",
-    "attributes": {
-     "size": "50 g",
-     "netQuantity": 50.0,
-     "netUnit": "g"
-    },
-    "weight": 50.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/145/001/1993/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/145/001/1993/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901450011993"
-    },
-    "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/8901450011993",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "165G",
     "names": {
      "EN": "165 g",
@@ -21341,7 +21109,7 @@
     "weight": 165.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 20,
+    "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
     "photo": {

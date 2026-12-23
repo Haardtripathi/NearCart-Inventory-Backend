@@ -9,7 +9,7 @@
 ~ Maxx Macho Chilli Chips|~ मैक्स माचो चिली चिप्स|~ મેક્સ માચો ચિલી ચિપ્સ||f6006=20g
 ~ Wafer Style Sundried Chilli|~ वेफर स्टाइल सनड्राइड चिली|~ વેફર સ્ટાઇલ સનડ્રાઇડ ચિલી|wafer|f5107=26.5g
 @snacks_chips kurkure
-~ Masala Munch|~ मसाला मंच|~ મસાલા મન્ચ||f1578=41.5g* f7829=84g
+~ Masala Munch|~ मसाला मंच|~ મસાલા મન્ચ||f1578=41.5g
 ~ Green Chutney Style|~ ग्रीन चटनी|~ ગ્રીન ચટણી||f9185=33g
 ~ Naughty Tomato|~ नॉटी टोमेटो|~ નોટી ટોમેટો||f29227=38.5g
 ~ Hyderabadi Hungama|~ हैदराबादी हंगामा|~ હૈદરાબાદી હંગામા||f275=47g

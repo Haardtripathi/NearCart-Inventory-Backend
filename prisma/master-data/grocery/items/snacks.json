@@ -264,11 +264,11 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/406/320/0051/front_en.31.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/406/320/0051/front_en.31.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/400/440/0021/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/400/440/0021/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8904063200051"
+   "sourcePage": "https://world.openfoodfacts.org/product/8904004400021"
   },
   "source": {
    "name": "Open Food Facts",
@@ -331,13 +331,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/406/320/0051/front_en.31.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/406/320/0051/front_en.31.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8904063200051"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8904063200051",
@@ -2329,13 +2323,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/406/325/7581/front_en.5.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/406/325/7581/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8904063257581"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8904063257581",
@@ -6635,13 +6623,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/141/400/0438/front_en.6.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/141/400/0438/front_en.6.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901414000438"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901414000438",
@@ -6963,13 +6945,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/141/401/6415/front_en.12.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/141/401/6415/front_en.12.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901414016415"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901414016415",
@@ -7311,13 +7287,7 @@
     "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/050/3512/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/3512/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906010503512"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906010503512",
@@ -7542,11 +7512,11 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/601/050/5479/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/5479/front_en.3.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/601/050/0535/front_en.21.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0535/front_en.21.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8906010505479"
+   "sourcePage": "https://world.openfoodfacts.org/product/8906010500535"
   },
   "source": {
    "name": "Open Food Facts",
@@ -7609,13 +7579,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/050/5479/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/5479/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906010505479"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906010505479",
@@ -9727,13 +9691,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/050/0078/front_en.5.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0078/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906010500078"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906010500078",
@@ -9919,13 +9877,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/601/050/0559/front_es.15.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0559/front_es.15.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8906010500559"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906010500559",
@@ -9953,13 +9905,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/050/0559/front_es.15.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0559/front_es.15.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906010500559"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906010500559",
@@ -12045,13 +11991,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/149/150/3037/front_en.24.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/150/3037/front_en.24.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901491503037"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901491503037",
@@ -12961,13 +12901,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/149/100/2097/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/2097/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901491002097"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901491361026",
@@ -12999,40 +12933,6 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901491361026",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
-    "code": "84G",
-    "names": {
-     "EN": "84 g",
-     "HI": "84 ग्राम",
-     "GU": "84 ગ્રામ"
-    },
-    "skuSuffix": "84G",
-    "barcode": "8901491002097",
-    "attributes": {
-     "size": "84 g",
-     "netQuantity": 84.0,
-     "netUnit": "g"
-    },
-    "weight": 84.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 20,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/149/100/2097/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/2097/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901491002097"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8901491002097",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -13873,13 +13773,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/149/100/1106/front_en.10.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/1106/front_en.10.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901491001106"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901491001106",
@@ -16113,13 +16007,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/800/101/7855/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/101/7855/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8908001017855"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8908001017855",
@@ -16147,13 +16035,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/800/101/7855/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/101/7855/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8908001017855"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8908001017855",
@@ -17013,13 +16895,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/407/170/2493/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/407/170/2493/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8904071702493"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8904071702493",

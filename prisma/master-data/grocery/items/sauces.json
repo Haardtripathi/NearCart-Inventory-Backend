@@ -231,13 +231,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/105/801/6222/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/801/6222/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901058016222"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901058016222",
@@ -1600,6 +1594,40 @@
   },
   "variants": [
    {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906001050704",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/105/0704/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/105/0704/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906001050704"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906001050704",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "500G",
     "names": {
      "EN": "500 g",
@@ -1616,7 +1644,7 @@
     "weight": 500.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 10,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -1650,7 +1678,7 @@
     "weight": 1000.0,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 20,
+    "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -1726,40 +1754,6 @@
   },
   "variants": [
    {
-    "code": "200G",
-    "names": {
-     "EN": "200 g",
-     "HI": "200 ग्राम",
-     "GU": "200 ગ્રામ"
-    },
-    "skuSuffix": "200G",
-    "barcode": "8906001050704",
-    "attributes": {
-     "size": "200 g",
-     "netQuantity": 200.0,
-     "netUnit": "g"
-    },
-    "weight": 200.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/600/105/0704/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/105/0704/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906001050704"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8906001050704",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "400G",
     "names": {
      "EN": "400 g",
@@ -1776,7 +1770,7 @@
     "weight": 400.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 20,
+    "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -3429,13 +3423,7 @@
     "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/104/420/0284/front_en.14.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/104/420/0284/front_en.14.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901044200284"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901044200284",
@@ -6887,13 +6875,7 @@
     "sortOrder": 40,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/600/200/7332/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/200/7332/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906002007332"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906002007332",
@@ -7745,13 +7727,7 @@
     "sortOrder": 40,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/600/200/1156/front_en.14.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/200/1156/front_en.14.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906002001156"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906002001156",
@@ -9635,40 +9611,6 @@
   },
   "variants": [
    {
-    "code": "350G",
-    "names": {
-     "EN": "350 g",
-     "HI": "350 ग्राम",
-     "GU": "350 ગ્રામ"
-    },
-    "skuSuffix": "350G",
-    "barcode": "8908010900094",
-    "attributes": {
-     "size": "350 g",
-     "netQuantity": 350.0,
-     "netUnit": "g"
-    },
-    "weight": 350.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/801/090/0094/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/801/090/0094/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8908010900094"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8908010900094",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "510G",
     "names": {
      "EN": "510 g",
@@ -9685,7 +9627,7 @@
     "weight": 510.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 20,
+    "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -10253,7 +10195,40 @@
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
-   },
+   }
+  ]
+ },
+ {
+  "code": "grocery_myfitness_original_peanut_butter_crunchy",
+  "categoryCode": "grocery_sauces_jam",
+  "brandCode": "myfitness",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "MyFitness Original Peanut Butter Crunchy",
+   "HI": "माय फिटनेस ओरिजिनल क्रंची पीनट बटर",
+   "GU": "માય ફિટનેસ ઓરિજિનલ ક્રંચી પીનટ બટર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/432/760/0450/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/432/760/0450/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904327600450"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904327600450",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
    {
     "code": "1_25KG",
     "names": {
@@ -10270,8 +10245,8 @@
     },
     "weight": 1250.0,
     "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 30,
+    "isDefault": true,
+    "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -10913,13 +10888,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/432/000/7027/front_en.6.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/432/000/7027/front_en.6.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8904320007027"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8904320007027",
@@ -11531,13 +11500,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/324/111/0076/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/324/111/0076/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8903241110076"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8903241110076",
@@ -13714,13 +13677,7 @@
     "sortOrder": 40,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/120/704/7473/front_en.5.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/704/7473/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901207047473"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901207047473",

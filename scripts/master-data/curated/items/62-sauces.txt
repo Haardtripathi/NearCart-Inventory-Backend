@@ -97,7 +97,7 @@ kissan_ketchup|grocery_sauces_ketchup|kissan|~ Fresh Tomato Ketchup|~ फ्र�
 @sauces_jam pintola
 ~ All Natural Peanut Butter Creamy|~ पीनट बटर क्रीमी|~ પીનટ બટર ક્રીમી||f2436=350g* f4943=1kg
 ~ Peanut Butter Unsweetened Crunchy|~ पीनट बटर क्रंची|~ પીનટ બટર ક્રંચી||f4525=350g
-~ Classic Peanut Butter Crunchy|~ क्लासिक पीनट बटर क्रंची|~ ક્લાસિક પીનટ બટર ક્રંચી||f15226=350g f10823=510g*
+~ Classic Peanut Butter Crunchy|~ क्लासिक पीनट बटर क्रंची|~ ક્લાસિક પીનટ બટર ક્રંચી||f10823=510g
 ~ Dark Chocolate Peanut Butter|~ डार्क चॉकलेट पीनट बटर|~ ડાર્ક ચોકલેટ પીનટ બટર||f21069=350g* f11603=1kg
 ~ High Protein Peanut Butter|~ हाई प्रोटीन पीनट बटर|~ હાઈ પ્રોટીન પીનટ બટર||f20595=510g* f5328=1kg
 ~ Organic Jaggery Peanut Butter|~ गुड़ पीनट बटर|~ ગોળ પીનટ બટર|gud;gol|f18956=510g* f11540=1kg
@@ -108,7 +108,8 @@ kissan_ketchup|grocery_sauces_ketchup|kissan|~ Fresh Tomato Ketchup|~ फ्र�
 ~ High Protein Oats Dark Chocolate|~ हाई प्रोटीन ओट्स|~ હાઈ પ્રોટીન ઓટ્સ||f16503=400g* f18296=1kg
 ~ Jumbo Rolled Oats|~ जंबो रोल्ड ओट्स|~ જમ્બો રોલ્ડ ઓટ્સ||f17793=1kg
 @sauces_jam myfitness
-~ Original Peanut Butter Smooth|~ ओरिजिनल पीनट बटर|~ ઓરિજિનલ પીનટ બટર||f24430=227g f11651=510g* f5507=1.25kg
+~ Original Peanut Butter Smooth|~ ओरिजिनल पीनट बटर|~ ઓરિજિનલ પીનટ બટર||f24430=227g f11651=510g*
+~ Original Peanut Butter Crunchy|~ ओरिजिनल क्रंची पीनट बटर|~ ઓરિજિનલ ક્રંચી પીનટ બટર||f5507=1.25kg
 ~ Chocolate Peanut Butter|~ चॉकलेट पीनट बटर|~ ચોકલેટ પીનટ બટર||f11657=227g f5909=510g*
 ~ Unsweetened Peanut Butter Crunchy|~ बिना चीनी पीनट बटर|~ ખાંડ વગર પીનટ બટર||f25367=510g* f29345=1.25kg
 @sauces_mayo cremica

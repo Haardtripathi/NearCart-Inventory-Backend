@@ -19,7 +19,7 @@ maggi_atta_noodles|grocery_instant_noodles|maggi|~ Atta Masala Noodles|~ आट�
 ~ Rich Tomato Sauce No Onion No Garlic|~ टोमेटो सॉस बिना प्याज लहसुन|~ ટોમેટો સોસ કાંદા લસણ વગર|jain sauce|f10557=500g
 ~ Imli Sauce Pichkoo|~ इमली सॉस पिचकू|~ આંબલી સોસ પિચકુ|imli chutney;amli|f29362=75g
 @instant_noodles sunfeast
-Sunfeast YiPPee! Magic Masala Noodles|सनफीस्ट यिप्पी मैजिक मसाला नूडल्स|સનફીસ્ટ યિપ્પી મેજિક મસાલા નૂડલ્સ|yippee;yipee;yippi|f9742=60g f4285=70g f4286=280g* f16003=360g f4787=405g f13755=560g
+Sunfeast YiPPee! Magic Masala Noodles|सनफीस्ट यिप्पी मैजिक मसाला नूडल्स|સનફીસ્ટ યિપ્પી મેજિક મસાલા નૂડલ્સ|yippee;yipee;yippi|f9742=60g f4286=280g* f16003=360g f4787=405g f13755=560g
 Sunfeast YiPPee! Mood Masala Noodles|सनफीस्ट यिप्पी मूड मसाला नूडल्स|સનફીસ્ટ યિપ્પી મૂડ મસાલા નૂડલ્સ|yippee;yipee|f6477=70g
 Sunfeast YiPPee! Power Up Atta Noodles|सनफीस्ट यिप्पी पावर अप आटा नूडल्स|સનફીસ્ટ યિપ્પી પાવર અપ આટા નૂડલ્સ|yippee;yipee|f9869=298.8g
 @instant_pasta sunfeast
@@ -133,8 +133,8 @@ Sunfeast YiPPee! Pasta Creamy Corn|सनफीस्ट यिप्पी प�
 @drinks_sharbat mtr
 ~ Badam Drink Mix|~ बादाम ड्रिंक मिक्स|~ બદામ ડ્રિંક મિક્સ|badam milk powder|f139=500g
 @sauces_pickle mothers_recipe
-~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu;अचार;અથાણું|f7562=500g* f4127=1kg
-~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu;keri;अचार;અથાણું|f10465=200g f1365=400g*
+~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu;अचार;અથાણું|f7562=500g* f4127=1kg f10465=200g
+~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu;keri;अचार;અથાણું|f1365=400g
 ~ Green Chilli Pickle|~ हरी मिर्च का अचार|~ લીલા મરચાંનું અથાણું|achar;athanu;marcha;अचार;અથાણું|f14018=400g
 ~ Lime Pickle|~ नींबू का अचार|~ લીંબુનું અથાણું|achar;athanu;limbu;अचार;અથાણું|f25820=500g
 ~ Gujarati Chhundo|~ गुजराती छुंदो|~ ગુજરાતી છૂંદો|chhundo;chundo;athanu;છૂંદો|f1658=350g

@@ -1,9 +1,9 @@
 @breakfast_cereals kelloggs
 ~ Corn Flakes Original|~ कॉर्न फ्लेक्स|~ કોર્ન ફ્લેક્સ|cornflakes|f3301=30g f4439=100g f291=250g f292=475g* f6171=900g
 ~ Corn Flakes Almond & Honey|~ कॉर्न फ्लेक्स बादाम शहद|~ કોર્ન ફ્લેક્સ બદામ મધ|cornflakes|f7692=180g f7474=650g f5039=1kg*
-~ Chocos|~ चोकोस|~ ચોકોસ|chocolate cornflakes|f8505=24g f11924=170g f4922=250g* f3991=675g f8061=1.2kg
+~ Chocos|~ चोकोस|~ ચોકોસ|chocolate cornflakes|f8505=24g f4922=250g* f3991=675g
 ~ Chocos Fills|~ चोकोस फिल्स|~ ચોકોસ ફિલ્સ||f294=250g
-~ Chocos Moons & Stars|~ चोकोस मून्स एंड स्टार्स|~ ચોકોસ મૂન્સ એન્ડ સ્ટાર્સ||f762=28.6g f4634=350g*
+~ Chocos Moons & Stars|~ चोकोस मून्स एंड स्टार्स|~ ચોકોસ મૂન્સ એન્ડ સ્ટાર્સ||f762=28.6g f4634=350g* f11924=170g f8061=1.2kg
 ~ Chocos Crunchy Bites|~ चोकोस क्रंची बाइट्स|~ ચોકોસ ક્રંચી બાઇટ્સ||f5741=375g
 ~ Special K Original|~ स्पेशल के|~ સ્પેશિયલ કે||f1690=900g
 @breakfast_oats kelloggs
@@ -16,7 +16,7 @@
 ~ Millet Muesli|~ मिलेट मूसली|~ મિલેટ મુસલી|bajra jowar|f19607=1kg
 ~ Crunchy Granola Almonds & Cranberries|~ ग्रेनोला बादाम|~ ગ્રેનોલા બદામ||f4350=145g f5803=460g*
 @breakfast_oats quaker
-~ Oats|~ ओट्स|~ ઓટ્સ||f18585=400g f285=600g f1212=1kg* f31978=1.2kg
+~ Oats|~ ओट्स|~ ઓટ્સ||f285=600g f1212=1kg* f31978=1.2kg
 ~ Oats Multigrain|~ मल्टीग्रेन ओट्स|~ મલ્ટીગ્રેન ઓટ્સ||f8151=300g f4669=600g*
 ~ Rolled Oats|~ रोल्ड ओट्स|~ રોલ્ડ ઓટ્સ||f28257=500g* f29355=1kg
 ~ Oats Muesli Fruit & Nut|~ ओट्स मूसली|~ ઓટ્સ મુસલી||f10749=160g f9809=700g*
@@ -128,7 +128,7 @@
 @pharmacy_health_digestive hamdard
 ~ Sat Isabgol|~ सत इसबगोल|~ સત ઇસબગોલ|isabgul;isapgol|f23603=50g
 @pharmacy_health_digestive eno
-~ Fruit Salt Regular|~ फ्रूट सॉल्ट रेगुलर|~ ફ્રૂટ સોલ્ટ રેગ્યુલર|acidity;gas;eeno|f34862=5g f10167=100g*
+~ Fruit Salt Regular|~ फ्रूट सॉल्ट रेगुलर|~ ફ્રૂટ સોલ્ટ રેગ્યુલર|acidity;gas;eeno|f10167=100g
 ~ Fruit Salt Lemon|~ फ्रूट सॉल्ट नींबू|~ ફ્રૂટ સોલ્ટ લીંબુ|acidity;gas;eeno|f34846=5g
 @dairy_milk_drinks jersey
 ~ Badam Milk|~ बादाम मिल्क|~ બદામ મિલ્ક||f5111=185ml

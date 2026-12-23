@@ -13,9 +13,9 @@ tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीम�
 ~ Green Tea Ginger Mint & Lemon Bags|~ ग्रीन टी अदरक पुदीना नींबू|~ ગ્રીન ટી આદુ ફુદીનો લીંબુ|green tea|f10313=25pcs
 ~ Green Tea Long Leaf|~ ग्रीन टी लॉन्ग लीफ|~ ગ્રીન ટી લોંગ લીફ|green tea|f10314=250g
 @drinks_tea wagh_bakri
-~ Premium Leaf Tea|~ प्रीमियम लीफ चाय|~ પ્રીમિયમ લીફ ચા|cha;chai|f16008=250g f16007=500g* f10784=1kg
+~ Premium Leaf Tea|~ प्रीमियम लीफ चाय|~ પ્રીમિયમ લીફ ચા|cha;chai|f16008=250g f16007=500g*
 ~ Premium Leaf Tea Jar|~ प्रीमियम चाय जार|~ પ્રીમિયમ ચા જાર|cha;chai|f16012=1kg
-~ Navchetan Tea|~ नवचेतन चाय|~ નવચેતન ચા|cha;chai|f16097=250g f16017=500g*
+~ Navchetan Tea|~ नवचेतन चाय|~ નવચેતન ચા|cha;chai|f16097=250g f16017=500g* f10784=1kg
 ~ Mili Tea|~ मिली चाय|~ મિલી ચા|cha;chai;milli|f16019=250g f16082=1kg*
 ~ Mili Elaichi Tea|~ मिली इलायची चाय|~ મિલી ઇલાયચી ચા|cha;chai;ilaichi|f29885=250g
 ~ Strong Dust Tea|~ स्ट्रॉन्ग डस्ट चाय|~ સ્ટ્રોંગ ડસ્ટ ચા|cha;chai|f16021=250g* f16014=1kg
@@ -35,7 +35,7 @@ tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीम�
 @drinks_tea brooke_bond
 ~ Taaza Tea|~ ताज़ा चाय|~ તાઝા ચા|cha;chai|f29939=100g f2676=250g* f12096=1kg
 ~ Taaza Dust Tea|~ ताज़ा डस्ट चाय|~ તાઝા ડસ્ટ ચા|cha;chai|f17571=250g
-~ 3 Roses Tea|~ 3 रोज़ेज़ चाय|~ 3 રોઝીસ ચા|three roses|f10391=100g f27190=250g f19432=500g*
+~ 3 Roses Tea|~ 3 रोज़ेज़ चाय|~ 3 રોઝીસ ચા|three roses|f10391=100g f19432=500g*
 ~ 3 Roses Natural Care Tea|~ 3 रोज़ेज़ नेचुरल केयर|~ 3 રોઝીસ નેચરલ કેર|three roses|f13733=250g f26007=500g*
 @drinks_tea lipton
 ~ Green Tea Honey Lemon Bags|~ ग्रीन टी शहद नींबू|~ ગ્રીન ટી મધ લીંબુ|green tea|f1696=25pcs
@@ -59,11 +59,11 @@ tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीम�
 @dairy_milk_drinks nescafe
 ~ Iced Latte|~ आइस्ड लाते|~ આઇસ્ડ લાટે|cold coffee|f7307=180ml
 @drinks_coffee bru
-~ Instant Coffee|~ इंस्टेंट कॉफी|~ ઇન્સ્ટન્ટ કોફી|kofi|f14540=1.2g f25874=7.3g f11112=25g f9833=50g* f5786=100g f4581=200g
+~ Instant Coffee|~ इंस्टेंट कॉफी|~ ઇન્સ્ટન્ટ કોફી|kofi|f14540=1.2g f25874=7.3g f11112=25g f9833=50g* f5786=100g
 ~ Gold Coffee|~ गोल्ड कॉफी|~ ગોલ્ડ કોફી|kofi|f114=50g f2838=100g*
 ~ Green Label Filter Coffee|~ ग्रीन लेबल फिल्टर कॉफी|~ ગ્રીન લેબલ ફિલ્ટર કોફી|kofi|f10234=100g
 ~ Pure Coffee|~ प्योर कॉफी|~ પ્યોર કોફી|kofi|f4618=50g f4620=100g* f4621=200g
-~ Original Coffee|~ ओरिजिनल कॉफी|~ ઓરિજિનલ કોફી|kofi|f4617=50g f4619=100g*
+~ Original Coffee|~ ओरिजिनल कॉफी|~ ઓરિજિનલ કોફી|kofi|f4617=50g f4619=100g* f4581=200g
 @dairy_milk_drinks bru
 ~ Cold Coffee Hazelnut|~ कोल्ड कॉफी हेज़लनट|~ કોલ્ડ કોફી હેઝલનટ|cold coffee|f21427=230ml
 @drinks_coffee continental
@@ -124,9 +124,9 @@ Lehar Club Soda|लहर सोडा|લહર સોડા|soda water|f5738=7
 @drinks_juice frooti
 ~ Mango Drink|~ मैंगो ड्रिंक|~ મેંગો ડ્રિંક|aam;keri|f6981=125ml f1033=150ml f851=600ml* f6415=1.2l f4642=2l
 @drinks_juice appy
-~ Apple Drink|~ सेब ड्रिंक|~ સફરજન ડ્રિંક|seb;safarjan|f4535=150ml f1119=160ml*
+~ Apple Drink|~ सेब ड्रिंक|~ સફરજન ડ્રિંક|seb;safarjan|f4535=150ml f1119=160ml* f9505=125ml
 @drinks_soft appy
-~ Fizz|~ फ़िज़|~ ફિઝ|apple drink|f9505=125ml f4496=250ml* f9311=600ml
+~ Fizz|~ फ़िज़|~ ફિઝ|apple drink|f4496=250ml* f9311=600ml
 @drinks_soft b_fizz
 ~ Apple Malt Drink|~|~|b-fizz;apple drink|f4785=160ml
 @drinks_water bailley
@@ -256,7 +256,8 @@ Raskik Mango Drink|रसकिक मैंगो ड्रिंक|રસક�
 @drinks_sharbat tang
 ~ Orange Drink Mix|~ ऑरेंज|~ ઓરેન્જ|orange powder|f2426=400g
 @drinks_sharbat glucon_d
-~ Regular|~ रेगुलर|~ રેગ્યુલર|glucose powder;glukoj|f2637=125g f4047=200g f805=250g f1992=1kg*
+~ Regular|~ रेगुलर|~ રેગ્યુલર|glucose powder;glukoj|f2637=125g f805=250g f1992=1kg*
+~ Nimbu Pani|~ निंबू पानी|~ લીંબુ પાણી|glucose powder;glukoj;limbu|f4047=200g
 ~ Tangy Orange|~ टैंगी ऑरेंज|~ ટેન્ગી ઓરેન્જ|glucose powder;glukoj|f2727=450g f5333=500g* f7539=1kg
 @drinks_sharbat mapro
 ~ Rose Sharbat|~ गुलाब शरबत|~ ગુલાબ શરબત|gulab sharbat|f21039=1l

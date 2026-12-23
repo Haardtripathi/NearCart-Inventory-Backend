@@ -60,6 +60,40 @@
   },
   "variants": [
    {
+    "code": "80G",
+    "names": {
+     "EN": "80 g",
+     "HI": "80 ग्राम",
+     "GU": "80 ગ્રામ"
+    },
+    "skuSuffix": "80G",
+    "barcode": "8909106005457",
+    "attributes": {
+     "size": "80 g",
+     "netQuantity": 80.0,
+     "netUnit": "g"
+    },
+    "weight": 80.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/910/600/5457/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/600/5457/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8909106005457"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8909106005457",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "500G",
     "names": {
      "EN": "500 g",
@@ -76,7 +110,7 @@
     "weight": 500.0,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 10,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -110,7 +144,7 @@
     "weight": 1000.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 20,
+    "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -335,50 +369,10 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/103/089/8440/front_en.5.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/103/089/8440/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901030898440"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901030898440",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
-    "code": "80G",
-    "names": {
-     "EN": "80 g",
-     "HI": "80 ग्राम",
-     "GU": "80 ગ્રામ"
-    },
-    "skuSuffix": "80G",
-    "barcode": "8909106005457",
-    "attributes": {
-     "size": "80 g",
-     "netQuantity": 80.0,
-     "netUnit": "g"
-    },
-    "weight": 80.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 20,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/910/600/5457/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/910/600/5457/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8909106005457"
-    },
-    "source": {
-     "name": "Open Beauty Facts",
-     "url": "https://world.openbeautyfacts.org/product/8909106005457",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -400,7 +394,7 @@
     "weight": 250.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 30,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -1773,13 +1767,7 @@
     "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/139/902/4733/front_en.3.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/902/4733/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901399024733"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901399024733",
@@ -2121,13 +2109,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/108/820/6280/front_en.3.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/108/820/6280/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901088206280"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901088206280",
@@ -2343,13 +2325,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/103/088/9875/front_en.5.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/103/088/9875/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901030889875"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901030889875",
@@ -2643,13 +2619,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/152/311/1407/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/152/311/1407/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901523111407"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901523111407",
@@ -3244,13 +3214,7 @@
     "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/139/617/3595/front_en.16.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/617/3595/front_en.16.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901396173595"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901396173595",
@@ -3523,13 +3487,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/139/615/4921/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/139/615/4921/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901396154921"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901396154921",
@@ -3655,13 +3613,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/910/600/4436/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/910/600/4436/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8909106004436"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8909106004436",
@@ -4315,13 +4267,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/890/139/646/0404/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/646/0404/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8901396460404"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8901396460404",
@@ -4632,13 +4578,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/102/302/9509/front_en.3.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/102/302/9509/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901023029509"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901023029509",
@@ -6174,11 +6114,11 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openproductsfacts.org/images/products/890/139/605/3002/front_en.10.400.jpg",
-   "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/605/3002/front_en.10.400.jpg",
+   "url": "https://images.openproductsfacts.org/images/products/890/139/605/4009/front_en.7.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/605/4009/front_en.7.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Products Facts contributors",
-   "sourcePage": "https://world.openproductsfacts.org/product/8901396053002"
+   "sourcePage": "https://world.openproductsfacts.org/product/8901396054009"
   },
   "source": {
    "name": "Open Products Facts",
@@ -6241,13 +6181,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/139/605/3002/front_en.10.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/605/3002/front_en.10.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901396053002"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901396053002",
@@ -6351,13 +6285,7 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": {
-   "url": "https://images.openproductsfacts.org/images/products/890/600/643/2475/front_en.7.400.jpg",
-   "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/643/2475/front_en.7.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Products Facts contributors",
-   "sourcePage": "https://world.openproductsfacts.org/product/8906006432475"
-  },
+  "photo": null,
   "source": {
    "name": "Open Products Facts",
    "url": "https://world.openproductsfacts.org/product/8906006432475",
@@ -6385,13 +6313,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/600/643/2475/front_en.7.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/643/2475/front_en.7.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8906006432475"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8906006432475",
@@ -7145,13 +7067,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/500/039/412/1294/front_en.3.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/500/039/412/1294/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/5000394121294"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/5000394121294",
@@ -7519,13 +7435,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/186/063/0241/front_en.11.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/186/063/0241/front_en.11.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901860630241"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901860630241",

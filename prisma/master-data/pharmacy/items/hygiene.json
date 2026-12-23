@@ -176,13 +176,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/103/081/5928/front_en.3.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/103/081/5928/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8901030815928"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8901030815928",

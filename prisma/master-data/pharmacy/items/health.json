@@ -4942,7 +4942,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Vatta2.jpg/500px-Vatta2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Vatta2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Elkagye",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Vatta2.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -5074,7 +5080,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Gauze_bandage.png/500px-Gauze_bandage.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Gauze_bandage.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC0",
+   "attribution": "im_tau",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Gauze_bandage.png"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -5154,7 +5166,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/2023_Opaski_Hartmann_P%C3%BCtterbinde.jpg/500px-2023_Opaski_Hartmann_P%C3%BCtterbinde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/2023_Opaski_Hartmann_P%C3%BCtterbinde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Jacek Halicki",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:2023_Opaski_Hartmann_P%C3%BCtterbinde.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -5334,7 +5352,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Covid_surgical_face_mask_%2850576541798%29.jpg/500px-Covid_surgical_face_mask_%2850576541798%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Covid_surgical_face_mask_%2850576541798%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY 2.0",
+   "attribution": "dronepicr",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Covid_surgical_face_mask_(50576541798).jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -5598,7 +5622,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/PVC-Handschuh.jpg/500px-PVC-Handschuh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/PVC-Handschuh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "— Melkom",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:PVC-Handschuh.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

@@ -10,14 +10,14 @@
 ~ Detergent Bar|~ डिटर्जेंट साबुन|~ ડિટર્જન્ટ સાબુ|kapde ka sabun;kapda no sabu|p262=145g
 ~ Liquid Detergent|~ लिक्विड|~ લિક્વિડ||p248=?
 @household_laundry wheel
-~ Detergent Powder|~ डिटर्जेंट पाउडर|~ ડિટર્જન્ટ પાવડર|washing powder|p238=500g p263=?
+~ Detergent Powder|~ डिटर्जेंट पाउडर|~ ડિટર્જન્ટ પાવડર|washing powder|p238=500g* p263=? f18555=240g
 @household_laundry tide
 ~ Plus Double Power Jasmine & Rose Powder|~ डिटर्जेंट पाउडर|~ ડિટર્જન્ટ પાવડર|washing powder|p124=500g
 ~ Detergent Bar|~ डिटर्जेंट साबुन|~ ડિટર્જન્ટ સાબુ|kapde ka sabun;kapda no sabu|p127=250g
 @household_laundry ariel
 ~ Perfect Wash Detergent Powder|~ परफेक्ट वॉश पाउडर|~ પરફેક્ટ વોશ પાવડર|washing powder|p125=1kg
 @household_laundry comfort
-~ Fabric Conditioner|~ फैब्रिक कंडीशनर|~ ફેબ્રિક કન્ડિશનર|kapde ki khushbu|p260=210ml p250=?
+~ Fabric Conditioner|~ फैब्रिक कंडीशनर|~ ફેબ્રિક કન્ડિશનર|kapde ki khushbu|f8251=19ml p260=210ml* f14455=860ml f18878=2l p250=?
 @household_laundry genteel
 ~ Liquid Detergent|~ लिक्विड डिटर्जेंट|~ લિક્વિડ ડિટર્જન્ટ|woolen wash|p224=500g b695=?
 @household_laundry ezee
@@ -36,7 +36,15 @@
 ~ Dishwash Bar|~ बर्तन धोने का साबुन|~ વાસણ ધોવાનો સાબુ|bartan sabun;vasan no sabu;vim bar|p911=? b2967=68g
 ~ Dishwash Liquid Gel|~ डिशवॉश जेल|~ ડિશવોશ જેલ|bartan liquid;vasan liquid|p257=140ml p916=250ml* p917=500ml
 @household_cleaners vim
-~ UltraPro Floor Cleaner|~ फ्लोर क्लीनर|~ ફ્લોર ક્લીનર|pocha|p919=500ml
+~ UltraPro Floor Cleaner|~ फ्लोर क्लीनर|~ ફ્લોર ક્લીનર|pocha|p919=500ml f19939=1l
+@household_dishwash sabena
+~ Dishwash Powder|~ बर्तन पाउडर|~ વાસણ પાવડર|bartan powder;vasan powder|f32072=450g* f15224=900g
+@household_dishwash patanjali
+~ Super Dishwash Gel|~ डिशवॉश जेल|~ ડિશવોશ જેલ|bartan liquid;vasan liquid|f14947=250ml
+~ Super Dishwash Bar|~ बर्तन साबुन|~ વાસણનો સાબુ|bartan sabun;vasan no sabu|f18734=? f18735=?
+@household_laundry ujala
+~ Supreme Fabric Whitener|~ सुप्रीम नील|~ સુપ્રીમ ગળી|neel;gali;nil|f13569=? f13565=?
+~ Liquid Detergent|~ लिक्विड डिटर्जेंट|~ લિક્વિડ ડિટર્જન્ટ||f12449=800ml
 @household_dishwash exo
 ~ Dishwash Round|~ बर्तन साबुन|~ વાસણનો સાબુ|bartan sabun;vasan no sabu|b1672=160g
 @household_dishwash pril
@@ -45,14 +53,14 @@
 ~ Power Plus Toilet Cleaner|~ टॉयलेट क्लीनर|~ ટોઇલેટ ક્લીનર|sandas cleaner;toilet liquid;harpik|p395=200ml p393=500ml* p404=1l
 ~ Lemon Fresh Bathroom Cleaner|~ बाथरूम क्लीनर|~ બાથરૂમ ક્લીનર||p399=500ml* p397=1l
 ~ White & Shine|~ व्हाइट एंड शाइन|~ વ્હાઇટ એન્ડ શાઇન|toilet cleaner|p398=?
-~ Drain Xpert Powder|~ ड्रेन एक्सपर्ट|~ ડ્રેન એક્સપર્ટ|drain cleaner|p400=50g
+~ Drain Xpert Powder|~ ड्रेन एक्सपर्ट|~ ડ્રેન એક્સપર્ટ|drain cleaner|p400=50g* f36948=400g
 ~ Flushmatic|~ फ्लशमैटिक|~ ફ્લશમેટિક|toilet cake|p401=100g
 @household_cleaners domex
-~ Toilet Cleaner|~ टॉयलेट क्लीनर|~ ટોઇલેટ ક્લીનર|toilet liquid|p244=500ml* p240=1l
+~ Toilet Cleaner|~ टॉयलेट क्लीनर|~ ટોઇલેટ ક્લીનર|toilet liquid|f32073=200ml p244=500ml* p240=1l
 @household_cleaners sanifresh
 ~ Toilet Cleaner|~ टॉयलेट क्लीनर|~ ટોઇલેટ ક્લીનર|toilet liquid|p325=?
 @household_cleaners lizol
-~ Citrus Floor Cleaner|~ सिट्रस फ्लोर क्लीनर|~ સિટ્રસ ફ્લોર ક્લીનર|pocha;potu;phenyl|p377=500ml* p388=1l p383=1.8l
+~ Citrus Floor Cleaner|~ सिट्रस फ्लोर क्लीनर|~ સિટ્રસ ફ્લોર ક્લીનર|pocha;potu;phenyl|p377=500ml* p388=1l p383=1.8l f16406=5l
 ~ Floral Floor Cleaner|~ फ्लोरल फ्लोर क्लीनर|~ ફ્લોરલ ફ્લોર ક્લીનર|pocha;potu|p389=1l* p384=1.8l
 ~ Jasmine Floor Cleaner|~ जैस्मिन फ्लोर क्लीनर|~ જાસ્મિન ફ્લોર ક્લીનર|pocha;potu|p381=2l
 ~ Pine Floor Cleaner|~ पाइन फ्लोर क्लीनर|~ પાઇન ફ્લોર ક્લીનર|pocha;potu|p379=2l
@@ -62,7 +70,7 @@
 ~ Herbal Floor Cleaner|~ हर्बल फ्लोर क्लीनर|~ હર્બલ ફ્લોર ક્લીનર|neem pocha;potu|p722=975ml
 @household_cleaners dettol
 ~ Disinfectant Liquid Menthol Cool|~ कीटाणुनाशक|~ જંતુનાશક લિક્વિડ|floor cleaner|p411=550ml
-~ Disinfectant Spray|~ कीटाणुनाशक स्प्रे|~ જંતુનાશક સ્પ્રે||p407=?
+~ Disinfectant Spray|~ कीटाणुनाशक स्प्रे|~ જંતુનાશક સ્પ્રે||f15966=225ml
 @household_cleaners godrej
 ~ Magic Ready to Mix Floor Cleaner|~ मैजिक फ्लोर क्लीनर|~ મેજિક ફ્લોર ક્લીનર|pocha;potu|p232=55ml p233=500ml*
 @household_cleaners patanjali
@@ -73,6 +81,8 @@
 ~ Anti Roach Gel|~ कॉकरोच जेल|~ વંદાની જેલ|cockroach;vanda;kala hit|b687=?
 ~ Fresh Fragrance Spray|~ मच्छर स्प्रे|~ મચ્છર સ્પ્રે|mosquito;machar|p309=200ml
 @household_repellent good_knight
+~ Silver Refill|~ सिल्वर रिफिल|~ સિલ્વર રિફિલ|mosquito;machar|f216=45ml
+~ Jumbo Coil|~ जंबो कॉइल|~ જમ્બો કોઇલ|mosquito;machar|f30256=?
 ~ Fast Card|~ फास्ट कार्ड|~ ફાસ્ટ કાર્ડ|mosquito;machar agarbatti|p225=10pcs
 ~ Flash Refill|~ फ्लैश रिफिल|~ ફ્લેશ રિફિલ|mosquito;machar|p229=45ml
 ~ Flash Vaporiser|~ फ्लैश मशीन|~ ફ્લેશ મશીન|mosquito;machar|p230=?
@@ -129,6 +139,8 @@
 ~ Herbal Dhoop Sticks|~ हर्बल धूप|~ હર્બલ ધૂપ|dhup;puja|p457=?
 @pooja_samagri hari_darshan
 ~ Bhimseni Camphor|~ भीमसेनी कपूर|~ ભીમસેની કપૂર|kapoor;kapur;puja|p456=100g
+@household_freshener air_karpure
+~ Camphor Pouch|~ कपूर पाउच|~ કપૂર પાઉચ|kapur;kapoor|f15973=60g
 @pooja_samagri mangalam
 ~ Bhimseni Camphor|~ भीमसेनी कपूर|~ ભીમસેની કપૂર|kapoor;kapur;puja|p885=50g
 @pooja_samagri cycle

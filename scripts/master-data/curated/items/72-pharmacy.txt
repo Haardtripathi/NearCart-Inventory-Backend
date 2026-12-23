@@ -1,7 +1,7 @@
 @pharmacy_health_antiseptic dettol
-~ Antiseptic Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|detol;first aid|b1461=25ml p408=125ml b1462=250ml* p409=550ml b1480=?
+~ Antiseptic Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|detol;first aid|b1461=25ml p408=125ml f15561=200ml b1462=250ml* p409=550ml b1480=?
 @pharmacy_health_antiseptic savlon
-~ Antiseptic Disinfectant Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|first aid|p471=50ml b2977=500ml*
+~ Antiseptic Disinfectant Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|first aid|p471=50ml f13170=100ml b2977=500ml*
 @pharmacy_health_antiseptic himalaya
 ~ Antiseptic Cream|~ एंटीसेप्टिक क्रीम|~ એન્ટિસેપ્ટિક ક્રીમ|first aid|p300=20g
 @pharmacy_health_firstaid hansaplast
@@ -46,3 +46,12 @@
 ~ Sanitary Pads|~ सैनिटरी पैड|~ સેનિટરી પેડ|napkin;pads;period|p222=?
 @pharmacy_hygiene_feminine vwash
 ~ Intimate Hygiene Wash|~ इंटिमेट वॉश|~ ઇન્ટિમેટ વોશ|vagina wash|p251=200ml b832=350ml*
+@pharmacy_health_ors electral
+~ ORS Powder|~ ओआरएस पाउडर|~ ઓઆરએસ પાવડર|ors;dehydration;namak cheeni;loose motion|f6481=21.8g
+~ ORS Orange|~ ओआरएस ऑरेंज|~ ઓઆરએસ ઓરેન્જ|ors;dehydration|f15191=4.4g
+~ Ready to Drink ORS|~ ओआरएस ड्रिंक|~ ઓઆરએસ ડ્રિંક|ors;dehydration|f22427=?
+@pharmacy_health_ors prolyte
+~ ORS Drink Orange|~ ओआरएस ऑरेंज|~ ઓઆરએસ ઓરેન્જ|ors;dehydration|f9949=200ml
+~ ORS Drink Apple|~ ओआरएस एप्पल|~ ઓઆરએસ એપલ|ors;dehydration|f12018=200ml
+@pharmacy_health_ors oralyte
+~ ORS Powder Orange|~ ओआरएस ऑरेंज|~ ઓઆરએસ ઓરેન્જ|ors;dehydration|f12256=21g

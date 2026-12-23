@@ -345,3 +345,11 @@ nupur|Godrej Nupur|गोदरेज नूपुर|ગોદરેજ નુ�
 banjaras|Banjara's|बंजाराज़|બંજારાઝ|
 everyuth|Everyuth|एवरयूथ|એવરયુથ|
 mentho_plus|Mentho Plus|मेंथो प्लस|મેન્થો પ્લસ|
+electral|Electral|इलेक्ट्राल|ઇલેક્ટ્રાલ|ors
+prolyte|Cipla Prolyte|सिप्ला प्रोलाइट|સિપ્લા પ્રોલાઇટ|ors
+oralyte|Oralyte|ओरालाइट|ઓરાલાઇટ|ors
+ujala|Ujala|उजाला|ઉજાલા|
+sabena|Sabena|सबीना|સબીના|
+tulips|Tulips|ट्यूलिप्स|ટ્યુલિપ્સ|
+keo_karpin|Keo Karpin|केओ कार्पिन|કેઓ કાર્પિન|
+air_karpure|Air Karpure|एयर कर्पूर|એર કર્પૂર|

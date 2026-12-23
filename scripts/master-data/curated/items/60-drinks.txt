@@ -1,0 +1,290 @@
+tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीमियम|~ ટી પ્રીમિયમ|tata chai|f5097 f1084* f4277
+@drinks_tea tata
+~ Tea Gold|~ टी गोल्ड|~ ટી ગોલ્ડ|tata chai|f6306=500g* f8060=1kg
+~ Tea Agni|~ टी अग्नि|~ ટી અગ્નિ|tata chai|f21680=100g f12094=500g* f7150=1kg
+~ Tea Agni Elaichi|~ टी अग्नि इलायची|~ ટી અગ્નિ ઇલાયચી|tata chai;ilaichi chai|f16006=1kg
+~ Tea Elaichi|~ टी इलायची|~ ટી ઇલાયચી|ilaichi chai|f6894=100g
+~ Tea Gold Care|~ टी गोल्ड केयर|~ ટી ગોલ્ડ કેર|tata chai|f9667=250g f12716=500g*
+~ Tea Chakra Gold|~ टी चक्र गोल्ड|~ ટી ચક્ર ગોલ્ડ|tata chai|f15364=250g
+~ Tea Kanan Devan Strong|~ टी कानन देवन|~ ટી કાનન દેવન|tata chai|f5932=200g f10904=500g*
+~ Green Tea|~ ग्रीन टी|~ ગ્રીન ટી||f4010=100g
+@drinks_tea tetley
+~ Immune Green Tea Classic Bags|~ इम्यून ग्रीन टी|~ ઇમ્યુન ગ્રીન ટી|green tea|f10312=25pcs
+~ Green Tea Ginger Mint & Lemon Bags|~ ग्रीन टी अदरक पुदीना नींबू|~ ગ્રીન ટી આદુ ફુદીનો લીંબુ|green tea|f10313=25pcs
+~ Green Tea Long Leaf|~ ग्रीन टी लॉन्ग लीफ|~ ગ્રીન ટી લોંગ લીફ|green tea|f10314=?
+@drinks_tea wagh_bakri
+~ Premium Leaf Tea|~ प्रीमियम लीफ चाय|~ પ્રીમિયમ લીફ ચા|cha;chai|f16008=250g f16007=500g* f10784=1kg
+~ Premium Leaf Tea Jar|~ प्रीमियम चाय जार|~ પ્રીમિયમ ચા જાર|cha;chai|f16012=1kg
+~ Navchetan Tea|~ नवचेतन चाय|~ નવચેતન ચા|cha;chai|f16097=250g f16017=500g*
+~ Mili Tea|~ मिली चाय|~ મિલી ચા|cha;chai;milli|f16019=250g f16082=1kg*
+~ Mili Elaichi Tea|~ मिली इलायची चाय|~ મિલી ઇલાયચી ચા|cha;chai;ilaichi|f29885=250g
+~ Strong Dust Tea|~ स्ट्रॉन्ग डस्ट चाय|~ સ્ટ્રોંગ ડસ્ટ ચા|cha;chai|f16021=250g* f16014=1kg
+~ Spiced Tea|~ मसाला चाय|~ મસાલા ચા|masala chai|f2872=250g
+~ Masala Chai Tea Bags|~ मसाला चाय टी बैग|~ મસાલા ચા ટી બેગ|masala chai|f3135=200g
+~ Instant Masala Tea Unsweetened|~ इंस्टेंट मसाला चाय|~ ઇન્સ્ટન્ટ મસાલા ચા|premix|f6335=140g
+~ Instant Elaichi Tea|~ इंस्टेंट इलायची चाय|~ ઇન્સ્ટન્ટ ઇલાયચી ચા|premix|f16095=140g
+~ Instant Saffron Tea|~ इंस्टेंट केसर चाय|~ ઇન્સ્ટન્ટ કેસર ચા|premix|f20059=260g
+~ Green Tea Loose|~ ग्रीन टी|~ ગ્રીન ટી||f16096=100g
+~ Green Tea Bags|~ ग्रीन टी बैग|~ ગ્રીન ટી બેગ||f16093=25pcs
+@drinks_tea red_label
+~ Tea|~ चाय|~ ચા|cha;chai|f17532=100g f16657=250g f5336=500g* f7895=1kg
+~ Natural Care Tea|~ नेचुरल केयर चाय|~ નેચરલ કેર ચા|cha;chai|f15215=100g f7331=250g* f10589=1kg
+@drinks_tea taj_mahal
+~ Tea|~ चाय|~ ચા|cha;chai|f2498=100g f16013=500g* f9456=1kg
+~ Tea Bags|~ टी बैग|~ ટી બેગ|tea bag|f8920=?
+@drinks_tea brooke_bond
+~ Taaza Tea|~ ताज़ा चाय|~ તાઝા ચા|cha;chai|f29939=100g f2676=250g* f12096=1kg
+~ Taaza Dust Tea|~ ताज़ा डस्ट चाय|~ તાઝા ડસ્ટ ચા|cha;chai|f17571=250g
+~ Taaza Masala Chaska Elaichi|~ ताज़ा मसाला चस्का इलायची|~ તાઝા મસાલા ચસ્કા ઇલાયચી|cha;chai|f29873=?
+~ 3 Roses Tea|~ 3 रोज़ेज़ चाय|~ 3 રોઝીસ ચા|three roses|f10391=100g f27190=250g f19432=500g*
+~ 3 Roses Natural Care Tea|~ 3 रोज़ेज़ नेचुरल केयर|~ 3 રોઝીસ નેચરલ કેર|three roses|f13733=250g f26007=500g*
+@drinks_tea lipton
+~ Green Tea Honey Lemon Bags|~ ग्रीन टी शहद नींबू|~ ગ્રીન ટી મધ લીંબુ|green tea|f1696=25pcs
+~ Green Tea Honey Lemon|~ ग्रीन टी हनी लेमन|~ ગ્રીન ટી હની લેમન|green tea|f11048=100g
+~ Green Tea Pure & Light|~ ग्रीन टी प्योर एंड लाइट|~ ગ્રીન ટી પ્યોર એન્ડ લાઇટ|green tea|f10309=250g
+~ Green Tea Clear & Light|~ ग्रीन टी क्लियर एंड लाइट|~ ગ્રીન ટી ક્લિયર એન્ડ લાઇટ|green tea|f10310=250g
+~ Yellow Label Tea|~ येलो लेबल चाय|~ યલો લેબલ ચા|cha;chai|f8919=?
+@drinks_tea girnar
+~ Instant Masala Chai|~ इंस्टेंट मसाला चाय|~ ઇન્સ્ટન્ટ મસાલા ચા|premix|f5341=140g
+~ Instant Cardamom Chai|~ इंस्टेंट इलायची चाय|~ ઇન્સ્ટન્ટ ઇલાયચી ચા|premix|f36769=14g
+~ Instant Saffron Chai|~ इंस्टेंट केसर चाय|~ ઇન્સ્ટન્ટ કેસર ચા|premix|f819=14g
+@drinks_tea society_tea
+~ Tea|~ चाय|~ ચા|cha;chai|f30563=100g f29887=250g f8645=500g*
+~ Masala Tea|~ मसाला चाय|~ મસાલા ચા|masala chai|f31565=100g f29888=250g*
+~ Instant Tea Premix|~ इंस्टेंट चाय प्रीमिक्स|~ ઇન્સ્ટન્ટ ચા પ્રીમિક્સ|premix|f32143=140g
+@drinks_coffee nescafe
+~ Classic Instant Coffee|~ क्लासिक इंस्टेंट कॉफी|~ ક્લાસિક ઇન્સ્ટન્ટ કોફી|kofi|f16214=3.5g f1001=25g f10305=45g f733=50g f10704=90g f1681=100g* f17797=190g f10686=200g f16128=500g
+~ Gold Blend Coffee|~ गोल्ड ब्लेंड कॉफी|~ ગોલ્ડ બ્લેન્ડ કોફી|kofi|f27444=50g f10648=95g*
+~ Gold Cappuccino|~ गोल्ड कैपुचीनो|~ ગોલ્ડ કેપુચીનો|kofi|f10573=125g
+~ Sunrise Coffee|~ सनराइज़ कॉफी|~ સનરાઇઝ કોફી|kofi|f31825=1.3g f14119=8g f10459=50g* f28083=190g f11458=200g
+@dairy_milk_drinks nescafe
+~ Iced Latte|~ आइस्ड लाते|~ આઇસ્ડ લાટે|cold coffee|f7307=180ml
+@drinks_coffee bru
+~ Instant Coffee|~ इंस्टेंट कॉफी|~ ઇન્સ્ટન્ટ કોફી|kofi|f14540=1.2g f25874=7.3g f11112=25g f9833=50g* f5786=100g f4581=200g
+~ Gold Coffee|~ गोल्ड कॉफी|~ ગોલ્ડ કોફી|kofi|f114=50g f2838=100g*
+~ Green Label Filter Coffee|~ ग्रीन लेबल फिल्टर कॉफी|~ ગ્રીન લેબલ ફિલ્ટર કોફી|kofi|f10234=100g
+~ Pure Coffee|~ प्योर कॉफी|~ પ્યોર કોફી|kofi|f4618=50g f4620=100g* f4621=200g
+~ Original Coffee|~ ओरिजिनल कॉफी|~ ઓરિજિનલ કોફી|kofi|f4617=50g f4619=100g*
+@dairy_milk_drinks bru
+~ Cold Coffee Hazelnut|~ कोल्ड कॉफी हेज़लनट|~ કોલ્ડ કોફી હેઝલનટ|cold coffee|f21427=230ml
+@drinks_coffee continental
+~ Malgudi Filter Coffee|~ मालगुडी फिल्टर कॉफी|~ માલગુડી ફિલ્ટર કોફી|kofi|f9068=500g
+~ Xtra Instant Coffee|~ एक्स्ट्रा इंस्टेंट कॉफी|~ એક્સ્ટ્રા ઇન્સ્ટન્ટ કોફી|kofi|f8512=25g f15322=100g*
+@drinks_soft coca_cola
+~|~|~|coke;cold drink|f3359=250ml f2308=300ml f5444=400ml f2423=600ml f1480=750ml* f4414=1l f24565=1.25l f4438=1.75l f4449=2l
+~ Zero Sugar|~ ज़ीरो शुगर|~ ઝીરો શુગર|coke zero|f30822=250ml f6490=300ml* f392=600ml f15736=750ml
+Diet Coke Can|डाइट कोक कैन|ડાયટ કોક કેન|coke|f3293=250ml f28769=330ml*
+thums_up|grocery_drinks_soft|thums_up|~|~|~|cola;toofan|f3252=250ml f785=300ml f2384=750ml* f5564=1.25l f2397=2l
+@drinks_soft thums_up
+~ X Force|~ एक्स फोर्स|~ એક્સ ફોર્સ|thumbs up|f21975=400ml
+~ Charged|~ चार्ज्ड|~ ચાર્જ્ડ|thumbs up|f5136=250ml
+sprite|grocery_drinks_soft|sprite|~|~|~|lemon soda|f2084=250ml f6379=300ml f12826=390ml f2319=600ml f2652* f5768=1l f7729=1.25l f5298=1.75l f4398=2l f2710=2.25l
+@drinks_soft fanta
+~ Orange|~ ऑरेंज|~ ઓરેન્જ|orange drink|f4530=250ml f7139=300ml f30839=400ml f1524=750ml* f11327=1l f387=2l f13941=2.25l
+~ Apple Delite|~ एप्पल|~ એપલ|apple drink|f30825=250ml
+@drinks_soft limca
+~ Lime Lemon|~ नींबू|~ લીંબુ|nimbu drink|f11600=500ml f3194=750ml* f11291=1l f4049=2l
+@drinks_soft kinley
+~ Strong Soda|~ स्ट्रॉन्ग सोडा|~ સ્ટ્રોંગ સોડા|soda water|f883=750ml
+kinley_water|grocery_drinks_water|kinley|~ Packaged Drinking Water|~ पैक्ड पानी|~ પેકેજ્ડ પાણી|mineral water|f1332 f779=1l*
+@drinks_soft coca_cola
+Rim Zim Jeera Drink|रिम ज़िम जीरा ड्रिंक|રિમ ઝિમ જીરા ડ્રિંક|jeera soda|f7188=250ml
+@drinks_soft schweppes
+~ Tonic Water|~ टॉनिक वॉटर|~ ટોનિક વોટર||f1313=300ml
+~ Ginger Ale|~ जिंजर एल|~ જિંજર એલ||f10919=300ml
+@drinks_juice maaza
+~ Mango Drink|~ मैंगो ड्रिंक|~ મેંગો ડ્રિંક|aam ras;keri|f7119=135ml f3150=150ml f4606=250ml f391=600ml* f1195=1.2l f4423=1.5l f4160=1.75l
+@drinks_juice minute_maid
+~ Pulpy Orange|~ पल्पी ऑरेंज|~ પલ્પી ઓરેન્જ|orange juice;santra|f7329=250ml f7508=1l*
+~ Apple Juice|~ सेब जूस|~ સફરજન જ્યુસ|seb;safarjan|f4676=150ml
+~ Mixed Fruit Juice|~ मिक्स फ्रूट जूस|~ મિક્સ ફ્રૂટ જ્યુસ||f6218=1l
+@drinks_soft pepsi
+~|~|~|cola;cold drink|f5461=250ml f16075=300ml f10351=400ml f3433=500ml f806=750ml* f842=2.25l
+~ Black Zero Sugar|~ ब्लैक ज़ीरो शुगर|~ બ્લેક ઝીરો શુગર|cola|f2276=250ml f15050=400ml f7112=500ml*
+@drinks_soft seven_up
+~ Lemon Drink|~ लेमन ड्रिंक|~ લેમન ડ્રિંક|sevenup|f9305=250ml f14306=400ml f8209=500ml f5321=750ml* f34438=2.25l
+@drinks_soft mirinda
+~ Orange|~ ऑरेंज|~ ઓરેન્જ|orange drink|f4653=250ml f4436=300ml f10922=475ml f6318=750ml* f4147=2l
+@drinks_soft mountain_dew
+~|~|~|dew;cold drink|f2388=250ml f9155=400ml f21830=1l f4240=1.25l* f4134=2l
+@drinks_soft pepsi
+Lehar Club Soda|लहर सोडा|લહર સોડા|soda water|f5738=750ml
+@drinks_water aquafina
+~ Packaged Drinking Water|~ पैक्ड पानी|~ પેકેજ્ડ પાણી|mineral water|f1265=500ml* f3904=1l
+@drinks_energy sting
+~ Energy Drink Berry Blast|~ एनर्जी ड्रिंक|~ એનર્જી ડ્રિંક|red sting|f4156=250ml* f4904=300ml f8876=500ml
+~ Blue Current|~ ब्लू करंट|~ બ્લૂ કરંટ|energy drink|f9428=250ml
+@drinks_energy gatorade
+~ Blue Bolt|~ ब्लू बोल्ट|~ બ્લૂ બોલ્ટ|sports drink|f22328=250ml f10288=500ml*
+~ Lemon|~ लेमन|~ લેમન|sports drink|f10146=500ml
+~ Orange|~ ऑरेंज|~ ઓરેન્જ|sports drink|f10287=500ml
+@drinks_juice slice
+~ Mango Drink|~ मैंगो ड्रिंक|~ મેંગો ડ્રિંક|aam;keri|f7540=125ml f11868=200ml f19724=250ml f7277=600ml* f5736=1.75l
+@drinks_soft nimbooz
+~ Lemon Drink|~ नींबू पानी|~ લીંબુ પાણી|nimbu pani;limbu sharbat|f9686=250ml f11595=350ml*
+@drinks_juice frooti
+~ Mango Drink|~ मैंगो ड्रिंक|~ મેંગો ડ્રિંક|aam;keri|f6981=125ml f1033=150ml f851=600ml* f6415=1.2l f4642=2l
+@drinks_juice appy
+~ Apple Drink|~ सेब ड्रिंक|~ સફરજન ડ્રિંક|seb;safarjan|f4535=150ml f1119=160ml*
+@drinks_soft appy
+~ Fizz|~ फ़िज़|~ ફિઝ|apple drink|f9505=125ml f4496=250ml* f9311=600ml
+@drinks_soft b_fizz
+~ Apple Malt Drink|~|~|b-fizz;apple drink|f4785=160ml
+@drinks_water bailley
+~ Packaged Drinking Water|~ पैक्ड पानी|~ પેકેજ્ડ પાણી|mineral water|f954=1l
+@dairy_milk_drinks smoodh
+~ Chocolate Milk|~ चॉकलेट मिल्क|~ ચોકલેટ મિલ્ક|flavoured milk|f9963=80ml* f9671=150ml
+~ Chocolate Hazelnut Milk|~ चॉकलेट हेज़लनट मिल्क|~ ચોકલેટ હેઝલનટ મિલ્ક|flavoured milk|f12961=80ml
+~ Toffee Caramel Milk|~ टॉफी कैरामल मिल्क|~ ટોફી કેરેમલ મિલ્ક|flavoured milk|f9962=80ml* f26656=150ml
+~ Kesar Badam Milk|~ केसर बादाम मिल्क|~ કેસર બદામ મિલ્ક|flavoured milk|f29661=80ml* f29632=150ml
+@dairy_curd smoodh
+~ Lassi|~ लस्सी|~ લસ્સી|lassi|f14378=180ml
+~ Masala Chaas|~ मसाला छाछ|~ મસાલા છાશ|chaas;chhas;buttermilk|f21589=180ml
+@drinks_juice tropicana
+~ Mixed Fruit Delight|~ मिक्स फ्रूट डिलाइट|~ મિક્સ ફ્રૂટ ડિલાઇટ||f12635=180ml f419=200ml* f5212=1l
+~ Orange Delight|~ ऑरेंज डिलाइट|~ ઓરેન્જ ડિલાઇટ|santra;narangi|f6976=180ml f3741=200ml* f4710=1l
+~ Guava Delight|~ अमरूद डिलाइट|~ જામફળ ડિલાઇટ|amrud;jamfal|f8955=180ml f25393=200ml*
+~ Litchi Delight|~ लीची डिलाइट|~ લીચી ડિલાઇટ|lychee|f6408=180ml f2363=200ml*
+~ Apple Delight|~ सेब डिलाइट|~ સફરજન ડિલાઇટ|seb;safarjan|f6783=180ml
+~ Pineapple Delight|~ अनानास डिलाइट|~ પાઈનેપલ ડિલાઇટ|ananas|f9722=180ml
+~ Pomegranate Delight|~ अनार डिलाइट|~ દાડમ ડિલાઇટ|anar;dadam|f3717=200ml
+~ Mango Delight|~ मैंगो डिलाइट|~ મેંગો ડિલાઇટ|aam;keri|f2559=200ml f8635=1l*
+~ 100% Orange Juice|~ 100% ऑरेंज जूस|~ 100% ઓરેન્જ જ્યુસ|santra;narangi|f420=1l
+~ 100% Pomegranate Juice|~ 100% अनार जूस|~ 100% દાડમ જ્યુસ|anar;dadam|f421=1l
+~ Cranberry Juice|~ क्रैनबेरी जूस|~ ક્રેનબેરી જ્યુસ||f10349=1l
+@drinks_juice real
+~ Fruit Power Mixed Fruit Juice|~ मिक्स फ्रूट जूस|~ મિક્સ ફ્રૂટ જ્યુસ||f6009=180ml f2024=1l*
+~ Fruit Power Orange Juice|~ ऑरेंज जूस|~ ઓરેન્જ જ્યુસ|santra;narangi|f2206=180ml f6839=1l*
+~ Fruit Power Apple Juice|~ सेब जूस|~ સફરજન જ્યુસ|seb;safarjan|f4509=1l
+~ Fruit Power Guava Juice|~ अमरूद जूस|~ જામફળ જ્યુસ|amrud;jamfal|f6925=180ml f2012=1l*
+~ Fruit Power Litchi Juice|~ लीची जूस|~ લીચી જ્યુસ|lychee|f8288=180ml f18901=1l*
+~ Fruit Power Mango Drink|~ मैंगो जूस|~ મેંગો જ્યુસ|aam;keri|f7766=180ml* f24444=200ml
+~ Fruit Power Pomegranate Juice|~ अनार जूस|~ દાડમ જ્યુસ|anar;dadam|f6100=1l
+~ Fruit Power Grape Juice|~ अंगूर जूस|~ દ્રાક્ષ જ્યુસ|angur;draksh|f5705=1l
+~ Fruit Power Cranberry Juice|~ क्रैनबेरी जूस|~ ક્રેનબેરી જ્યુસ||f10927=180ml
+~ Masala Mixed Fruit Juice|~ मसाला मिक्स फ्रूट जूस|~ મસાલા મિક્સ ફ્રૂટ જ્યુસ||f18002=1l
+~ Activ 100% Mixed Fruit Juice|~ एक्टिव मिक्स फ्रूट जूस|~ એક્ટિવ મિક્સ ફ્રૂટ જ્યુસ||f6927=1l
+~ Activ 100% Orange Juice|~ एक्टिव ऑरेंज जूस|~ એક્ટિવ ઓરેન્જ જ્યુસ|santra;narangi|f6926=1l
+~ Activ Coconut Water|~ एक्टिव नारियल पानी|~ એક્ટિવ નાળિયેર પાણી|nariyal pani|f3247=200ml f10129=1l*
+@drinks_juice paper_boat
+~ Aamras|~ आमरस|~ આમરસ|mango;keri|f3804=200ml
+~ Alphonso Mango|~ अल्फांसो मैंगो|~ આલ્ફાન્સો મેંગો|aam;hafus|f7600=150ml
+~ Swing Slurpy Mango|~ स्विंग स्लर्पी मैंगो|~ સ્વિંગ સ્લર્પી મેંગો|aam;keri|f9960=250ml f10283=750ml*
+~ Swing Lush Lychee|~ स्विंग लीची|~ સ્વિંગ લીચી|litchi|f20851=140ml f9329=600ml*
+~ Swing Mixed Fruit Medley|~ स्विंग मिक्स फ्रूट|~ સ્વિંગ મિક્સ ફ્રૂટ||f4424=150ml f9630=250ml* f4661=750ml
+~ Swing Yummy Guava|~ स्विंग अमरूद|~ સ્વિંગ જામફળ|amrud;jamfal|f4234=125ml f6587=600ml*
+~ Swing Pulpy Orange|~ स्विंग ऑरेंज|~ સ્વિંગ ઓરેન્જ|santra|f36553=140ml
+~ Swing Tasty Apple|~ स्विंग सेब|~ સ્વિંગ સફરજન|seb;safarjan|f3221=140ml
+~ Swing Pomegranate|~ स्विंग अनार|~ સ્વિંગ દાડમ|anar;dadam|f13560=250ml f20241=600ml*
+~ Coconut Water|~ नारियल पानी|~ નાળિયેર પાણી|nariyal pani|f8957=200ml* f20969=270ml f15794=1.2l
+~ Jaljeera|~ जलजीरा|~ જલજીરા|jal jeera|f10137=200ml
+~ Jamun|~ जामुन|~ જાંબુ|jambu;kala khatta|f10567=200ml
+@drinks_soft paper_boat
+~ Swing Jeera|~ स्विंग जीरा|~ સ્વિંગ જીરા|jeera soda|f22756=600ml
+~ Zero Sparkling Water Green Apple|~ ज़ीरो स्पार्कलिंग वॉटर|~ ઝીરો સ્પાર્કલિંગ વોટર|soda|f16343=600ml
+@sweets_mithai paper_boat
+~ Peanut Chikki|~ मूंगफली चिक्की|~ સીંગ ચીકી|chikki;gajak|f10244=16g f688=31g*
+@drinks_juice b_natural
+~ Mixed Fruit Juice|~ मिक्स फ्रूट जूस|~ મિક્સ ફ્રૂટ જ્યુસ||f29207=180ml f1963=1l*
+~ Guava Juice|~ अमरूद जूस|~ જામફળ જ્યુસ|amrud;jamfal|f8954=300ml f3409=1l*
+~ Apple Juice|~ सेब जूस|~ સફરજન જ્યુસ|seb;safarjan|f9648=180ml f6437=1l*
+~ Orange Juice|~ ऑरेंज जूस|~ ઓરેન્જ જ્યુસ|santra;narangi|f10125=1l
+~ Litchi Juice|~ लीची जूस|~ લીચી જ્યુસ|lychee|f10124=1l
+~ Pomegranate Juice|~ अनार जूस|~ દાડમ જ્યુસ|anar;dadam|f28392=750ml f775=1l*
+~ Tender Coconut Water|~ नारियल पानी|~ નાળિયેર પાણી|nariyal pani|f10651=200ml* f14888=750ml
+@drinks_water bisleri
+~ Packaged Drinking Water|~ पैक्ड पानी|~ પેકેજ્ડ પાણી|mineral water;pani ni botal|f1037=250ml f14991=300ml f635=500ml f1260=1l* f10224=2l f17731=5l f8121=10l f22815=20l
+~ Vedica Himalayan Water|~ वेदिका पानी|~ વેદિકા પાણી|mineral water|f636=1l
+@drinks_soft bisleri
+~ Club Soda|~ सोडा|~ સોડા|soda water|f9318=750ml
+~ Limonata|~ लिमोनाटा|~ લિમોનાટા|lemon drink|f13137=160ml f4893=600ml*
+~ Pop Orange|~ पॉप ऑरेंज|~ પોપ ઓરેન્જ|orange drink|f25311=160ml
+~ Rev Cola|~ रेव कोला|~ રેવ કોલા|cola|f10943=160ml
+@drinks_soft sosyo
+~ Mixed Fruit Drink|~ मिक्स फ्रूट ड्रिंक|~ મિક્સ ફ્રૂટ ડ્રિંક|socyo;soso|f25171=500ml
+~ Kashmira Masala Jeera|~ कश्मीरा मसाला जीरा|~ કાશ્મીરા મસાલા જીરા|jeera soda|f25110=250ml
+@drinks_soft campa
+~ Cola|~ कोला|~ કોલા|cold drink|f8929=200ml f9330=500ml f6928=600ml* f10094=1l f6945=2l
+~ Lemon|~ लेमन|~ લેમન|cold drink|f9542=200ml f6929=600ml* f9018=2l
+~ Orange|~ ऑरेंज|~ ઓરેન્જ|cold drink|f9541=200ml f10457=500ml* f9309=2l
+~ Jeera Up|~ जीरा अप|~ જીરા અપ|jeera soda|f25924=150ml
+~ Club Soda|~ क्लब सोडा|~ ક્લબ સોડા|soda water|f10458=200ml f24722=500ml*
+@drinks_juice campa
+Raskik Mango Drink|रसकिक मैंगो ड्रिंक|રસકિક મેંગો ડ્રિંક|ras kik|f17427=150ml
+@drinks_energy campa
+~ Energy Drink|~ एनर्जी ड्रिंक|~ એનર્જી ડ્રિંક||f12905=200ml f13332=250ml*
+~ Energy Berry Kick|~ एनर्जी बेरी किक|~ એનર્જી બેરી કિક||f16171=185ml
+~ Energy Gold Boost|~ एनर्जी गोल्ड बूस्ट|~ એનર્જી ગોલ્ડ બૂસ્ટ||f20902=185ml
+@drinks_energy monster
+~ Energy Drink|~ एनर्जी ड्रिंक|~ એનર્જી ડ્રિંક||f1579=350ml
+~ Energy Ultra|~ एनर्जी अल्ट्रा|~ એનર્જી અલ્ટ્રા||f22655=350ml
+~ Energy Pipeline Punch|~ एनर्जी पाइपलाइन पंच|~ એનર્જી પાઇપલાઇન પંચ||f27431=350ml
+@drinks_health horlicks
+~ Classic Malt|~ क्लासिक माल्ट|~ ક્લાસિક માલ્ટ|horlics;bachon ka powder|f5403=18g f2258=200g f2855=500g* f7482=1kg f9134=2kg
+~ Chocolate Delight|~ चॉकलेट डिलाइट|~ ચોકલેટ ડિલાઇટ|horlics|f21903=75g f10399=200g f7028=500g* f10646=750g f10418=1kg
+~ Junior Vanilla|~ जूनियर वनीला|~ જુનિયર વેનિલા|horlics|f10430=400g f10383=500g*
+~ Lite|~ लाइट|~ લાઇટ|horlics|f6733=450g* f11546=1kg
+~ Mother's Plus Vanilla|~ मदर्स प्लस|~ મધર્સ પ્લસ|horlics|f11887=200g f10564=400g*
+~ Women's Plus|~ वीमेन्स प्लस|~ વિમેન્સ પ્લસ|horlics|f9289=200g f11729=400g* f12806=1kg
+~ Protein Plus Vanilla|~ प्रोटीन प्लस|~ પ્રોટીન પ્લસ|horlics|f7894=200g f12428=500g*
+~ Diabetes Plus Vanilla|~ डायबिटीज़ प्लस|~ ડાયાબિટીસ પ્લસ|horlics|f10384=400g
+@drinks_health bournvita
+~|~|~|chocolate powder;health drink|f19445=14.4g f1796=500g*
+@drinks_health boost
+~|~|~|health drink|f4562=17g f4869=200g f2549=500g*
+@drinks_health complan
+~ Royale Chocolate|~ रॉयल चॉकलेट|~ રોયલ ચોકલેટ|health drink|f20675=200g f15047=500g*
+~ Kesar Badam|~ केसर बादाम|~ કેસર બદામ|health drink|f10574=500g
+~ Pista Badam|~ पिस्ता बादाम|~ પિસ્તા બદામ|health drink|f10565=500g
+@drinks_health pediasure
+~ Vanilla Delight|~ वनीला|~ વેનિલા|bachon ka powder|f13958=200g f16106=400g*
+~ Chocolate|~ चॉकलेट|~ ચોકલેટ|bachon ka powder|f11464=200g
+@drinks_health ensure
+~ Vanilla|~ वनीला|~ વેનિલા|nutrition powder|f8152=200g f9502=400g*
+~ Chocolate|~ चॉकलेट|~ ચોકલેટ|nutrition powder|f10855=400g f7292=1kg*
+~ Diabetes Care Vanilla|~ डायबिटीज़ केयर वनीला|~ ડાયાબિટીસ કેર વેનિલા|nutrition powder|f10420=400g
+~ Diabetes Care Chocolate|~ डायबिटीज़ केयर चॉकलेट|~ ડાયાબિટીસ કેર ચોકલેટ|nutrition powder|f12932=400g
+@drinks_health protinex
+~ Original|~ ओरिजिनल|~ ઓરિજિનલ|protein powder|f1017=250g f6454=400g* f34218=1kg
+~ Rich Chocolate|~ रिच चॉकलेट|~ રિચ ચોકલેટ|protein powder|f671=250g f5695=400g* f11461=750g
+~ Creamy Vanilla|~ क्रीमी वनीला|~ ક્રીમી વેનિલા|protein powder|f7276=400g
+~ Mama|~ मामा|~ મામા|protein powder|f821=250g
+~ Diabetes Care|~ डायबिटीज़ केयर|~ ડાયાબિટીસ કેર|protein powder|f10897=200g
+@drinks_sharbat hamdard
+~ Rooh Afza Sharbat|~ रूह अफ़ज़ा शरबत|~ રૂહ અફઝા શરબત|roohafza;ruhafza;gulab sharbat|f270=750ml
+@drinks_sharbat rasna
+~ Orange Drink Mix|~ ऑरेंज|~ ઓરેન્જ|rasna sharbat|f9584=?
+~ Insta Drink Mix|~ इंस्टा ड्रिंक मिक्स|~ ઇન્સ્ટા ડ્રિંક મિક્સ|rasna sharbat|f10780=750g
+~ Jaljeera|~ जलजीरा|~ જલજીરા|jal jeera|f10782=25g
+@drinks_sharbat tang
+~ Orange Drink Mix|~ ऑरेंज|~ ઓરેન્જ|orange powder|f2426=400g
+@drinks_sharbat glucon_d
+~ Regular|~ रेगुलर|~ રેગ્યુલર|glucose powder;glukoj|f2637=125g f4047=200g f805=250g f5333=500g* f1992=1kg
+~ Tangy Orange|~ टैंगी ऑरेंज|~ ટેન્ગી ઓરેન્જ|glucose powder;glukoj|f2727=450g* f7539=1kg
+@drinks_sharbat mapro
+~ Rose Sharbat|~ गुलाब शरबत|~ ગુલાબ શરબત|gulab sharbat|f21039=1l
+~ Litchi Crush|~ लीची क्रश|~ લીચી ક્રશ|lychee|f10115=1l
+~ Strawberry Crush|~ स्ट्रॉबेरी क्रश|~ સ્ટ્રોબેરી ક્રશ||f22434=1l
+~ Lemon Barley Water|~ लेमन बार्ली वॉटर|~ લેમન બાર્લી વોટર|nimbu sharbat|f16818=750ml
+@sauces_jam mapro
+~ Mixed Fruit Jam|~ मिक्स फ्रूट जैम|~ મિક્સ ફ્રૂટ જામ|jem|f23315=90g f28626=500g* f2003=1kg
+~ Orange Marmalade|~ ऑरेंज मार्मलेड|~ ઓરેન્જ માર્મલેડ|jam|f20657=260g
+@sweets_chocolates mapro
+~ Mazaana Chocolate|~ मज़ाना चॉकलेट|~ મઝાના ચોકલેટ||f21077=50g* f21848=100g
+@sweets_candy mapro
+~ Falero Strawberry Pulpy Chew|~ फलेरो स्ट्रॉबेरी|~ ફલેરો સ્ટ્રોબેરી|falero;candy|f14247=525g
+@drinks_sharbat malas
+~ Mango Crush|~ मैंगो क्रश|~ મેંગો ક્રશ|aam;keri|f12834=750ml
+~ Strawberry Crush|~ स्ट्रॉबेरी क्रश|~ સ્ટ્રોબેરી ક્રશ||f18777=750ml
+~ Pineapple Crush|~ पाइनएप्पल क्रश|~ પાઈનેપલ ક્રશ|ananas|f18778=750ml
+~ Orange Crush|~ ऑरेंज क्रश|~ ઓરેન્જ ક્રશ||f18779=750ml
+~ Blueberry Crush|~ ब्लूबेरी क्रश|~ બ્લુબેરી ક્રશ||f18780=750ml
+~ Kiwi Crush|~ कीवी क्रश|~ કીવી ક્રશ||f10934=750ml
+~ Guava Crush|~ अमरूद क्रश|~ જામફળ ક્રશ|amrud;jamfal|f10218=750ml
+~ Mint Mojito Syrup|~ मिंट मोजिटो|~ મિન્ટ મોજિટો|pudina|f18703=750ml
+~ Lime Cordial|~ लाइम कॉर्डियल|~ લાઇમ કોર્ડિયલ|nimbu|f18716=750ml
+~ Rose Syrup|~ गुलाब सिरप|~ ગુલાબ સિરપ|gulab sharbat|f7222=1l
+~ Variyali Syrup|~ सौंफ शरबत|~ વરિયાળી શરબત|saunf;variyali sharbat|f32407=1l
+@sauces_jam malas
+~ Mixed Fruit Jam|~ मिक्स फ्रूट जैम|~ મિક્સ ફ્રૂટ જામ|jem|f9298=500g
+~ Strawberry Jam|~ स्ट्रॉबेरी जैम|~ સ્ટ્રોબેરી જામ|jem|f9064=350g

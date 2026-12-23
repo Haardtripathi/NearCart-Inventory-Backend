@@ -90,3 +90,54 @@ suhana|Suhana|सुहाना|સુહાના|
 vandevi|Vandevi|वनदेवी|વનદેવી|
 madhur|Madhur|मधुर|મધુર|
 uttam|Uttam|उत्तम|ઉત્તમ|
+fanta|Fanta|फैंटा|ફેન્ટા|
+limca|Limca|लिम्का|લિમ્કા|
+maaza|Maaza|माज़ा|માઝા|maza
+minute_maid|Minute Maid|मिनट मेड|મિનિટ મેડ|
+schweppes|Schweppes|श्वेप्स|શ્વેપ્સ|
+pepsi|Pepsi|पेप्सी|પેપ્સી|
+seven_up|7UP|7अप|7અપ|seven up
+mirinda|Mirinda|मिरिंडा|મિરિન્ડા|
+mountain_dew|Mountain Dew|माउंटेन ड्यू|માઉન્ટેન ડ્યૂ|dew
+aquafina|Aquafina|एक्वाफिना|એક્વાફિના|
+gatorade|Gatorade|गेटोरेड|ગેટોરેડ|
+slice|Slice|स्लाइस|સ્લાઇસ|
+sting|Sting|स्टिंग|સ્ટિંગ|
+nimbooz|Nimbooz|निम्बूज़|નિમ્બૂઝ|
+frooti|Frooti|फ्रूटी|ફ્રૂટી|fruti
+appy|Appy|एप्पी|એપ્પી|appi
+bailley|Bailley|बेली|બેઇલી|
+smoodh|Smoodh|स्मूद|સ્મૂધ|smooth
+tropicana|Tropicana|ट्रॉपिकाना|ટ્રોપિકાના|
+real|Real|रियल|રિયલ|
+paper_boat|Paper Boat|पेपर बोट|પેપર બોટ|
+b_natural|B Natural|बी नेचुरल|બી નેચરલ|
+bisleri|Bisleri|बिसलेरी|બિસ્લેરી|bislery;bisleri pani
+sosyo|Sosyo|सोस्यो|સોસ્યો|
+campa|Campa|कैम्पा|કેમ્પા|
+monster|Monster|मॉन्स्टर|મોન્સ્ટર|
+wagh_bakri|Wagh Bakri|वाघ बकरी|વાઘ બકરી|vagh bakri;waghbakri
+red_label|Brooke Bond Red Label|ब्रुक बॉन्ड रेड लेबल|બ્રુક બોન્ડ રેડ લેબલ|red lebal
+taj_mahal|Brooke Bond Taj Mahal|ब्रुक बॉन्ड ताज महल|બ્રુક બોન્ડ તાજ મહલ|
+brooke_bond|Brooke Bond|ब्रुक बॉन्ड|બ્રુક બોન્ડ|
+lipton|Lipton|लिप्टन|લિપ્ટન|
+tetley|Tetley|टेटली|ટેટલી|
+girnar|Girnar|गिरनार|ગિરનાર|
+society_tea|Society|सोसाइटी|સોસાયટી|
+nescafe|Nescafé|नेस्कैफे|નેસ્કાફે|nescafe;nescoffee
+bru|Bru|ब्रू|બ્રૂ|
+continental|Continental|कॉन्टिनेंटल|કોન્ટિનેન્ટલ|
+horlicks|Horlicks|हॉर्लिक्स|હોર્લિક્સ|
+bournvita|Cadbury Bournvita|कैडबरी बॉर्नविटा|કેડબરી બોર્નવિટા|bornvita
+boost|Boost|बूस्ट|બૂસ્ટ|
+complan|Complan|कॉम्प्लान|કોમ્પ્લાન|
+pediasure|PediaSure|पीडियाश्योर|પીડિયાશ્યોર|
+ensure|Ensure|एंश्योर|એન્શ્યોર|
+protinex|Protinex|प्रोटीनेक्स|પ્રોટીનેક્સ|
+hamdard|Hamdard|हमदर्द|હમદર્દ|
+rasna|Rasna|रसना|રસના|
+tang|Tang|टैंग|ટેંગ|
+glucon_d|Glucon-D|ग्लूकोन-डी|ગ્લુકોન-ડી|glucose;glucon d
+mapro|Mapro|मैप्रो|મેપ્રો|
+malas|Mala's|मालाज़|માલાઝ|
+b_fizz|B Fizz|बी फ़िज़|બી ફિઝ|bfizz

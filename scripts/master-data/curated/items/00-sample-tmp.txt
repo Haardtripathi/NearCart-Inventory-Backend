@@ -1,8 +1,4 @@
-tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीमियम|~ ટી પ્રીમિયમ|tata chai|f5097 f1084* f4277
 kissan_ketchup|grocery_sauces_ketchup|kissan|~ Fresh Tomato Ketchup|~ फ्रेश टमाटर केचप|~ ફ્રેશ ટામેટા કેચઅપ|tomato sauce|f6542 f1027*
-thums_up|grocery_drinks_soft|thums_up|~|~|~|cola|f785=300ml f2384=750ml*
-sprite|grocery_drinks_soft|sprite|~|~|~|lemon soda|f2319=600ml f2652*
-kinley_water|grocery_drinks_water|kinley|~ Packaged Drinking Water|~ पैक्ड पानी|~ પેકેજ્ડ પાણી|mineral water|f1332
 dettol_liquid_handwash|grocery_personal_handwash|dettol|~ Original Liquid Handwash|~ ओरिजिनल लिक्विड हैंडवॉश|~ ઓરિજિનલ લિક્વિડ હેન્ડવોશ|hand wash;haath dhone ka|b1458=200ml b1475=675ml*
 johnsons_baby_soap|grocery_baby_care|johnsons_baby|~ Soap|~ साबुन|~ સાબુ|sabun;sabu|b651
 loose_tomato|grocery_fresh_vegetables||Tomato|टमाटर|ટામેટા|tamatar;tameta|@250g @500g* @1kg

@@ -407,6 +407,14 @@ describe("driver pays the shop at pickup", () => {
     expect((await row(id)).driverCollectedAmount).toBeNull();
     expect((await d.cash()).refundsDue).toMatchObject([{ amount: 500 }]);
     expect((await d.cash()).week.deliveryCollected).toBe(0);
+
+    // Closing an order the driver already left with is only the driver's tap done by the shop.
+    const second = await paid();
+    expect((await second.d.step(second.id, "pickup")).status).toBe(200);
+    expect((await second.s.call("post", `/sales-orders/${second.id}/deliver`)).status).toBe(200);
+    expect((await onlyPayment(second.id)).refundStatus).toBeNull();
+    expect(Number((await row(second.id)).driverCollectedAmount)).toBe(530);
+    expect((await second.d.cash()).week.deliveryCollected).toBe(FEE);
   });
 });
 
@@ -529,6 +537,13 @@ describe("pay after delivery", () => {
 
     const third = await paid();
     expect(code(await third.s.allowLater(third.id))).toEqual([409, "GOODS_ALREADY_PAID"]);
+    // "Not received, but take it": the same debt after the delivery, not a second one.
+    expect((await third.s.answer(third.id, false)).status).toBe(200);
+    expect((await third.s.allowLater(third.id)).status).toBe(200);
+    expect((await third.d.step(third.id, "pickup")).status).toBe(200);
+    expect((await third.d.step(third.id, "deliver")).status).toBe(200);
+    expect(await onlyPayment(third.id)).toMatchObject({ status: "DUE", refundStatus: null });
+    expect((await third.d.cash()).owedToShops).toMatchObject([{ amount: 500 }]);
   });
 });
 

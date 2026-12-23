@@ -35,7 +35,9 @@ export function rupees(amount: Prisma.Decimal.Value): string {
 /**
  * What the shop is owed for the goods. `SalesOrder.total` is exactly that in every case: accepted
  * photo items and items added later are in it, a partial order is reduced before it is confirmed,
- * the shop's own discounts and tax are applied, and NearCart's fee, coupon and loyalty are not.
+ * the shop's own discounts and tax are applied, and NearCart's fee, coupon and loyalty are not. If
+ * the shop changed a price just before the order arrived, the new price is in it, and the difference
+ * with what the customer pays ends up in the driver's week with NearCart.
  * Counter sales with tax can carry fractions of a paisa, which nobody can pay.
  */
 export function goodsAmountOf(order: { total: Prisma.Decimal.Value }): Prisma.Decimal {

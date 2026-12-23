@@ -1,0 +1,371 @@
+@personal_oral colgate
+~ Strong Teeth Toothpaste|~ स्ट्रॉन्ग टीथ टूथपेस्ट|~ સ્ટ્રોંગ ટીથ ટૂથપેસ્ટ|tuthpest;manjan|b610=20g b1448=17g b1436=46g b1445=100g* b1443=200g
+~ MaxFresh Red Gel Toothpaste|~ मैक्सफ्रेश टूथपेस्ट|~ મેક્સફ્રેશ ટૂથપેસ્ટ|tuthpest|b609=20g b1416=? b1435=450g
+~ Active Salt Toothpaste|~ एक्टिव साल्ट टूथपेस्ट|~ એક્ટિવ સોલ્ટ ટૂથપેસ્ટ|namak;tuthpest|b1407=200g
+~ Herbal Toothpaste|~ हर्बल टूथपेस्ट|~ હર્બલ ટૂથપેસ્ટ|tuthpest|b1439=200g b1428=?
+~ Sensitive Toothpaste|~ सेंसिटिव टूथपेस्ट|~ સેન્સિટિવ ટૂથપેસ્ટ|tuthpest|b1429=160g
+~ Sensitive Plus Toothpaste|~ सेंसिटिव प्लस टूथपेस्ट|~ સેન્સિટિવ પ્લસ ટૂથપેસ્ટ|tuthpest|b1411=70g
+~ Visible White Toothpaste|~ विज़िबल व्हाइट टूथपेस्ट|~ વિઝિબલ વ્હાઇટ ટૂથપેસ્ટ|tuthpest|b1410=50g b1419=200g*
+~ Visible White Purple Toothpaste|~ विज़िबल व्हाइट पर्पल|~ વિઝિબલ વ્હાઇટ પર્પલ|tuthpest|b608=?
+~ Total Toothpaste|~ टोटल टूथपेस्ट|~ ટોટલ ટૂથપેસ્ટ|tuthpest|b1451=? b1425=?
+~ Toothpowder|~ टूथ पाउडर|~ ટૂથ પાવડર|dant manjan;manjan|b1414=50g b1413=? b1412=?
+~ MaxFresh Plax Mouthwash|~ प्लैक्स माउथवॉश|~ પ્લેક્સ માઉથવોશ||b1418=250ml b1415=500ml
+~ SlimSoft Charcoal Toothbrush|~ चारकोल टूथब्रश|~ ચારકોલ ટૂથબ્રશ|brush;tuthbrash|b1422=1pcs
+@personal_oral pepsodent
+~ Germicheck Toothpaste|~ जर्मीचेक टूथपेस्ट|~ જર્મીચેક ટૂથપેસ્ટ|tuthpest|b983=200g b984=300g
+@personal_oral closeup
+~ Red Hot Gel Toothpaste|~ रेड जेल टूथपेस्ट|~ રેડ જેલ ટૂથપેસ્ટ|tuthpest|b2428=150g b2427=?
+@personal_oral dabur
+~ Red Paste|~ लाल पेस्ट|~ લાલ પેસ્ટ|dabur lal;tuthpest|b1312=36g b642=55g b1292=100g* b1293=300g f12930=600g
+~ Meswak Toothpaste|~ मेसवाक टूथपेस्ट|~ મેસવાક ટૂથપેસ્ટ|miswak;datun|b643=170g b1297=300g* f12160=500g
+~ Clove Toothpaste|~ लौंग टूथपेस्ट|~ લવિંગ ટૂથપેસ્ટ|laving|b1300=?
+~ Lal Dant Manjan|~ लाल दंत मंजन|~ લાલ દંત મંજન|tooth powder|f19716=50g
+~ Dant Rakshak Toothpaste|~ दंत रक्षक|~ દંત રક્ષક|tuthpest|f13821=350g
+@personal_oral patanjali
+~ Dant Kanti Natural Toothpaste|~ दंत कांति टूथपेस्ट|~ દંત કાંતિ ટૂથપેસ્ટ|dantkanti;tuthpest|b1856=100g b1855=150g b1853=200g*
+@personal_oral sensodyne
+~ Fresh Mint Toothpaste|~ फ्रेश मिंट टूथपेस्ट|~ ફ્રેશ મિન્ટ ટૂથપેસ્ટ|tuthpest|b1644=300g b1630=150g
+~ Fresh Gel Toothpaste|~ फ्रेश जेल टूथपेस्ट|~ ફ્રેશ જેલ ટૂથપેસ્ટ|tuthpest|b308=75g
+~ Rapid Relief Toothpaste|~ रैपिड रिलीफ टूथपेस्ट|~ રેપિડ રિલીફ ટૂથપેસ્ટ|tuthpest|b1628=40g b1629=80g*
+~ Repair & Protect Toothpaste|~ रिपेयर एंड प्रोटेक्ट|~ રિપેર એન્ડ પ્રોટેક્ટ|tuthpest|b1636=100g
+@personal_oral vicco
+~ Vajradanti Toothpaste|~ वज्रदंती टूथपेस्ट|~ વજ્રદંતી ટૂથપેસ્ટ|tuthpest|b1387=100g b1388=200g*
+~ Vajradanti Tooth Powder|~ वज्रदंती दंत मंजन|~ વજ્રદંતી દંત મંજન|manjan|b1390=50g b1393=?
+~ Vajradanti Saunf Toothpaste|~ वज्रदंती सौंफ टूथपेस्ट|~ વજ્રદંતી વરિયાળી ટૂથપેસ્ટ|variyali|b1395=20g
+@personal_oral himalaya
+~ Complete Care Toothpaste|~ कम्प्लीट केयर टूथपेस्ट|~ કમ્પ્લીટ કેર ટૂથપેસ્ટ|tuthpest|b1237=150g* b1240=300g
+~ Sparkly White Toothpaste|~ स्पार्कली व्हाइट टूथपेस्ट|~ સ્પાર્કલી વ્હાઇટ ટૂથપેસ્ટ|tuthpest|b1223=?
+~ Neem & Pomegranate Toothpaste|~ नीम अनार टूथपेस्ट|~ લીમડો દાડમ ટૂથપેસ્ટ|tuthpest|f36345=150g
+~ Saunf Mouthwash|~ सौंफ माउथवॉश|~ વરિયાળી માઉથવોશ||b1258=215ml
+@personal_oral oral_b
+~ CrissCross Deep Clean Toothbrush|~ क्रिसक्रॉस टूथब्रश|~ ક્રિસક્રોસ ટૂથબ્રશ|brush;tuthbrash|p138=4pcs b345=?
+@personal_oral ajay
+~ Medium Soft Toothbrush|~ मीडियम सॉफ्ट टूथब्रश|~ મીડિયમ સોફ્ટ ટૂથબ્રશ|brush;tuthbrash|b2766=1pcs
+@personal_oral listerine
+~ Cool Mint Mouthwash|~ कूल मिंट माउथवॉश|~ કૂલ મિન્ટ માઉથવોશ||b673=80ml b669=250ml* b672=500ml
+~ Freshburst Mouthwash|~ फ्रेशबर्स्ट माउथवॉश|~ ફ્રેશબર્સ્ટ માઉથવોશ||b668=500ml
+~ Total Care Mouthwash|~ टोटल केयर माउथवॉश|~ ટોટલ કેર માઉથવોશ||b614=100ml b613=?
+@personal_soap lux
+~ Rose & Vitamin E Soap|~ रोज़ साबुन|~ રોઝ સાબુ|sabun;sabu;nahane ka sabun|b731=100g* b754=?
+~ Radiant Glow Vitamin C+E Soap|~ विटामिन सी+ई साबुन|~ વિટામિન સી+ઈ સાબુ|sabun;sabu|b753=3x150g
+~ Jasmine & Vitamin E Soap|~ जैस्मिन साबुन|~ જાસ્મિન સાબુ|sabun;sabu|b968=?
+@personal_soap lifebuoy
+~ Total 10 Soap|~ टोटल 10 साबुन|~ ટોટલ 10 સાબુ|sabun;sabu;lal sabun|b986=125g
+~ Lemon Fresh Soap|~ लेमन फ्रेश साबुन|~ લેમન ફ્રેશ સાબુ|sabun;sabu|b2711=150g
+@personal_handwash lifebuoy
+~ Total 10 Handwash|~ टोटल 10 हैंडवॉश|~ ટોટલ 10 હેન્ડવોશ|hand wash|b920=190ml b921=750ml* b829=? b919=?
+@personal_soap dove
+~ Cream Beauty Bar|~ क्रीम ब्यूटी साबुन|~ ક્રીમ બ્યુટી સાબુ|sabun;sabu|b825=100g b840=125g* b846=3x125g b848=3x75g
+@personal_soap pears
+~ Pure & Gentle Soap|~ प्योर एंड जेंटल साबुन|~ પ્યોર એન્ડ જેન્ટલ સાબુ|sabun;sabu;glycerine|b809=100g b744=125g*
+~ Oil-Clear & Glow Soap|~ ऑयल क्लियर साबुन|~ ઓઇલ ક્લિયર સાબુ|sabun;sabu|b899=75g
+@personal_soap santoor
+~ Sandal & Turmeric Soap|~ चंदन हल्दी साबुन|~ ચંદન હળદર સાબુ|sabun;sabu;chandan|b1497=60g b1490=3x125g b1486=4x100g* b1498=4x150g
+~ Sandal & Almond Milk Soap|~ चंदन बादाम साबुन|~ ચંદન બદામ સાબુ|sabun;sabu|b1499=?
+@personal_handwash santoor
+~ Classic Handwash Sandalwood & Tulsi|~ क्लासिक हैंडवॉश|~ ક્લાસિક હેન્ડવોશ|hand wash|b1501=215ml b1500=750ml*
+~ Gentle Handwash Mild|~ जेंटल हैंडवॉश|~ જેન્ટલ હેન્ડવોશ|hand wash|b1502=? p427=?
+~ Fresh Handwash|~ फ्रेश हैंडवॉश|~ ફ્રેશ હેન્ડવોશ|hand wash|b1503=750ml
+@personal_soap cinthol
+~ Original Soap|~ ओरिजिनल साबुन|~ ઓરિજિનલ સાબુ|sabun;sabu|b680=100g
+~ Lime Soap|~ लाइम साबुन|~ લાઇમ સાબુ|sabun;sabu;nimbu|b682=75g b689=100g*
+@personal_soap godrej
+~ No.1 Lime & Aloe Vera Soap|~ नं.1 लाइम एलोवेरा साबुन|~ નં.1 લાઇમ એલોવેરા સાબુ|sabun;sabu;number one|b686=100g
+~ Shikakai Soap|~ शिकाकाई साबुन|~ શિકાકાઈ સાબુ|aritha;sabu;baal dhone ka|b684=50g
+@personal_handwash godrej
+~ Magic Powder-to-Liquid Handwash|~ मैजिक हैंडवॉश|~ મેજિક હેન્ડવોશ|hand wash refill|b697=9g b701=45g*
+@personal_soap hamam
+~ Neem Tulsi Aloe Soap|~ नीम साबुन|~ લીમડા સાબુ|sabun;sabu;limdo|b2935=100g b922=?
+@personal_soap medimix
+~ Classic 18 Herbs Soap|~ आयुर्वेदिक साबुन|~ આયુર્વેદિક સાબુ|sabun;sabu|b2384=28g b1746=125g* b1747=4x125g
+@personal_soap margo
+~ Neem Soap|~ नीम साबुन|~ લીમડા સાબુ|sabun;sabu;limdo|p515=?
+@personal_soap mysore_sandal
+~ Soap|~ साबुन|~ સાબુ|sabun;sabu;chandan|b1381=75g* p336=450g
+@personal_handwash mysore_sandal
+~ Herbal Handwash|~ हर्बल हैंडवॉश|~ હર્બલ હેન્ડવોશ|hand wash|b1385=250ml
+@personal_soap vivel
+~ Aloe Vera Soap|~ एलोवेरा साबुन|~ એલોવેરા સાબુ|sabun;sabu|b1652=150g
+~ Lime & Aloe Vera Soap|~ लाइम एलोवेरा साबुन|~ લાઇમ એલોવેરા સાબુ|sabun;sabu|b2185=150g
+~ Lotus Oil & Aloe Vera Soap|~ लोटस साबुन|~ લોટસ સાબુ|sabun;sabu|b2184=?
+@personal_soap fiama
+~ Gel Bar Lemongrass & Jojoba|~ जेल बार|~ જેલ બાર|sabun;sabu|b2176=?
+@personal_soap gokul_santol
+~ Sandal Soap|~ चंदन साबुन|~ ચંદન સાબુ|sabun;sabu|b2288=70g
+@personal_talc gokul_santol
+~ Sandalwood Talcum Powder|~ चंदन टैल्कम पाउडर|~ ચંદન ટેલ્કમ પાવડર|powder;talc|b2289=140g* b2290=300g
+@personal_soap chandrika
+~ Ayurvedic Soap|~ आयुर्वेदिक साबुन|~ આયુર્વેદિક સાબુ|sabun;sabu|p367=?
+@personal_soap himalaya
+~ Neem & Turmeric Soap|~ नीम हल्दी साबुन|~ લીમડો હળદર સાબુ|sabun;sabu|b1203=? b1230=? b1198=?
+~ Almond & Rose Soap|~ बादाम गुलाब साबुन|~ બદામ ગુલાબ સાબુ|sabun;sabu|f23476=125g
+@personal_soap dabur
+~ Germ Protection Soap|~ जर्म प्रोटेक्शन साबुन|~ જર્મ પ્રોટેક્શન સાબુ|sabun;sabu|b1314=125g
+@personal_soap dettol
+~ Original Soap|~ ओरिजिनल साबुन|~ ઓરિજિનલ સાબુ|sabun;sabu|b75=100g*
+~ Lime Soap|~ लाइम साबुन|~ લાઇમ સાબુ|sabun;sabu|b1477=75g
+dettol_liquid_handwash|grocery_personal_handwash|dettol|~ Original Liquid Handwash|~ ओरिजिनल लिक्विड हैंडवॉश|~ ઓરિજિનલ લિક્વિડ હેન્ડવોશ|hand wash;haath dhone ka|b1458=200ml b1475=675ml* b1467=875ml
+@personal_handwash dettol
+~ Skincare Liquid Handwash|~ स्किनकेयर हैंडवॉश|~ સ્કિનકેર હેન્ડવોશ|hand wash|b1476=675ml
+~ Hand Sanitizer|~ हैंड सैनिटाइज़र|~ હેન્ડ સેનિટાઇઝર|sanitiser|b1482=47ml
+~ Foaming Hand Wash Strawberry|~ फोमिंग हैंडवॉश|~ ફોમિંગ હેન્ડવોશ|hand wash|b1470=?
+@personal_soap dettol
+~ Icy Cool Body Wash|~ बॉडी वॉश|~ બોડી વોશ|shower gel|b1464=250ml
+@personal_handwash savlon
+~ Moisture Shield Handwash|~ हैंडवॉश|~ હેન્ડવોશ|hand wash|b1658=80ml p470=200ml*
+~ Herbal Sensitive Handwash|~ हर्बल सेंसिटिव हैंडवॉश|~ હર્બલ સેન્સિટિવ હેન્ડવોશ|hand wash|b1657=460ml
+~ Hand Sanitizer Gel|~ हैंड सैनिटाइज़र|~ હેન્ડ સેનિટાઇઝર|sanitiser|b2181=?
+~ Germ Protection Wipes|~ वेट वाइप्स|~ વેટ વાઇપ્સ|wipes|b2179=72pcs
+@personal_handwash himalaya
+~ Pure Hands Tulsi & Aloe Handwash|~ प्योर हैंड्स हैंडवॉश|~ પ્યોર હેન્ડ્સ હેન્ડવોશ|hand wash|b1135=675ml
+~ Pure Hands Orange Sanitizer|~ प्योर हैंड्स सैनिटाइज़र|~ પ્યોર હેન્ડ્સ સેનિટાઇઝર|sanitiser|b1257=85ml
+@personal_handwash patanjali
+~ Herbal Handwash|~ हर्बल हैंडवॉश|~ હર્બલ હેન્ડવોશ|hand wash|b2120=?
+@personal_soap nivea
+~ Waterlily & Oil Shower Gel|~ शॉवर जेल|~ શાવર જેલ|body wash|b1935=250ml
+~ Fresh Pure Shower Gel|~ फ्रेश प्योर शॉवर जेल|~ ફ્રેશ પ્યોર શાવર જેલ|body wash|b1952=?
+@personal_soap pears
+~ Naturale Body Wash|~ बॉडी वॉश|~ બોડી વોશ|shower gel|b802=250ml
+@personal_shampoo clinic_plus
+~ Strong & Long Shampoo|~ स्ट्रॉन्ग एंड लॉन्ग शैंपू|~ સ્ટ્રોંગ એન્ડ લોંગ શેમ્પૂ|shampu;champu|b1011=50ml b949=80ml* b982=? b2913=? b2959=? b2941=? b950=? b951=? b741=? b734=?
+~ Egg Protein Shampoo|~ एग प्रोटीन शैंपू|~ એગ પ્રોટીન શેમ્પૂ|shampu;champu|b2942=? b2943=?
+~ Rice Water Shampoo|~ राइस वॉटर शैंपू|~ રાઇસ વોટર શેમ્પૂ|shampu;champu|b948=?
+@personal_shampoo sunsilk
+~ Black Shine Shampoo|~ ब्लैक शाइन शैंपू|~ બ્લેક શાઇન શેમ્પૂ|shampu;champu|b2871=?
+~ Hairfall Solution Shampoo|~ हेयरफॉल सॉल्यूशन शैंपू|~ હેરફોલ સોલ્યુશન શેમ્પૂ|shampu;champu|b2988=? b2989=?
+~ Thick & Long Conditioner|~ थिक एंड लॉन्ग कंडीशनर|~ થિક એન્ડ લોંગ કન્ડિશનર||b2891=?
+~ Black Shine Conditioner|~ ब्लैक शाइन कंडीशनर|~ બ્લેક શાઇન કન્ડિશનર||b2892=?
+~ Jojoba & Onion Shampoo|~ अनियन जोजोबा शैंपू|~ ઓનિયન જોજોબા શેમ્પૂ|shampu;champu;sachet|b918=6ml
+@personal_shampoo dove
+~ Daily Shine Shampoo|~ डेली शाइन शैंपू|~ ડેલી શાઇન શેમ્પૂ|shampu;champu|b782=180ml* b963=? b2901=? b2902=? b980=6ml
+~ Hair Fall Rescue Shampoo|~ हेयर फॉल रेस्क्यू शैंपू|~ હેર ફોલ રેસ્ક્યુ શેમ્પૂ|shampu;champu|b2422=? b2895=? b2899=? b1023=? b1025=?
+~ Intense Repair Shampoo|~ इंटेंस रिपेयर शैंपू|~ ઇન્ટેન્સ રિપેર શેમ્પૂ|shampu;champu|b964=340ml* b2870=? b2900=?
+~ Dryness Care Shampoo|~ ड्राइनेस केयर शैंपू|~ ડ્રાયનેસ કેર શેમ્પૂ|shampu;champu|b2894=? b2897=? b781=?
+~ Anti-Dandruff Shampoo|~ एंटी डैंड्रफ शैंपू|~ એન્ટી ડેન્ડ્રફ શેમ્પૂ|shampu;champu;khoda|b2898=? b2903=?
+~ Hair Fall Rescue Conditioner|~ हेयर फॉल रेस्क्यू कंडीशनर|~ હેર ફોલ રેસ્ક્યુ કન્ડિશનર||b2869=?
+~ Intense Repair Conditioner|~ इंटेंस रिपेयर कंडीशनर|~ ઇન્ટેન્સ રિપેર કન્ડિશનર||b2867=?
+~ Daily Shine Conditioner|~ डेली शाइन कंडीशनर|~ ડેલી શાઇન કન્ડિશનર||b2868=?
+@personal_shampoo head_shoulders
+~ Cool Menthol Shampoo|~ कूल मेंथॉल शैंपू|~ કૂલ મેન્થોલ શેમ્પૂ|shampu;champu;khoda;dandruff|b310=5ml b333=? b373=? b546=?
+~ Smooth & Silky Shampoo|~ स्मूद एंड सिल्की शैंपू|~ સ્મૂધ એન્ડ સિલ્કી શેમ્પૂ|shampu;champu;khoda;dandruff|b338=? b374=? b309=? b334=650ml
+~ Anti-Hairfall Shampoo|~ एंटी हेयरफॉल शैंपू|~ એન્ટી હેરફોલ શેમ્પૂ|shampu;champu;khoda|b339=?
+~ Silky Black Shampoo|~ सिल्की ब्लैक शैंपू|~ સિલ્કી બ્લેક શેમ્પૂ|shampu;champu;khoda|b341=? b337=?
+@personal_shampoo chik
+~ Shampoo|~ शैंपू|~ શેમ્પૂ|shampu;champu;sachet|b1691=6ml b1703=340ml*
+@personal_shampoo nyle
+~ Anti-Hairfall Shampoo|~ एंटी हेयरफॉल शैंपू|~ એન્ટી હેરફોલ શેમ્પૂ|shampu;champu|b1712=400ml
+~ Anti-Dandruff Shampoo|~ एंटी डैंड्रफ शैंपू|~ એન્ટી ડેન્ડ્રફ શેમ્પૂ|shampu;champu|b1708=400ml
+~ Dryness Hydration Shampoo|~ ड्राइनेस हाइड्रेशन शैंपू|~ ડ્રાયનેસ હાઇડ્રેશન શેમ્પૂ|shampu;champu|b1715=300ml
+@personal_shampoo meera
+~ Shampoo Shikakai & Badam|~ शैंपू शिकाकाई बादाम|~ શેમ્પૂ શિકાકાઈ બદામ|shampu;champu|b1694=80ml b1699=180ml b1704=650ml*
+~ Anti-Dandruff Shampoo|~ एंटी डैंड्रफ शैंपू|~ એન્ટી ડેન્ડ્રફ શેમ્પૂ|shampu;sachet|b1710=5.5ml
+~ Herbal Hairwash Powder|~ हर्बल हेयरवॉश पाउडर|~ હર્બલ હેરવોશ પાવડર|shikakai powder;aritha|b1701=120g
+@personal_shampoo vatika
+~ Health Shampoo|~ हेल्थ शैंपू|~ હેલ્થ શેમ્પૂ|shampu;champu|b236=6.6ml b1301=? b1305=?
+@personal_shampoo dabur
+~ Almond Shampoo|~ बादाम शैंपू|~ બદામ શેમ્પૂ|badam;shampu|b1290=650ml
+@personal_shampoo himalaya
+~ Anti-Hair Fall Bhringaraja Shampoo|~ भृंगराज शैंपू|~ ભૃંગરાજ શેમ્પૂ|shampu;champu;bhringraj|b1128=340ml b1129=? b1130=?
+@personal_shampoo patanjali
+~ Kesh Kanti Hair Cleanser|~ केश कांति शैंपू|~ કેશ કાંતિ શેમ્પૂ|shampu;champu|b1835=5.5ml b2121=? b2127=?
+@personal_shampoo mamaearth
+~ Onion Shampoo|~ अनियन शैंपू|~ ઓનિયન શેમ્પૂ|shampu;pyaz;dungli|b2471=200ml b2458=?
+@personal_shampoo kesh_king
+~ Anti-Hairfall Shampoo|~ शैंपू|~ શેમ્પૂ|shampu;champu|f35500=340ml b1350=? b1351=?
+@personal_shampoo park_avenue
+~ Beer Shampoo|~ बीयर शैंपू|~ બીયર શેમ્પૂ|shampu;champu|b1370=? b1377=? b1374=? b1368=?
+@personal_hairoil parachute
+~ Pure Coconut Oil|~ नारियल तेल|~ નાળિયેર તેલ|nariyal tel;kopra tel;khopra;tel|b1287=300ml
+~ Advansed Gold Coconut Hair Oil|~ एडवांस्ड गोल्ड नारियल तेल|~ એડવાન્સ્ડ ગોલ્ડ નાળિયેર તેલ|nariyal tel;kopra tel|b1069=190ml b1068=280ml*
+~ Advansed Aloe Vera Hair Oil|~ एलोवेरा नारियल तेल|~ એલોવેરા નાળિયેર તેલ|nariyal tel;kopra tel|b1079=75ml b1080=400ml*
+~ Advansed Rosemary Coconut Hair Oil|~ रोज़मेरी नारियल तेल|~ રોઝમેરી નાળિયેર તેલ|nariyal tel|b1093=? b1101=?
+~ Advansed Jasmine Gold Hair Oil|~ जैस्मिन नारियल तेल|~ જાસ્મિન નાળિયેર તેલ|nariyal tel;chameli|b1091=? b1059=?
+~ Advansed Ayurvedic Hot Oil|~ आयुर्वेदिक हॉट ऑयल|~ આયુર્વેદિક હોટ ઓઇલ|nariyal tel|b1049=300ml
+@personal_skin parachute
+~ Advansed Body Lotion|~ बॉडी लोशन|~ બોડી લોશન|cream|b1050=250ml b1055=400ml*
+@personal_shaving parachute
+~ Advansed Men Hair Cream|~ मेन हेयर क्रीम|~ મેન હેર ક્રીમ|hair cream|b1045=100g
+@personal_hairoil nihar
+~ Naturals Hair Oil|~ नेचुरल्स हेयर ऑयल|~ નેચરલ્સ હેર ઓઇલ|tel;nariyal tel|b1081=175ml b1089=?
+~ Naturals Almond Hair Oil|~ बादाम हेयर ऑयल|~ બદામ હેર ઓઇલ|badam tel|b1085=?
+@personal_hairoil bajaj
+~ Almond Drops Hair Oil|~ आलमंड ड्रॉप्स तेल|~ આલ્મન્ડ ડ્રોપ્સ તેલ|badam tel;tel|f17830=20ml f17829=45ml b2295=95ml f17474=190ml* b2294=?
+~ Gold Enriched Coconut Hair Oil|~ गोल्ड नारियल तेल|~ ગોલ્ડ નાળિયેર તેલ|nariyal tel|b2298=?
+@personal_soap bajaj
+~ Almond Drops Moisturising Soap|~ आलमंड ड्रॉप्स साबुन|~ આલ્મન્ડ ડ્રોપ્સ સાબુ|badam sabun;sabu|b2293=5x125g
+@personal_hairoil dabur
+~ Amla Hair Oil|~ आंवला तेल|~ આમળા તેલ|amla tel;aamla;tel|f11472=180ml b1313=450ml* f13202=550ml
+~ Brahmi Amla Hair Oil|~ ब्राह्मी आंवला तेल|~ બ્રાહ્મી આમળા તેલ|amla tel|f31833=500ml
+~ Anmol Gold Coconut Oil|~ अनमोल गोल्ड नारियल तेल|~ અનમોલ ગોલ્ડ નાળિયેર તેલ|nariyal tel;kopra tel|b1308=175ml f11727=550ml* f23838=900ml
+~ Badam Tel|~ रोगन बादाम|~ બદામ તેલ|roghan badam shirin;almond oil|f11009=100ml
+@personal_hairoil vatika
+~ Enriched Coconut Hair Oil|~ एनरिच्ड नारियल तेल|~ એનરિચ્ડ નાળિયેર તેલ|nariyal tel;tel|b1318=300ml b1304=405ml*
+@personal_hairoil navratna
+~ Ayurvedic Oil|~ आयुर्वेदिक तेल|~ આયુર્વેદિક તેલ|thanda tel;navratan|b1333=90ml
+@personal_hairoil kesh_king
+~ Ayurvedic Hair Oil|~ आयुर्वेदिक तेल|~ આયુર્વેદિક તેલ|tel|b1361=100ml f12074=300ml* p333=600ml
+@personal_hairoil indulekha
+~ Bringha Hair Oil|~ भृंगा तेल|~ ભૃંગા તેલ|bhringraj tel|b737=100ml
+@personal_hairoil patanjali
+~ Kesh Kanti Hair Oil|~ केश कांति तेल|~ કેશ કાંતિ તેલ|tel|b1858=300ml
+@personal_hairoil mamaearth
+~ Onion Hair Oil|~ अनियन हेयर ऑयल|~ ઓનિયન હેર ઓઇલ|pyaz tel;dungli|b2457=150ml b2461=250ml*
+@personal_hairoil streax
+~ Hair Serum|~ हेयर सीरम|~ હેર સીરમ||b1327=?
+@personal_hairoil livon
+~ Hair Serum|~ हेयर सीरम|~ હેર સીરમ||b1075=50ml
+@personal_haircolour godrej
+~ Expert Rich Creme Black Brown|~ एक्सपर्ट हेयर कलर|~ એક્સપર્ટ હેર કલર|hair dye;mehendi|f12069=20g
+@personal_haircolour nupur
+~ Henna|~ मेहंदी|~ મહેંદી|mehendi;mehndi;hair colour|b694=75g
+@personal_haircolour banjaras
+~ Natural Henna with Herbs|~ मेहंदी|~ મહેંદી|mehendi;mehndi|b2377=?
+@personal_haircolour garnier
+~ Color Naturals|~ कलर नैचुरल्स|~ કલર નેચરલ્સ|hair dye|b1535=?
+~ Men Hair Colour|~ मेन हेयर कलर|~ મેન હેર કલર|hair dye|b1552=?
+@personal_haircolour streax
+~ Cream Hair Colour|~ क्रीम हेयर कलर|~ ક્રીમ હેર કલર|hair dye|b1324=?
+@personal_face ponds
+~ Bright Beauty Serum Cream|~ ब्राइट ब्यूटी क्रीम|~ બ્રાઇટ બ્યુટી ક્રીમ|face cream|b1030=35g b1031=50g*
+~ Super Light Gel|~ सुपर लाइट जेल|~ સુપર લાઇટ જેલ|face cream|b778=50ml* b871=100ml b906=200ml
+~ Light Moisturiser|~ लाइट मॉइस्चराइज़र|~ લાઇટ મોઇશ્ચરાઇઝર|cream|b876=50ml b874=200ml*
+~ Cold Cream|~ कोल्ड क्रीम|~ કોલ્ડ ક્રીમ|cream|b877=55ml
+~ Pure Detox Face Wash|~ प्योर डिटॉक्स फेस वॉश|~ પ્યોર ડિટોક્સ ફેસ વોશ|facewash|b953=100g
+~ Bright Beauty Face Wash|~ ब्राइट ब्यूटी फेस वॉश|~ બ્રાઇટ બ્યુટી ફેસ વોશ|facewash|b1016=50g b1017=? b1018=?
+@personal_talc ponds
+~ Dreamflower Talcum Powder|~ ड्रीमफ्लावर पाउडर|~ ડ્રીમફ્લાવર પાવડર|powder;talc|b2864=19g b891=100g* b728=200g b889=400g
+~ Sandal Talcum Powder|~ सैंडल पाउडर|~ સેન્ડલ પાવડર|chandan powder;talc|b896=50g b727=100g* b894=300g
+~ Magic Talcum Powder|~ मैजिक पाउडर|~ મેજિક પાવડર|powder;talc|b887=50g
+~ Starlight Talcum Powder|~ स्टारलाइट पाउडर|~ સ્ટારલાઇટ પાવડર|powder;talc|b893=50g
+@personal_face glow_lovely
+~ Advanced Multivitamin Cream|~ मल्टीविटामिन क्रीम|~ મલ્ટીવિટામિન ક્રીમ|fair lovely;face cream|b710=25g b957=80g* b956=110g
+@personal_face himalaya
+~ Purifying Neem Face Wash|~ नीम फेस वॉश|~ લીમડા ફેસ વોશ|facewash;limdo|b1196=15ml b1186=50ml b1235=100ml b1180=150ml* b1260=200ml
+~ Moisturizing Aloe Vera Face Wash|~ एलोवेरा फेस वॉश|~ એલોવેરા ફેસ વોશ|facewash|b1153=100ml b1142=150ml*
+~ Oil Clear Lemon Face Wash|~ लेमन फेस वॉश|~ લેમન ફેસ વોશ|facewash|b1167=50ml b1154=100ml*
+~ Natural Glow Kesar Face Wash|~ केसर फेस वॉश|~ કેસર ફેસ વોશ|facewash|b1213=100ml
+~ Neem Face Scrub|~ नीम फेस स्क्रब|~ લીમડા ફેસ સ્ક્રબ|scrub|b1219=?
+~ Lip Balm|~ लिप बाम|~ લિપ બામ||b1169=10g
+@personal_skin himalaya
+~ Nourishing Body Lotion|~ नरिशिंग बॉडी लोशन|~ નરિશિંગ બોડી લોશન|cream|f35114=200ml b1165=400ml*
+~ Nourishing Skin Cream|~ नरिशिंग स्किन क्रीम|~ નરિશિંગ સ્કિન ક્રીમ|cream|b1234=200ml
+~ Foot Care Cream|~ फुट केयर क्रीम|~ ફુટ કેર ક્રીમ|crack heel;fati edi|b1206=50g b1150=75g*
+@personal_face garnier
+~ Men Turbo Bright Face Wash|~ मेन टर्बो ब्राइट फेस वॉश|~ મેન ટર્બો બ્રાઇટ ફેસ વોશ|facewash|b1564=50g b1559=?
+~ Bright Complete Vitamin C Serum Cream|~ ब्राइट कम्प्लीट क्रीम|~ બ્રાઇટ કમ્પ્લીટ ક્રીમ|face cream|b1515=45g
+@personal_face mamaearth
+~ Ubtan Face Wash|~ उबटन फेस वॉश|~ ઉબટન ફેસ વોશ|facewash|b2453=100g
+~ Vitamin C Face Wash|~ विटामिन सी फेस वॉश|~ વિટામિન સી ફેસ વોશ|facewash|b2478=100g* b2467=250ml
+~ Vitamin C Daily Glow Sunscreen|~ सनस्क्रीन|~ સનસ્ક્રીન||b2088=50g
+@personal_face patanjali
+~ Saundarya Aloe Vera Gel|~ सौंदर्य एलोवेरा जेल|~ સૌંદર્ય એલોવેરા જેલ|kunvarpathu;gwarpatha|b1847=150ml
+~ Saundarya Face Wash|~ सौंदर्य फेस वॉश|~ સૌંદર્ય ફેસ વોશ|facewash|b1854=60g
+~ Beauty Cream|~ ब्यूटी क्रीम|~ બ્યુટી ક્રીમ|face cream|b1852=50g
+@personal_face vicco
+~ Turmeric Skin Cream|~ हल्दी क्रीम|~ હળદર ક્રીમ|haldi cream;vanishing cream|b1392=? b190=?
+@personal_face everyuth
+~ Walnut Scrub Sachet|~ वॉलनट स्क्रब|~ વોલનટ સ્ક્રબ|scrub|b1125=7g
+~ Golden Glow Peel-Off Mask|~ पील ऑफ मास्क|~ પીલ ઓફ માસ્ક||b1623=?
+@personal_face dabur
+~ Gulabari Rose Water|~ गुलाबरी गुलाब जल|~ ગુલાબરી ગુલાબ જળ|gulab jal;gulabjal|f14386=120ml
+@personal_skin nivea
+~ Soft Cream|~ सॉफ्ट क्रीम|~ સોફ્ટ ક્રીમ|cream|b288=50ml b290=100ml* b279=200ml
+~ Creme|~ क्रीम|~ ક્રીમ|cream|b282=60ml
+~ Nourishing Body Lotion|~ नरिशिंग बॉडी लोशन|~ નરિશિંગ બોડી લોશન|body milk|b286=120ml b1941=200ml*
+~ Aloe Hydration Body Lotion|~ एलो बॉडी लोशन|~ એલો બોડી લોશન|cream|b1964=75ml b1958=120ml* b1956=600ml
+~ Cocoa Nourish Body Lotion|~ कोको बॉडी लोशन|~ કોકો બોડી લોશન|cream|b1933=400ml
+@personal_deo nivea
+~ Pearl & Beauty Roll-On|~ पर्ल एंड ब्यूटी रोल ऑन|~ પર્લ એન્ડ બ્યુટી રોલ ઓન|deo|b1960=50ml
+~ Men Fresh Active Roll-On|~ मेन फ्रेश एक्टिव रोल ऑन|~ મેન ફ્રેશ એક્ટિવ રોલ ઓન|deo|b255=50ml
+~ Men Fresh Active Deodorant|~ मेन फ्रेश एक्टिव डियो|~ મેન ફ્રેશ એક્ટિવ ડિયો|deo|b1943=150ml
+~ Men Silver Protect Roll-On|~ मेन सिल्वर प्रोटेक्ट रोल ऑन|~ મેન સિલ્વર પ્રોટેક્ટ રોલ ઓન|deo|b256=50ml
+@personal_skin vaseline
+~ Original Petroleum Jelly|~ पेट्रोलियम जेली|~ પેટ્રોલિયમ જેલી|jelly;veslin|b934=20g b796=85g*
+~ Deep Moisture Body Lotion|~ डीप मॉइस्चर लोशन|~ ડીપ મોઇશ્ચર લોશન|cream|b1005=90ml b987=400ml* b989=600ml
+~ Cocoa Glow Body Lotion|~ कोको ग्लो लोशन|~ કોકો ગ્લો લોશન|cream|b927=100ml* b991=600ml
+~ Healthy Bright Body Lotion|~ हेल्दी ब्राइट लोशन|~ હેલ્ધી બ્રાઇટ લોશન|cream|b735=40ml b909=400ml*
+~ Lip Therapy Rosy Lips|~ लिप थेरेपी|~ લિપ થેરાપી|lip balm|b856=?
+~ Cocoa Lip Therapy|~ कोको लिप थेरेपी|~ કોકો લિપ થેરાપી|lip balm|b849=17g
+@personal_skin boroplus
+~ Antiseptic Cream|~ एंटीसेप्टिक क्रीम|~ એન્ટિસેપ્ટિક ક્રીમ|cream|b1339=?
+~ Aloe Neem Body Lotion|~ बॉडी लोशन|~ બોડી લોશન|cream|b1338=100ml b1336=400ml*
+~ Aloe Vera Gel|~ एलोवेरा जेल|~ એલોવેરા જેલ||b1340=150ml
+@personal_skin boroline
+~ Antiseptic Cream|~ एंटीसेप्टिक क्रीम|~ એન્ટિસેપ્ટિક ક્રીમ|cream|b1616=6g
+@personal_skin joy
+~ Honey & Almonds Body Lotion|~ हनी आलमंड बॉडी लोशन|~ હની આલ્મન્ડ બોડી લોશન|cream|b1768=300ml* b1782=750ml
+~ Skin Fruits Face Wash|~ फ्रूट फेस वॉश|~ ફ્રૂટ ફેસ વોશ|facewash|b1771=50ml
+@personal_skin patanjali
+~ Body Lotion|~ बॉडी लोशन|~ બોડી લોશન|cream|b1843=100ml
+@personal_skin veet
+~ Hair Removal Cream|~ हेयर रिमूवल क्रीम|~ હેર રિમૂવલ ક્રીમ|baal hatane ki cream|b1463=25g
+@personal_talc dermicool
+~ Prickly Heat Powder|~ घमौरी पाउडर|~ અળાઈ પાવડર|alai powder;ghamori|b1343=150g
+@personal_talc eva
+~ Perfumed Talc|~ टैल्कम पाउडर|~ ટેલ્કમ પાવડર|powder|b1684=50g
+@personal_talc yardley
+~ English Lavender Talc|~ लैवेंडर टैल्क|~ લેવેન્ડર ટેલ્ક|powder|b1718=100g
+~ Morning Dew Talc|~ मॉर्निंग ड्यू टैल्क|~ મોર્નિંગ ડ્યૂ ટેલ્ક|powder|b3056=100g
+~ Gold Deodorizing Talc|~ गोल्ड टैल्क|~ ગોલ્ડ ટેલ્ક|powder|b53=250g
+@personal_talc wild_stone
+~ Talc|~ टैल्क|~ ટેલ્ક|powder|b1737=?
+@personal_deo wild_stone
+~ Red Deodorant|~ रेड डियो|~ રેડ ડિયો|deo;perfume|b1742=225ml
+~ Ultra Sensual Deodorant|~ अल्ट्रा सेंशुअल डियो|~ અલ્ટ્રા સેન્સ્યુઅલ ડિયો|deo;perfume|b1741=225ml
+@personal_soap wild_stone
+~ Deodorant Soap|~ डियो साबुन|~ ડિયો સાબુ|sabun;sabu|b1740=125g
+@personal_deo park_avenue
+~ Voyage Deodorant|~ वॉयेज डियो|~ વોયેજ ડિયો|deo;perfume|b1373=220ml
+~ Neo Deodorant|~ नियो डियो|~ નિયો ડિયો|deo;perfume|b1375=220ml
+@personal_soap park_avenue
+~ Deodorant Soap|~ डियो साबुन|~ ડિયો સાબુ|sabun;sabu|b1378=4x125g
+@personal_deo denver
+~ Hamilton Deodorant|~ हैमिल्टन डियो|~ હેમિલ્ટન ડિયો|deo;perfume|b1505=165g* b1508=50g
+@personal_deo axe
+~ Dark Temptation Deodorant|~ डार्क टेम्पटेशन डियो|~ ડાર્ક ટેમ્પટેશન ડિયો|deo;perfume|b929=215ml
+~ Signature Deodorant|~ सिग्नेचर डियो|~ સિગ્નેચર ડિયો|deo;perfume|b736=?
+@personal_deo set_wet
+~ Bali Bliss Perfume Spray|~ बाली ब्लिस|~ બાલી બ્લિસ|deo|b1066=120ml
+~ Las Vegas Perfume Spray|~ लास वेगास|~ લાસ વેગાસ|deo|b1065=120ml
+@personal_shaving set_wet
+~ Cool Hold Hair Gel|~ हेयर जेल|~ હેર જેલ|gel|b1057=?
+@personal_deo engage
+~ Pocket Perfume|~ पॉकेट परफ्यूम|~ પોકેટ પરફ્યુમ|deo|b1655=?
+@personal_deo fogg
+~ Imperial Body Spray|~ इम्पीरियल बॉडी स्प्रे|~ ઇમ્પિરિયલ બોડી સ્પ્રે|deo;perfume|b2756=120ml
+@personal_deo old_spice
+~ Original Deodorant Spray|~ ओरिजिनल डियो|~ ઓરિજિનલ ડિયો|deo;perfume|b352=140ml
+@personal_shaving old_spice
+~ After Shave Lotion|~ आफ्टर शेव लोशन|~ આફ્ટર શેવ લોશન|shaving|b350=?
+@personal_shaving gillette
+~ Classic Lemon Lime Shaving Foam|~ शेविंग फोम|~ શેવિંગ ફોમ|dadhi;shave foam|b351=196g* b367=418g
+~ Guard Razor|~ गार्ड रेज़र|~ ગાર્ડ રેઝર|dadhi;razor|b368=1pcs b343=?
+~ Guard Cartridges|~ गार्ड ब्लेड|~ ગાર્ડ બ્લેડ|blade;cartridge|b375=8pcs
+~ 7 O'Clock Blades|~ 7 ओ'क्लॉक ब्लेड|~ 7 ઓ'ક્લોક બ્લેડ|blade;patti|b316=?
+@baby_care johnsons_baby
+~ Powder|~ पाउडर|~ પાવડર|baby powder|b649=100g b645=?
+~ Cream|~ क्रीम|~ ક્રીમ|baby cream|b655=30g b656=50g*
+~ No More Tears Shampoo|~ शैंपू|~ શેમ્પૂ|baby shampoo|b660=50ml b661=100ml*
+~ Oil with Vitamin E|~ तेल|~ તેલ|baby oil;malish|b653=100ml
+~ Lotion|~ लोशन|~ લોશન|baby lotion|b658=?
+~ Milk + Rice Cream|~ मिल्क राइस क्रीम|~ મિલ્ક રાઇસ ક્રીમ|baby cream|b664=100g
+~ Blossoms Soap|~ ब्लॉसम साबुन|~ બ્લોસમ સાબુ|baby soap|b652=75g
+~ Top-to-Toe Bath|~ टॉप टू टो बाथ|~ ટોપ ટુ ટો બાથ|baby wash|b659=?
+~ Skincare Wipes|~ वाइप्स|~ વાઇપ્સ|baby wipes|b667=72pcs
+~ Cotton Buds|~ कॉटन बड्स|~ કોટન બડ્સ|ear buds;kaan|p219=75pcs
+johnsons_baby_soap|grocery_baby_care|johnsons_baby|~ Soap|~ साबुन|~ સાબુ|sabun;sabu|b651
+@baby_care himalaya
+~ Baby Powder|~ बेबी पाउडर|~ બેબી પાવડર||b1193=200g
+~ Baby Cream|~ बेबी क्रीम|~ બેબી ક્રીમ||b1176=100ml
+~ Baby Lotion|~ बेबी लोशन|~ બેબી લોશન||b1175=200ml
+~ Baby Massage Oil|~ बेबी मसाज ऑयल|~ બેબી મસાજ ઓઇલ|malish tel|b1179=100ml
+~ Gentle Baby Shampoo|~ बेबी शैंपू|~ બેબી શેમ્પૂ||b1173=100ml
+~ Gentle Baby Bath|~ बेबी बाथ|~ બેબી બાથ|baby wash|b1192=200ml
+~ Baby Soap|~ बेबी साबुन|~ બેબી સાબુ||b1220=75g
+~ Gentle Baby Wipes|~ बेबी वाइप्स|~ બેબી વાઇપ્સ|wipes|b1194=?
+~ Diaper Rash Cream|~ डायपर रैश क्रीम|~ ડાયપર રેશ ક્રીમ||b1251=100g
+@baby_diapers pampers
+~ Premium Care Pants|~ प्रीमियम केयर डायपर|~ પ્રીમિયમ કેર ડાયપર|diaper;nappy|p142=? p123=?
+~ Baby Diaper Pants XL|~ डायपर XL|~ ડાયપર XL|diaper;nappy|p131=2pcs
+@baby_diapers mamypoko
+~ Pants|~ पैंट्स डायपर|~ પેન્ટ્સ ડાયપર|diaper;nappy|b1734=?

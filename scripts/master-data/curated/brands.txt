@@ -218,3 +218,130 @@ harvest_gold|Harvest Gold|हार्वेस्ट गोल्ड|હાર�
 bonn|Bonn|बॉन|બોન|
 winkies|Winkies|विंकीज़|વિંકીઝ|
 yellow_diamond|Yellow Diamond|येलो डायमंड|યલો ડાયમંડ|
+himalaya|Himalaya|हिमालया|હિમાલયા|himalya
+colgate|Colgate|कोलगेट|કોલગેટ|kolget
+pepsodent|Pepsodent|पेप्सोडेंट|પેપ્સોડેન્ટ|
+closeup|Closeup|क्लोज़अप|ક્લોઝઅપ|close up
+sensodyne|Sensodyne|सेंसोडाइन|સેન્સોડાઈન|
+vicco|Vicco|विको|વિકો|viko
+oral_b|Oral-B|ओरल-बी|ઓરલ-બી|
+ajay|Ajay|अजय|અજય|
+listerine|Listerine|लिस्टरीन|લિસ્ટરીન|
+lux|Lux|लक्स|લક્સ|
+lifebuoy|Lifebuoy|लाइफबॉय|લાઈફબોય|lifeboy
+dove|Dove|डव|ડવ|
+pears|Pears|पियर्स|પિયર્સ|
+santoor|Santoor|संतूर|સંતૂર|
+cinthol|Cinthol|सिंथॉल|સિન્થોલ|
+godrej|Godrej|गोदरेज|ગોદરેજ|
+hamam|Hamam|हमाम|હમામ|
+medimix|Medimix|मेडिमिक्स|મેડિમિક્સ|
+margo|Margo|मार्गो|માર્ગો|
+mysore_sandal|Mysore Sandal|मैसूर सैंडल|મૈસૂર સેન્ડલ|
+vivel|Vivel|विवेल|વિવેલ|
+fiama|Fiama|फियामा|ફિયામા|
+gokul_santol|Gokul Santol|गोकुल संतोल|ગોકુલ સંતોલ|
+chandrika|Chandrika|चंद्रिका|ચંદ્રિકા|
+savlon|Savlon|सैवलॉन|સેવલોન|
+clinic_plus|Clinic Plus|क्लिनिक प्लस|ક્લિનિક પ્લસ|
+sunsilk|Sunsilk|सनसिल्क|સનસિલ્ક|
+head_shoulders|Head & Shoulders|हेड एंड शोल्डर्स|હેડ એન્ડ શોલ્ડર્સ|head and shoulder
+pantene|Pantene|पैंटीन|પેન્ટીન|
+chik|Chik|चिक|ચિક|
+nyle|Nyle|नाइल|નાઇલ|
+meera|Meera|मीरा|મીરા|
+tresemme|TRESemmé|ट्रेसेमे|ટ્રેસેમે|tresemme
+vatika|Dabur Vatika|डाबर वाटिका|ડાબર વાટિકા|
+kesh_king|Kesh King|केश किंग|કેશ કિંગ|
+parachute|Parachute|पैराशूट|પેરાશૂટ|
+nihar|Nihar|निहार|નિહાર|
+bajaj|Bajaj|बजाज|બજાજ|
+navratna|Navratna|नवरत्न|નવરત્ન|
+indulekha|Indulekha|इंदुलेखा|ઇન્દુલેખા|
+streax|Streax|स्ट्रीक्स|સ્ટ્રીક્સ|
+livon|Livon|लिवॉन|લિવોન|
+garnier|Garnier|गार्नियर|ગાર્નિયર|
+ponds|Pond's|पॉन्ड्स|પોન્ડ્સ|
+glow_lovely|Glow & Lovely|ग्लो एंड लवली|ગ્લો એન્ડ લવલી|fair and lovely
+nivea|Nivea|निविया|નિવિયા|
+vaseline|Vaseline|वैसलीन|વેસેલિન|veslin
+boroplus|BoroPlus|बोरोप्लस|બોરોપ્લસ|boro plus
+boroline|Boroline|बोरोलीन|બોરોલીન|
+joy|Joy|जॉय|જોય|
+mamaearth|Mamaearth|मामाअर्थ|મામાઅર્થ|mama earth
+veet|Veet|वीट|વીટ|
+dermicool|Dermi Cool|डर्मी कूल|ડર્મી કૂલ|dermicool
+eva|Eva|ईवा|ઈવા|
+spinz|Spinz|स्पिंज़|સ્પિન્ઝ|
+yardley|Yardley London|यार्डली|યાર્ડલી|
+set_wet|Set Wet|सेट वेट|સેટ વેટ|
+park_avenue|Park Avenue|पार्क एवेन्यू|પાર્ક એવન્યુ|
+wild_stone|Wild Stone|वाइल्ड स्टोन|વાઇલ્ડ સ્ટોન|
+engage|Engage|एंगेज|એન્ગેજ|
+fogg|Fogg|फॉग|ફોગ|
+denver|Denver|डेनवर|ડેનવર|
+old_spice|Old Spice|ओल्ड स्पाइस|ઓલ્ડ સ્પાઇસ|
+axe|Axe|एक्स|એક્સ|
+gillette|Gillette|जिलेट|જિલેટ|
+whisper|Whisper|व्हिस्पर|વ્હિસ્પર|
+stayfree|Stayfree|स्टेफ्री|સ્ટેફ્રી|
+pampers|Pampers|पैम्पर्स|પેમ્પર્સ|
+mamypoko|MamyPoko|मैमीपोको|મેમીપોકો|mamy poko
+surf_excel|Surf Excel|सर्फ एक्सेल|સર્ફ એક્સેલ|surf
+rin|Rin|रिन|રિન|
+wheel|Wheel|व्हील|વ્હીલ|
+tide|Tide|टाइड|ટાઇડ|
+ariel|Ariel|एरियल|એરિયલ|
+comfort|Comfort|कम्फर्ट|કમ્ફર્ટ|
+genteel|Genteel|जेंटील|જેન્ટીલ|
+ezee|Godrej Ezee|गोदरेज ईज़ी|ગોદરેજ ઈઝી|
+safewash|Safewash|सेफवॉश|સેફવોશ|
+softouch|Softouch|सॉफ्टटच|સોફ્ટટચ|
+henko|Henko|हेंको|હેન્કો|
+vanish|Vanish|वैनिश|વેનિશ|
+revive|Revive|रिवाइव|રિવાઇવ|
+vim|Vim|विम|વિમ|
+exo|Exo|एक्सो|એક્સો|
+pril|Pril|प्रिल|પ્રિલ|
+harpic|Harpic|हार्पिक|હાર્પિક|
+domex|Domex|डोमेक्स|ડોમેક્સ|
+sanifresh|Sanifresh|सैनीफ्रेश|સેનીફ્રેશ|
+lizol|Lizol|लाइज़ॉल|લાઇઝોલ|laizol
+colin|Colin|कॉलिन|કોલિન|
+nimyle|Nimyle|निमाइल|નિમાઇલ|neemyle
+drainex|Kiwi Dranex|कीवी ड्रेनेक्स|કીવી ડ્રેનેક્સ|dranex
+hit|Hit|हिट|હિટ|
+good_knight|Good Knight|गुडनाइट|ગુડનાઇટ|goodnight
+all_out|All Out|ऑल आउट|ઓલ આઉટ|allout
+mortein|Mortein|मॉर्टीन|મોર્ટીન|
+odomos|Odomos|ओडोमोस|ઓડોમોસ|
+odonil|Odonil|ओडोनिल|ઓડોનિલ|
+aer|Godrej Aer|गोदरेज एयर|ગોદરેજ એર|
+cherry_blossom|Cherry Blossom|चेरी ब्लॉसम|ચેરી બ્લોસમ|
+kiwi|Kiwi|कीवी|કીવી|
+scotch_brite|Scotch-Brite|स्कॉच-ब्राइट|સ્કોચ-બ્રાઇટ|scotch brite
+gala|Gala|गाला|ગાલા|
+duracell|Duracell|ड्यूरासेल|ડ્યુરાસેલ|
+eveready|Eveready|एवरेडी|એવરેડી|
+nippo|Nippo|निप्पो|નિપ્પો|
+fevicol|Fevicol|फेविकोल|ફેવિકોલ|
+fevikwik|Fevikwik|फेविक्विक|ફેવિક્વિક|
+mangaldeep|Mangaldeep|मंगलदीप|મંગલદીપ|
+cycle|Cycle|साइकिल|સાયકલ|cycle agarbatti
+mangalam|Mangalam|मंगलम|મંગલમ|
+hari_darshan|Hari Darshan|हरि दर्शन|હરિ દર્શન|
+hem|Hem|हेम|હેમ|
+vicks|Vicks|विक्स|વિક્સ|vix
+zandu_balm|Zandu Balm|ज़ंडू बाम|ઝંડુ બામ|jhandu balm
+amrutanjan|Amrutanjan|अमृतांजन|અમૃતાંજન|
+iodex|Iodex|आयोडेक्स|આયોડેક્સ|
+moov|Moov|मूव|મૂવ|
+volini|Volini|वोलिनी|વોલિની|
+strepsils|Strepsils|स्ट्रेप्सिल्स|સ્ટ્રેપ્સિલ્સ|
+hansaplast|Hansaplast|हैंसाप्लास्ट|હેન્સાપ્લાસ્ટ|bandaid
+vwash|VWash|वीवॉश|વીવોશ|v wash
+woodwards|Woodward's|वुडवर्ड्स|વુડવર્ડ્સ|
+nupur|Godrej Nupur|गोदरेज नूपुर|ગોદરેજ નુપૂર|
+banjaras|Banjara's|बंजाराज़|બંજારાઝ|
+everyuth|Everyuth|एवरयूथ|એવરયુથ|
+mentho_plus|Mentho Plus|मेंथो प्लस|મેન્થો પ્લસ|

@@ -1,5 +1,3 @@
-dettol_liquid_handwash|grocery_personal_handwash|dettol|~ Original Liquid Handwash|~ ओरिजिनल लिक्विड हैंडवॉश|~ ઓરિજિનલ લિક્વિડ હેન્ડવોશ|hand wash;haath dhone ka|b1458=200ml b1475=675ml*
-johnsons_baby_soap|grocery_baby_care|johnsons_baby|~ Soap|~ साबुन|~ સાબુ|sabun;sabu|b651
 loose_tomato|grocery_fresh_vegetables||Tomato|टमाटर|ટામેટા|tamatar;tameta|@250g @500g* @1kg
 loose_onion|grocery_fresh_vegetables||Onion|प्याज|ડુંગળી|pyaz;pyaj;dungli;kanda|@500g @1kg* @2kg
 loose_potato|grocery_fresh_vegetables||Potato|आलू|બટાકા|aloo;alu;bataka;batata|@500g @1kg* @2kg

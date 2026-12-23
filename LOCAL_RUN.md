@@ -25,7 +25,7 @@ node --import tsx src/server.ts 2>&1 | cat
 - Check it: `curl -s localhost:5111/api/platform/industries`
 - `localhost` and `127.0.0.1` web pages on any port are allowed.
 - To start again with an empty database, stop the server and delete the `DB_FILE`.
-- Marketplace endpoints (`/api/marketplace/...`) need the header
+- Marketplace endpoints (`/api/internal/marketplace/...`) need the header
   `X-Internal-Service-Token: test-only-marketplace-internal-token`.
 
 ## Logins from the seed (all with password `StrongPassword123`)

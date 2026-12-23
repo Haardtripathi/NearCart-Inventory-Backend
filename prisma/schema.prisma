@@ -976,6 +976,7 @@ model MasterCatalogVariantTemplate {
 
   @@unique([masterItemId, code])
   @@index([masterItemId, isActive])
+  @@index([barcode])
 }
 
 model MasterCatalogVariantTranslation {

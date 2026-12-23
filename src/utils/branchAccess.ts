@@ -10,7 +10,27 @@ export interface BranchAccessState {
   branchIds: string[];
 }
 
-export function normalizeBranchAccess(input: unknown): BranchAccessState {
+/**
+ * A JSON column that was encoded twice comes back from the database as text. Text must never count
+ * as "no limit set": read it, and when it cannot be read, give access to no branch at all.
+ */
+function readStoredBranchAccess(input: unknown): unknown {
+  let value = input;
+
+  for (let depth = 0; typeof value === "string" && depth < 3; depth += 1) {
+    try {
+      value = JSON.parse(value);
+    } catch {
+      return { scope: "SELECTED", branchIds: [] };
+    }
+  }
+
+  return typeof value === "string" ? { scope: "SELECTED", branchIds: [] } : value;
+}
+
+export function normalizeBranchAccess(storedInput: unknown): BranchAccessState {
+  const input = readStoredBranchAccess(storedInput);
+
   if (!input || typeof input !== "object") {
     return {
       scope: "ALL",

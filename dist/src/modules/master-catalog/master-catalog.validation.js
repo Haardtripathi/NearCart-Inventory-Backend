@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.featuredMasterCatalogItemsQuerySchema = exports.importManyMasterCatalogItemsSchema = exports.importMasterCatalogItemSchema = exports.updateMasterCatalogItemSchema = exports.createMasterCatalogItemSchema = exports.masterCatalogItemsQuerySchema = exports.updateMasterCatalogCategorySchema = exports.createMasterCatalogCategorySchema = exports.masterCatalogCategoryTreeQuerySchema = exports.masterCatalogCategoriesQuerySchema = void 0;
+exports.importMasterCatalogCartSchema = exports.masterCatalogBarcodeParamsSchema = exports.masterCatalogBrandsQuerySchema = exports.featuredMasterCatalogItemsQuerySchema = exports.importManyMasterCatalogItemsSchema = exports.importMasterCatalogItemSchema = exports.updateMasterCatalogItemSchema = exports.createMasterCatalogItemSchema = exports.masterCatalogItemsQuerySchema = exports.updateMasterCatalogCategorySchema = exports.createMasterCatalogCategorySchema = exports.masterCatalogCategoryTreeQuerySchema = exports.masterCatalogCategoriesQuerySchema = void 0;
 const client_1 = require("@prisma/client");
 const zod_1 = require("zod");
 const validation_1 = require("../../utils/validation");
@@ -55,8 +55,17 @@ exports.masterCatalogCategoriesQuerySchema = validation_1.paginationQuerySchema.
     search: validation_1.optionalTrimmedString,
     lang: validation_1.optionalTrimmedString,
 });
+// NOTE: `z.coerce.boolean()` is a footgun for query params: `Boolean("false")` is `true` in
+// JS because it only checks for a non-empty string, so `?isActive=false` was silently coerced
+// to `true` and the "inactive only" / "single variant" filters on this list endpoint were
+// unusable (they behaved identically to their `true` counterpart). Parse the literal string
+// instead.
+const booleanQueryParamSchema = zod_1.z
+    .union([zod_1.z.literal("true"), zod_1.z.literal("false"), zod_1.z.boolean()])
+    .transform((value) => value === true || value === "true");
 exports.masterCatalogCategoryTreeQuerySchema = zod_1.z.object({
     industryId: validation_1.trimmedString,
+    activeOnly: booleanQueryParamSchema.optional(),
     lang: validation_1.optionalTrimmedString,
 });
 exports.createMasterCatalogCategorySchema = zod_1.z.object({
@@ -72,18 +81,11 @@ exports.createMasterCatalogCategorySchema = zod_1.z.object({
     translations: (0, validation_1.uniqueLanguageArraySchema)(localizedNameDescriptionSchema),
 });
 exports.updateMasterCatalogCategorySchema = exports.createMasterCatalogCategorySchema.partial();
-// NOTE: `z.coerce.boolean()` is a footgun for query params: `Boolean("false")` is `true` in
-// JS because it only checks for a non-empty string, so `?isActive=false` was silently coerced
-// to `true` and the "inactive only" / "single variant" filters on this list endpoint were
-// unusable (they behaved identically to their `true` counterpart). Parse the literal string
-// instead.
-const booleanQueryParamSchema = zod_1.z
-    .union([zod_1.z.literal("true"), zod_1.z.literal("false"), zod_1.z.boolean()])
-    .transform((value) => value === true || value === "true");
 exports.masterCatalogItemsQuerySchema = validation_1.paginationQuerySchema.omit({ search: true }).extend({
     industryId: validation_1.trimmedString,
     categoryId: validation_1.optionalTrimmedString,
     q: validation_1.optionalTrimmedString,
+    brand: validation_1.optionalTrimmedString,
     lang: validation_1.optionalTrimmedString,
     hasVariants: booleanQueryParamSchema.optional(),
     isActive: booleanQueryParamSchema.optional(),
@@ -172,4 +174,30 @@ exports.importManyMasterCatalogItemsSchema = zod_1.z
 exports.featuredMasterCatalogItemsQuerySchema = zod_1.z.object({
     lang: validation_1.optionalTrimmedString,
     limit: zod_1.z.coerce.number().int().min(1).max(50).default(8),
+});
+exports.masterCatalogBrandsQuerySchema = zod_1.z.object({
+    industryId: validation_1.trimmedString,
+    categoryId: validation_1.optionalTrimmedString,
+    q: validation_1.optionalTrimmedString,
+    lang: validation_1.optionalTrimmedString,
+});
+exports.masterCatalogBarcodeParamsSchema = zod_1.z.object({
+    code: zod_1.z.string().trim().min(1).max(64, "That is not a barcode"),
+});
+// Only the shape is checked here. A wrong price or stock fails its own line, with a reason, so the
+// rest of the cart is still added (see master-catalog.cart.service.ts).
+const cartAmountSchema = zod_1.z.union([zod_1.z.number(), zod_1.z.string().trim().max(40)]).nullable().optional();
+exports.importMasterCatalogCartSchema = zod_1.z.object({
+    branchId: validation_1.trimmedString,
+    lines: zod_1.z
+        .array(zod_1.z.object({
+        masterItemId: validation_1.trimmedString,
+        variantTemplateId: validation_1.nullableTrimmedString,
+        sellingPrice: cartAmountSchema,
+        mrp: cartAmountSchema,
+        costPrice: cartAmountSchema,
+        openingStock: cartAmountSchema,
+    }))
+        .min(1, "Your cart is empty")
+        .max(200, "Add up to 200 products at a time"),
 });

@@ -34,16 +34,23 @@ function buildTranslationJoins(fallbackLanguages) {
         .join("\n  ");
     return { text, params: [...fallbackLanguages] };
 }
+const MAX_SEARCH_WORDS = 8;
+function splitSearchWords(search) {
+    return Array.from(new Set((search ?? "").split(/\s+/).filter(Boolean))).slice(0, MAX_SEARCH_WORDS);
+}
 function buildWhere(organizationId, query) {
     const clauses = [`p."organizationId" = ?`, `p."deletedAt" IS NULL`, `p."status" = 'ACTIVE'`];
     const params = [organizationId];
-    if (query.search) {
-        // Same shape as Prisma's `contains` on SQLite: a bare LIKE with the term wrapped in `%`, no
-        // ESCAPE clause (so a literal `%` in the search term behaves exactly as it did before), and
-        // SQLite's default ASCII-case-insensitive LIKE.
-        const pattern = `%${query.search}%`;
-        clauses.push(`(p."name" LIKE ? OR p."slug" LIKE ? OR EXISTS (SELECT 1 FROM "ProductTranslation" st WHERE st."productId" = p."id" AND st."name" LIKE ?))`);
-        params.push(pattern, pattern, pattern);
+    // Every word must be found somewhere in the product: its name in any language, its slug, brand or
+    // category. The words used to be looked for as one piece, so "Amul milk" missed "Amul Taaza Milk".
+    // A bare LIKE, as Prisma's `contains` compiles to: not case sensitive for Latin letters.
+    for (const word of splitSearchWords(query.search)) {
+        const pattern = `%${word}%`;
+        clauses.push(`(p."name" LIKE ? OR p."slug" LIKE ?
+      OR EXISTS (SELECT 1 FROM "ProductTranslation" st WHERE st."productId" = p."id" AND st."name" LIKE ?)
+      OR EXISTS (SELECT 1 FROM "Brand" sb WHERE sb."id" = p."brandId" AND sb."name" LIKE ?)
+      OR EXISTS (SELECT 1 FROM "Category" sc WHERE sc."id" = p."categoryId" AND sc."name" LIKE ?))`);
+        params.push(pattern, pattern, pattern, pattern, pattern);
     }
     // BUG FIX (was silent): the previous Prisma `where` spread `...(search ? { OR } : {})` and then
     // `...(category ? { OR } : {})` into the same object literal, so a category or brand filter

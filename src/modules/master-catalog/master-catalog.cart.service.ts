@@ -387,6 +387,8 @@ async function planCategoriesAndBrands(organizationId: string, newItems: CartIte
 
     if (existing && !existing.live) {
       restoredCategoryIds.push(existing.id);
+      // Its main category may have been deleted with it.
+      resolveCategoryId(master.parentId, [...path, masterCategoryId]);
     }
 
     if (!id) {

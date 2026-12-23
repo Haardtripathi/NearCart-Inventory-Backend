@@ -841,5 +841,14 @@ describe("signing up a shop with a big catalog", () => {
       ["Tree Orange", "Tree Juice"],
       ["Tree Soda", "Tree Drinks"],
     ]);
+
+    // Both levels deleted by the shop: the next product under them brings both back.
+    const idOf = (name: string) => categories.find((category) => category.name === name)!.id;
+    const deleted = [idOf("Tree Drinks"), idOf("Tree Juice")];
+    await prisma.category.updateMany({ where: { id: { in: deleted } }, data: { deletedAt: new Date(), isActive: false } });
+    const grape = await createItem({ name: "Tree Grape", categoryId: juice.id }, industry);
+    expect((await addToShop(shop, [{ masterItemId: grape.id, sellingPrice: 20, openingStock: 1 }])).body.data).toMatchObject({ added: 1 });
+    expect(await prisma.category.count({ where: { id: { in: deleted }, deletedAt: null, isActive: true } })).toBe(2);
+    expect(await prisma.category.count({ where: { organizationId } })).toBe(5);
   });
 });

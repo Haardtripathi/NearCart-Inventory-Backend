@@ -785,4 +785,61 @@ describe("signing up a shop with a big catalog", () => {
     expect(await prisma.category.findUnique({ where: { id: categories[0]!.id } })).toMatchObject({ name: "Renamed by the shop" });
     expect(await prisma.taxRate.findFirst({ where: { organizationId, code: "GST5" } })).toMatchObject({ isInclusive: true });
   });
+
+  it("puts products from a subcategory under the main category copied at sign-up", async () => {
+    const industry = (await createIndustry("cart_tree")).id;
+    const drinks = await createCategory(industry, "Tree Drinks");
+    const juice = await createCategory(industry, "Tree Juice", drinks.id);
+    const mango = await createCategory(industry, "Tree Mango Juice", juice.id);
+    const snacks = await createCategory(industry, "Tree Snacks");
+    const chips = await createCategory(industry, "Tree Chips", snacks.id);
+    const items = {
+      drinks: await createItem({ name: "Tree Soda", categoryId: drinks.id }, industry),
+      juice: await createItem({ name: "Tree Orange", categoryId: juice.id }, industry),
+      juiceToo: await createItem({ name: "Tree Apple", categoryId: juice.id }, industry),
+      mango: await createItem({ name: "Tree Mango", categoryId: mango.id }, industry),
+      chips: await createItem({ name: "Tree Crisps", categoryId: chips.id }, industry),
+    };
+
+    const response = await request(app).post("/api/auth/register-organization-owner").send({
+      fullName: "Tree Owner", email: `tree-${uniqueSuffix()}@nearcart-inventory.test`, password: PASSWORD, name: `Tree Shop ${uniqueSuffix()}`,
+      primaryIndustryId: industry, firstBranch: { name: "Main", type: "STORE", city: "Ahmedabad" },
+    });
+    expect(response.status).toBe(201);
+    const { organizationId } = response.body.data;
+    const branch = await prisma.branch.findFirstOrThrow({ where: { organizationId } });
+    const shop = { branchId: branch.id, ...(await addMember(organizationId, "MANAGER")) };
+    const copied = await prisma.category.findMany({ where: { organizationId } });
+    expect(copied.map((category) => category.name).sort()).toEqual(["Tree Drinks", "Tree Snacks"]);
+
+    const added = await addToShop(shop, [items.drinks, items.juice, items.juiceToo, items.mango].map((item) => (
+      { masterItemId: item.id, sellingPrice: 20, openingStock: 5 })));
+    expect(added.body.data).toMatchObject({ added: 4, failed: 0 });
+    // The older import meets the same categories.
+    const older = await request(app).post(`/api/master-catalog/items/${items.chips.id}/import`)
+      .set(shop.headers).send({ categoryMode: "AUTO_CREATE", pricingOverrides: { variantPrices: [{ sellingPrice: 10 }] } });
+    expect(older.status).toBe(201);
+
+    const categories = await prisma.category.findMany({ where: { organizationId }, include: { parent: true, translations: true } });
+    expect(categories.map((category) => [category.name, category.parent?.name ?? null]).sort()).toEqual([
+      ["Tree Chips", "Tree Snacks"],
+      ["Tree Drinks", null],
+      ["Tree Juice", "Tree Drinks"],
+      ["Tree Mango Juice", "Tree Juice"],
+      ["Tree Snacks", null],
+    ]);
+    // The copied main categories are the ones used, not replaced.
+    for (const category of copied) {
+      expect(categories.some((entry) => entry.id === category.id)).toBe(true);
+    }
+    expect(categories.every((category) => category.translations.length === 2)).toBe(true);
+    const products = await prisma.product.findMany({ where: { organizationId }, include: { category: true } });
+    expect(products.map((product) => [product.name, product.category?.name]).sort()).toEqual([
+      ["Tree Apple", "Tree Juice"],
+      ["Tree Crisps", "Tree Chips"],
+      ["Tree Mango", "Tree Mango Juice"],
+      ["Tree Orange", "Tree Juice"],
+      ["Tree Soda", "Tree Drinks"],
+    ]);
+  });
 });

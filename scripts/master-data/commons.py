@@ -11,6 +11,7 @@ import argparse, html, json, os, re, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AGENT = "grocery-catalog-photo-picker/1.0 (python-urllib)"
+UNLIKELY = re.compile(r"tree|plant|flower|blossom|leaf|seedling|field|farm|curry|soup|salad|recipe|juice|dish|museum|drawing|botan|18\d\d|19\d\d|insect|disease|MHNT|vendor|seller|woman|\bman\b|stamp|poster|painting", re.I)
 FREE = re.compile(r"^(cc0|public domain|cc by(-sa)? \d\.\d( [a-z]{2,3})?|pd.*)$", re.I)
 
 
@@ -43,7 +44,7 @@ def file_names(words):
 def search(words, limit):
     names = []
     if words.startswith("cat:"):
-        source = {"generator": "categorymembers", "gcmtitle": "Category:" + words[4:], "gcmtype": "file", "gcmlimit": 40}
+        source = {"generator": "categorymembers", "gcmtitle": "Category:" + words[4:], "gcmtype": "file", "gcmlimit": 50}
     elif words.startswith(("page:", "file:")):
         names = file_names(words)
         if not names:
@@ -67,9 +68,11 @@ def search(words, limit):
             continue
         found.append({"title": page["title"], "thumb": info["thumburl"], "originalUrl": info["url"], "licence": licence,
                       "attribution": (meta.get("Artist") or meta.get("Credit") or "Unknown author")[:160], "sourcePage": info["descriptionurl"]})
-        if len(found) >= limit:
-            break
-    return found
+    if words.startswith("cat:"):  # a category is sorted by name: take photos spread over it, leaving out unlikely names
+        likely = [f for f in found if not UNLIKELY.search(f["title"])] or found
+        step = max(1, len(likely) / limit)
+        found = [likely[int(place * step)] for place in range(min(limit, len(likely)))]
+    return found[:limit]
 
 
 def main():

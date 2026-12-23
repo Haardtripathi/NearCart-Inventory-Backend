@@ -7,6 +7,7 @@ import { registerDriverAssignmentWatchdog } from "./jobs/driver-assignment-watch
 import { registerDispatchTick } from "./jobs/dispatch-tick";
 import { registerDriverPhotoCleanup } from "./jobs/driver-photo-cleanup";
 import { registerOrderCaseSweep } from "./jobs/order-case-sweep";
+import { registerGoodsPaymentSweep } from "./jobs/goods-payment-sweep";
 
 void connectRedis().catch((error) => {
   console.error("Redis connection failed, running without Redis", error);
@@ -19,6 +20,7 @@ const server = app.listen(env.PORT, () => {
   registerDispatchTick();
   registerDriverPhotoCleanup();
   registerOrderCaseSweep();
+  registerGoodsPaymentSweep();
 });
 
 server.on("error", (error: NodeJS.ErrnoException) => {

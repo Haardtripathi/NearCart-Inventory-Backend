@@ -99,6 +99,7 @@ export async function createBranch(organizationId: string, input: {
   latitude?: number | null;
   longitude?: number | null;
   isActive?: boolean;
+  ownDriverPaysAtPickup?: boolean;
 }, localeContext: LocaleContext) {
   // Generate code if not provided
   let code = input.code?.trim();
@@ -133,6 +134,7 @@ export async function createBranch(organizationId: string, input: {
       latitude: input.latitude ?? null,
       longitude: input.longitude ?? null,
       isActive: input.isActive ?? true,
+      ownDriverPaysAtPickup: input.ownDriverPaysAtPickup,
     },
   });
 
@@ -193,6 +195,7 @@ export async function updateBranch(
     latitude: number | null;
     longitude: number | null;
     isActive: boolean;
+    ownDriverPaysAtPickup: boolean;
   }>,
   localeContext: LocaleContext,
 ) {
@@ -215,6 +218,7 @@ export async function updateBranch(
       ...(input.latitude !== undefined ? { latitude: input.latitude } : {}),
       ...(input.longitude !== undefined ? { longitude: input.longitude } : {}),
       ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
+      ...(input.ownDriverPaysAtPickup !== undefined ? { ownDriverPaysAtPickup: input.ownDriverPaysAtPickup } : {}),
     },
   });
 

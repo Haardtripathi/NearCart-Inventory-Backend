@@ -195,6 +195,9 @@ const envSchema = z
       .enum(["true", "false"])
       .default("false")
       .transform((value) => value === "true"),
+    // Owner's rule 2026-12-23: the driver pays the shop for the goods at pickup (modules/goods-payments).
+    // Switch on only once drivers and shops have the apps for it: older ones can't pay or answer.
+    DRIVER_GOODS_PAYMENT_ENABLED: booleanFromEnv.default(false),
     DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
     DRIVER_PHOTO_RETENTION_DAYS: z.coerce.number().int().positive().default(90),
     DRIVER_PROOF_PRIVATE_STORAGE: booleanFromEnv.default(true),

@@ -13,6 +13,7 @@ import { OrderChatKind, OrderChatSide, Prisma, SalesOrderStatus } from "@prisma/
 import { prisma } from "../../config/prisma";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
+import { driverAssignmentKey } from "../../utils/driverAssignment";
 import { ApiError } from "../../utils/ApiError";
 import { assertBranchAccessOrThrow } from "../../utils/branchAccess";
 import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
@@ -89,7 +90,6 @@ interface Room {
 const roomName = (kind: OrderChatKind, driverId: string, assignmentKey: string) =>
   [kind, driverId, assignmentKey].filter(Boolean).join("-");
 
-const driverAssignmentKey = (assignedAt: Date | null) => assignedAt?.getTime().toString() ?? "unrecorded";
 
 const otherSide = (kind: OrderChatKind, side: OrderChatSide) => SIDES[kind].find((other) => other !== side)!;
 

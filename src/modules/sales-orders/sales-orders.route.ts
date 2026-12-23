@@ -6,12 +6,15 @@ import { requireOrganizationContext } from "../../middlewares/org.middleware";
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
 import {
+  allowPayAfterDeliveryController,
+  answerGoodsPaymentController,
   assignDriverToSalesOrderController,
   cancelSalesOrderController,
   confirmSalesOrderController,
   createSalesOrderController,
   deliverSalesOrderController,
   getSalesOrderController,
+  giveGoodsRefundController,
   listSalesOrdersController,
   dispatchSalesOrderController,
   markSalesOrderReadyController,
@@ -34,6 +37,7 @@ import {
   updateSalesOrderSchema,
 } from "./sales-orders.validation";
 
+import { goodsAnswerSchema, refundGivenSchema } from "../goods-payments/goods-payments.validation";
 import { createOrderChatRouter } from "../order-chat/order-chat.route";
 
 export const salesOrdersRouter = Router();
@@ -100,4 +104,23 @@ salesOrdersRouter.post(
   requireRoles(...MANAGER_ROLES),
   validateRequest({ body: replaceSalesOrderDriverSchema }),
   asyncHandler(replaceSalesOrderDriverController),
+);
+// Money between the shop and the driver who collects the goods (modules/goods-payments). Whoever is
+// at the counter can say whether it came; giving money back or waiting for it is a manager's call.
+salesOrdersRouter.post(
+  "/:id/goods-payment/answer",
+  requireRoles(...READ_WRITE_STAFF_ROLES),
+  validateRequest({ body: goodsAnswerSchema }),
+  asyncHandler(answerGoodsPaymentController),
+);
+salesOrdersRouter.post(
+  "/:id/goods-payment/refund-given",
+  requireRoles(...MANAGER_ROLES),
+  validateRequest({ body: refundGivenSchema }),
+  asyncHandler(giveGoodsRefundController),
+);
+salesOrdersRouter.post(
+  "/:id/goods-payment/allow-after-delivery",
+  requireRoles(...MANAGER_ROLES),
+  asyncHandler(allowPayAfterDeliveryController),
 );

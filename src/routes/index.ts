@@ -33,6 +33,7 @@ import { shopStatusRouter } from "../modules/shop-status/shop-status.route";
 import { locationRouter } from "../modules/location/location.route";
 import { createCasesRouter } from "../modules/order-help/order-help.route";
 import { orderChatReportsRouter } from "../modules/order-chat/order-chat.route";
+import { goodsPaymentsRouter, platformCashRouter } from "../modules/goods-payments/goods-payments.route";
 import { MANAGER_ROLES } from "../constants/roles";
 import { authenticate, requireRoles } from "../middlewares/auth.middleware";
 import { requireOrganizationContext } from "../middlewares/org.middleware";
@@ -57,6 +58,7 @@ apiRouter.use(
   requireRoles(UserRole.SUPER_ADMIN),
   createCasesRouter((req) => ({ side: "ADMIN", userId: req.auth!.userId })),
 );
+apiRouter.use("/platform/cash", platformCashRouter);
 apiRouter.use("/platform", platformRouter);
 apiRouter.use("/organizations", organizationsRouter);
 apiRouter.use("/branches", branchesRouter);
@@ -84,6 +86,7 @@ apiRouter.use(
     userId: req.auth!.userId,
   })),
 );
+apiRouter.use("/goods-payments", goodsPaymentsRouter);
 apiRouter.use("/stock-transfers", stockTransfersRouter);
 apiRouter.use("/audit-logs", auditRouter);
 apiRouter.use("/users", usersRouter);

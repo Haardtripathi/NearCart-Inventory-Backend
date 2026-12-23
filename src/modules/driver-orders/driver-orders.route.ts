@@ -34,6 +34,7 @@ import {
 import { joinDriverShopSchema } from "../drivers/drivers.validation";
 import { trackDriverClientCaps } from "./driver-client-caps";
 
+import { driverGoodsPaymentsRouter } from "../goods-payments/goods-payments.route";
 import { createOrderChatRouter } from "../order-chat/order-chat.route";
 
 export const driverOrdersRouter = Router();
@@ -81,6 +82,7 @@ function handleDriverPhotoUpload(req: Request, res: Response, next: NextFunction
   });
 }
 
+driverOrdersRouter.use(driverGoodsPaymentsRouter);
 driverOrdersRouter.get("/orders", asyncHandler(listDriverOrdersController));
 driverOrdersRouter.use(
   "/orders/:id/chats",

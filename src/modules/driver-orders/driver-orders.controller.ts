@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import { countUnreadChats } from "../order-chat/order-chat.service";
 import { sendSuccess } from "../../utils/ApiResponse";
 import { ApiError } from "../../utils/ApiError";
+import { NOT_ENOUGH_CASH } from "../goods-payments/goods-payments.rules";
 import { pickupPackageProofSchema } from "./driver-orders.validation";
 import {
   acceptDriverOrder,
@@ -69,8 +70,9 @@ export async function arriveDriverOrderController(req: Request, res: Response) {
 
 export async function declineDriverOrderController(req: Request, res: Response) {
   // `{ reason: "TIMEOUT" }` = the app's offer countdown ran out (counts as a missed offer);
-  // anything else is a decision the driver made.
-  const reason = req.body?.reason === "TIMEOUT" ? "TIMEOUT" : undefined;
+  // anything else is a decision the driver made. NOT_ENOUGH_CASH = can't pay the shop for the goods.
+  const given = req.body?.reason;
+  const reason = given === "TIMEOUT" || given === NOT_ENOUGH_CASH ? given : undefined;
   const data = await declineDriverOrder(req.driverAuth!.driverId, req.params.id!, { reason });
   return sendSuccess(res, 200, "Order declined successfully", data);
 }

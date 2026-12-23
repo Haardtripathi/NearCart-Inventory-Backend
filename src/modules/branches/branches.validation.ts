@@ -35,6 +35,8 @@ export const createBranchSchema = z.object({
   latitude: optionalLatitudeSchema,
   longitude: optionalLongitudeSchema,
   isActive: z.boolean().optional(),
+  // Off = this branch's own drivers don't pay for the goods at pickup (modules/goods-payments).
+  ownDriverPaysAtPickup: z.boolean().optional(),
 });
 
 export const updateBranchSchema = createBranchSchema.partial();

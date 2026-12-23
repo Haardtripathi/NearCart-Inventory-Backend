@@ -1,6 +1,9 @@
+import { openGoodsRefunds, recordOwedAfterDelivery, tellAboutRefunds } from "../goods-payments/goods-payments.ledger";
+import { tellShopNoCash } from "../goods-payments/goods-payments.messages";
+import { assertGoodsPaid, currentGoodsPayment, goodsPaymentView, NOT_ENOUGH_CASH, sumOwedAtPickup } from "../goods-payments/goods-payments.rules";
 import { parseTripStops } from "../dispatch/dispatch.planner";
 import { parsePhotoItems } from "../../utils/photoItems";
-import { AuditAction, DriverDispatchMode, NotificationLogType, PaymentStatus, Prisma, SalesOrderStatus } from "@prisma/client";
+import { AuditAction, DriverDispatchMode, GoodsPaymentMode, GoodsRefundReason, NotificationLogType, PaymentStatus, Prisma, SalesOrderStatus } from "@prisma/client";
 
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
@@ -15,7 +18,8 @@ import { driverSupportsAccept, getMissedOffersResetAt, markMissedOffersReset } f
 import type { PickupPackageProof } from "./driver-orders.validation";
 import { deleteCloudinaryImage, driverProofView, uploadImageToCloudinary } from "../uploads/uploads.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
-import { buildOrderPaymentView, isSettledOnDelivery } from "../../utils/orderPayment";
+import { buildOrderPaymentView, computeAmountToCollect, isSettledOnDelivery } from "../../utils/orderPayment";
+import { toDecimal } from "../../utils/decimal";
 import { runStockTransaction } from "../inventory/inventory.service";
 import { refreshTrip, releaseTripSiblings, runDispatch } from "../dispatch/dispatch.service";
 import {
@@ -25,6 +29,11 @@ import {
   parseDeclinedDriverIds,
   returnOrderStock,
 } from "../sales-orders/sales-orders.service";
+
+const driverOrderInclude = { items: true, branch: true, customer: true, organization: true, goodsPayments: true } satisfies Prisma.SalesOrderInclude;
+
+/** A payment for the assignment that runs now: earlier ones have a refund. */
+const OPEN_GOODS_PAYMENT = { refundStatus: null } satisfies Prisma.GoodsPaymentWhereInput;
 
 const DRIVER_VISIBLE_STATUSES: SalesOrderStatus[] = [SalesOrderStatus.READY, SalesOrderStatus.OUT_FOR_DELIVERY];
 
@@ -47,6 +56,8 @@ function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder
     // method + breakdown behind it. Driver clients must show `amountToCollect`, never `total`.
     // See utils/orderPayment.ts for the exact rules.
     ...buildOrderPaymentView(order),
+    // What the driver pays the shop for the goods, and where that stands. Null = the flow from before.
+    goodsPayment: goodsPaymentView(order, order.goodsPayments),
     // Distance-based driver fare for this specific delivery, computed at mark-ready time (see
     // computeDriverFare/markSalesOrderReady in sales-orders.service.ts). Both null for orders that
     // predate the feature or whose branch/deliveryAddress coordinates were missing — client apps
@@ -136,12 +147,7 @@ async function findAssignedOrder(driverId: string, orderId: string) {
       id: orderId,
       assignedDriverId: driverId,
     },
-    include: {
-      items: true,
-      branch: true,
-      customer: true,
-      organization: true,
-    },
+    include: driverOrderInclude,
   });
 
   if (!order) {
@@ -157,13 +163,7 @@ export async function listDriverOrders(driverId: string) {
       assignedDriverId: driverId,
       status: { in: DRIVER_VISIBLE_STATUSES },
     },
-    include: {
-      items: true,
-      branch: true,
-      customer: true,
-      organization: true,
-      deliveryTrip: { select: { stops: true } },
-    },
+    include: { ...driverOrderInclude, deliveryTrip: { select: { stops: true } } },
     orderBy: {
       assignedAt: "asc",
     },
@@ -197,6 +197,8 @@ export async function listDriverOrders(driverId: string) {
   return ranked.map(({ order, rank }) => ({
     ...serializeDriverOrder(order),
     tripStopIndex: rank === Number.MAX_SAFE_INTEGER ? null : rank,
+    // Still to pay to shops for everything on this order's trip: what the driver needs on them.
+    cashNeeded: sumOwedAtPickup(order.deliveryTripId ? orders.filter((other) => other.deliveryTripId === order.deliveryTripId) : [order]),
     // When the driver accepted this assignment (null = not yet / accepted before this existed).
     acceptedAt: accepted.get(order.id) ?? null,
     // When this unaccepted offer will be given to another driver; null = no deadline (accepted,
@@ -217,7 +219,7 @@ export async function getCurrentDriverTrip(driverId: string) {
     include: {
       orders: {
         where: { status: { in: DRIVER_VISIBLE_STATUSES }, assignedDriverId: driverId },
-        include: { items: true, branch: true, customer: true, organization: true },
+        include: driverOrderInclude,
       },
     },
   });
@@ -254,6 +256,8 @@ export async function getCurrentDriverTrip(driverId: string) {
           stop.kind === "DROP"
             ? orders.reduce((sum, order) => sum + Number(buildOrderPaymentView(order).amountToCollect ?? 0), 0)
             : 0,
+        // Still to pay to the shop at this pickup.
+        goodsAmount: stop.kind === "PICKUP" ? sumOwedAtPickup(orders) : 0,
       };
     })
     .filter((stop): stop is NonNullable<typeof stop> => stop !== null);
@@ -263,6 +267,7 @@ export async function getCurrentDriverTrip(driverId: string) {
     routeKm: Math.round(trip.routeKm * 10) / 10,
     driverFare: Number(trip.driverFare),
     orderCount: trip.orders.length,
+    cashNeeded: sumOwedAtPickup(trip.orders),
     stops,
     orders: trip.orders.map((order) => serializeDriverOrder(order)),
   };
@@ -314,12 +319,7 @@ export async function arriveDriverOrder(driverId: string, orderId: string) {
 
     const result = await tx.salesOrder.findUniqueOrThrow({
       where: { id: orderId },
-      include: {
-        items: true,
-        branch: true,
-        customer: true,
-        organization: true,
-      },
+      include: driverOrderInclude,
     });
 
     await createAuditLog(tx, {
@@ -568,6 +568,7 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
   if (order.status !== SalesOrderStatus.READY) {
     throw ApiError.badRequest("Only orders that are READY can be picked up");
   }
+  assertGoodsPaid(order, order.goodsPayments);
   if (!proof && (order.assignmentPackageProofRequired ?? env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED)) {
     throw ApiError.badRequest("Record the package count and photos before pickup. Update your app if this option is missing.", {
       code: "PICKUP_PROOF_REQUIRED",
@@ -610,15 +611,20 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
       return null;
     }
 
-    const result = await tx.salesOrder.findUniqueOrThrow({
+    let result = await tx.salesOrder.findUniqueOrThrow({
       where: { id: orderId },
-      include: {
-        items: true,
-        branch: true,
-        customer: true,
-        organization: true,
-      },
+      include: driverOrderInclude,
     });
+    // The shop may have said "not received" while the photos were uploading.
+    assertGoodsPaid({ ...result, status: SalesOrderStatus.READY }, result.goodsPayments);
+    if (
+      !env.DRIVER_GOODS_PAYMENT_ENABLED &&
+      result.goodsPaymentMode === GoodsPaymentMode.AT_PICKUP &&
+      !currentGoodsPayment(result, result.goodsPayments)
+    ) {
+      // Switched off since the driver was assigned: nobody paid, so this is a delivery like before.
+      result = await tx.salesOrder.update({ where: { id: orderId }, data: { goodsPaymentMode: null }, include: driverOrderInclude });
+    }
 
     await createAuditLog(tx, {
       organizationId: order.organizationId,
@@ -631,6 +637,10 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
     });
 
     return result;
+  }).catch(async (error) => {
+    // Refused, so rolled back: these photos belong to nothing.
+    if (error instanceof ApiError) await Promise.allSettled(pickupPhotoUrls.map((url) => deleteCloudinaryImage(url)));
+    throw error;
   });
 
   if (!updated) {
@@ -680,6 +690,7 @@ export async function deliverDriverOrder(
         deliveredAt: new Date(),
         // Cash on delivery: the driver just took the money — see isSettledOnDelivery.
         ...(isSettledOnDelivery(order) ? { paymentStatus: PaymentStatus.PAID } : {}),
+        ...(order.goodsPaymentMode ? { driverCollectedAmount: toDecimal(computeAmountToCollect(order)) } : {}),
         ...(deliveryProofPhotoUrls.length > 0
           ? { deliveryProofPhotoUrl: deliveryProofPhotoUrls[0], deliveryProofPhotoUrls, deliveryProofPhotoAt: new Date() }
           : {}),
@@ -690,14 +701,11 @@ export async function deliverDriverOrder(
       return null;
     }
 
+    if (order.goodsPaymentMode) await recordOwedAfterDelivery(tx, order);
+
     const result = await tx.salesOrder.findUniqueOrThrow({
       where: { id: orderId },
-      include: {
-        items: true,
-        branch: true,
-        customer: true,
-        organization: true,
-      },
+      include: driverOrderInclude,
     });
 
     await createAuditLog(tx, {
@@ -768,6 +776,7 @@ export async function couldNotDeliverDriverOrder(driverId: string, orderId: stri
 
   const reason = COULD_NOT_DELIVER_REASONS[reasonCode];
 
+  let refunds: string[] = [];
   const updated = await runStockTransaction(async (tx) => {
     const { count } = await tx.salesOrder.updateMany({
       where: { id: orderId, assignedDriverId: driverId, status: SalesOrderStatus.OUT_FOR_DELIVERY },
@@ -777,10 +786,11 @@ export async function couldNotDeliverDriverOrder(driverId: string, orderId: stri
     if (count === 0) {
       throw ApiError.conflict("This order has already been closed");
     }
+    refunds = await openGoodsRefunds(tx, driverId, [order], GoodsRefundReason.NOT_DELIVERED);
 
     const result = await tx.salesOrder.findUniqueOrThrow({
       where: { id: orderId },
-      include: { items: { include: { variant: true } }, branch: true, customer: true, organization: true },
+      include: { ...driverOrderInclude, items: { include: { variant: true } } },
     });
 
     await returnOrderStock(tx, {
@@ -811,6 +821,8 @@ export async function couldNotDeliverDriverOrder(driverId: string, orderId: stri
       rejectionReason: reason,
     });
   }
+
+  void tellAboutRefunds(refunds);
 
   const driver = await prisma.driver.findUnique({ where: { id: driverId }, select: { fullName: true } });
   const title = `Order #${order.orderNumber} is coming back`;
@@ -855,7 +867,7 @@ export async function couldNotDeliverDriverOrder(driverId: string, orderId: stri
 export async function declineDriverOrder(
   driverId: string,
   orderId: string,
-  options: { reason?: "TIMEOUT" } = {},
+  options: { reason?: "TIMEOUT" | typeof NOT_ENOUGH_CASH } = {},
 ) {
   const order = await findAssignedOrder(driverId, orderId);
   // The app's offer countdown ran out (decline body `{ reason: "TIMEOUT" }`): a missed offer, not
@@ -870,6 +882,7 @@ export async function declineDriverOrder(
     new Set([...parseDeclinedDriverIds(order.declinedByDriverIds), driverId]),
   );
 
+  let refunds: string[] = [];
   const updated = await prisma.$transaction(async (tx) => {
     const { count } = await tx.salesOrder.updateMany({
       where: { id: orderId, assignedDriverId: driverId, status: SalesOrderStatus.READY },
@@ -890,10 +903,11 @@ export async function declineDriverOrder(
     if (count === 0) {
       throw ApiError.conflict("Order is no longer assigned to you — it may have already changed state");
     }
+    refunds = await openGoodsRefunds(tx, driverId, [order], GoodsRefundReason.DRIVER_CHANGED);
 
     const result = await tx.salesOrder.findUniqueOrThrow({
       where: { id: orderId },
-      include: { items: true, branch: true, customer: true, organization: true },
+      include: driverOrderInclude,
     });
 
     await createAuditLog(tx, {
@@ -903,11 +917,15 @@ export async function declineDriverOrder(
       entityId: order.id,
       before: { status: order.status, assignedDriverId: driverId },
       after: { status: result.status, assignedDriverId: null },
-      meta: { driverId, declinedByDriverIds, ...(missedOffer ? { reason: MISSED_OFFER_REASON_CLIENT } : {}) },
+      meta: {
+        driverId, declinedByDriverIds,
+        ...(missedOffer ? { reason: MISSED_OFFER_REASON_CLIENT } : options.reason ? { reason: options.reason } : {}),
+      },
     });
 
     return result;
   });
+  void tellAboutRefunds(refunds);
 
   if (missedOffer) {
     await enforceMissedOfferLimit(driverId);
@@ -930,11 +948,11 @@ export async function declineDriverOrder(
   // Delivery batching: declining one stop of a trip nothing has been collected on gives up the
   // whole trip (a basket must not end up split between this driver and another). Then the
   // dispatcher re-plans everything that is now waiting, this driver excluded via decline history.
-  await releaseTripSiblings(order.deliveryTripId, driverId, "DECLINED");
+  await releaseTripSiblings(order.deliveryTripId, driverId, options.reason === NOT_ENOUGH_CASH ? NOT_ENOUGH_CASH : "DECLINED");
   await runDispatch("driver-declined");
   const afterDispatch = await prisma.salesOrder.findUniqueOrThrow({
     where: { id: updated.id },
-    include: { items: true, branch: true, customer: true, organization: true },
+    include: driverOrderInclude,
   });
   if (afterDispatch.assignedDriverId || afterDispatch.status !== SalesOrderStatus.READY) {
     return serializeDriverOrder(afterDispatch);
@@ -960,7 +978,11 @@ export async function declineDriverOrder(
   // wired up here even though a decline landing an order back in this exact state is arguably more
   // common in practice than the ready-time case. Same best-effort/never-throws posture as every
   // other call site — this must never turn a successful decline into an error response.
-  void notifyStaffOfAutoAssignFailure(updated.organizationId, updated);
+  if (options.reason === NOT_ENOUGH_CASH && updated.goodsPaymentMode === GoodsPaymentMode.AT_PICKUP) {
+    tellShopNoCash(updated);
+  } else {
+    void notifyStaffOfAutoAssignFailure(updated.organizationId, updated);
+  }
 
   return serializeDriverOrder(updated);
 }
@@ -1221,7 +1243,7 @@ export async function listDriverOrderHistory(driverId: string, page: number) {
   const [orders, total] = await Promise.all([
     prisma.salesOrder.findMany({
       where: { assignedDriverId: driverId, status: { in: FINISHED_BY_DRIVER_STATUSES } },
-      include: { items: true, branch: true, customer: true, organization: true },
+      include: driverOrderInclude,
       orderBy: { deliveredAt: "desc" },
       skip,
       take: DRIVER_HISTORY_PAGE_SIZE,
@@ -1557,6 +1579,7 @@ export async function sweepStaleDriverAssignments(): Promise<{
     declinedByDriverIds: Prisma.JsonValue;
     externalOrderId: string | null;
     deliveryTripId: string | null;
+    goodsPaymentMode: GoodsPaymentMode | null;
   }>;
   let acceptedAt = new Map<string, Date>();
   let acceptedTrips = new Set<string>();
@@ -1574,9 +1597,12 @@ export async function sweepStaleDriverAssignments(): Promise<{
         // 2026-09-20: the delivery vanished from the driver's screen mid-pickup) punishes the
         // driver for the shop's delay. Only a no-show (never arrived) assignment is stale.
         arrivedForPickupAt: null,
+        // Neither is a driver who paid the shop: a no-show does not hand over money.
+        goodsPayments: { none: OPEN_GOODS_PAYMENT },
       },
       select: {
         id: true,
+        goodsPaymentMode: true,
         organizationId: true,
         branchId: true,
         orderNumber: true,
@@ -1648,6 +1674,7 @@ export async function sweepStaleDriverAssignments(): Promise<{
 
 type UnansweredAssignment = {
   id: string;
+  goodsPaymentMode: GoodsPaymentMode | null;
   organizationId: string;
   orderNumber: string;
   declinedByDriverIds: Prisma.JsonValue;
@@ -1656,7 +1683,7 @@ type UnansweredAssignment = {
 
 type UnansweredReason = "WATCHDOG_TIMEOUT" | "OFFER_EXPIRED";
 
-/** True when something has already happened on this trip (an arrival, a pickup, a delivery). */
+/** True when something has already happened on this trip (an arrival, a payment, a pickup, a delivery). */
 async function hasTripActivity(tripId: string | null): Promise<boolean> {
   if (!tripId) return false;
   const count = await prisma.salesOrder.count({
@@ -1665,6 +1692,7 @@ async function hasTripActivity(tripId: string | null): Promise<boolean> {
       OR: [
         { arrivedForPickupAt: { not: null } },
         { status: { in: [SalesOrderStatus.OUT_FOR_DELIVERY, ...FINISHED_BY_DRIVER_STATUSES] } },
+        { goodsPayments: { some: OPEN_GOODS_PAYMENT } },
       ],
     },
   });
@@ -1676,7 +1704,7 @@ async function hasTripActivity(tripId: string | null): Promise<boolean> {
  * waiting for pickup. An order the dispatcher inserted into such a trip later is part of a job the
  * driver already took, not a fresh offer.
  */
-async function findAcceptedTripIds(
+export async function findAcceptedTripIds(
   orders: Array<{ deliveryTripId: string | null }>,
 ): Promise<Set<string>> {
   const tripIds = [...new Set(orders.map((order) => order.deliveryTripId).filter((id): id is string => id != null))];
@@ -1711,6 +1739,7 @@ async function releaseUnansweredAssignment(
     new Set([...parseDeclinedDriverIds(order.declinedByDriverIds), staleDriverId]),
   );
 
+  let refunds: string[] = [];
   const updated = await prisma.$transaction(async (tx) => {
     // Same atomic guard shape as declineDriverOrder above: only unassign if this exact
     // driver is still the one assigned and the order is still READY — a genuine pickup or a
@@ -1731,10 +1760,12 @@ async function releaseUnansweredAssignment(
     if (count === 0) {
       return null;
     }
+    // Paid orders are left alone by both sweeps; this is for a payment made at this very moment.
+    refunds = await openGoodsRefunds(tx, staleDriverId, [order], GoodsRefundReason.DRIVER_CHANGED);
 
     const result = await tx.salesOrder.findUniqueOrThrow({
       where: { id: order.id },
-      include: { items: true, branch: true, customer: true, organization: true },
+      include: driverOrderInclude,
     });
 
     await createAuditLog(tx, {
@@ -1755,6 +1786,7 @@ async function releaseUnansweredAssignment(
     // — nothing to do, the order is no longer in the state the caller detected.
     return null;
   }
+  void tellAboutRefunds(refunds);
 
   if (reason === "WATCHDOG_TIMEOUT") {
     // A no-show driver left online is simply the first pick for the next order too, which then
@@ -1932,9 +1964,11 @@ export async function expireUnacceptedOffers(): Promise<{ expired: number; reass
         assignedDriverId: { not: null },
         assignedAt: { lt: cutoff },
         arrivedForPickupAt: null,
+        goodsPayments: { none: OPEN_GOODS_PAYMENT },
       },
       select: {
         id: true,
+        goodsPaymentMode: true,
         organizationId: true,
         orderNumber: true,
         assignedDriverId: true,

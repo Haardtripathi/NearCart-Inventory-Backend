@@ -11,6 +11,7 @@ import { countUnreadChats } from "../order-chat/order-chat.service";
 import { driverProofView } from "../uploads/uploads.service";
 import { getDispatchHold } from "../dispatch/dispatch.service";
 import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
+import { allowPayAfterDelivery, answerGoodsPayment, giveRefund, goodsPaymentViews } from "../goods-payments/goods-payments.service";
 import {
   assignDriverToSalesOrder,
   getDriverReplacement,
@@ -42,8 +43,10 @@ import {
 // money.
 function withOrderView<T extends { id: string; total: unknown; paymentStatus: unknown; deliveryAddress?: unknown; status: string; addItemsUntil: Date | null; addItems: unknown } & Parameters<typeof driverProofView>[0] & {
   evidenceHoldReason?: string | null; evidenceHoldRevision?: number; driverPhotoCleanupAt?: Date | null;
+  goodsPaymentMode?: unknown; driverCollectedAmount?: unknown;
 }>(order: T) {
-  const { evidenceHoldReason: _hold, evidenceHoldRevision: _revision, driverPhotoCleanupAt: _cleanup, ...publicOrder } = order;
+  const { evidenceHoldReason: _hold, evidenceHoldRevision: _revision, driverPhotoCleanupAt: _cleanup,
+    goodsPaymentMode: _mode, driverCollectedAmount: _collected, ...publicOrder } = order;
   return {
     ...publicOrder,
     ...driverProofView(order),
@@ -65,22 +68,30 @@ type AcceptanceInput = {
   pickedUpAt?: Date | null;
 };
 
+type GoodsInput = Parameters<typeof goodsPaymentViews>[0][number];
+
 /**
  * withOrderView plus `driverAcceptedAt`: when the assigned driver said yes (null = no driver, or an
  * offer still waiting for an answer — see resolveDriverAcceptance). The Partner apps showed the
  * driver's name as soon as an offer went out; this is what lets them say "Waiting for X to accept"
  * instead (2026-12-10). Async (it reads the accept audit), so it lives beside withOrderView.
  */
-async function withOrderViews<T extends Parameters<typeof withOrderView>[0] & AcceptanceInput>(orders: T[]) {
-  const [acceptance, unread] = await Promise.all([resolveDriverAcceptance(orders), countUnreadChats("SHOP", orders)]);
+async function withOrderViews<T extends Parameters<typeof withOrderView>[0] & AcceptanceInput & GoodsInput>(orders: T[]) {
+  const [acceptance, unread, goods] = await Promise.all([
+    resolveDriverAcceptance(orders),
+    countUnreadChats("SHOP", orders),
+    goodsPaymentViews(orders),
+  ]);
   return orders.map((order) => ({
     ...withOrderView(order),
     driverAcceptedAt: acceptance.get(order.id) ?? null,
     unreadMessages: unread.get(order.id) ?? 0,
+    // The driver's payment for the goods; null = the flow from before.
+    goodsPayment: goods.get(order.id) ?? null,
   }));
 }
 
-async function withFullOrderView<T extends Parameters<typeof withOrderView>[0] & AcceptanceInput>(order: T) {
+async function withFullOrderView<T extends Parameters<typeof withOrderView>[0] & AcceptanceInput & GoodsInput>(order: T) {
   return (await withOrderViews([order]))[0]!;
 }
 
@@ -222,4 +233,32 @@ export async function pricePhotoItemsController(req: Request, res: Response) {
     req.body,
   );
   return sendSuccess(res, 200, "Prices sent to the customer", await withFullOrderView(data));
+}
+
+async function goodsActor(req: Request) {
+  const organizationId = req.auth!.activeOrganizationId!;
+  await assertCanAccessOrder(req, organizationId, req.params.id!);
+  return { organizationId, orderId: req.params.id!, userId: req.auth!.userId };
+}
+
+async function sendOrder(res: Response, message: string, actor: { organizationId: string; orderId: string }) {
+  return sendSuccess(res, 200, message, await withFullOrderView(await getSalesOrderById(actor.organizationId, actor.orderId)));
+}
+
+export async function answerGoodsPaymentController(req: Request, res: Response) {
+  const actor = await goodsActor(req);
+  await answerGoodsPayment(actor, req.body);
+  return sendOrder(res, "Answer recorded", actor);
+}
+
+export async function giveGoodsRefundController(req: Request, res: Response) {
+  const actor = await goodsActor(req);
+  await giveRefund(actor, req.body);
+  return sendOrder(res, "Refund recorded", actor);
+}
+
+export async function allowPayAfterDeliveryController(req: Request, res: Response) {
+  const actor = await goodsActor(req);
+  await allowPayAfterDelivery(actor);
+  return sendOrder(res, "The driver pays after delivery", actor);
 }

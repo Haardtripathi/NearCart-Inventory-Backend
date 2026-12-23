@@ -13,7 +13,7 @@ import { prisma } from "../../config/prisma";
 import type { DbClient } from "../../types/prisma";
 import { ApiError } from "../../utils/ApiError";
 import { assertBranchInOrg } from "../../utils/guards";
-import { getMasterBrand, getMasterPhotoUrl, parseJsonColumn } from "../../utils/masterCatalog";
+import { categoryNameKey, getMasterBrand, getMasterPhotoUrl, parseJsonColumn } from "../../utils/masterCatalog";
 import { generateDocumentNumber } from "../../utils/numbering";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { slugify } from "../../utils/slug";
@@ -250,12 +250,12 @@ function sortLines(lines: CartLineInput[], itemById: Map<string, CartItem>, shop
 /** Tax rates, units, categories and brands of the shop, in one round trip. */
 async function loadShopReferences(organizationId: string) {
   const rows = await prisma.$queryRawUnsafe<
-    Array<{ kind: "TAX" | "UNIT" | "CATEGORY" | "BRAND"; id: string; key: string | null; live: unknown; extra: unknown }>
+    Array<{ kind: "TAX" | "UNIT" | "CATEGORY" | "BRAND"; id: string; key: string | null; live: unknown; extra: unknown; name: string | null }>
   >(
-    `SELECT 'TAX' AS "kind", "id", "code" AS "key", 1 AS "live", NULL AS "extra" FROM "TaxRate" WHERE "organizationId" = ? AND "isActive" = 1
-     UNION ALL SELECT 'UNIT', "id", "code", 1, "organizationId" FROM "Unit" WHERE "organizationId" = ? OR ("organizationId" IS NULL AND "isSystem" = 1)
-     UNION ALL SELECT 'CATEGORY', "id", "slug", "deletedAt" IS NULL, "customFields" FROM "Category" WHERE "organizationId" = ?
-     UNION ALL SELECT 'BRAND', "id", "slug", "deletedAt" IS NULL, NULL FROM "Brand" WHERE "organizationId" = ?`,
+    `SELECT 'TAX' AS "kind", "id", "code" AS "key", 1 AS "live", NULL AS "extra", NULL AS "name" FROM "TaxRate" WHERE "organizationId" = ? AND "isActive" = 1
+     UNION ALL SELECT 'UNIT', "id", "code", 1, "organizationId", NULL FROM "Unit" WHERE "organizationId" = ? OR ("organizationId" IS NULL AND "isSystem" = 1)
+     UNION ALL SELECT 'CATEGORY', "id", "slug", "deletedAt" IS NULL, "customFields", "name" FROM "Category" WHERE "organizationId" = ?
+     UNION ALL SELECT 'BRAND', "id", "slug", "deletedAt" IS NULL, NULL, NULL FROM "Brand" WHERE "organizationId" = ?`,
     organizationId,
     organizationId,
     organizationId,
@@ -266,6 +266,7 @@ async function loadShopReferences(organizationId: string) {
   const unitIdByCode = new Map<string, string>();
   const categoryBySlug = new Map<string, { id: string; live: boolean }>();
   const categoryIdByMasterId = new Map<string, string>();
+  const ownCategoryIdByName = new Map<string, string>();
   const brandBySlug = new Map<string, { id: string; live: boolean }>();
 
   for (const row of rows) {
@@ -288,11 +289,13 @@ async function loadShopReferences(organizationId: string) {
       // Still the same category after the shop renamed it.
       if (live && typeof customFields?.masterCatalogCategoryId === "string") {
         categoryIdByMasterId.set(customFields.masterCatalogCategoryId, row.id);
+      } else if (live && row.name) {
+        ownCategoryIdByName.set(categoryNameKey(row.name), row.id);
       }
     }
   }
 
-  return { taxRateIdByCode, unitIdByCode, categoryBySlug, categoryIdByMasterId, brandBySlug };
+  return { taxRateIdByCode, unitIdByCode, categoryBySlug, categoryIdByMasterId, ownCategoryIdByName, brandBySlug };
 }
 
 type ShopReferences = Awaited<ReturnType<typeof loadShopReferences>>;
@@ -382,7 +385,16 @@ async function planCategoriesAndBrands(organizationId: string, newItems: CartIte
       return knownId ?? null;
     }
 
+    const english = master.translations.find((translation) => translation.language === LanguageCode.EN) ?? master.translations[0];
+    const name = english?.name ?? master.code;
     const existing = shop.categoryBySlug.get(master.slug);
+    // A category the shop typed in itself has another slug. Two with one name would confuse customers.
+    const ownId = existing?.live ? undefined : shop.ownCategoryIdByName.get(categoryNameKey(name));
+    if (ownId) {
+      shop.categoryIdByMasterId.set(masterCategoryId, ownId);
+      return ownId;
+    }
+
     let id = existing?.id;
 
     if (existing && !existing.live) {
@@ -393,13 +405,12 @@ async function planCategoriesAndBrands(organizationId: string, newItems: CartIte
 
     if (!id) {
       const parentId = resolveCategoryId(master.parentId, [...path, masterCategoryId]);
-      const english = master.translations.find((translation) => translation.language === LanguageCode.EN) ?? master.translations[0];
       id = newRowId();
       categories.push({
         id,
         organizationId,
         parentId,
-        name: english?.name ?? master.code,
+        name,
         slug: master.slug,
         description: english?.description ?? null,
         isActive: true,

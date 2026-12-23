@@ -176,3 +176,8 @@ export function sizeSpellings(word: string): string[] {
 
   return unit ? [`${amount} ${unit}`, `${amount}${unit}`] : [word];
 }
+
+/** Two categories of a shop with the same key look the same to its customers. */
+export function categoryNameKey(name: string): string {
+  return name.trim().replace(/\s+/g, " ").toLowerCase();
+}

@@ -153,14 +153,15 @@ function sortLines(lines, itemById, shopRows) {
 }
 /** Tax rates, units, categories and brands of the shop, in one round trip. */
 async function loadShopReferences(organizationId) {
-    const rows = await prisma_1.prisma.$queryRawUnsafe(`SELECT 'TAX' AS "kind", "id", "code" AS "key", 1 AS "live", NULL AS "extra" FROM "TaxRate" WHERE "organizationId" = ? AND "isActive" = 1
-     UNION ALL SELECT 'UNIT', "id", "code", 1, "organizationId" FROM "Unit" WHERE "organizationId" = ? OR ("organizationId" IS NULL AND "isSystem" = 1)
-     UNION ALL SELECT 'CATEGORY', "id", "slug", "deletedAt" IS NULL, "customFields" FROM "Category" WHERE "organizationId" = ?
-     UNION ALL SELECT 'BRAND', "id", "slug", "deletedAt" IS NULL, NULL FROM "Brand" WHERE "organizationId" = ?`, organizationId, organizationId, organizationId, organizationId);
+    const rows = await prisma_1.prisma.$queryRawUnsafe(`SELECT 'TAX' AS "kind", "id", "code" AS "key", 1 AS "live", NULL AS "extra", NULL AS "name" FROM "TaxRate" WHERE "organizationId" = ? AND "isActive" = 1
+     UNION ALL SELECT 'UNIT', "id", "code", 1, "organizationId", NULL FROM "Unit" WHERE "organizationId" = ? OR ("organizationId" IS NULL AND "isSystem" = 1)
+     UNION ALL SELECT 'CATEGORY', "id", "slug", "deletedAt" IS NULL, "customFields", "name" FROM "Category" WHERE "organizationId" = ?
+     UNION ALL SELECT 'BRAND', "id", "slug", "deletedAt" IS NULL, NULL, NULL FROM "Brand" WHERE "organizationId" = ?`, organizationId, organizationId, organizationId, organizationId);
     const taxRateIdByCode = new Map();
     const unitIdByCode = new Map();
     const categoryBySlug = new Map();
     const categoryIdByMasterId = new Map();
+    const ownCategoryIdByName = new Map();
     const brandBySlug = new Map();
     for (const row of rows) {
         const key = row.key ?? "";
@@ -184,9 +185,12 @@ async function loadShopReferences(organizationId) {
             if (live && typeof customFields?.masterCatalogCategoryId === "string") {
                 categoryIdByMasterId.set(customFields.masterCatalogCategoryId, row.id);
             }
+            else if (live && row.name) {
+                ownCategoryIdByName.set((0, masterCatalog_1.categoryNameKey)(row.name), row.id);
+            }
         }
     }
-    return { taxRateIdByCode, unitIdByCode, categoryBySlug, categoryIdByMasterId, brandBySlug };
+    return { taxRateIdByCode, unitIdByCode, categoryBySlug, categoryIdByMasterId, ownCategoryIdByName, brandBySlug };
 }
 /** Slugs and SKUs the shop already uses that start like ours, and who holds our barcodes. */
 async function loadTakenIdentifiers(organizationId, slugs, skus, barcodes) {
@@ -244,7 +248,15 @@ async function planCategoriesAndBrands(organizationId, newItems, shop, now) {
         if (knownId || !master) {
             return knownId ?? null;
         }
+        const english = master.translations.find((translation) => translation.language === client_1.LanguageCode.EN) ?? master.translations[0];
+        const name = english?.name ?? master.code;
         const existing = shop.categoryBySlug.get(master.slug);
+        // A category the shop typed in itself has another slug. Two with one name would confuse customers.
+        const ownId = existing?.live ? undefined : shop.ownCategoryIdByName.get((0, masterCatalog_1.categoryNameKey)(name));
+        if (ownId) {
+            shop.categoryIdByMasterId.set(masterCategoryId, ownId);
+            return ownId;
+        }
         let id = existing?.id;
         if (existing && !existing.live) {
             restoredCategoryIds.push(existing.id);
@@ -253,13 +265,12 @@ async function planCategoriesAndBrands(organizationId, newItems, shop, now) {
         }
         if (!id) {
             const parentId = resolveCategoryId(master.parentId, [...path, masterCategoryId]);
-            const english = master.translations.find((translation) => translation.language === client_1.LanguageCode.EN) ?? master.translations[0];
             id = (0, master_catalog_bulk_insert_1.newRowId)();
             categories.push({
                 id,
                 organizationId,
                 parentId,
-                name: english?.name ?? master.code,
+                name,
                 slug: master.slug,
                 description: english?.description ?? null,
                 isActive: true,

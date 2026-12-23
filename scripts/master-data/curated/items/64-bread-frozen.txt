@@ -1,0 +1,36 @@
+@bakery_bread modern
+~ Milk Bread|~ मिल्क ब्रेड|~ મિલ્ક બ્રેડ|bred;double roti|f14242=350g f7672=450g*
+~ Brown Bread|~ ब्राउन ब्रेड|~ બ્રાઉન બ્રેડ|bred|f472=400g
+~ 100% Whole Wheat Bread|~ होल व्हीट ब्रेड|~ હોલ વ્હીટ બ્રેડ|atta bread;bred|f4929=400g
+~ Atta Shakti Bread|~ आटा शक्ति ब्रेड|~ આટા શક્તિ બ્રેડ|bred|f8790=400g
+~ Multigrain Bread|~ मल्टीग्रेन ब्रेड|~ મલ્ટીગ્રેન બ્રેડ|bred|f8548=400g
+~ Sandwich Supreme Bread|~ सैंडविच ब्रेड|~ સેન્ડવિચ બ્રેડ|bred|f750=600g
+~ Fruity Bread|~ फ्रूटी ब्रेड|~ ફ્રૂટી બ્રેડ|bred|f8264=200g
+~ Wow Pav|~ पाव|~ પાઉં|pav;pau;bun|f8415=200g* f12703=280g
+@bakery_rusk modern
+~ Milk Rusk|~ मिल्क रस्क|~ મિલ્ક રસ્ક|toast|f9582=200g
+@bakery_cakes modern
+~ Royal Plum Cake|~ प्लम केक|~ પ્લમ કેક|cake|f10576=650g
+@bakery_bread harvest_gold
+~ White Bread|~ व्हाइट ब्रेड|~ વ્હાઇટ બ્રેડ|bred|f10253=200g f14510=700g*
+@bakery_rusk harvest_gold
+~ Suji Rusk|~ सूजी रस्क|~ સૂજી રસ્ક|toast|f14525=250g
+@bakery_bread bonn
+~ White Bread|~ व्हाइट ब्रेड|~ વ્હાઇટ બ્રેડ|bred|f36540=400g
+~ Sandwich Bread|~ सैंडविच ब्रेड|~ સેન્ડવિચ બ્રેડ|bred|f11799=400g
+~ Brown Bread|~ ब्राउन ब्रेड|~ બ્રાઉન બ્રેડ|bred|f11653=400g
+~ Multigrain Bread|~ मल्टीग्रेन ब्रेड|~ મલ્ટીગ્રેન બ્રેડ|bred|f24278=200g
+@bakery_cakes winkies
+~ Fruit Cake|~ फ्रूट केक|~ ફ્રૂટ કેક|cake|f11852=125g
+~ Rich Butter Fruit Cake|~ बटर फ्रूट केक|~ બટર ફ્રૂટ કેક|cake|f7441=250g
+~ Choco Cake Sliced|~ चोको केक|~ ચોકો કેક|cake|f25392=110g
+~ Marble Cake Sliced|~ मार्बल केक|~ માર્બલ કેક|cake|f19534=120g
+~ Chocolate Swiss Roll|~ स्विस रोल|~ સ્વિસ રોલ|cake|f5966=165g
+@snacks_chips yellow_diamond
+~ Plain Salted Potato Chips|~ सॉल्टेड चिप्स|~ સોલ્ટેડ ચિપ્સ|wafer;vefar|f602=35g
+~ Wheels Chatpata Masala|~ व्हील्स मसाला|~ વ્હીલ્સ મસાલા|fryums|f21101=20g
+@instant_frozen vadilal
+~ Quick Treat Methi Thepla|~ मेथी थेपला|~ મેથી થેપલા|thepla|f19786=240g
+~ Quick Treat Roti Chapati|~ रोटी|~ રોટલી|rotli;chapati|f2471=400g
+~ Quick Treat Gobhi Paratha|~ गोभी पराठा|~ ફ્લાવર પરોઠા|paratha;parotha|f1060=400g
+~ Quick Treat Bhindi Cuts|~ कटी भिंडी|~ સમારેલા ભીંડા|okra;bhinda|f5384=312g

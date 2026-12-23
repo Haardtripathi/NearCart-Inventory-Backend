@@ -111,7 +111,7 @@ Go Pizza Cheese|गो पिज़्ज़ा चीज़|ગો પિઝા
 ~ Fresh Cream|~ फ्रेश क्रीम|~ ફ્રેશ ક્રીમ|malai;मलाई;મલાઈ|f3563=250ml f7037=1l
 ~ Whipping Cream|~ व्हिपिंग क्रीम|~ વ્હિપિંગ ક્રીમ|cake cream|f19647=?
 ~ Mithai Mate Condensed Milk|~ मिठाई मेट कंडेंस्ड मिल्क|~ મીઠાઈ મેટ કન્ડેન્સ્ડ મિલ્ક|milkmaid;condensed milk|f21852=400g
-~ Amulya Dairy Whitener|~ अमूल्या डेयरी व्हाइटनर|~ અમૂલ્યા ડેરી વ્હાઇટનર|milk powder;doodh powder;दूध पाउडर;દૂધ પાવડર|f6999=500g f8827=10g
+~ Amulya Dairy Whitener|~ अमूल्या डेयरी व्हाइटनर|~ અમૂલ્યા ડેરી વ્હાઇટનર|milk powder;doodh powder;दूध पाउडर;દૂધ પાવડર|f8827=10g f6623=200g f6999=500g* f7542=1kg
 ~ T Special Dairy Whitener|~ टी स्पेशल डेयरी व्हाइटनर|~ ટી સ્પેશિયલ ડેરી વ્હાઇટનર|milk powder;chai powder;दूध पाउडर;દૂધ પાવડર|f3593=22g f20404=1kg
 @dairy_cream_powder sagar
 ~ Skimmed Milk Powder|~ स्किम्ड मिल्क पाउडर|~ સ્કિમ્ડ મિલ્ક પાવડર|milk powder;दूध पाउडर;દૂધ પાવડર|f7177=500g

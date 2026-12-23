@@ -213,3 +213,8 @@ hellmanns|Hellmann's|हेलमैन्स|હેલમેન્સ|
 nutralite|Nutralite|न्यूट्रालाइट|ન્યૂટ્રાલાઇટ|
 cocon_d|Cocon D|कोकॉन डी|કોકોન ડી|
 country_delight|Country Delight|कंट्री डिलाइट|કન્ટ્રી ડિલાઇટ|
+modern|Modern|मॉडर्न|મોડર્ન|
+harvest_gold|Harvest Gold|हार्वेस्ट गोल्ड|હાર્વેસ્ટ ગોલ્ડ|
+bonn|Bonn|बॉन|બોન|
+winkies|Winkies|विंकीज़|વિંકીઝ|
+yellow_diamond|Yellow Diamond|येलो डायमंड|યલો ડાયમંડ|

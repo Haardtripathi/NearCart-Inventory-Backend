@@ -1,0 +1,16 @@
+# code|EN|HI|GU|aliases
+amul|Amul|अमूल|અમૂલ|
+parle|Parle|पारले|પારલે|parle g
+britannia|Britannia|ब्रिटानिया|બ્રિટાનિયા|
+tata|Tata|टाटा|ટાટા|
+aashirvaad|Aashirvaad|आशीर्वाद|આશીર્વાદ|ashirvad;aashirwad
+maggi|Maggi|मैगी|મેગી|maggie
+fortune|Fortune|फॉर्च्यून|ફોર્ચ્યુન|
+kissan|Kissan|किसान|કિસાન|
+everest|Everest|एवरेस्ट|એવરેસ્ટ|
+coca_cola|Coca-Cola|कोका-कोला|કોકા-કોલા|coke
+thums_up|Thums Up|थम्स अप|થમ્સ અપ|thumbs up
+sprite|Sprite|स्प्राइट|સ્પ્રાઇટ|
+kinley|Kinley|किनले|કિનલે|
+dettol|Dettol|डेटॉल|ડેટોલ|
+johnsons_baby|Johnson's Baby|जॉनसन बेबी|જોહ્ન્સન બેબી|johnson

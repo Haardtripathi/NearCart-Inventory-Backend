@@ -53,3 +53,13 @@ jabsons|Jabsons|जैबसन्स|જબસન્સ|jabson;bharuch sing
 act_ii|ACT II|एक्ट टू|એક્ટ ટુ|act 2;act ii
 chhedas|Chheda's|छेड़ा|છેડા|chheda
 lijjat|Lijjat|लिज्जत|લિજ્જત|lijat
+nissin|Nissin|निसिन|નિસિન|
+chings|Ching's Secret|चिंग्स सीक्रेट|ચિંગ્સ સિક્રેટ|chings
+knorr|Knorr|नॉर|નોર|
+wai_wai|Wai Wai|वाई वाई|વાઈ વાઈ|
+weikfield|Weikfield|वीकफील्ड|વીકફિલ્ડ|
+bambino|Bambino|बैम्बिनो|બેમ્બિનો|
+gits|Gits|गिट्स|ગિટ્સ|
+mtr|MTR|एमटीआर|એમટીઆર|
+mothers_recipe|Mother's Recipe|मदर्स रेसिपी|મધર્સ રેસિપી|mothers recipe
+id_fresh|iD Fresh|आईडी फ्रेश|આઈડી ફ્રેશ|

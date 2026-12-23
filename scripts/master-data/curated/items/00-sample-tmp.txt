@@ -1,8 +1,6 @@
 tata_salt|grocery_masala_salt|tata|~ Salt|~ नमक|~ મીઠું|iodised salt|f473
 tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीमियम|~ ટી પ્રીમિયમ|tata chai|f5097 f1084* f4277
 aashirvaad_atta|grocery_staples_atta|aashirvaad|~ Shudh Chakki Whole Wheat Atta|~ शुद्ध चक्की आटा|~ શુદ્ધ ચક્કી આટા|atta;gehu ka atta;ghau no lot;wheat flour;आटा;ઘઉંનો લોટ|f376
-maggi_masala_noodles|grocery_instant_noodles|maggi|~ 2-Minute Masala Noodles|~ 2-मिनट मसाला नूडल्स|~ 2-મિનિટ મસાલા નૂડલ્સ|megi|f168 f169 f170*
-maggi_atta_noodles|grocery_instant_noodles|maggi|~ Atta Masala Noodles|~ आटा मसाला नूडल्स|~ આટા મસાલા નૂડલ્સ|megi|f836=300g
 fortune_mustard_oil|grocery_oil_edible|fortune|~ Premium Kachi Ghani Mustard Oil|~ प्रीमियम कच्ची घानी सरसों तेल|~ પ્રીમિયમ કચ્ચી ઘાણી સરસવ તેલ|sarson ka tel;rai nu tel;सरसों का तेल;રાઈનું તેલ|f5303 f4166*
 fortune_sunflower_oil|grocery_oil_edible|fortune|~ Refined Sunflower Oil|~ रिफाइंड सनफ्लावर तेल|~ રિફાઇન્ડ સનફ્લાવર તેલ|surajmukhi;suryamukhi;सूरजमुखी तेल;સૂર્યમુખી તેલ|f4942
 kissan_ketchup|grocery_sauces_ketchup|kissan|~ Fresh Tomato Ketchup|~ फ्रेश टमाटर केचप|~ ફ્રેશ ટામેટા કેચઅપ|tomato sauce|f6542 f1027*

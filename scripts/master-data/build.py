@@ -140,7 +140,7 @@ def read_items(file):
     for number, parts in read_table(file):
         if len(parts) == 1 and parts[0].startswith("@"):
             category, brand = (parts[0][1:].split() + [""])[:2]
-            if not category.startswith(("grocery_", "bakery_", "pharmacy_")):
+            if not category.startswith(("grocery_", "bakery_fresh", "pharmacy_")):
                 category = "grocery_" + category
             continue
         if len(parts) == 5:
@@ -310,7 +310,7 @@ def build(raw):
             items.append({"industry": industry, "code": code, "categoryCode": category, "brandCode": brand or None, "productType": "VARIABLE",
                           "names": names, "shortNames": {}, "descriptions": {}, "aliases": all_aliases, "trackMethod": "PIECE", "unitCode": "pack",
                           "taxCode": categories[category]["_tax"], "tags": [], "photo": photo, "source": default["source"], "variants": built,
-                          "_file": os.path.basename(file)[:-4]})
+                          "_file": categories[category]["parentCode"].split("_", 1)[1]})
     return categories, brands, items
 
 
@@ -337,7 +337,7 @@ def write_out(root, categories, brands, items, keep_all_categories=True):
         write_json(os.path.join(base, "brands.json"), [public(b) for b in brands.values() if b["code"] in used_brands])
         groups = collections.OrderedDict()
         for item in mine:
-            groups.setdefault(item["_file"].split("-", 1)[-1], []).append(public(item))
+            groups.setdefault(item["_file"], []).append(public(item))
         for name, group in groups.items():
             path = os.path.join(base, "items", name + ".json")
             write_json(path, group)
@@ -369,9 +369,9 @@ def main():
     if options.resolve_ids:
         return resolve_ids(options.raw)
     categories, brands, items = build(options.raw)
-    for message in warnings:
+    for message in warnings[:15]:
         print("warning:", message)
-    for message in errors:
+    for message in errors[:25]:
         print("ERROR:", message)
     if unknown:
         json.dump([{"code": code, "name": name, "row": row["code"], "url": row["image_url"]} for code, name, row in unknown],

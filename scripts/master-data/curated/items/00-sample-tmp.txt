@@ -1,5 +1,3 @@
-parle_g|grocery_bakery_biscuits|parle|Parle-G Original Gluco Biscuits|पारले-जी ओरिजिनल ग्लूको बिस्किट|પારલે-જી ઓરિજિનલ ગ્લુકો બિસ્કિટ|glucose|f350 f1461*
-britannia_bourbon|grocery_bakery_biscuits|britannia|~ Bourbon Chocolate Cream Biscuits|~ बॉर्बन चॉकलेट क्रीम बिस्किट|~ બોર્બન ચોકલેટ ક્રીમ બિસ્કિટ|borbon|f811 f5109
 tata_salt|grocery_masala_salt|tata|~ Salt|~ नमक|~ મીઠું|iodised salt|f473
 tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीमियम|~ ટી પ્રીમિયમ|tata chai|f5097 f1084* f4277
 aashirvaad_atta|grocery_staples_atta|aashirvaad|~ Shudh Chakki Whole Wheat Atta|~ शुद्ध चक्की आटा|~ શુદ્ધ ચક્કી આટા|atta;gehu ka atta;ghau no lot;wheat flour;आटा;ઘઉંનો લોટ|f376

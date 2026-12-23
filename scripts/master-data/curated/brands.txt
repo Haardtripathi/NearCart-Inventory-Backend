@@ -169,3 +169,47 @@ lotte|Lotte|लोटे|લોટે|
 orion|Orion|ओरियन|ઓરિયન|
 candyman|Candyman|कैंडीमैन|કેન્ડીમેન|
 fabelle|Fabelle|फैबेल|ફેબેલ|
+veeba|Veeba|वीबा|વીબા|
+del_monte|Del Monte|डेल मोंटे|ડેલ મોન્ટે|
+funfoods|FunFoods by Dr. Oetker|फनफूड्स|ફનફૂડ્સ|dr oetker;fun foods
+tops|Tops|टॉप्स|ટોપ્સ|
+heinz|Heinz|हाइंज़|હાઇન્ઝ|
+smith_jones|Smith & Jones|स्मिथ एंड जोन्स|સ્મિથ એન્ડ જોન્સ|smith and jones
+nilons|Nilon's|निलोन्स|નિલોન્સ|
+priya|Priya|प्रिया|પ્રિયા|
+apis|Apis|एपिस|એપિસ|
+pintola|Pintola|पिंटोला|પિન્ટોલા|
+myfitness|MyFitness|माय फिटनेस|માય ફિટનેસ|
+kelloggs|Kellogg's|केलॉग्स|કેલોગ્સ|kellogs
+quaker|Quaker|क्वेकर|ક્વેકર|
+bagrrys|Bagrry's|बगरीज़|બગરીઝ|
+mccain|McCain|मैक्केन|મેકકેન|mccain
+lion|Lion|लायन|લાયન|
+happilo|Happilo|हैपिलो|હેપીલો|
+tulsi|Tulsi|तुलसी|તુલસી|
+nutraj|Nutraj|नटराज|નટરાજ|
+farmley|Farmley|फार्मली|ફાર્મલી|
+wonderland|Wonderland|वंडरलैंड|વન્ડરલેન્ડ|
+dabur|Dabur|डाबर|ડાબર|
+hajmola|Dabur Hajmola|डाबर हाजमोला|ડાબર હાજમોલા|hajmola
+zandu|Zandu|ज़ंडू|ઝંડુ|jhandu
+baidyanath|Baidyanath|बैद्यनाथ|બૈદ્યનાથ|vaidyanath
+eno|Eno|ईनो|ઈનો|
+yummiez|Godrej Yummiez|गोदरेज यमीज़|ગોદરેજ યમીઝ|
+jersey|Godrej Jersey|गोदरेज जर्सी|ગોદરેજ જર્સી|
+alpino|Alpino|अल्पिनो|આલ્પિનો|
+disano|Disano|डिसानो|ડિસાનો|
+true_elements|True Elements|ट्रू एलिमेंट्स|ટ્રુ એલિમેન્ટ્સ|
+gaia|Gaia|गाइया|ગાઇયા|
+morton|Morton|मॉर्टन|મોર્ટન|
+goldiee|Goldiee|गोल्डी|ગોલ્ડી|goldie
+ram_bandhu|Ram Bandhu|राम बंधु|રામ બંધુ|
+pravin|Pravin|प्रवीण|પ્રવિણ|
+eastern|Eastern|ईस्टर्न|ઈસ્ટર્ન|
+aachi|Aachi|आची|આચી|
+ashoka|Ashoka|अशोका|અશોકા|
+keya|Keya|कीया|કેયા|
+hellmanns|Hellmann's|हेलमैन्स|હેલમેન્સ|
+nutralite|Nutralite|न्यूट्रालाइट|ન્યૂટ્રાલાઇટ|
+cocon_d|Cocon D|कोकॉन डी|કોકોન ડી|
+country_delight|Country Delight|कंट्री डिलाइट|કન્ટ્રી ડિલાઇટ|

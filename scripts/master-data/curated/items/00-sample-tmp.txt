@@ -1,4 +1,3 @@
-kissan_ketchup|grocery_sauces_ketchup|kissan|~ Fresh Tomato Ketchup|~ फ्रेश टमाटर केचप|~ ફ્રેશ ટામેટા કેચઅપ|tomato sauce|f6542 f1027*
 dettol_liquid_handwash|grocery_personal_handwash|dettol|~ Original Liquid Handwash|~ ओरिजिनल लिक्विड हैंडवॉश|~ ઓરિજિનલ લિક્વિડ હેન્ડવોશ|hand wash;haath dhone ka|b1458=200ml b1475=675ml*
 johnsons_baby_soap|grocery_baby_care|johnsons_baby|~ Soap|~ साबुन|~ સાબુ|sabun;sabu|b651
 loose_tomato|grocery_fresh_vegetables||Tomato|टमाटर|ટામેટા|tamatar;tameta|@250g @500g* @1kg

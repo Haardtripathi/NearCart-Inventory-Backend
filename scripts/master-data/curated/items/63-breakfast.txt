@@ -1,0 +1,140 @@
+@breakfast_cereals kelloggs
+~ Corn Flakes Original|~ कॉर्न फ्लेक्स|~ કોર્ન ફ્લેક્સ|cornflakes|f3301=30g f4439=100g f291=250g f292=475g* f6171=900g
+~ Corn Flakes Almond & Honey|~ कॉर्न फ्लेक्स बादाम शहद|~ કોર્ન ફ્લેક્સ બદામ મધ|cornflakes|f7692=180g f7474=650g f5039=1kg*
+~ Chocos|~ चोकोस|~ ચોકોસ|chocolate cornflakes|f8505=24g f11924=170g f4922=250g* f3991=675g f8061=1.2kg
+~ Chocos Fills|~ चोकोस फिल्स|~ ચોકોસ ફિલ્સ||f294=250g
+~ Chocos Moons & Stars|~ चोकोस मून्स एंड स्टार्स|~ ચોકોસ મૂન્સ એન્ડ સ્ટાર્સ||f762=28.6g f4634=350g*
+~ Chocos Crunchy Bites|~ चोकोस क्रंची बाइट्स|~ ચોકોસ ક્રંચી બાઇટ્સ||f5741=375g
+~ Special K Original|~ स्पेशल के|~ સ્પેશિયલ કે||f1690=900g
+@breakfast_oats kelloggs
+~ Oats|~ ओट्स|~ ઓટ્સ||f289=35g f754=1kg*
+~ Muesli Fruit Nut & Seeds|~ मूसली फ्रूट नट|~ મુસલી ફ્રૂટ નટ||f13026=75g f5748=750g*
+~ Muesli Nuts Delight|~ मूसली नट्स डिलाइट|~ મુસલી નટ્સ ડિલાઇટ||f20930=240g f3412=400g* f14912=1kg
+~ Muesli Crunchy Fruit|~ मूसली क्रंची फ्रूट|~ મુસલી ક્રંચી ફ્રૂટ||f4487=500g
+~ Muesli No Added Sugar|~ मूसली बिना चीनी|~ મુસલી ખાંડ વગર||f6340=500g
+~ Pro Muesli|~ प्रो मूसली|~ પ્રો મુસલી|protein|f10585=500g
+~ Millet Muesli|~ मिलेट मूसली|~ મિલેટ મુસલી|bajra jowar|f19607=1kg
+~ Crunchy Granola Almonds & Cranberries|~ ग्रेनोला बादाम|~ ગ્રેનોલા બદામ||f4350=145g f5803=460g*
+@breakfast_oats quaker
+~ Oats|~ ओट्स|~ ઓટ્સ||f18585=400g f285=600g f1212=1kg* f31978=1.2kg
+~ Oats Multigrain|~ मल्टीग्रेन ओट्स|~ મલ્ટીગ્રેન ઓટ્સ||f8151=300g f4669=600g*
+~ Rolled Oats|~ रोल्ड ओट्स|~ રોલ્ડ ઓટ્સ||f28257=500g* f29355=1kg
+~ Oats Muesli Fruit & Nut|~ ओट्स मूसली|~ ઓટ્સ મુસલી||f10749=160g f9809=700g*
+@breakfast_oats bagrrys
+~ White Oats|~ व्हाइट ओट्स|~ વ્હાઇટ ઓટ્સ||f1983=1kg* f7272=1.5kg
+~ Crunchy Muesli|~ क्रंची मूसली|~ ક્રંચી મુસલી||f15113=400g
+~ Fruit N Fibre Muesli|~ फ्रूट एन फाइबर मूसली|~ ફ્રૂટ એન ફાઇબર મુસલી||f447=1kg
+~ No Added Sugar Muesli|~ मूसली बिना चीनी|~ મુસલી ખાંડ વગર||f24334=700g
+@breakfast_cereals bagrrys
+~ Corn Flakes|~ कॉर्न फ्लेक्स|~ કોર્ન ફ્લેક્સ|cornflakes|f8143=800g
+@breakfast_oats true_elements
+~ Rolled Oats|~ रोल्ड ओट्स|~ રોલ્ડ ઓટ્સ||f19248=100g f3395=500g*
+~ Muesli|~ मूसली|~ મુસલી||f9012=1kg
+@dryfruit_seeds true_elements
+~ Roasted Flax Seeds|~ भुनी अलसी|~ શેકેલી અળસી|alsi|f29808=125g
+@breakfast_oats gaia
+~ Crunchy Muesli|~ क्रंची मूसली|~ ક્રંચી મુસલી||f912=1kg
+~ Crunchy Muesli Nutty Delight|~ मूसली नटी डिलाइट|~ મુસલી નટી ડિલાઇટ||f33155=400g
+@breakfast_oats morton
+~ Oats|~ ओट्स|~ ઓટ્સ||f15510=500g
+@instant_frozen mccain
+~ French Fries|~ फ्रेंच फ्राइज़|~ ફ્રેન્ચ ફ્રાઈઝ|finger chips|f17300=?
+~ Smiles|~ स्माइल्स|~ સ્માઇલ્સ|aloo smiley|f16505=?
+~ Aloo Tikki|~ आलू टिक्की|~ આલુ ટિક્કી|tikki|f17811=?
+~ Chilli Garlic Potato Bites|~ चिली गार्लिक पोटैटो बाइट्स|~ ચિલી ગાર્લિક પોટેટો બાઇટ્સ||f18090=700g
+~ Potato Cheese Shotz|~ पोटैटो चीज़ शॉट्स|~ પોટેટો ચીઝ શોટ્સ||f584=400g
+~ Veggie Cheesy Nuggets|~ चीज़ी नगेट्स|~ ચીઝી નગેટ્સ||f27448=400g
+~ Mini Samosa|~ मिनी समोसा|~ મિની સમોસા|samosa|f24602=?
+@instant_frozen yummiez
+~ Cheese Corn Nuggets|~ चीज़ कॉर्न नगेट्स|~ ચીઝ કોર્ન નગેટ્સ||f37081=140g
+~ Frozen Green Peas|~ फ्रोज़न मटर|~ ફ્રોઝન વટાણા|matar;vatana|f29809=500g
+~ Veg Cheese Fingers|~ वेज चीज़ फिंगर|~ વેજ ચીઝ ફિંગર||f6312=400g
+@dryfruit_nuts lion
+~ Desert King Dates|~ डेज़र्ट किंग खजूर|~ ડેઝર્ટ કિંગ ખજૂર|khajur|f10472=250g
+~ Qyno Dates|~ क्यूनो खजूर|~ ક્યૂનો ખજૂર|khajur|f618=250g f9802=500g*
+~ Qyno Deseeded Dates|~ बीज रहित खजूर|~ બી વગરની ખજૂર|khajur|f9794=100g f617=200g f5652=500g*
+~ Arabian Deseeded Dates|~ अरेबियन खजूर|~ અરેબિયન ખજૂર|khajur|f25636=500g
+~ Kimjo Dates|~ किमजो खजूर|~ કિમજો ખજૂર|khajur|f994=500g
+@sauces_honey lion
+~ Kashmir Honey|~ कश्मीर शहद|~ કાશ્મીર મધ|madh|f10643=250g f1123=500g*
+@dryfruit_nuts happilo
+~ California Almonds|~ बादाम|~ બદામ|badam|f35879=250g*
+~ Whole Cashews|~ काजू|~ કાજુ|kaju|f5518=500g
+~ Salted Cashews|~ नमकीन काजू|~ ખારા કાજુ|kaju|f25822=200g
+~ Salted California Almonds|~ नमकीन बादाम|~ ખારી બદામ|badam|f9723=200g
+~ Afghani Seedless Black Raisins|~ काली किशमिश|~ કાળી દ્રાક્ષ|kishmish;kali draksh|f17313=250g
+~ Arabian Dates|~ अरेबियन खजूर|~ અરેબિયન ખજૂર|khajur|f36273=250g f22784=500g*
+~ California Inshell Walnuts|~ अखरोट|~ અખરોટ|akhrot|f11843=200g
+~ Premium International Nutmix|~ नटमिक्स|~ નટમિક્સ|mix dry fruit|f9866=200g
+@dryfruit_seeds happilo
+~ Chia Seeds|~ चिया सीड्स|~ ચિયા સીડ્સ||f12831=250g
+~ Flax Seeds|~ अलसी|~ અળસી|alsi|f22748=250g
+@dryfruit_nuts tulsi
+~ California Almonds|~ बादाम|~ બદામ|badam|f9272=250g
+@dryfruit_seeds tulsi
+~ Chia Seeds|~ चिया सीड्स|~ ચિયા સીડ્સ||f22340=200g
+@dryfruit_nuts nutraj
+~ California Almonds|~ बादाम|~ બદામ|badam|f9767=500g
+~ California Walnut Inshell|~ साबुत अखरोट|~ આખા અખરોટ|akhrot|f20158=500g* f11417=1kg
+~ Walnut Kernels|~ अखरोट गिरी|~ અખરોટ મીંજ|akhrot|f9666=200g f9952=250g*
+~ Cashew Nuts|~ काजू|~ કાજુ|kaju|f19743=200g f26660=500g*
+~ Round Raisins|~ किशमिश|~ દ્રાક્ષ|kishmish;draksh|f7655=500g
+~ Long Raisins|~ लंबी किशमिश|~ લાંબી દ્રાક્ષ|kishmish;draksh|f18120=500g
+~ Pista|~ पिस्ता|~ પિસ્તા|pistachio|f20365=250g
+~ Dry Dates (Chhuhara)|~ छुहारा|~ ખારેક|chuara;kharek|f30856=500g
+~ Arabian Dates|~ अरेबियन खजूर|~ અરેબિયન ખજૂર|khajur|f5778=500g
+~ Turkish Apricots|~ सूखी खुबानी|~ જરદાળુ|khumani;jardalu|f24527=200g
+~ Dried Cranberries|~ सूखी क्रैनबेरी|~ સૂકી ક્રેનબેરી||f3461=180g
+@dryfruit_seeds nutraj
+~ Pumpkin Seeds|~ कद्दू के बीज|~ કોળાના બી|magaj|f16313=200g
+~ Sunflower Seeds|~ सूरजमुखी के बीज|~ સૂરજમુખીના બી||f26600=200g
+~ Chia Seeds|~ चिया सीड्स|~ ચિયા સીડ્સ||f21355=100g
+@dryfruit_nuts farmley
+~ California Almonds|~ बादाम|~ બદામ|badam|f13464=250g
+~ Premium Raisins|~ किशमिश|~ દ્રાક્ષ|kishmish;draksh|f17055=1kg
+~ Premium Figs (Anjeer)|~ अंजीर|~ અંજીર|anjir;fig|f25994=200g
+@dryfruit_seeds farmley
+~ Chia Seeds|~ चिया सीड्स|~ ચિયા સીડ્સ||f11373=200g
+~ Flax Seeds|~ अलसी|~ અળસી|alsi|f11375=200g
+~ Pumpkin Seeds|~ कद्दू के बीज|~ કોળાના બી|magaj|f11368=200g
+~ Peri Peri Makhana|~ पेरी पेरी मखाना|~ પેરી પેરી મખાના|makhana;lotus seeds|f14689=77g
+~ Cream & Onion Makhana|~ क्रीम एंड अनियन मखाना|~ ક્રીમ એન્ડ ઓનિયન મખાના|makhana;lotus seeds|f7389=20g
+@dryfruit_nuts wonderland
+~ Almonds|~ बादाम|~ બદામ|badam|f12864=500g
+~ Mamra Badam|~ मामरा बादाम|~ મામરા બદામ|badam|f17311=200g
+~ Cashew Nuts|~ काजू|~ કાજુ|kaju|f22692=250g f14889=1kg*
+~ Medjool Dates|~ मेडजूल खजूर|~ મેડજૂલ ખજૂર|khajur|f21706=200g
+~ Zahidi Dates|~ ज़ाहिदी खजूर|~ ઝાહિદી ખજૂર|khajur|f21592=500g
+~ Walnuts in Shell|~ साबुत अखरोट|~ આખા અખરોટ|akhrot|f17628=1kg
+@pharmacy_health_wellness dabur
+~ Chyawanprash|~ च्यवनप्राश|~ ચ્યવનપ્રાશ|chyavanprash;chavanprash|f227=575g* f1139=1kg f27426=2kg
+~ Chyawanprash Sugar Free|~ च्यवनप्राश शुगर फ्री|~ ચ્યવનપ્રાશ શુગર ફ્રી|chyavanprash|f2089=500g
+~ Amla Juice|~ आंवला जूस|~ આમળા જ્યુસ|amla ras|f10800=1l
+~ Aloe Vera Juice|~ एलोवेरा जूस|~ એલોવેરા જ્યુસ|kunvarpathu|f11511=1l
+@pharmacy_health_digestive dabur
+~ Sat Isabgol|~ सत इसबगोल|~ સત ઇસબગોલ|isabgul;isapgol|f13759=90g
+~ Nature Care Isabgol|~ नेचर केयर इसबगोल|~ નેચર કેર ઇસબગોલ|isabgul;isapgol|f16103=375g
+~ Triphala Churna|~ त्रिफला चूर्ण|~ ત્રિફળા ચૂર્ણ|trifla churan|f14950=500g
+@pharmacy_health_digestive hajmola
+~ Tablets|~ गोली|~ ગોળી|hajma goli;pachak|f1063=120pcs
+@pharmacy_health_wellness zandu
+~ Chyavanprash|~ च्यवनप्राश|~ ચ્યવનપ્રાશ|chyawanprash|f31443=910g
+~ Chyavanplus|~ च्यवनप्लस|~ ચ્યવનપ્લસ|chyawanprash|f23447=450g f3160=900g*
+~ Amla Juice|~ आंवला जूस|~ આમળા જ્યુસ|amla ras|f3632=1l
+~ Aloe Vera Juice|~ एलोवेरा जूस|~ એલોવેરા જ્યુસ|kunvarpathu|f10983=500ml f23478=1l*
+@pharmacy_health_digestive zandu
+~ Isabgol|~ इसबगोल|~ ઇસબગોલ|isabgul;isapgol|f23117=100g
+@pharmacy_health_wellness baidyanath
+~ Chyawanprash|~ च्यवनप्राश|~ ચ્યવનપ્રાશ|chyavanprash|f14068=500g
+@pharmacy_health_digestive baidyanath
+~ Triphala Churna|~ त्रिफला चूर्ण|~ ત્રિફળા ચૂર્ણ|trifla churan|f23322=500g
+@pharmacy_health_digestive hamdard
+~ Sat Isabgol|~ सत इसबगोल|~ સત ઇસબગોલ|isabgul;isapgol|f23603=50g
+@pharmacy_health_digestive eno
+~ Fruit Salt Regular|~ फ्रूट सॉल्ट रेगुलर|~ ફ્રૂટ સોલ્ટ રેગ્યુલર|acidity;gas;eeno|f34862=5g f10167=100g*
+~ Fruit Salt Lemon|~ फ्रूट सॉल्ट नींबू|~ ફ્રૂટ સોલ્ટ લીંબુ|acidity;gas;eeno|f34846=5g
+@dairy_milk_drinks jersey
+~ Badam Milk|~ बादाम मिल्क|~ બદામ મિલ્ક||f5111=185ml
+~ Chocolate Thick Shake|~ चॉकलेट थिक शेक|~ ચોકલેટ થિક શેક||f10699=180ml
+@sweets_mithai jersey
+~ Doodh Peda|~ दूध पेड़ा|~ દૂધ પેંડા|penda|f13018=190g f18617=200g*

@@ -42,7 +42,8 @@
 @personal_oral ajay
 ~ Medium Soft Toothbrush|~ मीडियम सॉफ्ट टूथब्रश|~ મીડિયમ સોફ્ટ ટૂથબ્રશ|brush;tuthbrash|b2766=1pcs
 @personal_oral listerine
-~ Cool Mint Mouthwash|~ कूल मिंट माउथवॉश|~ કૂલ મિન્ટ માઉથવોશ||b673=80ml b669=250ml* b672=500ml
+~ Cool Mint Mouthwash|~ कूल मिंट माउथवॉश|~ કૂલ મિન્ટ માઉથવોશ||b673=80ml b672=500ml*
+~ Original Mouthwash|~ ओरिजिनल माउथवॉश|~ ઓરિજિનલ માઉથવોશ||b669=250ml
 ~ Freshburst Mouthwash|~ फ्रेशबर्स्ट माउथवॉश|~ ફ્રેશબર્સ્ટ માઉથવોશ||b668=500ml
 ~ Total Care Mouthwash|~ टोटल केयर माउथवॉश|~ ટોટલ કેર માઉથવોશ||b614=100ml
 @personal_soap lux
@@ -86,10 +87,8 @@
 ~ Lime & Aloe Vera Soap|~ लाइम एलोवेरा साबुन|~ લાઇમ એલોવેરા સાબુ|sabun;sabu|b2185=150g
 @personal_soap fiama
 ~ Gel Bar Lemongrass & Jojoba|~ जेल बार|~ જેલ બાર|sabun;sabu|b2176=125g^
-@personal_soap gokul_santol
-~ Sandal Soap|~ चंदन साबुन|~ ચંદન સાબુ|sabun;sabu|b2288=70g
 @personal_talc gokul_santol
-~ Sandalwood Talcum Powder|~ चंदन टैल्कम पाउडर|~ ચંદન ટેલ્કમ પાવડર|powder;talc|b2289=140g* b2290=300g
+~ Sandalwood Talcum Powder|~ चंदन टैल्कम पाउडर|~ ચંદન ટેલ્કમ પાવડર|powder;talc|b2288=70g b2289=140g* b2290=300g
 @personal_soap chandrika
 ~ Ayurvedic Soap|~ आयुर्वेदिक साबुन|~ આયુર્વેદિક સાબુ|sabun;sabu|p367=75g^
 @personal_soap himalaya
@@ -268,8 +267,8 @@ dettol_liquid_handwash|grocery_personal_handwash|dettol|~ Original Liquid Handwa
 @personal_skin nivea
 ~ Soft Cream|~ सॉफ्ट क्रीम|~ સોફ્ટ ક્રીમ|cream|b288=50ml b290=100ml* b279=200ml
 ~ Creme|~ क्रीम|~ ક્રીમ|cream|b282=60ml
-~ Nourishing Body Lotion|~ नरिशिंग बॉडी लोशन|~ નરિશિંગ બોડી લોશન|body milk|b286=120ml b1941=200ml*
-~ Aloe Hydration Body Lotion|~ एलो बॉडी लोशन|~ એલો બોડી લોશન|cream|b1964=75ml b1958=120ml* b1956=600ml
+~ Nourishing Body Lotion|~ नरिशिंग बॉडी लोशन|~ નરિશિંગ બોડી લોશન|body milk|b286=120ml
+~ Aloe Hydration Body Lotion|~ एलो बॉडी लोशन|~ એલો બોડી લોશન|cream|b1964=75ml b1958=120ml* b1941=200ml b1956=600ml
 ~ Cocoa Nourish Body Lotion|~ कोको बॉडी लोशन|~ કોકો બોડી લોશન|cream|b1933=400ml
 @personal_deo nivea
 ~ Pearl & Beauty Roll-On|~ पर्ल एंड ब्यूटी रोल ऑन|~ પર્લ એન્ડ બ્યુટી રોલ ઓન|deo|b1960=50ml

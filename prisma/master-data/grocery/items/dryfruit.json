@@ -539,13 +539,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/602/192/7062/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/192/7062/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8906021927062"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906021927062",
@@ -573,13 +567,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/602/192/7062/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/192/7062/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906021927062"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906021927062",

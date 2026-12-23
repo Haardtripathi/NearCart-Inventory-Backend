@@ -56,9 +56,8 @@
 ~ Bikaneri Bhujia|~ बीकानेरी भुजिया|~ બિકાનેરી ભુજિયા|bhujia sev|f26006=36g f29302=400g* f4660=1kg
 ~ Aloo Bhujia|~ आलू भुजिया|~ આલુ ભુજિયા|alu bhujia;aloo sev|f9076=40g f8593=1kg*
 ~ Moong Dal|~ मूंग दाल|~ મગ દાળ|mung dal;moongdal|f605=200g f606=400g
-~ Khatta Meetha|~ खट्टा मीठा|~ ખાટું મીઠું|khatta mitha|f8233=400g
+~ Khatta Meetha|~ खट्टा मीठा|~ ખાટું મીઠું|khatta mitha;tana bana;ताना बाना;તાના બાના|f8233=400g f7532=1kg
 ~ Kuch Kuch All In One|~ कुछ कुछ ऑल इन वन|~ કુછ કુછ ઓલ ઇન વન|mixture|f30881=59g f30659=1kg*
-~ Tana Bana|~ ताना बाना|~ તાના બાના||f7532=1kg
 ~ Soya Sticks|~ सोया स्टिक्स|~ સોયા સ્ટિક્સ||f28929=200g
 ~ Masala Boondi|~ मसाला बूंदी|~ મસાલા બુંદી|bundi|f15486=150g
 @snacks_papad bikaji
@@ -84,12 +83,11 @@
 ~ Rasgulla|~ रसगुल्ला|~ રસગુલ્લા|rasogolla|f16249=1kg
 @snacks_chips balaji
 ~ Wafers Simply Salted|~ वेफर्स सिंपली सॉल्टेड|~ વેફર્સ સિમ્પલી સોલ્ટેડ|salted wafer;khari wafer|f2299=30g f20633=100g f10108=135g
-~ Wafers Masala Masti|~ वेफर्स मसाला मस्ती|~ વેફર્સ મસાલા મસ્તી|masala wafer|f15990=15g f2369=30g*
+~ Wafers Masala Masti|~ वेफर्स मसाला मस्ती|~ વેફર્સ મસાલા મસ્તી|masala wafer;crunchem|f15990=15g f2369=30g* f625=35g
 ~ Wafers Chaat Chaska|~ वेफर्स चाट चस्का|~ વેફર્સ ચાટ ચસ્કા|chat chaska|f1704=35g f13826=135g*
 ~ Wafers Cream & Onion|~ वेफर्स क्रीम एंड अनियन|~ વેફર્સ ક્રીમ એન્ડ ઓનિયન||f4683=32g
 ~ Wafers Tomato Twist|~ वेफर्स टोमेटो ट्विस्ट|~ વેફર્સ ટોમેટો ટ્વિસ્ટ|tomato wafer|f1712=30g-
 ~ Crunchex Wafers|~ क्रंचेक्स वेफर्स|~ ક્રન્ચેક્સ વેફર્સ||f1488=32g f14116=135g*
-~ Crunchem Masala Masti|~ क्रंचेम मसाला मस्ती|~ ક્રન્ચેમ મસાલા મસ્તી||f625=35g
 ~ Crunchem Peri Peri|~ क्रंचेम पेरी पेरी|~ ક્રન્ચેમ પેરી પેરી||f10794=35g
 ~ Crunchem Chaat Chaska|~ क्रंचेम चाट चस्का|~ ક્રન્ચેમ ચાટ ચસ્કા||f29121=15g
 ~ Rumbles Pudina Twist|~ रंबल्स पुदीना ट्विस्ट|~ રમ્બલ્સ ફુદીના ટ્વિસ્ટ|fudina|f3944=40g
@@ -114,7 +112,7 @@
 ~ Shing Bhujia Nimbu Chatka|~ सिंग भुजिया नींबू चटका|~ શીંગ ભુજિયા લીંબુ ચટકા|sing bhujiya|f20749=24g
 ~ Masala Shing|~ मसाला सिंग|~ મસાલા શીંગ|masala sing;masala peanuts|f23963=40g
 ~ Chana Jor Garam|~ चना जोर गरम|~ ચના જોર ગરમ||f17622=250g
-~ Panjabi Tadka|~ पंजाबी तड़का|~ પંજાબી તડકા||f11969=22g
+~ Punjabi Tadka|~ पंजाबी तड़का|~ પંજાબી તડકા||f11969=22g
 ~ Katak Batak Chilli Lemon|~ कटक बटक चिली लेमन|~ કટક બટક ચિલી લેમન|chana chor|f27836=48g
 @snacks_papad balaji
 ~ Masala Khakhra|~ मसाला खाखरा|~ મસાલા ખાખરા|khakhra;khakhara;खाखरा;ખાખરા|f13462=200g
@@ -123,11 +121,10 @@
 @snacks_namkeen gopal
 ~ Bhavnagari Gathiya|~ भावनगरी गाठिया|~ ભાવનગરી ગાંઠિયા|ganthiya;gathia|f21649=22g f27217=500g*
 ~ Nylon Sev|~ नायलॉन सेव|~ નાયલોન સેવ|sev|f24969=500g
-~ Masala Sev Murmura|~ मसाला सेव मुरमुरा|~ મસાલા સેવ મમરા|sev mamra|f19533=250g
+~ Garlic Sev Murmura|~ गार्लिक सेव मुरमुरा|~ લસણ સેવ મમરા|sev mamra;lasan mamra|f19533=250g
 ~ Bhakharwadi|~ भाकरवड़ी|~ ભાખરવડી|bhakarwadi|f27329=250g
 ~ Nylon Chivda|~ नायलॉन चिवड़ा|~ નાયલોન ચેવડો|chevdo;poha chevdo|f30540=250g
 ~ Tasty Peanuts|~ टेस्टी मूंगफली|~ ટેસ્ટી શીંગ|sing|f27328=250g
-~ Bhujia Sev|~ भुजिया सेव|~ ભુજિયા સેવ|sev|f16702=200g
 ~ Sing Bhujia|~ सिंग भुजिया|~ શીંગ ભુજિયા|sing bhujiya|f2993=500g
 @snacks_chips gopal
 ~ Chips Cream & Onion|~ चिप्स क्रीम एंड अनियन|~ ચિપ્સ ક્રીમ એન્ડ ઓનિયન||f23735=30g f23798=120g*

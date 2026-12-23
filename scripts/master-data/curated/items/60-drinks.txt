@@ -146,10 +146,9 @@ Lehar Club Soda|लहर सोडा|લહર સોડા|soda water|f5738=7
 ~ Litchi Delight|~ लीची डिलाइट|~ લીચી ડિલાઇટ|lychee|f6408=180ml f2363=200ml*
 ~ Apple Delight|~ सेब डिलाइट|~ સફરજન ડિલાઇટ|seb;safarjan|f6783=180ml
 ~ Pineapple Delight|~ अनानास डिलाइट|~ પાઈનેપલ ડિલાઇટ|ananas|f9722=180ml
-~ Pomegranate Delight|~ अनार डिलाइट|~ દાડમ ડિલાઇટ|anar;dadam|f3717=200ml
+~ Pomegranate Delight|~ अनार डिलाइट|~ દાડમ ડિલાઇટ|anar;dadam|f3717=200ml f421=1l
 ~ Mango Delight|~ मैंगो डिलाइट|~ મેંગો ડિલાઇટ|aam;keri|f2559=200ml f8635=1l*
 ~ 100% Orange Juice|~ 100% ऑरेंज जूस|~ 100% ઓરેન્જ જ્યુસ|santra;narangi|f420=1l
-~ 100% Pomegranate Juice|~ 100% अनार जूस|~ 100% દાડમ જ્યુસ|anar;dadam|f421=1l
 ~ Cranberry Juice|~ क्रैनबेरी जूस|~ ક્રેનબેરી જ્યુસ||f10349=1l
 @drinks_juice real
 ~ Fruit Power Mixed Fruit Juice|~ मिक्स फ्रूट जूस|~ મિક્સ ફ્રૂટ જ્યુસ||f6009=180ml f2024=1l*
@@ -257,8 +256,8 @@ Raskik Mango Drink|रसकिक मैंगो ड्रिंक|રસક�
 @drinks_sharbat tang
 ~ Orange Drink Mix|~ ऑरेंज|~ ઓરેન્જ|orange powder|f2426=400g
 @drinks_sharbat glucon_d
-~ Regular|~ रेगुलर|~ રેગ્યુલર|glucose powder;glukoj|f2637=125g f4047=200g f805=250g f5333=500g* f1992=1kg
-~ Tangy Orange|~ टैंगी ऑरेंज|~ ટેન્ગી ઓરેન્જ|glucose powder;glukoj|f2727=450g* f7539=1kg
+~ Regular|~ रेगुलर|~ રેગ્યુલર|glucose powder;glukoj|f2637=125g f4047=200g f805=250g f1992=1kg*
+~ Tangy Orange|~ टैंगी ऑरेंज|~ ટેન્ગી ઓરેન્જ|glucose powder;glukoj|f2727=450g f5333=500g* f7539=1kg
 @drinks_sharbat mapro
 ~ Rose Sharbat|~ गुलाब शरबत|~ ગુલાબ શરબત|gulab sharbat|f21039=1l
 ~ Litchi Crush|~ लीची क्रश|~ લીચી ક્રશ|lychee|f10115=1l

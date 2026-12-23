@@ -44,7 +44,7 @@
 @sweets_chocolates bounty
 ~ Miniatures|~ मिनिएचर्स|~ મિનિએચર્સ|coconut chocolate|f6129=130g
 @sweets_chocolates hersheys
-~ Kisses Milk Chocolate|~ किसेज़|~ કિસીઝ||f16204=100.8g
+~ Kisses Special Dark n Almonds|~ किसेज़ स्पेशल डार्क आमंड|~ કિસીઝ સ્પેશિયલ ડાર્ક આલ્મન્ડ||f16204=100.8g
 ~ Kisses Assorted|~ किसेज़ असॉर्टेड|~ કિસીઝ એસોર્ટેડ||f19221=129g
 ~ Milk Chocolate Bar|~ मिल्क चॉकलेट|~ મિલ્ક ચોકલેટ||f29338=38g
 ~ Cookies 'n' Creme Bar|~ कुकीज़ एन क्रीम|~ કુકીઝ એન ક્રીમ||f32434=38g f27434=90g*
@@ -69,11 +69,10 @@
 ~ Soya Drink Chocolate|~ सोया ड्रिंक चॉकलेट|~ સોયા ડ્રિંક ચોકલેટ|soy milk|f6765=1l
 @sweets_chocolates amul
 ~ Milk Chocolate|~ मिल्क चॉकलेट|~ મિલ્ક ચોકલેટ||f9940=100g
-~ Dark Chocolate|~ डार्क चॉकलेट|~ ડાર્ક ચોકલેટ||f843=40g f246=150g*
+~ Dark Chocolate|~ डार्क चॉकलेट|~ ડાર્ક ચોકલેટ||f843=40g f17694=125g f246=150g*
 ~ Bitter Chocolate 75% Cacao|~ बिटर चॉकलेट|~ બિટર ચોકલેટ|dark chocolate|f22797=150g
 ~ Bitter 90% Dark Chocolate|~ 90% डार्क चॉकलेट|~ 90% ડાર્ક ચોકલેટ|dark chocolate|f13662=150g
 ~ 99% Cacao Dark Chocolate|~ 99% डार्क चॉकलेट|~ 99% ડાર્ક ચોકલેટ|dark chocolate|f4484=125g
-~ 55% Dark Chocolate|~ 55% डार्क चॉकलेट|~ 55% ડાર્ક ચોકલેટ||f17694=125g
 ~ Fruit N Nut Dark Chocolate|~ फ्रूट एन नट डार्क चॉकलेट|~ ફ્રૂટ એન નટ ડાર્ક ચોકલેટ||f2739=150g
 ~ Sugar Free Dark Chocolate|~ शुगर फ्री डार्क चॉकलेट|~ શુગર ફ્રી ડાર્ક ચોકલેટ||f18762=35g f1008=150g*
 ~ Belgian Chocolate|~ बेल्जियन चॉकलेट|~ બેલ્જિયન ચોકલેટ||f1648=125g
@@ -100,7 +99,7 @@
 ~ Kaccha Mango Bite|~ कच्चा मैंगो बाइट|~ કાચી મેંગો બાઇટ|kachi keri candy|f4706=198g
 ~ Melody Chocolaty|~ मेलोडी चॉकलेटी|~ મેલોડી ચોકલેટી|toffee|f8469=175.95g
 ~ Kismi Assorted Toffee|~ किस्मी टॉफी|~ કિસ્મી ટોફી|kismi|f4705=245.5g
-~ Orange Bite Candy|~ ऑरेंज बाइट|~ ઓરેન્જ બાઇટ|candy;goli|f6971=195g
+~ Mango Bite & Orange Bite Candy|~ मैंगो बाइट और ऑरेंज बाइट|~ મેંગો બાઇટ અને ઓરેન્જ બાઇટ|candy;goli|f6971=195g
 ~ Mazelo Candy|~ मज़ेलो|~ મઝેલો||f4076=198g
 @sweets_candy alpenliebe
 ~ Gold Caramel Candy|~ गोल्ड कैरामल|~ ગોલ્ડ કેરેમલ|toffee|f8372=156g

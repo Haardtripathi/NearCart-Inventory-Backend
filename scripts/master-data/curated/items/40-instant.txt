@@ -37,7 +37,9 @@ Sunfeast YiPPee! Pasta Creamy Corn|सनफीस्ट यिप्पी प�
 @instant_noodles chings
 ~ Veg Hakka Noodles|~ वेज हक्का नूडल्स|~ વેજ હક્કા નૂડલ્સ|chowmein|f5178=140g* f2997=600g
 ~ Whole Wheat Hakka Noodles|~ होल व्हीट हक्का नूडल्स|~ હોલ વ્હીટ હક્કા નૂડલ્સ|atta noodles|f7082=150g
-~ Schezwan Instant Noodles|~ शेज़वान इंस्टेंट नूडल्स|~ શેઝવાન ઇન્સ્ટન્ટ નૂડલ્સ||f343=60g f3025=240g
+~ Singapore Curry Instant Noodles|~ सिंगापुर करी इंस्टेंट नूडल्स|~ સિંગાપોર કરી ઇન્સ્ટન્ટ નૂડલ્સ||f343=60g
+~ Schezwan Instant Noodles|~ शेज़वान इंस्टेंट नूडल्स|~ શેઝવાન ઇન્સ્ટન્ટ નૂડલ્સ||f3025=240g
+~ Hot Garlic Instant Noodles|~ हॉट गार्लिक इंस्टेंट नूडल्स|~ હોટ ગાર્લિક ઇન્સ્ટન્ટ નૂડલ્સ||f1675=60g
 @masala_blend chings
 ~ Hakka Noodles Masala|~ हक्का नूडल्स मसाला|~ હક્કા નૂડલ્સ મસાલા|chowmein masala|f2695=20g* f2696=100g
 ~ Veg Manchurian Masala|~ वेज मंचूरियन मसाला|~ વેજ મંચુરિયન મસાલા|manchurian|f3657=20g
@@ -52,7 +54,6 @@ Sunfeast YiPPee! Pasta Creamy Corn|सनफीस्ट यिप्पी प�
 @instant_soup chings
 ~ Tomato Soup|~ टोमेटो सूप|~ ટોમેટો સૂપ||f32698=55g
 ~ Hot & Sour Soup|~ हॉट एंड सॉर सूप|~ હોટ એન્ડ સોર સૂપ||f1589=55g
-~ Hot Garlic Soup|~ हॉट गार्लिक सूप|~ હોટ ગાર્લિક સૂપ||f1675=60g
 @instant_soup knorr
 ~ Classic Thick Tomato Soup|~ क्लासिक थिक टोमेटो सूप|~ ક્લાસિક થિક ટોમેટો સૂપ||f6284=51g f126=61g*
 ~ Sweet Corn Veg Soup|~ स्वीट कॉर्न वेज सूप|~ સ્વીટ કોર્ન વેજ સૂપ||f11722=42g f1482=44g*
@@ -79,7 +80,7 @@ Sunfeast YiPPee! Pasta Creamy Corn|सनफीस्ट यिप्पी प�
 ~ Falooda Mix Strawberry|~ फालूदा मिक्स स्ट्रॉबेरी|~ ફાલુદા મિક્સ સ્ટ્રોબેરી|faluda|f3457=200g
 ~ Mango Jelly|~ मैंगो जेली|~ મેંગો જેલી|jelly crystals|f7220=75g
 ~ Caramel Custard|~ कैरामल कस्टर्ड|~ કેરેમલ કસ્ટર્ડ|custard|f10086=70g
-~ Chocolate Cooker Cake Mix|~ चॉकलेट कुकर केक मिक्स|~ ચોકલેટ કુકર કેક મિક્સ|cake mix|f10745=400g
+~ Vanilla Cooker Cake Mix|~ वनीला कुकर केक मिक्स|~ વેનીલા કુકર કેક મિક્સ|cake mix|f10745=400g
 @instant_pasta weikfield
 ~ Macaroni Pasta|~ मैकरोनी पास्ता|~ મેકરોની પાસ્તા|macaroni|f14430=900g
 @sauces_ketchup weikfield

@@ -871,13 +871,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/120/700/2731/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/700/2731/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901207002731"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901207002731",
@@ -905,13 +899,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/120/700/2731/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/700/2731/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901207002731"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901207002731",
@@ -1027,13 +1015,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/124/870/3697/front_en.7.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/870/3697/front_en.7.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901248703697"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901248703697",
@@ -1061,13 +1043,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/124/870/3697/front_en.7.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/870/3697/front_en.7.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901248703697"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901248703697",
@@ -1104,11 +1080,11 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/124/874/4065/front_en.13.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/874/4065/front_en.13.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/124/874/4027/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/874/4027/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901248744065"
+   "sourcePage": "https://world.openfoodfacts.org/product/8901248744027"
   },
   "source": {
    "name": "Open Food Facts",
@@ -1171,92 +1147,10 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/124/874/4065/front_en.13.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/874/4065/front_en.13.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901248744065"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901248744065",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   }
-  ]
- },
- {
-  "code": "pharmacy_zandu_amla_juice",
-  "categoryCode": "pharmacy_health_wellness",
-  "brandCode": "zandu",
-  "productType": "VARIABLE",
-  "names": {
-   "EN": "Zandu Amla Juice",
-   "HI": "ज़ंडू आंवला जूस",
-   "GU": "ઝંડુ આમળા જ્યુસ"
-  },
-  "shortNames": {},
-  "descriptions": {},
-  "aliases": [
-   {
-    "language": "EN",
-    "value": "amla ras"
-   },
-   {
-    "language": "EN",
-    "value": "jhandu"
-   }
-  ],
-  "trackMethod": "PIECE",
-  "unitCode": "pack",
-  "taxCode": "GST5",
-  "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8904379600002"
-  },
-  "source": {
-   "name": "Open Food Facts",
-   "url": "https://world.openfoodfacts.org/product/8904379600002",
-   "licence": "ODbL 1.0",
-   "fetchedAt": "2026-12-23"
-  },
-  "variants": [
-   {
-    "code": "1L",
-    "names": {
-     "EN": "1 L",
-     "HI": "1 लीटर",
-     "GU": "1 લિટર"
-    },
-    "skuSuffix": "1L",
-    "barcode": "8904379600002",
-    "attributes": {
-     "size": "1 L",
-     "netQuantity": 1000.0,
-     "netUnit": "ml"
-    },
-    "weight": null,
-    "unitCode": "pack",
-    "isDefault": true,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8904379600002"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8904379600002",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -1374,86 +1268,6 @@
   ]
  },
  {
-  "code": "pharmacy_zandu_isabgol",
-  "categoryCode": "pharmacy_health_digestive",
-  "brandCode": "zandu",
-  "productType": "VARIABLE",
-  "names": {
-   "EN": "Zandu Isabgol",
-   "HI": "ज़ंडू इसबगोल",
-   "GU": "ઝંડુ ઇસબગોલ"
-  },
-  "shortNames": {},
-  "descriptions": {},
-  "aliases": [
-   {
-    "language": "EN",
-    "value": "isabgul"
-   },
-   {
-    "language": "EN",
-    "value": "isapgol"
-   },
-   {
-    "language": "EN",
-    "value": "jhandu"
-   }
-  ],
-  "trackMethod": "PIECE",
-  "unitCode": "pack",
-  "taxCode": "GST5",
-  "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901220004811"
-  },
-  "source": {
-   "name": "Open Food Facts",
-   "url": "https://world.openfoodfacts.org/product/8901220004811",
-   "licence": "ODbL 1.0",
-   "fetchedAt": "2026-12-23"
-  },
-  "variants": [
-   {
-    "code": "100G",
-    "names": {
-     "EN": "100 g",
-     "HI": "100 ग्राम",
-     "GU": "100 ગ્રામ"
-    },
-    "skuSuffix": "100G",
-    "barcode": "8901220004811",
-    "attributes": {
-     "size": "100 g",
-     "netQuantity": 100.0,
-     "netUnit": "g"
-    },
-    "weight": 100.0,
-    "unitCode": "pack",
-    "isDefault": true,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901220004811"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8901220004811",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   }
-  ]
- },
- {
   "code": "pharmacy_baidyanath_chyawanprash",
   "categoryCode": "pharmacy_health_wellness",
   "brandCode": "baidyanath",
@@ -1530,6 +1344,162 @@
   ]
  },
  {
+  "code": "pharmacy_baidyanath_vansaar_amla_juice",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "baidyanath",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Baidyanath Vansaar Amla Juice",
+   "HI": "बैद्यनाथ वनसार आंवला जूस",
+   "GU": "બૈદ્યનાથ વનસાર આમળા જ્યુસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "amla ras"
+   },
+   {
+    "language": "EN",
+    "value": "vaidyanath"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904379600002"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904379600002",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8904379600002",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904379600002"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904379600002",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_baidyanath_isabgol",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "baidyanath",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Baidyanath Isabgol",
+   "HI": "बैद्यनाथ इसबगोल",
+   "GU": "બૈદ્યનાથ ઇસબગોલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "isabgul"
+   },
+   {
+    "language": "EN",
+    "value": "isapgol"
+   },
+   {
+    "language": "EN",
+    "value": "vaidyanath"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901220004811"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901220004811",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901220004811",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901220004811"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901220004811",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
   "code": "pharmacy_baidyanath_triphala_churna",
   "categoryCode": "pharmacy_health_digestive",
   "brandCode": "baidyanath",
@@ -1555,13 +1525,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/408/451/9156/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/408/451/9156/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8904084519156"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904084519156",
@@ -1589,13 +1553,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/408/451/9156/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/408/451/9156/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8904084519156"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8904084519156",
@@ -2110,11 +2068,11 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openbeautyfacts.org/images/products/891/172/507/3106/front_en.3.400.jpg",
-   "originalUrl": "https://images.openbeautyfacts.org/images/products/891/172/507/3106/front_en.3.400.jpg",
+   "url": "https://images.openproductsfacts.org/images/products/890/172/597/3117/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/172/597/3117/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Beauty Facts contributors",
-   "sourcePage": "https://world.openbeautyfacts.org/product/8911725073106"
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901725973117"
   },
   "source": {
    "name": "Open Beauty Facts",
@@ -2211,13 +2169,7 @@
     "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/891/172/507/3106/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/891/172/507/3106/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/8911725073106"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/8911725073106",
@@ -2345,13 +2297,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openproductsfacts.org/images/products/890/600/468/0472/front_en.3.400.jpg",
-   "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/468/0472/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Products Facts contributors",
-   "sourcePage": "https://world.openproductsfacts.org/product/8906004680472"
-  },
+  "photo": null,
   "source": {
    "name": "Open Products Facts",
    "url": "https://world.openproductsfacts.org/product/8906004680472",
@@ -2379,13 +2325,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openproductsfacts.org/images/products/890/600/468/0472/front_en.3.400.jpg",
-     "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/468/0472/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Products Facts contributors",
-     "sourcePage": "https://world.openproductsfacts.org/product/8906004680472"
-    },
+    "photo": null,
     "source": {
      "name": "Open Products Facts",
      "url": "https://world.openproductsfacts.org/product/8906004680472",
@@ -3038,11 +2978,11 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openbeautyfacts.org/images/products/498/717/613/1331/front_en.3.400.jpg",
-   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/613/1331/front_en.3.400.jpg",
+   "url": "https://images.openbeautyfacts.org/images/products/498/717/619/1380/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/619/1380/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Beauty Facts contributors",
-   "sourcePage": "https://world.openbeautyfacts.org/product/4987176131331"
+   "sourcePage": "https://world.openbeautyfacts.org/product/4987176191380"
   },
   "source": {
    "name": "Open Beauty Facts",
@@ -3071,13 +3011,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openbeautyfacts.org/images/products/498/717/613/1331/front_en.3.400.jpg",
-     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/613/1331/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Beauty Facts contributors",
-     "sourcePage": "https://world.openbeautyfacts.org/product/4987176131331"
-    },
+    "photo": null,
     "source": {
      "name": "Open Beauty Facts",
      "url": "https://world.openbeautyfacts.org/product/4987176131331",

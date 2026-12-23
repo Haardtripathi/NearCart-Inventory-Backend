@@ -193,8 +193,8 @@ Tata Simply Better Cold Pressed Sesame Oil|टाटा कोल्ड प्�
 @oil_vanaspati dalda
 ~ Vanaspati|~ वनस्पति|~ વનસ્પતિ||f6132=500ml f7029=1kg
 @staples_grains nutrela
-~ Soya Chunks|~ सोया चंक्स|~ સોયા ચંક્સ|soya badi;soyabean;soya vadi|f12128=100g f2916=220g* f9359=1kg
-~ Soya Mini Chunks|~ सोया मिनी चंक्स|~ સોયા મિની ચંક્સ|soya badi|f8687=50g f1255=200g
+~ Soya Chunks|~ सोया चंक्स|~ સોયા ચંક્સ|soya badi;soyabean;soya vadi|f12128=100g* f9359=1kg
+~ Soya Mini Chunks|~ सोया मिनी चंक्स|~ સોયા મિની ચંક્સ|soya badi|f8687=50g f1255=200g f2916=220g*
 ~ Soya Granules|~ सोया ग्रेन्यूल्स|~ સોયા ગ્રેન્યુલ્સ|soya|f658=220g
 @staples_atta pillsbury
 ~ Chakki Fresh Atta|~ चक्की फ्रेश आटा|~ ચક્કી ફ્રેશ આટા|atta;gehu ka atta;ghau no lot;आटा;ઘઉંનો લોટ|f7451=1kg f9110=5kg*

@@ -2501,13 +2501,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/101/401/1124/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/101/401/1124/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901014011124"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901014011124",
@@ -2535,13 +2529,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/101/401/1124/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/101/401/1124/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901014011124"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901014011124",
@@ -2930,14 +2918,14 @@
   ]
  },
  {
-  "code": "grocery_chings_schezwan_instant_noodles",
+  "code": "grocery_chings_singapore_curry_instant_noodles",
   "categoryCode": "grocery_instant_noodles",
   "brandCode": "chings",
   "productType": "VARIABLE",
   "names": {
-   "EN": "Ching's Secret Schezwan Instant Noodles",
-   "HI": "चिंग्स सीक्रेट शेज़वान इंस्टेंट नूडल्स",
-   "GU": "ચિંગ્સ સિક્રેટ શેઝવાન ઇન્સ્ટન્ટ નૂડલ્સ"
+   "EN": "Ching's Secret Singapore Curry Instant Noodles",
+   "HI": "चिंग्स सीक्रेट सिंगापुर करी इंस्टेंट नूडल्स",
+   "GU": "ચિંગ્સ સિક્રેટ સિંગાપોર કરી ઇન્સ્ટન્ટ નૂડલ્સ"
   },
   "shortNames": {},
   "descriptions": {},
@@ -3010,7 +2998,57 @@
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
+   }
+  ]
+ },
+ {
+  "code": "grocery_chings_schezwan_instant_noodles",
+  "categoryCode": "grocery_instant_noodles",
+  "brandCode": "chings",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ching's Secret Schezwan Instant Noodles",
+   "HI": "चिंग्स सीक्रेट शेज़वान इंस्टेंट नूडल्स",
+   "GU": "ચિંગ્સ સિક્રેટ શેઝવાન ઇન્સ્ટન્ટ નૂડલ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "noodle"
    },
+   {
+    "language": "HI",
+    "value": "नूडल्स"
+   },
+   {
+    "language": "GU",
+    "value": "નૂડલ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "chings"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/159/596/3355/front_en.57.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/159/596/3355/front_en.57.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901595963355"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901595963355",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
    {
     "code": "240G",
     "names": {
@@ -3027,8 +3065,8 @@
     },
     "weight": 240.0,
     "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 20,
+    "isDefault": true,
+    "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -3041,6 +3079,90 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901595963355",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_chings_hot_garlic_instant_noodles",
+  "categoryCode": "grocery_instant_noodles",
+  "brandCode": "chings",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Ching's Secret Hot Garlic Instant Noodles",
+   "HI": "चिंग्स सीक्रेट हॉट गार्लिक इंस्टेंट नूडल्स",
+   "GU": "ચિંગ્સ સિક્રેટ હોટ ગાર્લિક ઇન્સ્ટન્ટ નૂડલ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "noodle"
+   },
+   {
+    "language": "HI",
+    "value": "नूडल्स"
+   },
+   {
+    "language": "GU",
+    "value": "નૂડલ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "chings"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/159/596/3331/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/159/596/3331/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901595963331"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901595963331",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "60G",
+    "names": {
+     "EN": "60 g",
+     "HI": "60 ग्राम",
+     "GU": "60 ગ્રામ"
+    },
+    "skuSuffix": "60G",
+    "barcode": "8901595963331",
+    "attributes": {
+     "size": "60 g",
+     "netQuantity": 60.0,
+     "netUnit": "g"
+    },
+    "weight": 60.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/159/596/3331/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/159/596/3331/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901595963331"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901595963331",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -3209,90 +3331,6 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901595961412",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   }
-  ]
- },
- {
-  "code": "grocery_chings_hot_garlic_soup",
-  "categoryCode": "grocery_instant_soup",
-  "brandCode": "chings",
-  "productType": "VARIABLE",
-  "names": {
-   "EN": "Ching's Secret Hot Garlic Soup",
-   "HI": "चिंग्स सीक्रेट हॉट गार्लिक सूप",
-   "GU": "ચિંગ્સ સિક્રેટ હોટ ગાર્લિક સૂપ"
-  },
-  "shortNames": {},
-  "descriptions": {},
-  "aliases": [
-   {
-    "language": "EN",
-    "value": "soup"
-   },
-   {
-    "language": "HI",
-    "value": "सूप"
-   },
-   {
-    "language": "GU",
-    "value": "સૂપ"
-   },
-   {
-    "language": "EN",
-    "value": "chings"
-   }
-  ],
-  "trackMethod": "PIECE",
-  "unitCode": "pack",
-  "taxCode": "GST5",
-  "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/159/596/3331/front_en.8.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/159/596/3331/front_en.8.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901595963331"
-  },
-  "source": {
-   "name": "Open Food Facts",
-   "url": "https://world.openfoodfacts.org/product/8901595963331",
-   "licence": "ODbL 1.0",
-   "fetchedAt": "2026-12-23"
-  },
-  "variants": [
-   {
-    "code": "60G",
-    "names": {
-     "EN": "60 g",
-     "HI": "60 ग्राम",
-     "GU": "60 ગ્રામ"
-    },
-    "skuSuffix": "60G",
-    "barcode": "8901595963331",
-    "attributes": {
-     "size": "60 g",
-     "netQuantity": 60.0,
-     "netUnit": "g"
-    },
-    "weight": 60.0,
-    "unitCode": "pack",
-    "isDefault": true,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/159/596/3331/front_en.8.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/159/596/3331/front_en.8.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901595963331"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8901595963331",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -4878,14 +4916,14 @@
   ]
  },
  {
-  "code": "grocery_weikfield_chocolate_cooker_cake_mix",
+  "code": "grocery_weikfield_vanilla_cooker_cake_mix",
   "categoryCode": "grocery_instant_baking",
   "brandCode": "weikfield",
   "productType": "VARIABLE",
   "names": {
-   "EN": "Weikfield Chocolate Cooker Cake Mix",
-   "HI": "वीकफील्ड चॉकलेट कुकर केक मिक्स",
-   "GU": "વીકફિલ્ડ ચોકલેટ કુકર કેક મિક્સ"
+   "EN": "Weikfield Vanilla Cooker Cake Mix",
+   "HI": "वीकफील्ड वनीला कुकर केक मिक्स",
+   "GU": "વીકફિલ્ડ વેનીલા કુકર કેક મિક્સ"
   },
   "shortNames": {},
   "descriptions": {},
@@ -8253,13 +8291,7 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/602/058/0121/front_en.14.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/058/0121/front_en.14.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8906020580121"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906020580121",
@@ -8287,13 +8319,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/602/058/0121/front_en.14.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/058/0121/front_en.14.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906020580121"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906020580121",
@@ -8505,13 +8531,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/172/511/8846/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/511/8846/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901725118846"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901725118846",
@@ -8539,13 +8559,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/172/511/8846/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/511/8846/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901725118846"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901725118846",
@@ -8787,13 +8801,7 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/404/351/1023/front_en.5.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/351/1023/front_en.5.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8904043511023"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904043511023",
@@ -8821,13 +8829,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/404/351/1023/front_en.5.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/351/1023/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8904043511023"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8904043511023",

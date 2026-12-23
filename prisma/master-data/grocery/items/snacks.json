@@ -5051,13 +5051,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/400/440/2421/front_en.5.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/400/440/2421/front_en.5.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8904004402421"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904004402421",
@@ -5085,13 +5079,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/400/440/2421/front_en.5.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/400/440/2421/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8904004402421"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8904004402421",
@@ -5624,6 +5612,18 @@
    },
    {
     "language": "EN",
+    "value": "tana bana"
+   },
+   {
+    "language": "HI",
+    "value": "ताना बाना"
+   },
+   {
+    "language": "GU",
+    "value": "તાના બાના"
+   },
+   {
+    "language": "EN",
     "value": "namkin"
    },
    {
@@ -5687,6 +5687,40 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906005500786",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906005504395",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/550/4395/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/550/4395/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906005504395"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906005504395",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -5809,90 +5843,6 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8905950003502",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   }
-  ]
- },
- {
-  "code": "grocery_bikaji_tana_bana",
-  "categoryCode": "grocery_snacks_namkeen",
-  "brandCode": "bikaji",
-  "productType": "VARIABLE",
-  "names": {
-   "EN": "Bikaji Tana Bana",
-   "HI": "बीकाजी ताना बाना",
-   "GU": "બિકાજી તાના બાના"
-  },
-  "shortNames": {},
-  "descriptions": {},
-  "aliases": [
-   {
-    "language": "EN",
-    "value": "namkin"
-   },
-   {
-    "language": "EN",
-    "value": "farsan"
-   },
-   {
-    "language": "HI",
-    "value": "नमकीन"
-   },
-   {
-    "language": "GU",
-    "value": "ફરસાણ"
-   }
-  ],
-  "trackMethod": "PIECE",
-  "unitCode": "pack",
-  "taxCode": "GST5",
-  "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/600/550/4395/front_en.5.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/550/4395/front_en.5.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8906005504395"
-  },
-  "source": {
-   "name": "Open Food Facts",
-   "url": "https://world.openfoodfacts.org/product/8906005504395",
-   "licence": "ODbL 1.0",
-   "fetchedAt": "2026-12-23"
-  },
-  "variants": [
-   {
-    "code": "1KG",
-    "names": {
-     "EN": "1 kg",
-     "HI": "1 किलो",
-     "GU": "1 કિલો"
-    },
-    "skuSuffix": "1KG",
-    "barcode": "8906005504395",
-    "attributes": {
-     "size": "1 kg",
-     "netQuantity": 1000.0,
-     "netUnit": "g"
-    },
-    "weight": 1000.0,
-    "unitCode": "pack",
-    "isDefault": true,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/600/550/4395/front_en.5.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/550/4395/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906005504395"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8906005504395",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -6438,11 +6388,11 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/141/400/0278/front_en.22.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/141/400/0278/front_en.22.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/141/400/0292/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/141/400/0292/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901414000278"
+   "sourcePage": "https://world.openfoodfacts.org/product/8901414000292"
   },
   "source": {
    "name": "Open Food Facts",
@@ -6505,13 +6455,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/141/400/0278/front_en.22.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/141/400/0278/front_en.22.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901414000278"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901414000278",
@@ -7402,6 +7346,10 @@
    },
    {
     "language": "EN",
+    "value": "crunchem"
+   },
+   {
+    "language": "EN",
     "value": "wafer"
    },
    {
@@ -7507,6 +7455,40 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906010500030",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "35G",
+    "names": {
+     "EN": "35 g",
+     "HI": "35 ग्राम",
+     "GU": "35 ગ્રામ"
+    },
+    "skuSuffix": "35G",
+    "barcode": "8906010500139",
+    "attributes": {
+     "size": "35 g",
+     "netQuantity": 35.0,
+     "netUnit": "g"
+    },
+    "weight": 35.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/050/0139/front_en.14.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0139/front_en.14.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906010500139"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906010500139",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -7946,98 +7928,6 @@
   ]
  },
  {
-  "code": "grocery_balaji_crunchem_masala_masti",
-  "categoryCode": "grocery_snacks_chips",
-  "brandCode": "balaji",
-  "productType": "VARIABLE",
-  "names": {
-   "EN": "Balaji Crunchem Masala Masti",
-   "HI": "बालाजी क्रंचेम मसाला मस्ती",
-   "GU": "બાલાજી ક્રન્ચેમ મસાલા મસ્તી"
-  },
-  "shortNames": {},
-  "descriptions": {},
-  "aliases": [
-   {
-    "language": "EN",
-    "value": "wafer"
-   },
-   {
-    "language": "EN",
-    "value": "wafers"
-   },
-   {
-    "language": "EN",
-    "value": "vefar"
-   },
-   {
-    "language": "HI",
-    "value": "चिप्स"
-   },
-   {
-    "language": "GU",
-    "value": "વેફર"
-   },
-   {
-    "language": "EN",
-    "value": "balaji wafers"
-   }
-  ],
-  "trackMethod": "PIECE",
-  "unitCode": "pack",
-  "taxCode": "GST5",
-  "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/601/050/0139/front_en.14.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0139/front_en.14.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8906010500139"
-  },
-  "source": {
-   "name": "Open Food Facts",
-   "url": "https://world.openfoodfacts.org/product/8906010500139",
-   "licence": "ODbL 1.0",
-   "fetchedAt": "2026-12-23"
-  },
-  "variants": [
-   {
-    "code": "35G",
-    "names": {
-     "EN": "35 g",
-     "HI": "35 ग्राम",
-     "GU": "35 ગ્રામ"
-    },
-    "skuSuffix": "35G",
-    "barcode": "8906010500139",
-    "attributes": {
-     "size": "35 g",
-     "netQuantity": 35.0,
-     "netUnit": "g"
-    },
-    "weight": 35.0,
-    "unitCode": "pack",
-    "isDefault": true,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/050/0139/front_en.14.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0139/front_en.14.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906010500139"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8906010500139",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   }
-  ]
- },
- {
   "code": "grocery_balaji_crunchem_peri_peri",
   "categoryCode": "grocery_snacks_chips",
   "brandCode": "balaji",
@@ -8171,13 +8061,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/601/050/0474/front_en.4.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0474/front_en.4.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8906010500474"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906010500474",
@@ -8205,13 +8089,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/050/0474/front_en.4.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0474/front_en.4.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906010500474"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906010500474",
@@ -9428,11 +9306,11 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/601/050/1853/front_en.5.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/1853/front_en.5.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/601/050/0214/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0214/front_en.8.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8906010501853"
+   "sourcePage": "https://world.openfoodfacts.org/product/8906010500214"
   },
   "source": {
    "name": "Open Food Facts",
@@ -9495,13 +9373,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/050/1853/front_en.5.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/1853/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906010501853"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906010501853",
@@ -10139,13 +10011,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/601/050/0702/front_en.5.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0702/front_en.5.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8906010500702"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906010500702",
@@ -10173,13 +10039,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/050/0702/front_en.5.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0702/front_en.5.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906010500702"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906010500702",
@@ -10600,12 +10460,12 @@
   ]
  },
  {
-  "code": "grocery_balaji_panjabi_tadka",
+  "code": "grocery_balaji_punjabi_tadka",
   "categoryCode": "grocery_snacks_namkeen",
   "brandCode": "balaji",
   "productType": "VARIABLE",
   "names": {
-   "EN": "Balaji Panjabi Tadka",
+   "EN": "Balaji Punjabi Tadka",
    "HI": "बालाजी पंजाबी तड़का",
    "GU": "બાલાજી પંજાબી તડકા"
   },
@@ -11082,14 +10942,14 @@
   ]
  },
  {
-  "code": "grocery_gopal_masala_sev_murmura",
+  "code": "grocery_gopal_garlic_sev_murmura",
   "categoryCode": "grocery_snacks_namkeen",
   "brandCode": "gopal",
   "productType": "VARIABLE",
   "names": {
-   "EN": "Gopal Masala Sev Murmura",
-   "HI": "गोपाल मसाला सेव मुरमुरा",
-   "GU": "ગોપાલ મસાલા સેવ મમરા"
+   "EN": "Gopal Garlic Sev Murmura",
+   "HI": "गोपाल गार्लिक सेव मुरमुरा",
+   "GU": "ગોપાલ લસણ સેવ મમરા"
   },
   "shortNames": {},
   "descriptions": {},
@@ -11097,6 +10957,10 @@
    {
     "language": "EN",
     "value": "sev mamra"
+   },
+   {
+    "language": "EN",
+    "value": "lasan mamra"
    },
    {
     "language": "EN",
@@ -11431,94 +11295,6 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906078724591",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   }
-  ]
- },
- {
-  "code": "grocery_gopal_bhujia_sev",
-  "categoryCode": "grocery_snacks_namkeen",
-  "brandCode": "gopal",
-  "productType": "VARIABLE",
-  "names": {
-   "EN": "Gopal Bhujia Sev",
-   "HI": "गोपाल भुजिया सेव",
-   "GU": "ગોપાલ ભુજિયા સેવ"
-  },
-  "shortNames": {},
-  "descriptions": {},
-  "aliases": [
-   {
-    "language": "EN",
-    "value": "sev"
-   },
-   {
-    "language": "EN",
-    "value": "namkin"
-   },
-   {
-    "language": "EN",
-    "value": "farsan"
-   },
-   {
-    "language": "HI",
-    "value": "नमकीन"
-   },
-   {
-    "language": "GU",
-    "value": "ફરસાણ"
-   }
-  ],
-  "trackMethod": "PIECE",
-  "unitCode": "pack",
-  "taxCode": "GST5",
-  "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/428/150/1275/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/428/150/1275/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8904281501275"
-  },
-  "source": {
-   "name": "Open Food Facts",
-   "url": "https://world.openfoodfacts.org/product/8904281501275",
-   "licence": "ODbL 1.0",
-   "fetchedAt": "2026-12-23"
-  },
-  "variants": [
-   {
-    "code": "200G",
-    "names": {
-     "EN": "200 g",
-     "HI": "200 ग्राम",
-     "GU": "200 ગ્રામ"
-    },
-    "skuSuffix": "200G",
-    "barcode": "8904281501275",
-    "attributes": {
-     "size": "200 g",
-     "netQuantity": 200.0,
-     "netUnit": "g"
-    },
-    "weight": 200.0,
-    "unitCode": "pack",
-    "isDefault": true,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/428/150/1275/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/428/150/1275/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8904281501275"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8904281501275",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -13013,13 +12789,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/149/198/3198/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/198/3198/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901491983198"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901491983198",
@@ -13047,13 +12817,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/149/198/3198/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/198/3198/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901491983198"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901491983198",
@@ -13198,11 +12962,11 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/149/136/1026/front_en.51.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/136/1026/front_en.51.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/149/100/2097/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/2097/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901491361026"
+   "sourcePage": "https://world.openfoodfacts.org/product/8901491002097"
   },
   "source": {
    "name": "Open Food Facts",
@@ -13231,13 +12995,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/149/136/1026/front_en.51.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/136/1026/front_en.51.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901491361026"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901491361026",
@@ -18611,13 +18369,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/151/256/2906/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/151/256/2906/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901512562906"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901512562906",
@@ -18645,13 +18397,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/151/256/2906/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/151/256/2906/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901512562906"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901512562906",

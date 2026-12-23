@@ -3056,13 +3056,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/123/302/5476/front_fr.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/123/302/5476/front_fr.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901233025476"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901233025476",
@@ -3090,13 +3084,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/123/302/5476/front_fr.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/123/302/5476/front_fr.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901233025476"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901233025476",
@@ -5932,14 +5920,14 @@
   ]
  },
  {
-  "code": "grocery_hersheys_kisses_milk_chocolate",
+  "code": "grocery_hersheys_kisses_special_dark_n_almonds",
   "categoryCode": "grocery_sweets_chocolates",
   "brandCode": "hersheys",
   "productType": "VARIABLE",
   "names": {
-   "EN": "Hershey's Kisses Milk Chocolate",
-   "HI": "हर्शीज़ किसेज़",
-   "GU": "હર્શીઝ કિસીઝ"
+   "EN": "Hershey's Kisses Special Dark n Almonds",
+   "HI": "हर्शीज़ किसेज़ स्पेशल डार्क आमंड",
+   "GU": "હર્શીઝ કિસીઝ સ્પેશિયલ ડાર્ક આલ્મન્ડ"
   },
   "shortNames": {},
   "descriptions": {},
@@ -6628,6 +6616,40 @@
     }
    },
    {
+    "code": "125G",
+    "names": {
+     "EN": "125 g",
+     "HI": "125 ग्राम",
+     "GU": "125 ગ્રામ"
+    },
+    "skuSuffix": "125G",
+    "barcode": "8901262072670",
+    "attributes": {
+     "size": "125 g",
+     "netQuantity": 125.0,
+     "netUnit": "g"
+    },
+    "weight": 125.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/207/2670/front_en.16.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/207/2670/front_en.16.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262072670"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262072670",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "150G",
     "names": {
      "EN": "150 g",
@@ -6644,7 +6666,7 @@
     "weight": 150.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 20,
+    "sortOrder": 30,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -6781,13 +6803,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/126/207/1130/front_en.13.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/207/1130/front_en.13.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901262071130"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901262071130",
@@ -6815,13 +6831,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/126/207/1130/front_en.13.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/207/1130/front_en.13.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901262071130"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901262071130",
@@ -6909,86 +6919,6 @@
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901262071864",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   }
-  ]
- },
- {
-  "code": "grocery_amul_55_dark_chocolate",
-  "categoryCode": "grocery_sweets_chocolates",
-  "brandCode": "amul",
-  "productType": "VARIABLE",
-  "names": {
-   "EN": "Amul 55% Dark Chocolate",
-   "HI": "अमूल 55% डार्क चॉकलेट",
-   "GU": "અમૂલ 55% ડાર્ક ચોકલેટ"
-  },
-  "shortNames": {},
-  "descriptions": {},
-  "aliases": [
-   {
-    "language": "EN",
-    "value": "choclate"
-   },
-   {
-    "language": "HI",
-    "value": "चॉकलेट"
-   },
-   {
-    "language": "GU",
-    "value": "ચોકલેટ"
-   }
-  ],
-  "trackMethod": "PIECE",
-  "unitCode": "pack",
-  "taxCode": "GST5",
-  "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/126/207/2670/front_en.16.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/207/2670/front_en.16.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901262072670"
-  },
-  "source": {
-   "name": "Open Food Facts",
-   "url": "https://world.openfoodfacts.org/product/8901262072670",
-   "licence": "ODbL 1.0",
-   "fetchedAt": "2026-12-23"
-  },
-  "variants": [
-   {
-    "code": "125G",
-    "names": {
-     "EN": "125 g",
-     "HI": "125 ग्राम",
-     "GU": "125 ગ્રામ"
-    },
-    "skuSuffix": "125G",
-    "barcode": "8901262072670",
-    "attributes": {
-     "size": "125 g",
-     "netQuantity": 125.0,
-     "netUnit": "g"
-    },
-    "weight": 125.0,
-    "unitCode": "pack",
-    "isDefault": true,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/126/207/2670/front_en.16.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/207/2670/front_en.16.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901262072670"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8901262072670",
      "licence": "ODbL 1.0",
      "fetchedAt": "2026-12-23"
     }
@@ -7219,13 +7149,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/126/207/1017/front_en.4.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/207/1017/front_en.4.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901262071017"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901262071017",
@@ -7253,13 +7177,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/126/207/1017/front_en.4.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/207/1017/front_en.4.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901262071017"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901262071017",
@@ -8488,14 +8406,14 @@
   ]
  },
  {
-  "code": "grocery_parle_orange_bite_candy",
+  "code": "grocery_parle_mango_bite_orange_bite_candy",
   "categoryCode": "grocery_sweets_candy",
   "brandCode": "parle",
   "productType": "VARIABLE",
   "names": {
-   "EN": "Parle Orange Bite Candy",
-   "HI": "पारले ऑरेंज बाइट",
-   "GU": "પારલે ઓરેન્જ બાઇટ"
+   "EN": "Parle Mango Bite & Orange Bite Candy",
+   "HI": "पारले मैंगो बाइट और ऑरेंज बाइट",
+   "GU": "પારલે મેંગો બાઇટ અને ઓરેન્જ બાઇટ"
   },
   "shortNames": {},
   "descriptions": {},
@@ -9189,13 +9107,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/139/301/9483/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/139/301/9483/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8901393019483"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901393019483",
@@ -9223,13 +9135,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/139/301/9483/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/139/301/9483/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8901393019483"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8901393019483",
@@ -10449,13 +10355,7 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/745/900/0587/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/745/900/0587/front_en.3.400.jpg",
-   "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8907459000587"
-  },
+  "photo": null,
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8907459000587",
@@ -10483,13 +10383,7 @@
     "sortOrder": 10,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/745/900/0587/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/745/900/0587/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8907459000587"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8907459000587",
@@ -10814,11 +10708,11 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/601/641/1606/front_en.3.400.jpg",
-   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/641/1606/front_en.3.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/601/641/4843/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/641/4843/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
    "attribution": "Open Food Facts contributors",
-   "sourcePage": "https://world.openfoodfacts.org/product/8906016411606"
+   "sourcePage": "https://world.openfoodfacts.org/product/8906016414843"
   },
   "source": {
    "name": "Open Food Facts",
@@ -10881,13 +10775,7 @@
     "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/641/1606/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/641/1606/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906016411606"
-    },
+    "photo": null,
     "source": {
      "name": "Open Food Facts",
      "url": "https://world.openfoodfacts.org/product/8906016411606",

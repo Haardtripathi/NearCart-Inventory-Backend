@@ -118,13 +118,12 @@
 @pharmacy_health_wellness zandu
 ~ Chyavanprash|~ च्यवनप्राश|~ ચ્યવનપ્રાશ|chyawanprash|f31443=910g
 ~ Chyavanplus|~ च्यवनप्लस|~ ચ્યવનપ્લસ|chyawanprash|f23447=450g f3160=900g*
-~ Amla Juice|~ आंवला जूस|~ આમળા જ્યુસ|amla ras|f3632=1l
 ~ Aloe Vera Juice|~ एलोवेरा जूस|~ એલોવેરા જ્યુસ|kunvarpathu|f10983=500ml f23478=1l*
-@pharmacy_health_digestive zandu
-~ Isabgol|~ इसबगोल|~ ઇસબગોલ|isabgul;isapgol|f23117=100g
 @pharmacy_health_wellness baidyanath
 ~ Chyawanprash|~ च्यवनप्राश|~ ચ્યવનપ્રાશ|chyavanprash|f14068=500g
+~ Vansaar Amla Juice|~ वनसार आंवला जूस|~ વનસાર આમળા જ્યુસ|amla ras|f3632=1l
 @pharmacy_health_digestive baidyanath
+~ Isabgol|~ इसबगोल|~ ઇસબગોલ|isabgul;isapgol|f23117=100g
 ~ Triphala Churna|~ त्रिफला चूर्ण|~ ત્રિફળા ચૂર્ણ|trifla churan|f23322=500g
 @pharmacy_health_digestive hamdard
 ~ Sat Isabgol|~ सत इसबगोल|~ સત ઇસબગોલ|isabgul;isapgol|f23603=50g

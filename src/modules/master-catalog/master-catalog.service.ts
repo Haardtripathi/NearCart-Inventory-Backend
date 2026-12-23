@@ -11,7 +11,15 @@ import { ApiError } from "../../utils/ApiError";
 import { toDecimal } from "../../utils/decimal";
 import type { LocaleContext } from "../../utils/localization";
 import { serializeLocalizedEntity } from "../../utils/localization";
-import { buildMasterItemSearchText, normalizeMasterCatalogAliasValues } from "../../utils/masterCatalog";
+import {
+  buildMasterItemSearchText,
+  getMasterPhotoUrl,
+  normalizeMasterCatalogAliasValues,
+  parseJsonColumn,
+  readMasterBrand,
+  sizeSpellings,
+  splitMasterCatalogQuery,
+} from "../../utils/masterCatalog";
 import { buildPagination, getPagination } from "../../utils/pagination";
 import { slugify } from "../../utils/slug";
 import { mergeTranslationsForUpdate, upsertTranslations } from "../../utils/translations";
@@ -19,6 +27,13 @@ import { toNullableJsonValue } from "../../utils/json";
 import type { DbClient } from "../../types/prisma";
 import { enrichWithAutoTranslations } from "../../utils/autoTranslate";
 import { createAuditLog } from "../audit/audit.service";
+import { collectBarcodes, loadShopVariants, matchMasterItemToShop, type ShopVariantRow } from "./master-catalog.shop-products";
+
+/** Who is looking at the catalog: decides what "in my shop" means and whether switched-off rows show. */
+export interface MasterCatalogViewer {
+  organizationId: string | null;
+  isPlatformAdmin: boolean;
+}
 
 interface NameDescriptionTranslationInput {
   language: LanguageCode;
@@ -116,15 +131,6 @@ const masterCatalogItemInclude = {
     },
     orderBy: [{ sortOrder: "asc" }, { code: "asc" }],
   },
-  importedProducts: {
-    where: {
-      deletedAt: null,
-    },
-    select: {
-      id: true,
-      organizationId: true,
-    },
-  },
 } satisfies Prisma.MasterCatalogItemInclude;
 
 type MasterCatalogCategoryRecord = Prisma.MasterCatalogCategoryGetPayload<{
@@ -185,15 +191,21 @@ function serializeMasterCatalogVariantTemplate(
   variantTemplate: MasterCatalogItemRecord["variantTemplates"][number],
   localeContext: LocaleContext,
 ) {
-  return serializeLocalizedEntity(variantTemplate, localeContext);
+  return {
+    ...serializeLocalizedEntity(variantTemplate, localeContext),
+    attributes: parseJsonColumn(variantTemplate.attributes),
+    metadata: parseJsonColumn(variantTemplate.metadata),
+    imageUrl: getMasterPhotoUrl(variantTemplate.metadata),
+  };
 }
 
 export function serializeMasterCatalogItem(
   item: MasterCatalogItemRecord,
   localeContext: LocaleContext,
   options?: {
-    currentOrganizationId?: string | null;
-    organizationIndustryIds?: Set<string>;
+    viewer: MasterCatalogViewer;
+    organizationIndustryIds: Set<string>;
+    shopVariants: ShopVariantRow[];
   },
 ): Record<string, unknown> {
   const localized = serializeLocalizedEntity(
@@ -210,23 +222,56 @@ export function serializeMasterCatalogItem(
     },
   );
 
-  const alreadyImportedProductId =
-    options?.currentOrganizationId
-      ? item.importedProducts.find((product) => product.organizationId === options.currentOrganizationId)?.id ?? null
-      : null;
+  const match = matchMasterItemToShop(item, options?.shopVariants ?? []);
   const importable =
-    Boolean(options?.currentOrganizationId) &&
+    Boolean(options?.viewer.organizationId) &&
     item.isActive &&
-    Boolean(options?.organizationIndustryIds?.has(item.industryId));
+    Boolean(options?.organizationIndustryIds.has(item.industryId));
+  // Only NearCart's own catalog editor needs switched-off sizes: a shop can't add them.
+  const variantTemplates =
+    options && !options.viewer.isPlatformAdmin
+      ? item.variantTemplates.filter((variantTemplate) => variantTemplate.isActive)
+      : item.variantTemplates;
 
   return {
     ...localized,
+    tags: parseJsonColumn(item.tags),
+    customFieldsTemplate: parseJsonColumn(item.customFieldsTemplate),
+    metadata: parseJsonColumn(item.metadata),
     category: item.category ? serializeMasterCatalogCategory(item.category as MasterCatalogCategoryRecord, localeContext) : null,
-    variantTemplates: item.variantTemplates.map((variantTemplate) =>
+    variantTemplates: variantTemplates.map((variantTemplate) =>
       serializeMasterCatalogVariantTemplate(variantTemplate, localeContext),
     ),
-    alreadyImportedProductId,
+    alreadyImportedProductId: match.product?.productId ?? null,
+    inShop: match.inShop,
     importable,
+  };
+}
+
+async function serializeItemsForViewer(
+  items: MasterCatalogItemRecord[],
+  localeContext: LocaleContext,
+  viewer: MasterCatalogViewer,
+  extraBarcodes: string[] = [],
+) {
+  const [organizationIndustryIds, shopVariants] = await Promise.all([
+    getOrganizationIndustryIds(viewer.organizationId),
+    viewer.organizationId
+      ? loadShopVariants(
+          prisma,
+          viewer.organizationId,
+          items.map((item) => item.id),
+          [...collectBarcodes(items), ...extraBarcodes],
+        )
+      : [],
+  ]);
+
+  return {
+    shopVariants,
+    organizationIndustryIds,
+    items: items.map((item) =>
+      serializeMasterCatalogItem(item, localeContext, { viewer, organizationIndustryIds, shopVariants }),
+    ),
   };
 }
 
@@ -285,6 +330,11 @@ async function rebuildMasterItemSearchText(db: DbClient, masterItemId: string) {
     include: {
       translations: true,
       aliases: true,
+      variantTemplates: {
+        select: {
+          barcode: true,
+        },
+      },
     },
   });
 
@@ -294,6 +344,8 @@ async function rebuildMasterItemSearchText(db: DbClient, masterItemId: string) {
     slug: item.slug,
     translations: item.translations,
     aliases: item.aliases,
+    brandName: item.defaultBrandName,
+    barcodes: item.variantTemplates.map((template) => template.barcode),
   });
 
   await db.masterCatalogItem.update({
@@ -690,22 +742,60 @@ export async function getMasterCatalogCategories(
 export async function getMasterCatalogCategoryTree(
   query: {
     industryId: string;
+    activeOnly?: boolean;
   },
   localeContext: LocaleContext,
 ) {
-  const categories = await prisma.masterCatalogCategory.findMany({
-    where: {
-      industryId: query.industryId,
-    },
-    include: {
-      translations: {
-        orderBy: {
-          language: "asc",
+  const [allCategories, itemCounts] = await Promise.all([
+    prisma.masterCatalogCategory.findMany({
+      where: {
+        industryId: query.industryId,
+      },
+      include: {
+        translations: {
+          orderBy: {
+            language: "asc",
+          },
         },
       },
-    },
-    orderBy: [{ sortOrder: "asc" }, { code: "asc" }],
-  });
+      orderBy: [{ sortOrder: "asc" }, { code: "asc" }],
+    }),
+    prisma.masterCatalogItem.groupBy({
+      by: ["masterCategoryId"],
+      where: {
+        industryId: query.industryId,
+        isActive: true,
+      },
+      _count: {
+        _all: true,
+      },
+    }),
+  ]);
+  const categoryById = new Map(allCategories.map((category) => [category.id, category]));
+
+  /** The category and everything above it; stops if two categories point at each other. */
+  const pathToRoot = (categoryId: string) => {
+    const path: typeof allCategories = [];
+    let current = categoryById.get(categoryId);
+
+    while (current && !path.includes(current)) {
+      path.push(current);
+      current = current.parentId ? categoryById.get(current.parentId) : undefined;
+    }
+
+    return path;
+  };
+
+  const categories = query.activeOnly
+    ? allCategories.filter((category) => pathToRoot(category.id).every((entry) => entry.isActive))
+    : allCategories;
+  const itemCountById = new Map<string, number>();
+
+  for (const row of itemCounts) {
+    for (const category of row.masterCategoryId ? pathToRoot(row.masterCategoryId) : []) {
+      itemCountById.set(category.id, (itemCountById.get(category.id) ?? 0) + row._count._all);
+    }
+  }
 
   const localizedCategories = categories.map((category) =>
     serializeLocalizedEntity(
@@ -722,6 +812,8 @@ export async function getMasterCatalogCategoryTree(
       category.id,
       {
         ...category,
+        metadata: parseJsonColumn(category.metadata),
+        itemCount: itemCountById.get(category.id) ?? 0,
         children: [] as Array<Record<string, unknown>>,
       },
     ]),
@@ -844,74 +936,195 @@ export async function updateMasterCatalogCategory(
   return serializeMasterCatalogCategory(updated, localeContext);
 }
 
+/** Items of a category and of everything below it. */
+function inCategoryWhere(categoryId: string): Prisma.MasterCatalogItemWhereInput {
+  return {
+    OR: [
+      { masterCategoryId: categoryId },
+      { category: { parentId: categoryId } },
+      { category: { parent: { parentId: categoryId } } },
+    ],
+  };
+}
+
+/** One typed word: in the item's names, brand or barcode, or in the name of one of its sizes. */
+function searchWordWhere(word: string): Prisma.MasterCatalogItemWhereInput {
+  const isShortNumber = /^\d{1,7}$/.test(word);
+  const spellings = Array.from(new Set([word, word.replace(/['’‘`]/g, "")]));
+
+  return {
+    OR: [
+      // A short number is a size or part of a name. Looked for anywhere, "500" would also find
+      // every item with 500 somewhere inside its barcode.
+      ...(isShortNumber
+        ? [{ searchText: { startsWith: word } }, { searchText: { contains: ` ${word}` } }]
+        : spellings.map((spelling) => ({ searchText: { contains: spelling } }))),
+      // Items saved before the search text held these.
+      { defaultBrandName: { contains: word } },
+      ...(/^\d{8,14}$/.test(word) ? [{ variantTemplates: { some: { barcode: { contains: word } } } }] : []),
+      ...sizeSpellings(word).map((spelling) => ({
+        variantTemplates: { some: { isActive: true, name: { contains: spelling } } },
+      })),
+    ],
+  };
+}
+
 export async function getMasterCatalogItems(
   query: {
     industryId: string;
     categoryId?: string;
     q?: string;
+    brand?: string;
     hasVariants?: boolean;
     isActive?: boolean;
     page: number;
     limit: number;
   },
   localeContext: LocaleContext,
-  currentOrganizationId?: string | null,
+  viewer: MasterCatalogViewer,
 ) {
   const { page, limit, skip } = getPagination(query.page, query.limit);
-  const normalizedQuery = query.q?.trim().toLowerCase();
-  const where = {
+  // A shop can't add a switched-off item, so it only sees one when it asks for them.
+  const isActive = query.isActive ?? (viewer.isPlatformAdmin ? undefined : true);
+  const where: Prisma.MasterCatalogItemWhereInput = {
     industryId: query.industryId,
-    ...(query.categoryId ? { masterCategoryId: query.categoryId } : {}),
+    ...(query.brand ? { defaultBrandName: query.brand } : {}),
     ...(query.hasVariants !== undefined ? { hasVariants: query.hasVariants } : {}),
-    ...(query.isActive !== undefined ? { isActive: query.isActive } : {}),
-    ...(normalizedQuery
-      ? {
-          OR: [
-            { searchText: { contains: normalizedQuery } },
-            { code: { contains: normalizedQuery } },
-            { slug: { contains: normalizedQuery } },
-          ],
-        }
-      : {}),
+    ...(isActive !== undefined ? { isActive } : {}),
+    AND: [
+      ...(query.categoryId ? [inCategoryWhere(query.categoryId)] : []),
+      ...splitMasterCatalogQuery(query.q).map(searchWordWhere),
+    ],
   };
 
-  const [items, totalItems, organizationIndustryIds] = await Promise.all([
+  const [items, totalItems] = await Promise.all([
     prisma.masterCatalogItem.findMany({
       where,
       include: masterCatalogItemInclude,
-      orderBy: [{ canonicalName: "asc" }],
+      orderBy: [{ canonicalName: "asc" }, { id: "asc" }],
       skip,
       take: limit,
     }),
     prisma.masterCatalogItem.count({ where }),
-    getOrganizationIndustryIds(currentOrganizationId),
   ]);
 
   return {
-    items: items.map((item) =>
-      serializeMasterCatalogItem(item, localeContext, {
-        currentOrganizationId,
-        organizationIndustryIds,
-      }),
-    ),
+    items: (await serializeItemsForViewer(items, localeContext, viewer)).items,
     pagination: buildPagination(page, limit, totalItems),
+  };
+}
+
+export async function getMasterCatalogBrands(
+  query: {
+    industryId: string;
+    categoryId?: string;
+    q?: string;
+  },
+  localeContext: LocaleContext,
+) {
+  const rows = await prisma.$queryRawUnsafe<Array<{ name: string; itemCount: number | bigint; brand: unknown }>>(
+    `SELECT i."defaultBrandName" AS "name", COUNT(*) AS "itemCount",
+            MAX(CASE WHEN json_valid(i."metadata") THEN json_extract(i."metadata", '$.brand') END) AS "brand"
+     FROM "MasterCatalogItem" i
+     WHERE i."industryId" = ? AND i."isActive" = 1 AND TRIM(COALESCE(i."defaultBrandName", '')) <> ''
+     ${
+       query.categoryId
+         ? `AND i."masterCategoryId" IN (
+              SELECT c."id" FROM "MasterCatalogCategory" c LEFT JOIN "MasterCatalogCategory" parent ON parent."id" = c."parentId"
+              WHERE ? IN (c."id", c."parentId", parent."parentId"))`
+         : ""
+     }
+     GROUP BY i."defaultBrandName"
+     ORDER BY "itemCount" DESC, i."defaultBrandName" COLLATE NOCASE ASC`,
+    query.industryId,
+    ...(query.categoryId ? [query.categoryId] : []),
+  );
+  const words = splitMasterCatalogQuery(query.q).map((word) => word.replace(/['’‘`]/g, ""));
+
+  return {
+    items: rows
+      .map((row) => ({ name: row.name, itemCount: Number(row.itemCount), ...readMasterBrand(row.brand) }))
+      .filter((brand) => {
+        const text = [brand.name, ...Object.values(brand.names)].join(" ").toLowerCase().replace(/['’‘`]/g, "");
+        return words.every((word) => text.includes(word));
+      })
+      .map((brand) => ({
+        name: brand.name,
+        displayName:
+          localeContext.fallbackLanguages.map((language) => brand.names[language]).find(Boolean) ?? brand.name,
+        logoUrl: brand.logoUrl,
+        itemCount: brand.itemCount,
+      })),
+  };
+}
+
+/** The same code as different scanners read it: a 12-digit US code is a 13-digit one without its first 0. */
+function barcodeSpellings(code: string) {
+  return [code, ...(/^\d{12}$/.test(code) ? [`0${code}`] : []), ...(/^0\d{12}$/.test(code) ? [code.slice(1)] : [])];
+}
+
+export async function getMasterCatalogItemByBarcode(
+  code: string,
+  localeContext: LocaleContext,
+  viewer: MasterCatalogViewer,
+) {
+  const barcodes = barcodeSpellings(code);
+  const records = await prisma.masterCatalogItem.findMany({
+    where: {
+      isActive: true,
+      variantTemplates: {
+        some: {
+          isActive: true,
+          barcode: {
+            in: barcodes,
+          },
+        },
+      },
+    },
+    include: masterCatalogItemInclude,
+    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+    take: 5,
+  });
+  const { items, shopVariants, organizationIndustryIds } = await serializeItemsForViewer(
+    records,
+    localeContext,
+    viewer,
+    barcodes,
+  );
+  // The same goods can be listed under two kinds of shop: prefer the one for this shop.
+  const index = Math.max(0, records.findIndex((record) => organizationIndustryIds.has(record.industryId)));
+  const record = records[index];
+  const template = record?.variantTemplates.find(
+    (candidate) => candidate.isActive && candidate.barcode !== null && barcodes.includes(candidate.barcode),
+  );
+  const shopVariant =
+    shopVariants.find((row) => row.barcode !== null && barcodes.includes(row.barcode)) ??
+    (record && template ? matchMasterItemToShop(record, shopVariants).variantByTemplateId.get(template.id) : undefined);
+
+  return {
+    item: items[index] ?? null,
+    variantTemplateId: template?.id ?? null,
+    shopVariant: shopVariant?.variantId
+      ? {
+          productId: shopVariant.productId,
+          variantId: shopVariant.variantId,
+          name:
+            shopVariant.hasVariants && shopVariant.variantName && shopVariant.variantName !== shopVariant.productName
+              ? `${shopVariant.productName} (${shopVariant.variantName})`
+              : shopVariant.productName,
+        }
+      : null,
   };
 }
 
 export async function getMasterCatalogItemById(
   itemId: string,
   localeContext: LocaleContext,
-  currentOrganizationId?: string | null,
+  viewer: MasterCatalogViewer,
 ) {
-  const [item, organizationIndustryIds] = await Promise.all([
-    getMasterCatalogItemRecordById(itemId),
-    getOrganizationIndustryIds(currentOrganizationId),
-  ]);
+  const item = await getMasterCatalogItemRecordById(itemId);
 
-  return serializeMasterCatalogItem(item, localeContext, {
-    currentOrganizationId,
-    organizationIndustryIds,
-  });
+  return (await serializeItemsForViewer([item], localeContext, viewer)).items[0]!;
 }
 
 export async function createMasterCatalogItem(
@@ -1117,25 +1330,17 @@ export async function getFeaturedMasterCatalogItems(
     limit: number;
   },
   localeContext: LocaleContext,
-  currentOrganizationId?: string | null,
+  viewer: MasterCatalogViewer,
 ) {
-  const [items, organizationIndustryIds] = await Promise.all([
-    prisma.masterCatalogItem.findMany({
-      where: {
-        industryId,
-        isActive: true,
-      },
-      include: masterCatalogItemInclude,
-      orderBy: [{ canonicalName: "asc" }],
-      take: query.limit,
-    }),
-    getOrganizationIndustryIds(currentOrganizationId),
-  ]);
+  const items = await prisma.masterCatalogItem.findMany({
+    where: {
+      industryId,
+      isActive: true,
+    },
+    include: masterCatalogItemInclude,
+    orderBy: [{ canonicalName: "asc" }, { id: "asc" }],
+    take: query.limit,
+  });
 
-  return items.map((item) =>
-    serializeMasterCatalogItem(item, localeContext, {
-      currentOrganizationId,
-      organizationIndustryIds,
-    }),
-  );
+  return (await serializeItemsForViewer(items, localeContext, viewer)).items;
 }

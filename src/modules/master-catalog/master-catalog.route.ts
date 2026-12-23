@@ -10,10 +10,13 @@ import {
   createMasterCatalogCategoryController,
   createMasterCatalogItemController,
   getFeaturedMasterCatalogItemsController,
+  getMasterCatalogBrandsController,
   getMasterCatalogCategoriesController,
   getMasterCatalogCategoryTreeController,
+  getMasterCatalogItemByBarcodeController,
   getMasterCatalogItemController,
   getMasterCatalogItemsController,
+  importMasterCatalogCartController,
   importManyMasterCatalogItemsController,
   importMasterCatalogItemController,
   updateMasterCatalogCategoryController,
@@ -24,7 +27,10 @@ import {
   createMasterCatalogItemSchema,
   featuredMasterCatalogItemsQuerySchema,
   importManyMasterCatalogItemsSchema,
+  importMasterCatalogCartSchema,
   importMasterCatalogItemSchema,
+  masterCatalogBarcodeParamsSchema,
+  masterCatalogBrandsQuerySchema,
   masterCatalogCategoriesQuerySchema,
   masterCatalogCategoryTreeQuerySchema,
   masterCatalogItemsQuerySchema,
@@ -61,6 +67,28 @@ masterCatalogRouter.patch(
   requireRoles(UserRole.SUPER_ADMIN),
   validateRequest({ body: updateMasterCatalogCategorySchema }),
   asyncHandler(updateMasterCatalogCategoryController),
+);
+
+masterCatalogRouter.get(
+  "/brands",
+  attachOrganizationContextIfPresent,
+  requireRoles(...READ_WRITE_STAFF_ROLES),
+  validateRequest({ query: masterCatalogBrandsQuerySchema }),
+  asyncHandler(getMasterCatalogBrandsController),
+);
+masterCatalogRouter.get(
+  "/barcode/:code",
+  attachOrganizationContextIfPresent,
+  requireRoles(...READ_WRITE_STAFF_ROLES),
+  validateRequest({ params: masterCatalogBarcodeParamsSchema }),
+  asyncHandler(getMasterCatalogItemByBarcodeController),
+);
+masterCatalogRouter.post(
+  "/cart/import",
+  requireOrganizationContext,
+  requireRoles(...MANAGER_ROLES),
+  validateRequest({ body: importMasterCatalogCartSchema }),
+  asyncHandler(importMasterCatalogCartController),
 );
 
 masterCatalogRouter.get(

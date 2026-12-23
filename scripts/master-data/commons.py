@@ -66,7 +66,7 @@ def search(words, limit):
         licence = meta.get("LicenseShortName", "")
         if info.get("mime") not in ("image/jpeg", "image/png", "image/webp") or not FREE.match(licence) or info.get("width", 0) < 400:
             continue
-        found.append({"title": page["title"], "thumb": info["thumburl"], "originalUrl": info["url"], "licence": licence,
+        found.append({"title": page["title"], "thumb": info["thumburl"].split("?")[0], "originalUrl": info["url"].split("?")[0], "licence": licence,
                       "attribution": (meta.get("Artist") or meta.get("Credit") or "Unknown author")[:160], "sourcePage": info["descriptionurl"]})
     if words.startswith("cat:"):  # a category is sorted by name: take photos spread over it, leaving out unlikely names
         likely = [f for f in found if not UNLIKELY.search(f["title"])] or found

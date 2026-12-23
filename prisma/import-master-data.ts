@@ -711,19 +711,21 @@ async function handleMissing(prisma: PrismaClient, industryId: string, data: Ind
 function useHostedPhotos(industries: IndustryData[]) {
   const file = path.join(here, "master-data", "hosted-photos.json");
   const hosted = existsSync(file) ? readJson<Record<string, { originalUrl: string; url: string }>>(file) : {};
+  // by address, not by key: a size that shows the item's own photo is uploaded once, under the item's key
+  const hostedByAddress = new Map(Object.values(hosted).map((entry) => [entry.originalUrl, entry.url]));
   let onSourceSite = 0;
-  const swap = (key: string, photo?: Photo | null) => {
+  const swap = (photo?: Photo | null) => {
     if (!photo) return;
-    const entry = hosted[key];
-    if (entry && entry.originalUrl === photo.originalUrl) {
-      photo.url = entry.url;
+    const hostedUrl = hostedByAddress.get(photo.url);
+    if (hostedUrl) {
+      photo.url = hostedUrl;
     } else if (photo.url === photo.originalUrl || /openfoodfacts|openbeautyfacts|openproductsfacts|wikimedia/.test(photo.url)) {
       onSourceSite += 1;
     }
   };
   for (const item of industries.flatMap((industry) => industry.items)) {
-    swap(item.code, item.photo);
-    for (const variant of item.variants) swap(`${item.code}--${variant.code}`, variant.photo);
+    swap(item.photo);
+    for (const variant of item.variants) swap(variant.photo);
   }
   return onSourceSite;
 }
@@ -760,7 +762,7 @@ async function main() {
   stopIfProblems();
   console.log(`${apply ? "IMPORT" : "DRY RUN"} into ${remote ? "a REMOTE database" : url}: ${industries.map((entry) => `${entry.code} (${entry.items.length} items)`).join(", ")}`);
   if (onSourceSite > 0) {
-    console.log(`  ${onSourceSite} photos still point at the site they came from (run scripts/master-data/upload-photos.ts first)`);
+    console.log(`  ${onSourceSite} photo links still point at the site they came from (run scripts/master-data/upload-photos.ts first)`);
     if (remote && apply && !flag("allow-source-photos")) {
       throw new Error("Upload the photos first, or add --allow-source-photos.");
     }

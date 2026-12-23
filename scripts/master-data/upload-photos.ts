@@ -82,6 +82,8 @@ async function main() {
       } catch (error) {
         failed += 1;
         console.error(`${job.key}: ${error instanceof Error ? error.message : JSON.stringify(error)}`);
+        // wrong keys or no network: no use trying the other thousands
+        if (failed >= 20 && failed > sent) queue.length = 0;
       }
     }
   }));

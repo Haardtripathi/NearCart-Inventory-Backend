@@ -2,13 +2,12 @@ amul_taaza_milk|grocery_dairy_milk|amul|~ Taaza Toned Milk|~ ताज़ा ट
 amul_gold_milk|grocery_dairy_milk|amul|~ Gold Milk|~ गोल्ड दूध|~ ગોલ્ડ દૂધ|full cream milk;gold|f1981 f22539=500ml f14294=200ml
 @dairy_milk amul
 ~ Buffalo Milk|~ भैंस का दूध|~ ભેંસનું દૂધ|bhains ka doodh;bhens nu dudh|f11366=500ml f30972=1l
-~ Cow Milk|~ गाय का दूध|~ ગાયનું દૂધ|gaay ka doodh;gay nu dudh|f16322=?
+~ Cow Milk|~ गाय का दूध|~ ગાયનું દૂધ|gaay ka doodh;gay nu dudh|f16322=500ml^
 ~ Calci+ Milk|~ कैल्सी+ दूध|~ કેલ્સી+ દૂધ|calcium milk|f22224=1l f27057=250ml
 ~ Slim n Trim Skimmed Milk|~ स्लिम एन ट्रिम स्किम्ड दूध|~ સ્લિમ એન ટ્રિમ સ્કિમ્ડ દૂધ|low fat milk|f876=500ml f10019=190ml
 ~ Lactose Free Milk|~ लैक्टोज़ फ्री दूध|~ લેક્ટોઝ ફ્રી દૂધ||f10028=250ml
 ~ Camel Milk|~ ऊंटनी का दूध|~ ઊંટડીનું દૂધ|oont ka doodh;unt nu dudh|f7761=200ml
-~ Moti Milk|~ मोती दूध|~ મોતી દૂધ|toned milk|f3868=140ml f7244=?
-~ Double Toned Milk|~ डबल टोंड दूध|~ ડબલ ટોન્ડ દૂધ||f30650=?
+~ Moti Milk|~ मोती दूध|~ મોતી દૂધ|toned milk|f3868=140ml
 @dairy_milk mother_dairy
 ~ Full Cream Milk|~ फुल क्रीम दूध|~ ફુલ ક્રીમ દૂધ||f16119=1l
 ~ Cow Milk|~ गाय का दूध|~ ગાયનું દૂધ|gaay ka doodh|f14495=500ml
@@ -17,14 +16,11 @@ amul_gold_milk|grocery_dairy_milk|amul|~ Gold Milk|~ गोल्ड दूध|~
 ~ Live Lite Low Fat Milk|~ लाइव लाइट लो फैट दूध|~ લાઇવ લાઇટ લો ફેટ દૂધ||f30763=1l
 @dairy_curd amul
 ~ Masti Dahi|~ मस्ती दही|~ મસ્તી દહીં|curd;dahi;yogurt;दही;દહીં|f37306=500g* f2275=85g f12541=390g f5855=1kg f3908=200g
-~ Meetha Dahi|~ मीठा दही|~ મીઠું દહીં|sweet curd;dahi|f31776=?
-~ Misti Doi|~ मिष्टी दोई|~ મિષ્ટી દોઈ|sweet curd;dahi|f16584=200g f30686=?
+~ Misti Doi|~ मिष्टी दोई|~ મિષ્ટી દોઈ|sweet curd;dahi|f16584=200g
 ~ Lassi|~ लस्सी|~ લસ્સી|lassi;sweet lassi|f2979=200ml* f3416=250ml f3373=1l
-~ Lassi Mango|~ मैंगो लस्सी|~ મેંગો લસ્સી|aam lassi;keri lassi|f4721=?
-~ Masala Buttermilk|~ मसाला छाछ|~ મસાલા છાશ|chaas;chhas;chhash;छाछ;છાશ|f2726=370ml f7493=500ml f12152=?
+~ Masala Buttermilk|~ मसाला छाछ|~ મસાલા છાશ|chaas;chhas;chhash;छाछ;છાશ|f2726=370ml f7493=500ml
 ~ Tadka Chhach|~ तड़का छाछ|~ તડકા છાશ|chaas;chhas;buttermilk;छाछ;છાશ|f19919=300ml
-~ Shrikhand Elaichi|~ इलायची श्रीखंड|~ ઇલાયચી શ્રીખંડ|shrikhand;shikhand;श्रीखंड;શ્રીખંડ|f2793=500g f3931=?
-~ Shrikhand Badam Pista|~ बादाम पिस्ता श्रीखंड|~ બદામ પિસ્તા શ્રીખંડ|shrikhand;श्रीखंड;શ્રીખંડ|f26412=?
+~ Shrikhand Elaichi|~ इलायची श्रीखंड|~ ઇલાયચી શ્રીખંડ|shrikhand;shikhand;श्रीखंड;શ્રીખંડ|f2793=500g
 ~ Amrakhand|~ आम्रखंड|~ આમ્રખંડ|mango shrikhand;shrikhand;श्रीखंड;શ્રીખંડ|f22498=200g
 ~ High Protein Buttermilk|~ हाई प्रोटीन छाछ|~ હાઈ પ્રોટીન છાશ|chaas;chhas;protein chaas|f3851=200ml
 ~ High Protein Rose Lassi|~ हाई प्रोटीन रोज़ लस्सी|~ હાઈ પ્રોટીન રોઝ લસ્સી|protein lassi|f10048=200ml
@@ -60,12 +56,12 @@ amul_cheese_spread|grocery_dairy_butter_cheese|amul|~ Cheese Spread|~ चीज�
 ~ White Unsalted Butter|~ सफेद मक्खन|~ સફેદ માખણ|white butter;makhan;makkhan|f19218=100g
 ~ School Pack Butter|~ स्कूल पैक बटर|~ સ્કૂલ પેક બટર|makhan;mini butter|f20735=100g
 ~ Garlic & Herbs Buttery Spread|~ गार्लिक हर्ब्स बटरी स्प्रेड|~ ગાર્લિક હર્બ્સ બટરી સ્પ્રેડ|garlic butter;lasan butter|f1427=100g
-~ Lite Bread Spread|~ लाइट ब्रेड स्प्रेड|~ લાઇટ બ્રેડ સ્પ્રેડ|low fat butter;lite butter|f1168=500g f19489=?
+~ Lite Bread Spread|~ लाइट ब्रेड स्प्रेड|~ લાઇટ બ્રેડ સ્પ્રેડ|low fat butter;lite butter|f1168=500g f19489=200g^
 ~ Processed Cheese Block|~ प्रोसेस्ड चीज़ ब्लॉक|~ પ્રોસેસ્ડ ચીઝ બ્લોક|cheese|f244=200g f26414=500g f10851=1kg
-~ Cheese Cubes|~ चीज़ क्यूब्स|~ ચીઝ ક્યુબ્સ|cheese|f15125=?
-~ Diced Mozzarella Cheddar Blend|~ डाइस्ड मोज़ेरेला चेडर ब्लेंड|~ ડાઇસ્ડ મોઝેરેલા ચેડર બ્લેન્ડ|pizza cheese|f26106=1kg f16700=?
+~ Cheese Cubes|~ चीज़ क्यूब्स|~ ચીઝ ક્યુબ્સ|cheese|f15125=200g^
+~ Diced Mozzarella Cheddar Blend|~ डाइस्ड मोज़ेरेला चेडर ब्लेंड|~ ડાઇસ્ડ મોઝેરેલા ચેડર બ્લેન્ડ|pizza cheese|f26106=1kg f16700=200g^
 ~ Pizza Cheese|~ पिज़्ज़ा चीज़|~ પિઝા ચીઝ|mozzarella;cheese|f19938=1kg
-~ Spicy Garlic Cheese Spread|~ स्पाइसी गार्लिक चीज़ स्प्रेड|~ સ્પાઇસી ગાર્લિક ચીઝ સ્પ્રેડ|cheese|f17295=?
+~ Spicy Garlic Cheese Spread|~ स्पाइसी गार्लिक चीज़ स्प्रेड|~ સ્પાઇસી ગાર્લિક ચીઝ સ્પ્રેડ|cheese|f17295=200g^
 @dairy_butter_cheese mother_dairy
 ~ Butter|~ बटर|~ બટર|makhan;मक्खन;માખણ|f31003=500g
 ~ Cheese Slices|~ चीज़ स्लाइस|~ ચીઝ સ્લાઇસ|cheese|f31140=180g
@@ -97,9 +93,9 @@ Go Pizza Cheese|गो पिज़्ज़ा चीज़|ગો પિઝા
 @dairy_ghee amul
 ~ Pure Ghee|~ शुद्ध घी|~ શુદ્ધ ઘી|desi ghee|f8776=1l* f30701=500ml f18203=200ml f8779=5l
 ~ Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|desi ghee;gay nu ghee|f8774=1l* f2389=200ml f6471=500ml
-~ Buffalo Ghee|~ भैंस का घी|~ ભેંસનું ઘી|desi ghee|f23435=?
+~ Buffalo Ghee|~ भैंस का घी|~ ભેંસનું ઘી|desi ghee|f23435=1l^
 @dairy_ghee sagar
-~ Pure Ghee|~ शुद्ध घी|~ શુદ્ધ ઘી|desi ghee|f23562=?
+~ Pure Ghee|~ शुद्ध घी|~ શુદ્ધ ઘી|desi ghee|f23562=500ml^
 @dairy_ghee mother_dairy
 ~ Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|desi ghee|f8780=1l
 ~ Pure Ghee|~ शुद्ध घी|~ શુદ્ધ ઘી|desi ghee|f8773=1l f21028=200ml
@@ -109,7 +105,7 @@ Go Pizza Cheese|गो पिज़्ज़ा चीज़|ગો પિઝા
 ~ Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|desi ghee|f32138=1l f27059=100ml
 @dairy_cream_powder amul
 ~ Fresh Cream|~ फ्रेश क्रीम|~ ફ્રેશ ક્રીમ|malai;मलाई;મલાઈ|f3563=250ml f7037=1l
-~ Whipping Cream|~ व्हिपिंग क्रीम|~ વ્હિપિંગ ક્રીમ|cake cream|f19647=?
+~ Whipping Cream|~ व्हिपिंग क्रीम|~ વ્હિપિંગ ક્રીમ|cake cream|f19647=250ml^
 ~ Mithai Mate Condensed Milk|~ मिठाई मेट कंडेंस्ड मिल्क|~ મીઠાઈ મેટ કન્ડેન્સ્ડ મિલ્ક|milkmaid;condensed milk|f21852=400g
 ~ Amulya Dairy Whitener|~ अमूल्या डेयरी व्हाइटनर|~ અમૂલ્યા ડેરી વ્હાઇટનર|milk powder;doodh powder;दूध पाउडर;દૂધ પાવડર|f8827=10g f6623=200g f6999=500g* f7542=1kg
 ~ T Special Dairy Whitener|~ टी स्पेशल डेयरी व्हाइटनर|~ ટી સ્પેશિયલ ડેરી વ્હાઇટનર|milk powder;chai powder;दूध पाउडर;દૂધ પાવડર|f3593=22g f20404=1kg
@@ -129,8 +125,7 @@ Amulspray Infant Milk Food|अमूलस्प्रे इन्फैंट 
 ~ Kool Cafe Hazelnut|~ कूल कैफे हेज़लनट|~ કૂલ કેફે હેઝલનટ|cold coffee|f34795=200ml
 ~ Kool Cafe Cinnamon|~ कूल कैफे सिनेमन|~ કૂલ કેફે સિનેમન|cold coffee|f34775=200ml
 ~ Kool Strawberry|~ कूल स्ट्रॉबेरी|~ કૂલ સ્ટ્રોબેરી||f21257=200ml
-~ Kool Rose|~ कूल रोज़|~ કૂલ રોઝ||f4974=?
-~ Kool Koko|~ कूल कोको|~ કૂલ કોકો|chocolate milk;coco|f18945=?
+~ Kool Rose|~ कूल रोज़|~ કૂલ રોઝ||f4974=180ml^
 ~ Kadhai Doodh|~ कढ़ाई दूध|~ કઢાઈ દૂધ|kadha doodh;kadhelu dudh|f21667=200ml
 ~ Badam Shake|~ बादाम शेक|~ બદામ શેક|badam milk|f6244=200ml
 ~ Butterscotch Milkshake|~ बटरस्कॉच मिल्कशेक|~ બટરસ્કોચ મિલ્કશેક||f9645=180ml
@@ -175,23 +170,15 @@ Topp Up Butterscotch Milk|टॉप अप बटरस्कॉच मिल्
 ~ Crunchy Butterscotch Ice Cream|~ क्रंची बटरस्कॉच आइसक्रीम|~ ક્રન્ચી બટરસ્કોચ આઈસ્ક્રીમ||f28036=1l
 ~ Belgian Chocolate Ice Cream|~ बेल्जियन चॉकलेट आइसक्रीम|~ બેલ્જિયન ચોકલેટ આઈસ્ક્રીમ||f25841=1l
 ~ Kaju Draksh Ice Cream|~ काजू द्राक्ष आइसक्रीम|~ કાજુ દ્રાક્ષ આઈસ્ક્રીમ||f12366=100ml
-~ Chocobar|~ चोकोबार|~ ચોકોબાર|choco bar|f23230=?
-~ Kesar Pista Ice Cream|~ केसर पिस्ता आइसक्रीम|~ કેસર પિસ્તા આઈસ્ક્રીમ||f1340=?
-~ Vanilla Ice Cream|~ वनीला आइसक्रीम|~ વેનીલા આઈસ્ક્રીમ||f22583=? f26802=?
-~ Mango Dolly|~ मैंगो डॉली|~ મેંગો ડોલી|ice candy|f28272=?
-~ Chowpati Kulfi|~ चौपाटी कुल्फी|~ ચોપાટી કુલ્ફી|kulfi;કુલ્ફી|f28165=?
+~ Chocobar|~ चोकोबार|~ ચોકોબાર|choco bar|f23230=6x70ml
+~ Vanilla Ice Cream|~ वनीला आइसक्रीम|~ વેનીલા આઈસ્ક્રીમ||f26802=2l
+~ Chowpati Kulfi|~ चौपाटी कुल्फी|~ ચોપાટી કુલ્ફી|kulfi;કુલ્ફી|f28165=80ml
 @dairy_icecream havmor
 ~ Blockbuster Mango Magic|~ ब्लॉकबस्टर मैंगो मैजिक|~ બ્લોકબસ્ટર મેંગો મેજિક||f9196=90ml
 ~ Chocolate Chip Ice Cream|~ चॉकलेट चिप आइसक्रीम|~ ચોકલેટ ચિપ આઈસ્ક્રીમ||f20880=110ml
 ~ Vanilla Ice Cream|~ वनीला आइसक्रीम|~ વેનીલા આઈસ્ક્રીમ||f9174=90ml
 ~ Zulubar Dark Crunch|~ ज़ुलुबार डार्क क्रंच|~ ઝુલુબાર ડાર્ક ક્રન્ચ||f27393=80ml
-~ American Nuts Ice Cream|~ अमेरिकन नट्स आइसक्रीम|~ અમેરિકન નટ્સ આઈસ્ક્રીમ||f21849=?
-~ Kesar Pista Ice Cream|~ केसर पिस्ता आइसक्रीम|~ કેસર પિસ્તા આઈસ્ક્રીમ||f29654=?
-~ Matka Kulfi|~ मटका कुल्फी|~ મટકા કુલ્ફી|kulfi;કુલ્ફી|f29176=?
-~ Jumbo Raspberry Dolly|~ जंबो रास्पबेरी डॉली|~ જમ્બો રાસ્પબેરી ડોલી|ice candy|f19966=?
-~ Rajwadi Kulfi Falooda Ice Cream|~ राजवाड़ी कुल्फी फालूदा आइसक्रीम|~ રાજવાડી કુલ્ફી ફાલુદા આઈસ્ક્રીમ||f8261=?
-~ Dark Chocolate Cone|~ डार्क चॉकलेट कोन|~ ડાર્ક ચોકલેટ કોન|cone|f26552=?
-~ Taj Mahal Ice Cream|~ ताजमहल आइसक्रीम|~ તાજમહેલ આઈસ્ક્રીમ||f8295=?
+~ Matka Kulfi|~ मटका कुल्फी|~ મટકા કુલ્ફી|kulfi;કુલ્ફી|f29176=100ml
 @dairy_icecream kwality_walls
 ~ Cornetto Double Chocolate|~ कॉर्नेटो डबल चॉकलेट|~ કોર્નેટો ડબલ ચોકલેટ|cone|f8630=61g
 ~ Cornetto Oreo|~ कॉर्नेटो ओरियो|~ કોર્નેટો ઓરિયો|cone|f8665=72g

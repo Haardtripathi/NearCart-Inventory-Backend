@@ -159,7 +159,6 @@ Parle-G Oats & Berries Biscuits|पारले-जी ओट्स एंड �
 ~ Toastea Elaichi Rusk|~ टोस्टी इलायची रस्क|~ ટોસ્ટી ઇલાયચી રસ્ક|toastea|f16612=183g f17527=1kg
 ~ Toastea Butter Rusk|~ टोस्टी बटर रस्क|~ ટોસ્ટી બટર રસ્ક|toastea|f16611=183g
 @bakery_rusk amul
-~ Elaichi Rusk|~ इलायची रस्क|~ ઇલાયચી રસ્ક||f6756=?
 @bakery_bread britannia
 ~ 100% Whole Wheat Bread|~ 100% होल व्हीट ब्रेड|~ 100% હોલ વ્હીટ બ્રેડ|atta bread|f5329=450g
 ~ Atta Bread|~ आटा ब्रेड|~ આટા બ્રેડ|wheat bread|f26832=400g

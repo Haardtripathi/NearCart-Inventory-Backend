@@ -1,0 +1,4466 @@
+[
+ {
+  "code": "pharmacy_patanjali_chyawanprash",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Chyawanprash",
+   "HI": "पतंजलि च्यवनप्राश",
+   "GU": "પતંજલિ ચ્યવનપ્રાશ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chavanprash"
+   },
+   {
+    "language": "EN",
+    "value": "chyavanprash"
+   },
+   {
+    "language": "HI",
+    "value": "चवनप्राश"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/410/947/0196/front_en.7.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/410/947/0196/front_en.7.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904109470196"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904109470196",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "750G",
+    "names": {
+     "EN": "750 g",
+     "HI": "750 ग्राम",
+     "GU": "750 ગ્રામ"
+    },
+    "skuSuffix": "750G",
+    "barcode": "8904109471490",
+    "attributes": {
+     "size": "750 g",
+     "netQuantity": 750.0,
+     "netUnit": "g"
+    },
+    "weight": 750.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/410/947/1490/front_en.16.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/410/947/1490/front_en.16.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904109471490"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904109471490",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8904109470196",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/410/947/0196/front_en.7.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/410/947/0196/front_en.7.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904109470196"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904109470196",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_patanjali_special_chyawanprash_with_saffron",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Special Chyawanprash with Saffron",
+   "HI": "पतंजलि स्पेशल च्यवनप्राश केसर",
+   "GU": "પતંજલિ સ્પેશિયલ ચ્યવનપ્રાશ કેસર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chavanprash"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/410/946/5826/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/410/946/5826/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904109465826"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904109465826",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8904109465826",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/410/946/5826/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/410/946/5826/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904109465826"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904109465826",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_patanjali_aloe_vera_juice",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Aloe Vera Juice",
+   "HI": "पतंजलि एलोवेरा जूस",
+   "GU": "પતંજલિ એલોવેરા જ્યુસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kunvarpathu"
+   },
+   {
+    "language": "EN",
+    "value": "gwarpatha"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/442/270/0284/front_en.10.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/0284/front_en.10.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904422700284"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904422700284",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8904422700284",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/442/270/0284/front_en.10.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/0284/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904422700284"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904422700284",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_patanjali_giloy_juice",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Giloy Juice",
+   "HI": "पतंजलि गिलोय जूस",
+   "GU": "પતંજલિ ગળો જ્યુસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "galo"
+   },
+   {
+    "language": "EN",
+    "value": "giloi"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/442/270/2998/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/2998/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904422702998"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904422702998",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500ML",
+    "names": {
+     "EN": "500 ml",
+     "HI": "500 मिली",
+     "GU": "500 મિલી"
+    },
+    "skuSuffix": "500ML",
+    "barcode": "8904422702998",
+    "attributes": {
+     "size": "500 ml",
+     "netQuantity": 500.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/442/270/2998/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/2998/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904422702998"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904422702998",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_dabur_chyawanprash",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "dabur",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dabur Chyawanprash",
+   "HI": "डाबर च्यवनप्राश",
+   "GU": "ડાબર ચ્યવનપ્રાશ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chyavanprash"
+   },
+   {
+    "language": "EN",
+    "value": "chavanprash"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/120/790/0631/front_en.10.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/790/0631/front_en.10.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901207900631"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901207900631",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "575G",
+    "names": {
+     "EN": "575 g",
+     "HI": "575 ग्राम",
+     "GU": "575 ગ્રામ"
+    },
+    "skuSuffix": "575G",
+    "barcode": "8901207900631",
+    "attributes": {
+     "size": "575 g",
+     "netQuantity": 575.0,
+     "netUnit": "g"
+    },
+    "weight": 575.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/790/0631/front_en.10.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/790/0631/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207900631"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207900631",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901207025716",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/702/5716/front_en.10.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/702/5716/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207025716"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207025716",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2KG",
+    "names": {
+     "EN": "2 kg",
+     "HI": "2 किलो",
+     "GU": "2 કિલો"
+    },
+    "skuSuffix": "2KG",
+    "barcode": "8901207042089",
+    "attributes": {
+     "size": "2 kg",
+     "netQuantity": 2000.0,
+     "netUnit": "g"
+    },
+    "weight": 2000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/704/2089/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/704/2089/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207042089"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207042089",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_dabur_chyawanprash_sugar_free",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "dabur",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dabur Chyawanprash Sugar Free",
+   "HI": "डाबर च्यवनप्राश शुगर फ्री",
+   "GU": "ડાબર ચ્યવનપ્રાશ શુગર ફ્રી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chyavanprash"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/120/700/1635/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/700/1635/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901207001635"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901207001635",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901207001635",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/700/1635/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/700/1635/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207001635"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207001635",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_dabur_amla_juice",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "dabur",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dabur Amla Juice",
+   "HI": "डाबर आंवला जूस",
+   "GU": "ડાબર આમળા જ્યુસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "amla ras"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/120/703/4145/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/703/4145/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901207034145"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901207034145",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901207034145",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/703/4145/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/703/4145/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207034145"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207034145",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_dabur_aloe_vera_juice",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "dabur",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dabur Aloe Vera Juice",
+   "HI": "डाबर एलोवेरा जूस",
+   "GU": "ડાબર એલોવેરા જ્યુસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kunvarpathu"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/120/703/5623/front_en.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/703/5623/front_en.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901207035623"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901207035623",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901207035623",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/703/5623/front_en.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/703/5623/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207035623"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207035623",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_dabur_sat_isabgol",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "dabur",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dabur Sat Isabgol",
+   "HI": "डाबर सत इसबगोल",
+   "GU": "ડાબર સત ઇસબગોલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "isabgul"
+   },
+   {
+    "language": "EN",
+    "value": "isapgol"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/120/704/5400/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/704/5400/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901207045400"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901207045400",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "90G",
+    "names": {
+     "EN": "90 g",
+     "HI": "90 ग्राम",
+     "GU": "90 ગ્રામ"
+    },
+    "skuSuffix": "90G",
+    "barcode": "8901207045400",
+    "attributes": {
+     "size": "90 g",
+     "netQuantity": 90.0,
+     "netUnit": "g"
+    },
+    "weight": 90.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/704/5400/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/704/5400/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207045400"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207045400",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_dabur_nature_care_isabgol",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "dabur",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dabur Nature Care Isabgol",
+   "HI": "डाबर नेचर केयर इसबगोल",
+   "GU": "ડાબર નેચર કેર ઇસબગોલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "isabgul"
+   },
+   {
+    "language": "EN",
+    "value": "isapgol"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/120/700/1826/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/700/1826/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901207001826"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901207001826",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "375G",
+    "names": {
+     "EN": "375 g",
+     "HI": "375 ग्राम",
+     "GU": "375 ગ્રામ"
+    },
+    "skuSuffix": "375G",
+    "barcode": "8901207001826",
+    "attributes": {
+     "size": "375 g",
+     "netQuantity": 375.0,
+     "netUnit": "g"
+    },
+    "weight": 375.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/700/1826/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/700/1826/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207001826"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207001826",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_dabur_triphala_churna",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "dabur",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dabur Triphala Churna",
+   "HI": "डाबर त्रिफला चूर्ण",
+   "GU": "ડાબર ત્રિફળા ચૂર્ણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "trifla churan"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/120/700/2731/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/700/2731/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901207002731"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901207002731",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901207002731",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/700/2731/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/700/2731/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207002731"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207002731",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_hajmola_tablets",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "hajmola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dabur Hajmola Tablets",
+   "HI": "डाबर हाजमोला गोली",
+   "GU": "ડાબર હાજમોલા ગોળી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "hajma goli"
+   },
+   {
+    "language": "EN",
+    "value": "pachak"
+   },
+   {
+    "language": "EN",
+    "value": "hajmola"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/120/706/2865/front_en.23.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/706/2865/front_en.23.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901207062865"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901207062865",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "120PCS",
+    "names": {
+     "EN": "120 pcs",
+     "HI": "120 पीस",
+     "GU": "120 પીસ"
+    },
+    "skuSuffix": "120PCS",
+    "barcode": "8901207062865",
+    "attributes": {
+     "size": "120 pcs",
+     "netQuantity": 120.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/706/2865/front_en.23.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/706/2865/front_en.23.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207062865"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207062865",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_zandu_chyavanprash",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "zandu",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Zandu Chyavanprash",
+   "HI": "ज़ंडू च्यवनप्राश",
+   "GU": "ઝંડુ ચ્યવનપ્રાશ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chyawanprash"
+   },
+   {
+    "language": "EN",
+    "value": "jhandu"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/124/870/3697/front_en.7.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/870/3697/front_en.7.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901248703697"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901248703697",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "910G",
+    "names": {
+     "EN": "910 g",
+     "HI": "910 ग्राम",
+     "GU": "910 ગ્રામ"
+    },
+    "skuSuffix": "910G",
+    "barcode": "8901248703697",
+    "attributes": {
+     "size": "910 g",
+     "netQuantity": 910.0,
+     "netUnit": "g"
+    },
+    "weight": 910.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/124/870/3697/front_en.7.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/870/3697/front_en.7.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901248703697"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901248703697",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_zandu_chyavanplus",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "zandu",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Zandu Chyavanplus",
+   "HI": "ज़ंडू च्यवनप्लस",
+   "GU": "ઝંડુ ચ્યવનપ્લસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chyawanprash"
+   },
+   {
+    "language": "EN",
+    "value": "jhandu"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/124/874/4065/front_en.13.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/874/4065/front_en.13.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901248744065"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901248744065",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "450G",
+    "names": {
+     "EN": "450 g",
+     "HI": "450 ग्राम",
+     "GU": "450 ગ્રામ"
+    },
+    "skuSuffix": "450G",
+    "barcode": "8901248744027",
+    "attributes": {
+     "size": "450 g",
+     "netQuantity": 450.0,
+     "netUnit": "g"
+    },
+    "weight": 450.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/124/874/4027/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/874/4027/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901248744027"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901248744027",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "900G",
+    "names": {
+     "EN": "900 g",
+     "HI": "900 ग्राम",
+     "GU": "900 ગ્રામ"
+    },
+    "skuSuffix": "900G",
+    "barcode": "8901248744065",
+    "attributes": {
+     "size": "900 g",
+     "netQuantity": 900.0,
+     "netUnit": "g"
+    },
+    "weight": 900.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/124/874/4065/front_en.13.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/874/4065/front_en.13.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901248744065"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901248744065",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_zandu_amla_juice",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "zandu",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Zandu Amla Juice",
+   "HI": "ज़ंडू आंवला जूस",
+   "GU": "ઝંડુ આમળા જ્યુસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "amla ras"
+   },
+   {
+    "language": "EN",
+    "value": "jhandu"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904379600002"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904379600002",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8904379600002",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904379600002"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904379600002",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_zandu_aloe_vera_juice",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "zandu",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Zandu Aloe Vera Juice",
+   "HI": "ज़ंडू एलोवेरा जूस",
+   "GU": "ઝંડુ એલોવેરા જ્યુસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kunvarpathu"
+   },
+   {
+    "language": "EN",
+    "value": "jhandu"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/124/875/6044/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/875/6044/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901248756044"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901248756044",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500ML",
+    "names": {
+     "EN": "500 ml",
+     "HI": "500 मिली",
+     "GU": "500 મિલી"
+    },
+    "skuSuffix": "500ML",
+    "barcode": "8901248756075",
+    "attributes": {
+     "size": "500 ml",
+     "netQuantity": 500.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/124/875/6075/front_en.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/875/6075/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901248756075"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901248756075",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901248756044",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/124/875/6044/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/875/6044/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901248756044"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901248756044",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_zandu_isabgol",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "zandu",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Zandu Isabgol",
+   "HI": "ज़ंडू इसबगोल",
+   "GU": "ઝંડુ ઇસબગોલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "isabgul"
+   },
+   {
+    "language": "EN",
+    "value": "isapgol"
+   },
+   {
+    "language": "EN",
+    "value": "jhandu"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901220004811"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901220004811",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901220004811",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901220004811"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901220004811",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_baidyanath_chyawanprash",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "baidyanath",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Baidyanath Chyawanprash",
+   "HI": "बैद्यनाथ च्यवनप्राश",
+   "GU": "બૈદ્યનાથ ચ્યવનપ્રાશ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chyavanprash"
+   },
+   {
+    "language": "EN",
+    "value": "vaidyanath"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/408/450/4657/front_en.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/408/450/4657/front_en.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904084504657"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904084504657",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8904084504657",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/408/450/4657/front_en.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/408/450/4657/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904084504657"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904084504657",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_baidyanath_triphala_churna",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "baidyanath",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Baidyanath Triphala Churna",
+   "HI": "बैद्यनाथ त्रिफला चूर्ण",
+   "GU": "બૈદ્યનાથ ત્રિફળા ચૂર્ણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "trifla churan"
+   },
+   {
+    "language": "EN",
+    "value": "vaidyanath"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/408/451/9156/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/408/451/9156/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904084519156"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904084519156",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8904084519156",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/408/451/9156/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/408/451/9156/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904084519156"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904084519156",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_hamdard_sat_isabgol",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "hamdard",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Hamdard Sat Isabgol",
+   "HI": "हमदर्द सत इसबगोल",
+   "GU": "હમદર્દ સત ઇસબગોલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "isabgul"
+   },
+   {
+    "language": "EN",
+    "value": "isapgol"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/448/200/0409/front_en.6.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/448/200/0409/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904482000409"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904482000409",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": "8904482000409",
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/448/200/0409/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/448/200/0409/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904482000409"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904482000409",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_eno_fruit_salt_regular",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "eno",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Eno Fruit Salt Regular",
+   "HI": "ईनो फ्रूट सॉल्ट रेगुलर",
+   "GU": "ઈનો ફ્રૂટ સોલ્ટ રેગ્યુલર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "acidity"
+   },
+   {
+    "language": "EN",
+    "value": "gas"
+   },
+   {
+    "language": "EN",
+    "value": "eeno"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/157/101/1001/front_en.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/157/101/1001/front_en.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901571011001"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901571011001",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "5G",
+    "names": {
+     "EN": "5 g",
+     "HI": "5 ग्राम",
+     "GU": "5 ગ્રામ"
+    },
+    "skuSuffix": "5G",
+    "barcode": "8901571010790",
+    "attributes": {
+     "size": "5 g",
+     "netQuantity": 5.0,
+     "netUnit": "g"
+    },
+    "weight": 5.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/157/101/0790/front_en.11.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/157/101/0790/front_en.11.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901571010790"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901571010790",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901571011001",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/157/101/1001/front_en.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/157/101/1001/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901571011001"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901571011001",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_eno_fruit_salt_lemon",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "eno",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Eno Fruit Salt Lemon",
+   "HI": "ईनो फ्रूट सॉल्ट नींबू",
+   "GU": "ઈનો ફ્રૂટ સોલ્ટ લીંબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "acidity"
+   },
+   {
+    "language": "EN",
+    "value": "gas"
+   },
+   {
+    "language": "EN",
+    "value": "eeno"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/157/100/6854/front_en.23.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/157/100/6854/front_en.23.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901571006854"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901571006854",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "5G",
+    "names": {
+     "EN": "5 g",
+     "HI": "5 ग्राम",
+     "GU": "5 ગ્રામ"
+    },
+    "skuSuffix": "5G",
+    "barcode": "8901571006854",
+    "attributes": {
+     "size": "5 g",
+     "netQuantity": 5.0,
+     "netUnit": "g"
+    },
+    "weight": 5.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/157/100/6854/front_en.23.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/157/100/6854/front_en.23.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901571006854"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901571006854",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_dettol_antiseptic_liquid",
+  "categoryCode": "pharmacy_health_antiseptic",
+  "brandCode": "dettol",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dettol Antiseptic Liquid",
+   "HI": "डेटॉल एंटीसेप्टिक लिक्विड",
+   "GU": "ડેટોલ એન્ટિસેપ્ટિક લિક્વિડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "detol"
+   },
+   {
+    "language": "EN",
+    "value": "first aid"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/139/635/0309/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/635/0309/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901396350309"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901396350309",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "25ML",
+    "names": {
+     "EN": "25 ml",
+     "HI": "25 मिली",
+     "GU": "25 મિલી"
+    },
+    "skuSuffix": "25ML",
+    "barcode": "8901396350101",
+    "attributes": {
+     "size": "25 ml",
+     "netQuantity": 25.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/139/635/0101/front_mr.27.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/635/0101/front_mr.27.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901396350101"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901396350101",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "125ML",
+    "names": {
+     "EN": "125 ml",
+     "HI": "125 मिली",
+     "GU": "125 મિલી"
+    },
+    "skuSuffix": "125ML",
+    "barcode": "8901396350200",
+    "attributes": {
+     "size": "125 ml",
+     "netQuantity": 125.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/139/635/0200/front_en.14.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/635/0200/front_en.14.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901396350200"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901396350200",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901396324508",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/139/632/4508/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/139/632/4508/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901396324508"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901396324508",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250ML",
+    "names": {
+     "EN": "250 ml",
+     "HI": "250 मिली",
+     "GU": "250 મિલી"
+    },
+    "skuSuffix": "250ML",
+    "barcode": "8901396350309",
+    "attributes": {
+     "size": "250 ml",
+     "netQuantity": 250.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/139/635/0309/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/635/0309/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901396350309"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901396350309",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "550ML",
+    "names": {
+     "EN": "550 ml",
+     "HI": "550 मिली",
+     "GU": "550 મિલી"
+    },
+    "skuSuffix": "550ML",
+    "barcode": "8901396354604",
+    "attributes": {
+     "size": "550 ml",
+     "netQuantity": 550.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 50,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/139/635/4604/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/635/4604/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901396354604"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901396354604",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_savlon_antiseptic_disinfectant_liquid",
+  "categoryCode": "pharmacy_health_antiseptic",
+  "brandCode": "savlon",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Savlon Antiseptic Disinfectant Liquid",
+   "HI": "सैवलॉन एंटीसेप्टिक लिक्विड",
+   "GU": "સેવલોન એન્ટિસેપ્ટિક લિક્વિડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "first aid"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/891/172/507/3106/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/891/172/507/3106/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8911725073106"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8911725073106",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50ML",
+    "names": {
+     "EN": "50 ml",
+     "HI": "50 मिली",
+     "GU": "50 મિલી"
+    },
+    "skuSuffix": "50ML",
+    "barcode": "8901725973117",
+    "attributes": {
+     "size": "50 ml",
+     "netQuantity": 50.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/172/597/3117/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/172/597/3117/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901725973117"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901725973117",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100ML",
+    "names": {
+     "EN": "100 ml",
+     "HI": "100 मिली",
+     "GU": "100 મિલી"
+    },
+    "skuSuffix": "100ML",
+    "barcode": "8901725973124",
+    "attributes": {
+     "size": "100 ml",
+     "netQuantity": 100.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/172/597/3124/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/597/3124/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901725973124"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901725973124",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500ML",
+    "names": {
+     "EN": "500 ml",
+     "HI": "500 मिली",
+     "GU": "500 મિલી"
+    },
+    "skuSuffix": "500ML",
+    "barcode": "8911725073106",
+    "attributes": {
+     "size": "500 ml",
+     "netQuantity": 500.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/891/172/507/3106/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/891/172/507/3106/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8911725073106"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8911725073106",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_himalaya_antiseptic_cream",
+  "categoryCode": "pharmacy_health_antiseptic",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Antiseptic Cream",
+   "HI": "हिमालया एंटीसेप्टिक क्रीम",
+   "GU": "હિમાલયા એન્ટિસેપ્ટિક ક્રીમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "first aid"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/113/850/9026/front_en.6.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/113/850/9026/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901138509026"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901138509026",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "20G",
+    "names": {
+     "EN": "20 g",
+     "HI": "20 ग्राम",
+     "GU": "20 ગ્રામ"
+    },
+    "skuSuffix": "20G",
+    "barcode": "8901138509026",
+    "attributes": {
+     "size": "20 g",
+     "netQuantity": 20.0,
+     "netUnit": "g"
+    },
+    "weight": 20.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/113/850/9026/front_en.6.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/113/850/9026/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901138509026"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901138509026",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_vicks_vaporub",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "vicks",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Vicks VapoRub",
+   "HI": "विक्स वेपोरब",
+   "GU": "વિક્સ વેપોરબ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   },
+   {
+    "language": "EN",
+    "value": "vix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/498/717/624/4987/front_en.10.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/624/4987/front_en.10.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/4987176244987"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/4987176244987",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "25ML",
+    "names": {
+     "EN": "25 ml",
+     "HI": "25 मिली",
+     "GU": "25 મિલી"
+    },
+    "skuSuffix": "25ML",
+    "barcode": "4987176191205",
+    "attributes": {
+     "size": "25 ml",
+     "netQuantity": 25.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/498/717/619/1205/front_en.27.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/619/1205/front_en.27.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/4987176191205"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/4987176191205",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "50ML",
+    "names": {
+     "EN": "50 ml",
+     "HI": "50 मिली",
+     "GU": "50 મિલી"
+    },
+    "skuSuffix": "50ML",
+    "barcode": "4987176244987",
+    "attributes": {
+     "size": "50 ml",
+     "netQuantity": 50.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/498/717/624/4987/front_en.10.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/624/4987/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/4987176244987"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/4987176244987",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_vicks_vaporub_xtra_strong",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "vicks",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Vicks VapoRub Xtra Strong",
+   "HI": "विक्स वेपोरब एक्स्ट्रा स्ट्रॉन्ग",
+   "GU": "વિક્સ વેપોરબ એક્સ્ટ્રા સ્ટ્રોંગ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   },
+   {
+    "language": "EN",
+    "value": "vix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/498/717/614/7349/front_en.12.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/614/7349/front_en.12.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/4987176147349"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/4987176147349",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50ML",
+    "names": {
+     "EN": "50 ml",
+     "HI": "50 मिली",
+     "GU": "50 મિલી"
+    },
+    "skuSuffix": "50ML",
+    "barcode": "4987176147349",
+    "attributes": {
+     "size": "50 ml",
+     "netQuantity": 50.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/498/717/614/7349/front_en.12.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/614/7349/front_en.12.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/4987176147349"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/4987176147349",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_vicks_babyrub",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "vicks",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Vicks BabyRub",
+   "HI": "विक्स बेबीरब",
+   "GU": "વિક્સ બેબીરબ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby balm"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   },
+   {
+    "language": "EN",
+    "value": "vix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/498/717/616/8399/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/616/8399/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/4987176168399"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/4987176168399",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "25ML",
+    "names": {
+     "EN": "25 ml",
+     "HI": "25 मिली",
+     "GU": "25 મિલી"
+    },
+    "skuSuffix": "25ML",
+    "barcode": "4987176168405",
+    "attributes": {
+     "size": "25 ml",
+     "netQuantity": 25.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/498/717/616/8405/front_en.11.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/616/8405/front_en.11.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/4987176168405"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/4987176168405",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "50ML",
+    "names": {
+     "EN": "50 ml",
+     "HI": "50 मिली",
+     "GU": "50 મિલી"
+    },
+    "skuSuffix": "50ML",
+    "barcode": "4987176168399",
+    "attributes": {
+     "size": "50 ml",
+     "netQuantity": 50.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/498/717/616/8399/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/616/8399/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/4987176168399"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/4987176168399",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_vicks_inhaler",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "vicks",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Vicks Inhaler",
+   "HI": "विक्स इनहेलर",
+   "GU": "વિક્સ ઇન્હેલર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "nak"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   },
+   {
+    "language": "EN",
+    "value": "vix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/498/717/613/1331/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/613/1331/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/4987176131331"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/4987176131331",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "0_5ML",
+    "names": {
+     "EN": "0.5 ml",
+     "HI": "0.5 मिली",
+     "GU": "0.5 મિલી"
+    },
+    "skuSuffix": "0_5ML",
+    "barcode": "4987176131331",
+    "attributes": {
+     "size": "0.5 ml",
+     "netQuantity": 0.5,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/498/717/613/1331/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/613/1331/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/4987176131331"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/4987176131331",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": "4987176191380",
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/498/717/619/1380/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/619/1380/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/4987176191380"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/4987176191380",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_vicks_cough_drops_ginger",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "vicks",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Vicks Cough Drops Ginger",
+   "HI": "विक्स कफ ड्रॉप्स अदरक",
+   "GU": "વિક્સ કફ ડ્રોપ્સ આદુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "goli"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "udhras"
+   },
+   {
+    "language": "EN",
+    "value": "vix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/498/717/603/3697/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/603/3697/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/4987176033697"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/4987176033697",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "20PCS",
+    "names": {
+     "EN": "20 pcs",
+     "HI": "20 पीस",
+     "GU": "20 પીસ"
+    },
+    "skuSuffix": "20PCS",
+    "barcode": "4987176033697",
+    "attributes": {
+     "size": "20 pcs",
+     "netQuantity": 20.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/498/717/603/3697/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/603/3697/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/4987176033697"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/4987176033697",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_vicks_medicated_throat_lozenges",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "vicks",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Vicks Medicated Throat Lozenges",
+   "HI": "विक्स थ्रोट लोज़ेंजेस",
+   "GU": "વિક્સ થ્રોટ લોઝેન્જીસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "goli"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "udhras"
+   },
+   {
+    "language": "EN",
+    "value": "vix"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/498/717/626/5395/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/626/5395/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/4987176265395"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/4987176265395",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "40G",
+    "names": {
+     "EN": "40 g",
+     "HI": "40 ग्राम",
+     "GU": "40 ગ્રામ"
+    },
+    "skuSuffix": "40G",
+    "barcode": "4987176265395",
+    "attributes": {
+     "size": "40 g",
+     "netQuantity": 40.0,
+     "netUnit": "g"
+    },
+    "weight": 40.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/498/717/626/5395/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/498/717/626/5395/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/4987176265395"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/4987176265395",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_zandu_balm",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "zandu_balm",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Zandu Balm",
+   "HI": "ज़ंडू बाम",
+   "GU": "ઝંડુ બામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "headache"
+   },
+   {
+    "language": "EN",
+    "value": "sir dard"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   },
+   {
+    "language": "EN",
+    "value": "jhandu balm"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/124/870/1488/front_en.8.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/124/870/1488/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901248701488"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901248701488",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50ML",
+    "names": {
+     "EN": "50 ml",
+     "HI": "50 मिली",
+     "GU": "50 મિલી"
+    },
+    "skuSuffix": "50ML",
+    "barcode": "8901248701488",
+    "attributes": {
+     "size": "50 ml",
+     "netQuantity": 50.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/124/870/1488/front_en.8.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/124/870/1488/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901248701488"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901248701488",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_amrutanjan_extra_power_pain_balm",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "amrutanjan",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amrutanjan Extra Power Pain Balm",
+   "HI": "अमृतांजन एक्स्ट्रा पावर बाम",
+   "GU": "અમૃતાંજન એક્સ્ટ્રા પાવર બામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "headache"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/180/300/1404/front_en.8.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/180/300/1404/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901803001404"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901803001404",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50ML",
+    "names": {
+     "EN": "50 ml",
+     "HI": "50 मिली",
+     "GU": "50 મિલી"
+    },
+    "skuSuffix": "50ML",
+    "barcode": "8901803001404",
+    "attributes": {
+     "size": "50 ml",
+     "netQuantity": 50.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/180/300/1404/front_en.8.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/180/300/1404/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901803001404"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901803001404",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_iodex_balm",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "iodex",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Iodex Balm",
+   "HI": "आयोडेक्स बाम",
+   "GU": "આયોડેક્સ બામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "dard"
+   },
+   {
+    "language": "EN",
+    "value": "dukhavo"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/157/101/2459/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/157/101/2459/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901571012459"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901571012459",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "40G",
+    "names": {
+     "EN": "40 g",
+     "HI": "40 ग्राम",
+     "GU": "40 ગ્રામ"
+    },
+    "skuSuffix": "40G",
+    "barcode": "8901571012459",
+    "attributes": {
+     "size": "40 g",
+     "netQuantity": 40.0,
+     "netUnit": "g"
+    },
+    "weight": 40.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/157/101/2459/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/157/101/2459/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901571012459"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901571012459",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_moov_pain_relief_cream",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "moov",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Moov Pain Relief Cream",
+   "HI": "मूव पेन रिलीफ क्रीम",
+   "GU": "મૂવ પેઇન રિલીફ ક્રીમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dard"
+   },
+   {
+    "language": "EN",
+    "value": "kamar dard"
+   },
+   {
+    "language": "EN",
+    "value": "muv"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/117/710/0505/front_en.7.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/117/710/0505/front_en.7.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901177100505"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901177100505",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "15G",
+    "names": {
+     "EN": "15 g",
+     "HI": "15 ग्राम",
+     "GU": "15 ગ્રામ"
+    },
+    "skuSuffix": "15G",
+    "barcode": "8901177100857",
+    "attributes": {
+     "size": "15 g",
+     "netQuantity": 15.0,
+     "netUnit": "g"
+    },
+    "weight": 15.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/117/710/0857/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/117/710/0857/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901177100857"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901177100857",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "30G",
+    "names": {
+     "EN": "30 g",
+     "HI": "30 ग्राम",
+     "GU": "30 ગ્રામ"
+    },
+    "skuSuffix": "30G",
+    "barcode": "8901177104008",
+    "attributes": {
+     "size": "30 g",
+     "netQuantity": 30.0,
+     "netUnit": "g"
+    },
+    "weight": 30.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/117/710/4008/front_en.10.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/117/710/4008/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901177104008"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901177104008",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": "8901177100505",
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/117/710/0505/front_en.7.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/117/710/0505/front_en.7.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901177100505"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901177100505",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_volini_pain_relief_gel",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "volini",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Volini Pain Relief Gel",
+   "HI": "वोलिनी पेन रिलीफ जेल",
+   "GU": "વોલિની પેઇન રિલીફ જેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dard"
+   },
+   {
+    "language": "EN",
+    "value": "dukhavo"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/129/601/6961/front_en.4.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/129/601/6961/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901296016961"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901296016961",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": "8901296016961",
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/129/601/6961/front_en.4.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/129/601/6961/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901296016961"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901296016961",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_volini_pain_relief_spray",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "volini",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Volini Pain Relief Spray",
+   "HI": "वोलिनी पेन रिलीफ स्प्रे",
+   "GU": "વોલિની પેઇન રિલીફ સ્પ્રે"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dard"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/129/603/8550/front_en.4.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/129/603/8550/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901296038550"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901296038550",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "15G",
+    "names": {
+     "EN": "15 g",
+     "HI": "15 ग्राम",
+     "GU": "15 ગ્રામ"
+    },
+    "skuSuffix": "15G",
+    "barcode": "3948296024690",
+    "attributes": {
+     "size": "15 g",
+     "netQuantity": 15.0,
+     "netUnit": "g"
+    },
+    "weight": 15.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/394/829/602/4690/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/394/829/602/4690/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/3948296024690"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/3948296024690",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "40G",
+    "names": {
+     "EN": "40 g",
+     "HI": "40 ग्राम",
+     "GU": "40 ગ્રામ"
+    },
+    "skuSuffix": "40G",
+    "barcode": "8901296038550",
+    "attributes": {
+     "size": "40 g",
+     "netQuantity": 40.0,
+     "netUnit": "g"
+    },
+    "weight": 40.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/129/603/8550/front_en.4.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/129/603/8550/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901296038550"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901296038550",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_mentho_plus_balm",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "mentho_plus",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Mentho Plus Balm",
+   "HI": "मेंथो प्लस बाम",
+   "GU": "મેન્થો પ્લસ બામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "headache"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/124/822/6141/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/124/822/6141/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901248226141"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901248226141",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "9ML",
+    "names": {
+     "EN": "9 ml",
+     "HI": "9 मिली",
+     "GU": "9 મિલી"
+    },
+    "skuSuffix": "9ML",
+    "barcode": "8901248226141",
+    "attributes": {
+     "size": "9 ml",
+     "netQuantity": 9.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/124/822/6141/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/124/822/6141/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901248226141"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901248226141",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_himalaya_cold_balm",
+  "categoryCode": "pharmacy_health_balm",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Cold Balm",
+   "HI": "हिमालया कोल्ड बाम",
+   "GU": "હિમાલયા કોલ્ડ બામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/850/0443/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/850/0443/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138500443"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138500443",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "45G",
+    "names": {
+     "EN": "45 g",
+     "HI": "45 ग्राम",
+     "GU": "45 ગ્રામ"
+    },
+    "skuSuffix": "45G",
+    "barcode": "8901138500443",
+    "attributes": {
+     "size": "45 g",
+     "netQuantity": 45.0,
+     "netUnit": "g"
+    },
+    "weight": 45.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/850/0443/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/850/0443/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138500443"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138500443",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_woodwards_gripe_water",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "woodwards",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Woodward's Gripe Water",
+   "HI": "वुडवर्ड्स ग्राइप वॉटर",
+   "GU": "વુડવર્ડ્સ ગ્રાઇપ વોટર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby gas"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/261/800/0026/front_en.5.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/261/800/0026/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8902618000026"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8902618000026",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8902618000026",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/261/800/0026/front_en.5.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/261/800/0026/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8902618000026"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8902618000026",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_patanjali_lavan_bhaskar_churna",
+  "categoryCode": "pharmacy_health_digestive",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Lavan Bhaskar Churna",
+   "HI": "पतंजलि लवणभास्कर चूर्ण",
+   "GU": "પતંજલિ લવણભાસ્કર ચૂર્ણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "churan"
+   },
+   {
+    "language": "EN",
+    "value": "gas"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/404/911/0855/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/404/911/0855/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8904049110855"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8904049110855",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8904049110855",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/404/911/0855/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/404/911/0855/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8904049110855"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8904049110855",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_patanjali_ashwagandha_powder",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Ashwagandha Powder",
+   "HI": "पतंजलि अश्वगंधा पाउडर",
+   "GU": "પતંજલિ અશ્વગંધા પાવડર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "asgandh"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/404/911/0183/front_en.5.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/404/911/0183/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8904049110183"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8904049110183",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8904049110183",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/404/911/0183/front_en.5.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/404/911/0183/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8904049110183"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8904049110183",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_patanjali_shunthi_churna",
+  "categoryCode": "pharmacy_health_wellness",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Shunthi Churna",
+   "HI": "पतंजलि शुंठी चूर्ण",
+   "GU": "પતંજલિ સૂંઠ ચૂર્ણ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sonth"
+   },
+   {
+    "language": "EN",
+    "value": "sunth"
+   },
+   {
+    "language": "EN",
+    "value": "dry ginger"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/404/911/2156/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/404/911/2156/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8904049112156"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8904049112156",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8904049112156",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/404/911/2156/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/404/911/2156/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8904049112156"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8904049112156",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_electral_ors_powder",
+  "categoryCode": "pharmacy_health_ors",
+  "brandCode": "electral",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Electral ORS Powder",
+   "HI": "इलेक्ट्राल ओआरएस पाउडर",
+   "GU": "ઇલેક્ટ્રાલ ઓઆરએસ પાવડર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ors"
+   },
+   {
+    "language": "EN",
+    "value": "dehydration"
+   },
+   {
+    "language": "EN",
+    "value": "namak cheeni"
+   },
+   {
+    "language": "EN",
+    "value": "loose motion"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/234/601/2353/front_en.13.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/234/601/2353/front_en.13.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902346012353"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902346012353",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "21_8G",
+    "names": {
+     "EN": "21.8 g",
+     "HI": "21.8 ग्राम",
+     "GU": "21.8 ગ્રામ"
+    },
+    "skuSuffix": "21_8G",
+    "barcode": "8902346012353",
+    "attributes": {
+     "size": "21.8 g",
+     "netQuantity": 21.8,
+     "netUnit": "g"
+    },
+    "weight": 21.8,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/234/601/2353/front_en.13.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/234/601/2353/front_en.13.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902346012353"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902346012353",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_electral_ors_orange",
+  "categoryCode": "pharmacy_health_ors",
+  "brandCode": "electral",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Electral ORS Orange",
+   "HI": "इलेक्ट्राल ओआरएस ऑरेंज",
+   "GU": "ઇલેક્ટ્રાલ ઓઆરએસ ઓરેન્જ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ors"
+   },
+   {
+    "language": "EN",
+    "value": "dehydration"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/234/601/2414/front_en.6.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/234/601/2414/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902346012414"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902346012414",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "4_4G",
+    "names": {
+     "EN": "4.4 g",
+     "HI": "4.4 ग्राम",
+     "GU": "4.4 ગ્રામ"
+    },
+    "skuSuffix": "4_4G",
+    "barcode": "8902346012414",
+    "attributes": {
+     "size": "4.4 g",
+     "netQuantity": 4.4,
+     "netUnit": "g"
+    },
+    "weight": 4.4,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/234/601/2414/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/234/601/2414/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902346012414"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902346012414",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_prolyte_ors_drink_orange",
+  "categoryCode": "pharmacy_health_ors",
+  "brandCode": "prolyte",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cipla Prolyte ORS Drink Orange",
+   "HI": "सिप्ला प्रोलाइट ओआरएस ऑरेंज",
+   "GU": "સિપ્લા પ્રોલાઇટ ઓઆરએસ ઓરેન્જ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ors"
+   },
+   {
+    "language": "EN",
+    "value": "dehydration"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/111/725/0000/front_en.7.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/111/725/0000/front_en.7.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901117250000"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901117250000",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901117250000",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/111/725/0000/front_en.7.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/111/725/0000/front_en.7.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901117250000"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901117250000",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_prolyte_ors_drink_apple",
+  "categoryCode": "pharmacy_health_ors",
+  "brandCode": "prolyte",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Cipla Prolyte ORS Drink Apple",
+   "HI": "सिप्ला प्रोलाइट ओआरएस एप्पल",
+   "GU": "સિપ્લા પ્રોલાઇટ ઓઆરએસ એપલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ors"
+   },
+   {
+    "language": "EN",
+    "value": "dehydration"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/111/724/9998/front_en.10.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/111/724/9998/front_en.10.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901117249998"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901117249998",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901117249998",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/111/724/9998/front_en.10.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/111/724/9998/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901117249998"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901117249998",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "pharmacy_oralyte_ors_powder_orange",
+  "categoryCode": "pharmacy_health_ors",
+  "brandCode": "oralyte",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Oralyte ORS Powder Orange",
+   "HI": "ओरालाइट ओआरएस ऑरेंज",
+   "GU": "ઓરાલાઇટ ઓઆરએસ ઓરેન્જ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ors"
+   },
+   {
+    "language": "EN",
+    "value": "dehydration"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/425/060/3962/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/425/060/3962/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904250603962"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904250603962",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "21G",
+    "names": {
+     "EN": "21 g",
+     "HI": "21 ग्राम",
+     "GU": "21 ગ્રામ"
+    },
+    "skuSuffix": "21G",
+    "barcode": "8904250603962",
+    "attributes": {
+     "size": "21 g",
+     "netQuantity": 21.0,
+     "netUnit": "g"
+    },
+    "weight": 21.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/425/060/3962/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/425/060/3962/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904250603962"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904250603962",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

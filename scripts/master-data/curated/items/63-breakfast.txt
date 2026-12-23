@@ -38,13 +38,11 @@
 @breakfast_oats morton
 ~ Oats|~ ओट्स|~ ઓટ્સ||f15510=500g
 @instant_frozen mccain
-~ French Fries|~ फ्रेंच फ्राइज़|~ ફ્રેન્ચ ફ્રાઈઝ|finger chips|f17300=?
-~ Smiles|~ स्माइल्स|~ સ્માઇલ્સ|aloo smiley|f16505=?
-~ Aloo Tikki|~ आलू टिक्की|~ આલુ ટિક્કી|tikki|f17811=?
+~ Smiles|~ स्माइल्स|~ સ્માઇલ્સ|aloo smiley|f16505=415g^
+~ Aloo Tikki|~ आलू टिक्की|~ આલુ ટિક્કી|tikki|f17811=400g^
 ~ Chilli Garlic Potato Bites|~ चिली गार्लिक पोटैटो बाइट्स|~ ચિલી ગાર્લિક પોટેટો બાઇટ્સ||f18090=700g
 ~ Potato Cheese Shotz|~ पोटैटो चीज़ शॉट्स|~ પોટેટો ચીઝ શોટ્સ||f584=400g
 ~ Veggie Cheesy Nuggets|~ चीज़ी नगेट्स|~ ચીઝી નગેટ્સ||f27448=400g
-~ Mini Samosa|~ मिनी समोसा|~ મિની સમોસા|samosa|f24602=?
 @instant_frozen yummiez
 ~ Cheese Corn Nuggets|~ चीज़ कॉर्न नगेट्स|~ ચીઝ કોર્ન નગેટ્સ||f37081=140g
 ~ Frozen Green Peas|~ फ्रोज़न मटर|~ ફ્રોઝન વટાણા|matar;vatana|f29809=500g

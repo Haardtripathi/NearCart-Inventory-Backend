@@ -1,0 +1,1886 @@
+[
+ {
+  "code": "grocery_amulspray_infant_milk_food",
+  "categoryCode": "grocery_baby_food",
+  "brandCode": "amul",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amulspray Infant Milk Food",
+   "HI": "अमूलस्प्रे इन्फैंट मिल्क फूड",
+   "GU": "અમૂલસ્પ્રે ઇન્ફન્ટ મિલ્ક ફૂડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "amul spray"
+   },
+   {
+    "language": "EN",
+    "value": "milk powder"
+   },
+   {
+    "language": "HI",
+    "value": "दूध पाउडर"
+   },
+   {
+    "language": "GU",
+    "value": "દૂધ પાવડર"
+   },
+   {
+    "language": "EN",
+    "value": "baby food"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/126/208/0033/front_en.18.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/208/0033/front_en.18.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901262080033"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901262080033",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "21G",
+    "names": {
+     "EN": "21 g",
+     "HI": "21 ग्राम",
+     "GU": "21 ગ્રામ"
+    },
+    "skuSuffix": "21G",
+    "barcode": "8901262080279",
+    "attributes": {
+     "size": "21 g",
+     "netQuantity": 21.0,
+     "netUnit": "g"
+    },
+    "weight": 21.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/208/0279/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/208/0279/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262080279"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262080279",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8901262080118",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/208/0118/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/208/0118/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262080118"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262080118",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901262080033",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/208/0033/front_en.18.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/208/0033/front_en.18.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262080033"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262080033",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_powder",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Powder",
+   "HI": "जॉनसन बेबी पाउडर",
+   "GU": "જોહ્ન્સન બેબી પાવડર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby powder"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6562/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6562/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012116562"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012116562",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901012116562",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6562/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6562/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116562"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116562",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_cream",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Cream",
+   "HI": "जॉनसन बेबी क्रीम",
+   "GU": "જોહ્ન્સન બેબી ક્રીમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby cream"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6814/front_en.5.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6814/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012116814"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012116814",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "30G",
+    "names": {
+     "EN": "30 g",
+     "HI": "30 ग्राम",
+     "GU": "30 ગ્રામ"
+    },
+    "skuSuffix": "30G",
+    "barcode": "8901012116807",
+    "attributes": {
+     "size": "30 g",
+     "netQuantity": 30.0,
+     "netUnit": "g"
+    },
+    "weight": 30.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6807/front_xx.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6807/front_xx.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116807"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116807",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": "8901012116814",
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6814/front_en.5.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6814/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116814"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116814",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_no_more_tears_shampoo",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby No More Tears Shampoo",
+   "HI": "जॉनसन बेबी शैंपू",
+   "GU": "જોહ્ન્સન બેબી શેમ્પૂ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby shampoo"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6920/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6920/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012116920"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012116920",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50ML",
+    "names": {
+     "EN": "50 ml",
+     "HI": "50 मिली",
+     "GU": "50 મિલી"
+    },
+    "skuSuffix": "50ML",
+    "barcode": "8901012116913",
+    "attributes": {
+     "size": "50 ml",
+     "netQuantity": 50.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6913/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6913/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116913"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116913",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100ML",
+    "names": {
+     "EN": "100 ml",
+     "HI": "100 मिली",
+     "GU": "100 મિલી"
+    },
+    "skuSuffix": "100ML",
+    "barcode": "8901012116920",
+    "attributes": {
+     "size": "100 ml",
+     "netQuantity": 100.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6920/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6920/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116920"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116920",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_oil_with_vitamin_e",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Oil with Vitamin E",
+   "HI": "जॉनसन बेबी तेल",
+   "GU": "જોહ્ન્સન બેબી તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby oil"
+   },
+   {
+    "language": "EN",
+    "value": "malish"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6715/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6715/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012116715"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012116715",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100ML",
+    "names": {
+     "EN": "100 ml",
+     "HI": "100 मिली",
+     "GU": "100 મિલી"
+    },
+    "skuSuffix": "100ML",
+    "barcode": "8901012116715",
+    "attributes": {
+     "size": "100 ml",
+     "netQuantity": 100.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6715/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6715/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116715"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116715",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_milk_rice_cream",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Milk + Rice Cream",
+   "HI": "जॉनसन बेबी मिल्क राइस क्रीम",
+   "GU": "જોહ્ન્સન બેબી મિલ્ક રાઇસ ક્રીમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby cream"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/7019/front_en.4.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/7019/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012117019"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012117019",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901012117019",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/7019/front_en.4.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/7019/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012117019"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012117019",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_blossoms_soap",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Blossoms Soap",
+   "HI": "जॉनसन बेबी ब्लॉसम साबुन",
+   "GU": "જોહ્ન્સન બેબી બ્લોસમ સાબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby soap"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6678/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6678/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012116678"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012116678",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "75G",
+    "names": {
+     "EN": "75 g",
+     "HI": "75 ग्राम",
+     "GU": "75 ગ્રામ"
+    },
+    "skuSuffix": "75G",
+    "barcode": "8901012116678",
+    "attributes": {
+     "size": "75 g",
+     "netQuantity": 75.0,
+     "netUnit": "g"
+    },
+    "weight": 75.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6678/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6678/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116678"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116678",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_skincare_wipes",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Skincare Wipes",
+   "HI": "जॉनसन बेबी वाइप्स",
+   "GU": "જોહ્ન્સન બેબી વાઇપ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby wipes"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/9259/front_en.6.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/9259/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012119259"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012119259",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "72PCS",
+    "names": {
+     "EN": "72 pcs",
+     "HI": "72 पीस",
+     "GU": "72 પીસ"
+    },
+    "skuSuffix": "72PCS",
+    "barcode": "8901012119259",
+    "attributes": {
+     "size": "72 pcs",
+     "netQuantity": 72.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/9259/front_en.6.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/9259/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012119259"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012119259",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_cotton_buds",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Cotton Buds",
+   "HI": "जॉनसन बेबी कॉटन बड्स",
+   "GU": "જોહ્ન્સન બેબી કોટન બડ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ear buds"
+   },
+   {
+    "language": "EN",
+    "value": "kaan"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901012155080"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901012155080",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "75PCS",
+    "names": {
+     "EN": "75 pcs",
+     "HI": "75 पीस",
+     "GU": "75 પીસ"
+    },
+    "skuSuffix": "75PCS",
+    "barcode": "8901012155080",
+    "attributes": {
+     "size": "75 pcs",
+     "netQuantity": 75.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/101/215/5080/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901012155080"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901012155080",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_soap",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Soap",
+   "HI": "जॉनसन बेबी साबुन",
+   "GU": "જોહ્ન્સન બેબી સાબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sabun"
+   },
+   {
+    "language": "EN",
+    "value": "sabu"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012116647"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012116647",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "75G",
+    "names": {
+     "EN": "75 g",
+     "HI": "75 ग्राम",
+     "GU": "75 ગ્રામ"
+    },
+    "skuSuffix": "75G",
+    "barcode": "8901012116647",
+    "attributes": {
+     "size": "75 g",
+     "netQuantity": 75.0,
+     "netUnit": "g"
+    },
+    "weight": 75.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116647"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116647",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_himalaya_baby_powder",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Baby Powder",
+   "HI": "हिमालया बेबी पाउडर",
+   "GU": "હિમાલયા બેબી પાવડર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/851/3153/front_en.17.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/3153/front_en.17.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138513153"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138513153",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8901138513153",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/851/3153/front_en.17.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/3153/front_en.17.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138513153"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138513153",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_himalaya_baby_cream",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Baby Cream",
+   "HI": "हिमालया बेबी क्रीम",
+   "GU": "હિમાલયા બેબી ક્રીમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/851/1494/front_en.11.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/1494/front_en.11.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138511494"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138511494",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100ML",
+    "names": {
+     "EN": "100 ml",
+     "HI": "100 मिली",
+     "GU": "100 મિલી"
+    },
+    "skuSuffix": "100ML",
+    "barcode": "8901138511494",
+    "attributes": {
+     "size": "100 ml",
+     "netQuantity": 100.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/851/1494/front_en.11.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/1494/front_en.11.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138511494"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138511494",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_himalaya_baby_lotion",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Baby Lotion",
+   "HI": "हिमालया बेबी लोशन",
+   "GU": "હિમાલયા બેબી લોશન"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/851/1470/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/1470/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138511470"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138511470",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901138511470",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/851/1470/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/1470/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138511470"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138511470",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_himalaya_baby_massage_oil",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Baby Massage Oil",
+   "HI": "हिमालया बेबी मसाज ऑयल",
+   "GU": "હિમાલયા બેબી મસાજ ઓઇલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "malish tel"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/851/1739/front_en.12.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/1739/front_en.12.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138511739"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138511739",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100ML",
+    "names": {
+     "EN": "100 ml",
+     "HI": "100 मिली",
+     "GU": "100 મિલી"
+    },
+    "skuSuffix": "100ML",
+    "barcode": "8901138511739",
+    "attributes": {
+     "size": "100 ml",
+     "netQuantity": 100.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/851/1739/front_en.12.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/1739/front_en.12.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138511739"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138511739",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_himalaya_gentle_baby_shampoo",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Gentle Baby Shampoo",
+   "HI": "हिमालया बेबी शैंपू",
+   "GU": "હિમાલયા બેબી શેમ્પૂ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/851/1449/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/1449/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138511449"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138511449",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100ML",
+    "names": {
+     "EN": "100 ml",
+     "HI": "100 मिली",
+     "GU": "100 મિલી"
+    },
+    "skuSuffix": "100ML",
+    "barcode": "8901138511449",
+    "attributes": {
+     "size": "100 ml",
+     "netQuantity": 100.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/851/1449/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/1449/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138511449"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138511449",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_himalaya_gentle_baby_bath",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Gentle Baby Bath",
+   "HI": "हिमालया बेबी बाथ",
+   "GU": "હિમાલયા બેબી બાથ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby wash"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/851/2903/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/2903/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138512903"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138512903",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901138512903",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/851/2903/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/851/2903/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138512903"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138512903",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_himalaya_baby_soap",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Baby Soap",
+   "HI": "हिमालया बेबी साबुन",
+   "GU": "હિમાલયા બેબી સાબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/882/2217/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/882/2217/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138822217"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138822217",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "75G",
+    "names": {
+     "EN": "75 g",
+     "HI": "75 ग्राम",
+     "GU": "75 ગ્રામ"
+    },
+    "skuSuffix": "75G",
+    "barcode": "8901138822217",
+    "attributes": {
+     "size": "75 g",
+     "netQuantity": 75.0,
+     "netUnit": "g"
+    },
+    "weight": 75.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/882/2217/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/882/2217/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138822217"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138822217",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_himalaya_diaper_rash_cream",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "himalaya",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Himalaya Diaper Rash Cream",
+   "HI": "हिमालया डायपर रैश क्रीम",
+   "GU": "હિમાલયા ડાયપર રેશ ક્રીમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "himalya"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/884/5001/front_en.9.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/884/5001/front_en.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138845001"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901138845001",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901138845001",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/113/884/5001/front_en.9.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/884/5001/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901138845001"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901138845001",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tulips_cotton_buds",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "tulips",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tulips Cotton Buds",
+   "HI": "ट्यूलिप्स कॉटन बड्स",
+   "GU": "ટ્યુલિપ્સ કોટન બડ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "ear buds"
+   },
+   {
+    "language": "EN",
+    "value": "kaan"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/411/740/0734/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/411/740/0734/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904117400734"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904117400734",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100PCS",
+    "names": {
+     "EN": "100 pcs",
+     "HI": "100 पीस",
+     "GU": "100 પીસ"
+    },
+    "skuSuffix": "100PCS",
+    "barcode": "8904117400734",
+    "attributes": {
+     "size": "100 pcs",
+     "netQuantity": 100.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/411/740/0734/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/411/740/0734/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904117400734"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904117400734",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_pampers_baby_diaper_pants_xl",
+  "categoryCode": "grocery_baby_diapers",
+  "brandCode": "pampers",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pampers Baby Diaper Pants XL",
+   "HI": "पैम्पर्स डायपर XL",
+   "GU": "પેમ્પર્સ ડાયપર XL"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "diaper"
+   },
+   {
+    "language": "EN",
+    "value": "nappy"
+   },
+   {
+    "language": "EN",
+    "value": "pampers"
+   },
+   {
+    "language": "HI",
+    "value": "डायपर"
+   },
+   {
+    "language": "GU",
+    "value": "ડાયપર"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/498/717/616/4155/front_en.5.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/616/4155/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/4987176164155"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/4987176164155",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "2PCS",
+    "names": {
+     "EN": "2 pcs",
+     "HI": "2 पीस",
+     "GU": "2 પીસ"
+    },
+    "skuSuffix": "2PCS",
+    "barcode": "4987176164155",
+    "attributes": {
+     "size": "2 pcs",
+     "netQuantity": 2.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/498/717/616/4155/front_en.5.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/498/717/616/4155/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/4987176164155"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/4987176164155",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

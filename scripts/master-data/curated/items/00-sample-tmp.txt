@@ -1,5 +1,0 @@
-loose_tomato|grocery_fresh_vegetables||Tomato|टमाटर|ટામેટા|tamatar;tameta|@250g @500g* @1kg
-loose_onion|grocery_fresh_vegetables||Onion|प्याज|ડુંગળી|pyaz;pyaj;dungli;kanda|@500g @1kg* @2kg
-loose_potato|grocery_fresh_vegetables||Potato|आलू|બટાકા|aloo;alu;bataka;batata|@500g @1kg* @2kg
-loose_okra|grocery_fresh_vegetables||Okra (Bhindi)|भिंडी|ભીંડા|bhindi;bhinda;ladyfinger;lady finger|@250g* @500g @1kg
-loose_banana|grocery_fresh_fruits||Banana|केला|કેળા|kela;kelu|@6pcs @12pcs*

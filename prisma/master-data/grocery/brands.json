@@ -1,0 +1,2855 @@
+[
+ {
+  "code": "amul",
+  "names": {
+   "EN": "Amul",
+   "HI": "अमूल",
+   "GU": "અમૂલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "parle",
+  "names": {
+   "EN": "Parle",
+   "HI": "पारले",
+   "GU": "પારલે"
+  },
+  "logo": null
+ },
+ {
+  "code": "britannia",
+  "names": {
+   "EN": "Britannia",
+   "HI": "ब्रिटानिया",
+   "GU": "બ્રિટાનિયા"
+  },
+  "logo": null
+ },
+ {
+  "code": "tata",
+  "names": {
+   "EN": "Tata",
+   "HI": "टाटा",
+   "GU": "ટાટા"
+  },
+  "logo": null
+ },
+ {
+  "code": "aashirvaad",
+  "names": {
+   "EN": "Aashirvaad",
+   "HI": "आशीर्वाद",
+   "GU": "આશીર્વાદ"
+  },
+  "logo": null
+ },
+ {
+  "code": "maggi",
+  "names": {
+   "EN": "Maggi",
+   "HI": "मैगी",
+   "GU": "મેગી"
+  },
+  "logo": null
+ },
+ {
+  "code": "fortune",
+  "names": {
+   "EN": "Fortune",
+   "HI": "फॉर्च्यून",
+   "GU": "ફોર્ચ્યુન"
+  },
+  "logo": null
+ },
+ {
+  "code": "kissan",
+  "names": {
+   "EN": "Kissan",
+   "HI": "किसान",
+   "GU": "કિસાન"
+  },
+  "logo": null
+ },
+ {
+  "code": "everest",
+  "names": {
+   "EN": "Everest",
+   "HI": "एवरेस्ट",
+   "GU": "એવરેસ્ટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "coca_cola",
+  "names": {
+   "EN": "Coca-Cola",
+   "HI": "कोका-कोला",
+   "GU": "કોકા-કોલા"
+  },
+  "logo": null
+ },
+ {
+  "code": "thums_up",
+  "names": {
+   "EN": "Thums Up",
+   "HI": "थम्स अप",
+   "GU": "થમ્સ અપ"
+  },
+  "logo": null
+ },
+ {
+  "code": "sprite",
+  "names": {
+   "EN": "Sprite",
+   "HI": "स्प्राइट",
+   "GU": "સ્પ્રાઇટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "kinley",
+  "names": {
+   "EN": "Kinley",
+   "HI": "किनले",
+   "GU": "કિનલે"
+  },
+  "logo": null
+ },
+ {
+  "code": "dettol",
+  "names": {
+   "EN": "Dettol",
+   "HI": "डेटॉल",
+   "GU": "ડેટોલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "johnsons_baby",
+  "names": {
+   "EN": "Johnson's Baby",
+   "HI": "जॉनसन बेबी",
+   "GU": "જોહ્ન્સન બેબી"
+  },
+  "logo": null
+ },
+ {
+  "code": "sagar",
+  "names": {
+   "EN": "Sagar",
+   "HI": "सागर",
+   "GU": "સાગર"
+  },
+  "logo": null
+ },
+ {
+  "code": "sumul",
+  "names": {
+   "EN": "Sumul",
+   "HI": "सुमुल",
+   "GU": "સુમુલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mother_dairy",
+  "names": {
+   "EN": "Mother Dairy",
+   "HI": "मदर डेयरी",
+   "GU": "મધર ડેરી"
+  },
+  "logo": null
+ },
+ {
+  "code": "gowardhan",
+  "names": {
+   "EN": "Gowardhan",
+   "HI": "गोवर्धन",
+   "GU": "ગોવર્ધન"
+  },
+  "logo": null
+ },
+ {
+  "code": "go_cheese",
+  "names": {
+   "EN": "Go",
+   "HI": "गो",
+   "GU": "ગો"
+  },
+  "logo": null
+ },
+ {
+  "code": "dlecta",
+  "names": {
+   "EN": "D'lecta",
+   "HI": "डीलेक्टा",
+   "GU": "ડીલેક્ટા"
+  },
+  "logo": null
+ },
+ {
+  "code": "milky_mist",
+  "names": {
+   "EN": "Milky Mist",
+   "HI": "मिल्की मिस्ट",
+   "GU": "મિલ્કી મિસ્ટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "epigamia",
+  "names": {
+   "EN": "Epigamia",
+   "HI": "एपिगेमिया",
+   "GU": "એપિગામિયા"
+  },
+  "logo": null
+ },
+ {
+  "code": "vadilal",
+  "names": {
+   "EN": "Vadilal",
+   "HI": "वाडीलाल",
+   "GU": "વાડીલાલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "havmor",
+  "names": {
+   "EN": "Havmor",
+   "HI": "हैवमोर",
+   "GU": "હેવમોર"
+  },
+  "logo": null
+ },
+ {
+  "code": "kwality_walls",
+  "names": {
+   "EN": "Kwality Wall's",
+   "HI": "क्वालिटी वॉल्स",
+   "GU": "ક્વોલિટી વોલ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "cream_bell",
+  "names": {
+   "EN": "Cream Bell",
+   "HI": "क्रीम बेल",
+   "GU": "ક્રીમ બેલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "sunfeast",
+  "names": {
+   "EN": "Sunfeast",
+   "HI": "सनफीस्ट",
+   "GU": "સનફીસ્ટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "unibic",
+  "names": {
+   "EN": "Unibic",
+   "HI": "यूनिबिक",
+   "GU": "યુનિબિક"
+  },
+  "logo": null
+ },
+ {
+  "code": "priyagold",
+  "names": {
+   "EN": "Priyagold",
+   "HI": "प्रियागोल्ड",
+   "GU": "પ્રિયાગોલ્ડ"
+  },
+  "logo": null
+ },
+ {
+  "code": "anmol",
+  "names": {
+   "EN": "Anmol",
+   "HI": "अनमोल",
+   "GU": "અનમોલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mcvities",
+  "names": {
+   "EN": "McVitie's",
+   "HI": "मैकविटीज़",
+   "GU": "મેકવિટીઝ"
+  },
+  "logo": null
+ },
+ {
+  "code": "dukes",
+  "names": {
+   "EN": "Dukes",
+   "HI": "ड्यूक्स",
+   "GU": "ડ્યુક્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "cremica",
+  "names": {
+   "EN": "Cremica",
+   "HI": "क्रेमिका",
+   "GU": "ક્રેમિકા"
+  },
+  "logo": null
+ },
+ {
+  "code": "haldirams",
+  "names": {
+   "EN": "Haldiram's",
+   "HI": "हल्दीराम",
+   "GU": "હલ્દીરામ"
+  },
+  "logo": null
+ },
+ {
+  "code": "bikaji",
+  "names": {
+   "EN": "Bikaji",
+   "HI": "बीकाजी",
+   "GU": "બિકાજી"
+  },
+  "logo": null
+ },
+ {
+  "code": "bikano",
+  "names": {
+   "EN": "Bikano",
+   "HI": "बीकानो",
+   "GU": "બિકાનો"
+  },
+  "logo": null
+ },
+ {
+  "code": "balaji",
+  "names": {
+   "EN": "Balaji",
+   "HI": "बालाजी",
+   "GU": "બાલાજી"
+  },
+  "logo": null
+ },
+ {
+  "code": "gopal",
+  "names": {
+   "EN": "Gopal",
+   "HI": "गोपाल",
+   "GU": "ગોપાલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "jaimin",
+  "names": {
+   "EN": "Jaimin",
+   "HI": "जैमिन",
+   "GU": "જૈમિન"
+  },
+  "logo": null
+ },
+ {
+  "code": "samrat",
+  "names": {
+   "EN": "Samrat",
+   "HI": "सम्राट",
+   "GU": "સમ્રાટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "lays",
+  "names": {
+   "EN": "Lay's",
+   "HI": "लेज़",
+   "GU": "લેઝ"
+  },
+  "logo": null
+ },
+ {
+  "code": "kurkure",
+  "names": {
+   "EN": "Kurkure",
+   "HI": "कुरकुरे",
+   "GU": "કુરકુરે"
+  },
+  "logo": null
+ },
+ {
+  "code": "uncle_chipps",
+  "names": {
+   "EN": "Uncle Chipps",
+   "HI": "अंकल चिप्स",
+   "GU": "અંકલ ચિપ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "doritos",
+  "names": {
+   "EN": "Doritos",
+   "HI": "डोरिटोस",
+   "GU": "ડોરિટોસ"
+  },
+  "logo": null
+ },
+ {
+  "code": "bingo",
+  "names": {
+   "EN": "Bingo!",
+   "HI": "बिंगो",
+   "GU": "બિંગો"
+  },
+  "logo": null
+ },
+ {
+  "code": "too_yumm",
+  "names": {
+   "EN": "Too Yumm!",
+   "HI": "टू यम",
+   "GU": "ટૂ યમ"
+  },
+  "logo": null
+ },
+ {
+  "code": "cornitos",
+  "names": {
+   "EN": "Cornitos",
+   "HI": "कॉर्निटोस",
+   "GU": "કોર્નિટોસ"
+  },
+  "logo": null
+ },
+ {
+  "code": "crax",
+  "names": {
+   "EN": "Crax",
+   "HI": "क्रैक्स",
+   "GU": "ક્રેક્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "jabsons",
+  "names": {
+   "EN": "Jabsons",
+   "HI": "जैबसन्स",
+   "GU": "જબસન્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "act_ii",
+  "names": {
+   "EN": "ACT II",
+   "HI": "एक्ट टू",
+   "GU": "એક્ટ ટુ"
+  },
+  "logo": null
+ },
+ {
+  "code": "chhedas",
+  "names": {
+   "EN": "Chheda's",
+   "HI": "छेड़ा",
+   "GU": "છેડા"
+  },
+  "logo": null
+ },
+ {
+  "code": "lijjat",
+  "names": {
+   "EN": "Lijjat",
+   "HI": "लिज्जत",
+   "GU": "લિજ્જત"
+  },
+  "logo": null
+ },
+ {
+  "code": "nissin",
+  "names": {
+   "EN": "Nissin",
+   "HI": "निसिन",
+   "GU": "નિસિન"
+  },
+  "logo": null
+ },
+ {
+  "code": "chings",
+  "names": {
+   "EN": "Ching's Secret",
+   "HI": "चिंग्स सीक्रेट",
+   "GU": "ચિંગ્સ સિક્રેટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "knorr",
+  "names": {
+   "EN": "Knorr",
+   "HI": "नॉर",
+   "GU": "નોર"
+  },
+  "logo": null
+ },
+ {
+  "code": "wai_wai",
+  "names": {
+   "EN": "Wai Wai",
+   "HI": "वाई वाई",
+   "GU": "વાઈ વાઈ"
+  },
+  "logo": null
+ },
+ {
+  "code": "weikfield",
+  "names": {
+   "EN": "Weikfield",
+   "HI": "वीकफील्ड",
+   "GU": "વીકફિલ્ડ"
+  },
+  "logo": null
+ },
+ {
+  "code": "bambino",
+  "names": {
+   "EN": "Bambino",
+   "HI": "बैम्बिनो",
+   "GU": "બેમ્બિનો"
+  },
+  "logo": null
+ },
+ {
+  "code": "gits",
+  "names": {
+   "EN": "Gits",
+   "HI": "गिट्स",
+   "GU": "ગિટ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mtr",
+  "names": {
+   "EN": "MTR",
+   "HI": "एमटीआर",
+   "GU": "એમટીઆર"
+  },
+  "logo": null
+ },
+ {
+  "code": "mothers_recipe",
+  "names": {
+   "EN": "Mother's Recipe",
+   "HI": "मदर्स रेसिपी",
+   "GU": "મધર્સ રેસિપી"
+  },
+  "logo": null
+ },
+ {
+  "code": "id_fresh",
+  "names": {
+   "EN": "iD Fresh",
+   "HI": "आईडी फ्रेश",
+   "GU": "આઈડી ફ્રેશ"
+  },
+  "logo": null
+ },
+ {
+  "code": "saffola",
+  "names": {
+   "EN": "Saffola",
+   "HI": "सफोला",
+   "GU": "સફોલા"
+  },
+  "logo": null
+ },
+ {
+  "code": "sundrop",
+  "names": {
+   "EN": "Sundrop",
+   "HI": "सनड्रॉप",
+   "GU": "સનડ્રોપ"
+  },
+  "logo": null
+ },
+ {
+  "code": "patanjali",
+  "names": {
+   "EN": "Patanjali",
+   "HI": "पतंजलि",
+   "GU": "પતંજલિ"
+  },
+  "logo": null
+ },
+ {
+  "code": "india_gate",
+  "names": {
+   "EN": "India Gate",
+   "HI": "इंडिया गेट",
+   "GU": "ઇન્ડિયા ગેટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "daawat",
+  "names": {
+   "EN": "Daawat",
+   "HI": "दावत",
+   "GU": "દાવત"
+  },
+  "logo": null
+ },
+ {
+  "code": "kohinoor",
+  "names": {
+   "EN": "Kohinoor",
+   "HI": "कोहिनूर",
+   "GU": "કોહિનૂર"
+  },
+  "logo": null
+ },
+ {
+  "code": "lal_qilla",
+  "names": {
+   "EN": "Lal Qilla",
+   "HI": "लाल किला",
+   "GU": "લાલ કિલ્લા"
+  },
+  "logo": null
+ },
+ {
+  "code": "tata_sampann",
+  "names": {
+   "EN": "Tata Sampann",
+   "HI": "टाटा संपन्न",
+   "GU": "ટાટા સંપન્ન"
+  },
+  "logo": null
+ },
+ {
+  "code": "tata_soulfull",
+  "names": {
+   "EN": "Tata Soulfull",
+   "HI": "टाटा सोलफुल",
+   "GU": "ટાટા સોલફુલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "dhara",
+  "names": {
+   "EN": "Dhara",
+   "HI": "धारा",
+   "GU": "ધારા"
+  },
+  "logo": null
+ },
+ {
+  "code": "emami",
+  "names": {
+   "EN": "Emami",
+   "HI": "इमामी",
+   "GU": "ઇમામી"
+  },
+  "logo": null
+ },
+ {
+  "code": "gemini",
+  "names": {
+   "EN": "Gemini",
+   "HI": "जेमिनी",
+   "GU": "જેમિની"
+  },
+  "logo": null
+ },
+ {
+  "code": "engine",
+  "names": {
+   "EN": "Engine",
+   "HI": "इंजन",
+   "GU": "એન્જિન"
+  },
+  "logo": null
+ },
+ {
+  "code": "dalda",
+  "names": {
+   "EN": "Dalda",
+   "HI": "डालडा",
+   "GU": "ડાલડા"
+  },
+  "logo": null
+ },
+ {
+  "code": "nutrela",
+  "names": {
+   "EN": "Nutrela",
+   "HI": "न्यूट्रेला",
+   "GU": "ન્યુટ્રેલા"
+  },
+  "logo": null
+ },
+ {
+  "code": "pillsbury",
+  "names": {
+   "EN": "Pillsbury",
+   "HI": "पिल्सबरी",
+   "GU": "પિલ્સબરી"
+  },
+  "logo": null
+ },
+ {
+  "code": "rajdhani",
+  "names": {
+   "EN": "Rajdhani",
+   "HI": "राजधानी",
+   "GU": "રાજધાની"
+  },
+  "logo": null
+ },
+ {
+  "code": "mantra24",
+  "names": {
+   "EN": "24 Mantra Organic",
+   "HI": "24 मंत्र ऑर्गेनिक",
+   "GU": "24 મંત્ર ઓર્ગેનિક"
+  },
+  "logo": null
+ },
+ {
+  "code": "organic_tattva",
+  "names": {
+   "EN": "Organic Tattva",
+   "HI": "ऑर्गेनिक तत्त्व",
+   "GU": "ઓર્ગેનિક તત્વ"
+  },
+  "logo": null
+ },
+ {
+  "code": "catch",
+  "names": {
+   "EN": "Catch",
+   "HI": "कैच",
+   "GU": "કેચ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mdh",
+  "names": {
+   "EN": "MDH",
+   "HI": "एमडीएच",
+   "GU": "એમડીએચ"
+  },
+  "logo": null
+ },
+ {
+  "code": "badshah",
+  "names": {
+   "EN": "Badshah",
+   "HI": "बादशाह",
+   "GU": "બાદશાહ"
+  },
+  "logo": null
+ },
+ {
+  "code": "ramdev",
+  "names": {
+   "EN": "Ramdev",
+   "HI": "रामदेव",
+   "GU": "રામદેવ"
+  },
+  "logo": null
+ },
+ {
+  "code": "suhana",
+  "names": {
+   "EN": "Suhana",
+   "HI": "सुहाना",
+   "GU": "સુહાના"
+  },
+  "logo": null
+ },
+ {
+  "code": "vandevi",
+  "names": {
+   "EN": "Vandevi",
+   "HI": "वनदेवी",
+   "GU": "વનદેવી"
+  },
+  "logo": null
+ },
+ {
+  "code": "madhur",
+  "names": {
+   "EN": "Madhur",
+   "HI": "मधुर",
+   "GU": "મધુર"
+  },
+  "logo": null
+ },
+ {
+  "code": "uttam",
+  "names": {
+   "EN": "Uttam",
+   "HI": "उत्तम",
+   "GU": "ઉત્તમ"
+  },
+  "logo": null
+ },
+ {
+  "code": "fanta",
+  "names": {
+   "EN": "Fanta",
+   "HI": "फैंटा",
+   "GU": "ફેન્ટા"
+  },
+  "logo": null
+ },
+ {
+  "code": "limca",
+  "names": {
+   "EN": "Limca",
+   "HI": "लिम्का",
+   "GU": "લિમ્કા"
+  },
+  "logo": null
+ },
+ {
+  "code": "maaza",
+  "names": {
+   "EN": "Maaza",
+   "HI": "माज़ा",
+   "GU": "માઝા"
+  },
+  "logo": null
+ },
+ {
+  "code": "minute_maid",
+  "names": {
+   "EN": "Minute Maid",
+   "HI": "मिनट मेड",
+   "GU": "મિનિટ મેડ"
+  },
+  "logo": null
+ },
+ {
+  "code": "schweppes",
+  "names": {
+   "EN": "Schweppes",
+   "HI": "श्वेप्स",
+   "GU": "શ્વેપ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "pepsi",
+  "names": {
+   "EN": "Pepsi",
+   "HI": "पेप्सी",
+   "GU": "પેપ્સી"
+  },
+  "logo": null
+ },
+ {
+  "code": "seven_up",
+  "names": {
+   "EN": "7UP",
+   "HI": "7अप",
+   "GU": "7અપ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mirinda",
+  "names": {
+   "EN": "Mirinda",
+   "HI": "मिरिंडा",
+   "GU": "મિરિન્ડા"
+  },
+  "logo": null
+ },
+ {
+  "code": "mountain_dew",
+  "names": {
+   "EN": "Mountain Dew",
+   "HI": "माउंटेन ड्यू",
+   "GU": "માઉન્ટેન ડ્યૂ"
+  },
+  "logo": null
+ },
+ {
+  "code": "aquafina",
+  "names": {
+   "EN": "Aquafina",
+   "HI": "एक्वाफिना",
+   "GU": "એક્વાફિના"
+  },
+  "logo": null
+ },
+ {
+  "code": "gatorade",
+  "names": {
+   "EN": "Gatorade",
+   "HI": "गेटोरेड",
+   "GU": "ગેટોરેડ"
+  },
+  "logo": null
+ },
+ {
+  "code": "slice",
+  "names": {
+   "EN": "Slice",
+   "HI": "स्लाइस",
+   "GU": "સ્લાઇસ"
+  },
+  "logo": null
+ },
+ {
+  "code": "sting",
+  "names": {
+   "EN": "Sting",
+   "HI": "स्टिंग",
+   "GU": "સ્ટિંગ"
+  },
+  "logo": null
+ },
+ {
+  "code": "nimbooz",
+  "names": {
+   "EN": "Nimbooz",
+   "HI": "निम्बूज़",
+   "GU": "નિમ્બૂઝ"
+  },
+  "logo": null
+ },
+ {
+  "code": "frooti",
+  "names": {
+   "EN": "Frooti",
+   "HI": "फ्रूटी",
+   "GU": "ફ્રૂટી"
+  },
+  "logo": null
+ },
+ {
+  "code": "appy",
+  "names": {
+   "EN": "Appy",
+   "HI": "एप्पी",
+   "GU": "એપ્પી"
+  },
+  "logo": null
+ },
+ {
+  "code": "bailley",
+  "names": {
+   "EN": "Bailley",
+   "HI": "बेली",
+   "GU": "બેઇલી"
+  },
+  "logo": null
+ },
+ {
+  "code": "smoodh",
+  "names": {
+   "EN": "Smoodh",
+   "HI": "स्मूद",
+   "GU": "સ્મૂધ"
+  },
+  "logo": null
+ },
+ {
+  "code": "tropicana",
+  "names": {
+   "EN": "Tropicana",
+   "HI": "ट्रॉपिकाना",
+   "GU": "ટ્રોપિકાના"
+  },
+  "logo": null
+ },
+ {
+  "code": "real",
+  "names": {
+   "EN": "Real",
+   "HI": "रियल",
+   "GU": "રિયલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "paper_boat",
+  "names": {
+   "EN": "Paper Boat",
+   "HI": "पेपर बोट",
+   "GU": "પેપર બોટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "b_natural",
+  "names": {
+   "EN": "B Natural",
+   "HI": "बी नेचुरल",
+   "GU": "બી નેચરલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "bisleri",
+  "names": {
+   "EN": "Bisleri",
+   "HI": "बिसलेरी",
+   "GU": "બિસ્લેરી"
+  },
+  "logo": null
+ },
+ {
+  "code": "sosyo",
+  "names": {
+   "EN": "Sosyo",
+   "HI": "सोस्यो",
+   "GU": "સોસ્યો"
+  },
+  "logo": null
+ },
+ {
+  "code": "campa",
+  "names": {
+   "EN": "Campa",
+   "HI": "कैम्पा",
+   "GU": "કેમ્પા"
+  },
+  "logo": null
+ },
+ {
+  "code": "monster",
+  "names": {
+   "EN": "Monster",
+   "HI": "मॉन्स्टर",
+   "GU": "મોન્સ્ટર"
+  },
+  "logo": null
+ },
+ {
+  "code": "wagh_bakri",
+  "names": {
+   "EN": "Wagh Bakri",
+   "HI": "वाघ बकरी",
+   "GU": "વાઘ બકરી"
+  },
+  "logo": null
+ },
+ {
+  "code": "red_label",
+  "names": {
+   "EN": "Brooke Bond Red Label",
+   "HI": "ब्रुक बॉन्ड रेड लेबल",
+   "GU": "બ્રુક બોન્ડ રેડ લેબલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "taj_mahal",
+  "names": {
+   "EN": "Brooke Bond Taj Mahal",
+   "HI": "ब्रुक बॉन्ड ताज महल",
+   "GU": "બ્રુક બોન્ડ તાજ મહલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "brooke_bond",
+  "names": {
+   "EN": "Brooke Bond",
+   "HI": "ब्रुक बॉन्ड",
+   "GU": "બ્રુક બોન્ડ"
+  },
+  "logo": null
+ },
+ {
+  "code": "lipton",
+  "names": {
+   "EN": "Lipton",
+   "HI": "लिप्टन",
+   "GU": "લિપ્ટન"
+  },
+  "logo": null
+ },
+ {
+  "code": "tetley",
+  "names": {
+   "EN": "Tetley",
+   "HI": "टेटली",
+   "GU": "ટેટલી"
+  },
+  "logo": null
+ },
+ {
+  "code": "girnar",
+  "names": {
+   "EN": "Girnar",
+   "HI": "गिरनार",
+   "GU": "ગિરનાર"
+  },
+  "logo": null
+ },
+ {
+  "code": "society_tea",
+  "names": {
+   "EN": "Society",
+   "HI": "सोसाइटी",
+   "GU": "સોસાયટી"
+  },
+  "logo": null
+ },
+ {
+  "code": "nescafe",
+  "names": {
+   "EN": "Nescafé",
+   "HI": "नेस्कैफे",
+   "GU": "નેસ્કાફે"
+  },
+  "logo": null
+ },
+ {
+  "code": "bru",
+  "names": {
+   "EN": "Bru",
+   "HI": "ब्रू",
+   "GU": "બ્રૂ"
+  },
+  "logo": null
+ },
+ {
+  "code": "continental",
+  "names": {
+   "EN": "Continental",
+   "HI": "कॉन्टिनेंटल",
+   "GU": "કોન્ટિનેન્ટલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "horlicks",
+  "names": {
+   "EN": "Horlicks",
+   "HI": "हॉर्लिक्स",
+   "GU": "હોર્લિક્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "bournvita",
+  "names": {
+   "EN": "Cadbury Bournvita",
+   "HI": "कैडबरी बॉर्नविटा",
+   "GU": "કેડબરી બોર્નવિટા"
+  },
+  "logo": null
+ },
+ {
+  "code": "boost",
+  "names": {
+   "EN": "Boost",
+   "HI": "बूस्ट",
+   "GU": "બૂસ્ટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "complan",
+  "names": {
+   "EN": "Complan",
+   "HI": "कॉम्प्लान",
+   "GU": "કોમ્પ્લાન"
+  },
+  "logo": null
+ },
+ {
+  "code": "pediasure",
+  "names": {
+   "EN": "PediaSure",
+   "HI": "पीडियाश्योर",
+   "GU": "પીડિયાશ્યોર"
+  },
+  "logo": null
+ },
+ {
+  "code": "ensure",
+  "names": {
+   "EN": "Ensure",
+   "HI": "एंश्योर",
+   "GU": "એન્શ્યોર"
+  },
+  "logo": null
+ },
+ {
+  "code": "protinex",
+  "names": {
+   "EN": "Protinex",
+   "HI": "प्रोटीनेक्स",
+   "GU": "પ્રોટીનેક્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "hamdard",
+  "names": {
+   "EN": "Hamdard",
+   "HI": "हमदर्द",
+   "GU": "હમદર્દ"
+  },
+  "logo": null
+ },
+ {
+  "code": "rasna",
+  "names": {
+   "EN": "Rasna",
+   "HI": "रसना",
+   "GU": "રસના"
+  },
+  "logo": null
+ },
+ {
+  "code": "tang",
+  "names": {
+   "EN": "Tang",
+   "HI": "टैंग",
+   "GU": "ટેંગ"
+  },
+  "logo": null
+ },
+ {
+  "code": "glucon_d",
+  "names": {
+   "EN": "Glucon-D",
+   "HI": "ग्लूकोन-डी",
+   "GU": "ગ્લુકોન-ડી"
+  },
+  "logo": null
+ },
+ {
+  "code": "mapro",
+  "names": {
+   "EN": "Mapro",
+   "HI": "मैप्रो",
+   "GU": "મેપ્રો"
+  },
+  "logo": null
+ },
+ {
+  "code": "malas",
+  "names": {
+   "EN": "Mala's",
+   "HI": "मालाज़",
+   "GU": "માલાઝ"
+  },
+  "logo": null
+ },
+ {
+  "code": "b_fizz",
+  "names": {
+   "EN": "B Fizz",
+   "HI": "बी फ़िज़",
+   "GU": "બી ફિઝ"
+  },
+  "logo": null
+ },
+ {
+  "code": "cadbury",
+  "names": {
+   "EN": "Cadbury",
+   "HI": "कैडबरी",
+   "GU": "કેડબરી"
+  },
+  "logo": null
+ },
+ {
+  "code": "kitkat",
+  "names": {
+   "EN": "Nestlé KitKat",
+   "HI": "नेस्ले किटकैट",
+   "GU": "નેસ્લે કિટકેટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "munch",
+  "names": {
+   "EN": "Nestlé Munch",
+   "HI": "नेस्ले मंच",
+   "GU": "નેસ્લે મંચ"
+  },
+  "logo": null
+ },
+ {
+  "code": "nestle",
+  "names": {
+   "EN": "Nestlé",
+   "HI": "नेस्ले",
+   "GU": "નેસ્લે"
+  },
+  "logo": null
+ },
+ {
+  "code": "everyday",
+  "names": {
+   "EN": "Nestlé Everyday",
+   "HI": "नेस्ले एवरीडे",
+   "GU": "નેસ્લે એવરીડે"
+  },
+  "logo": null
+ },
+ {
+  "code": "milkmaid",
+  "names": {
+   "EN": "Nestlé Milkmaid",
+   "HI": "नेस्ले मिल्कमेड",
+   "GU": "નેસ્લે મિલ્કમેડ"
+  },
+  "logo": null
+ },
+ {
+  "code": "snickers",
+  "names": {
+   "EN": "Snickers",
+   "HI": "स्निकर्स",
+   "GU": "સ્નિકર્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "galaxy",
+  "names": {
+   "EN": "Galaxy",
+   "HI": "गैलेक्सी",
+   "GU": "ગેલેક્સી"
+  },
+  "logo": null
+ },
+ {
+  "code": "bounty",
+  "names": {
+   "EN": "Bounty",
+   "HI": "बाउंटी",
+   "GU": "બાઉન્ટી"
+  },
+  "logo": null
+ },
+ {
+  "code": "hersheys",
+  "names": {
+   "EN": "Hershey's",
+   "HI": "हर्शीज़",
+   "GU": "હર્શીઝ"
+  },
+  "logo": null
+ },
+ {
+  "code": "sofit",
+  "names": {
+   "EN": "Sofit",
+   "HI": "सोफिट",
+   "GU": "સોફિટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "schmitten",
+  "names": {
+   "EN": "Schmitten",
+   "HI": "श्मिटन",
+   "GU": "શ્મિટન"
+  },
+  "logo": null
+ },
+ {
+  "code": "luvit",
+  "names": {
+   "EN": "LuvIt",
+   "HI": "लविट",
+   "GU": "લવઇટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "alpenliebe",
+  "names": {
+   "EN": "Alpenliebe",
+   "HI": "अल्पेनलिबे",
+   "GU": "આલ્પેનલીબે"
+  },
+  "logo": null
+ },
+ {
+  "code": "chupa_chups",
+  "names": {
+   "EN": "Chupa Chups",
+   "HI": "चुपा चुप्स",
+   "GU": "ચુપા ચુપ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "center_fresh",
+  "names": {
+   "EN": "Center Fresh",
+   "HI": "सेंटर फ्रेश",
+   "GU": "સેન્ટર ફ્રેશ"
+  },
+  "logo": null
+ },
+ {
+  "code": "happydent",
+  "names": {
+   "EN": "Happydent",
+   "HI": "हैप्पीडेंट",
+   "GU": "હેપ્પીડેન્ટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mentos",
+  "names": {
+   "EN": "Mentos",
+   "HI": "मेंटोस",
+   "GU": "મેન્ટોસ"
+  },
+  "logo": null
+ },
+ {
+  "code": "boomer",
+  "names": {
+   "EN": "Boomer",
+   "HI": "बूमर",
+   "GU": "બૂમર"
+  },
+  "logo": null
+ },
+ {
+  "code": "orbit",
+  "names": {
+   "EN": "Orbit",
+   "HI": "ऑर्बिट",
+   "GU": "ઓર્બિટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "pulse",
+  "names": {
+   "EN": "Pass Pass Pulse",
+   "HI": "पास पास पल्स",
+   "GU": "પાસ પાસ પલ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "kopiko",
+  "names": {
+   "EN": "Kopiko",
+   "HI": "कोपिको",
+   "GU": "કોપિકો"
+  },
+  "logo": null
+ },
+ {
+  "code": "coffy_bite",
+  "names": {
+   "EN": "Coffy Bite",
+   "HI": "कॉफी बाइट",
+   "GU": "કોફી બાઇટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "polo",
+  "names": {
+   "EN": "Nestlé Polo",
+   "HI": "नेस्ले पोलो",
+   "GU": "નેસ્લે પોલો"
+  },
+  "logo": null
+ },
+ {
+  "code": "lotte",
+  "names": {
+   "EN": "Lotte",
+   "HI": "लोटे",
+   "GU": "લોટે"
+  },
+  "logo": null
+ },
+ {
+  "code": "orion",
+  "names": {
+   "EN": "Orion",
+   "HI": "ओरियन",
+   "GU": "ઓરિયન"
+  },
+  "logo": null
+ },
+ {
+  "code": "candyman",
+  "names": {
+   "EN": "Candyman",
+   "HI": "कैंडीमैन",
+   "GU": "કેન્ડીમેન"
+  },
+  "logo": null
+ },
+ {
+  "code": "fabelle",
+  "names": {
+   "EN": "Fabelle",
+   "HI": "फैबेल",
+   "GU": "ફેબેલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "veeba",
+  "names": {
+   "EN": "Veeba",
+   "HI": "वीबा",
+   "GU": "વીબા"
+  },
+  "logo": null
+ },
+ {
+  "code": "del_monte",
+  "names": {
+   "EN": "Del Monte",
+   "HI": "डेल मोंटे",
+   "GU": "ડેલ મોન્ટે"
+  },
+  "logo": null
+ },
+ {
+  "code": "funfoods",
+  "names": {
+   "EN": "FunFoods by Dr. Oetker",
+   "HI": "फनफूड्स",
+   "GU": "ફનફૂડ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "tops",
+  "names": {
+   "EN": "Tops",
+   "HI": "टॉप्स",
+   "GU": "ટોપ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "heinz",
+  "names": {
+   "EN": "Heinz",
+   "HI": "हाइंज़",
+   "GU": "હાઇન્ઝ"
+  },
+  "logo": null
+ },
+ {
+  "code": "smith_jones",
+  "names": {
+   "EN": "Smith & Jones",
+   "HI": "स्मिथ एंड जोन्स",
+   "GU": "સ્મિથ એન્ડ જોન્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "nilons",
+  "names": {
+   "EN": "Nilon's",
+   "HI": "निलोन्स",
+   "GU": "નિલોન્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "priya",
+  "names": {
+   "EN": "Priya",
+   "HI": "प्रिया",
+   "GU": "પ્રિયા"
+  },
+  "logo": null
+ },
+ {
+  "code": "apis",
+  "names": {
+   "EN": "Apis",
+   "HI": "एपिस",
+   "GU": "એપિસ"
+  },
+  "logo": null
+ },
+ {
+  "code": "pintola",
+  "names": {
+   "EN": "Pintola",
+   "HI": "पिंटोला",
+   "GU": "પિન્ટોલા"
+  },
+  "logo": null
+ },
+ {
+  "code": "myfitness",
+  "names": {
+   "EN": "MyFitness",
+   "HI": "माय फिटनेस",
+   "GU": "માય ફિટનેસ"
+  },
+  "logo": null
+ },
+ {
+  "code": "kelloggs",
+  "names": {
+   "EN": "Kellogg's",
+   "HI": "केलॉग्स",
+   "GU": "કેલોગ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "quaker",
+  "names": {
+   "EN": "Quaker",
+   "HI": "क्वेकर",
+   "GU": "ક્વેકર"
+  },
+  "logo": null
+ },
+ {
+  "code": "bagrrys",
+  "names": {
+   "EN": "Bagrry's",
+   "HI": "बगरीज़",
+   "GU": "બગરીઝ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mccain",
+  "names": {
+   "EN": "McCain",
+   "HI": "मैक्केन",
+   "GU": "મેકકેન"
+  },
+  "logo": null
+ },
+ {
+  "code": "lion",
+  "names": {
+   "EN": "Lion",
+   "HI": "लायन",
+   "GU": "લાયન"
+  },
+  "logo": null
+ },
+ {
+  "code": "happilo",
+  "names": {
+   "EN": "Happilo",
+   "HI": "हैपिलो",
+   "GU": "હેપીલો"
+  },
+  "logo": null
+ },
+ {
+  "code": "tulsi",
+  "names": {
+   "EN": "Tulsi",
+   "HI": "तुलसी",
+   "GU": "તુલસી"
+  },
+  "logo": null
+ },
+ {
+  "code": "nutraj",
+  "names": {
+   "EN": "Nutraj",
+   "HI": "नटराज",
+   "GU": "નટરાજ"
+  },
+  "logo": null
+ },
+ {
+  "code": "farmley",
+  "names": {
+   "EN": "Farmley",
+   "HI": "फार्मली",
+   "GU": "ફાર્મલી"
+  },
+  "logo": null
+ },
+ {
+  "code": "wonderland",
+  "names": {
+   "EN": "Wonderland",
+   "HI": "वंडरलैंड",
+   "GU": "વન્ડરલેન્ડ"
+  },
+  "logo": null
+ },
+ {
+  "code": "dabur",
+  "names": {
+   "EN": "Dabur",
+   "HI": "डाबर",
+   "GU": "ડાબર"
+  },
+  "logo": null
+ },
+ {
+  "code": "zandu",
+  "names": {
+   "EN": "Zandu",
+   "HI": "ज़ंडू",
+   "GU": "ઝંડુ"
+  },
+  "logo": null
+ },
+ {
+  "code": "baidyanath",
+  "names": {
+   "EN": "Baidyanath",
+   "HI": "बैद्यनाथ",
+   "GU": "બૈદ્યનાથ"
+  },
+  "logo": null
+ },
+ {
+  "code": "yummiez",
+  "names": {
+   "EN": "Godrej Yummiez",
+   "HI": "गोदरेज यमीज़",
+   "GU": "ગોદરેજ યમીઝ"
+  },
+  "logo": null
+ },
+ {
+  "code": "jersey",
+  "names": {
+   "EN": "Godrej Jersey",
+   "HI": "गोदरेज जर्सी",
+   "GU": "ગોદરેજ જર્સી"
+  },
+  "logo": null
+ },
+ {
+  "code": "alpino",
+  "names": {
+   "EN": "Alpino",
+   "HI": "अल्पिनो",
+   "GU": "આલ્પિનો"
+  },
+  "logo": null
+ },
+ {
+  "code": "disano",
+  "names": {
+   "EN": "Disano",
+   "HI": "डिसानो",
+   "GU": "ડિસાનો"
+  },
+  "logo": null
+ },
+ {
+  "code": "true_elements",
+  "names": {
+   "EN": "True Elements",
+   "HI": "ट्रू एलिमेंट्स",
+   "GU": "ટ્રુ એલિમેન્ટ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "gaia",
+  "names": {
+   "EN": "Gaia",
+   "HI": "गाइया",
+   "GU": "ગાઇયા"
+  },
+  "logo": null
+ },
+ {
+  "code": "morton",
+  "names": {
+   "EN": "Morton",
+   "HI": "मॉर्टन",
+   "GU": "મોર્ટન"
+  },
+  "logo": null
+ },
+ {
+  "code": "goldiee",
+  "names": {
+   "EN": "Goldiee",
+   "HI": "गोल्डी",
+   "GU": "ગોલ્ડી"
+  },
+  "logo": null
+ },
+ {
+  "code": "ram_bandhu",
+  "names": {
+   "EN": "Ram Bandhu",
+   "HI": "राम बंधु",
+   "GU": "રામ બંધુ"
+  },
+  "logo": null
+ },
+ {
+  "code": "pravin",
+  "names": {
+   "EN": "Pravin",
+   "HI": "प्रवीण",
+   "GU": "પ્રવિણ"
+  },
+  "logo": null
+ },
+ {
+  "code": "eastern",
+  "names": {
+   "EN": "Eastern",
+   "HI": "ईस्टर्न",
+   "GU": "ઈસ્ટર્ન"
+  },
+  "logo": null
+ },
+ {
+  "code": "aachi",
+  "names": {
+   "EN": "Aachi",
+   "HI": "आची",
+   "GU": "આચી"
+  },
+  "logo": null
+ },
+ {
+  "code": "ashoka",
+  "names": {
+   "EN": "Ashoka",
+   "HI": "अशोका",
+   "GU": "અશોકા"
+  },
+  "logo": null
+ },
+ {
+  "code": "keya",
+  "names": {
+   "EN": "Keya",
+   "HI": "कीया",
+   "GU": "કેયા"
+  },
+  "logo": null
+ },
+ {
+  "code": "hellmanns",
+  "names": {
+   "EN": "Hellmann's",
+   "HI": "हेलमैन्स",
+   "GU": "હેલમેન્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "nutralite",
+  "names": {
+   "EN": "Nutralite",
+   "HI": "न्यूट्रालाइट",
+   "GU": "ન્યૂટ્રાલાઇટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "cocon_d",
+  "names": {
+   "EN": "Cocon D",
+   "HI": "कोकॉन डी",
+   "GU": "કોકોન ડી"
+  },
+  "logo": null
+ },
+ {
+  "code": "modern",
+  "names": {
+   "EN": "Modern",
+   "HI": "मॉडर्न",
+   "GU": "મોડર્ન"
+  },
+  "logo": null
+ },
+ {
+  "code": "harvest_gold",
+  "names": {
+   "EN": "Harvest Gold",
+   "HI": "हार्वेस्ट गोल्ड",
+   "GU": "હાર્વેસ્ટ ગોલ્ડ"
+  },
+  "logo": null
+ },
+ {
+  "code": "bonn",
+  "names": {
+   "EN": "Bonn",
+   "HI": "बॉन",
+   "GU": "બોન"
+  },
+  "logo": null
+ },
+ {
+  "code": "winkies",
+  "names": {
+   "EN": "Winkies",
+   "HI": "विंकीज़",
+   "GU": "વિંકીઝ"
+  },
+  "logo": null
+ },
+ {
+  "code": "yellow_diamond",
+  "names": {
+   "EN": "Yellow Diamond",
+   "HI": "येलो डायमंड",
+   "GU": "યલો ડાયમંડ"
+  },
+  "logo": null
+ },
+ {
+  "code": "himalaya",
+  "names": {
+   "EN": "Himalaya",
+   "HI": "हिमालया",
+   "GU": "હિમાલયા"
+  },
+  "logo": null
+ },
+ {
+  "code": "colgate",
+  "names": {
+   "EN": "Colgate",
+   "HI": "कोलगेट",
+   "GU": "કોલગેટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "pepsodent",
+  "names": {
+   "EN": "Pepsodent",
+   "HI": "पेप्सोडेंट",
+   "GU": "પેપ્સોડેન્ટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "closeup",
+  "names": {
+   "EN": "Closeup",
+   "HI": "क्लोज़अप",
+   "GU": "ક્લોઝઅપ"
+  },
+  "logo": null
+ },
+ {
+  "code": "sensodyne",
+  "names": {
+   "EN": "Sensodyne",
+   "HI": "सेंसोडाइन",
+   "GU": "સેન્સોડાઈન"
+  },
+  "logo": null
+ },
+ {
+  "code": "vicco",
+  "names": {
+   "EN": "Vicco",
+   "HI": "विको",
+   "GU": "વિકો"
+  },
+  "logo": null
+ },
+ {
+  "code": "oral_b",
+  "names": {
+   "EN": "Oral-B",
+   "HI": "ओरल-बी",
+   "GU": "ઓરલ-બી"
+  },
+  "logo": null
+ },
+ {
+  "code": "ajay",
+  "names": {
+   "EN": "Ajay",
+   "HI": "अजय",
+   "GU": "અજય"
+  },
+  "logo": null
+ },
+ {
+  "code": "listerine",
+  "names": {
+   "EN": "Listerine",
+   "HI": "लिस्टरीन",
+   "GU": "લિસ્ટરીન"
+  },
+  "logo": null
+ },
+ {
+  "code": "lux",
+  "names": {
+   "EN": "Lux",
+   "HI": "लक्स",
+   "GU": "લક્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "lifebuoy",
+  "names": {
+   "EN": "Lifebuoy",
+   "HI": "लाइफबॉय",
+   "GU": "લાઈફબોય"
+  },
+  "logo": null
+ },
+ {
+  "code": "dove",
+  "names": {
+   "EN": "Dove",
+   "HI": "डव",
+   "GU": "ડવ"
+  },
+  "logo": null
+ },
+ {
+  "code": "pears",
+  "names": {
+   "EN": "Pears",
+   "HI": "पियर्स",
+   "GU": "પિયર્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "santoor",
+  "names": {
+   "EN": "Santoor",
+   "HI": "संतूर",
+   "GU": "સંતૂર"
+  },
+  "logo": null
+ },
+ {
+  "code": "cinthol",
+  "names": {
+   "EN": "Cinthol",
+   "HI": "सिंथॉल",
+   "GU": "સિન્થોલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "godrej",
+  "names": {
+   "EN": "Godrej",
+   "HI": "गोदरेज",
+   "GU": "ગોદરેજ"
+  },
+  "logo": null
+ },
+ {
+  "code": "hamam",
+  "names": {
+   "EN": "Hamam",
+   "HI": "हमाम",
+   "GU": "હમામ"
+  },
+  "logo": null
+ },
+ {
+  "code": "medimix",
+  "names": {
+   "EN": "Medimix",
+   "HI": "मेडिमिक्स",
+   "GU": "મેડિમિક્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mysore_sandal",
+  "names": {
+   "EN": "Mysore Sandal",
+   "HI": "मैसूर सैंडल",
+   "GU": "મૈસૂર સેન્ડલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "vivel",
+  "names": {
+   "EN": "Vivel",
+   "HI": "विवेल",
+   "GU": "વિવેલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "gokul_santol",
+  "names": {
+   "EN": "Gokul Santol",
+   "HI": "गोकुल संतोल",
+   "GU": "ગોકુલ સંતોલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "savlon",
+  "names": {
+   "EN": "Savlon",
+   "HI": "सैवलॉन",
+   "GU": "સેવલોન"
+  },
+  "logo": null
+ },
+ {
+  "code": "clinic_plus",
+  "names": {
+   "EN": "Clinic Plus",
+   "HI": "क्लिनिक प्लस",
+   "GU": "ક્લિનિક પ્લસ"
+  },
+  "logo": null
+ },
+ {
+  "code": "sunsilk",
+  "names": {
+   "EN": "Sunsilk",
+   "HI": "सनसिल्क",
+   "GU": "સનસિલ્ક"
+  },
+  "logo": null
+ },
+ {
+  "code": "head_shoulders",
+  "names": {
+   "EN": "Head & Shoulders",
+   "HI": "हेड एंड शोल्डर्स",
+   "GU": "હેડ એન્ડ શોલ્ડર્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "chik",
+  "names": {
+   "EN": "Chik",
+   "HI": "चिक",
+   "GU": "ચિક"
+  },
+  "logo": null
+ },
+ {
+  "code": "nyle",
+  "names": {
+   "EN": "Nyle",
+   "HI": "नाइल",
+   "GU": "નાઇલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "meera",
+  "names": {
+   "EN": "Meera",
+   "HI": "मीरा",
+   "GU": "મીરા"
+  },
+  "logo": null
+ },
+ {
+  "code": "vatika",
+  "names": {
+   "EN": "Dabur Vatika",
+   "HI": "डाबर वाटिका",
+   "GU": "ડાબર વાટિકા"
+  },
+  "logo": null
+ },
+ {
+  "code": "kesh_king",
+  "names": {
+   "EN": "Kesh King",
+   "HI": "केश किंग",
+   "GU": "કેશ કિંગ"
+  },
+  "logo": null
+ },
+ {
+  "code": "parachute",
+  "names": {
+   "EN": "Parachute",
+   "HI": "पैराशूट",
+   "GU": "પેરાશૂટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "nihar",
+  "names": {
+   "EN": "Nihar",
+   "HI": "निहार",
+   "GU": "નિહાર"
+  },
+  "logo": null
+ },
+ {
+  "code": "bajaj",
+  "names": {
+   "EN": "Bajaj",
+   "HI": "बजाज",
+   "GU": "બજાજ"
+  },
+  "logo": null
+ },
+ {
+  "code": "navratna",
+  "names": {
+   "EN": "Navratna",
+   "HI": "नवरत्न",
+   "GU": "નવરત્ન"
+  },
+  "logo": null
+ },
+ {
+  "code": "indulekha",
+  "names": {
+   "EN": "Indulekha",
+   "HI": "इंदुलेखा",
+   "GU": "ઇન્દુલેખા"
+  },
+  "logo": null
+ },
+ {
+  "code": "livon",
+  "names": {
+   "EN": "Livon",
+   "HI": "लिवॉन",
+   "GU": "લિવોન"
+  },
+  "logo": null
+ },
+ {
+  "code": "garnier",
+  "names": {
+   "EN": "Garnier",
+   "HI": "गार्नियर",
+   "GU": "ગાર્નિયર"
+  },
+  "logo": null
+ },
+ {
+  "code": "ponds",
+  "names": {
+   "EN": "Pond's",
+   "HI": "पॉन्ड्स",
+   "GU": "પોન્ડ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "glow_lovely",
+  "names": {
+   "EN": "Glow & Lovely",
+   "HI": "ग्लो एंड लवली",
+   "GU": "ગ્લો એન્ડ લવલી"
+  },
+  "logo": null
+ },
+ {
+  "code": "nivea",
+  "names": {
+   "EN": "Nivea",
+   "HI": "निविया",
+   "GU": "નિવિયા"
+  },
+  "logo": null
+ },
+ {
+  "code": "vaseline",
+  "names": {
+   "EN": "Vaseline",
+   "HI": "वैसलीन",
+   "GU": "વેસેલિન"
+  },
+  "logo": null
+ },
+ {
+  "code": "boroplus",
+  "names": {
+   "EN": "BoroPlus",
+   "HI": "बोरोप्लस",
+   "GU": "બોરોપ્લસ"
+  },
+  "logo": null
+ },
+ {
+  "code": "boroline",
+  "names": {
+   "EN": "Boroline",
+   "HI": "बोरोलीन",
+   "GU": "બોરોલીન"
+  },
+  "logo": null
+ },
+ {
+  "code": "joy",
+  "names": {
+   "EN": "Joy",
+   "HI": "जॉय",
+   "GU": "જોય"
+  },
+  "logo": null
+ },
+ {
+  "code": "mamaearth",
+  "names": {
+   "EN": "Mamaearth",
+   "HI": "मामाअर्थ",
+   "GU": "મામાઅર્થ"
+  },
+  "logo": null
+ },
+ {
+  "code": "veet",
+  "names": {
+   "EN": "Veet",
+   "HI": "वीट",
+   "GU": "વીટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "dermicool",
+  "names": {
+   "EN": "Dermi Cool",
+   "HI": "डर्मी कूल",
+   "GU": "ડર્મી કૂલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "eva",
+  "names": {
+   "EN": "Eva",
+   "HI": "ईवा",
+   "GU": "ઈવા"
+  },
+  "logo": null
+ },
+ {
+  "code": "yardley",
+  "names": {
+   "EN": "Yardley London",
+   "HI": "यार्डली",
+   "GU": "યાર્ડલી"
+  },
+  "logo": null
+ },
+ {
+  "code": "set_wet",
+  "names": {
+   "EN": "Set Wet",
+   "HI": "सेट वेट",
+   "GU": "સેટ વેટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "park_avenue",
+  "names": {
+   "EN": "Park Avenue",
+   "HI": "पार्क एवेन्यू",
+   "GU": "પાર્ક એવન્યુ"
+  },
+  "logo": null
+ },
+ {
+  "code": "wild_stone",
+  "names": {
+   "EN": "Wild Stone",
+   "HI": "वाइल्ड स्टोन",
+   "GU": "વાઇલ્ડ સ્ટોન"
+  },
+  "logo": null
+ },
+ {
+  "code": "fogg",
+  "names": {
+   "EN": "Fogg",
+   "HI": "फॉग",
+   "GU": "ફોગ"
+  },
+  "logo": null
+ },
+ {
+  "code": "denver",
+  "names": {
+   "EN": "Denver",
+   "HI": "डेनवर",
+   "GU": "ડેનવર"
+  },
+  "logo": null
+ },
+ {
+  "code": "old_spice",
+  "names": {
+   "EN": "Old Spice",
+   "HI": "ओल्ड स्पाइस",
+   "GU": "ઓલ્ડ સ્પાઇસ"
+  },
+  "logo": null
+ },
+ {
+  "code": "axe",
+  "names": {
+   "EN": "Axe",
+   "HI": "एक्स",
+   "GU": "એક્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "gillette",
+  "names": {
+   "EN": "Gillette",
+   "HI": "जिलेट",
+   "GU": "જિલેટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "pampers",
+  "names": {
+   "EN": "Pampers",
+   "HI": "पैम्पर्स",
+   "GU": "પેમ્પર્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "surf_excel",
+  "names": {
+   "EN": "Surf Excel",
+   "HI": "सर्फ एक्सेल",
+   "GU": "સર્ફ એક્સેલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "rin",
+  "names": {
+   "EN": "Rin",
+   "HI": "रिन",
+   "GU": "રિન"
+  },
+  "logo": null
+ },
+ {
+  "code": "wheel",
+  "names": {
+   "EN": "Wheel",
+   "HI": "व्हील",
+   "GU": "વ્હીલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "tide",
+  "names": {
+   "EN": "Tide",
+   "HI": "टाइड",
+   "GU": "ટાઇડ"
+  },
+  "logo": null
+ },
+ {
+  "code": "ariel",
+  "names": {
+   "EN": "Ariel",
+   "HI": "एरियल",
+   "GU": "એરિયલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "comfort",
+  "names": {
+   "EN": "Comfort",
+   "HI": "कम्फर्ट",
+   "GU": "કમ્ફર્ટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "genteel",
+  "names": {
+   "EN": "Genteel",
+   "HI": "जेंटील",
+   "GU": "જેન્ટીલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "ezee",
+  "names": {
+   "EN": "Godrej Ezee",
+   "HI": "गोदरेज ईज़ी",
+   "GU": "ગોદરેજ ઈઝી"
+  },
+  "logo": null
+ },
+ {
+  "code": "safewash",
+  "names": {
+   "EN": "Safewash",
+   "HI": "सेफवॉश",
+   "GU": "સેફવોશ"
+  },
+  "logo": null
+ },
+ {
+  "code": "softouch",
+  "names": {
+   "EN": "Softouch",
+   "HI": "सॉफ्टटच",
+   "GU": "સોફ્ટટચ"
+  },
+  "logo": null
+ },
+ {
+  "code": "vanish",
+  "names": {
+   "EN": "Vanish",
+   "HI": "वैनिश",
+   "GU": "વેનિશ"
+  },
+  "logo": null
+ },
+ {
+  "code": "revive",
+  "names": {
+   "EN": "Revive",
+   "HI": "रिवाइव",
+   "GU": "રિવાઇવ"
+  },
+  "logo": null
+ },
+ {
+  "code": "vim",
+  "names": {
+   "EN": "Vim",
+   "HI": "विम",
+   "GU": "વિમ"
+  },
+  "logo": null
+ },
+ {
+  "code": "exo",
+  "names": {
+   "EN": "Exo",
+   "HI": "एक्सो",
+   "GU": "એક્સો"
+  },
+  "logo": null
+ },
+ {
+  "code": "pril",
+  "names": {
+   "EN": "Pril",
+   "HI": "प्रिल",
+   "GU": "પ્રિલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "harpic",
+  "names": {
+   "EN": "Harpic",
+   "HI": "हार्पिक",
+   "GU": "હાર્પિક"
+  },
+  "logo": null
+ },
+ {
+  "code": "domex",
+  "names": {
+   "EN": "Domex",
+   "HI": "डोमेक्स",
+   "GU": "ડોમેક્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "lizol",
+  "names": {
+   "EN": "Lizol",
+   "HI": "लाइज़ॉल",
+   "GU": "લાઇઝોલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "colin",
+  "names": {
+   "EN": "Colin",
+   "HI": "कॉलिन",
+   "GU": "કોલિન"
+  },
+  "logo": null
+ },
+ {
+  "code": "nimyle",
+  "names": {
+   "EN": "Nimyle",
+   "HI": "निमाइल",
+   "GU": "નિમાઇલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "drainex",
+  "names": {
+   "EN": "Kiwi Dranex",
+   "HI": "कीवी ड्रेनेक्स",
+   "GU": "કીવી ડ્રેનેક્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "hit",
+  "names": {
+   "EN": "Hit",
+   "HI": "हिट",
+   "GU": "હિટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "good_knight",
+  "names": {
+   "EN": "Good Knight",
+   "HI": "गुडनाइट",
+   "GU": "ગુડનાઇટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "all_out",
+  "names": {
+   "EN": "All Out",
+   "HI": "ऑल आउट",
+   "GU": "ઓલ આઉટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mortein",
+  "names": {
+   "EN": "Mortein",
+   "HI": "मॉर्टीन",
+   "GU": "મોર્ટીન"
+  },
+  "logo": null
+ },
+ {
+  "code": "odomos",
+  "names": {
+   "EN": "Odomos",
+   "HI": "ओडोमोस",
+   "GU": "ઓડોમોસ"
+  },
+  "logo": null
+ },
+ {
+  "code": "odonil",
+  "names": {
+   "EN": "Odonil",
+   "HI": "ओडोनिल",
+   "GU": "ઓડોનિલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "aer",
+  "names": {
+   "EN": "Godrej Aer",
+   "HI": "गोदरेज एयर",
+   "GU": "ગોદરેજ એર"
+  },
+  "logo": null
+ },
+ {
+  "code": "cherry_blossom",
+  "names": {
+   "EN": "Cherry Blossom",
+   "HI": "चेरी ब्लॉसम",
+   "GU": "ચેરી બ્લોસમ"
+  },
+  "logo": null
+ },
+ {
+  "code": "kiwi",
+  "names": {
+   "EN": "Kiwi",
+   "HI": "कीवी",
+   "GU": "કીવી"
+  },
+  "logo": null
+ },
+ {
+  "code": "scotch_brite",
+  "names": {
+   "EN": "Scotch-Brite",
+   "HI": "स्कॉच-ब्राइट",
+   "GU": "સ્કોચ-બ્રાઇટ"
+  },
+  "logo": null
+ },
+ {
+  "code": "gala",
+  "names": {
+   "EN": "Gala",
+   "HI": "गाला",
+   "GU": "ગાલા"
+  },
+  "logo": null
+ },
+ {
+  "code": "duracell",
+  "names": {
+   "EN": "Duracell",
+   "HI": "ड्यूरासेल",
+   "GU": "ડ્યુરાસેલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "eveready",
+  "names": {
+   "EN": "Eveready",
+   "HI": "एवरेडी",
+   "GU": "એવરેડી"
+  },
+  "logo": null
+ },
+ {
+  "code": "fevicol",
+  "names": {
+   "EN": "Fevicol",
+   "HI": "फेविकोल",
+   "GU": "ફેવિકોલ"
+  },
+  "logo": null
+ },
+ {
+  "code": "mangalam",
+  "names": {
+   "EN": "Mangalam",
+   "HI": "मंगलम",
+   "GU": "મંગલમ"
+  },
+  "logo": null
+ },
+ {
+  "code": "hari_darshan",
+  "names": {
+   "EN": "Hari Darshan",
+   "HI": "हरि दर्शन",
+   "GU": "હરિ દર્શન"
+  },
+  "logo": null
+ },
+ {
+  "code": "nupur",
+  "names": {
+   "EN": "Godrej Nupur",
+   "HI": "गोदरेज नूपुर",
+   "GU": "ગોદરેજ નુપૂર"
+  },
+  "logo": null
+ },
+ {
+  "code": "everyuth",
+  "names": {
+   "EN": "Everyuth",
+   "HI": "एवरयूथ",
+   "GU": "એવરયુથ"
+  },
+  "logo": null
+ },
+ {
+  "code": "ujala",
+  "names": {
+   "EN": "Ujala",
+   "HI": "उजाला",
+   "GU": "ઉજાલા"
+  },
+  "logo": null
+ },
+ {
+  "code": "sabena",
+  "names": {
+   "EN": "Sabena",
+   "HI": "सबीना",
+   "GU": "સબીના"
+  },
+  "logo": null
+ },
+ {
+  "code": "tulips",
+  "names": {
+   "EN": "Tulips",
+   "HI": "ट्यूलिप्स",
+   "GU": "ટ્યુલિપ્સ"
+  },
+  "logo": null
+ },
+ {
+  "code": "keo_karpin",
+  "names": {
+   "EN": "Keo Karpin",
+   "HI": "केओ कार्पिन",
+   "GU": "કેઓ કાર્પિન"
+  },
+  "logo": null
+ },
+ {
+  "code": "air_karpure",
+  "names": {
+   "EN": "Air Karpure",
+   "HI": "एयर कर्पूर",
+   "GU": "એર કર્પૂર"
+  },
+  "logo": null
+ }
+]

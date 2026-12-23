@@ -15,14 +15,15 @@ FREE = re.compile(r"^(cc0|public domain|cc by(-sa)? \d\.\d( [a-z]{2,3})?|pd.*)$"
 
 
 def fetch(url):
-    for attempt in range(4):
+    for attempt in range(8):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=30) as reply:
                 return reply.read()
-        except Exception as error:  # 429 and short network drops: wait and try again
-            if attempt == 3:
+        except Exception as error:  # 429 (too many requests) and short network drops: wait as asked, then try again
+            if attempt == 7 or getattr(error, "code", 0) in (400, 404):
                 raise
-            time.sleep(4 * (attempt + 1))
+            asked = (getattr(error, "headers", None) or {}).get("Retry-After", "")
+            time.sleep(min(int(asked), 120) if asked.isdigit() else 5 * (attempt + 1))
 
 
 def plain(value):
@@ -40,6 +41,7 @@ def file_names(words):
 
 
 def search(words, limit):
+    names = []
     if words.startswith("cat:"):
         source = {"generator": "categorymembers", "gcmtitle": "Category:" + words[4:], "gcmtype": "file", "gcmlimit": 40}
     elif words.startswith(("page:", "file:")):
@@ -56,7 +58,8 @@ def search(words, limit):
             break
         time.sleep(5 * (attempt + 1))  # "search is currently too busy"
     found = []
-    for page in sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0)):
+    order = {name.replace("_", " "): place for place, name in enumerate(names)}
+    for page in sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", order.get(p["title"].split(":", 1)[1], 99))):
         info = (page.get("imageinfo") or [{}])[0]
         meta = {k: plain(v.get("value")) if isinstance(v.get("value"), str) else "" for k, v in info.get("extmetadata", {}).items()}
         licence = meta.get("LicenseShortName", "")
@@ -75,6 +78,7 @@ def main():
     parser.add_argument("args", nargs="+")
     parser.add_argument("--out")
     parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--skip-known", action="store_true", help="leave codes alone that have candidates in --out")
     options = parser.parse_args()
     if options.command == "search":
         os.makedirs(options.out, exist_ok=True)
@@ -82,15 +86,17 @@ def main():
         known = json.load(open(path)) if os.path.exists(path) else {}
         for arg in options.args:
             code, words = arg.split("=", 1)
+            if options.skip_known and known.get(code):
+                continue
             known[code] = search(words, options.limit)
-            time.sleep(0.5)
+            time.sleep(1)
             for index, item in enumerate(known[code]):
                 target = os.path.join(options.out, f"{code}__{index}.jpg")
                 try:
                     open(target, "wb").write(fetch(item["thumb"]))
                 except Exception as error:
                     print("skip", item["title"], error)
-                time.sleep(0.3)
+                time.sleep(1)
             json.dump(known, open(path, "w"), ensure_ascii=False, indent=1)
             print(code, len(known[code]))
     else:

@@ -95,26 +95,26 @@ everest_kitchen_king_masala|grocery_masala_blend|everest|~ Kitchen King Masala|~
 @masala_powder ramdev
 ~ Red Chilli Powder|~ लाल मिर्च पाउडर|~ લાલ મરચું પાવડર|lal mirch;marchu;मिर्च;મરચું|f1694=500g* f10788=1kg
 ~ Turmeric Powder|~ हल्दी पाउडर|~ હળદર પાવડર|haldi;haldar;हल्दी;હળદર|f1693=500g
-~ Strong Hing|~ स्ट्रॉन्ग हींग|~ સ્ટ્રોંગ હિંગ|asafoetida;hing;हींग;હિંગ|f6203=?
+~ Strong Hing|~ स्ट्रॉन्ग हींग|~ સ્ટ્રોંગ હિંગ|asafoetida;hing;हींग;હિંગ|f6203=50g^
 @masala_blend ramdev
-~ Garam Masala|~ गरम मसाला|~ ગરમ મસાલો|garam masala|f23486=?
-~ Chat Masala|~ चाट मसाला|~ ચાટ મસાલો|chaat masala|f23487=?
-~ Kitchen King Masala|~ किचन किंग मसाला|~ કિચન કિંગ મસાલો|sabji masala|f23488=?
-~ Pav Bhaji Masala|~ पाव भाजी मसाला|~ પાઉંભાજી મસાલો|pavbhaji|f23489=? f24957=?
-~ Tea Masala|~ चाय मसाला|~ ચાનો મસાલો|chai masala|f23490=?
-~ Chhole Masala|~ छोले मसाला|~ છોલે મસાલો|chole masala|f23492=?
-~ Sambhar Masala|~ सांभर मसाला|~ સાંભાર મસાલો|sambar|f23493=?
-~ Shahi Paneer Masala|~ शाही पनीर मसाला|~ શાહી પનીર મસાલો||f23494=?
-~ Panipuri Masala|~ पानी पूरी मसाला|~ પાણીપૂરી મસાલો|pani puri|f24958=?
+~ Garam Masala|~ गरम मसाला|~ ગરમ મસાલો|garam masala|f23486=100g^
+~ Chat Masala|~ चाट मसाला|~ ચાટ મસાલો|chaat masala|f23487=100g^
+~ Kitchen King Masala|~ किचन किंग मसाला|~ કિચન કિંગ મસાલો|sabji masala|f23488=100g^
+~ Pav Bhaji Masala|~ पाव भाजी मसाला|~ પાઉંભાજી મસાલો|pavbhaji|f24957=100g^
+~ Tea Masala|~ चाय मसाला|~ ચાનો મસાલો|chai masala|f23490=100g^
+~ Chhole Masala|~ छोले मसाला|~ છોલે મસાલો|chole masala|f23492=100g^
+~ Sambhar Masala|~ सांभर मसाला|~ સાંભાર મસાલો|sambar|f23493=100g^
+~ Shahi Paneer Masala|~ शाही पनीर मसाला|~ શાહી પનીર મસાલો||f23494=100g^
+~ Panipuri Masala|~ पानी पूरी मसाला|~ પાણીપૂરી મસાલો|pani puri|f24958=100g^
 @instant_mixes ramdev
-~ Khaman Instant Mix|~ खमण इंस्टेंट मिक्स|~ ખમણ ઇન્સ્ટન્ટ મિક્સ|khaman;dhokla;ખમણ|f23497=?
-~ Dhokla Instant Mix|~ ढोकला इंस्टेंट मिक्स|~ ઢોકળા ઇન્સ્ટન્ટ મિક્સ|dhokla;ઢોકળા|f23498=?
-~ Handvo Instant Mix|~ हांडवो इंस्टेंट मिक्स|~ હાંડવો ઇન્સ્ટન્ટ મિક્સ|handvo;handva;હાંડવો|f23499=?
-~ Dhosa Instant Mix|~ डोसा इंस्टेंट मिक्स|~ ઢોસા ઇન્સ્ટન્ટ મિક્સ|dosa|f23500=?
-~ Dahiwada Instant Mix|~ दहीवड़ा इंस्टेंट मिक्स|~ દહીંવડા ઇન્સ્ટન્ટ મિક્સ|dahi vada|f23501=?
-~ Dalwada Instant Mix|~ दालवड़ा इंस्टेंट मिक्स|~ દાળવડા ઇન્સ્ટન્ટ મિક્સ|dal vada|f23502=?
-~ Gulab Jamun Instant Mix|~ गुलाब जामुन इंस्टेंट मिक्स|~ ગુલાબ જાંબુ ઇન્સ્ટન્ટ મિક્સ|gulab jambu|f23503=?
-~ Idli Instant Mix|~ इडली इंस्टेंट मिक्स|~ ઇડલી ઇન્સ્ટન્ટ મિક્સ|idli|f23496=?
+~ Khaman Instant Mix|~ खमण इंस्टेंट मिक्स|~ ખમણ ઇન્સ્ટન્ટ મિક્સ|khaman;dhokla;ખમણ|f23497=200g^
+~ Dhokla Instant Mix|~ ढोकला इंस्टेंट मिक्स|~ ઢોકળા ઇન્સ્ટન્ટ મિક્સ|dhokla;ઢોકળા|f23498=200g^
+~ Handvo Instant Mix|~ हांडवो इंस्टेंट मिक्स|~ હાંડવો ઇન્સ્ટન્ટ મિક્સ|handvo;handva;હાંડવો|f23499=200g^
+~ Dhosa Instant Mix|~ डोसा इंस्टेंट मिक्स|~ ઢોસા ઇન્સ્ટન્ટ મિક્સ|dosa|f23500=200g^
+~ Dahiwada Instant Mix|~ दहीवड़ा इंस्टेंट मिक्स|~ દહીંવડા ઇન્સ્ટન્ટ મિક્સ|dahi vada|f23501=200g^
+~ Dalwada Instant Mix|~ दालवड़ा इंस्टेंट मिक्स|~ દાળવડા ઇન્સ્ટન્ટ મિક્સ|dal vada|f23502=200g^
+~ Gulab Jamun Instant Mix|~ गुलाब जामुन इंस्टेंट मिक्स|~ ગુલાબ જાંબુ ઇન્સ્ટન્ટ મિક્સ|gulab jambu|f23503=200g^
+~ Idli Instant Mix|~ इडली इंस्टेंट मिक्स|~ ઇડલી ઇન્સ્ટન્ટ મિક્સ|idli|f23496=200g^
 @masala_blend suhana
 ~ Paneer Tikka Masala Mix|~ पनीर टिक्का मसाला मिक्स|~ પનીર ટિક્કા મસાલા મિક્સ||f6207=50g
 ~ Pav Bhaji Masala|~ पाव भाजी मसाला|~ પાઉંભાજી મસાલો|pavbhaji|f34189=100g

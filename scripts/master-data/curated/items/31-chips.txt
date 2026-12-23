@@ -8,14 +8,11 @@
 ~ Sizzlin Hot Chips|~ सिज़लिन हॉट चिप्स|~ સિઝલિન હોટ ચિપ્સ||f5188=52.9g
 ~ Maxx Macho Chilli Chips|~ मैक्स माचो चिली चिप्स|~ મેક્સ માચો ચિલી ચિપ્સ||f6006=20g
 ~ Wafer Style Sundried Chilli|~ वेफर स्टाइल सनड्राइड चिली|~ વેફર સ્ટાઇલ સનડ્રાઇડ ચિલી|wafer|f5107=26.5g
-~ Wafer Style Salt with Pepper|~ वेफर स्टाइल सॉल्ट विद पेपर|~ વેફર સ્ટાઇલ સોલ્ટ વિથ પેપર|wafer|f7570=?
 @snacks_chips kurkure
 ~ Masala Munch|~ मसाला मंच|~ મસાલા મન્ચ||f1578=41.5g* f7829=84g
 ~ Green Chutney Style|~ ग्रीन चटनी|~ ગ્રીન ચટણી||f9185=33g
 ~ Naughty Tomato|~ नॉटी टोमेटो|~ નોટી ટોમેટો||f29227=38.5g
 ~ Hyderabadi Hungama|~ हैदराबादी हंगामा|~ હૈદરાબાદી હંગામા||f275=47g
-~ Chilli Chatka|~ चिली चटका|~ ચિલી ચટકા||f1956=?
-~ Solid Masti Masala|~ सॉलिड मस्ती मसाला|~ સોલિડ મસ્તી મસાલા||f279=?
 ~ Puffcorn Yummy Cheese|~ पफकॉर्न यमी चीज़|~ પફકોર્ન યમી ચીઝ|puff corn|f3594=16g f1120=31.2g f975=58g*
 ~ Playz Puff Balls|~ प्लेज़ पफ बॉल्स|~ પ્લેઝ પફ બોલ્સ||f13628=54g
 @snacks_chips uncle_chipps
@@ -62,35 +59,29 @@
 ~ Diet Poha Chivda|~ डाइट पोहा चिवड़ा|~ ડાયટ પૌંઆ ચેવડો|chevdo|f20984=170g
 @snacks_popcorn jabsons
 ~ Classic Hand Roasted Peanuts|~ भुनी मूंगफली क्लासिक|~ શેકેલી ખારી શીંગ|khari sing;khari shing;peanuts|f13365=150g
-~ Khari Sing Nariyal Pani|~ खारी सिंग नारियल पानी|~ ખારી શીંગ નાળિયેર પાણી|khari sing;peanuts|f23747=?
 ~ Hing Jeera Roasted Peanuts|~ हींग जीरा मूंगफली|~ હિંગ જીરું શીંગ|sing;peanuts|f27397=15g
 ~ Thai Sweet Chilli Roasted Peanuts|~ थाई स्वीट चिली मूंगफली|~ થાઈ સ્વીટ ચિલી શીંગ|sing;peanuts|f4320=140g
 ~ Tandoori Roasted Chana|~ तंदूरी भुना चना|~ તંદૂરી શેકેલા ચણા|roasted chana;daliya|f3906=140g
 ~ Chilli Garlic Roasted Chana|~ चिली गार्लिक भुना चना|~ ચિલી ગાર્લિક શેકેલા ચણા|roasted chana|f5243=140g
 ~ Turmeric & Pepper Roasted Chana|~ हल्दी काली मिर्च भुना चना|~ હળદર મરી શેકેલા ચણા|roasted chana|f7035=140g
-~ Hing Jeera Chana|~ हींग जीरा चना|~ હિંગ જીરું ચણા|roasted chana|f28026=?
 ~ Cocktail Nuts|~ कॉकटेल नट्स|~ કોકટેલ નટ્સ||f6630=120g
 @snacks_namkeen jabsons
 ~ Chana Jor|~ चना जोर|~ ચણા જોર|chana jor garam|f6582=160g
 ~ Soya Sticks Chinese Chatka|~ सोया स्टिक्स चाइनीज़ चटका|~ સોયા સ્ટિક્સ ચાઇનીઝ ચટકા||f6105=180g
-~ Rajwadi Mix|~ राजवाड़ी मिक्स|~ રાજવાડી મિક્સ|chevdo|f3265=?
 @sweets_mithai jabsons
 ~ Peanut Chikki Gold|~ मूंगफली चिक्की गोल्ड|~ શીંગ ચીકી ગોલ્ડ|chikki;sing chikki|f3331=400g
 ~ Peanut Gud Chikki|~ मूंगफली गुड़ चिक्की|~ શીંગ ગોળ ચીકી|chikki;sing chikki;gol ni chikki|f8438=210g
-~ Til Gud Chikki|~ तिल गुड़ चिक्की|~ તલ ગોળ ચીકી|chikki;tal chikki|f22005=?
 @snacks_papad jabsons
-~ Plain Khakhra|~ सादा खाखरा|~ સાદા ખાખરા|khakhra;khakhara;ખાખરા|f5642=?
-~ Methi Papad|~ मेथी पापड़|~ મેથી પાપડ|papad;પાપડ|f4776=?
+~ Plain Khakhra|~ सादा खाखरा|~ સાદા ખાખરા|khakhra;khakhara;ખાખરા|f5642=180g
 @snacks_popcorn act_ii
 ~ Instant Popcorn Classic Salted|~ इंस्टेंट पॉपकॉर्न क्लासिक सॉल्टेड|~ ઇન્સ્ટન્ટ પોપકોર્ન ક્લાસિક સોલ્ટેડ|popcorn;dhani;makai|f8473=40g
 ~ Instant Popcorn Butter Delite|~ इंस्टेंट पॉपकॉर्न बटर|~ ઇન્સ્ટન્ટ પોપકોર્ન બટર|popcorn;makai|f33200=30g f15027=150g*
 ~ Instant Popcorn Butter Pepper|~ इंस्टेंट पॉपकॉर्न बटर पेपर|~ ઇન્સ્ટન્ટ પોપકોર્ન બટર પેપર|popcorn|f1908=70g
 ~ Instant Popcorn Tandoori Tadka|~ इंस्टेंट पॉपकॉर्न तंदूरी तड़का|~ ઇન્સ્ટન્ટ પોપકોર્ન તંદૂરી તડકા|popcorn|f15447=70g
 ~ Instant Popcorn Caramel Bliss|~ इंस्टेंट पॉपकॉर्न कैरामेल|~ ઇન્સ્ટન્ટ પોપકોર્ન કેરેમલ|popcorn|f15698=70g
-~ Instant Popcorn Golden Sizzle|~ इंस्टेंट पॉपकॉर्न गोल्डन सिज़ल|~ ઇન્સ્ટન્ટ પોપકોર્ન ગોલ્ડન સિઝલ|popcorn|f11442=?
 ~ Microwave Popcorn Butter Lovers|~ माइक्रोवेव पॉपकॉर्न बटर लवर्स|~ માઇક્રોવેવ પોપકોર્ન બટર લવર્સ|popcorn|f5897=33g
 @snacks_papad lijjat
 ~ Urad Papad|~ उड़द पापड़|~ અડદ પાપડ|papad;udad papad;पापड़;પાપડ|f948=200g
 ~ Mini Urad Papad|~ मिनी उड़द पापड़|~ મીની અડદ પાપડ|papad;udad papad;પાપડ|f31278=200g
 ~ Punjabi Masala Papad|~ पंजाबी मसाला पापड़|~ પંજાબી મસાલા પાપડ|papad;પાપડ|f269=200g
-~ Moong Papad|~ मूंग पापड़|~ મગ પાપડ|papad;mag na papad;પાપડ|f8885=?
+~ Moong Papad|~ मूंग पापड़|~ મગ પાપડ|papad;mag na papad;પાપડ|f8885=200g^-

@@ -77,6 +77,9 @@ def clean_barcode(code):
     return code if ean_ok(code) else None
 
 
+# loose, unbranded cereals, dals, flours, curd, chaas and jaggery carry no GST; packed ones do
+NOT_PACKED = re.compile(r"^grocery_loose_(wheat|bajra|jowar|ragi|barley|dry_maize|poha|mamra|dalia|moraiyo|rajgira|bhakri|besan|maida|maize|rice_flour|singhara|"
+                        r".*_rice$|.*_dal$|moong|masoor|urad_whole|kabuli|kala_chana|rajma|lobia|moth$|dry_white_peas|dry_green_peas|vaal|curd$|chaas$|jaggery$)")
 SIZE = re.compile(r"^(?:(\d+)x)?(\d+(?:\.\d+)?)(kg|g|ml|l|pcs|m|pair|sheets|bunch|dozen)$")
 FREE = re.compile(r"(?<![\d.])(?:(\d+)\s*[x×*]\s*)?(\d+(?:[.,]\d+)?)\s*(kgs?|kilograms?|gms?|grms?|grams?|gr|g|mls?|milliliters?|ltrs?|lit(?:er|re)s?|l|pcs|pieces|pads|n|u)\b\.?", re.I)
 
@@ -250,7 +253,7 @@ def build(raw):
             seen_names[key] = code
             built, default = [], None
             for order, token in enumerate(variants.split()):
-                match = re.fullmatch(r"(@|[fbp]\d+|\d{6,14})(?:=?([0-9.x]+[a-z]+|\?))?([*!-]*)", token)
+                match = re.fullmatch(r"(@|[fbp]\d+|\d{6,14})(?:=?([0-9.x]+[a-z]+|\?))?([*!^-]*)", token)
                 if not match:
                     errors.append(f"{where}: cannot read variant {token}")
                     continue
@@ -273,7 +276,7 @@ def build(raw):
                     errors.append(f"{where}: size {info['code']} twice")
                     continue
                 barcode = None
-                if row and "!" not in flags:
+                if row and "!" not in flags and "^" not in flags:
                     barcode = clean_barcode(row["code"])
                     if not barcode:
                         warnings.append(f"{where}: barcode {row['code']} fails its check digit, left empty")
@@ -288,6 +291,8 @@ def build(raw):
                            "weight": info["total"] if info["base"] == "g" else None, "unitCode": "pcs" if info["base"] in ("pcs", "dozen") and not row else "pack",
                            "isDefault": False, "sortOrder": 0, "mrp": None, "sellingPrice": None, "photo": photo,
                            "source": source_of(row) if row else OWN, "_total": info["total"], "_star": "*" in flags}
+                if "^" in flags:  # the pack shows no size: this is the usual one, so the barcode stays empty
+                    variant["attributes"]["sizeNote"] = "usual pack size, not read from the pack"
                 if info["count"] > 1:
                     variant["attributes"]["packCount"] = info["count"]
                 built.append(variant)
@@ -309,7 +314,7 @@ def build(raw):
                 del variant["_total"], variant["_star"]
             items.append({"industry": industry, "code": code, "categoryCode": category, "brandCode": brand or None, "productType": "VARIABLE",
                           "names": names, "shortNames": {}, "descriptions": {}, "aliases": all_aliases, "trackMethod": "PIECE", "unitCode": "pack",
-                          "taxCode": categories[category]["_tax"], "tags": [], "photo": photo, "source": default["source"], "variants": built,
+                          "taxCode": "GST0" if NOT_PACKED.match(code) else categories[category]["_tax"], "tags": [], "photo": photo, "source": default["source"], "variants": built,
                           "_file": categories[category]["parentCode"].split("_", 1)[1]})
     return categories, brands, items
 

@@ -1,0 +1,5098 @@
+[
+ {
+  "code": "grocery_saffola_masala_oats_classic_masala",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "saffola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Saffola Masala Oats Classic Masala",
+   "HI": "सफोला मसाला ओट्स क्लासिक मसाला",
+   "GU": "સફોલા મસાલા ઓટ્સ ક્લાસિક મસાલા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "safola"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/108/812/9800/front_en.20.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/812/9800/front_en.20.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901088129800"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901088129800",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "38G",
+    "names": {
+     "EN": "38 g",
+     "HI": "38 ग्राम",
+     "GU": "38 ગ્રામ"
+    },
+    "skuSuffix": "38G",
+    "barcode": "8901088068734",
+    "attributes": {
+     "size": "38 g",
+     "netQuantity": 38.0,
+     "netUnit": "g"
+    },
+    "weight": 38.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/806/8734/front_en.19.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/806/8734/front_en.19.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088068734"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088068734",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901088129800",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/812/9800/front_en.20.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/812/9800/front_en.20.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088129800"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088129800",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901088194839",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/819/4839/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/819/4839/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088194839"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088194839",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_saffola_masala_oats_peppy_tomato",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "saffola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Saffola Masala Oats Peppy Tomato",
+   "HI": "सफोला मसाला ओट्स पेपी टोमेटो",
+   "GU": "સફોલા મસાલા ઓટ્સ પેપી ટોમેટો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "safola"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/108/806/8741/front_en.24.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/806/8741/front_en.24.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901088068741"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901088068741",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "38G",
+    "names": {
+     "EN": "38 g",
+     "HI": "38 ग्राम",
+     "GU": "38 ગ્રામ"
+    },
+    "skuSuffix": "38G",
+    "barcode": "8901088068741",
+    "attributes": {
+     "size": "38 g",
+     "netQuantity": 38.0,
+     "netUnit": "g"
+    },
+    "weight": 38.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/806/8741/front_en.24.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/806/8741/front_en.24.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088068741"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088068741",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_saffola_masala_oats_veggie_twist",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "saffola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Saffola Masala Oats Veggie Twist",
+   "HI": "सफोला मसाला ओट्स वेजी ट्विस्ट",
+   "GU": "સફોલા મસાલા ઓટ્સ વેજી ટ્વિસ્ટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "safola"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/108/806/8758/front_en.26.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/806/8758/front_en.26.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901088068758"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901088068758",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "38G",
+    "names": {
+     "EN": "38 g",
+     "HI": "38 ग्राम",
+     "GU": "38 ગ્રામ"
+    },
+    "skuSuffix": "38G",
+    "barcode": "8901088068758",
+    "attributes": {
+     "size": "38 g",
+     "netQuantity": 38.0,
+     "netUnit": "g"
+    },
+    "weight": 38.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/806/8758/front_en.26.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/806/8758/front_en.26.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088068758"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088068758",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901088745109",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/874/5109/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/874/5109/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088745109"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088745109",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_saffola_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "saffola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Saffola Oats",
+   "HI": "सफोला ओट्स",
+   "GU": "સફોલા ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "safola"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/108/805/5772/front_en.39.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/805/5772/front_en.39.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901088055772"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901088055772",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "400G",
+    "names": {
+     "EN": "400 g",
+     "HI": "400 ग्राम",
+     "GU": "400 ગ્રામ"
+    },
+    "skuSuffix": "400G",
+    "barcode": "8901088050562",
+    "attributes": {
+     "size": "400 g",
+     "netQuantity": 400.0,
+     "netUnit": "g"
+    },
+    "weight": 400.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/805/0562/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/805/0562/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088050562"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088050562",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901088055772",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/805/5772/front_en.39.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/805/5772/front_en.39.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088055772"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088055772",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_saffola_muesli_berry_crunch",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "saffola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Saffola Muesli Berry Crunch",
+   "HI": "सफोला मूसली बेरी क्रंच",
+   "GU": "સફોલા મુસલી બેરી ક્રન્ચ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "safola"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/108/889/7648/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/889/7648/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901088897648"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901088897648",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "450G",
+    "names": {
+     "EN": "450 g",
+     "HI": "450 ग्राम",
+     "GU": "450 ગ્રામ"
+    },
+    "skuSuffix": "450G",
+    "barcode": "8901088897648",
+    "attributes": {
+     "size": "450 g",
+     "netQuantity": 450.0,
+     "netUnit": "g"
+    },
+    "weight": 450.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/889/7648/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/889/7648/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088897648"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088897648",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_sundrop_rolled_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "sundrop",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sundrop Rolled Oats",
+   "HI": "सनड्रॉप रोल्ड ओट्स",
+   "GU": "સનડ્રોપ રોલ્ડ ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/151/292/7804/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/151/292/7804/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901512927804"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901512927804",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901512927804",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/151/292/7804/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/151/292/7804/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901512927804"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901512927804",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_patanjali_rolled_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Rolled Oats",
+   "HI": "पतंजलि रोल्ड ओट्स",
+   "GU": "પતંજલિ રોલ્ડ ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/603/201/9299/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/603/201/9299/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906032019299"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906032019299",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8906032019282",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/603/201/9282/front_en.15.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/603/201/9282/front_en.15.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906032019282"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906032019282",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906032019299",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/603/201/9299/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/603/201/9299/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906032019299"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906032019299",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_soulfull_millet_muesli_crunchy",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "tata_soulfull",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Soulfull Millet Muesli Crunchy",
+   "HI": "टाटा सोलफुल मिलेट मूसली क्रंची",
+   "GU": "ટાટા સોલફુલ મિલેટ મુસલી ક્રન્ચી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "soulful"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/611/349/0788/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/349/0788/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906113490788"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906113490788",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906113490788",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/611/349/0788/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/349/0788/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906113490788"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906113490788",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_soulfull_millet_muesli_chocolate_cranberry",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "tata_soulfull",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Soulfull Millet Muesli Chocolate Cranberry",
+   "HI": "टाटा सोलफुल मिलेट मूसली चॉकलेट क्रैनबेरी",
+   "GU": "ટાટા સોલફુલ મિલેટ મુસલી ચોકલેટ ક્રેનબેરી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "soulful"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/611/349/0337/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/349/0337/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906113490337"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906113490337",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906113490337",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/611/349/0337/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/349/0337/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906113490337"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906113490337",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_soulfull_millet_muesli_fruit_nut",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "tata_soulfull",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Soulfull Millet Muesli Fruit & Nut",
+   "HI": "टाटा सोलफुल मिलेट मूसली फ्रूट एंड नट",
+   "GU": "ટાટા સોલફુલ મિલેટ મુસલી ફ્રૂટ એન્ડ નટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "soulful"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/800/298/4958/front_en.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/298/4958/front_en.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8908002984958"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8908002984958",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "700G",
+    "names": {
+     "EN": "700 g",
+     "HI": "700 ग्राम",
+     "GU": "700 ગ્રામ"
+    },
+    "skuSuffix": "700G",
+    "barcode": "8908002984958",
+    "attributes": {
+     "size": "700 g",
+     "netQuantity": 700.0,
+     "netUnit": "g"
+    },
+    "weight": 700.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/800/298/4958/front_en.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/298/4958/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8908002984958"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8908002984958",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_soulfull_ragi_bites_choco_fills",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "tata_soulfull",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Soulfull Ragi Bites Choco Fills",
+   "HI": "टाटा सोलफुल रागी बाइट्स चोको फिल्स",
+   "GU": "ટાટા સોલફુલ રાગી બાઇટ્સ ચોકો ફિલ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   },
+   {
+    "language": "EN",
+    "value": "soulful"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/611/349/1150/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/349/1150/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906113491150"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906113491150",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906113491150",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/611/349/1150/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/349/1150/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906113491150"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906113491150",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_soulfull_ragi_bites_crunchy_choco",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "tata_soulfull",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Soulfull Ragi Bites Crunchy Choco",
+   "HI": "टाटा सोलफुल रागी बाइट्स क्रंची चोको",
+   "GU": "ટાટા સોલફુલ રાગી બાઇટ્સ ક્રન્ચી ચોકો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   },
+   {
+    "language": "EN",
+    "value": "soulful"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/611/349/1143/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/349/1143/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906113491143"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906113491143",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906113491143",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/611/349/1143/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/349/1143/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906113491143"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906113491143",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_apis_corn_flakes",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "apis",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Apis Corn Flakes",
+   "HI": "एपिस कॉर्न फ्लेक्स",
+   "GU": "એપિસ કોર્ન ફ્લેક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cornflakes"
+   },
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/613/509/1048/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/509/1048/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906135091048"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906135091048",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906135091048",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/613/509/1048/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/509/1048/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906135091048"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906135091048",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_pintola_high_protein_muesli",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "pintola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pintola High Protein Muesli",
+   "HI": "पिंटोला हाई प्रोटीन मूसली",
+   "GU": "પિન્ટોલા હાઈ પ્રોટીન મુસલી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/613/665/1982/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/665/1982/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906136651982"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906136651982",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906136651982",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/613/665/1982/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/665/1982/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906136651982"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906136651982",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_pintola_high_protein_oats_dark_chocolate",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "pintola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pintola High Protein Oats Dark Chocolate",
+   "HI": "पिंटोला हाई प्रोटीन ओट्स",
+   "GU": "પિન્ટોલા હાઈ પ્રોટીન ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/613/665/1951/front_en.10.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/665/1951/front_en.10.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906136651951"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906136651951",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "400G",
+    "names": {
+     "EN": "400 g",
+     "HI": "400 ग्राम",
+     "GU": "400 ગ્રામ"
+    },
+    "skuSuffix": "400G",
+    "barcode": "8906136651951",
+    "attributes": {
+     "size": "400 g",
+     "netQuantity": 400.0,
+     "netUnit": "g"
+    },
+    "weight": 400.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/613/665/1951/front_en.10.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/665/1951/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906136651951"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906136651951",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906136651968",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/613/665/1968/front_en.13.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/665/1968/front_en.13.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906136651968"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906136651968",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_pintola_jumbo_rolled_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "pintola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Pintola Jumbo Rolled Oats",
+   "HI": "पिंटोला जंबो रोल्ड ओट्स",
+   "GU": "પિન્ટોલા જમ્બો રોલ્ડ ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/613/665/1456/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/665/1456/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906136651456"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906136651456",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906136651456",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/613/665/1456/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/613/665/1456/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906136651456"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906136651456",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_alpino_super_muesli_fruits_nuts_seeds",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "alpino",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Alpino Super Muesli Fruits Nuts & Seeds",
+   "HI": "अल्पिनो सुपर मूसली",
+   "GU": "આલ્પિનો સુપર મુસલી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/612/755/0393/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/755/0393/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906127550393"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906127550393",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "400G",
+    "names": {
+     "EN": "400 g",
+     "HI": "400 ग्राम",
+     "GU": "400 ગ્રામ"
+    },
+    "skuSuffix": "400G",
+    "barcode": "8906127550393",
+    "attributes": {
+     "size": "400 g",
+     "netQuantity": 400.0,
+     "netUnit": "g"
+    },
+    "weight": 400.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/612/755/0393/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/755/0393/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906127550393"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906127550393",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_alpino_unsweetened_super_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "alpino",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Alpino Unsweetened Super Oats",
+   "HI": "अल्पिनो सुपर ओट्स",
+   "GU": "આલ્પિનો સુપર ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/612/755/0294/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/755/0294/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906127550294"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906127550294",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906127550294",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/612/755/0294/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/612/755/0294/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906127550294"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906127550294",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_corn_flakes_original",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Corn Flakes Original",
+   "HI": "केलॉग्स कॉर्न फ्लेक्स",
+   "GU": "કેલોગ્સ કોર્ન ફ્લેક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cornflakes"
+   },
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/900/8190/front_en.23.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8190/front_en.23.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499008190"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499008190",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "30G",
+    "names": {
+     "EN": "30 g",
+     "HI": "30 ग्राम",
+     "GU": "30 ગ્રામ"
+    },
+    "skuSuffix": "30G",
+    "barcode": "8901499008299",
+    "attributes": {
+     "size": "30 g",
+     "netQuantity": 30.0,
+     "netUnit": "g"
+    },
+    "weight": 30.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/8299/front_en.17.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8299/front_en.17.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499008299"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499008299",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901499008176",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/8176/front_en.11.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8176/front_en.11.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499008176"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499008176",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8901499008183",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/8183/front_en.14.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8183/front_en.14.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499008183"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499008183",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "475G",
+    "names": {
+     "EN": "475 g",
+     "HI": "475 ग्राम",
+     "GU": "475 ગ્રામ"
+    },
+    "skuSuffix": "475G",
+    "barcode": "8901499008190",
+    "attributes": {
+     "size": "475 g",
+     "netQuantity": 475.0,
+     "netUnit": "g"
+    },
+    "weight": 475.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/8190/front_en.23.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8190/front_en.23.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499008190"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499008190",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "900G",
+    "names": {
+     "EN": "900 g",
+     "HI": "900 ग्राम",
+     "GU": "900 ગ્રામ"
+    },
+    "skuSuffix": "900G",
+    "barcode": "8901499008893",
+    "attributes": {
+     "size": "900 g",
+     "netQuantity": 900.0,
+     "netUnit": "g"
+    },
+    "weight": 900.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 50,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/8893/front_fr.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8893/front_fr.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499008893"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499008893",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_corn_flakes_almond_honey",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Corn Flakes Almond & Honey",
+   "HI": "केलॉग्स कॉर्न फ्लेक्स बादाम शहद",
+   "GU": "કેલોગ્સ કોર્ન ફ્લેક્સ બદામ મધ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cornflakes"
+   },
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/900/9289/front_en.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/9289/front_en.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499009289"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499009289",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "180G",
+    "names": {
+     "EN": "180 g",
+     "HI": "180 ग्राम",
+     "GU": "180 ગ્રામ"
+    },
+    "skuSuffix": "180G",
+    "barcode": "8901499011466",
+    "attributes": {
+     "size": "180 g",
+     "netQuantity": 180.0,
+     "netUnit": "g"
+    },
+    "weight": 180.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/1466/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/1466/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499011466"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499011466",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "650G",
+    "names": {
+     "EN": "650 g",
+     "HI": "650 ग्राम",
+     "GU": "650 ગ્રામ"
+    },
+    "skuSuffix": "650G",
+    "barcode": "8901499008671",
+    "attributes": {
+     "size": "650 g",
+     "netQuantity": 650.0,
+     "netUnit": "g"
+    },
+    "weight": 650.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/8671/front_en.10.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8671/front_en.10.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499008671"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499008671",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901499009289",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/9289/front_en.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/9289/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499009289"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499009289",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_chocos",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Chocos",
+   "HI": "केलॉग्स चोकोस",
+   "GU": "કેલોગ્સ ચોકોસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chocolate cornflakes"
+   },
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/901/0711/front_fr.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0711/front_fr.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499010711"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499010711",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "24G",
+    "names": {
+     "EN": "24 g",
+     "HI": "24 ग्राम",
+     "GU": "24 ગ્રામ"
+    },
+    "skuSuffix": "24G",
+    "barcode": "8901499008800",
+    "attributes": {
+     "size": "24 g",
+     "netQuantity": 24.0,
+     "netUnit": "g"
+    },
+    "weight": 24.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/8800/front_en.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8800/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499008800"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499008800",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "170G",
+    "names": {
+     "EN": "170 g",
+     "HI": "170 ग्राम",
+     "GU": "170 ગ્રામ"
+    },
+    "skuSuffix": "170G",
+    "barcode": "8901499012005",
+    "attributes": {
+     "size": "170 g",
+     "netQuantity": 170.0,
+     "netUnit": "g"
+    },
+    "weight": 170.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/2005/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/2005/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499012005"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499012005",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8901499010711",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/0711/front_fr.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0711/front_fr.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499010711"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499010711",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "675G",
+    "names": {
+     "EN": "675 g",
+     "HI": "675 ग्राम",
+     "GU": "675 ગ્રામ"
+    },
+    "skuSuffix": "675G",
+    "barcode": "8901499007971",
+    "attributes": {
+     "size": "675 g",
+     "netQuantity": 675.0,
+     "netUnit": "g"
+    },
+    "weight": 675.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/7971/front_fr.16.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/7971/front_fr.16.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499007971"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499007971",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1_2KG",
+    "names": {
+     "EN": "1.2 kg",
+     "HI": "1.2 किलो",
+     "GU": "1.2 કિલો"
+    },
+    "skuSuffix": "1_2KG",
+    "barcode": "8901499009883",
+    "attributes": {
+     "size": "1.2 kg",
+     "netQuantity": 1200.0,
+     "netUnit": "g"
+    },
+    "weight": 1200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 50,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/9883/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/9883/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499009883"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499009883",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_chocos_fills",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Chocos Fills",
+   "HI": "केलॉग्स चोकोस फिल्स",
+   "GU": "કેલોગ્સ ચોકોસ ફિલ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/900/9623/front_en.24.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/9623/front_en.24.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499009623"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499009623",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8901499009623",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/9623/front_en.24.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/9623/front_en.24.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499009623"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499009623",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_chocos_moons_stars",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Chocos Moons & Stars",
+   "HI": "केलॉग्स चोकोस मून्स एंड स्टार्स",
+   "GU": "કેલોગ્સ ચોકોસ મૂન્સ એન્ડ સ્ટાર્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/901/0773/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0773/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499010773"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499010773",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "28_6G",
+    "names": {
+     "EN": "28.6 g",
+     "HI": "28.6 ग्राम",
+     "GU": "28.6 ગ્રામ"
+    },
+    "skuSuffix": "28_6G",
+    "barcode": "8901499008244",
+    "attributes": {
+     "size": "28.6 g",
+     "netQuantity": 28.6,
+     "netUnit": "g"
+    },
+    "weight": 28.6,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/8244/front_en.15.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8244/front_en.15.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499008244"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499008244",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "350G",
+    "names": {
+     "EN": "350 g",
+     "HI": "350 ग्राम",
+     "GU": "350 ગ્રામ"
+    },
+    "skuSuffix": "350G",
+    "barcode": "8901499010773",
+    "attributes": {
+     "size": "350 g",
+     "netQuantity": 350.0,
+     "netUnit": "g"
+    },
+    "weight": 350.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/0773/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0773/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499010773"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499010773",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_chocos_crunchy_bites",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Chocos Crunchy Bites",
+   "HI": "केलॉग्स चोकोस क्रंची बाइट्स",
+   "GU": "કેલોગ્સ ચોકોસ ક્રંચી બાઇટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/901/0742/front_fr.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0742/front_fr.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499010742"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499010742",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "375G",
+    "names": {
+     "EN": "375 g",
+     "HI": "375 ग्राम",
+     "GU": "375 ગ્રામ"
+    },
+    "skuSuffix": "375G",
+    "barcode": "8901499010742",
+    "attributes": {
+     "size": "375 g",
+     "netQuantity": 375.0,
+     "netUnit": "g"
+    },
+    "weight": 375.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/0742/front_fr.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0742/front_fr.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499010742"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499010742",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_special_k_original",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Special K Original",
+   "HI": "केलॉग्स स्पेशल के",
+   "GU": "કેલોગ્સ સ્પેશિયલ કે"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/900/8701/front_fr.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8701/front_fr.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499008701"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499008701",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "900G",
+    "names": {
+     "EN": "900 g",
+     "HI": "900 ग्राम",
+     "GU": "900 ગ્રામ"
+    },
+    "skuSuffix": "900G",
+    "barcode": "8901499008701",
+    "attributes": {
+     "size": "900 g",
+     "netQuantity": 900.0,
+     "netUnit": "g"
+    },
+    "weight": 900.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/8701/front_fr.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/8701/front_fr.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499008701"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499008701",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Oats",
+   "HI": "केलॉग्स ओट्स",
+   "GU": "કેલોગ્સ ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/900/9470/front_en.7.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/9470/front_en.7.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499009470"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499009470",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "35G",
+    "names": {
+     "EN": "35 g",
+     "HI": "35 ग्राम",
+     "GU": "35 ગ્રામ"
+    },
+    "skuSuffix": "35G",
+    "barcode": "8901499007704",
+    "attributes": {
+     "size": "35 g",
+     "netQuantity": 35.0,
+     "netUnit": "g"
+    },
+    "weight": 35.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/7704/front_en.23.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/7704/front_en.23.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499007704"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499007704",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901499009470",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/9470/front_en.7.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/9470/front_en.7.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499009470"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499009470",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_muesli_fruit_nut_seeds",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Muesli Fruit Nut & Seeds",
+   "HI": "केलॉग्स मूसली फ्रूट नट",
+   "GU": "કેલોગ્સ મુસલી ફ્રૂટ નટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/901/0513/front_en.12.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0513/front_en.12.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499010513"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499010513",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "75G",
+    "names": {
+     "EN": "75 g",
+     "HI": "75 ग्राम",
+     "GU": "75 ગ્રામ"
+    },
+    "skuSuffix": "75G",
+    "barcode": "8901499023339",
+    "attributes": {
+     "size": "75 g",
+     "netQuantity": 75.0,
+     "netUnit": "g"
+    },
+    "weight": 75.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/902/3339/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/902/3339/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499023339"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499023339",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "750G",
+    "names": {
+     "EN": "750 g",
+     "HI": "750 ग्राम",
+     "GU": "750 ગ્રામ"
+    },
+    "skuSuffix": "750G",
+    "barcode": "8901499010513",
+    "attributes": {
+     "size": "750 g",
+     "netQuantity": 750.0,
+     "netUnit": "g"
+    },
+    "weight": 750.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/0513/front_en.12.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0513/front_en.12.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499010513"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499010513",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_muesli_nuts_delight",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Muesli Nuts Delight",
+   "HI": "केलॉग्स मूसली नट्स डिलाइट",
+   "GU": "કેલોગ્સ મુસલી નટ્સ ડિલાઇટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/901/0506/front_en.17.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0506/front_en.17.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499010506"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499010506",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "240G",
+    "names": {
+     "EN": "240 g",
+     "HI": "240 ग्राम",
+     "GU": "240 ગ્રામ"
+    },
+    "skuSuffix": "240G",
+    "barcode": "8901499010490",
+    "attributes": {
+     "size": "240 g",
+     "netQuantity": 240.0,
+     "netUnit": "g"
+    },
+    "weight": 240.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/0490/front_en.20.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0490/front_en.20.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499010490"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499010490",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "400G",
+    "names": {
+     "EN": "400 g",
+     "HI": "400 ग्राम",
+     "GU": "400 ગ્રામ"
+    },
+    "skuSuffix": "400G",
+    "barcode": "8901499010506",
+    "attributes": {
+     "size": "400 g",
+     "netQuantity": 400.0,
+     "netUnit": "g"
+    },
+    "weight": 400.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/0506/front_en.17.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0506/front_en.17.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499010506"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499010506",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901499011398",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/1398/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/1398/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499011398"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499011398",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_muesli_crunchy_fruit",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Muesli Crunchy Fruit",
+   "HI": "केलॉग्स मूसली क्रंची फ्रूट",
+   "GU": "કેલોગ્સ મુસલી ક્રંચી ફ્રૂટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/901/0452/front_en.15.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0452/front_en.15.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499010452"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499010452",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901499010452",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/0452/front_en.15.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0452/front_en.15.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499010452"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499010452",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_muesli_no_added_sugar",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Muesli No Added Sugar",
+   "HI": "केलॉग्स मूसली बिना चीनी",
+   "GU": "કેલોગ્સ મુસલી ખાંડ વગર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/901/0476/front_en.16.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0476/front_en.16.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499010476"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499010476",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901499010476",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/0476/front_en.16.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/0476/front_en.16.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499010476"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499010476",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_pro_muesli",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Pro Muesli",
+   "HI": "केलॉग्स प्रो मूसली",
+   "GU": "કેલોગ્સ પ્રો મુસલી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "protein"
+   },
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/901/1596/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/1596/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499011596"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499011596",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901499011596",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/901/1596/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/901/1596/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499011596"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499011596",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_millet_muesli",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Millet Muesli",
+   "HI": "केलॉग्स मिलेट मूसली",
+   "GU": "કેલોગ્સ મિલેટ મુસલી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bajra jowar"
+   },
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/902/3742/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/902/3742/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499023742"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499023742",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901499023742",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/902/3742/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/902/3742/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499023742"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499023742",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kelloggs_crunchy_granola_almonds_cranberries",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "kelloggs",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kellogg's Crunchy Granola Almonds & Cranberries",
+   "HI": "केलॉग्स ग्रेनोला बादाम",
+   "GU": "કેલોગ્સ ગ્રેનોલા બદામ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "kellogs"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/900/9715/front_en.6.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/9715/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901499009715"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901499009715",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "145G",
+    "names": {
+     "EN": "145 g",
+     "HI": "145 ग्राम",
+     "GU": "145 ગ્રામ"
+    },
+    "skuSuffix": "145G",
+    "barcode": "8901499009722",
+    "attributes": {
+     "size": "145 g",
+     "netQuantity": 145.0,
+     "netUnit": "g"
+    },
+    "weight": 145.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/9722/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/9722/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499009722"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499009722",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "460G",
+    "names": {
+     "EN": "460 g",
+     "HI": "460 ग्राम",
+     "GU": "460 ગ્રામ"
+    },
+    "skuSuffix": "460G",
+    "barcode": "8901499009715",
+    "attributes": {
+     "size": "460 g",
+     "netQuantity": 460.0,
+     "netUnit": "g"
+    },
+    "weight": 460.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/900/9715/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/900/9715/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901499009715"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901499009715",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_quaker_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "quaker",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Quaker Oats",
+   "HI": "क्वेकर ओट्स",
+   "GU": "ક્વેકર ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/110/3800/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/110/3800/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901491103800"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901491103800",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "400G",
+    "names": {
+     "EN": "400 g",
+     "HI": "400 ग्राम",
+     "GU": "400 ગ્રામ"
+    },
+    "skuSuffix": "400G",
+    "barcode": "8901491003186",
+    "attributes": {
+     "size": "400 g",
+     "netQuantity": 400.0,
+     "netUnit": "g"
+    },
+    "weight": 400.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/100/3186/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/3186/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901491003186"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901491003186",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "600G",
+    "names": {
+     "EN": "600 g",
+     "HI": "600 ग्राम",
+     "GU": "600 ગ્રામ"
+    },
+    "skuSuffix": "600G",
+    "barcode": "8901491702409",
+    "attributes": {
+     "size": "600 g",
+     "netQuantity": 600.0,
+     "netUnit": "g"
+    },
+    "weight": 600.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/170/2409/front_hi.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/170/2409/front_hi.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901491702409"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901491702409",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901491103800",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/110/3800/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/110/3800/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901491103800"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901491103800",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1_2KG",
+    "names": {
+     "EN": "1.2 kg",
+     "HI": "1.2 किलो",
+     "GU": "1.2 કિલો"
+    },
+    "skuSuffix": "1_2KG",
+    "barcode": "8901491100304",
+    "attributes": {
+     "size": "1.2 kg",
+     "netQuantity": 1200.0,
+     "netUnit": "g"
+    },
+    "weight": 1200.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 40,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/110/0304/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/110/0304/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901491100304"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901491100304",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_quaker_oats_multigrain",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "quaker",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Quaker Oats Multigrain",
+   "HI": "क्वेकर मल्टीग्रेन ओट्स",
+   "GU": "ક્વેકર મલ્ટીગ્રેન ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/170/2546/front_fr.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/170/2546/front_fr.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901491702546"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901491702546",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "300G",
+    "names": {
+     "EN": "300 g",
+     "HI": "300 ग्राम",
+     "GU": "300 ગ્રામ"
+    },
+    "skuSuffix": "300G",
+    "barcode": "8901491702539",
+    "attributes": {
+     "size": "300 g",
+     "netQuantity": 300.0,
+     "netUnit": "g"
+    },
+    "weight": 300.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/170/2539/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/170/2539/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901491702539"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901491702539",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "600G",
+    "names": {
+     "EN": "600 g",
+     "HI": "600 ग्राम",
+     "GU": "600 ગ્રામ"
+    },
+    "skuSuffix": "600G",
+    "barcode": "8901491702546",
+    "attributes": {
+     "size": "600 g",
+     "netQuantity": 600.0,
+     "netUnit": "g"
+    },
+    "weight": 600.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/170/2546/front_fr.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/170/2546/front_fr.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901491702546"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901491702546",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_quaker_rolled_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "quaker",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Quaker Rolled Oats",
+   "HI": "क्वेकर रोल्ड ओट्स",
+   "GU": "ક્વેકર રોલ્ડ ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/110/0243/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/110/0243/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901491100243"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901491100243",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901491100243",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/110/0243/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/110/0243/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901491100243"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901491100243",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901491100106",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/110/0106/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/110/0106/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901491100106"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901491100106",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_quaker_oats_muesli_fruit_nut",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "quaker",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Quaker Oats Muesli Fruit & Nut",
+   "HI": "क्वेकर ओट्स मूसली",
+   "GU": "ક્વેકર ઓટ્સ મુસલી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/100/2196/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/2196/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901491002196"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901491002196",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "160G",
+    "names": {
+     "EN": "160 g",
+     "HI": "160 ग्राम",
+     "GU": "160 ગ્રામ"
+    },
+    "skuSuffix": "160G",
+    "barcode": "8901491002820",
+    "attributes": {
+     "size": "160 g",
+     "netQuantity": 160.0,
+     "netUnit": "g"
+    },
+    "weight": 160.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/100/2820/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/2820/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901491002820"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901491002820",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "700G",
+    "names": {
+     "EN": "700 g",
+     "HI": "700 ग्राम",
+     "GU": "700 ગ્રામ"
+    },
+    "skuSuffix": "700G",
+    "barcode": "8901491002196",
+    "attributes": {
+     "size": "700 g",
+     "netQuantity": 700.0,
+     "netUnit": "g"
+    },
+    "weight": 700.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/149/100/2196/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/2196/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901491002196"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901491002196",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_bagrrys_white_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "bagrrys",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bagrry's White Oats",
+   "HI": "बगरीज़ व्हाइट ओट्स",
+   "GU": "બગરીઝ વ્હાઇટ ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/271/010/0150/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/010/0150/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902710100150"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902710100150",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8902710100150",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/271/010/0150/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/010/0150/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902710100150"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902710100150",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1_5KG",
+    "names": {
+     "EN": "1.5 kg",
+     "HI": "1.5 किलो",
+     "GU": "1.5 કિલો"
+    },
+    "skuSuffix": "1_5KG",
+    "barcode": "8902710100044",
+    "attributes": {
+     "size": "1.5 kg",
+     "netQuantity": 1500.0,
+     "netUnit": "g"
+    },
+    "weight": 1500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/271/010/0044/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/010/0044/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902710100044"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902710100044",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_bagrrys_crunchy_muesli",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "bagrrys",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bagrry's Crunchy Muesli",
+   "HI": "बगरीज़ क्रंची मूसली",
+   "GU": "બગરીઝ ક્રંચી મુસલી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/271/050/8512/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/050/8512/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902710508512"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902710508512",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "400G",
+    "names": {
+     "EN": "400 g",
+     "HI": "400 ग्राम",
+     "GU": "400 ગ્રામ"
+    },
+    "skuSuffix": "400G",
+    "barcode": "8902710508512",
+    "attributes": {
+     "size": "400 g",
+     "netQuantity": 400.0,
+     "netUnit": "g"
+    },
+    "weight": 400.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/271/050/8512/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/050/8512/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902710508512"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902710508512",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_bagrrys_fruit_n_fibre_muesli",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "bagrrys",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bagrry's Fruit N Fibre Muesli",
+   "HI": "बगरीज़ फ्रूट एन फाइबर मूसली",
+   "GU": "બગરીઝ ફ્રૂટ એન ફાઇબર મુસલી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/271/050/3043/front_en.16.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/050/3043/front_en.16.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902710503043"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902710503043",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8902710503043",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/271/050/3043/front_en.16.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/050/3043/front_en.16.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902710503043"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902710503043",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_bagrrys_no_added_sugar_muesli",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "bagrrys",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bagrry's No Added Sugar Muesli",
+   "HI": "बगरीज़ मूसली बिना चीनी",
+   "GU": "બગરીઝ મુસલી ખાંડ વગર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/271/050/0851/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/050/0851/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902710500851"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902710500851",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "700G",
+    "names": {
+     "EN": "700 g",
+     "HI": "700 ग्राम",
+     "GU": "700 ગ્રામ"
+    },
+    "skuSuffix": "700G",
+    "barcode": "8902710500851",
+    "attributes": {
+     "size": "700 g",
+     "netQuantity": 700.0,
+     "netUnit": "g"
+    },
+    "weight": 700.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/271/050/0851/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/050/0851/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902710500851"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902710500851",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_bagrrys_corn_flakes",
+  "categoryCode": "grocery_breakfast_cereals",
+  "brandCode": "bagrrys",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Bagrry's Corn Flakes",
+   "HI": "बगरीज़ कॉर्न फ्लेक्स",
+   "GU": "બગરીઝ કોર્ન ફ્લેક્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cornflakes"
+   },
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "नाश्ता"
+   },
+   {
+    "language": "GU",
+    "value": "નાસ્તો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/271/020/5206/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/020/5206/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902710205206"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8902710205206",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "800G",
+    "names": {
+     "EN": "800 g",
+     "HI": "800 ग्राम",
+     "GU": "800 ગ્રામ"
+    },
+    "skuSuffix": "800G",
+    "barcode": "8902710205206",
+    "attributes": {
+     "size": "800 g",
+     "netQuantity": 800.0,
+     "netUnit": "g"
+    },
+    "weight": 800.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/271/020/5206/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/271/020/5206/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8902710205206"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8902710205206",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_true_elements_rolled_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "true_elements",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "True Elements Rolled Oats",
+   "HI": "ट्रू एलिमेंट्स रोल्ड ओट्स",
+   "GU": "ટ્રુ એલિમેન્ટ્સ રોલ્ડ ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/611/266/2414/front_en.16.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/266/2414/front_en.16.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906112662414"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906112662414",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8906112660120",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/611/266/0120/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/266/0120/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906112660120"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906112660120",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8906112662414",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/611/266/2414/front_en.16.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/266/2414/front_en.16.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906112662414"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906112662414",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_true_elements_muesli",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "true_elements",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "True Elements Muesli",
+   "HI": "ट्रू एलिमेंट्स मूसली",
+   "GU": "ટ્રુ એલિમેન્ટ્સ મુસલી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/611/266/2803/front_en.23.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/266/2803/front_en.23.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906112662803"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906112662803",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906112662803",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/611/266/2803/front_en.23.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/266/2803/front_en.23.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906112662803"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906112662803",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_gaia_crunchy_muesli",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "gaia",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Gaia Crunchy Muesli",
+   "HI": "गाइया क्रंची मूसली",
+   "GU": "ગાઇયા ક્રંચી મુસલી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/800/009/7933/front_en.17.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/009/7933/front_en.17.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8908000097933"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8908000097933",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8908000097933",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/800/009/7933/front_en.17.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/009/7933/front_en.17.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8908000097933"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8908000097933",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_gaia_crunchy_muesli_nutty_delight",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "gaia",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Gaia Crunchy Muesli Nutty Delight",
+   "HI": "गाइया मूसली नटी डिलाइट",
+   "GU": "ગાઇયા મુસલી નટી ડિલાઇટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/800/009/7445/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/009/7445/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8908000097445"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8908000097445",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "400G",
+    "names": {
+     "EN": "400 g",
+     "HI": "400 ग्राम",
+     "GU": "400 ગ્રામ"
+    },
+    "skuSuffix": "400G",
+    "barcode": "8908000097445",
+    "attributes": {
+     "size": "400 g",
+     "netQuantity": 400.0,
+     "netUnit": "g"
+    },
+    "weight": 400.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/800/009/7445/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/009/7445/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8908000097445"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8908000097445",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_morton_oats",
+  "categoryCode": "grocery_breakfast_oats",
+  "brandCode": "morton",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Morton Oats",
+   "HI": "मॉर्टन ओट्स",
+   "GU": "મોર્ટન ઓટ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cereal"
+   },
+   {
+    "language": "EN",
+    "value": "nashta"
+   },
+   {
+    "language": "HI",
+    "value": "ओट्स"
+   },
+   {
+    "language": "GU",
+    "value": "ઓટ્સ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/143/900/1786/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/143/900/1786/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901439001786"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901439001786",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901439001786",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/143/900/1786/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/143/900/1786/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901439001786"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901439001786",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

@@ -4,7 +4,7 @@
   python3 -I photos.py download [--root prisma/master-data]   # into ~/.cache/nearcart-master-data/photos
   python3 -I photos.py sheets --out DIR [--only item|variant] [--match text]
 """
-import argparse, concurrent.futures, glob, io, json, os, time, urllib.request
+import argparse, concurrent.futures, glob, http.client, io, json, os, threading, time, urllib.parse
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -30,6 +30,28 @@ def wanted(root, include_sample):
                     yield f"{item['code']}--{variant['code']}", variant["photo"]["url"], f"{item['names']['EN']} | {variant['names']['EN']}", "variant"
 
 
+open_connections = threading.local()  # one kept-open connection per site and thread: far quicker than a new one per photo
+
+
+def read(url, hops=0):
+    parts = urllib.parse.urlsplit(url)
+    lines = open_connections.__dict__.setdefault("lines", {})
+    if parts.netloc not in lines:
+        lines[parts.netloc] = http.client.HTTPSConnection(parts.netloc, timeout=40)
+    try:
+        lines[parts.netloc].request("GET", parts.path + (f"?{parts.query}" if parts.query else ""), headers={"User-Agent": AGENT})
+        reply = lines[parts.netloc].getresponse()
+        body = reply.read()
+    except Exception:
+        lines.pop(parts.netloc).close()
+        raise
+    if reply.status in (301, 302, 303, 307, 308) and hops < 4:
+        return read(urllib.parse.urljoin(url, reply.headers["Location"]), hops + 1)
+    if reply.status != 200:
+        raise OSError(f"HTTP {reply.status}")
+    return body
+
+
 def fetch(job):
     name, url, _, _ = job
     target = os.path.join(CACHE, name + ".jpg")
@@ -38,8 +60,7 @@ def fetch(job):
         return None
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=30) as reply:
-                image = ImageOps.exif_transpose(Image.open(io.BytesIO(reply.read()))).convert("RGB")
+            image = ImageOps.exif_transpose(Image.open(io.BytesIO(read(url)))).convert("RGB")
             image.thumbnail((400, 400))
             image.save(target, "JPEG", quality=86)
             open(stamp, "w").write(url)

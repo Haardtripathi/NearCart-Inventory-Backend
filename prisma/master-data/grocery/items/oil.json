@@ -1,0 +1,2768 @@
+[
+ {
+  "code": "grocery_fortune_mustard_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "fortune",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fortune Premium Kachi Ghani Mustard Oil",
+   "HI": "फॉर्च्यून प्रीमियम कच्ची घानी सरसों तेल",
+   "GU": "ફોર્ચ્યુન પ્રીમિયમ કચ્ચી ઘાણી સરસવ તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sarson ka tel"
+   },
+   {
+    "language": "EN",
+    "value": "rai nu tel"
+   },
+   {
+    "language": "HI",
+    "value": "सरसों का तेल"
+   },
+   {
+    "language": "GU",
+    "value": "રાઈનું તેલ"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/728/0952/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0952/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906007280952"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906007280952",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500ML",
+    "names": {
+     "EN": "500 ml",
+     "HI": "500 मिली",
+     "GU": "500 મિલી"
+    },
+    "skuSuffix": "500ML",
+    "barcode": "8906007280945",
+    "attributes": {
+     "size": "500 ml",
+     "netQuantity": 500.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0945/front_en.12.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0945/front_en.12.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280945"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280945",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906007280952",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0952/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0952/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280952"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280952",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5L",
+    "names": {
+     "EN": "5 L",
+     "HI": "5 लीटर",
+     "GU": "5 લિટર"
+    },
+    "skuSuffix": "5L",
+    "barcode": "8906007280990",
+    "attributes": {
+     "size": "5 L",
+     "netQuantity": 5000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0990/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0990/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280990"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280990",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_fortune_sunflower_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "fortune",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fortune Refined Sunflower Oil",
+   "HI": "फॉर्च्यून रिफाइंड सनफ्लावर तेल",
+   "GU": "ફોર્ચ્યુન રિફાઇન્ડ સનફ્લાવર તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "surajmukhi"
+   },
+   {
+    "language": "EN",
+    "value": "suryamukhi"
+   },
+   {
+    "language": "HI",
+    "value": "सूरजमुखी तेल"
+   },
+   {
+    "language": "GU",
+    "value": "સૂર્યમુખી તેલ"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/728/0242/front_en.18.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0242/front_en.18.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906007280242"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906007280242",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906007280242",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0242/front_en.18.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0242/front_en.18.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280242"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280242",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5L",
+    "names": {
+     "EN": "5 L",
+     "HI": "5 लीटर",
+     "GU": "5 લિટર"
+    },
+    "skuSuffix": "5L",
+    "barcode": "8906007280280",
+    "attributes": {
+     "size": "5 L",
+     "netQuantity": 5000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0280/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0280/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280280"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280280",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "15L",
+    "names": {
+     "EN": "15 L",
+     "HI": "15 लीटर",
+     "GU": "15 લિટર"
+    },
+    "skuSuffix": "15L",
+    "barcode": "8906007280310",
+    "attributes": {
+     "size": "15 L",
+     "netQuantity": 15000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0310/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0310/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280310"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280310",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_fortune_refined_soyabean_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "fortune",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fortune Refined Soyabean Oil",
+   "HI": "फॉर्च्यून रिफाइंड सोयाबीन तेल",
+   "GU": "ફોર્ચ્યુન રિફાઇન્ડ સોયાબીન તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "soyabean oil"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/728/0037/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0037/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906007280037"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906007280037",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "15KG",
+    "names": {
+     "EN": "15 kg",
+     "HI": "15 किलो",
+     "GU": "15 કિલો"
+    },
+    "skuSuffix": "15KG",
+    "barcode": "8906007280105",
+    "attributes": {
+     "size": "15 kg",
+     "netQuantity": 15000.0,
+     "netUnit": "g"
+    },
+    "weight": 15000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0105/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0105/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280105"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280105",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906007280037",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0037/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0037/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280037"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280037",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5L",
+    "names": {
+     "EN": "5 L",
+     "HI": "5 लीटर",
+     "GU": "5 લિટર"
+    },
+    "skuSuffix": "5L",
+    "barcode": "8906007280068",
+    "attributes": {
+     "size": "5 L",
+     "netQuantity": 5000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0068/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0068/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280068"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280068",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_fortune_rice_bran_health_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "fortune",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fortune Rice Bran Health Oil",
+   "HI": "फॉर्च्यून राइस ब्रान तेल",
+   "GU": "ફોર્ચ્યુન રાઇસ બ્રાન તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/728/0693/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0693/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906007280693"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906007280693",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906007280693",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0693/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0693/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280693"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280693",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "3L",
+    "names": {
+     "EN": "3 L",
+     "HI": "3 लीटर",
+     "GU": "3 લિટર"
+    },
+    "skuSuffix": "3L",
+    "barcode": "8906008815993",
+    "attributes": {
+     "size": "3 L",
+     "netQuantity": 3000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/881/5993/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/881/5993/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906008815993"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906008815993",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5L",
+    "names": {
+     "EN": "5 L",
+     "HI": "5 लीटर",
+     "GU": "5 લિટર"
+    },
+    "skuSuffix": "5L",
+    "barcode": "8906007280716",
+    "attributes": {
+     "size": "5 L",
+     "netQuantity": 5000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0716/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0716/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280716"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280716",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_fortune_xpert_pro_immunity_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "fortune",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fortune Xpert Pro Immunity Oil",
+   "HI": "फॉर्च्यून एक्सपर्ट प्रो इम्युनिटी तेल",
+   "GU": "ફોર્ચ્યુન એક્સપર્ટ પ્રો ઇમ્યુનિટી તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "blended oil"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/881/1902/front_en.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/881/1902/front_en.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906008811902"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906008811902",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906008811902",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/881/1902/front_en.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/881/1902/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906008811902"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906008811902",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_saffola_gold_blended_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "saffola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Saffola Gold Blended Oil",
+   "HI": "सफोला गोल्ड ब्लेंडेड तेल",
+   "GU": "સફોલા ગોલ્ડ બ્લેન્ડેડ તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   },
+   {
+    "language": "EN",
+    "value": "safola"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/108/801/7381/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/801/7381/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901088017381"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901088017381",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901088017381",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/801/7381/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/801/7381/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088017381"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088017381",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "3L",
+    "names": {
+     "EN": "3 L",
+     "HI": "3 लीटर",
+     "GU": "3 લિટર"
+    },
+    "skuSuffix": "3L",
+    "barcode": "8901088155458",
+    "attributes": {
+     "size": "3 L",
+     "netQuantity": 3000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/815/5458/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/815/5458/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088155458"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088155458",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "5L",
+    "names": {
+     "EN": "5 L",
+     "HI": "5 लीटर",
+     "GU": "5 લિટર"
+    },
+    "skuSuffix": "5L",
+    "barcode": "8901088017411",
+    "attributes": {
+     "size": "5 L",
+     "netQuantity": 5000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/801/7411/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/801/7411/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088017411"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088017411",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_saffola_active_blended_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "saffola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Saffola Active Blended Oil",
+   "HI": "सफोला एक्टिव ब्लेंडेड तेल",
+   "GU": "સફોલા એક્ટિવ બ્લેન્ડેડ તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   },
+   {
+    "language": "EN",
+    "value": "safola"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/108/803/4593/front_en.25.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/803/4593/front_en.25.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901088034593"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901088034593",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901088034593",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/803/4593/front_en.25.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/803/4593/front_en.25.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088034593"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088034593",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_saffola_tasty_blended_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "saffola",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Saffola Tasty Blended Oil",
+   "HI": "सफोला टेस्टी ब्लेंडेड तेल",
+   "GU": "સફોલા ટેસ્ટી બ્લેન્ડેડ તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   },
+   {
+    "language": "EN",
+    "value": "safola"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/108/800/2530/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/800/2530/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901088002530"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901088002530",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "820G",
+    "names": {
+     "EN": "820 g",
+     "HI": "820 ग्राम",
+     "GU": "820 ગ્રામ"
+    },
+    "skuSuffix": "820G",
+    "barcode": "8901088002530",
+    "attributes": {
+     "size": "820 g",
+     "netQuantity": 820.0,
+     "netUnit": "g"
+    },
+    "weight": 820.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/108/800/2530/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/800/2530/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901088002530"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901088002530",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_sundrop_superlite_advanced_sunflower_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "sundrop",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sundrop Superlite Advanced Sunflower Oil",
+   "HI": "सनड्रॉप सुपरलाइट एडवांस्ड सनफ्लावर तेल",
+   "GU": "સનડ્રોપ સુપરલાઇટ એડવાન્સ્ડ સનફ્લાવર તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "suryamukhi"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/151/210/2904/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/151/210/2904/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901512102904"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901512102904",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901512102904",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/151/210/2904/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/151/210/2904/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901512102904"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901512102904",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_sundrop_heart_blended_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "sundrop",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sundrop Heart Blended Oil",
+   "HI": "सनड्रॉप हार्ट ब्लेंडेड तेल",
+   "GU": "સનડ્રોપ હાર્ટ બ્લેન્ડેડ તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/151/268/0204/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/151/268/0204/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901512680204"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901512680204",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901512680204",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/151/268/0204/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/151/268/0204/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901512680204"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901512680204",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "3L",
+    "names": {
+     "EN": "3 L",
+     "HI": "3 लीटर",
+     "GU": "3 લિટર"
+    },
+    "skuSuffix": "3L",
+    "barcode": "8901512681201",
+    "attributes": {
+     "size": "3 L",
+     "netQuantity": 3000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/151/268/1201/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/151/268/1201/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901512681201"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901512681201",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_patanjali_kachi_ghani_mustard_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Kachi Ghani Mustard Oil",
+   "HI": "पतंजलि कच्ची घानी सरसों तेल",
+   "GU": "પતંજલિ કચ્ચી ઘાણી સરસવ તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sarson ka tel"
+   },
+   {
+    "language": "EN",
+    "value": "rai nu tel"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/442/270/0963/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/0963/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904422700963"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904422700963",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8904422700963",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/442/270/0963/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/0963/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904422700963"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904422700963",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2L",
+    "names": {
+     "EN": "2 L",
+     "HI": "2 लीटर",
+     "GU": "2 લિટર"
+    },
+    "skuSuffix": "2L",
+    "barcode": "8904422706361",
+    "attributes": {
+     "size": "2 L",
+     "netQuantity": 2000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/442/270/6361/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/6361/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904422706361"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904422706361",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_patanjali_groundnut_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Groundnut Oil",
+   "HI": "पतंजलि मूंगफली तेल",
+   "GU": "પતંજલિ સીંગતેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "singtel"
+   },
+   {
+    "language": "EN",
+    "value": "sing tel"
+   },
+   {
+    "language": "EN",
+    "value": "mungfali tel"
+   },
+   {
+    "language": "GU",
+    "value": "સીંગતેલ"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/442/271/2119/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/271/2119/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904422712119"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904422712119",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "750G",
+    "names": {
+     "EN": "750 g",
+     "HI": "750 ग्राम",
+     "GU": "750 ગ્રામ"
+    },
+    "skuSuffix": "750G",
+    "barcode": "8904422712119",
+    "attributes": {
+     "size": "750 g",
+     "netQuantity": 750.0,
+     "netUnit": "g"
+    },
+    "weight": 750.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/442/271/2119/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/271/2119/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904422712119"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904422712119",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_patanjali_rice_bran_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "patanjali",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Patanjali Rice Bran Oil",
+   "HI": "पतंजलि राइस ब्रान तेल",
+   "GU": "પતંજલિ રાઇસ બ્રાન તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/442/271/2089/front_en.15.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/271/2089/front_en.15.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904422712089"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904422712089",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "750G",
+    "names": {
+     "EN": "750 g",
+     "HI": "750 ग्राम",
+     "GU": "750 ગ્રામ"
+    },
+    "skuSuffix": "750G",
+    "barcode": "8904422712089",
+    "attributes": {
+     "size": "750 g",
+     "netQuantity": 750.0,
+     "netUnit": "g"
+    },
+    "weight": 750.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/442/271/2089/front_en.15.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/271/2089/front_en.15.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904422712089"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904422712089",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_simply_better_cold_pressed_groundnut_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "tata",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Simply Better Cold Pressed Groundnut Oil",
+   "HI": "टाटा कोल्ड प्रेस्ड मूंगफली तेल",
+   "GU": "ટાટા કોલ્ડ પ્રેસ્ડ સીંગતેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "singtel"
+   },
+   {
+    "language": "EN",
+    "value": "sing tel"
+   },
+   {
+    "language": "GU",
+    "value": "સીંગતેલ"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/404/390/6928/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/6928/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904043906928"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904043906928",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8904043906928",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/404/390/6928/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/6928/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904043906928"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904043906928",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_simply_better_cold_pressed_sesame_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "tata",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Simply Better Cold Pressed Sesame Oil",
+   "HI": "टाटा कोल्ड प्रेस्ड तिल का तेल",
+   "GU": "ટાટા કોલ્ડ પ્રેસ્ડ તલનું તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "til oil"
+   },
+   {
+    "language": "EN",
+    "value": "tal nu tel"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/404/390/6935/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/6935/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904043906935"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904043906935",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8904043906935",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/404/390/6935/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/6935/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904043906935"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904043906935",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dhara_groundnut_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "dhara",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dhara Groundnut Oil",
+   "HI": "धारा मूंगफली तेल",
+   "GU": "ધારા સીંગતેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "singtel"
+   },
+   {
+    "language": "EN",
+    "value": "sing tel"
+   },
+   {
+    "language": "EN",
+    "value": "mungfali tel"
+   },
+   {
+    "language": "GU",
+    "value": "સીંગતેલ"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/462/0171/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/462/0171/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906004620171"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906004620171",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906004620171",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/462/0171/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/462/0171/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906004620171"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906004620171",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dhara_kachi_ghani_mustard_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "dhara",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dhara Kachi Ghani Mustard Oil",
+   "HI": "धारा कच्ची घानी सरसों तेल",
+   "GU": "ધારા કચ્ચી ઘાણી સરસવ તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sarson ka tel"
+   },
+   {
+    "language": "EN",
+    "value": "rai nu tel"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/894/344/000/2833/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/894/344/000/2833/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8943440002833"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8943440002833",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8943440002833",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/894/344/000/2833/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/894/344/000/2833/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8943440002833"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8943440002833",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dhara_refined_sunflower_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "dhara",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dhara Refined Sunflower Oil",
+   "HI": "धारा रिफाइंड सनफ्लावर तेल",
+   "GU": "ધારા રિફાઇન્ડ સનફ્લાવર તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "suryamukhi"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/462/0485/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/462/0485/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906004620485"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906004620485",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "5L",
+    "names": {
+     "EN": "5 L",
+     "HI": "5 लीटर",
+     "GU": "5 લિટર"
+    },
+    "skuSuffix": "5L",
+    "barcode": "8906004620485",
+    "attributes": {
+     "size": "5 L",
+     "netQuantity": 5000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/462/0485/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/462/0485/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906004620485"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906004620485",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_emami_healthy_tasty_mustard_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "emami",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Emami Healthy & Tasty Mustard Oil",
+   "HI": "इमामी हेल्दी एंड टेस्टी सरसों तेल",
+   "GU": "ઇમામી હેલ્ધી એન્ડ ટેસ્ટી સરસવ તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sarson ka tel"
+   },
+   {
+    "language": "EN",
+    "value": "rai nu tel"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/124/827/0298/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/827/0298/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901248270298"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901248270298",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901248270298",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/124/827/0298/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/827/0298/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901248270298"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901248270298",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_emami_healthy_tasty_sunflower_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "emami",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Emami Healthy & Tasty Sunflower Oil",
+   "HI": "इमामी हेल्दी एंड टेस्टी सनफ्लावर तेल",
+   "GU": "ઇમામી હેલ્ધી એન્ડ ટેસ્ટી સનફ્લાવર તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "suryamukhi"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/124/827/0212/front_en.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/827/0212/front_en.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901248270212"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901248270212",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "900G",
+    "names": {
+     "EN": "900 g",
+     "HI": "900 ग्राम",
+     "GU": "900 ગ્રામ"
+    },
+    "skuSuffix": "900G",
+    "barcode": "8901248270212",
+    "attributes": {
+     "size": "900 g",
+     "netQuantity": 900.0,
+     "netUnit": "g"
+    },
+    "weight": 900.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/124/827/0212/front_en.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/827/0212/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901248270212"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901248270212",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_engine_filtered_groundnut_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "engine",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Engine Filtered Groundnut Oil",
+   "HI": "इंजन फिल्टर्ड मूंगफली तेल",
+   "GU": "એન્જિન ફિલ્ટર્ડ સીંગતેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "singtel"
+   },
+   {
+    "language": "EN",
+    "value": "sing tel"
+   },
+   {
+    "language": "GU",
+    "value": "સીંગતેલ"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/602/093/7079/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/093/7079/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906020937079"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906020937079",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906020937079",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/602/093/7079/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/093/7079/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906020937079"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906020937079",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_gemini_soyabean_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "gemini",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Gemini Soyabean Oil",
+   "HI": "जेमिनी सोयाबीन तेल",
+   "GU": "જેમિની સોયાબીન તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "soyabean"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/633/0184/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/633/0184/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906006330184"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906006330184",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906006330184",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/633/0184/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/633/0184/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906006330184"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906006330184",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_gemini_vanaspati",
+  "categoryCode": "grocery_oil_vanaspati",
+  "brandCode": "gemini",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Gemini Vanaspati",
+   "HI": "जेमिनी वनस्पति",
+   "GU": "જેમિની વનસ્પતિ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dalda"
+   },
+   {
+    "language": "EN",
+    "value": "vanaspati ghee"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/633/0436/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/633/0436/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906006330436"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906006330436",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906006330436",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/633/0436/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/633/0436/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906006330436"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906006330436",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dalda_vanaspati",
+  "categoryCode": "grocery_oil_vanaspati",
+  "brandCode": "dalda",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dalda Vanaspati",
+   "HI": "डालडा वनस्पति",
+   "GU": "ડાલડા વનસ્પતિ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "dalda"
+   },
+   {
+    "language": "EN",
+    "value": "vanaspati ghee"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/464/0046/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/464/0046/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906014640046"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906014640046",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8906014640053",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/464/0053/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/464/0053/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906014640053"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906014640053",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500ML",
+    "names": {
+     "EN": "500 ml",
+     "HI": "500 मिली",
+     "GU": "500 મિલી"
+    },
+    "skuSuffix": "500ML",
+    "barcode": "8906014640046",
+    "attributes": {
+     "size": "500 ml",
+     "netQuantity": 500.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/601/464/0046/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/464/0046/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906014640046"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906014640046",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_del_monte_extra_virgin_olive_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "del_monte",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Del Monte Extra Virgin Olive Oil",
+   "HI": "डेल मोंटे एक्स्ट्रा वर्जिन ऑलिव ऑयल",
+   "GU": "ડેલ મોન્ટે એક્સ્ટ્રા વર્જિન ઓલિવ ઓઇલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "jaitun"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/124/600/3591/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/600/3591/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901246003591"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901246003591",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250ML",
+    "names": {
+     "EN": "250 ml",
+     "HI": "250 मिली",
+     "GU": "250 મિલી"
+    },
+    "skuSuffix": "250ML",
+    "barcode": "8901246003591",
+    "attributes": {
+     "size": "250 ml",
+     "netQuantity": 250.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/124/600/3591/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/600/3591/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901246003591"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901246003591",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_del_monte_classic_olive_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "del_monte",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Del Monte Classic Olive Oil",
+   "HI": "डेल मोंटे क्लासिक ऑलिव ऑयल",
+   "GU": "ડેલ મોન્ટે ક્લાસિક ઓલિવ ઓઇલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "jaitun"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/124/600/3386/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/600/3386/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901246003386"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901246003386",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100ML",
+    "names": {
+     "EN": "100 ml",
+     "HI": "100 मिली",
+     "GU": "100 મિલી"
+    },
+    "skuSuffix": "100ML",
+    "barcode": "8901246003386",
+    "attributes": {
+     "size": "100 ml",
+     "netQuantity": 100.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/124/600/3386/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/600/3386/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901246003386"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901246003386",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dabur_cold_pressed_groundnut_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "dabur",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dabur Cold Pressed Groundnut Oil",
+   "HI": "डाबर मूंगफली तेल",
+   "GU": "ડાબર સીંગતેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "singtel"
+   },
+   {
+    "language": "EN",
+    "value": "sing tel"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/120/703/9577/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/703/9577/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901207039577"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901207039577",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901207039577",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/120/703/9577/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/703/9577/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901207039577"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901207039577",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

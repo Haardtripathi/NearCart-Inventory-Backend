@@ -1,12 +1,11 @@
 @sweets_chocolates cadbury
 ~ Dairy Milk Chocolate|~ डेयरी मिल्क चॉकलेट|~ ડેરી મિલ્ક ચોકલેટ|dairymilk;choklet|f985=13.2g f782=20g f1522=52g*
 ~ Dairy Milk Shots|~ डेयरी मिल्क शॉट्स|~ ડેરી મિલ્ક શોટ્સ|dairymilk|f5184=18g
-~ Dairy Milk Silk Chocolate|~ डेयरी मिल्क सिल्क|~ ડેરી મિલ્ક સિલ્ક|silk;dairymilk|f908=? f1596=250g
+~ Dairy Milk Silk Chocolate|~ डेयरी मिल्क सिल्क|~ ડેરી મિલ્ક સિલ્ક|silk;dairymilk|f908=60g^ f1596=250g
 ~ Dairy Milk Silk Bubbly|~ डेयरी मिल्क सिल्क बबली|~ ડેરી મિલ્ક સિલ્ક બબલી|silk;dairymilk|f234=50g
 ~ Dairy Milk Silk Fruit & Nut|~ सिल्क फ्रूट एंड नट|~ સિલ્ક ફ્રૂટ એન્ડ નટ|silk;dairymilk|f4629=137g
-~ Dairy Milk Silk Roast Almond|~ सिल्क रोस्ट आल्मंड|~ સિલ્ક રોસ્ટ આલ્મન્ડ|silk;badam;dairymilk|f1181=?
+~ Dairy Milk Silk Roast Almond|~ सिल्क रोस्ट आल्मंड|~ સિલ્ક રોસ્ટ આલ્મન્ડ|silk;badam;dairymilk|f1181=58g^
 ~ Dairy Milk Silk Oreo|~ सिल्क ओरियो|~ સિલ્ક ઓરિયો|silk;dairymilk|f2775=60g
-~ Dairy Milk Crackle|~ डेयरी मिल्क क्रैकल|~ ડેરી મિલ્ક ક્રેકલ|dairymilk|f4608=?
 ~ 5 Star Chocolate|~ 5 स्टार चॉकलेट|~ 5 સ્ટાર ચોકલેટ|five star|f7378=5g f1532=25g*
 ~ Perk Chocolate|~ पर्क चॉकलेट|~ પર્ક ચોકલેટ||f237=13g* f239=14.3g
 ~ Nutties|~ नटीज़|~ નટીઝ||f3946=30g
@@ -101,7 +100,6 @@
 ~ Kaccha Mango Bite|~ कच्चा मैंगो बाइट|~ કાચી મેંગો બાઇટ|kachi keri candy|f4706=198g
 ~ Melody Chocolaty|~ मेलोडी चॉकलेटी|~ મેલોડી ચોકલેટી|toffee|f8469=175.95g
 ~ Kismi Assorted Toffee|~ किस्मी टॉफी|~ કિસ્મી ટોફી|kismi|f4705=245.5g
-~ Poppins|~ पॉपिन्स|~ પોપિન્સ||f19637=?
 ~ Orange Bite Candy|~ ऑरेंज बाइट|~ ઓરેન્જ બાઇટ|candy;goli|f6971=195g
 ~ Mazelo Candy|~ मज़ेलो|~ મઝેલો||f4076=198g
 @sweets_candy alpenliebe

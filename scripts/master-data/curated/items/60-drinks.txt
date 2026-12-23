@@ -11,7 +11,7 @@ tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीम�
 @drinks_tea tetley
 ~ Immune Green Tea Classic Bags|~ इम्यून ग्रीन टी|~ ઇમ્યુન ગ્રીન ટી|green tea|f10312=25pcs
 ~ Green Tea Ginger Mint & Lemon Bags|~ ग्रीन टी अदरक पुदीना नींबू|~ ગ્રીન ટી આદુ ફુદીનો લીંબુ|green tea|f10313=25pcs
-~ Green Tea Long Leaf|~ ग्रीन टी लॉन्ग लीफ|~ ગ્રીન ટી લોંગ લીફ|green tea|f10314=?
+~ Green Tea Long Leaf|~ ग्रीन टी लॉन्ग लीफ|~ ગ્રીન ટી લોંગ લીફ|green tea|f10314=250g
 @drinks_tea wagh_bakri
 ~ Premium Leaf Tea|~ प्रीमियम लीफ चाय|~ પ્રીમિયમ લીફ ચા|cha;chai|f16008=250g f16007=500g* f10784=1kg
 ~ Premium Leaf Tea Jar|~ प्रीमियम चाय जार|~ પ્રીમિયમ ચા જાર|cha;chai|f16012=1kg
@@ -31,11 +31,10 @@ tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीम�
 ~ Natural Care Tea|~ नेचुरल केयर चाय|~ નેચરલ કેર ચા|cha;chai|f15215=100g f7331=250g* f10589=1kg
 @drinks_tea taj_mahal
 ~ Tea|~ चाय|~ ચા|cha;chai|f2498=100g f16013=500g* f9456=1kg
-~ Tea Bags|~ टी बैग|~ ટી બેગ|tea bag|f8920=?
+~ Tea Bags|~ टी बैग|~ ટી બેગ|tea bag|f8920=100pcs
 @drinks_tea brooke_bond
 ~ Taaza Tea|~ ताज़ा चाय|~ તાઝા ચા|cha;chai|f29939=100g f2676=250g* f12096=1kg
 ~ Taaza Dust Tea|~ ताज़ा डस्ट चाय|~ તાઝા ડસ્ટ ચા|cha;chai|f17571=250g
-~ Taaza Masala Chaska Elaichi|~ ताज़ा मसाला चस्का इलायची|~ તાઝા મસાલા ચસ્કા ઇલાયચી|cha;chai|f29873=?
 ~ 3 Roses Tea|~ 3 रोज़ेज़ चाय|~ 3 રોઝીસ ચા|three roses|f10391=100g f27190=250g f19432=500g*
 ~ 3 Roses Natural Care Tea|~ 3 रोज़ेज़ नेचुरल केयर|~ 3 રોઝીસ નેચરલ કેર|three roses|f13733=250g f26007=500g*
 @drinks_tea lipton
@@ -43,7 +42,7 @@ tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीम�
 ~ Green Tea Honey Lemon|~ ग्रीन टी हनी लेमन|~ ગ્રીન ટી હની લેમન|green tea|f11048=100g
 ~ Green Tea Pure & Light|~ ग्रीन टी प्योर एंड लाइट|~ ગ્રીન ટી પ્યોર એન્ડ લાઇટ|green tea|f10309=250g
 ~ Green Tea Clear & Light|~ ग्रीन टी क्लियर एंड लाइट|~ ગ્રીન ટી ક્લિયર એન્ડ લાઇટ|green tea|f10310=250g
-~ Yellow Label Tea|~ येलो लेबल चाय|~ યલો લેબલ ચા|cha;chai|f8919=?
+~ Yellow Label Tea|~ येलो लेबल चाय|~ યલો લેબલ ચા|cha;chai|f8919=250g
 @drinks_tea girnar
 ~ Instant Masala Chai|~ इंस्टेंट मसाला चाय|~ ઇન્સ્ટન્ટ મસાલા ચા|premix|f5341=140g
 ~ Instant Cardamom Chai|~ इंस्टेंट इलायची चाय|~ ઇન્સ્ટન્ટ ઇલાયચી ચા|premix|f36769=14g
@@ -253,7 +252,6 @@ Raskik Mango Drink|रसकिक मैंगो ड्रिंक|રસક�
 @drinks_sharbat hamdard
 ~ Rooh Afza Sharbat|~ रूह अफ़ज़ा शरबत|~ રૂહ અફઝા શરબત|roohafza;ruhafza;gulab sharbat|f270=750ml
 @drinks_sharbat rasna
-~ Orange Drink Mix|~ ऑरेंज|~ ઓરેન્જ|rasna sharbat|f9584=?
 ~ Insta Drink Mix|~ इंस्टा ड्रिंक मिक्स|~ ઇન્સ્ટા ડ્રિંક મિક્સ|rasna sharbat|f10780=750g
 ~ Jaljeera|~ जलजीरा|~ જલજીરા|jal jeera|f10782=25g
 @drinks_sharbat tang

@@ -1,0 +1,157 @@
+# Loose grains, dals, spices, dry fruits, farsan, sweets and small needs, written by hand.
+loose_wheat|grocery_staples_grains||Wheat (Lokwan)|गेहूं (लोकवन)|ઘઉં (લોકવન)|gehu;ghau;ghaun;lokvan|@1kg @5kg* @10kg
+loose_wheat_tukdi|grocery_staples_grains||Wheat (Bhalia / Tukdi)|गेहूं (टुकड़ी)|ઘઉં (ટુકડી)|gehu;ghau;tukdi;bhaliya|@1kg @5kg* @10kg
+loose_bajra|grocery_staples_grains||Bajra (Pearl Millet)|बाजरा|બાજરી|bajri;bajra;millet|@500g @1kg* @5kg
+loose_jowar|grocery_staples_grains||Jowar (Sorghum)|ज्वार|જુવાર|juvar;jowar;millet|@500g @1kg* @5kg
+loose_ragi|grocery_staples_grains||Ragi (Finger Millet)|रागी|રાગી (નાગલી)|nagli;nachni;ragi|@500g* @1kg
+loose_barley|grocery_staples_grains||Barley (Jau)|जौ|જવ|jau;jav|@500g* @1kg
+loose_dry_maize|grocery_staples_grains||Dry Maize|सूखी मक्का|સૂકી મકાઈ|makai;makka|@500g* @1kg
+loose_poha|grocery_staples_grains||Poha (Thick)|पोहा|પૌંઆ|pauva;pava;pohe;chivda|@250g @500g* @1kg
+loose_poha_thin|grocery_staples_grains||Poha (Thin, for Chevdo)|पतला पोहा|પાતળા પૌંઆ|pauva;nylon pauva;chevda|@250g @500g*
+loose_mamra|grocery_staples_grains||Puffed Rice (Mamra)|मुरमुरा|મમરા|mamra;murmura;kurmura|@250g* @500g
+loose_sabudana|grocery_staples_grains||Sabudana|साबूदाना|સાબુદાણા|sago;farali|@250g @500g* @1kg
+loose_sooji|grocery_staples_grains||Sooji (Rava)|सूजी|રવો (સોજી)|suji;ravo;rava;semolina|@500g* @1kg
+loose_dalia|grocery_staples_grains||Dalia (Broken Wheat)|दलिया|ઘઉંના ફાડા|fada;lapsi;daliya|@500g* @1kg
+loose_vermicelli|grocery_staples_grains||Vermicelli (Sev)|सेवई|વર્મીસેલી સેવ|sevai;seviyan;sev|@250g @500g*
+loose_moraiyo|grocery_staples_grains||Moraiyo (Samo)|समा के चावल|મોરૈયો (સામો)|samo;sama;farali;barnyard millet|@250g @500g*
+loose_rajgira|grocery_staples_grains||Rajgira (Amaranth)|राजगिरा|રાજગરો|rajgaro;farali|@250g* @500g
+loose_wheat_flour|grocery_staples_atta||Wheat Flour (Atta)|गेहूं का आटा|ઘઉંનો લોટ|atta;aata;lot;ghau no lot|@1kg* @5kg @10kg
+loose_bhakri_flour|grocery_staples_atta||Coarse Wheat Flour (Bhakri)|मोटा आटा|ભાખરીનો લોટ|bhakhri no lot;kakro lot;ladu lot|@500g @1kg*
+loose_besan|grocery_staples_atta||Besan (Gram Flour)|बेसन|ચણાનો લોટ (બેસન)|chana no lot;gram flour|@500g* @1kg
+loose_maida|grocery_staples_atta||Maida|मैदा|મેંદો|mendo;refined flour|@500g* @1kg
+loose_bajra_flour|grocery_staples_atta||Bajra Flour|बाजरे का आटा|બાજરીનો લોટ|bajri no lot;bajra atta|@500g @1kg*
+loose_jowar_flour|grocery_staples_atta||Jowar Flour|ज्वार का आटा|જુવારનો લોટ|juvar no lot;jowar atta|@500g @1kg*
+loose_rice_flour|grocery_staples_atta||Rice Flour|चावल का आटा|ચોખાનો લોટ|chokha no lot;chawal atta|@500g* @1kg
+loose_maize_flour|grocery_staples_atta||Maize Flour|मक्के का आटा|મકાઈનો લોટ|makai no lot;makki atta|@500g* @1kg
+loose_ragi_flour|grocery_staples_atta||Ragi Flour|रागी का आटा|રાગીનો લોટ|nagli no lot;nachni atta|@500g* @1kg
+loose_rajgira_flour|grocery_staples_atta||Rajgira Flour|राजगिरा आटा|રાજગરાનો લોટ|farali lot;rajgaro|@250g* @500g
+loose_singhara_flour|grocery_staples_atta||Singhara Flour|सिंघाड़ा आटा|શિંગોડાનો લોટ|shingoda;farali lot|@250g* @500g
+loose_dhokla_flour|grocery_staples_atta||Dhokla Flour|ढोकला आटा|ઢોકળાનો લોટ|dhokla no lot|@500g* @1kg
+loose_handvo_flour|grocery_staples_atta||Handvo Flour|हांडवो आटा|હાંડવાનો લોટ|handva no lot|@500g* @1kg
+loose_corn_starch|grocery_staples_atta||Corn Starch (Corn Flour)|कॉर्न फ्लोर|કોર્ન ફ્લોર|arrowroot;corn flour;tapkir|@100g* @250g
+loose_kolam_rice|grocery_staples_rice||Kolam Rice|कोलम चावल|કોલમ ચોખા|kolam;chawal;chokha|@1kg @5kg* @10kg
+loose_basmati_rice|grocery_staples_rice||Basmati Rice|बासमती चावल|બાસમતી ચોખા|basmati;chawal;chokha|@1kg* @5kg
+loose_gujarat_17_rice|grocery_staples_rice||Gujarat 17 Rice|गुजरात 17 चावल|ગુજરાત 17 ચોખા|gujarat 17;gujrat 17;chokha|@1kg @5kg* @10kg
+loose_jeerasar_rice|grocery_staples_rice||Jeerasar Rice|जीरासार चावल|જીરાસર ચોખા|jirasar;jeera rice;chokha|@1kg* @5kg
+loose_parboiled_rice|grocery_staples_rice||Parboiled Rice (Ukda)|उसना चावल|ઉકડા ચોખા|ukda chawal;ukda chokha;idli rice|@1kg* @5kg
+loose_broken_rice|grocery_staples_rice||Broken Rice (Kanki)|टुकड़ा चावल|કણકી ચોખા|kanki;tukda chawal;khichdi|@1kg* @5kg
+loose_brown_rice|grocery_staples_rice||Brown Rice|ब्राउन राइस|બ્રાઉન રાઇસ|chawal;chokha|@1kg*
+loose_tuver_dal|grocery_staples_dal||Tuver Dal|तुवर दाल|તુવેર દાળ|toor dal;arhar;tuver;tur|@500g @1kg* @5kg
+loose_oily_tuver_dal|grocery_staples_dal||Oily Tuver Dal|तेल वाली तुवर दाल|તેલવાળી તુવેર દાળ|toor dal;divel vadi tuver|@500g @1kg*
+loose_moong_dal|grocery_staples_dal||Moong Dal (Yellow)|मूंग दाल धुली|મગની મોગર દાળ|mogar;mung dal;mag ni dal|@500g* @1kg
+loose_moong_chilka|grocery_staples_dal||Split Green Moong (Chilka)|मूंग छिलका दाल|મગની ફોતરાવાળી દાળ|mung chilka;mag ni dal;fotra|@500g* @1kg
+loose_moong_whole|grocery_staples_dal||Whole Green Moong|साबुत मूंग|આખા મગ|mag;mung;sabut moong|@500g* @1kg
+loose_chana_dal|grocery_staples_dal||Chana Dal|चना दाल|ચણાની દાળ|chana ni dal;bengal gram|@500g* @1kg
+loose_masoor_dal|grocery_staples_dal||Masoor Dal (Red)|मसूर दाल|મસૂર દાળ|masur dal;lal dal;red lentil|@500g* @1kg
+loose_masoor_whole|grocery_staples_dal||Whole Masoor|साबुत मसूर|આખા મસૂર|masur;kali masoor;lentil|@500g* @1kg
+loose_urad_dal|grocery_staples_dal||Urad Dal (White)|उड़द दाल धुली|અડદની દાળ|adad dal;urad;adad ni dal|@500g* @1kg
+loose_urad_whole|grocery_staples_dal||Whole Black Urad|साबुत उड़द|આખા અડદ|adad;kali dal;urad|@500g* @1kg
+loose_kabuli_chana|grocery_staples_dal||Kabuli Chana|काबुली चना|કાબુલી ચણા|chole;chhole;kabuli;chickpeas|@500g* @1kg
+loose_kala_chana|grocery_staples_dal||Kala Chana (Desi)|काला चना|દેશી ચણા|desi chana;chana;chickpeas|@500g* @1kg
+loose_rajma|grocery_staples_dal||Rajma (Red)|राजमा लाल|લાલ રાજમા|rajma;kidney beans|@500g* @1kg
+loose_rajma_chitra|grocery_staples_dal||Rajma Chitra|राजमा चित्रा|ચિત્રા રાજમા|rajma;kidney beans|@500g* @1kg
+loose_lobia|grocery_staples_dal||Black-Eyed Beans (Chora)|लोबिया|ચોળા|chora;chola;lobia;chawli|@500g* @1kg
+loose_moth|grocery_staples_dal||Moth Beans (Math)|मोठ|મઠ|math;matki;moth|@500g* @1kg
+loose_dry_white_peas|grocery_staples_dal||Dry White Peas|सफेद मटर|સૂકા સફેદ વટાણા|vatana;matar;ragda|@500g* @1kg
+loose_dry_green_peas|grocery_staples_dal||Dry Green Peas|सूखी हरी मटर|સૂકા લીલા વટાણા|vatana;matar|@500g* @1kg
+loose_vaal|grocery_staples_dal||Vaal (Field Beans)|वाल|વાલ|val;lima beans|@500g* @1kg
+loose_soybean|grocery_staples_dal||Soybean|सोयाबीन|સોયાબીન|soya bean;soyabean|@500g* @1kg
+loose_soya_chunks|grocery_staples_dal||Soya Chunks|सोया चंक्स|સોયા વડી|soya vadi;soya badi;nutrela|@250g* @500g
+loose_groundnut|grocery_staples_dal||Raw Peanuts (Sing Dana)|मूंगफली दाना|સીંગદાણા|sing dana;shing;mungfali;peanut|@500g* @1kg
+loose_sugar|grocery_masala_sugar||Sugar|चीनी|ખાંડ|khand;cheeni;shakkar;chini|@500g @1kg* @5kg
+loose_bura_sugar|grocery_masala_sugar||Powdered Sugar (Bura)|बूरा चीनी|દળેલી ખાંડ|bura;daleli khand;icing sugar|@250g @500g*
+loose_mishri|grocery_masala_sugar||Mishri (Sakar)|मिश्री|સાકર|sakar;khadi sakar;rock sugar|@100g @250g*
+loose_jaggery|grocery_masala_sugar||Jaggery (Desi Gol)|गुड़|દેશી ગોળ|gol;gur;gud;desi gol|@500g @1kg*
+loose_rock_salt|grocery_masala_salt||Rock Salt (Sindhav)|सेंधा नमक|સિંધવ મીઠું|sindhav;sendha namak;farali mithu|@250g @500g*
+loose_black_salt|grocery_masala_salt||Black Salt (Sanchal)|काला नमक|સંચળ|sanchal;kala namak|@100g* @250g
+loose_cumin|grocery_masala_whole||Cumin Seeds (Jeera)|जीरा|જીરું|jeera;jiru;zeera|@50g @100g* @250g @500g
+loose_mustard_seeds|grocery_masala_whole||Mustard Seeds (Rai)|राई|રાઈ|rai;sarson;sarsav|@50g @100g* @250g
+loose_fenugreek_seeds|grocery_masala_whole||Fenugreek Seeds|मेथी दाना|મેથી દાણા|methi dana;methi|@50g @100g* @250g
+loose_ajwain|grocery_masala_whole||Ajwain (Carom Seeds)|अजवाइन|અજમો|ajmo;ajwain;ajma|@50g @100g* @250g
+loose_white_sesame|grocery_masala_whole||White Sesame Seeds|सफेद तिल|સફેદ તલ|til;tal;sesame|@100g* @250g @500g
+loose_black_sesame|grocery_masala_whole||Black Sesame Seeds|काला तिल|કાળા તલ|kala til;kala tal|@100g* @250g
+loose_coriander_seeds|grocery_masala_whole||Coriander Seeds|साबुत धनिया|આખા ધાણા|dhana;sabut dhaniya|@100g* @250g @500g
+loose_fennel|grocery_masala_whole||Fennel Seeds (Variyali)|सौंफ|વરિયાળી|variyali;saunf|@100g* @250g @500g
+loose_cloves|grocery_masala_whole||Cloves|लौंग|લવિંગ|laving;laung;lavang|@10g @50g* @100g
+loose_cinnamon|grocery_masala_whole||Cinnamon (Taj)|दालचीनी|તજ|taj;dalchini|@10g @50g* @100g
+loose_green_cardamom|grocery_masala_whole||Green Cardamom|हरी इलायची|લીલી ઇલાયચી|elaichi;ilaychi;elchi|@10g @25g* @50g @100g
+loose_black_cardamom|grocery_masala_whole||Black Cardamom|बड़ी इलायची|મોટી ઇલાયચી (એલચો)|elcho;badi elaichi|@25g* @50g
+loose_black_pepper|grocery_masala_whole||Black Pepper|काली मिर्च|કાળા મરી|mari;kali mirch;kala mari|@25g @50g* @100g
+loose_bay_leaf|grocery_masala_whole||Bay Leaf|तेज पत्ता|તમાલપત્ર|tej patta;tamal patra|@10g @25g*
+loose_star_anise|grocery_masala_whole||Star Anise|चक्र फूल|બાદિયાં|badiya;badiyan;chakri phool|@10g @25g*
+loose_nutmeg|grocery_masala_whole||Nutmeg (Jaiphal)|जायफल|જાયફળ|jaiphal;jayfal|@1pcs* @2pcs
+loose_mace|grocery_masala_whole||Mace (Javitri)|जावित्री|જાવંત્રી|javitri;javantri|@10g* @25g
+loose_dry_red_chilli|grocery_masala_whole||Dry Red Chilli|सूखी लाल मिर्च|સૂકા લાલ મરચાં|sukha marcha;lal mirch;akha marcha|@50g @100g* @250g
+loose_kalonji|grocery_masala_whole||Kalonji (Nigella)|कलौंजी|કલોંજી|kalonji;onion seeds|@50g* @100g
+loose_poppy_seeds|grocery_masala_whole||Poppy Seeds (Khus Khus)|खसखस|ખસખસ|khaskhas;khus khus|@25g @50g*
+loose_kasuri_methi|grocery_masala_whole||Kasuri Methi|कसूरी मेथी|કસૂરી મેથી|kasoori methi;suki methi|@25g @50g*
+loose_tamarind|grocery_masala_whole||Tamarind (Amli)|इमली|આંબલી|imli;amli;ambli|@100g @250g* @500g
+loose_kokum|grocery_masala_whole||Kokum|कोकम|કોકમ|kokam|@50g @100g*
+loose_dry_ginger|grocery_masala_whole||Dry Ginger (Sunth)|सोंठ|સૂંઠ|sunth;sonth;soonth|@50g @100g*
+loose_turmeric_powder|grocery_masala_powder||Turmeric Powder|हल्दी पाउडर|હળદર પાવડર|haldi;haldar;hardar|@100g* @250g @500g
+loose_red_chilli_powder|grocery_masala_powder||Red Chilli Powder|लाल मिर्च पाउडर|લાલ મરચું પાવડર|lal mirch;marchu;lal marchu;reshampatti|@100g* @250g @500g
+loose_kashmiri_chilli_powder|grocery_masala_powder||Kashmiri Chilli Powder|कश्मीरी मिर्च पाउडर|કાશ્મીરી મરચું|kashmiri mirch;marchu|@100g* @250g
+loose_dhana_jeera_powder|grocery_masala_powder||Dhana Jeera Powder|धनिया जीरा पाउडर|ધાણાજીરું પાવડર|dhanajiru;dhana jiru;dhaniya powder|@100g* @250g @500g
+loose_dry_mango_powder|grocery_masala_powder||Dry Mango Powder (Amchur)|अमचूर|આમચૂર|amchur;aamchoor|@50g* @100g
+loose_citric_acid|grocery_masala_powder||Citric Acid (Limbu Na Phool)|नींबू सत|લીંબુનાં ફૂલ|limbu na ful;nimbu sat|@50g* @100g
+loose_baking_soda|grocery_instant_baking||Baking Soda (Khavano Soda)|खाने का सोडा|ખાવાનો સોડા|khavano soda;meetha soda;saji|@100g*
+loose_almonds|grocery_dryfruit_nuts||Almonds (Badam)|बादाम|બદામ|badam;almond|@100g @250g* @500g @1kg
+loose_cashews|grocery_dryfruit_nuts||Whole Cashews (Kaju)|काजू|કાજુ|kaju;cashew;cashewnut|@100g @250g* @500g @1kg
+loose_cashew_pieces|grocery_dryfruit_nuts||Cashew Pieces|काजू टुकड़ा|કાજુ ટુકડા|kaju tukda;cashew tukdi|@100g @250g* @500g
+loose_raisins|grocery_dryfruit_nuts||Raisins (Kishmish)|किशमिश|સૂકી દ્રાક્ષ|kishmish;draksh;suki draksh;kismis|@100g @250g* @500g
+loose_black_raisins|grocery_dryfruit_nuts||Black Raisins|काली किशमिश|કાળી સૂકી દ્રાક્ષ|kali draksh;munakka;kishmish|@100g @250g*
+loose_pistachios|grocery_dryfruit_nuts||Salted Pistachios|नमकीन पिस्ता|ખારા પિસ્તા|pista;khara pista|@100g @250g* @500g
+loose_walnut_kernels|grocery_dryfruit_nuts||Walnut Kernels|अखरोट गिरी|અખરોટ મીંજ|akhrot;walnut|@100g @250g* @500g
+loose_dried_figs|grocery_dryfruit_nuts||Dried Figs (Anjeer)|सूखा अंजीर|સૂકા અંજીર|anjeer;anjir;fig|@100g @250g* @500g
+loose_dates|grocery_dryfruit_nuts||Dates (Khajur)|खजूर|ખજૂર|khajur;khajoor|@250g @500g* @1kg
+loose_dry_dates|grocery_dryfruit_nuts||Dry Dates (Kharek)|छुहारा|ખારેક|kharek;chuara|@250g* @500g
+loose_dried_apricots|grocery_dryfruit_nuts||Dried Apricots (Jardalu)|खुबानी|જરદાળુ|jardalu;khubani;khumani|@100g @250g*
+loose_dry_coconut|grocery_dryfruit_nuts||Dry Coconut (Topra)|सूखा नारियल|સૂકું કોપરું|kopra;topru;copra;sukha nariyal|@100g @250g*
+loose_desiccated_coconut|grocery_dryfruit_nuts||Desiccated Coconut|नारियल बूरा|કોપરાનું છીણ|kopra chhin;nariyal bura|@100g* @250g
+loose_makhana|grocery_dryfruit_seeds||Makhana (Fox Nuts)|मखाना|મખાના|makhana;lotus seeds;foxnut|@100g* @250g
+loose_melon_seeds|grocery_dryfruit_seeds||Melon Seeds (Magaj)|मगज|મગજતરી|magaj;magajtari;charmagaz|@50g @100g*
+loose_flax_seeds|grocery_dryfruit_seeds||Flax Seeds (Alsi)|अलसी|અળસી|alsi;alasi;flaxseed|@100g @250g*
+loose_basil_seeds|grocery_dryfruit_seeds||Basil Seeds (Takmariya)|सब्जा|તકમરિયાં|sabja;takmariya;tukmaria;falooda|@50g @100g*
+loose_gathiya|grocery_snacks_namkeen||Gathiya|गाठिया|ગાંઠિયા|ganthiya;gathia;farsan|@250g* @500g
+loose_papdi_gathiya|grocery_snacks_namkeen||Papdi Gathiya|पापड़ी गाठिया|પાપડી ગાંઠિયા|papdi;ganthiya;farsan|@250g* @500g
+loose_fafda|grocery_snacks_namkeen||Fafda|फाफड़ा|ફાફડા|fafda;phaphda;farsan|@250g* @500g
+loose_sev|grocery_snacks_namkeen||Besan Sev|बेसन सेव|ચણાના લોટની સેવ|sev;jhini sev;nylon sev;farsan|@250g* @500g
+loose_ratlami_sev|grocery_snacks_namkeen||Ratlami Sev|रतलामी सेव|રતલામી સેવ|sev;laung sev;farsan|@250g* @500g
+loose_chavanu|grocery_snacks_namkeen||Gujarati Mix (Chavanu)|गुजराती मिक्स|ચવાણું|chavanu;mix farsan;chavana|@250g* @500g
+loose_poha_chevdo|grocery_snacks_namkeen||Poha Chevdo|पोहा चिवड़ा|પૌંઆનો ચેવડો|chevdo;chivda;farsan|@250g* @500g
+loose_bhakarwadi|grocery_snacks_namkeen||Bhakarwadi|भाकरवड़ी|ભાખરવડી|bhakharvadi;bakarwadi|@250g* @500g
+loose_chakri|grocery_snacks_namkeen||Chakri|चकली|ચકરી|chakli;chakri;murukku|@250g* @500g
+loose_shakkarpara|grocery_snacks_namkeen||Shakkarpara|शक्करपारा|શક્કરપારા|sakarpara;shankarpali|@250g* @500g
+loose_farsi_puri|grocery_snacks_namkeen||Farsi Puri (Mathri)|मठरी|ફરસી પૂરી|farsi puri;mathri;kadak puri|@250g* @500g
+loose_masala_sing|grocery_snacks_namkeen||Salted Peanuts (Khari Sing)|नमकीन मूंगफली|ખારી સીંગ|khari sing;shing;mungfali|@250g* @500g
+loose_roasted_chana|grocery_snacks_namkeen||Roasted Chana (Daliya)|भुना चना|શેકેલા ચણા (દાળિયા)|daliya;bhuna chana;futana|@250g* @500g
+loose_banana_wafers|grocery_snacks_chips||Banana Wafers|केला चिप्स|કેળાની વેફર|kela wafer;banana chips|@250g* @500g
+loose_potato_wafers|grocery_snacks_chips||Potato Wafers|आलू चिप्स|બટાકાની વેફર|batata wafer;aloo chips|@250g* @500g
+loose_khaman|grocery_snacks_namkeen||Khaman|खमण|ખમણ|khaman;dhokla;nylon khaman|@250g @500g*
+loose_dhokla|grocery_snacks_namkeen||Dhokla|ढोकला|ઢોકળા|dhokla;khatta dhokla|@250g @500g*
+loose_methi_khakhra|grocery_snacks_papad||Methi Khakhra|मेथी खाखरा|મેથી ખાખરા|khakhra;khakra|@200g* @500g
+loose_plain_khakhra|grocery_snacks_papad||Plain Khakhra|सादा खाखरा|સાદા ખાખરા|khakhra;khakra;ghau na khakhra|@200g* @500g
+loose_urad_papad|grocery_snacks_papad||Urad Papad|उड़द पापड़|અડદના પાપડ|adad papad;papad|@200g* @500g
+loose_kaju_katli|grocery_sweets_mithai||Kaju Katli|काजू कतली|કાજુ કતરી|kaju katri;kaju barfi|@250g* @500g @1kg
+loose_penda|grocery_sweets_mithai||Penda|पेड़ा|પેંડા|peda;pera;kesar penda|@250g* @500g @1kg
+loose_mohanthal|grocery_sweets_mithai||Mohanthal|मोहनथाल|મોહનથાળ|mohanthal;magas|@250g* @500g
+loose_barfi|grocery_sweets_mithai||Milk Barfi|दूध बर्फी|દૂધની બરફી|burfi;barfi;mawa barfi|@250g* @500g
+loose_motichoor_ladoo|grocery_sweets_mithai||Motichoor Ladoo|मोतीचूर लड्डू|મોતીચૂર લાડુ|laddu;ladva;bundi ladoo|@250g* @500g @1kg
+loose_jalebi|grocery_sweets_mithai||Jalebi|जलेबी|જલેબી|jalebi;jilebi|@250g* @500g
+loose_gulab_jamun|grocery_sweets_mithai||Gulab Jamun|गुलाब जामुन|ગુલાબ જાંબુ|gulab jambu;kala jam|@500g* @1kg
+loose_rasgulla|grocery_sweets_mithai||Rasgulla|रसगुल्ला|રસગુલ્લા|rosogolla;rasgula|@500g* @1kg
+loose_soan_papdi|grocery_sweets_mithai||Soan Papdi|सोन पापड़ी|સોનપાપડી|son papdi;patisa|@250g* @500g
+loose_peanut_chikki|grocery_sweets_mithai||Peanut Chikki|मूंगफली चिक्की|સીંગની ચીકી|chikki;sing chikki;gajak|@200g* @500g
+loose_shrikhand|grocery_dairy_curd||Shrikhand|श्रीखंड|શ્રીખંડ|shrikhand;matho|@250g @500g*
+loose_mukhwas|grocery_sweets_mukhwas||Mukhwas Mix|मुखवास|મિક્સ મુખવાસ|mukhwas;mouth freshener|@100g* @250g
+loose_sweet_saunf|grocery_sweets_mukhwas||Sugar-Coated Fennel|मीठी सौंफ|મીઠી વરિયાળી|variyali;colour saunf|@100g* @250g
+loose_dhana_dal|grocery_sweets_mukhwas||Dhana Dal|धना दाल|ધાણા દાળ|dhana dal;mukhwas|@100g* @250g
+loose_kumkum|grocery_pooja_samagri||Kumkum (Kanku)|कुमकुम|કંકુ|kanku;kumkum;roli|@50g* @100g
+loose_cotton_wicks|grocery_pooja_samagri||Cotton Wicks (Divet)|रुई की बत्ती|દીવાની વાટ|divet;diva ni vat;batti|@100pcs*
+loose_clay_diya|grocery_pooja_samagri||Clay Diya|मिट्टी का दीया|માટીના દીવા|diva;diya;kodiyu|@6pcs @12pcs*
+loose_puja_supari|grocery_pooja_samagri||Betel Nut for Puja|पूजा सुपारी|પૂજાની સોપારી|sopari;supari|@50g* @100g
+loose_camphor|grocery_pooja_samagri||Camphor (Kapur)|कपूर|કપૂર|kapur;kapoor|@50g* @100g
+loose_broom|grocery_household_needs||Soft Broom|फूल झाड़ू|સાવરણી|jhadu;zadu;savarni|@1pcs*
+loose_coconut_broom|grocery_household_needs||Coconut Broom (Kharata)|सींक झाड़ू|ખરાટો|kharato;savarno;jhadu|@1pcs*
+loose_candles|grocery_household_needs||Wax Candles|मोमबत्ती|મીણબત્તી|minbatti;mombatti|@6pcs* @12pcs
+loose_cloth_pegs|grocery_household_needs||Clothes Pegs|कपड़े के क्लिप|કપડાંની ક્લિપ|chimti;clip;chipiyo|@12pcs*

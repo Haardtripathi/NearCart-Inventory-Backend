@@ -5,35 +5,34 @@
 ~ Matic Front Load Liquid|~ मैटिक फ्रंट लोड लिक्विड|~ મેટિક ફ્રન્ટ લોડ લિક્વિડ|machine liquid|p925=1l
 ~ Matic Top Load Liquid|~ मैटिक टॉप लोड लिक्विड|~ મેટિક ટોપ લોડ લિક્વિડ|machine liquid|p924=1l
 ~ Matic Top Load Powder|~ मैटिक टॉप लोड पाउडर|~ મેટિક ટોપ લોડ પાવડર|machine powder|p242=6kg
-~ Matic Front Load Powder|~ मैटिक फ्रंट लोड पाउडर|~ મેટિક ફ્રન્ટ લોડ પાવડર|machine powder|p243=? b719=?
+~ Matic Front Load Powder|~ मैटिक फ्रंट लोड पाउडर|~ મેટિક ફ્રન્ટ લોડ પાવડર|machine powder|p243=6kg
 @household_laundry rin
 ~ Detergent Bar|~ डिटर्जेंट साबुन|~ ડિટર્જન્ટ સાબુ|kapde ka sabun;kapda no sabu|p262=145g
-~ Liquid Detergent|~ लिक्विड|~ લિક્વિડ||p248=?
 @household_laundry wheel
-~ Detergent Powder|~ डिटर्जेंट पाउडर|~ ડિટર્જન્ટ પાવડર|washing powder|p238=500g* p263=? f18555=240g
+~ Detergent Powder|~ डिटर्जेंट पाउडर|~ ડિટર્જન્ટ પાવડર|washing powder|p238=500g* f18555=240g
 @household_laundry tide
 ~ Plus Double Power Jasmine & Rose Powder|~ डिटर्जेंट पाउडर|~ ડિટર્જન્ટ પાવડર|washing powder|p124=500g
 ~ Detergent Bar|~ डिटर्जेंट साबुन|~ ડિટર્જન્ટ સાબુ|kapde ka sabun;kapda no sabu|p127=250g
 @household_laundry ariel
 ~ Perfect Wash Detergent Powder|~ परफेक्ट वॉश पाउडर|~ પરફેક્ટ વોશ પાવડર|washing powder|p125=1kg
 @household_laundry comfort
-~ Fabric Conditioner|~ फैब्रिक कंडीशनर|~ ફેબ્રિક કન્ડિશનર|kapde ki khushbu|f8251=19ml p260=210ml* f14455=860ml f18878=2l p250=?
+~ Fabric Conditioner|~ फैब्रिक कंडीशनर|~ ફેબ્રિક કન્ડિશનર|kapde ki khushbu|f8251=19ml p260=210ml* f14455=860ml f18878=2l
 @household_laundry genteel
-~ Liquid Detergent|~ लिक्विड डिटर्जेंट|~ લિક્વિડ ડિટર્જન્ટ|woolen wash|p224=500g b695=?
+~ Liquid Detergent|~ लिक्विड डिटर्जेंट|~ લિક્વિડ ડિટર્જન્ટ|woolen wash|p224=500g
 @household_laundry ezee
 ~ Liquid Detergent|~ लिक्विड डिटर्जेंट|~ લિક્વિડ ડિટર્જન્ટ|woolen wash;garam kapda|f35571=20g
 @household_laundry safewash
 ~ Liquid Detergent|~ लिक्विड डिटर्जेंट|~ લિક્વિડ ડિટર્જન્ટ|woolen wash|p418=1kg* p422=2l p419=3.2l
 @household_laundry softouch
-~ Fabric Conditioner|~ फैब्रिक कंडीशनर|~ ફેબ્રિક કન્ડિશનર||p428=? p430=? p429=2l
+~ Fabric Conditioner|~ फैब्रिक कंडीशनर|~ ફેબ્રિક કન્ડિશનર||p429=2l
 @household_laundry henko
-~ Stain Care Detergent Powder|~ स्टेन केयर पाउडर|~ સ્ટેન કેર પાવડર|washing powder|p512=?
+~ Stain Care Liquid Detergent|~ स्टेन केयर लिक्विड|~ સ્ટેન કેર લિક્વિડ|washing liquid|p512=2l-
 @household_laundry vanish
 ~ Stain Remover Liquid|~ दाग हटाने वाला|~ ડાઘ કાઢવાનું લિક્વિડ|stain remover|p373=400ml
 @household_laundry revive
 ~ Instant Starch|~ स्टार्च|~ સ્ટાર્ચ|kanji;kalaf;aar|p276=200g p277=400g*
 @household_dishwash vim
-~ Dishwash Bar|~ बर्तन धोने का साबुन|~ વાસણ ધોવાનો સાબુ|bartan sabun;vasan no sabu;vim bar|p911=? b2967=68g
+~ Dishwash Bar|~ बर्तन धोने का साबुन|~ વાસણ ધોવાનો સાબુ|bartan sabun;vasan no sabu;vim bar|b2967=68g
 ~ Dishwash Liquid Gel|~ डिशवॉश जेल|~ ડિશવોશ જેલ|bartan liquid;vasan liquid|p257=140ml p916=250ml* p917=500ml
 @household_cleaners vim
 ~ UltraPro Floor Cleaner|~ फ्लोर क्लीनर|~ ફ્લોર ક્લીનર|pocha|p919=500ml f19939=1l
@@ -41,9 +40,8 @@
 ~ Dishwash Powder|~ बर्तन पाउडर|~ વાસણ પાવડર|bartan powder;vasan powder|f32072=450g* f15224=900g
 @household_dishwash patanjali
 ~ Super Dishwash Gel|~ डिशवॉश जेल|~ ડિશવોશ જેલ|bartan liquid;vasan liquid|f14947=250ml
-~ Super Dishwash Bar|~ बर्तन साबुन|~ વાસણનો સાબુ|bartan sabun;vasan no sabu|f18734=? f18735=?
 @household_laundry ujala
-~ Supreme Fabric Whitener|~ सुप्रीम नील|~ સુપ્રીમ ગળી|neel;gali;nil|f13569=? f13565=?
+~ Supreme Fabric Whitener|~ सुप्रीम नील|~ સુપ્રીમ ગળી|neel;gali;nil|f13569=75ml^
 ~ Liquid Detergent|~ लिक्विड डिटर्जेंट|~ લિક્વિડ ડિટર્જન્ટ||f12449=800ml
 @household_dishwash exo
 ~ Dishwash Round|~ बर्तन साबुन|~ વાસણનો સાબુ|bartan sabun;vasan no sabu|b1672=160g
@@ -52,13 +50,13 @@
 @household_cleaners harpic
 ~ Power Plus Toilet Cleaner|~ टॉयलेट क्लीनर|~ ટોઇલેટ ક્લીનર|sandas cleaner;toilet liquid;harpik|p395=200ml p393=500ml* p404=1l
 ~ Lemon Fresh Bathroom Cleaner|~ बाथरूम क्लीनर|~ બાથરૂમ ક્લીનર||p399=500ml* p397=1l
-~ White & Shine|~ व्हाइट एंड शाइन|~ વ્હાઇટ એન્ડ શાઇન|toilet cleaner|p398=?
+~ White & Shine|~ व्हाइट एंड शाइन|~ વ્હાઇટ એન્ડ શાઇન|toilet cleaner|p398=500ml
 ~ Drain Xpert Powder|~ ड्रेन एक्सपर्ट|~ ડ્રેન એક્સપર્ટ|drain cleaner|p400=50g* f36948=400g
 ~ Flushmatic|~ फ्लशमैटिक|~ ફ્લશમેટિક|toilet cake|p401=100g
 @household_cleaners domex
 ~ Toilet Cleaner|~ टॉयलेट क्लीनर|~ ટોઇલેટ ક્લીનર|toilet liquid|f32073=200ml p244=500ml* p240=1l
 @household_cleaners sanifresh
-~ Toilet Cleaner|~ टॉयलेट क्लीनर|~ ટોઇલેટ ક્લીનર|toilet liquid|p325=?
+~ Toilet Cleaner|~ टॉयलेट क्लीनर|~ ટોઇલેટ ક્લીનર|toilet liquid|p325=220ml-
 @household_cleaners lizol
 ~ Citrus Floor Cleaner|~ सिट्रस फ्लोर क्लीनर|~ સિટ્રસ ફ્લોર ક્લીનર|pocha;potu;phenyl|p377=500ml* p388=1l p383=1.8l f16406=5l
 ~ Floral Floor Cleaner|~ फ्लोरल फ्लोर क्लीनर|~ ફ્લોરલ ફ્લોર ક્લીનર|pocha;potu|p389=1l* p384=1.8l
@@ -78,14 +76,12 @@
 @household_cleaners drainex
 ~ Drain Cleaner|~ नाली क्लीनर|~ ગટર ક્લીનર|drainex|p748=50g
 @household_repellent hit
-~ Anti Roach Gel|~ कॉकरोच जेल|~ વંદાની જેલ|cockroach;vanda;kala hit|b687=?
 ~ Fresh Fragrance Spray|~ मच्छर स्प्रे|~ મચ્છર સ્પ્રે|mosquito;machar|p309=200ml
 @household_repellent good_knight
 ~ Silver Refill|~ सिल्वर रिफिल|~ સિલ્વર રિફિલ|mosquito;machar|f216=45ml
-~ Jumbo Coil|~ जंबो कॉइल|~ જમ્બો કોઇલ|mosquito;machar|f30256=?
+~ Jumbo Coil|~ जंबो कॉइल|~ જમ્બો કોઇલ|mosquito;machar|f30256=10pcs
 ~ Fast Card|~ फास्ट कार्ड|~ ફાસ્ટ કાર્ડ|mosquito;machar agarbatti|p225=10pcs
 ~ Flash Refill|~ फ्लैश रिफिल|~ ફ્લેશ રિફિલ|mosquito;machar|p229=45ml
-~ Flash Vaporiser|~ फ्लैश मशीन|~ ફ્લેશ મશીન|mosquito;machar|p230=?
 @household_repellent all_out
 ~ Ultra Refill Pack of 6|~ अल्ट्रा रिफिल|~ અલ્ટ્રા રિફિલ|mosquito;machar|p744=6x45ml
 @household_repellent mortein
@@ -100,7 +96,7 @@
 ~ Jasmine Home Spray|~ जैस्मिन होम स्प्रे|~ જાસ્મિન હોમ સ્પ્રે|room freshener|b691=220ml
 ~ Rose Blossom Home Spray|~ रोज़ होम स्प्रे|~ રોઝ હોમ સ્પ્રે|room freshener|p311=220ml
 ~ Cool Aqua Spray|~ कूल एक्वा स्प्रे|~ કૂલ એક્વા સ્પ્રે|room freshener|f15965=220ml
-~ Matic Surf Blue Refill|~ मैटिक रिफिल|~ મેટિક રિફિલ|room freshener|f15969=?
+~ Matic Surf Blue Refill|~ मैटिक रिफिल|~ મેટિક રિફિલ|room freshener|f15969=220ml
 @household_needs cherry_blossom
 ~ Shoe Polish Dark Tan|~ शू पॉलिश डार्क टैन|~ શૂ પોલિશ ડાર્ક ટેન|boot polish|p375=15g p374=40g*
 ~ Liquid Shoe Polish|~ लिक्विड शू पॉलिश|~ લિક્વિડ શૂ પોલિશ|boot polish|p376=75ml
@@ -108,35 +104,31 @@
 ~ Shoe Polish|~ शू पॉलिश|~ શૂ પોલિશ|boot polish|p746=40g
 ~ Instant Polish Brown|~ इंस्टेंट पॉलिश ब्राउन|~ ઇન્સ્ટન્ટ પોલિશ બ્રાઉન|boot polish|p672=75ml
 @household_dishwash scotch_brite
-~ Steel Scrub + Scrub Pad|~ स्टील स्क्रब पैड|~ સ્ટીલ સ્ક્રબ પેડ|juna;kucho;scrubber|p359=2pcs p360=?
+~ Steel Scrub + Scrub Pad|~ स्टील स्क्रब पैड|~ સ્ટીલ સ્ક્રબ પેડ|juna;kucho;scrubber|p359=2pcs
 ~ Silver Sparks Scrub Pad|~ स्क्रब पैड|~ સ્ક્રબ પેડ|juna;kucho;scrubber|p358=1pcs
 ~ Scrub Sponge|~ स्क्रब स्पंज|~ સ્ક્રબ સ્પોન્જ|juna;kucho;scrubber|p361=1pcs
 @household_dishwash gala
-~ Scrub Pad|~ स्क्रब पैड|~ સ્ક્રબ પેડ|juna;kucho|p455=?
+~ Scrub Pad|~ स्क्रब पैड|~ સ્ક્રબ પેડ|juna;kucho|p455=1pcs
 @household_needs gala
 ~ 2 in 1 Broom|~ झाड़ू|~ સાવરણી|jhadu;savarni;zadu|p453=1pcs
 ~ Floor Cloth|~ पोछा|~ પોતું|pocha;potu|p454=1pcs
 @household_needs duracell
 ~ Alkaline Battery AA|~ बैटरी AA|~ બેટરી AA|cell;sell|p145=2pcs
-~ Alkaline Battery AAA|~ बैटरी AAA|~ બેટરી AAA|cell;sell|p144=? p146=4pcs
+~ Alkaline Battery AAA|~ बैटरी AAA|~ બેટરી AAA|cell;sell|p144=10pcs p146=4pcs
 @household_needs eveready
-~ AAA Battery|~ AAA बैटरी|~ AAA બેટરી|cell;sell|p461=4pcs p459=? p460=?
+~ AAA Battery|~ AAA बैटरी|~ AAA બેટરી|cell;sell|p461=4pcs p459=1pcs- p460=2pcs-
 ~ Everyday Battery|~ बैटरी|~ બેટરી|cell;sell|p458=1pcs
 @household_needs nippo
-~ AA Battery|~ AA बैटरी|~ AA બેટરી|cell;sell|p445=?
+~ AA Battery|~ AA बैटरी|~ AA બેટરી|cell;sell|p445=1pcs-
 @household_needs fevicol
 ~ MR Adhesive|~ गोंद|~ ગુંદર|gum;glue;gundar|p503=20g p504=50g*
 @household_needs fevikwik
-~ Instant Adhesive|~ गोंद|~ ગુંદર|gum;glue|p497=?
 @pooja_agarbatti mangaldeep
-~ Incense Sticks|~ अगरबत्ती|~ અગરબત્તી|agarbati;dhoop;puja|p764=?
 @pooja_agarbatti cycle
-~ All in 1 Agarbatti|~ ऑल इन 1 अगरबत्ती|~ ઓલ ઇન 1 અગરબત્તી|agarbati;puja;three in one|p475=?
 @pooja_agarbatti hem
-~ Violet Incense Sticks|~ वायलेट अगरबत्ती|~ વાયોલેટ અગરબત્તી|agarbati|p493=?
-~ Wild Orchids Incense Sticks|~ वाइल्ड ऑर्किड अगरबत्ती|~ વાઇલ્ડ ઓર્કિડ અગરબત્તી|agarbati|p494=?
+~ Violet Incense Sticks|~ वायलेट अगरबत्ती|~ વાયોલેટ અગરબત્તી|agarbati|p493=20pcs^
+~ Wild Orchids Incense Sticks|~ वाइल्ड ऑर्किड अगरबत्ती|~ વાઇલ્ડ ઓર્કિડ અગરબત્તી|agarbati|p494=20pcs^
 @pooja_agarbatti hari_darshan
-~ Herbal Dhoop Sticks|~ हर्बल धूप|~ હર્બલ ધૂપ|dhup;puja|p457=?
 @pooja_samagri hari_darshan
 ~ Bhimseni Camphor|~ भीमसेनी कपूर|~ ભીમસેની કપૂર|kapoor;kapur;puja|p456=100g
 @household_freshener air_karpure
@@ -144,5 +136,4 @@
 @pooja_samagri mangalam
 ~ Bhimseni Camphor|~ भीमसेनी कपूर|~ ભીમસેની કપૂર|kapoor;kapur;puja|p885=50g
 @pooja_samagri cycle
-~ Om Shanti Kumkum|~ ओम शांति कुमकुम|~ ઓમ શાંતિ કંકુ|kanku;sindoor;puja|p478=?
-~ Safety Matches|~ माचिस|~ દીવાસળી|maachis;matchbox;bakas;divasali|p477=?
+~ Safety Matches|~ माचिस|~ દીવાસળી|maachis;matchbox;bakas;divasali|p477=1pcs

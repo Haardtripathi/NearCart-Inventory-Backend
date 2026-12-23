@@ -1,0 +1,178 @@
+[
+ {
+  "code": "grocery_hari_darshan_bhimseni_camphor",
+  "categoryCode": "grocery_pooja_samagri",
+  "brandCode": "hari_darshan",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Hari Darshan Bhimseni Camphor",
+   "HI": "हरि दर्शन भीमसेनी कपूर",
+   "GU": "હરિ દર્શન ભીમસેની કપૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kapoor"
+   },
+   {
+    "language": "EN",
+    "value": "kapur"
+   },
+   {
+    "language": "EN",
+    "value": "puja"
+   },
+   {
+    "language": "HI",
+    "value": "पूजा"
+   },
+   {
+    "language": "GU",
+    "value": "પૂજા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/168/400/0121/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/168/400/0121/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901684000121"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8901684000121",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901684000121",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/168/400/0121/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/168/400/0121/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8901684000121"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8901684000121",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_mangalam_bhimseni_camphor",
+  "categoryCode": "grocery_pooja_samagri",
+  "brandCode": "mangalam",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Mangalam Bhimseni Camphor",
+   "HI": "मंगलम भीमसेनी कपूर",
+   "GU": "મંગલમ ભીમસેની કપૂર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kapoor"
+   },
+   {
+    "language": "EN",
+    "value": "kapur"
+   },
+   {
+    "language": "EN",
+    "value": "puja"
+   },
+   {
+    "language": "HI",
+    "value": "पूजा"
+   },
+   {
+    "language": "GU",
+    "value": "પૂજા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/800/438/3896/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/800/438/3896/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8908004383896"
+  },
+  "source": {
+   "name": "Open Products Facts",
+   "url": "https://world.openproductsfacts.org/product/8908004383896",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": "8908004383896",
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openproductsfacts.org/images/products/890/800/438/3896/front_en.3.400.jpg",
+     "originalUrl": "https://images.openproductsfacts.org/images/products/890/800/438/3896/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Products Facts contributors",
+     "sourcePage": "https://world.openproductsfacts.org/product/8908004383896"
+    },
+    "source": {
+     "name": "Open Products Facts",
+     "url": "https://world.openproductsfacts.org/product/8908004383896",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

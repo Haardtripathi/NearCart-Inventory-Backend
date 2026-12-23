@@ -9,6 +9,7 @@ exports.getMasterBrand = getMasterBrand;
 exports.getMasterVariantTemplateId = getMasterVariantTemplateId;
 exports.splitMasterCatalogQuery = splitMasterCatalogQuery;
 exports.sizeSpellings = sizeSpellings;
+exports.categoryNameKey = categoryNameKey;
 const client_1 = require("@prisma/client");
 function normalizeSearchValue(value) {
     if (typeof value !== "string") {
@@ -136,4 +137,8 @@ function sizeSpellings(word) {
         return [amount];
     }
     return unit ? [`${amount} ${unit}`, `${amount}${unit}`] : [word];
+}
+/** Two categories of a shop with the same key look the same to its customers. */
+function categoryNameKey(name) {
+    return name.trim().replace(/\s+/g, " ").toLowerCase();
 }

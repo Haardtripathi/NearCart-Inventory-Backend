@@ -12,7 +12,7 @@ import { assertCategoryInOrg, assertOrganizationExists } from "../../utils/guard
 import type { LocaleContext } from "../../utils/localization";
 import { toDecimal } from "../../utils/decimal";
 import { toNullableJsonValue } from "../../utils/json";
-import { getMasterPhotoUrl } from "../../utils/masterCatalog";
+import { categoryNameKey, getMasterPhotoUrl, parseJsonColumn } from "../../utils/masterCatalog";
 import { slugify } from "../../utils/slug";
 import type { DbClient } from "../../types/prisma";
 import { createAuditLog } from "../audit/audit.service";
@@ -274,12 +274,6 @@ async function ensureImportCategoryFromMasterCategory(
   organizationId: string,
   masterCategory: ImportMasterCatalogCategoryNode,
 ) : Promise<string> {
-  const parentCategory = (
-    "parent" in masterCategory && masterCategory.parent ? masterCategory.parent : null
-  ) as ImportMasterCatalogCategoryNode | null;
-  const parentId: string | null = parentCategory
-    ? await ensureImportCategoryFromMasterCategory(db, organizationId, parentCategory)
-    : null;
   const canonicalFields = getCategoryCanonicalFields(masterCategory);
   const existingCategory = await db.category.findFirst({
     where: {
@@ -287,6 +281,29 @@ async function ensureImportCategoryFromMasterCategory(
       slug: masterCategory.slug,
     },
   });
+
+  if (!existingCategory) {
+    // The shop typed this category in itself, under another slug: use that one, and leave it as it is.
+    const nameKey = categoryNameKey(canonicalFields.name);
+    const ownCategories = await db.category.findMany({
+      where: { organizationId, deletedAt: null, name: { contains: canonicalFields.name.trim() } },
+      select: { id: true, name: true, customFields: true },
+    });
+    const ownCategory = ownCategories.find((category) => {
+      const customFields = parseJsonColumn(category.customFields) as { masterCatalogCategoryId?: unknown } | null;
+      return !customFields?.masterCatalogCategoryId && categoryNameKey(category.name) === nameKey;
+    });
+    if (ownCategory) {
+      return ownCategory.id;
+    }
+  }
+
+  const parentCategory = (
+    "parent" in masterCategory && masterCategory.parent ? masterCategory.parent : null
+  ) as ImportMasterCatalogCategoryNode | null;
+  const parentId: string | null = parentCategory
+    ? await ensureImportCategoryFromMasterCategory(db, organizationId, parentCategory)
+    : null;
 
   if (existingCategory) {
     const restoredCategory = await db.category.update({

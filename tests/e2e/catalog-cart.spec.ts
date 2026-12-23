@@ -550,6 +550,22 @@ describe("adding a catalog cart to a shop", () => {
     expect(readded.body.data.results[0]).toMatchObject({ status: "ADDED", reason: null });
   });
 
+  it("uses the category the shop typed in itself instead of making a second one with the same name", async () => {
+    for (const older of [false, true]) {
+      const shop = await createShop();
+      const own = await prisma.category.create({ data: { organizationId: shop.organizationId, name: " milk", slug: "my-milk-shelf", description: "Ours" } });
+      const item = await createItem({ name: `Own Category ${older} ${tag}`, categoryId: milkId });
+      const added = older
+        ? await request(app).post(`/api/master-catalog/items/${item.id}/import`).set(shop.headers)
+            .send({ categoryMode: "AUTO_CREATE", strictIndustryMatch: false, pricingOverrides: { variantPrices: [{ sellingPrice: 12 }] } })
+        : await addToShop(shop, [{ masterItemId: item.id, sellingPrice: 12 }]);
+      expect(added.status).toBeLessThan(300);
+      // Its main category "Dairy" isn't needed either.
+      expect(await prisma.category.findMany({ where: { organizationId: shop.organizationId } })).toEqual([own]);
+      expect(await prisma.product.findFirst({ where: { organizationId: shop.organizationId } })).toMatchObject({ categoryId: own.id });
+    }
+  });
+
   it("keeps the shop's own category name and brings back a deleted one", async () => {
     const shop = await createShop();
     const one = await createItem({ name: `Cat One ${tag}`, categoryId: milkId, brand: `Own Brand ${tag}` });

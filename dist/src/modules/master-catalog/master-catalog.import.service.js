@@ -195,10 +195,6 @@ async function ensureImportCategory(db, organizationId, input, masterItem) {
     return ensureImportCategoryFromMasterCategory(db, organizationId, masterItem.category);
 }
 async function ensureImportCategoryFromMasterCategory(db, organizationId, masterCategory) {
-    const parentCategory = ("parent" in masterCategory && masterCategory.parent ? masterCategory.parent : null);
-    const parentId = parentCategory
-        ? await ensureImportCategoryFromMasterCategory(db, organizationId, parentCategory)
-        : null;
     const canonicalFields = getCategoryCanonicalFields(masterCategory);
     const existingCategory = await db.category.findFirst({
         where: {
@@ -206,6 +202,25 @@ async function ensureImportCategoryFromMasterCategory(db, organizationId, master
             slug: masterCategory.slug,
         },
     });
+    if (!existingCategory) {
+        // The shop typed this category in itself, under another slug: use that one, and leave it as it is.
+        const nameKey = (0, masterCatalog_1.categoryNameKey)(canonicalFields.name);
+        const ownCategories = await db.category.findMany({
+            where: { organizationId, deletedAt: null, name: { contains: canonicalFields.name.trim() } },
+            select: { id: true, name: true, customFields: true },
+        });
+        const ownCategory = ownCategories.find((category) => {
+            const customFields = (0, masterCatalog_1.parseJsonColumn)(category.customFields);
+            return !customFields?.masterCatalogCategoryId && (0, masterCatalog_1.categoryNameKey)(category.name) === nameKey;
+        });
+        if (ownCategory) {
+            return ownCategory.id;
+        }
+    }
+    const parentCategory = ("parent" in masterCategory && masterCategory.parent ? masterCategory.parent : null);
+    const parentId = parentCategory
+        ? await ensureImportCategoryFromMasterCategory(db, organizationId, parentCategory)
+        : null;
     if (existingCategory) {
         const restoredCategory = await db.category.update({
             where: {

@@ -63,3 +63,30 @@ gits|Gits|गिट्स|ગિટ્સ|
 mtr|MTR|एमटीआर|એમટીઆર|
 mothers_recipe|Mother's Recipe|मदर्स रेसिपी|મધર્સ રેસિપી|mothers recipe
 id_fresh|iD Fresh|आईडी फ्रेश|આઈડી ફ્રેશ|
+saffola|Saffola|सफोला|સફોલા|safola
+sundrop|Sundrop|सनड्रॉप|સનડ્રોપ|
+patanjali|Patanjali|पतंजलि|પતંજલિ|
+india_gate|India Gate|इंडिया गेट|ઇન્ડિયા ગેટ|
+daawat|Daawat|दावत|દાવત|dawat
+kohinoor|Kohinoor|कोहिनूर|કોહિનૂર|
+lal_qilla|Lal Qilla|लाल किला|લાલ કિલ્લા|
+tata_sampann|Tata Sampann|टाटा संपन्न|ટાટા સંપન્ન|
+tata_soulfull|Tata Soulfull|टाटा सोलफुल|ટાટા સોલફુલ|soulful
+dhara|Dhara|धारा|ધારા|
+emami|Emami|इमामी|ઇમામી|
+gemini|Gemini|जेमिनी|જેમિની|
+engine|Engine|इंजन|એન્જિન|
+dalda|Dalda|डालडा|ડાલડા|
+nutrela|Nutrela|न्यूट्रेला|ન્યુટ્રેલા|
+pillsbury|Pillsbury|पिल्सबरी|પિલ્સબરી|
+rajdhani|Rajdhani|राजधानी|રાજધાની|
+mantra24|24 Mantra Organic|24 मंत्र ऑर्गेनिक|24 મંત્ર ઓર્ગેનિક|24 mantra
+organic_tattva|Organic Tattva|ऑर्गेनिक तत्त्व|ઓર્ગેનિક તત્વ|
+catch|Catch|कैच|કેચ|
+mdh|MDH|एमडीएच|એમડીએચ|
+badshah|Badshah|बादशाह|બાદશાહ|
+ramdev|Ramdev|रामदेव|રામદેવ|
+suhana|Suhana|सुहाना|સુહાના|
+vandevi|Vandevi|वनदेवी|વનદેવી|
+madhur|Madhur|मधुर|મધુર|
+uttam|Uttam|उत्तम|ઉત્તમ|

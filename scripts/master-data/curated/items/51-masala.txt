@@ -1,0 +1,127 @@
+everest_chaat_masala|grocery_masala_blend|everest|~ Chaat Masala|~ चाट मसाला|~ ચાટ મસાલો|chat masala|f1718 f6107 f8813=200g
+everest_kitchen_king_masala|grocery_masala_blend|everest|~ Kitchen King Masala|~ किचन किंग मसाला|~ કિચન કિંગ મસાલો|sabji masala|f2417 f6014
+@masala_blend everest
+~ Garam Masala|~ गरम मसाला|~ ગરમ મસાલો|garam masala|f13610=50g f4673=100g*
+~ Chhole Masala|~ छोले मसाला|~ છોલે મસાલો|chole masala;chana masala|f7191=50g f6875=100g*
+~ Pav Bhaji Masala|~ पाव भाजी मसाला|~ પાઉંભાજી મસાલો|pavbhaji|f2892=50g f18522=100g
+~ Sambhar Masala|~ सांभर मसाला|~ સાંભાર મસાલો|sambar|f1719=50g f12084=100g
+~ Pani Puri Masala|~ पानी पूरी मसाला|~ પાણીપૂરી મસાલો|panipuri;golgappa|f2041=50g
+~ Tea Masala|~ चाय मसाला|~ ચાનો મસાલો|chai masala;cha no masalo|f794=50g
+~ Jaljira Powder|~ जलजीरा पाउडर|~ જલજીરા પાવડર|jaljeera|f12460=50g
+~ Rajma Masala|~ राजमा मसाला|~ રાજમા મસાલો||f4217=50g
+~ Sabji Masala|~ सब्ज़ी मसाला|~ શાક મસાલો|sabzi masala;shaak no masalo|f13612=50g
+~ Shahi Paneer Masala|~ शाही पनीर मसाला|~ શાહી પનીર મસાલો||f13613=50g f2316=100g*
+~ Shahi Biryani Masala|~ शाही बिरयानी मसाला|~ શાહી બિરયાની મસાલો|biryani|f8853=10g f2631=50g*
+~ Chicken Masala|~ चिकन मसाला|~ ચિકન મસાલો||f399=50g f31534=200g
+~ Meat Masala|~ मीट मसाला|~ મીટ મસાલો||f16057=100g
+~ Tandoori Chicken Masala|~ तंदूरी चिकन मसाला|~ તંદૂરી ચિકન મસાલો||f16054=50g f401=100g
+~ Egg Curry Masala|~ एग करी मसाला|~ એગ કરી મસાલો||f4671=50g
+@masala_powder everest
+~ Kashmirilal Chilli Powder|~ कश्मीरीलाल मिर्च पाउडर|~ કાશ્મીરીલાલ મરચું પાવડર|kashmiri mirch;marchu;मिर्च;મરચું|f11079=50g f1995=100g*
+~ Hot & Red Chilli Powder|~ हॉट एंड रेड मिर्च पाउडर|~ હોટ એન્ડ રેડ મરચું પાવડર|tikhalal;lal mirch;marchu;મરચું|f13571=15g
+~ Coriander Powder|~ धनिया पाउडर|~ ધાણા પાવડર|dhaniya;dhana;dhana jeeru;धनिया;ધાણા|f7928=200g
+~ Cumin Powder|~ जीरा पाउडर|~ જીરું પાવડર|jeera;jeeru;जीरा;જીરું|f13614=50g
+~ Black Pepper Powder|~ काली मिर्च पाउडर|~ મરી પાવડર|kali mirch;mari;काली मिर्च;મરી|f1717=50g* f33376=100g
+~ Dry Mango Powder|~ अमचूर पाउडर|~ આમચૂર પાવડર|amchur;amchoor;अमचूर;આમચૂર|f7827=50g
+~ Hingraj|~ हींगराज|~ હિંગરાજ|hing;asafoetida;हींग;હિંગ|f17465=50g f11706=100g
+@sauces_paste everest
+~ Ginger Garlic Paste|~ अदरक लहसुन पेस्ट|~ આદુ લસણ પેસ્ટ|adu lasan;adrak lahsun|f22820=100g f20364=200g*
+@masala_blend mdh
+~ Garam Masala|~ गरम मसाला|~ ગરમ મસાલો|garam masala|f13590=50g
+~ Kitchen King Masala|~ किचन किंग मसाला|~ કિચન કિંગ મસાલો|sabji masala|f13591=50g f1970=100g*
+~ Chunky Chat Masala|~ चंकी चाट मसाला|~ ચંકી ચાટ મસાલો|chaat masala|f13596=50g f34934=100g
+~ Pav Bhaji Masala|~ पाव भाजी मसाला|~ પાઉંભાજી મસાલો|pavbhaji|f13604=50g f1434=100g*
+~ Sambhar Masala|~ सांभर मसाला|~ સાંભાર મસાલો|sambar|f13609=50g
+~ Sabzi Masala|~ सब्ज़ी मसाला|~ શાક મસાલો|sabji masala|f13595=50g f2571=100g
+~ Shahi Paneer Masala|~ शाही पनीर मसाला|~ શાહી પનીર મસાલો||f13600=50g
+~ Dal Makhani Masala|~ दाल मखनी मसाला|~ દાળ મખની મસાલો||f945=100g
+~ Chana Dal Masala|~ चना दाल मसाला|~ ચણા દાળ મસાલો||f764=100g
+~ Jal Jeera Masala|~ जल जीरा मसाला|~ જલજીરા મસાલો|jaljeera|f7388=100g
+~ Chutney Pudina Masala|~ चटनी पुदीना मसाला|~ ચટણી ફુદીના મસાલો|pudina;fudina|f424=100g
+~ Biryani Masala|~ बिरयानी मसाला|~ બિરયાની મસાલો||f13586=50g
+~ Pulao Masala|~ पुलाव मसाला|~ પુલાવ મસાલો||f425=50g
+~ Chicken Masala|~ चिकन मसाला|~ ચિકન મસાલો||f13594=100g
+~ Meat Masala|~ मीट मसाला|~ મીટ મસાલો||f13592=50g f13593=100g
+@masala_powder mdh
+~ Deggi Mirch|~ देगी मिर्च|~ દેગી મરચું|lal mirch;marchu;મરચું|f13603=50g f12962=100g*
+~ Kashmiri Mirch|~ कश्मीरी मिर्च|~ કાશ્મીરી મરચું|lal mirch;marchu;મરચું|f12533=50g
+~ Amchur Powder|~ अमचूर पाउडर|~ આમચૂર પાવડર|amchoor;आमचूर;આમચૂર|f1964=100g
+~ Black Pepper Powder|~ काली मिर्च पाउडर|~ મરી પાવડર|kali mirch;mari|f13601=50g f11200=100g
+@masala_whole mdh
+~ Kasoori Methi|~ कसूरी मेथी|~ કસૂરી મેથી|kasuri methi;methi|f11560=25g f6507=50g f1355=100g*
+@masala_blend catch
+~ Garam Masala|~ गरम मसाला|~ ગરમ મસાલો|garam masala|f13581=50g f13607=100g*
+~ Super Garam Masala|~ सुपर गरम मसाला|~ સુપર ગરમ મસાલો|garam masala|f12395=200g
+~ Chatpata Chat Masala|~ चटपटा चाट मसाला|~ ચટપટા ચાટ મસાલો|chaat masala|f13584=50g f991=100g*
+~ Kitchen King Masala|~ किचन किंग मसाला|~ કિચન કિંગ મસાલો|sabji masala|f13605=50g f13606=100g*
+~ Chhole Masala|~ छोले मसाला|~ છોલે મસાલો|chole masala|f13579=50g f9173=100g*
+~ Sabzi Masala|~ सब्ज़ी मसाला|~ શાક મસાલો|sabji masala|f13580=50g f8123=100g*
+~ Sambhar Masala|~ सांभर मसाला|~ સાંભાર મસાલો|sambar|f13585=100g
+~ Rajma Masala|~ राजमा मसाला|~ રાજમા મસાલો||f15589=100g
+~ Dahi Masala|~ दही मसाला|~ દહીં મસાલો|raita masala;chaas masala|f6985=100g
+~ Jaljeera|~ जलजीरा|~ જલજીરા|jaljira|f13589=100g
+~ Peri Peri Masala|~ पेरी पेरी मसाला|~ પેરી પેરી મસાલો||f18492=100g
+~ Chicken Masala|~ चिकन मसाला|~ ચિકન મસાલો||f13582=50g f13583=100g
+~ Meat Masala|~ मीट मसाला|~ મીટ મસાલો||f13608=50g f9815=100g
+@masala_powder catch
+~ Red Chilli Powder|~ लाल मिर्च पाउडर|~ લાલ મરચું પાવડર|lal mirch;marchu;મરચું|f17525=200g f16980=500g
+~ Kashmiri Mirch Powder|~ कश्मीरी मिर्च पाउडर|~ કાશ્મીરી મરચું પાવડર|lal mirch;marchu|f13587=50g f16268=100g
+~ Haldi Powder|~ हल्दी पाउडर|~ હળદર પાવડર|haldar;turmeric;हल्दी;હળદર|f18529=100g f13702=500g
+~ Coriander Powder|~ धनिया पाउडर|~ ધાણા પાવડર|dhaniya;dhana;ધાણા|f30403=200g f16981=500g
+~ Jeera Powder|~ जीरा पाउडर|~ જીરું પાવડર|jeeru;cumin|f30412=50g
+~ Amchur Powder|~ अमचूर पाउडर|~ આમચૂર પાવડર|amchoor|f13578=50g f16267=100g
+~ Black Pepper Powder|~ काली मिर्च पाउडर|~ મરી પાવડર|kali mirch;mari|f13577=50g f11974=100g
+~ Hing|~ हींग|~ હિંગ|asafoetida;hing;हींग;હિંગ|f18494=25g f2893=50g* f3102=100g
+@masala_whole catch
+~ Whole Cumin (Jeera)|~ साबुत जीरा|~ આખું જીરું|jeera;jeeru|f28934=100g
+~ Kasuri Methi|~ कसूरी मेथी|~ કસૂરી મેથી|methi|f19288=25g
+@masala_salt catch
+~ Table Salt Sprinkler|~ टेबल सॉल्ट स्प्रिंकलर|~ ટેબલ સોલ્ટ સ્પ્રિન્કલર||f1020=100g
+~ Black Salt Sprinkler|~ काला नमक स्प्रिंकलर|~ સંચળ સ્પ્રિન્કલર|kala namak;sanchal;સંચળ|f3791=200g
+~ Pink Rock Salt|~ सेंधा नमक|~ સિંધવ મીઠું|sendha namak;sindhav;સિંધવ|f8527=100g
+@masala_blend badshah
+~ Punjabi Garam Masala|~ पंजाबी गरम मसाला|~ પંજાબી ગરમ મસાલો|garam masala|f16052=100g
+~ Rajwadi Garam Masala|~ राजवाड़ी गरम मसाला|~ રજવાડી ગરમ મસાલો|garam masala|f15596=25g
+~ Kitchen King Masala|~ किचन किंग मसाला|~ કિચન કિંગ મસાલો|sabji masala|f16053=50g f16037=100g*
+~ Chat Masala|~ चाट मसाला|~ ચાટ મસાલો|chaat masala|f16051=100g
+~ Chole Masala|~ छोले मसाला|~ છોલે મસાલો|chhole masala|f16055=50g
+~ Pav Bhaji Masala|~ पाव भाजी मसाला|~ પાઉંભાજી મસાલો|pavbhaji;bhaji pav|f4032=100g
+~ Sambhar Masala|~ सांभर मसाला|~ સાંભાર મસાલો|sambar|f16049=50g
+~ Tea Masala|~ चाय मसाला|~ ચાનો મસાલો|chai masala|f16048=100g
+~ Biryani Masala|~ बिरयानी मसाला|~ બિરયાની મસાલો||f16044=50g
+~ Chicken Masala|~ चिकन मसाला|~ ચિકન મસાલો||f16046=50g f16047=100g
+@masala_powder badshah
+~ Turmeric Powder|~ हल्दी पाउडर|~ હળદર પાવડર|haldi;haldar;હળદર|f31759=500g
+@masala_powder ramdev
+~ Red Chilli Powder|~ लाल मिर्च पाउडर|~ લાલ મરચું પાવડર|lal mirch;marchu;मिर्च;મરચું|f1694=500g* f10788=1kg
+~ Turmeric Powder|~ हल्दी पाउडर|~ હળદર પાવડર|haldi;haldar;हल्दी;હળદર|f1693=500g
+~ Strong Hing|~ स्ट्रॉन्ग हींग|~ સ્ટ્રોંગ હિંગ|asafoetida;hing;हींग;હિંગ|f6203=?
+@masala_blend ramdev
+~ Garam Masala|~ गरम मसाला|~ ગરમ મસાલો|garam masala|f23486=?
+~ Chat Masala|~ चाट मसाला|~ ચાટ મસાલો|chaat masala|f23487=?
+~ Kitchen King Masala|~ किचन किंग मसाला|~ કિચન કિંગ મસાલો|sabji masala|f23488=?
+~ Pav Bhaji Masala|~ पाव भाजी मसाला|~ પાઉંભાજી મસાલો|pavbhaji|f23489=? f24957=?
+~ Tea Masala|~ चाय मसाला|~ ચાનો મસાલો|chai masala|f23490=?
+~ Chhole Masala|~ छोले मसाला|~ છોલે મસાલો|chole masala|f23492=?
+~ Sambhar Masala|~ सांभर मसाला|~ સાંભાર મસાલો|sambar|f23493=?
+~ Shahi Paneer Masala|~ शाही पनीर मसाला|~ શાહી પનીર મસાલો||f23494=?
+~ Panipuri Masala|~ पानी पूरी मसाला|~ પાણીપૂરી મસાલો|pani puri|f24958=?
+@instant_mixes ramdev
+~ Khaman Instant Mix|~ खमण इंस्टेंट मिक्स|~ ખમણ ઇન્સ્ટન્ટ મિક્સ|khaman;dhokla;ખમણ|f23497=?
+~ Dhokla Instant Mix|~ ढोकला इंस्टेंट मिक्स|~ ઢોકળા ઇન્સ્ટન્ટ મિક્સ|dhokla;ઢોકળા|f23498=?
+~ Handvo Instant Mix|~ हांडवो इंस्टेंट मिक्स|~ હાંડવો ઇન્સ્ટન્ટ મિક્સ|handvo;handva;હાંડવો|f23499=?
+~ Dhosa Instant Mix|~ डोसा इंस्टेंट मिक्स|~ ઢોસા ઇન્સ્ટન્ટ મિક્સ|dosa|f23500=?
+~ Dahiwada Instant Mix|~ दहीवड़ा इंस्टेंट मिक्स|~ દહીંવડા ઇન્સ્ટન્ટ મિક્સ|dahi vada|f23501=?
+~ Dalwada Instant Mix|~ दालवड़ा इंस्टेंट मिक्स|~ દાળવડા ઇન્સ્ટન્ટ મિક્સ|dal vada|f23502=?
+~ Gulab Jamun Instant Mix|~ गुलाब जामुन इंस्टेंट मिक्स|~ ગુલાબ જાંબુ ઇન્સ્ટન્ટ મિક્સ|gulab jambu|f23503=?
+~ Idli Instant Mix|~ इडली इंस्टेंट मिक्स|~ ઇડલી ઇન્સ્ટન્ટ મિક્સ|idli|f23496=?
+@masala_blend suhana
+~ Paneer Tikka Masala Mix|~ पनीर टिक्का मसाला मिक्स|~ પનીર ટિક્કા મસાલા મિક્સ||f6207=50g
+~ Pav Bhaji Masala|~ पाव भाजी मसाला|~ પાઉંભાજી મસાલો|pavbhaji|f34189=100g
+~ Kitchen King Masala|~ किचन किंग मसाला|~ કિચન કિંગ મસાલો|sabji masala|f34191=100g
+~ Sambar Masala|~ सांभर मसाला|~ સાંભાર મસાલો|sambhar|f27634=100g
+~ Misal Masala|~ मिसल मसाला|~ મિસળ મસાલો||f20856=50g
+@instant_mixes suhana
+~ Khaman Dhokla Mix|~ खमण ढोकला मिक्स|~ ખમણ ઢોકળા મિક્સ|khaman;dhokla|f21633=200g
+@masala_powder vandevi
+~ Hing Powder|~ हींग पाउडर|~ હિંગ પાવડર|asafoetida;hing;हींग;હિંગ|f1180=50g

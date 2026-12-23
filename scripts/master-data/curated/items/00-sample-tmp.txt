@@ -1,11 +1,5 @@
-tata_salt|grocery_masala_salt|tata|~ Salt|~ नमक|~ મીઠું|iodised salt|f473
 tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीमियम|~ ટી પ્રીમિયમ|tata chai|f5097 f1084* f4277
-aashirvaad_atta|grocery_staples_atta|aashirvaad|~ Shudh Chakki Whole Wheat Atta|~ शुद्ध चक्की आटा|~ શુદ્ધ ચક્કી આટા|atta;gehu ka atta;ghau no lot;wheat flour;आटा;ઘઉંનો લોટ|f376
-fortune_mustard_oil|grocery_oil_edible|fortune|~ Premium Kachi Ghani Mustard Oil|~ प्रीमियम कच्ची घानी सरसों तेल|~ પ્રીમિયમ કચ્ચી ઘાણી સરસવ તેલ|sarson ka tel;rai nu tel;सरसों का तेल;રાઈનું તેલ|f5303 f4166*
-fortune_sunflower_oil|grocery_oil_edible|fortune|~ Refined Sunflower Oil|~ रिफाइंड सनफ्लावर तेल|~ રિફાઇન્ડ સનફ્લાવર તેલ|surajmukhi;suryamukhi;सूरजमुखी तेल;સૂર્યમુખી તેલ|f4942
 kissan_ketchup|grocery_sauces_ketchup|kissan|~ Fresh Tomato Ketchup|~ फ्रेश टमाटर केचप|~ ફ્રેશ ટામેટા કેચઅપ|tomato sauce|f6542 f1027*
-everest_chaat_masala|grocery_masala_blend|everest|~ Chaat Masala|~ चाट मसाला|~ ચાટ મસાલો|chat masala|f1718 f6107
-everest_kitchen_king_masala|grocery_masala_blend|everest|~ Kitchen King Masala|~ किचन किंग मसाला|~ કિચન કિંગ મસાલો|sabji masala|f2417 f6014
 thums_up|grocery_drinks_soft|thums_up|~|~|~|cola|f785=300ml f2384=750ml*
 sprite|grocery_drinks_soft|sprite|~|~|~|lemon soda|f2319=600ml f2652*
 kinley_water|grocery_drinks_water|kinley|~ Packaged Drinking Water|~ पैक्ड पानी|~ પેકેજ્ડ પાણી|mineral water|f1332

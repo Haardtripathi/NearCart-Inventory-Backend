@@ -11,6 +11,10 @@ Curated line: code|category|brand|EN|HI|GU|aliases|variants
   optional (hi:, gu:, en:); without one it is worked out from the script (Latin -> EN).
   A variant is <barcode or row id>[=size][flags] or @size (no barcode). Flags: * default size,
   - its photo is unusable, ! its barcode is wrong for this size. Lines starting with # are notes.
+
+Short form while writing: a line "@<category> <brand>" and below it EN|HI|GU|aliases|variants. The
+category may leave out "grocery_"; the code is made from the English name. --resolve-ids turns short
+lines into full ones, so that a code stays the same when a name is corrected later.
 """
 import argparse, collections, json, os, re, sys
 
@@ -31,7 +35,7 @@ UNIT_NAMES = {
     "pcs": ("pcs", "पीस", "પીસ"), "m": ("m", "मीटर", "મીટર"), "pair": ("pair", "जोड़ी", "જોડી"),
     "sheets": ("sheets", "शीट", "શીટ"), "bunch": ("bunch", "गुच्छा", "ઝૂડી"), "dozen": ("dozen", "दर्जन", "ડઝન"),
 }
-errors, warnings = [], []
+errors, warnings, unknown = [], [], []
 
 
 def load_rows(raw):
@@ -125,6 +129,25 @@ def read_table(name):
                 yield number, [part.strip() for part in line.split("|")]
 
 
+def short_code(brand, en):
+    text = en.replace("~", brand + " ").lower().replace("&", " ").replace("'", "")
+    return re.sub(r"[^a-z0-9]+", "_", text).strip("_")
+
+
+def read_items(file):
+    """Curated lines in full form, whatever form they were written in."""
+    category = brand = ""
+    for number, parts in read_table(file):
+        if len(parts) == 1 and parts[0].startswith("@"):
+            category, brand = (parts[0][1:].split() + [""])[:2]
+            if not category.startswith(("grocery_", "bakery_", "pharmacy_")):
+                category = "grocery_" + category
+            continue
+        if len(parts) == 5:
+            parts = [short_code(brand, parts[0]), category, brand] + parts
+        yield number, parts
+
+
 def alias(value):
     match = re.match(r"^(en|hi|gu):(.*)$", value.strip())
     if match:
@@ -199,7 +222,7 @@ def build(raw):
     rejected = set(load_json("rejected-photos.json", []))
     items, seen_barcodes, seen_codes, seen_names = [], {}, set(), {}
     for file in item_files():
-        for number, parts in read_table(file):
+        for number, parts in read_items(file):
             where = f"{file}:{number}"
             if len(parts) != 8:
                 errors.append(f"{where}: {len(parts)} fields, expected 8")
@@ -227,7 +250,7 @@ def build(raw):
             seen_names[key] = code
             built, default = [], None
             for order, token in enumerate(variants.split()):
-                match = re.fullmatch(r"(@|[fbp]\d+|\d{6,14})(?:=?([0-9.x]+[a-z]+))?([*!-]*)", token)
+                match = re.fullmatch(r"(@|[fbp]\d+|\d{6,14})(?:=?([0-9.x]+[a-z]+|\?))?([*!-]*)", token)
                 if not match:
                     errors.append(f"{where}: cannot read variant {token}")
                     continue
@@ -238,6 +261,9 @@ def build(raw):
                     if not row:
                         warnings.append(f"{where}: raw row {ref} not found")
                         continue
+                if size == "?":
+                    unknown.append((code, names["EN"], row))
+                    continue
                 size = size or (normalise_size(row.get("quantity")) or normalise_size(row.get("product_name")) if row else None)
                 info = size_parts(size) if size else None
                 if not info:
@@ -266,7 +292,8 @@ def build(raw):
                     variant["attributes"]["packCount"] = info["count"]
                 built.append(variant)
             if not built:
-                errors.append(f"{where}: no usable size")
+                if not any(entry[0] == code for entry in unknown):
+                    errors.append(f"{where}: no usable size")
                 continue
             default = next((v for v in built if v["_star"]), built[0])
             built.sort(key=lambda v: (v["attributes"]["netUnit"], v["_total"], v["code"]))
@@ -324,14 +351,12 @@ def resolve_ids(raw):
     by_id, _ = load_rows(raw)
     for file in item_files():
         path = os.path.join(HERE, "curated", file)
-        text = open(path, encoding="utf-8").read()
+        notes = [line for line in open(path, encoding="utf-8").read().split("\n") if line.startswith("#")]
         lines = []
-        for line in text.split("\n"):
-            head, bar, tail = line.rpartition("|")
-            if bar and not line.startswith("#"):
-                tail = re.sub(r"\b([fbp]\d+)\b", lambda m: by_id[m.group(1)]["code"] if m.group(1) in by_id else m.group(1), tail)
-            lines.append(head + bar + tail)
-        open(path, "w", encoding="utf-8").write("\n".join(lines))
+        for _, parts in read_items(file):
+            parts[-1] = re.sub(r"\b([fbp]\d+)\b", lambda m: by_id[m.group(1)]["code"] if m.group(1) in by_id else m.group(1), parts[-1])
+            lines.append("|".join(parts))
+        open(path, "w", encoding="utf-8").write("\n".join(notes + lines) + "\n")
 
 
 def main():
@@ -348,6 +373,10 @@ def main():
         print("warning:", message)
     for message in errors:
         print("ERROR:", message)
+    if unknown:
+        json.dump([{"code": code, "name": name, "row": row["code"], "url": row["image_url"]} for code, name, row in unknown],
+                  open(os.path.join(CACHE, "unknown-sizes.json"), "w"), ensure_ascii=False, indent=1)
+        print(f"{len(unknown)} rows still need a size read from the photo")
     variants = [v for i in items for v in i["variants"]]
     print(f"{len(items)} items, {len(variants)} variants, {sum(bool(v['barcode']) for v in variants)} barcodes, "
           f"{sum(bool(i['photo']) for i in items)} items with photo, {len(errors)} errors, {len(warnings)} warnings")

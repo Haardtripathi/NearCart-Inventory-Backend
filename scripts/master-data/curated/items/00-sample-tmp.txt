@@ -1,9 +1,3 @@
-amul_butter|grocery_dairy_butter_cheese|amul|~ Butter|~ बटर|~ બટર|makhan;makkhan;maska;मक्खन;માખણ|f1397=100g* f243=500g
-amul_taaza_milk|grocery_dairy_milk|amul|~ Taaza Toned Milk|~ ताज़ा टोंड दूध|~ તાઝા ટોન્ડ દૂધ|taza|f247
-amul_gold_milk|grocery_dairy_milk|amul|~ Gold Milk|~ गोल्ड दूध|~ ગોલ્ડ દૂધ|full cream milk;gold|f1981
-amul_masti_buttermilk|grocery_dairy_curd|amul|~ Masti Spiced Buttermilk|~ मस्ती मसाला छाछ|~ મસ્તી મસાલા છાશ|chaas;chhas;buttermilk;छाछ;છાશ|f250* f3185
-amul_cheese_slices|grocery_dairy_butter_cheese|amul|~ Cheese Slices|~ चीज़ स्लाइस|~ ચીઝ સ્લાઇસ|cheese|f2779
-amul_cheese_spread|grocery_dairy_butter_cheese|amul|~ Cheese Spread|~ चीज़ स्प्रेड|~ ચીઝ સ્પ્રેડ|cheese|f1666
 parle_g|grocery_bakery_biscuits|parle|Parle-G Original Gluco Biscuits|पारले-जी ओरिजिनल ग्लूको बिस्किट|પારલે-જી ઓરિજિનલ ગ્લુકો બિસ્કિટ|glucose|f350 f1461*
 britannia_bourbon|grocery_bakery_biscuits|britannia|~ Bourbon Chocolate Cream Biscuits|~ बॉर्बन चॉकलेट क्रीम बिस्किट|~ બોર્બન ચોકલેટ ક્રીમ બિસ્કિટ|borbon|f811 f5109
 tata_salt|grocery_masala_salt|tata|~ Salt|~ नमक|~ મીઠું|iodised salt|f473

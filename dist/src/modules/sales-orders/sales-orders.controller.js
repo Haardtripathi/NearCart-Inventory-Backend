@@ -14,6 +14,9 @@ exports.replaceSalesOrderDriverController = replaceSalesOrderDriverController;
 exports.assignDriverToSalesOrderController = assignDriverToSalesOrderController;
 exports.proposePartialFulfilmentController = proposePartialFulfilmentController;
 exports.pricePhotoItemsController = pricePhotoItemsController;
+exports.answerGoodsPaymentController = answerGoodsPaymentController;
+exports.giveGoodsRefundController = giveGoodsRefundController;
+exports.allowPayAfterDeliveryController = allowPayAfterDeliveryController;
 const photo_items_service_1 = require("./photo-items.service");
 const prisma_1 = require("../../config/prisma");
 const branchAccess_1 = require("../../utils/branchAccess");
@@ -25,6 +28,7 @@ const order_chat_service_1 = require("../order-chat/order-chat.service");
 const uploads_service_1 = require("../uploads/uploads.service");
 const dispatch_service_1 = require("../dispatch/dispatch.service");
 const driver_orders_service_1 = require("../driver-orders/driver-orders.service");
+const goods_payments_service_1 = require("../goods-payments/goods-payments.service");
 const sales_orders_service_1 = require("./sales-orders.service");
 // Every order this controller returns (list rows, detail, and the order echoed back by each
 // lifecycle action — the Partner app replaces its cached detail with those) gets three explicit
@@ -39,7 +43,7 @@ const sales_orders_service_1 = require("./sales-orders.service");
 // Renamed from `withPaymentView` when partial fulfilment was added — it is no longer only about
 // money.
 function withOrderView(order) {
-    const { evidenceHoldReason: _hold, evidenceHoldRevision: _revision, driverPhotoCleanupAt: _cleanup, ...publicOrder } = order;
+    const { evidenceHoldReason: _hold, evidenceHoldRevision: _revision, driverPhotoCleanupAt: _cleanup, goodsPaymentMode: _mode, driverCollectedAmount: _collected, ...publicOrder } = order;
     return {
         ...publicOrder,
         ...(0, uploads_service_1.driverProofView)(order),
@@ -59,11 +63,17 @@ function withOrderView(order) {
  * instead (2026-12-10). Async (it reads the accept audit), so it lives beside withOrderView.
  */
 async function withOrderViews(orders) {
-    const [acceptance, unread] = await Promise.all([(0, driver_orders_service_1.resolveDriverAcceptance)(orders), (0, order_chat_service_1.countUnreadChats)("SHOP", orders)]);
+    const [acceptance, unread, goods] = await Promise.all([
+        (0, driver_orders_service_1.resolveDriverAcceptance)(orders),
+        (0, order_chat_service_1.countUnreadChats)("SHOP", orders),
+        (0, goods_payments_service_1.goodsPaymentViews)(orders),
+    ]);
     return orders.map((order) => ({
         ...withOrderView(order),
         driverAcceptedAt: acceptance.get(order.id) ?? null,
         unreadMessages: unread.get(order.id) ?? 0,
+        // The driver's payment for the goods; null = the flow from before.
+        goodsPayment: goods.get(order.id) ?? null,
     }));
 }
 async function withFullOrderView(order) {
@@ -172,4 +182,27 @@ async function pricePhotoItemsController(req, res) {
     await assertCanAccessOrder(req, req.auth.activeOrganizationId, req.params.id);
     const data = await (0, photo_items_service_1.pricePhotoItems)(req.auth.activeOrganizationId, req.params.id, req.auth.userId, req.body);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Prices sent to the customer", await withFullOrderView(data));
+}
+async function goodsActor(req) {
+    const organizationId = req.auth.activeOrganizationId;
+    await assertCanAccessOrder(req, organizationId, req.params.id);
+    return { organizationId, orderId: req.params.id, userId: req.auth.userId };
+}
+async function sendOrder(res, message, actor) {
+    return (0, ApiResponse_1.sendSuccess)(res, 200, message, await withFullOrderView(await (0, sales_orders_service_1.getSalesOrderById)(actor.organizationId, actor.orderId)));
+}
+async function answerGoodsPaymentController(req, res) {
+    const actor = await goodsActor(req);
+    await (0, goods_payments_service_1.answerGoodsPayment)(actor, req.body);
+    return sendOrder(res, "Answer recorded", actor);
+}
+async function giveGoodsRefundController(req, res) {
+    const actor = await goodsActor(req);
+    await (0, goods_payments_service_1.giveRefund)(actor, req.body);
+    return sendOrder(res, "Refund recorded", actor);
+}
+async function allowPayAfterDeliveryController(req, res) {
+    const actor = await goodsActor(req);
+    await (0, goods_payments_service_1.allowPayAfterDelivery)(actor);
+    return sendOrder(res, "The driver pays after delivery", actor);
 }

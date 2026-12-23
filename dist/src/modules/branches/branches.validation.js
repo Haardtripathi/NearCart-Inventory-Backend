@@ -27,5 +27,7 @@ exports.createBranchSchema = zod_1.z.object({
     latitude: validation_1.optionalLatitudeSchema,
     longitude: validation_1.optionalLongitudeSchema,
     isActive: zod_1.z.boolean().optional(),
+    // Off = this branch's own drivers don't pay for the goods at pickup (modules/goods-payments).
+    ownDriverPaysAtPickup: zod_1.z.boolean().optional(),
 });
 exports.updateBranchSchema = exports.createBranchSchema.partial();

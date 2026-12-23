@@ -22,6 +22,7 @@ const client_1 = require("@prisma/client");
 const prisma_1 = require("../../config/prisma");
 const order_event_webhook_service_1 = require("../../services/order-event-webhook.service");
 const push_notification_service_1 = require("../../services/push-notification.service");
+const driverAssignment_1 = require("../../utils/driverAssignment");
 const ApiError_1 = require("../../utils/ApiError");
 const branchAccess_1 = require("../../utils/branchAccess");
 const driver_orders_service_1 = require("../driver-orders/driver-orders.service");
@@ -71,7 +72,6 @@ const orderSelect = {
 };
 // Old links still open the archived conversation for the customer or shop.
 const roomName = (kind, driverId, assignmentKey) => [kind, driverId, assignmentKey].filter(Boolean).join("-");
-const driverAssignmentKey = (assignedAt) => assignedAt?.getTime().toString() ?? "unrecorded";
 const otherSide = (kind, side) => SIDES[kind].find((other) => other !== side);
 async function loadOrder(viewer) {
     const order = await prisma_1.prisma.salesOrder.findFirst({
@@ -118,7 +118,7 @@ async function listRooms(viewer, order) {
         if (withCustomer && !order.externalOrderId)
             return [];
         const driverId = kind === client_1.OrderChatKind.CUSTOMER_SHOP ? "" : currentDriverId;
-        const assignmentKey = driverId ? driverAssignmentKey(order.assignedAt) : "";
+        const assignmentKey = driverId ? (0, driverAssignment_1.driverAssignmentKey)(order.assignedAt) : "";
         const rooms = [];
         const currentRow = rows.find((item) => item.kind === kind && item.driverId === driverId && item.assignmentKey === assignmentKey);
         if (driverId !== null) {
@@ -205,7 +205,7 @@ async function reportOrderChatMessage(viewer, name, messageId, reason) {
         await tx.orderChat.update({ where: { id: chatId }, data: { lastSeq: { increment: 0 } } });
         if (viewer.side === "DRIVER") {
             const current = await tx.salesOrder.findUniqueOrThrow({ where: { id: order.id }, select: orderSelect });
-            if (current.assignedDriverId !== viewer.driverId || driverAssignmentKey(current.assignedAt) !== room.assignmentKey) {
+            if (current.assignedDriverId !== viewer.driverId || (0, driverAssignment_1.driverAssignmentKey)(current.assignedAt) !== room.assignmentKey) {
                 throw ApiError_1.ApiError.notFound("Message not found");
             }
         }
@@ -410,7 +410,7 @@ async function countUnreadChats(side, orders, driverId) {
         include: { salesOrder: { select: { assignedAt: true, assignedDriverId: true } } },
     });
     for (const row of rows) {
-        if (side === "DRIVER" && (row.salesOrder.assignedDriverId !== driverId || row.assignmentKey !== driverAssignmentKey(row.salesOrder.assignedAt)))
+        if (side === "DRIVER" && (row.salesOrder.assignedDriverId !== driverId || row.assignmentKey !== (0, driverAssignment_1.driverAssignmentKey)(row.salesOrder.assignedAt)))
             continue;
         const unread = row.lastSeq - row[READ_FIELD[side]];
         if (unread > 0)

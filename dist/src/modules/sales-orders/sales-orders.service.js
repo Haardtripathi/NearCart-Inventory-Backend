@@ -51,6 +51,8 @@ const order_event_webhook_service_1 = require("../../services/order-event-webhoo
 const push_notification_service_1 = require("../../services/push-notification.service");
 const notifications_service_1 = require("../notifications/notifications.service");
 const dispatch_service_1 = require("../dispatch/dispatch.service");
+const goods_payments_ledger_1 = require("../goods-payments/goods-payments.ledger");
+const goods_payments_rules_1 = require("../goods-payments/goods-payments.rules");
 /**
  * Automatic dispatch (the dispatch tick, a driver coming online, a decline/timeout re-match) only
  * tries READY orders packed within this window — measured from readyAt, falling back to createdAt
@@ -630,6 +632,7 @@ options = {}) {
     if (DELIVERED_OR_RETURNED_STATUSES.includes(order.status)) {
         throw ApiError_1.ApiError.badRequest("Delivered or returned orders cannot be cancelled in this flow");
     }
+    let refunds = [];
     const cancelled = await (0, inventory_service_1.runStockTransaction)(async (tx) => {
         // Bug fixed: this previously decided whether to reverse stock, and then whether to write
         // CANCELLED at all, purely from the `order` snapshot read by `getSalesOrderById` BEFORE this
@@ -690,6 +693,7 @@ options = {}) {
         if (stockWasDeducted) {
             await returnOrderStock(tx, { organizationId, order: updated, actorUserId, note: "Sales order cancelled" });
         }
+        refunds = await (0, goods_payments_ledger_1.openGoodsRefunds)(tx, updated.assignedDriverId, [updated], client_1.GoodsRefundReason.CANCELLED);
         await (0, audit_service_1.createAuditLog)(tx, {
             organizationId,
             actorUserId,
@@ -706,6 +710,7 @@ options = {}) {
         });
         return updated;
     }, INTERACTIVE_TRANSACTION_OPTIONS);
+    void (0, goods_payments_ledger_1.tellAboutRefunds)(refunds);
     // Audit fix 2026-09-26: a shop cancelling an order that already had a driver used to tell the
     // driver nothing — the order just vanished from their list (or not, if they were mid-ride with
     // it). Tell them, drop the stop from their trip, and let the freed capacity be used.
@@ -748,20 +753,33 @@ async function deliverSalesOrder(organizationId, orderId, actorUserId) {
     // state depending on write order, or two concurrent deliver calls could both "succeed" past the
     // already-delivered guard. Guarded with the same atomic-`updateMany`-then-conflict pattern used
     // throughout this file.
-    const { count } = await prisma_1.prisma.salesOrder.updateMany({
-        where: { id: orderId, organizationId, status: { in: DELIVERABLE_ORDER_STATUSES } },
-        data: {
-            status: client_1.SalesOrderStatus.DELIVERED,
-            deliveredAt: new Date(),
-            deliveredById: actorUserId,
-            // Cash on delivery / pay at shop is settled at the handover — see isSettledOnDelivery.
-            ...((0, orderPayment_1.isSettledOnDelivery)(order) ? { paymentStatus: client_1.PaymentStatus.PAID } : {}),
-        },
-    });
-    if (count === 0) {
-        throw ApiError_1.ApiError.conflict("Order is no longer in a deliverable state — it may have already been delivered or cancelled");
-    }
-    const updated = await prisma_1.prisma.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
+    let refunds = [];
+    const updated = await prisma_1.prisma.$transaction(async (tx) => {
+        const { count } = await tx.salesOrder.updateMany({
+            where: { id: orderId, organizationId, status: { in: DELIVERABLE_ORDER_STATUSES } },
+            data: {
+                status: client_1.SalesOrderStatus.DELIVERED,
+                deliveredAt: new Date(),
+                deliveredById: actorUserId,
+                // Cash on delivery / pay at shop is settled at the handover — see isSettledOnDelivery.
+                ...((0, orderPayment_1.isSettledOnDelivery)(order) ? { paymentStatus: client_1.PaymentStatus.PAID } : {}),
+            },
+        });
+        if (count === 0) {
+            throw ApiError_1.ApiError.conflict("Order is no longer in a deliverable state — it may have already been delivered or cancelled");
+        }
+        const delivered = await tx.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
+        if (!delivered.goodsPaymentMode)
+            return delivered;
+        if (!delivered.pickedUpAt) {
+            // The shop handed it over itself, so the driver neither had the goods nor took any money.
+            refunds = await (0, goods_payments_ledger_1.openGoodsRefunds)(tx, delivered.assignedDriverId, [delivered], client_1.GoodsRefundReason.SHOP_DELIVERED);
+            return delivered;
+        }
+        await (0, goods_payments_ledger_1.recordOwedAfterDelivery)(tx, delivered);
+        return tx.salesOrder.update({ where: { id: orderId }, data: { driverCollectedAmount: (0, decimal_1.toDecimal)((0, orderPayment_1.computeAmountToCollect)(order)) } });
+    }, INTERACTIVE_TRANSACTION_OPTIONS);
+    void (0, goods_payments_ledger_1.tellAboutRefunds)(refunds);
     // The shop handed it over itself while a driver was still on it (customer collected at the
     // counter, or the driver's app died). Without this the driver's trip stayed ACTIVE with nothing
     // left on it and the driver was never told.
@@ -1448,7 +1466,7 @@ async function getDriverReplacement(db, order, canAccess) {
     const siblings = order.deliveryTripId
         ? await db.salesOrder.findMany({
             where: { deliveryTripId: order.deliveryTripId, id: { not: order.id }, status: { in: exports.ACTIVE_DRIVER_ORDER_STATUSES } },
-            select: { id: true, organizationId: true, branchId: true, status: true, pickedUpAt: true, externalOrderId: true, declinedByDriverIds: true },
+            select: { id: true, organizationId: true, branchId: true, status: true, pickedUpAt: true, externalOrderId: true, declinedByDriverIds: true, goodsPaymentMode: true },
         })
         : [];
     if (siblings.some((sibling) => sibling.status !== client_1.SalesOrderStatus.READY || sibling.pickedUpAt || !canAccess(sibling)))
@@ -1472,6 +1490,7 @@ async function replaceSalesOrderDriver(organizationId, orderId, actorUserId, exp
             throw ApiError_1.ApiError.badRequest("Pick a different driver.");
         await assertOwnDriverAvailable(order.branchId, ownDriverId);
     }
+    let refunds = [];
     const released = await prisma_1.prisma.$transaction(async (tx) => {
         const previous = await tx.auditLog.findUnique({ where: { id: releaseId }, select: { id: true } });
         if (previous)
@@ -1530,8 +1549,10 @@ async function replaceSalesOrderDriver(organizationId, orderId, actorUserId, exp
                 meta: { reason: "STAFF_REPLACED", requestedOnOrderId: orderId },
             });
         }
+        refunds = await (0, goods_payments_ledger_1.openGoodsRefunds)(tx, driverId, [order, ...replacement.siblings], client_1.GoodsRefundReason.DRIVER_CHANGED);
         return { ...order, siblings: replacement.siblings };
     }, INTERACTIVE_TRANSACTION_OPTIONS);
+    void (0, goods_payments_ledger_1.tellAboutRefunds)(refunds);
     if (!released)
         return getSalesOrderById(organizationId, orderId);
     await (0, dispatch_service_1.refreshTrip)(released.deliveryTripId);
@@ -1636,13 +1657,15 @@ async function assignDriverToSalesOrder(organizationId, orderId, actorUserId, dr
         // `"assignedDriverId" IS NULL` (audit fix 2026-12-09): without it an assign that raced the
         // dispatcher (or a second staff member) silently took the order off the driver who already had
         // it — that driver was never told, and their trip kept a stop for an order no longer theirs.
+        const goodsPaymentModes = await (0, goods_payments_rules_1.goodsPaymentModesFor)(tx, [orderId], driverId);
         const affected = await tx.$executeRaw `
       UPDATE "SalesOrder"
       SET "assignedDriverId" = ${driverId},
           "assignedById" = ${actorUserId},
           "assignedAt" = ${new Date()},
           "assignmentPhotosRequired" = ${env_1.env.DRIVER_PHOTOS_REQUIRED},
-          "assignmentPackageProofRequired" = ${env_1.env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED}
+          "assignmentPackageProofRequired" = ${env_1.env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED},
+          "goodsPaymentMode" = ${(0, goods_payments_rules_1.goodsPaymentModeSql)(goodsPaymentModes)}
       WHERE "id" = ${orderId}
         AND "organizationId" = ${organizationId}
         AND "status" = ${client_1.SalesOrderStatus.READY}
@@ -1716,7 +1739,7 @@ async function assignDriverToSalesOrder(organizationId, orderId, actorUserId, dr
     // process (same bug class documented elsewhere this session).
     void (0, push_notification_service_1.sendPushToDriver)(driverId, {
         title: "New delivery assigned",
-        body: `You've been assigned order #${updated.orderNumber}.`,
+        body: `You've been assigned order #${updated.orderNumber}.${(0, goods_payments_rules_1.cashNeededNote)([updated])}`,
         data: { salesOrderId: updated.id },
         channelId: "order_alert",
     }).catch((error) => {

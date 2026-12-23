@@ -9,6 +9,7 @@ const driver_assignment_watchdog_1 = require("./jobs/driver-assignment-watchdog"
 const dispatch_tick_1 = require("./jobs/dispatch-tick");
 const driver_photo_cleanup_1 = require("./jobs/driver-photo-cleanup");
 const order_case_sweep_1 = require("./jobs/order-case-sweep");
+const goods_payment_sweep_1 = require("./jobs/goods-payment-sweep");
 void (0, redis_1.connectRedis)().catch((error) => {
     console.error("Redis connection failed, running without Redis", error);
 });
@@ -19,6 +20,7 @@ const server = app_1.app.listen(env_1.env.PORT, () => {
     (0, dispatch_tick_1.registerDispatchTick)();
     (0, driver_photo_cleanup_1.registerDriverPhotoCleanup)();
     (0, order_case_sweep_1.registerOrderCaseSweep)();
+    (0, goods_payment_sweep_1.registerGoodsPaymentSweep)();
 });
 server.on("error", (error) => {
     if (error.code === "EADDRINUSE") {

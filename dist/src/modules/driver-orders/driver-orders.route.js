@@ -17,6 +17,7 @@ const driver_orders_validation_1 = require("./driver-orders.validation");
 const driver_shop_controller_1 = require("../drivers/driver-shop.controller");
 const drivers_validation_1 = require("../drivers/drivers.validation");
 const driver_client_caps_1 = require("./driver-client-caps");
+const goods_payments_route_1 = require("../goods-payments/goods-payments.route");
 const order_chat_route_1 = require("../order-chat/order-chat.route");
 exports.driverOrdersRouter = (0, express_1.Router)();
 exports.driverOrdersRouter.use(driverAuth_middleware_1.authenticateDriver);
@@ -59,6 +60,7 @@ function handleDriverPhotoUpload(req, res, next) {
         next(error);
     });
 }
+exports.driverOrdersRouter.use(goods_payments_route_1.driverGoodsPaymentsRouter);
 exports.driverOrdersRouter.get("/orders", (0, asyncHandler_1.asyncHandler)(driver_orders_controller_1.listDriverOrdersController));
 exports.driverOrdersRouter.use("/orders/:id/chats", (0, order_chat_route_1.createOrderChatRouter)((req) => ({ side: "DRIVER", driverId: req.driverAuth.driverId, orderId: req.params.id })));
 exports.driverOrdersRouter.get("/orders/history", (0, asyncHandler_1.asyncHandler)(driver_orders_controller_1.listDriverOrderHistoryController));

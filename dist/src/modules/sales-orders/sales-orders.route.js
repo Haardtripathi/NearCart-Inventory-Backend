@@ -9,6 +9,7 @@ const validate_middleware_1 = require("../../middlewares/validate.middleware");
 const asyncHandler_1 = require("../../utils/asyncHandler");
 const sales_orders_controller_1 = require("./sales-orders.controller");
 const sales_orders_validation_1 = require("./sales-orders.validation");
+const goods_payments_validation_1 = require("../goods-payments/goods-payments.validation");
 const order_chat_route_1 = require("../order-chat/order-chat.route");
 exports.salesOrdersRouter = (0, express_1.Router)();
 exports.salesOrdersRouter.use(auth_middleware_1.authenticate, org_middleware_1.requireOrganizationContext);
@@ -39,3 +40,8 @@ exports.salesOrdersRouter.patch("/:id/mark-ready", (0, auth_middleware_1.require
 exports.salesOrdersRouter.post("/:id/dispatch", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.dispatchSalesOrderSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.dispatchSalesOrderController));
 exports.salesOrdersRouter.post("/:id/assign-driver", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.assignDriverSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.assignDriverToSalesOrderController));
 exports.salesOrdersRouter.post("/:id/replace-driver", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.replaceSalesOrderDriverSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.replaceSalesOrderDriverController));
+// Money between the shop and the driver who collects the goods (modules/goods-payments). Whoever is
+// at the counter can say whether it came; giving money back or waiting for it is a manager's call.
+exports.salesOrdersRouter.post("/:id/goods-payment/answer", (0, auth_middleware_1.requireRoles)(...roles_1.READ_WRITE_STAFF_ROLES), (0, validate_middleware_1.validateRequest)({ body: goods_payments_validation_1.goodsAnswerSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.answerGoodsPaymentController));
+exports.salesOrdersRouter.post("/:id/goods-payment/refund-given", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, validate_middleware_1.validateRequest)({ body: goods_payments_validation_1.refundGivenSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.giveGoodsRefundController));
+exports.salesOrdersRouter.post("/:id/goods-payment/allow-after-delivery", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.allowPayAfterDeliveryController));

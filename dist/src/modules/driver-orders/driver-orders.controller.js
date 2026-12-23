@@ -18,6 +18,7 @@ exports.acceptDriverOrderController = acceptDriverOrderController;
 const order_chat_service_1 = require("../order-chat/order-chat.service");
 const ApiResponse_1 = require("../../utils/ApiResponse");
 const ApiError_1 = require("../../utils/ApiError");
+const goods_payments_rules_1 = require("../goods-payments/goods-payments.rules");
 const driver_orders_validation_1 = require("./driver-orders.validation");
 const driver_orders_service_1 = require("./driver-orders.service");
 const uploadedPhotos = (req) => (Array.isArray(req.files) ? req.files : []);
@@ -62,8 +63,9 @@ async function arriveDriverOrderController(req, res) {
 }
 async function declineDriverOrderController(req, res) {
     // `{ reason: "TIMEOUT" }` = the app's offer countdown ran out (counts as a missed offer);
-    // anything else is a decision the driver made.
-    const reason = req.body?.reason === "TIMEOUT" ? "TIMEOUT" : undefined;
+    // anything else is a decision the driver made. NOT_ENOUGH_CASH = can't pay the shop for the goods.
+    const given = req.body?.reason;
+    const reason = given === "TIMEOUT" || given === goods_payments_rules_1.NOT_ENOUGH_CASH ? given : undefined;
     const data = await (0, driver_orders_service_1.declineDriverOrder)(req.driverAuth.driverId, req.params.id, { reason });
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Order declined successfully", data);
 }

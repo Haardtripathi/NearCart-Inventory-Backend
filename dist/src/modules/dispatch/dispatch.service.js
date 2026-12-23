@@ -24,6 +24,8 @@ const env_1 = require("../../config/env");
 const prisma_1 = require("../../config/prisma");
 const decimal_1 = require("../../utils/decimal");
 const audit_service_1 = require("../audit/audit.service");
+const goods_payments_ledger_1 = require("../goods-payments/goods-payments.ledger");
+const goods_payments_rules_1 = require("../goods-payments/goods-payments.rules");
 const order_event_webhook_service_1 = require("../../services/order-event-webhook.service");
 const push_notification_service_1 = require("../../services/push-notification.service");
 const sales_orders_service_1 = require("../sales-orders/sales-orders.service");
@@ -271,6 +273,7 @@ async function applyAssignment(assignment, now) {
         // other active orders only when they are on THIS trip. All-or-nothing: if any order was taken
         // meanwhile, the whole transaction (including a newly created trip) rolls back.
         const assignedAt = new Date(now);
+        const goodsPaymentModes = await (0, goods_payments_rules_1.goodsPaymentModesFor)(tx, orderIds, assignment.driverId);
         const affected = await tx.$executeRaw `
       UPDATE "SalesOrder"
       SET "assignedDriverId" = ${assignment.driverId},
@@ -278,6 +281,7 @@ async function applyAssignment(assignment, now) {
           "assignedAt" = ${assignedAt},
           "assignmentPhotosRequired" = ${env_1.env.DRIVER_PHOTOS_REQUIRED},
           "assignmentPackageProofRequired" = ${env_1.env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED},
+          "goodsPaymentMode" = ${(0, goods_payments_rules_1.goodsPaymentModeSql)(goodsPaymentModes)},
           "deliveryTripId" = ${tripId}
       WHERE "id" IN (${client_1.Prisma.join(orderIds)})
         AND "status" = ${client_1.SalesOrderStatus.READY}
@@ -308,6 +312,8 @@ async function applyAssignment(assignment, now) {
                 organizationId: true,
                 orderNumber: true,
                 status: true,
+                total: true,
+                goodsPaymentMode: true,
                 externalOrderId: true,
                 assignedDriver: { select: { fullName: true, phone: true, vehicleType: true } },
             },
@@ -350,6 +356,7 @@ async function applyAssignment(assignment, now) {
             : { title: "New multi-stop trip", body: `${describeTrip(assignment.stops)} — orders ${numbers}.` };
     void (0, push_notification_service_1.sendPushToDriver)(assignment.driverId, {
         ...push,
+        body: push.body + (0, goods_payments_rules_1.cashNeededNote)(result.assigned),
         data: { salesOrderId: orderIds[0] ?? "", tripId: result.tripId },
         channelId: "order_alert",
     }).catch((error) => {
@@ -416,7 +423,7 @@ async function refreshTrip(tripId) {
 }
 /**
  * A driver gave up an order before pickup (declined, timed out, or the shop asked for another). If nothing on the trip has
- * been collected yet, the whole trip is given up — a basket must not end up half with this
+ * been collected or paid for yet, the whole trip is given up — a basket must not end up half with this
  * driver and half with someone else. Returns every order id that was released.
  */
 async function releaseTripSiblings(tripId, driverId, reason) {
@@ -424,28 +431,34 @@ async function releaseTripSiblings(tripId, driverId, reason) {
         return [];
     const siblings = await prisma_1.prisma.salesOrder.findMany({
         where: { deliveryTripId: tripId, assignedDriverId: driverId, status: { in: sales_orders_service_1.ACTIVE_DRIVER_ORDER_STATUSES } },
-        select: { id: true, organizationId: true, status: true, declinedByDriverIds: true, externalOrderId: true, pickedUpAt: true },
+        select: { id: true, organizationId: true, status: true, declinedByDriverIds: true, externalOrderId: true, pickedUpAt: true, goodsPaymentMode: true,
+            goodsPayments: { where: { driverId, refundStatus: null }, select: { id: true } } },
     });
-    if (siblings.some((order) => order.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY || order.pickedUpAt)) {
+    if (siblings.some((order) => order.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY || order.pickedUpAt || order.goodsPayments.length > 0)) {
         await refreshTrip(tripId);
         return [];
     }
     const released = [];
     for (const order of siblings) {
         const declinedByDriverIds = Array.from(new Set([...(0, sales_orders_service_1.parseDeclinedDriverIds)(order.declinedByDriverIds), driverId]));
-        const { count } = await prisma_1.prisma.salesOrder.updateMany({
-            where: { id: order.id, assignedDriverId: driverId, status: client_1.SalesOrderStatus.READY },
-            data: {
-                assignedDriverId: null,
-                assignedById: null,
-                assignedAt: null,
-                arrivedForPickupAt: null,
-                deliveryTripId: null,
-                declinedByDriverIds,
-            },
-        });
-        if (count === 0)
+        const refunds = await prisma_1.prisma.$transaction(async (tx) => {
+            const { count } = await tx.salesOrder.updateMany({
+                where: { id: order.id, assignedDriverId: driverId, status: client_1.SalesOrderStatus.READY },
+                data: {
+                    assignedDriverId: null,
+                    assignedById: null,
+                    assignedAt: null,
+                    arrivedForPickupAt: null,
+                    deliveryTripId: null,
+                    declinedByDriverIds,
+                },
+            });
+            // Only for a payment made at this very moment: a paid trip isn't given up (see above).
+            return count === 0 ? null : (0, goods_payments_ledger_1.openGoodsRefunds)(tx, driverId, [order], client_1.GoodsRefundReason.DRIVER_CHANGED);
+        }, TRANSACTION_OPTIONS);
+        if (!refunds)
             continue;
+        void (0, goods_payments_ledger_1.tellAboutRefunds)(refunds);
         released.push(order.id);
         void (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
             organizationId: order.organizationId,

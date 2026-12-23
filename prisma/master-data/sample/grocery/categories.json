@@ -1,0 +1,366 @@
+[
+ {
+  "code": "grocery_dairy",
+  "parentCode": null,
+  "sortOrder": 10,
+  "iconKey": "milk",
+  "imageUrl": null,
+  "names": {
+   "EN": "Dairy & Eggs",
+   "HI": "डेयरी और अंडे",
+   "GU": "ડેરી અને ઈંડા"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_dairy_milk",
+  "parentCode": "grocery_dairy",
+  "sortOrder": 10,
+  "iconKey": "milk",
+  "imageUrl": null,
+  "names": {
+   "EN": "Milk",
+   "HI": "दूध",
+   "GU": "દૂધ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_dairy_curd",
+  "parentCode": "grocery_dairy",
+  "sortOrder": 20,
+  "iconKey": "curd",
+  "imageUrl": null,
+  "names": {
+   "EN": "Curd, Chaas & Lassi",
+   "HI": "दही, छाछ और लस्सी",
+   "GU": "દહીં, છાશ અને લસ્સી"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_dairy_butter_cheese",
+  "parentCode": "grocery_dairy",
+  "sortOrder": 30,
+  "iconKey": "cheese",
+  "imageUrl": null,
+  "names": {
+   "EN": "Butter & Cheese",
+   "HI": "मक्खन और चीज़",
+   "GU": "માખણ અને ચીઝ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_fresh",
+  "parentCode": null,
+  "sortOrder": 20,
+  "iconKey": "vegetables",
+  "imageUrl": null,
+  "names": {
+   "EN": "Fruits & Vegetables",
+   "HI": "फल और सब्ज़ियां",
+   "GU": "ફળ અને શાકભાજી"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_fresh_vegetables",
+  "parentCode": "grocery_fresh",
+  "sortOrder": 10,
+  "iconKey": "vegetables",
+  "imageUrl": null,
+  "names": {
+   "EN": "Vegetables",
+   "HI": "सब्ज़ियां",
+   "GU": "શાકભાજી"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_fresh_fruits",
+  "parentCode": "grocery_fresh",
+  "sortOrder": 30,
+  "iconKey": "fruit",
+  "imageUrl": null,
+  "names": {
+   "EN": "Fruits",
+   "HI": "फल",
+   "GU": "ફળ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_staples",
+  "parentCode": null,
+  "sortOrder": 30,
+  "iconKey": "wheat",
+  "imageUrl": null,
+  "names": {
+   "EN": "Atta, Rice & Dal",
+   "HI": "आटा, चावल और दाल",
+   "GU": "લોટ, ચોખા અને દાળ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_staples_atta",
+  "parentCode": "grocery_staples",
+  "sortOrder": 10,
+  "iconKey": "flour",
+  "imageUrl": null,
+  "names": {
+   "EN": "Atta & Flours",
+   "HI": "आटा और मैदा",
+   "GU": "લોટ અને મેંદો"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_oil",
+  "parentCode": null,
+  "sortOrder": 40,
+  "iconKey": "oil",
+  "imageUrl": null,
+  "names": {
+   "EN": "Cooking Oil",
+   "HI": "खाने का तेल",
+   "GU": "ખાવાનું તેલ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_oil_edible",
+  "parentCode": "grocery_oil",
+  "sortOrder": 10,
+  "iconKey": "oil",
+  "imageUrl": null,
+  "names": {
+   "EN": "Edible Oils",
+   "HI": "खाद्य तेल",
+   "GU": "ખાદ્ય તેલ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_masala",
+  "parentCode": null,
+  "sortOrder": 50,
+  "iconKey": "spice",
+  "imageUrl": null,
+  "names": {
+   "EN": "Salt, Sugar & Masala",
+   "HI": "नमक, चीनी और मसाले",
+   "GU": "મીઠું, ખાંડ અને મસાલા"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_masala_salt",
+  "parentCode": "grocery_masala",
+  "sortOrder": 10,
+  "iconKey": "salt",
+  "imageUrl": null,
+  "names": {
+   "EN": "Salt",
+   "HI": "नमक",
+   "GU": "મીઠું"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_masala_blend",
+  "parentCode": "grocery_masala",
+  "sortOrder": 50,
+  "iconKey": "spice",
+  "imageUrl": null,
+  "names": {
+   "EN": "Mixed Masala",
+   "HI": "मिक्स मसाले",
+   "GU": "મિક્સ મસાલા"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_bakery",
+  "parentCode": null,
+  "sortOrder": 80,
+  "iconKey": "biscuit",
+  "imageUrl": null,
+  "names": {
+   "EN": "Biscuits, Bread & Cakes",
+   "HI": "बिस्किट, ब्रेड और केक",
+   "GU": "બિસ્કિટ, બ્રેડ અને કેક"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_bakery_biscuits",
+  "parentCode": "grocery_bakery",
+  "sortOrder": 10,
+  "iconKey": "biscuit",
+  "imageUrl": null,
+  "names": {
+   "EN": "Biscuits",
+   "HI": "बिस्किट",
+   "GU": "બિસ્કિટ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_drinks",
+  "parentCode": null,
+  "sortOrder": 100,
+  "iconKey": "drink",
+  "imageUrl": null,
+  "names": {
+   "EN": "Tea, Coffee & Drinks",
+   "HI": "चाय, कॉफी और पेय",
+   "GU": "ચા, કોફી અને પીણાં"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_drinks_tea",
+  "parentCode": "grocery_drinks",
+  "sortOrder": 10,
+  "iconKey": "tea",
+  "imageUrl": null,
+  "names": {
+   "EN": "Tea",
+   "HI": "चाय",
+   "GU": "ચા"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_drinks_soft",
+  "parentCode": "grocery_drinks",
+  "sortOrder": 30,
+  "iconKey": "soda",
+  "imageUrl": null,
+  "names": {
+   "EN": "Soft Drinks & Soda",
+   "HI": "कोल्ड ड्रिंक और सोडा",
+   "GU": "ઠંડા પીણાં અને સોડા"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_drinks_water",
+  "parentCode": "grocery_drinks",
+  "sortOrder": 50,
+  "iconKey": "water",
+  "imageUrl": null,
+  "names": {
+   "EN": "Drinking Water",
+   "HI": "पीने का पानी",
+   "GU": "પીવાનું પાણી"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_instant",
+  "parentCode": null,
+  "sortOrder": 110,
+  "iconKey": "noodles",
+  "imageUrl": null,
+  "names": {
+   "EN": "Noodles & Ready to Cook",
+   "HI": "नूडल्स और रेडी टू कुक",
+   "GU": "નૂડલ્સ અને રેડી ટુ કુક"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_instant_noodles",
+  "parentCode": "grocery_instant",
+  "sortOrder": 10,
+  "iconKey": "noodles",
+  "imageUrl": null,
+  "names": {
+   "EN": "Noodles",
+   "HI": "नूडल्स",
+   "GU": "નૂડલ્સ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_sauces",
+  "parentCode": null,
+  "sortOrder": 120,
+  "iconKey": "sauce",
+  "imageUrl": null,
+  "names": {
+   "EN": "Sauces, Spreads & Pickles",
+   "HI": "सॉस, स्प्रेड और अचार",
+   "GU": "સોસ, સ્પ્રેડ અને અથાણાં"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_sauces_ketchup",
+  "parentCode": "grocery_sauces",
+  "sortOrder": 10,
+  "iconKey": "ketchup",
+  "imageUrl": null,
+  "names": {
+   "EN": "Ketchup & Sauces",
+   "HI": "केचप और सॉस",
+   "GU": "કેચઅપ અને સોસ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_personal",
+  "parentCode": null,
+  "sortOrder": 140,
+  "iconKey": "soap",
+  "imageUrl": null,
+  "names": {
+   "EN": "Personal Care",
+   "HI": "पर्सनल केयर",
+   "GU": "પર્સનલ કેર"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_personal_handwash",
+  "parentCode": "grocery_personal",
+  "sortOrder": 20,
+  "iconKey": "handwash",
+  "imageUrl": null,
+  "names": {
+   "EN": "Handwash & Body Wash",
+   "HI": "हैंडवॉश और बॉडी वॉश",
+   "GU": "હેન્ડવોશ અને બોડી વોશ"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_baby",
+  "parentCode": null,
+  "sortOrder": 170,
+  "iconKey": "baby",
+  "imageUrl": null,
+  "names": {
+   "EN": "Baby Care",
+   "HI": "बेबी केयर",
+   "GU": "બેબી કેર"
+  },
+  "descriptions": {}
+ },
+ {
+  "code": "grocery_baby_care",
+  "parentCode": "grocery_baby",
+  "sortOrder": 20,
+  "iconKey": "baby",
+  "imageUrl": null,
+  "names": {
+   "EN": "Baby Bath & Skin",
+   "HI": "बेबी साबुन और लोशन",
+   "GU": "બેબી સાબુ અને લોશન"
+  },
+  "descriptions": {}
+ }
+]

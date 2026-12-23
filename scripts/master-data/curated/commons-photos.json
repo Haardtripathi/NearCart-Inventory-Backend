@@ -1,0 +1,37 @@
+{
+ "grocery_loose_banana": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Banana-Single.jpg/500px-Banana-Single.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Evan-Amos",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Banana-Single.jpg"
+ },
+ "grocery_loose_okra": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Bucket_of_raw_okra_pods.jpg/500px-Bucket_of_raw_okra_pods.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Bucket_of_raw_okra_pods.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "Public domain",
+  "attribution": "Bill Tarpenning",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Bucket_of_raw_okra_pods.jpg"
+ },
+ "grocery_loose_onion": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Red_Onion_on_White.JPG/500px-Red_Onion_on_White.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Red_Onion_on_White.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Colin",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Red_Onion_on_White.JPG"
+ },
+ "grocery_loose_potato": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Aardappel_%27Dor%C3%A9%27_%28Solanum_tuberosum_%27Dor%C3%A9%27%29.jpg/500px-Aardappel_%27Dor%C3%A9%27_%28Solanum_tuberosum_%27Dor%C3%A9%27%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Aardappel_%27Dor%C3%A9%27_%28Solanum_tuberosum_%27Dor%C3%A9%27%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Rasbak",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Aardappel_%27Dor%C3%A9%27_(Solanum_tuberosum_%27Dor%C3%A9%27).jpg"
+ },
+ "grocery_loose_tomato": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/500px-Tomato_je.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Softeis",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+ }
+}

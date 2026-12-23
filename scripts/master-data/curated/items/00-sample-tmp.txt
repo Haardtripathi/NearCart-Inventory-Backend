@@ -1,17 +1,17 @@
-amul_butter|grocery_dairy_butter_cheese|amul|~ Butter|~ बटर|~ બટર|makhan;makkhan;maska;मक्खन;માખણ|f3616=100g f243=500g*
+amul_butter|grocery_dairy_butter_cheese|amul|~ Butter|~ बटर|~ બટર|makhan;makkhan;maska;मक्खन;માખણ|f1397=100g* f243=500g
 amul_taaza_milk|grocery_dairy_milk|amul|~ Taaza Toned Milk|~ ताज़ा टोंड दूध|~ તાઝા ટોન્ડ દૂધ|taza|f247
-amul_gold_milk|grocery_dairy_milk|amul|~ Gold Full Cream Milk|~ गोल्ड फुल क्रीम दूध|~ ગોલ્ડ ફુલ ક્રીમ દૂધ|full cream|f1981
+amul_gold_milk|grocery_dairy_milk|amul|~ Gold Milk|~ गोल्ड दूध|~ ગોલ્ડ દૂધ|full cream milk;gold|f1981
 amul_masti_buttermilk|grocery_dairy_curd|amul|~ Masti Spiced Buttermilk|~ मस्ती मसाला छाछ|~ મસ્તી મસાલા છાશ|chaas;chhas;buttermilk;छाछ;છાશ|f250* f3185
 amul_cheese_slices|grocery_dairy_butter_cheese|amul|~ Cheese Slices|~ चीज़ स्लाइस|~ ચીઝ સ્લાઇસ|cheese|f2779
 amul_cheese_spread|grocery_dairy_butter_cheese|amul|~ Cheese Spread|~ चीज़ स्प्रेड|~ ચીઝ સ્પ્રેડ|cheese|f1666
-parle_g|grocery_bakery_biscuits|parle|Parle-G Original Gluco Biscuits|पारले-जी ओरिजिनल ग्लूको बिस्किट|પારલે-જી ઓરિજિનલ ગ્લુકો બિસ્કિટ|glucose|f354 f1461*
+parle_g|grocery_bakery_biscuits|parle|Parle-G Original Gluco Biscuits|पारले-जी ओरिजिनल ग्लूको बिस्किट|પારલે-જી ઓરિજિનલ ગ્લુકો બિસ્કિટ|glucose|f350 f1461*
 britannia_bourbon|grocery_bakery_biscuits|britannia|~ Bourbon Chocolate Cream Biscuits|~ बॉर्बन चॉकलेट क्रीम बिस्किट|~ બોર્બન ચોકલેટ ક્રીમ બિસ્કિટ|borbon|f811 f5109
 tata_salt|grocery_masala_salt|tata|~ Salt|~ नमक|~ મીઠું|iodised salt|f473
 tata_tea_premium|grocery_drinks_tea|tata|~ Tea Premium|~ टी प्रीमियम|~ ટી પ્રીમિયમ|tata chai|f5097 f1084* f4277
 aashirvaad_atta|grocery_staples_atta|aashirvaad|~ Shudh Chakki Whole Wheat Atta|~ शुद्ध चक्की आटा|~ શુદ્ધ ચક્કી આટા|atta;gehu ka atta;ghau no lot;wheat flour;आटा;ઘઉંનો લોટ|f376
 maggi_masala_noodles|grocery_instant_noodles|maggi|~ 2-Minute Masala Noodles|~ 2-मिनट मसाला नूडल्स|~ 2-મિનિટ મસાલા નૂડલ્સ|megi|f168 f169 f170*
 maggi_atta_noodles|grocery_instant_noodles|maggi|~ Atta Masala Noodles|~ आटा मसाला नूडल्स|~ આટા મસાલા નૂડલ્સ|megi|f836=300g
-fortune_mustard_oil|grocery_oil_edible|fortune|~ Premium Kachi Ghani Mustard Oil|~ प्रीमियम कच्ची घानी सरसों तेल|~ પ્રીમિયમ કચ્ચી ઘાણી સરસવ તેલ|sarson ka tel;rai nu tel;सरसों का तेल;રાઈનું તેલ|f5303 f1324*
+fortune_mustard_oil|grocery_oil_edible|fortune|~ Premium Kachi Ghani Mustard Oil|~ प्रीमियम कच्ची घानी सरसों तेल|~ પ્રીમિયમ કચ્ચી ઘાણી સરસવ તેલ|sarson ka tel;rai nu tel;सरसों का तेल;રાઈનું તેલ|f5303 f4166*
 fortune_sunflower_oil|grocery_oil_edible|fortune|~ Refined Sunflower Oil|~ रिफाइंड सनफ्लावर तेल|~ રિફાઇન્ડ સનફ્લાવર તેલ|surajmukhi;suryamukhi;सूरजमुखी तेल;સૂર્યમુખી તેલ|f4942
 kissan_ketchup|grocery_sauces_ketchup|kissan|~ Fresh Tomato Ketchup|~ फ्रेश टमाटर केचप|~ ફ્રેશ ટામેટા કેચઅપ|tomato sauce|f6542 f1027*
 everest_chaat_masala|grocery_masala_blend|everest|~ Chaat Masala|~ चाट मसाला|~ ચાટ મસાલો|chat masala|f1718 f6107
@@ -19,7 +19,7 @@ everest_kitchen_king_masala|grocery_masala_blend|everest|~ Kitchen King Masala|~
 thums_up|grocery_drinks_soft|thums_up|~|~|~|cola|f785=300ml f2384=750ml*
 sprite|grocery_drinks_soft|sprite|~|~|~|lemon soda|f2319=600ml f2652*
 kinley_water|grocery_drinks_water|kinley|~ Packaged Drinking Water|~ पैक्ड पानी|~ પેકેજ્ડ પાણી|mineral water|f1332
-dettol_liquid_handwash|grocery_personal_handwash|dettol|~ Original Liquid Handwash|~ ओरिजिनल लिक्विड हैंडवॉश|~ ઓરિજિનલ લિક્વિડ હેન્ડવોશ|hand wash;haath dhone ka|b1457 b1475=675ml
+dettol_liquid_handwash|grocery_personal_handwash|dettol|~ Original Liquid Handwash|~ ओरिजिनल लिक्विड हैंडवॉश|~ ઓરિજિનલ લિક્વિડ હેન્ડવોશ|hand wash;haath dhone ka|b1458=200ml b1475=675ml*
 johnsons_baby_soap|grocery_baby_care|johnsons_baby|~ Soap|~ साबुन|~ સાબુ|sabun;sabu|b651
 loose_tomato|grocery_fresh_vegetables||Tomato|टमाटर|ટામેટા|tamatar;tameta|@250g @500g* @1kg
 loose_onion|grocery_fresh_vegetables||Onion|प्याज|ડુંગળી|pyaz;pyaj;dungli;kanda|@500g @1kg* @2kg

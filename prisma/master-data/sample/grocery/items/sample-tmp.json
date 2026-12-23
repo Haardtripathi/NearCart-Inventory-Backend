@@ -1,0 +1,3274 @@
+[
+ {
+  "code": "grocery_amul_butter",
+  "categoryCode": "grocery_dairy_butter_cheese",
+  "brandCode": "amul",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amul Butter",
+   "HI": "अमूल बटर",
+   "GU": "અમૂલ બટર"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "makhan"
+   },
+   {
+    "language": "EN",
+    "value": "makkhan"
+   },
+   {
+    "language": "EN",
+    "value": "maska"
+   },
+   {
+    "language": "HI",
+    "value": "मक्खन"
+   },
+   {
+    "language": "GU",
+    "value": "માખણ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/126/201/0016/front_en.53.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/201/0016/front_en.53.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901262010016"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901262010016",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901262010016",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/201/0016/front_en.53.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/201/0016/front_en.53.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262010016"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262010016",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901262010023",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/201/0023/front_en.7.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/201/0023/front_en.7.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262010023"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262010023",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_amul_taaza_milk",
+  "categoryCode": "grocery_dairy_milk",
+  "brandCode": "amul",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amul Taaza Toned Milk",
+   "HI": "अमूल ताज़ा टोंड दूध",
+   "GU": "અમૂલ તાઝા ટોન્ડ દૂધ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "taza"
+   },
+   {
+    "language": "EN",
+    "value": "doodh"
+   },
+   {
+    "language": "EN",
+    "value": "dudh"
+   },
+   {
+    "language": "HI",
+    "value": "दूध"
+   },
+   {
+    "language": "GU",
+    "value": "દૂધ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/126/215/0064/front_en.37.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/215/0064/front_en.37.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901262150064"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901262150064",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901262150064",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/215/0064/front_en.37.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/215/0064/front_en.37.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262150064"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262150064",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_amul_gold_milk",
+  "categoryCode": "grocery_dairy_milk",
+  "brandCode": "amul",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amul Gold Milk",
+   "HI": "अमूल गोल्ड दूध",
+   "GU": "અમૂલ ગોલ્ડ દૂધ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "full cream milk"
+   },
+   {
+    "language": "EN",
+    "value": "gold"
+   },
+   {
+    "language": "EN",
+    "value": "doodh"
+   },
+   {
+    "language": "EN",
+    "value": "dudh"
+   },
+   {
+    "language": "HI",
+    "value": "दूध"
+   },
+   {
+    "language": "GU",
+    "value": "દૂધ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/126/215/0989/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/215/0989/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901262150989"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901262150989",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901262150989",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/215/0989/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/215/0989/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262150989"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262150989",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_amul_masti_buttermilk",
+  "categoryCode": "grocery_dairy_curd",
+  "brandCode": "amul",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amul Masti Spiced Buttermilk",
+   "HI": "अमूल मस्ती मसाला छाछ",
+   "GU": "અમૂલ મસ્તી મસાલા છાશ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chaas"
+   },
+   {
+    "language": "EN",
+    "value": "chhas"
+   },
+   {
+    "language": "EN",
+    "value": "buttermilk"
+   },
+   {
+    "language": "HI",
+    "value": "छाछ"
+   },
+   {
+    "language": "GU",
+    "value": "છાશ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/126/220/0196/front_en.54.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/220/0196/front_en.54.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901262200196"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901262200196",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901262200196",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/220/0196/front_en.54.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/220/0196/front_en.54.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262200196"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262200196",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8901262200233",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/220/0233/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/220/0233/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262200233"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262200233",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_amul_cheese_slices",
+  "categoryCode": "grocery_dairy_butter_cheese",
+  "brandCode": "amul",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amul Cheese Slices",
+   "HI": "अमूल चीज़ स्लाइस",
+   "GU": "અમૂલ ચીઝ સ્લાઇસ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cheese"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/126/202/0015/front_en.17.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/202/0015/front_en.17.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901262020015"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901262020015",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8901262020015",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/202/0015/front_en.17.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/202/0015/front_en.17.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262020015"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262020015",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_amul_cheese_spread",
+  "categoryCode": "grocery_dairy_butter_cheese",
+  "brandCode": "amul",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Amul Cheese Spread",
+   "HI": "अमूल चीज़ स्प्रेड",
+   "GU": "અમૂલ ચીઝ સ્પ્રેડ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cheese"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/126/206/0011/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/206/0011/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901262060011"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901262060011",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200G",
+    "names": {
+     "EN": "200 g",
+     "HI": "200 ग्राम",
+     "GU": "200 ગ્રામ"
+    },
+    "skuSuffix": "200G",
+    "barcode": "8901262060011",
+    "attributes": {
+     "size": "200 g",
+     "netQuantity": 200.0,
+     "netUnit": "g"
+    },
+    "weight": 200.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/126/206/0011/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/206/0011/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901262060011"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901262060011",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_parle_g",
+  "categoryCode": "grocery_bakery_biscuits",
+  "brandCode": "parle",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Parle-G Original Gluco Biscuits",
+   "HI": "पारले-जी ओरिजिनल ग्लूको बिस्किट",
+   "GU": "પારલે-જી ઓરિજિનલ ગ્લુકો બિસ્કિટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "glucose"
+   },
+   {
+    "language": "EN",
+    "value": "biscuit"
+   },
+   {
+    "language": "EN",
+    "value": "biskit"
+   },
+   {
+    "language": "HI",
+    "value": "बिस्कुट"
+   },
+   {
+    "language": "GU",
+    "value": "બિસ્કિટ"
+   },
+   {
+    "language": "EN",
+    "value": "parle g"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/171/990/2413/front_en.23.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/990/2413/front_en.23.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901719902413"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901719902413",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "80G",
+    "names": {
+     "EN": "80 g",
+     "HI": "80 ग्राम",
+     "GU": "80 ગ્રામ"
+    },
+    "skuSuffix": "80G",
+    "barcode": "8901719100956",
+    "attributes": {
+     "size": "80 g",
+     "netQuantity": 80.0,
+     "netUnit": "g"
+    },
+    "weight": 80.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/171/910/0956/front_en.8.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/910/0956/front_en.8.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901719100956"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901719100956",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "300G",
+    "names": {
+     "EN": "300 g",
+     "HI": "300 ग्राम",
+     "GU": "300 ગ્રામ"
+    },
+    "skuSuffix": "300G",
+    "barcode": "8901719902413",
+    "attributes": {
+     "size": "300 g",
+     "netQuantity": 300.0,
+     "netUnit": "g"
+    },
+    "weight": 300.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/171/990/2413/front_en.23.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/990/2413/front_en.23.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901719902413"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901719902413",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_britannia_bourbon",
+  "categoryCode": "grocery_bakery_biscuits",
+  "brandCode": "britannia",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Britannia Bourbon Chocolate Cream Biscuits",
+   "HI": "ब्रिटानिया बॉर्बन चॉकलेट क्रीम बिस्किट",
+   "GU": "બ્રિટાનિયા બોર્બન ચોકલેટ ક્રીમ બિસ્કિટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "borbon"
+   },
+   {
+    "language": "EN",
+    "value": "biscuit"
+   },
+   {
+    "language": "EN",
+    "value": "biskit"
+   },
+   {
+    "language": "HI",
+    "value": "बिस्कुट"
+   },
+   {
+    "language": "GU",
+    "value": "બિસ્કિટ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/106/313/9206/front_en.20.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/313/9206/front_en.20.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901063139206"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901063139206",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901063139336",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/106/313/9336/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/313/9336/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901063139336"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901063139336",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "120G",
+    "names": {
+     "EN": "120 g",
+     "HI": "120 ग्राम",
+     "GU": "120 ગ્રામ"
+    },
+    "skuSuffix": "120G",
+    "barcode": "8901063139206",
+    "attributes": {
+     "size": "120 g",
+     "netQuantity": 120.0,
+     "netUnit": "g"
+    },
+    "weight": 120.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/106/313/9206/front_en.20.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/313/9206/front_en.20.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901063139206"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901063139206",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_salt",
+  "categoryCode": "grocery_masala_salt",
+  "brandCode": "tata",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Salt",
+   "HI": "टाटा नमक",
+   "GU": "ટાટા મીઠું"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "iodised salt"
+   },
+   {
+    "language": "EN",
+    "value": "namak"
+   },
+   {
+    "language": "EN",
+    "value": "mithu"
+   },
+   {
+    "language": "EN",
+    "value": "meethu"
+   },
+   {
+    "language": "HI",
+    "value": "नमक"
+   },
+   {
+    "language": "GU",
+    "value": "મીઠું"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/404/390/1015/front_en.34.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/1015/front_en.34.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904043901015"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8904043901015",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8904043901015",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/404/390/1015/front_en.34.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/1015/front_en.34.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8904043901015"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8904043901015",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_tata_tea_premium",
+  "categoryCode": "grocery_drinks_tea",
+  "brandCode": "tata",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tata Tea Premium",
+   "HI": "टाटा टी प्रीमियम",
+   "GU": "ટાટા ટી પ્રીમિયમ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tata chai"
+   },
+   {
+    "language": "EN",
+    "value": "chai"
+   },
+   {
+    "language": "EN",
+    "value": "cha"
+   },
+   {
+    "language": "EN",
+    "value": "chai patti"
+   },
+   {
+    "language": "HI",
+    "value": "चाय पत्ती"
+   },
+   {
+    "language": "GU",
+    "value": "ચાની ભૂકી"
+   },
+   {
+    "language": "GU",
+    "value": "ચા"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/105/201/0424/front_de.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/201/0424/front_de.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901052010424"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901052010424",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": "8901052030330",
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/203/0330/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/203/0330/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901052030330"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901052030330",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901052010424",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/201/0424/front_de.9.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/201/0424/front_de.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901052010424"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901052010424",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": "8901052010615",
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/201/0615/front_en.18.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/201/0615/front_en.18.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901052010615"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901052010615",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_aashirvaad_atta",
+  "categoryCode": "grocery_staples_atta",
+  "brandCode": "aashirvaad",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Aashirvaad Shudh Chakki Whole Wheat Atta",
+   "HI": "आशीर्वाद शुद्ध चक्की आटा",
+   "GU": "આશીર્વાદ શુદ્ધ ચક્કી આટા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "atta"
+   },
+   {
+    "language": "EN",
+    "value": "gehu ka atta"
+   },
+   {
+    "language": "EN",
+    "value": "ghau no lot"
+   },
+   {
+    "language": "EN",
+    "value": "wheat flour"
+   },
+   {
+    "language": "HI",
+    "value": "आटा"
+   },
+   {
+    "language": "GU",
+    "value": "ઘઉંનો લોટ"
+   },
+   {
+    "language": "EN",
+    "value": "ashirvad"
+   },
+   {
+    "language": "EN",
+    "value": "aashirwad"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/172/515/0105/front_en.18.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/515/0105/front_en.18.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901725150105"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901725150105",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "5KG",
+    "names": {
+     "EN": "5 kg",
+     "HI": "5 किलो",
+     "GU": "5 કિલો"
+    },
+    "skuSuffix": "5KG",
+    "barcode": "8901725150105",
+    "attributes": {
+     "size": "5 kg",
+     "netQuantity": 5000.0,
+     "netUnit": "g"
+    },
+    "weight": 5000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/172/515/0105/front_en.18.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/515/0105/front_en.18.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901725150105"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901725150105",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_maggi_masala_noodles",
+  "categoryCode": "grocery_instant_noodles",
+  "brandCode": "maggi",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Maggi 2-Minute Masala Noodles",
+   "HI": "मैगी 2-मिनट मसाला नूडल्स",
+   "GU": "મેગી 2-મિનિટ મસાલા નૂડલ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "megi"
+   },
+   {
+    "language": "EN",
+    "value": "noodle"
+   },
+   {
+    "language": "HI",
+    "value": "नूडल्स"
+   },
+   {
+    "language": "GU",
+    "value": "નૂડલ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "maggie"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/105/885/1311/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/885/1311/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901058851311"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901058851311",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "70G",
+    "names": {
+     "EN": "70 g",
+     "HI": "70 ग्राम",
+     "GU": "70 ગ્રામ"
+    },
+    "skuSuffix": "70G",
+    "barcode": "8901058851298",
+    "attributes": {
+     "size": "70 g",
+     "netQuantity": 70.0,
+     "netUnit": "g"
+    },
+    "weight": 70.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/885/1298/front_en.31.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/885/1298/front_en.31.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901058851298"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901058851298",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "140G",
+    "names": {
+     "EN": "140 g",
+     "HI": "140 ग्राम",
+     "GU": "140 ગ્રામ"
+    },
+    "skuSuffix": "140G",
+    "barcode": "8901058851304",
+    "attributes": {
+     "size": "140 g",
+     "netQuantity": 140.0,
+     "netUnit": "g"
+    },
+    "weight": 140.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/885/1304/front_en.36.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/885/1304/front_en.36.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901058851304"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901058851304",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "280G",
+    "names": {
+     "EN": "280 g",
+     "HI": "280 ग्राम",
+     "GU": "280 ગ્રામ"
+    },
+    "skuSuffix": "280G",
+    "barcode": "8901058851311",
+    "attributes": {
+     "size": "280 g",
+     "netQuantity": 280.0,
+     "netUnit": "g"
+    },
+    "weight": 280.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/885/1311/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/885/1311/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901058851311"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901058851311",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_maggi_atta_noodles",
+  "categoryCode": "grocery_instant_noodles",
+  "brandCode": "maggi",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Maggi Atta Masala Noodles",
+   "HI": "मैगी आटा मसाला नूडल्स",
+   "GU": "મેગી આટા મસાલા નૂડલ્સ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "megi"
+   },
+   {
+    "language": "EN",
+    "value": "noodle"
+   },
+   {
+    "language": "HI",
+    "value": "नूडल्स"
+   },
+   {
+    "language": "GU",
+    "value": "નૂડલ્સ"
+   },
+   {
+    "language": "EN",
+    "value": "maggie"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/105/885/8860/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/885/8860/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901058858860"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901058858860",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "300G",
+    "names": {
+     "EN": "300 g",
+     "HI": "300 ग्राम",
+     "GU": "300 ગ્રામ"
+    },
+    "skuSuffix": "300G",
+    "barcode": "8901058858860",
+    "attributes": {
+     "size": "300 g",
+     "netQuantity": 300.0,
+     "netUnit": "g"
+    },
+    "weight": 300.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/105/885/8860/front_en.5.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/885/8860/front_en.5.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901058858860"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901058858860",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_fortune_mustard_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "fortune",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fortune Premium Kachi Ghani Mustard Oil",
+   "HI": "फॉर्च्यून प्रीमियम कच्ची घानी सरसों तेल",
+   "GU": "ફોર્ચ્યુન પ્રીમિયમ કચ્ચી ઘાણી સરસવ તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sarson ka tel"
+   },
+   {
+    "language": "EN",
+    "value": "rai nu tel"
+   },
+   {
+    "language": "HI",
+    "value": "सरसों का तेल"
+   },
+   {
+    "language": "GU",
+    "value": "રાઈનું તેલ"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/728/0952/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0952/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906007280952"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906007280952",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500ML",
+    "names": {
+     "EN": "500 ml",
+     "HI": "500 मिली",
+     "GU": "500 મિલી"
+    },
+    "skuSuffix": "500ML",
+    "barcode": "8906007280945",
+    "attributes": {
+     "size": "500 ml",
+     "netQuantity": 500.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0945/front_en.12.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0945/front_en.12.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280945"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280945",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906007280952",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0952/front_en.4.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0952/front_en.4.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280952"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280952",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_fortune_sunflower_oil",
+  "categoryCode": "grocery_oil_edible",
+  "brandCode": "fortune",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Fortune Refined Sunflower Oil",
+   "HI": "फॉर्च्यून रिफाइंड सनफ्लावर तेल",
+   "GU": "ફોર્ચ્યુન રિફાઇન્ડ સનફ્લાવર તેલ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "surajmukhi"
+   },
+   {
+    "language": "EN",
+    "value": "suryamukhi"
+   },
+   {
+    "language": "HI",
+    "value": "सूरजमुखी तेल"
+   },
+   {
+    "language": "GU",
+    "value": "સૂર્યમુખી તેલ"
+   },
+   {
+    "language": "EN",
+    "value": "tel"
+   },
+   {
+    "language": "HI",
+    "value": "तेल"
+   },
+   {
+    "language": "GU",
+    "value": "તેલ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/728/0242/front_en.18.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0242/front_en.18.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906007280242"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8906007280242",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "1L",
+    "names": {
+     "EN": "1 L",
+     "HI": "1 लीटर",
+     "GU": "1 લિટર"
+    },
+    "skuSuffix": "1L",
+    "barcode": "8906007280242",
+    "attributes": {
+     "size": "1 L",
+     "netQuantity": 1000.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/600/728/0242/front_en.18.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/0242/front_en.18.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8906007280242"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8906007280242",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kissan_ketchup",
+  "categoryCode": "grocery_sauces_ketchup",
+  "brandCode": "kissan",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kissan Fresh Tomato Ketchup",
+   "HI": "किसान फ्रेश टमाटर केचप",
+   "GU": "કિસાન ફ્રેશ ટામેટા કેચઅપ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tomato sauce"
+   },
+   {
+    "language": "EN",
+    "value": "sauce"
+   },
+   {
+    "language": "HI",
+    "value": "सॉस"
+   },
+   {
+    "language": "GU",
+    "value": "સોસ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/103/065/3407/front_en.6.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/065/3407/front_en.6.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901030653407"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901030653407",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": "8901030532719",
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/103/053/2719/front_en.27.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/053/2719/front_en.27.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901030532719"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901030532719",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "950G",
+    "names": {
+     "EN": "950 g",
+     "HI": "950 ग्राम",
+     "GU": "950 ગ્રામ"
+    },
+    "skuSuffix": "950G",
+    "barcode": "8901030653407",
+    "attributes": {
+     "size": "950 g",
+     "netQuantity": 950.0,
+     "netUnit": "g"
+    },
+    "weight": 950.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/103/065/3407/front_en.6.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/065/3407/front_en.6.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901030653407"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901030653407",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_everest_chaat_masala",
+  "categoryCode": "grocery_masala_blend",
+  "brandCode": "everest",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Everest Chaat Masala",
+   "HI": "एवरेस्ट चाट मसाला",
+   "GU": "એવરેસ્ટ ચાટ મસાલો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "chat masala"
+   },
+   {
+    "language": "EN",
+    "value": "masala"
+   },
+   {
+    "language": "HI",
+    "value": "मसाला"
+   },
+   {
+    "language": "GU",
+    "value": "મસાલો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/178/606/0504/front_en.15.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/178/606/0504/front_en.15.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901786060504"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901786060504",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": "8901786060504",
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/178/606/0504/front_en.15.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/178/606/0504/front_en.15.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901786060504"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901786060504",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901786061006",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/178/606/1006/front_en.14.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/178/606/1006/front_en.14.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901786061006"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901786061006",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_everest_kitchen_king_masala",
+  "categoryCode": "grocery_masala_blend",
+  "brandCode": "everest",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Everest Kitchen King Masala",
+   "HI": "एवरेस्ट किचन किंग मसाला",
+   "GU": "એવરેસ્ટ કિચન કિંગ મસાલો"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sabji masala"
+   },
+   {
+    "language": "EN",
+    "value": "masala"
+   },
+   {
+    "language": "HI",
+    "value": "मसाला"
+   },
+   {
+    "language": "GU",
+    "value": "મસાલો"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/178/612/0505/front_en.12.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/178/612/0505/front_en.12.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901786120505"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901786120505",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "50G",
+    "names": {
+     "EN": "50 g",
+     "HI": "50 ग्राम",
+     "GU": "50 ગ્રામ"
+    },
+    "skuSuffix": "50G",
+    "barcode": "8901786120505",
+    "attributes": {
+     "size": "50 g",
+     "netQuantity": 50.0,
+     "netUnit": "g"
+    },
+    "weight": 50.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/178/612/0505/front_en.12.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/178/612/0505/front_en.12.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901786120505"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901786120505",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901786121007",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/178/612/1007/front_en.3.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/178/612/1007/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901786121007"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901786121007",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_thums_up",
+  "categoryCode": "grocery_drinks_soft",
+  "brandCode": "thums_up",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Thums Up",
+   "HI": "थम्स अप",
+   "GU": "થમ્સ અપ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "cola"
+   },
+   {
+    "language": "EN",
+    "value": "cold drink"
+   },
+   {
+    "language": "EN",
+    "value": "thanda"
+   },
+   {
+    "language": "EN",
+    "value": "soda"
+   },
+   {
+    "language": "HI",
+    "value": "कोल्ड ड्रिंक"
+   },
+   {
+    "language": "GU",
+    "value": "ઠંડુ પીણું"
+   },
+   {
+    "language": "EN",
+    "value": "thumbs up"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/176/404/2270/front_en.61.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/404/2270/front_en.61.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901764042270"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901764042270",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "300ML",
+    "names": {
+     "EN": "300 ml",
+     "HI": "300 मिली",
+     "GU": "300 મિલી"
+    },
+    "skuSuffix": "300ML",
+    "barcode": "8901764041259",
+    "attributes": {
+     "size": "300 ml",
+     "netQuantity": 300.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/404/1259/front_en.29.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/404/1259/front_en.29.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764041259"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764041259",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "750ML",
+    "names": {
+     "EN": "750 ml",
+     "HI": "750 मिली",
+     "GU": "750 મિલી"
+    },
+    "skuSuffix": "750ML",
+    "barcode": "8901764042270",
+    "attributes": {
+     "size": "750 ml",
+     "netQuantity": 750.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/404/2270/front_en.61.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/404/2270/front_en.61.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764042270"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764042270",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_sprite",
+  "categoryCode": "grocery_drinks_soft",
+  "brandCode": "sprite",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Sprite",
+   "HI": "स्प्राइट",
+   "GU": "સ્પ્રાઇટ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "lemon soda"
+   },
+   {
+    "language": "EN",
+    "value": "cold drink"
+   },
+   {
+    "language": "EN",
+    "value": "thanda"
+   },
+   {
+    "language": "EN",
+    "value": "soda"
+   },
+   {
+    "language": "HI",
+    "value": "कोल्ड ड्रिंक"
+   },
+   {
+    "language": "GU",
+    "value": "ઠંડુ પીણું"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/176/403/2271/front_en.108.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2271/front_en.108.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901764032271"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/8901764032271",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "600ML",
+    "names": {
+     "EN": "600 ml",
+     "HI": "600 मिली",
+     "GU": "600 મિલી"
+    },
+    "skuSuffix": "600ML",
+    "barcode": "8901764032707",
+    "attributes": {
+     "size": "600 ml",
+     "netQuantity": 600.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/403/2707/front_en.20.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2707/front_en.20.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764032707"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764032707",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "750ML",
+    "names": {
+     "EN": "750 ml",
+     "HI": "750 मिली",
+     "GU": "750 મિલી"
+    },
+    "skuSuffix": "750ML",
+    "barcode": "8901764032271",
+    "attributes": {
+     "size": "750 ml",
+     "netQuantity": 750.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/890/176/403/2271/front_en.108.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/403/2271/front_en.108.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/8901764032271"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901764032271",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_kinley_water",
+  "categoryCode": "grocery_drinks_water",
+  "brandCode": "kinley",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Kinley Packaged Drinking Water",
+   "HI": "किनले पैक्ड पानी",
+   "GU": "કિનલે પેકેજ્ડ પાણી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "mineral water"
+   },
+   {
+    "language": "EN",
+    "value": "pani"
+   },
+   {
+    "language": "EN",
+    "value": "paani"
+   },
+   {
+    "language": "EN",
+    "value": "bislery"
+   },
+   {
+    "language": "HI",
+    "value": "पानी"
+   },
+   {
+    "language": "GU",
+    "value": "પાણી"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST5",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/000/008/900/0724/front_en.26.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/000/008/900/0724/front_en.26.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/89000724"
+  },
+  "source": {
+   "name": "Open Food Facts",
+   "url": "https://world.openfoodfacts.org/product/89000724",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500ML",
+    "names": {
+     "EN": "500 ml",
+     "HI": "500 मिली",
+     "GU": "500 મિલી"
+    },
+    "skuSuffix": "500ML",
+    "barcode": "89000724",
+    "attributes": {
+     "size": "500 ml",
+     "netQuantity": 500.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openfoodfacts.org/images/products/000/008/900/0724/front_en.26.400.jpg",
+     "originalUrl": "https://images.openfoodfacts.org/images/products/000/008/900/0724/front_en.26.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Food Facts contributors",
+     "sourcePage": "https://world.openfoodfacts.org/product/89000724"
+    },
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/89000724",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_dettol_liquid_handwash",
+  "categoryCode": "grocery_personal_handwash",
+  "brandCode": "dettol",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Dettol Original Liquid Handwash",
+   "HI": "डेटॉल ओरिजिनल लिक्विड हैंडवॉश",
+   "GU": "ડેટોલ ઓરિજિનલ લિક્વિડ હેન્ડવોશ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "hand wash"
+   },
+   {
+    "language": "EN",
+    "value": "haath dhone ka"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST18",
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/139/638/9675/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/638/9675/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901396389675"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901396389675",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "200ML",
+    "names": {
+     "EN": "200 ml",
+     "HI": "200 मिली",
+     "GU": "200 મિલી"
+    },
+    "skuSuffix": "200ML",
+    "barcode": "8901396324584",
+    "attributes": {
+     "size": "200 ml",
+     "netQuantity": 200.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/139/632/4584/front_en.9.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/632/4584/front_en.9.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901396324584"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901396324584",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "675ML",
+    "names": {
+     "EN": "675 ml",
+     "HI": "675 मिली",
+     "GU": "675 મિલી"
+    },
+    "skuSuffix": "675ML",
+    "barcode": "8901396389675",
+    "attributes": {
+     "size": "675 ml",
+     "netQuantity": 675.0,
+     "netUnit": "ml"
+    },
+    "weight": null,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/139/638/9675/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/139/638/9675/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901396389675"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901396389675",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_johnsons_baby_soap",
+  "categoryCode": "grocery_baby_care",
+  "brandCode": "johnsons_baby",
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Johnson's Baby Soap",
+   "HI": "जॉनसन बेबी साबुन",
+   "GU": "જોહ્ન્સન બેબી સાબુ"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "sabun"
+   },
+   {
+    "language": "EN",
+    "value": "sabu"
+   },
+   {
+    "language": "EN",
+    "value": "baby"
+   },
+   {
+    "language": "HI",
+    "value": "बेबी"
+   },
+   {
+    "language": "GU",
+    "value": "બેબી"
+   },
+   {
+    "language": "EN",
+    "value": "johnson"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": null,
+  "tags": [],
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901012116647"
+  },
+  "source": {
+   "name": "Open Beauty Facts",
+   "url": "https://world.openbeautyfacts.org/product/8901012116647",
+   "licence": "ODbL 1.0",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "75G",
+    "names": {
+     "EN": "75 g",
+     "HI": "75 ग्राम",
+     "GU": "75 ગ્રામ"
+    },
+    "skuSuffix": "75G",
+    "barcode": "8901012116647",
+    "attributes": {
+     "size": "75 g",
+     "netQuantity": 75.0,
+     "netUnit": "g"
+    },
+    "weight": 75.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": {
+     "url": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+     "originalUrl": "https://images.openbeautyfacts.org/images/products/890/101/211/6647/front_en.3.400.jpg",
+     "licence": "CC BY-SA 3.0",
+     "attribution": "Open Beauty Facts contributors",
+     "sourcePage": "https://world.openbeautyfacts.org/product/8901012116647"
+    },
+    "source": {
+     "name": "Open Beauty Facts",
+     "url": "https://world.openbeautyfacts.org/product/8901012116647",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_tomato",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Tomato",
+   "HI": "टमाटर",
+   "GU": "ટામેટા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "tamatar"
+   },
+   {
+    "language": "EN",
+    "value": "tameta"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/500px-Tomato_je.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Softeis",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_onion",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Onion",
+   "HI": "प्याज",
+   "GU": "ડુંગળી"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "pyaz"
+   },
+   {
+    "language": "EN",
+    "value": "pyaj"
+   },
+   {
+    "language": "EN",
+    "value": "dungli"
+   },
+   {
+    "language": "EN",
+    "value": "kanda"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Red_Onion_on_White.JPG/500px-Red_Onion_on_White.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Red_Onion_on_White.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Colin",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Red_Onion_on_White.JPG"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2KG",
+    "names": {
+     "EN": "2 kg",
+     "HI": "2 किलो",
+     "GU": "2 કિલો"
+    },
+    "skuSuffix": "2KG",
+    "barcode": null,
+    "attributes": {
+     "size": "2 kg",
+     "netQuantity": 2000.0,
+     "netUnit": "g"
+    },
+    "weight": 2000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_potato",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Potato",
+   "HI": "आलू",
+   "GU": "બટાકા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "aloo"
+   },
+   {
+    "language": "EN",
+    "value": "alu"
+   },
+   {
+    "language": "EN",
+    "value": "bataka"
+   },
+   {
+    "language": "EN",
+    "value": "batata"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Aardappel_%27Dor%C3%A9%27_%28Solanum_tuberosum_%27Dor%C3%A9%27%29.jpg/500px-Aardappel_%27Dor%C3%A9%27_%28Solanum_tuberosum_%27Dor%C3%A9%27%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Aardappel_%27Dor%C3%A9%27_%28Solanum_tuberosum_%27Dor%C3%A9%27%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Rasbak",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Aardappel_%27Dor%C3%A9%27_(Solanum_tuberosum_%27Dor%C3%A9%27).jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "2KG",
+    "names": {
+     "EN": "2 kg",
+     "HI": "2 किलो",
+     "GU": "2 કિલો"
+    },
+    "skuSuffix": "2KG",
+    "barcode": null,
+    "attributes": {
+     "size": "2 kg",
+     "netQuantity": 2000.0,
+     "netUnit": "g"
+    },
+    "weight": 2000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_okra",
+  "categoryCode": "grocery_fresh_vegetables",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Okra (Bhindi)",
+   "HI": "भिंडी",
+   "GU": "ભીંડા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "bhindi"
+   },
+   {
+    "language": "EN",
+    "value": "bhinda"
+   },
+   {
+    "language": "EN",
+    "value": "ladyfinger"
+   },
+   {
+    "language": "EN",
+    "value": "lady finger"
+   },
+   {
+    "language": "EN",
+    "value": "sabzi"
+   },
+   {
+    "language": "EN",
+    "value": "sabji"
+   },
+   {
+    "language": "EN",
+    "value": "shaak"
+   },
+   {
+    "language": "HI",
+    "value": "सब्ज़ी"
+   },
+   {
+    "language": "GU",
+    "value": "શાક"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Bucket_of_raw_okra_pods.jpg/500px-Bucket_of_raw_okra_pods.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Bucket_of_raw_okra_pods.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "Public domain",
+   "attribution": "Bill Tarpenning",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Bucket_of_raw_okra_pods.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "250G",
+    "names": {
+     "EN": "250 g",
+     "HI": "250 ग्राम",
+     "GU": "250 ગ્રામ"
+    },
+    "skuSuffix": "250G",
+    "barcode": null,
+    "attributes": {
+     "size": "250 g",
+     "netQuantity": 250.0,
+     "netUnit": "g"
+    },
+    "weight": 250.0,
+    "unitCode": "pack",
+    "isDefault": true,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "500G",
+    "names": {
+     "EN": "500 g",
+     "HI": "500 ग्राम",
+     "GU": "500 ગ્રામ"
+    },
+    "skuSuffix": "500G",
+    "barcode": null,
+    "attributes": {
+     "size": "500 g",
+     "netQuantity": 500.0,
+     "netUnit": "g"
+    },
+    "weight": 500.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "1KG",
+    "names": {
+     "EN": "1 kg",
+     "HI": "1 किलो",
+     "GU": "1 કિલો"
+    },
+    "skuSuffix": "1KG",
+    "barcode": null,
+    "attributes": {
+     "size": "1 kg",
+     "netQuantity": 1000.0,
+     "netUnit": "g"
+    },
+    "weight": 1000.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 30,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ },
+ {
+  "code": "grocery_loose_banana",
+  "categoryCode": "grocery_fresh_fruits",
+  "brandCode": null,
+  "productType": "VARIABLE",
+  "names": {
+   "EN": "Banana",
+   "HI": "केला",
+   "GU": "કેળા"
+  },
+  "shortNames": {},
+  "descriptions": {},
+  "aliases": [
+   {
+    "language": "EN",
+    "value": "kela"
+   },
+   {
+    "language": "EN",
+    "value": "kelu"
+   },
+   {
+    "language": "EN",
+    "value": "fal"
+   },
+   {
+    "language": "EN",
+    "value": "phal"
+   },
+   {
+    "language": "EN",
+    "value": "fruit"
+   },
+   {
+    "language": "HI",
+    "value": "फल"
+   },
+   {
+    "language": "GU",
+    "value": "ફળ"
+   }
+  ],
+  "trackMethod": "PIECE",
+  "unitCode": "pack",
+  "taxCode": "GST0",
+  "tags": [],
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Banana-Single.jpg/500px-Banana-Single.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Evan-Amos",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Banana-Single.jpg"
+  },
+  "source": {
+   "name": "NearCart",
+   "url": null,
+   "licence": "Own work",
+   "fetchedAt": "2026-12-23"
+  },
+  "variants": [
+   {
+    "code": "6PCS",
+    "names": {
+     "EN": "6 pcs",
+     "HI": "6 पीस",
+     "GU": "6 પીસ"
+    },
+    "skuSuffix": "6PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "6 pcs",
+     "netQuantity": 6.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
+    "code": "12PCS",
+    "names": {
+     "EN": "12 pcs",
+     "HI": "12 पीस",
+     "GU": "12 પીસ"
+    },
+    "skuSuffix": "12PCS",
+    "barcode": null,
+    "attributes": {
+     "size": "12 pcs",
+     "netQuantity": 12.0,
+     "netUnit": "pcs"
+    },
+    "weight": null,
+    "unitCode": "pcs",
+    "isDefault": true,
+    "sortOrder": 20,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "NearCart",
+     "url": null,
+     "licence": "Own work",
+     "fetchedAt": "2026-12-23"
+    }
+   }
+  ]
+ }
+]

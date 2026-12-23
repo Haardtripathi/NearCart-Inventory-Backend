@@ -1,0 +1,48 @@
+@pharmacy_health_antiseptic dettol
+~ Antiseptic Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|detol;first aid|b1461=25ml p408=125ml b1462=250ml* p409=550ml b1480=?
+@pharmacy_health_antiseptic savlon
+~ Antiseptic Disinfectant Liquid|~ एंटीसेप्टिक लिक्विड|~ એન્ટિસેપ્ટિક લિક્વિડ|first aid|p471=50ml b2977=500ml*
+@pharmacy_health_antiseptic himalaya
+~ Antiseptic Cream|~ एंटीसेप्टिक क्रीम|~ એન્ટિસેપ્ટિક ક્રીમ|first aid|p300=20g
+@pharmacy_health_firstaid hansaplast
+~ Wash Proof Plaster|~ वॉश प्रूफ पट्टी|~ વોશ પ્રૂફ પટ્ટી|bandaid;band aid;patti;bandage|p739=?
+~ Corn Removal Plaster|~ कॉर्न प्लास्टर|~ કોર્ન પ્લાસ્ટર|kapasi;corn cap|p740=?
+~ Fixation Tape Soft|~ फिक्सेशन टेप|~ ફિક્સેશન ટેપ|patti;tape|p741=?
+~ Pain Relief Patch|~ पेन रिलीफ पैच|~ પેઇન રિલીફ પેચ|dard patti|p738=?
+@pharmacy_health_balm vicks
+~ VapoRub|~ वेपोरब|~ વેપોરબ|balm;bam;sardi|p135=25ml p139=50ml*
+~ VapoRub Xtra Strong|~ वेपोरब एक्स्ट्रा स्ट्रॉन्ग|~ વેપોરબ એક્સ્ટ્રા સ્ટ્રોંગ|balm;bam|p130=50ml
+~ BabyRub|~ बेबीरब|~ બેબીરબ|baby balm|p133=25ml p132=50ml*
+~ Inhaler|~ इनहेलर|~ ઇન્હેલર|nak;sardi|b346=0.5ml b353=2pcs
+@pharmacy_health_digestive vicks
+~ Cough Drops Ginger|~ कफ ड्रॉप्स अदरक|~ કફ ડ્રોપ્સ આદુ|goli;khansi;udhras|p122=20pcs
+~ Medicated Throat Lozenges|~ थ्रोट लोज़ेंजेस|~ થ્રોટ લોઝેન્જીસ|goli;khansi;udhras|b366=40g
+@pharmacy_health_balm zandu_balm
+~|~|~|bam;headache;sir dard|b1364=50ml
+@pharmacy_health_balm amrutanjan
+~ Extra Power Pain Balm|~ एक्स्ट्रा पावर बाम|~ એક્સ્ટ્રા પાવર બામ|bam;headache|b1661=50ml p491=?
+~ Headache Roll-On|~ रोल ऑन|~ રોલ ઓન|bam;headache|p489=?
+@pharmacy_health_balm iodex
+~ Balm|~ बाम|~ બામ|bam;dard;dukhavo|b1641=40g
+@pharmacy_health_balm moov
+~ Pain Relief Cream|~ पेन रिलीफ क्रीम|~ પેઇન રિલીફ ક્રીમ|dard;kamar dard;muv|p313=15g b1283=30g p312=50g*
+@pharmacy_health_balm volini
+~ Pain Relief Gel|~ पेन रिलीफ जेल|~ પેઇન રિલીફ જેલ|dard;dukhavo|b1397=50g
+~ Pain Relief Spray|~ पेन रिलीफ स्प्रे|~ પેઇન રિલીફ સ્પ્રે|dard|p99=15g b1398=40g*
+@pharmacy_health_balm mentho_plus
+~ Balm|~ बाम|~ બામ|bam;headache|b1344=9ml
+@pharmacy_health_balm himalaya
+~ Cold Balm|~ कोल्ड बाम|~ કોલ્ડ બામ|bam;sardi|b1146=45g
+@pharmacy_health_digestive woodwards
+~ Gripe Water|~ ग्राइप वॉटर|~ ગ્રાઇપ વોટર|baby gas|p545=200ml
+@pharmacy_health_digestive patanjali
+~ Lavan Bhaskar Churna|~ लवणभास्कर चूर्ण|~ લવણભાસ્કર ચૂર્ણ|churan;gas|p598=100g
+@pharmacy_health_wellness patanjali
+~ Ashwagandha Powder|~ अश्वगंधा पाउडर|~ અશ્વગંધા પાવડર|asgandh|p597=100g
+~ Shunthi Churna|~ शुंठी चूर्ण|~ સૂંઠ ચૂર્ણ|sonth;sunth;dry ginger|p599=100g
+@pharmacy_hygiene_feminine whisper
+~ Ultra Clean Sanitary Pads XL+|~ अल्ट्रा क्लीन सैनिटरी पैड XL+|~ અલ્ટ્રા ક્લીન સેનિટરી પેડ XL+|napkin;pads;period|p126=?
+@pharmacy_hygiene_feminine stayfree
+~ Sanitary Pads|~ सैनिटरी पैड|~ સેનિટરી પેડ|napkin;pads;period|p222=?
+@pharmacy_hygiene_feminine vwash
+~ Intimate Hygiene Wash|~ इंटिमेट वॉश|~ ઇન્ટિમેટ વોશ|vagina wash|p251=200ml b832=350ml*

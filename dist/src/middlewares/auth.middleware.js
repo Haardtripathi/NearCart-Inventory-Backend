@@ -51,7 +51,11 @@ async function authenticate(req, res, next) {
             tokenJti: payload.jti ?? "",
             tokenExpiresAt: payload.exp ?? 0,
         };
+        // Always sent, empty when there is nothing to renew: on a 304 the phone or browser keeps the
+        // cached answer's headers, and a renewed login cached there can belong to the previous account.
+        res.setHeader(jwt_1.RENEWED_TOKEN_HEADER, "");
         if (!req.path.endsWith("/logout") && (0, jwt_1.shouldRenewAuthToken)(payload, user.passwordChangedAt)) {
+            res.setHeader("Cache-Control", "no-store");
             res.setHeader(jwt_1.RENEWED_TOKEN_HEADER, (0, jwt_1.signAuthToken)({
                 userId: payload.userId,
                 activeOrganizationId: payload.activeOrganizationId,

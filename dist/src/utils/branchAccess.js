@@ -8,7 +8,24 @@ exports.assertBranchAccessOrThrow = assertBranchAccessOrThrow;
 exports.resolveBranchFilter = resolveBranchFilter;
 const ApiError_1 = require("./ApiError");
 exports.BRANCH_ACCESS_SCOPES = ["ALL", "SELECTED"];
-function normalizeBranchAccess(input) {
+/**
+ * A JSON column that was encoded twice comes back from the database as text. Text must never count
+ * as "no limit set": read it, and when it cannot be read, give access to no branch at all.
+ */
+function readStoredBranchAccess(input) {
+    let value = input;
+    for (let depth = 0; typeof value === "string" && depth < 3; depth += 1) {
+        try {
+            value = JSON.parse(value);
+        }
+        catch {
+            return { scope: "SELECTED", branchIds: [] };
+        }
+    }
+    return typeof value === "string" ? { scope: "SELECTED", branchIds: [] } : value;
+}
+function normalizeBranchAccess(storedInput) {
+    const input = readStoredBranchAccess(storedInput);
     if (!input || typeof input !== "object") {
         return {
             scope: "ALL",

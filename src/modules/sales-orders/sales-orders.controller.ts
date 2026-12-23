@@ -2,12 +2,13 @@ import { pricePhotoItems } from "./photo-items.service";
 import type { Request, Response } from "express";
 
 import { prisma } from "../../config/prisma";
-import { assertBranchAccessOrThrow, resolveBranchFilter } from "../../utils/branchAccess";
+import { assertBranchAccessOrThrow, hasBranchAccess, resolveBranchFilter } from "../../utils/branchAccess";
 import { sendSuccess } from "../../utils/ApiResponse";
 import { buildOrderPaymentView } from "../../utils/orderPayment";
 import { buildAddItemsView } from "../../utils/addItems";
 import { buildPartialFulfilmentView } from "../../utils/partialFulfilment";
 import { countUnreadChats } from "../order-chat/order-chat.service";
+import { driverProofView } from "../uploads/uploads.service";
 import { getDispatchHold } from "../dispatch/dispatch.service";
 import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
 import {
@@ -39,9 +40,13 @@ import {
 //
 // Renamed from `withPaymentView` when partial fulfilment was added — it is no longer only about
 // money.
-function withOrderView<T extends { id: string; total: unknown; paymentStatus: unknown; deliveryAddress?: unknown; status: string; addItemsUntil: Date | null; addItems: unknown }>(order: T) {
+function withOrderView<T extends { id: string; total: unknown; paymentStatus: unknown; deliveryAddress?: unknown; status: string; addItemsUntil: Date | null; addItems: unknown } & Parameters<typeof driverProofView>[0] & {
+  evidenceHoldReason?: string | null; evidenceHoldRevision?: number; driverPhotoCleanupAt?: Date | null;
+}>(order: T) {
+  const { evidenceHoldReason: _hold, evidenceHoldRevision: _revision, driverPhotoCleanupAt: _cleanup, ...publicOrder } = order;
   return {
-    ...order,
+    ...publicOrder,
+    ...driverProofView(order),
     ...buildOrderPaymentView(order),
     ...buildPartialFulfilmentView(order),
     ...buildAddItemsView(order),
@@ -91,6 +96,12 @@ async function assertCanAccessOrder(req: Request, organizationId: string, orderI
   return order;
 }
 
+function replacementScope(req: Request, organizationId: string) {
+  const membership = req.membership;
+  return (order: { organizationId: string; branchId: string }) => !membership ||
+    (order.organizationId === organizationId && hasBranchAccess(membership.branchAccess, order.branchId));
+}
+
 export async function listSalesOrdersController(req: Request, res: Response) {
   const branchId = resolveBranchFilter(req.membership?.branchAccess, (req.query as { branchId?: string }).branchId);
   const data = await listSalesOrders(req.auth!.activeOrganizationId!, { ...req.query, branchId } as never);
@@ -108,7 +119,7 @@ export async function createSalesOrderController(req: Request, res: Response) {
 
 export async function getSalesOrderController(req: Request, res: Response) {
   const data = await assertCanAccessOrder(req, req.auth!.activeOrganizationId!, req.params.id!);
-  const replacement = await getDriverReplacement(prisma, data);
+  const replacement = await getDriverReplacement(prisma, data, replacementScope(req, req.auth!.activeOrganizationId!));
   const driverReplacement = replacement
     ? { expectedDriverId: data.assignedDriverId, expectedAssignedAt: data.assignedAt?.toISOString(), poolOnly: replacement.poolOnly }
     : null;
@@ -176,7 +187,7 @@ export async function dispatchSalesOrderController(req: Request, res: Response) 
 export async function replaceSalesOrderDriverController(req: Request, res: Response) {
   const organizationId = req.auth!.activeOrganizationId!;
   await assertCanAccessOrder(req, organizationId, req.params.id!);
-  const order = await replaceSalesOrderDriver(organizationId, req.params.id!, req.auth!.userId, req.body);
+  const order = await replaceSalesOrderDriver(organizationId, req.params.id!, req.auth!.userId, req.body, replacementScope(req, organizationId));
   return sendSuccess(res, 200, "Driver replacement requested", await withFullOrderView(order));
 }
 

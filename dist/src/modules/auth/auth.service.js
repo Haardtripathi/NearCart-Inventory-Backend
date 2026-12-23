@@ -112,7 +112,7 @@ async function buildAuthenticatedSession(userId, requestedOrganizationId, locale
             ? user.memberships.find((item) => item.organizationId === requestedOrganizationId)
             : user.memberships.find((item) => item.isDefault) ?? user.memberships[0]) ?? null;
         if (!membership) {
-            throw ApiError_1.ApiError.forbidden("No active organization membership found for this user");
+            throw ApiError_1.ApiError.forbidden("Your access to this shop has been turned off. Please ask the shop owner.");
         }
         activeOrganizationId = membership.organizationId;
         role = membership.role;
@@ -224,7 +224,7 @@ async function login(input, meta, localeContext) {
     // completeCredentialFlow — so in practice this only blocks self-registered org owners
     // (registerOrganizationOwner) who haven't completed OTP verification yet.
     if (!user.emailVerified && user.platformRole !== client_1.UserRole.SUPER_ADMIN) {
-        throw ApiError_1.ApiError.forbidden("Please verify your email before logging in. Request a new code via /auth/send-otp.");
+        throw ApiError_1.ApiError.forbidden("Please verify your email before logging in.");
     }
     await prisma_1.prisma.user.update({
         where: { id: user.id },
@@ -340,7 +340,15 @@ async function registerOrganizationOwner(input, meta, localeContext) {
     // required; the client completes login (via POST /auth/login) only after /auth/verify-otp
     // succeeds — see LoginPage.tsx / LoginScreen.tsx's existing unverified-login OTP panel, which
     // this now feeds into directly instead of duplicating.
-    await sendEmailVerificationOtp({ email });
+    //
+    // The account is already saved, so a mail or Redis hiccup must not report the sign-up as failed
+    // (trying again only said the email was taken). The verify screen can send another code.
+    try {
+        await sendEmailVerificationOtp({ email });
+    }
+    catch (error) {
+        console.error("[auth] Could not send the first verification code after sign-up", error);
+    }
     return {
         requiresEmailVerification: true,
         email,

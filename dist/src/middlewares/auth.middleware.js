@@ -8,7 +8,7 @@ const prisma_1 = require("../config/prisma");
 const ApiError_1 = require("../utils/ApiError");
 const jwt_1 = require("../utils/jwt");
 const tokenBlacklist_1 = require("../utils/tokenBlacklist");
-async function authenticate(req, _res, next) {
+async function authenticate(req, res, next) {
     const authorization = req.headers.authorization;
     if (!authorization?.startsWith("Bearer ")) {
         return next(ApiError_1.ApiError.unauthorized("Missing or invalid authorization header"));
@@ -36,6 +36,7 @@ async function authenticate(req, _res, next) {
                 isActive: true,
                 platformRole: true,
                 preferredLanguage: true,
+                passwordChangedAt: true,
             },
         });
         if (!user || !user.isActive) {
@@ -50,6 +51,13 @@ async function authenticate(req, _res, next) {
             tokenJti: payload.jti ?? "",
             tokenExpiresAt: payload.exp ?? 0,
         };
+        if (!req.path.endsWith("/logout") && (0, jwt_1.shouldRenewAuthToken)(payload, user.passwordChangedAt)) {
+            res.setHeader(jwt_1.RENEWED_TOKEN_HEADER, (0, jwt_1.signAuthToken)({
+                userId: payload.userId,
+                activeOrganizationId: payload.activeOrganizationId,
+                role: payload.role,
+            }));
+        }
         next();
     }
     catch (error) {

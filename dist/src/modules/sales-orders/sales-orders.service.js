@@ -1,6 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ACTIVE_DRIVER_ORDER_STATUSES = exports.STALE_READY_ORDER_MAX_AGE_MS = void 0;
+exports.ACTIVE_DRIVER_ORDER_STATUSES = exports.FINISHED_BY_DRIVER_STATUSES = exports.STALE_READY_ORDER_MAX_AGE_MS = void 0;
+exports.isWithinAutoDispatchWindow = isWithinAutoDispatchWindow;
+exports.returnOrderStock = returnOrderStock;
 exports.listSalesOrders = listSalesOrders;
 exports.createSalesOrder = createSalesOrder;
 exports.getSalesOrderById = getSalesOrderById;
@@ -14,20 +16,26 @@ exports.parseDeliveryAddressCoords = parseDeliveryAddressCoords;
 exports.parseDeclinedDriverIds = parseDeclinedDriverIds;
 exports.findNearestFreeDriver = findNearestFreeDriver;
 exports.findNearestUnassignedOrderForDriver = findNearestUnassignedOrderForDriver;
+exports.describeAutoAssignFailure = describeAutoAssignFailure;
+exports.autoAssignFailureSentence = autoAssignFailureSentence;
 exports.notifyStaffOfAutoAssignFailure = notifyStaffOfAutoAssignFailure;
 exports.notifyStaffOwnDriverNeeded = notifyStaffOwnDriverNeeded;
 exports.markSalesOrderReady = markSalesOrderReady;
 exports.dispatchSalesOrder = dispatchSalesOrder;
+exports.getDriverReplacement = getDriverReplacement;
+exports.replaceSalesOrderDriver = replaceSalesOrderDriver;
 exports.assignDriverToSalesOrder = assignDriverToSalesOrder;
 exports.proposePartialFulfilment = proposePartialFulfilment;
 exports.acceptPartialFulfilment = acceptPartialFulfilment;
 exports.declinePartialFulfilment = declinePartialFulfilment;
 exports.expirePartialFulfilment = expirePartialFulfilment;
+const node_crypto_1 = require("node:crypto");
 const client_1 = require("@prisma/client");
 const prisma_1 = require("../../config/prisma");
 const env_1 = require("../../config/env");
 const decimal_1 = require("../../utils/decimal");
 const ApiError_1 = require("../../utils/ApiError");
+const addItems_1 = require("../../utils/addItems");
 const entityFieldTranslations_1 = require("../../utils/entityFieldTranslations");
 const guards_1 = require("../../utils/guards");
 const json_1 = require("../../utils/json");
@@ -35,13 +43,24 @@ const numbering_1 = require("../../utils/numbering");
 const pagination_1 = require("../../utils/pagination");
 const orderPayment_1 = require("../../utils/orderPayment");
 const partialFulfilment_1 = require("../../utils/partialFulfilment");
+const photoItems_1 = require("../../utils/photoItems");
 const audit_service_1 = require("../audit/audit.service");
+const add_items_service_1 = require("./add-items.service");
 const inventory_service_1 = require("../inventory/inventory.service");
 const order_event_webhook_service_1 = require("../../services/order-event-webhook.service");
 const push_notification_service_1 = require("../../services/push-notification.service");
 const notifications_service_1 = require("../notifications/notifications.service");
 const dispatch_service_1 = require("../dispatch/dispatch.service");
+/**
+ * Automatic dispatch (the dispatch tick, a driver coming online, a decline/timeout re-match) only
+ * tries READY orders packed within this window — measured from readyAt, falling back to createdAt
+ * for rows that predate it. Older ones are only dispatched when the shop asks again ("Find a
+ * driver"), which considers that order whatever its age (see dispatchAndReport).
+ */
 exports.STALE_READY_ORDER_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+function isWithinAutoDispatchWindow(order, now = Date.now()) {
+    return (order.readyAt ?? order.createdAt).getTime() >= now - exports.STALE_READY_ORDER_MAX_AGE_MS;
+}
 const INTERACTIVE_TRANSACTION_OPTIONS = {
     maxWait: 10_000,
     timeout: 30_000,
@@ -68,6 +87,12 @@ async function prepareSalesOrderItems(organizationId, items) {
             throw ApiError_1.ApiError.badRequest("Unit price cannot be negative");
         }
         const lineBase = quantity.mul(unitPrice);
+        if (taxRate.isNegative() || taxRate.greaterThan(100)) {
+            throw ApiError_1.ApiError.badRequest("Tax rate must be between 0 and 100");
+        }
+        if (discountAmount.isNegative() || discountAmount.greaterThan(lineBase)) {
+            throw ApiError_1.ApiError.badRequest("Discount cannot be more than the price of the item");
+        }
         const taxAmount = lineBase.mul(taxRate).div(100);
         const lineTotal = lineBase.minus(discountAmount).plus(taxAmount);
         subtotal = subtotal.plus(lineBase);
@@ -132,7 +157,19 @@ function ensureEditableStatus(status) {
  * from the order (see confirmSalesOrder's own comment for the race this closes).
  */
 async function deductStockForSalesOrder(tx, params) {
+    // No stock to move for a product that is untracked or was deleted after the customer ordered it.
+    // Letting either fail here left the shop with an order it could never confirm.
+    const counted = new Set((await tx.productVariant.findMany({
+        where: {
+            id: { in: params.order.items.map((item) => item.variantId) },
+            deletedAt: null,
+            product: { deletedAt: null, trackInventory: true },
+        },
+        select: { id: true },
+    })).map((variant) => variant.id));
     for (const item of params.order.items) {
+        if (!counted.has(item.variantId))
+            continue;
         await (0, inventory_service_1.applyStockMovement)(tx, {
             organizationId: params.organizationId,
             branchId: params.order.branchId,
@@ -143,6 +180,44 @@ async function deductStockForSalesOrder(tx, params) {
             quantityDelta: (0, decimal_1.toDecimal)(item.quantity).negated(),
             unitCost: item.variant.costPrice ?? undefined,
             note: params.order.notes ?? undefined,
+            createdById: params.actorUserId ?? undefined,
+        });
+    }
+}
+/**
+ * Puts back exactly what the ledger says this order took: nothing for a product that was not
+ * tracked at confirm time. A product deleted since then has no stock left to restore (and used to
+ * make the order impossible to cancel).
+ */
+async function returnOrderStock(tx, params) {
+    const { organizationId, order } = params;
+    const taken = new Map();
+    const movements = await tx.inventoryLedger.findMany({
+        where: {
+            organizationId,
+            referenceType: client_1.ReferenceType.SALES_ORDER,
+            referenceId: order.id,
+            variant: { deletedAt: null, product: { deletedAt: null } },
+        },
+        select: { variantId: true, quantityDelta: true },
+    });
+    for (const movement of movements) {
+        taken.set(movement.variantId, (0, decimal_1.toDecimal)(taken.get(movement.variantId)).minus(movement.quantityDelta));
+    }
+    for (const [variantId, quantity] of taken) {
+        if (quantity.lessThanOrEqualTo(0))
+            continue;
+        await (0, inventory_service_1.applyStockMovement)(tx, {
+            organizationId,
+            branchId: order.branchId,
+            variantId,
+            movementType: client_1.StockMovementType.SALE_CANCEL,
+            referenceType: client_1.ReferenceType.SALES_ORDER,
+            referenceId: order.id,
+            quantityDelta: quantity,
+            allowUntracked: true,
+            unitCost: order.items.find((item) => item.variantId === variantId)?.variant.costPrice ?? undefined,
+            note: params.note,
             createdById: params.actorUserId ?? undefined,
         });
     }
@@ -164,6 +239,8 @@ async function listSalesOrders(organizationId, query) {
             ? {
                 OR: [
                     { orderNumber: { contains: query.search } },
+                    { externalOrderNumber: { contains: query.search } },
+                    { customer: { phone: { contains: query.search } } },
                     { customer: { name: { contains: query.search } } },
                 ],
             }
@@ -285,6 +362,7 @@ async function getSalesOrderById(organizationId, orderId) {
 async function updateSalesOrder(organizationId, orderId, actorUserId, input) {
     const existing = await getSalesOrderById(organizationId, orderId);
     ensureEditableStatus(existing.status);
+    (0, add_items_service_1.assertCustomerNotAddingItems)(existing);
     if (input.branchId) {
         await (0, guards_1.assertBranchInOrg)(prisma_1.prisma, organizationId, input.branchId);
     }
@@ -307,7 +385,7 @@ async function updateSalesOrder(organizationId, orderId, actorUserId, input) {
         // transactions after their claim (see confirmSalesOrder/cancelSalesOrder) so this and those
         // fixes close both directions of the same race.
         const { count } = await tx.salesOrder.updateMany({
-            where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES } },
+            where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES }, ...(0, addItems_1.notAddingItemsWhere)() },
             data: {
                 ...(input.branchId ? { branchId: input.branchId } : {}),
                 ...(input.customerId !== undefined ? { customerId: input.customerId || null } : {}),
@@ -317,10 +395,10 @@ async function updateSalesOrder(organizationId, orderId, actorUserId, input) {
                 ...(input.notes !== undefined ? { notes: input.notes || null } : {}),
                 ...(prepared
                     ? {
-                        subtotal: prepared.totals.subtotal,
+                        subtotal: prepared.totals.subtotal.plus((0, photoItems_1.acceptedPhotoTotal)(existing.photoItems)),
                         taxTotal: prepared.totals.taxTotal,
                         discountTotal: prepared.totals.discountTotal,
-                        total: prepared.totals.total,
+                        total: prepared.totals.total.plus((0, photoItems_1.acceptedPhotoTotal)(existing.photoItems)),
                     }
                     : {}),
             },
@@ -379,6 +457,7 @@ async function confirmSalesOrder(organizationId, orderId, actorUserId) {
     if (!EDITABLE_ORDER_STATUSES.includes(order.status)) {
         throw ApiError_1.ApiError.badRequest("Only draft or pending orders can be confirmed");
     }
+    (0, add_items_service_1.assertCustomerNotAddingItems)(order);
     const proposal = (0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress);
     // A proposal the customer has not answered yet must not be confirmable. Without this, a shop
     // that proposed "3 of the 5" and then hit Confirm would commit — and deduct stock for — the
@@ -386,7 +465,12 @@ async function confirmSalesOrder(organizationId, orderId, actorUserId) {
     if (proposal?.state === "AWAITING_CUSTOMER") {
         throw ApiError_1.ApiError.conflict("This order is waiting for the customer to accept or decline your revised order");
     }
-    const confirmed = await prisma_1.prisma.$transaction(async (tx) => {
+    if ((0, photoItems_1.hasOpenPhotoItems)(order.photoItems)) {
+        throw ApiError_1.ApiError.conflict((0, photoItems_1.parsePhotoItems)(order.photoItems)?.state === "AWAITING_SHOP"
+            ? "Send prices for the photo items before confirming"
+            : "This order is waiting for the customer to accept your prices");
+    }
+    const confirmed = await (0, inventory_service_1.runStockTransaction)(async (tx) => {
         // Guard against a concurrent confirm racing this same transition (e.g. a double-click or a
         // duplicated webhook retry): claim the row atomically before touching stock. `updateMany`
         // compiles to a single atomic `UPDATE ... WHERE` statement, so the status predicate and the
@@ -396,7 +480,8 @@ async function confirmSalesOrder(organizationId, orderId, actorUserId) {
         // the same order. (Unlike `assignDriverToSalesOrder` below, this doesn't need a cross-row
         // NOT EXISTS check, so the plain compare-and-swap here was never Postgres-specific.)
         const { count } = await tx.salesOrder.updateMany({
-            where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES } },
+            // The customer may tap "Add more items" at this very moment: whoever writes first wins.
+            where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES }, ...(0, addItems_1.notAddingItemsWhere)() },
             data: {
                 status: client_1.SalesOrderStatus.CONFIRMED,
                 confirmedAt: new Date(),
@@ -404,7 +489,7 @@ async function confirmSalesOrder(organizationId, orderId, actorUserId) {
             },
         });
         if (count === 0) {
-            throw ApiError_1.ApiError.conflict("Order is no longer draft/pending — it may have already been confirmed");
+            throw ApiError_1.ApiError.conflict("This order just changed — it may be confirmed already, or the customer is adding items. Open it again.");
         }
         // Bug fix: re-read the order's CURRENT items/branch inside the transaction, right after the
         // atomic claim above, instead of using `order` (read before this transaction even started —
@@ -461,7 +546,7 @@ async function confirmSalesOrder(organizationId, orderId, actorUserId) {
  * `null` round-trips cleanly through `createAuditLog`'s already-nullable `actorUserId` — real
  * staff-initiated rejects (the controller) continue to pass a real string.
  */
-async function rejectSalesOrder(organizationId, orderId, actorUserId, rejectionReason) {
+async function rejectSalesOrder(organizationId, orderId, actorUserId, rejectionReason, options = {}) {
     const order = await getSalesOrderById(organizationId, orderId);
     if (DELIVERED_OR_RETURNED_STATUSES.includes(order.status)) {
         throw ApiError_1.ApiError.badRequest("Delivered or returned orders cannot be rejected");
@@ -489,6 +574,9 @@ async function rejectSalesOrder(organizationId, orderId, actorUserId, rejectionR
     if (count === 0) {
         throw ApiError_1.ApiError.conflict("Order is no longer draft/pending — it may have already been confirmed or rejected");
     }
+    // A rejected order's open partial-fulfilment question is moot — clear it so NearCart stops
+    // showing the customer "waiting for your approval" (audit 2026-12-09).
+    await (0, partialFulfilment_1.clearOpenPartialFulfilment)(prisma_1.prisma, orderId);
     const updated = await prisma_1.prisma.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
     await (0, entityFieldTranslations_1.syncEntityFieldTranslations)(prisma_1.prisma, {
         organizationId,
@@ -509,7 +597,12 @@ async function rejectSalesOrder(organizationId, orderId, actorUserId, rejectionR
         void (0, order_event_webhook_service_1.notifyOrderEvent)({
             externalOrderId: updated.externalOrderId,
             status: updated.status,
-            eventType: "REJECTED",
+            // The confirmation-deadline sweep is not the shop saying no — NearCart words AUTO_CANCELLED
+            // as "the shop did not confirm in time" instead of "the shop was unable to accept". The
+            // status stays REJECTED, which NearCart maps the same way for both events.
+            eventType: options.photoPricesExpired ? "PHOTO_PRICES_EXPIRED" : options.autoCancelled ? "AUTO_CANCELLED" : "REJECTED",
+            // Shown to the customer on their order (2026-12-10 — it never left this backend before).
+            rejectionReason: options.autoCancelled ? null : updated.rejectionReason,
         });
     }
     return updated;
@@ -525,7 +618,11 @@ async function rejectSalesOrder(organizationId, orderId, actorUserId, rejectionR
  * chosen below) plus the `meta` note is what actually distinguishes "cancelled via the customer
  * app" for reporting — not a fake user id.
  */
-async function cancelSalesOrder(organizationId, orderId, actorUserId) {
+async function cancelSalesOrder(organizationId, orderId, actorUserId, 
+// `waitingSince`: the customer gave up waiting — only an order packed by that time and still
+// without a driver, or confirmed by then and still not packed, may be claimed, decided by the
+// same atomic write.
+options = {}) {
     const order = await getSalesOrderById(organizationId, orderId);
     if (CLOSED_ORDER_STATUSES.includes(order.status)) {
         throw ApiError_1.ApiError.badRequest("Order is already closed");
@@ -533,7 +630,7 @@ async function cancelSalesOrder(organizationId, orderId, actorUserId) {
     if (DELIVERED_OR_RETURNED_STATUSES.includes(order.status)) {
         throw ApiError_1.ApiError.badRequest("Delivered or returned orders cannot be cancelled in this flow");
     }
-    const cancelled = await prisma_1.prisma.$transaction(async (tx) => {
+    const cancelled = await (0, inventory_service_1.runStockTransaction)(async (tx) => {
         // Bug fixed: this previously decided whether to reverse stock, and then whether to write
         // CANCELLED at all, purely from the `order` snapshot read by `getSalesOrderById` BEFORE this
         // transaction started — with no re-check of status at write time. That's a TOCTOU race against
@@ -551,10 +648,24 @@ async function cancelSalesOrder(organizationId, orderId, actorUserId) {
         // assignDriverToSalesOrder). Only the branch whose `updateMany` actually matched a row tells us
         // which prior state we truly claimed — not the pre-transaction snapshot.
         const deductedClaim = await tx.salesOrder.updateMany({
-            where: { id: orderId, organizationId, status: { in: CANCELLABLE_STOCK_REVERSAL_STATUSES } },
+            where: options.waitingSince
+                ? {
+                    id: orderId,
+                    organizationId,
+                    OR: [
+                        { status: client_1.SalesOrderStatus.READY, assignedDriverId: null, readyAt: { lte: options.waitingSince } },
+                        { status: client_1.SalesOrderStatus.CONFIRMED, confirmedAt: { lte: options.waitingSince } },
+                    ],
+                }
+                : { id: orderId, organizationId, status: { in: options.beforePickupOnly
+                            ? CANCELLABLE_STOCK_REVERSAL_STATUSES.filter((status) => status !== client_1.SalesOrderStatus.OUT_FOR_DELIVERY)
+                            : CANCELLABLE_STOCK_REVERSAL_STATUSES } },
             data: { status: client_1.SalesOrderStatus.CANCELLED },
         });
         const stockWasDeducted = deductedClaim.count > 0;
+        if (!stockWasDeducted && options.waitingSince) {
+            throw ApiError_1.ApiError.conflict("Order can no longer be cancelled — it has just moved on");
+        }
         if (!stockWasDeducted) {
             const undeductedClaim = await tx.salesOrder.updateMany({
                 where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES } },
@@ -564,6 +675,8 @@ async function cancelSalesOrder(organizationId, orderId, actorUserId) {
                 throw ApiError_1.ApiError.conflict("Order can no longer be cancelled — its status changed concurrently");
             }
         }
+        // Same as reject: a cancelled order's open partial-fulfilment question is moot.
+        await (0, partialFulfilment_1.clearOpenPartialFulfilment)(tx, orderId);
         // Bug fix: re-read current items (with variant costPrice) inside the tx, AFTER whichever claim
         // above succeeded, instead of the pre-transaction `order.items` snapshot — see
         // confirmSalesOrder's fuller rationale for this same pattern. Matters here specifically because
@@ -575,20 +688,7 @@ async function cancelSalesOrder(organizationId, orderId, actorUserId) {
             include: { items: { include: { variant: true } } },
         });
         if (stockWasDeducted) {
-            for (const item of updated.items) {
-                await (0, inventory_service_1.applyStockMovement)(tx, {
-                    organizationId,
-                    branchId: updated.branchId,
-                    variantId: item.variantId,
-                    movementType: client_1.StockMovementType.SALE_CANCEL,
-                    referenceType: client_1.ReferenceType.SALES_ORDER,
-                    referenceId: order.id,
-                    quantityDelta: item.quantity,
-                    unitCost: item.variant.costPrice,
-                    note: "Sales order cancelled",
-                    createdById: actorUserId ?? undefined,
-                });
-            }
+            await returnOrderStock(tx, { organizationId, order: updated, actorUserId, note: "Sales order cancelled" });
         }
         await (0, audit_service_1.createAuditLog)(tx, {
             organizationId,
@@ -654,12 +754,29 @@ async function deliverSalesOrder(organizationId, orderId, actorUserId) {
             status: client_1.SalesOrderStatus.DELIVERED,
             deliveredAt: new Date(),
             deliveredById: actorUserId,
+            // Cash on delivery / pay at shop is settled at the handover — see isSettledOnDelivery.
+            ...((0, orderPayment_1.isSettledOnDelivery)(order) ? { paymentStatus: client_1.PaymentStatus.PAID } : {}),
         },
     });
     if (count === 0) {
         throw ApiError_1.ApiError.conflict("Order is no longer in a deliverable state — it may have already been delivered or cancelled");
     }
     const updated = await prisma_1.prisma.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
+    // The shop handed it over itself while a driver was still on it (customer collected at the
+    // counter, or the driver's app died). Without this the driver's trip stayed ACTIVE with nothing
+    // left on it and the driver was never told.
+    if (order.assignedDriverId) {
+        void (0, push_notification_service_1.sendPushToDriver)(order.assignedDriverId, {
+            title: "Order completed by the shop",
+            body: `The shop marked order #${order.orderNumber} as delivered — it's off your list.`,
+            data: { salesOrderId: order.id },
+        }).catch((error) => {
+            console.warn(`[sales-orders] Failed to tell driver about shop-delivered order ${order.id}`, error);
+        });
+        void (0, dispatch_service_1.refreshTrip)(order.deliveryTripId)
+            .then(() => (0, dispatch_service_1.runDispatch)("order-delivered-by-shop"))
+            .catch((error) => console.warn(`[sales-orders] Trip refresh after shop deliver failed for ${order.id}`, error));
+    }
     await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
         organizationId,
         actorUserId,
@@ -679,10 +796,14 @@ async function deliverSalesOrder(organizationId, orderId, actorUserId) {
             // carries whatever's already on the row for consistency with that other DELIVERED sender —
             // see NotifyOrderEventInput's doc comment.
             deliveryProofPhotoUrl: updated.deliveryProofPhotoUrl,
+            deliveryProofPhotoUrls: updated.deliveryProofPhotoUrls ?? undefined,
         });
     }
     return updated;
 }
+/** Orders the driver completed the trip for, and is paid for: handed over, or brought back
+ *  because the customer couldn't take them (owner's decision 2026-12-19). */
+exports.FINISHED_BY_DRIVER_STATUSES = [client_1.SalesOrderStatus.DELIVERED, client_1.SalesOrderStatus.RETURNED];
 exports.ACTIVE_DRIVER_ORDER_STATUSES = [
     client_1.SalesOrderStatus.READY,
     client_1.SalesOrderStatus.OUT_FOR_DELIVERY,
@@ -870,6 +991,7 @@ async function findNearestFreeDriver(branchId, excludeDriverIds = []) {
  */
 async function findNearestUnassignedOrderForDriver(driverId, driverLocation) {
     const driver = await prisma_1.prisma.driver.findUnique({ where: { id: driverId }, select: { shopBranchId: true } });
+    const freshSince = new Date(Date.now() - exports.STALE_READY_ORDER_MAX_AGE_MS);
     const candidates = await prisma_1.prisma.salesOrder.findMany({
         where: {
             status: client_1.SalesOrderStatus.READY,
@@ -881,7 +1003,8 @@ async function findNearestUnassignedOrderForDriver(driverId, driverLocation) {
             // Hyperlocal orders are same-day. Without an age cap, a READY order nobody ever collected
             // was pushed to whichever driver next came online — on-device 2026-09-20 a driver going
             // online was handed a 5-week-old order. Older ones need a human (shop cancels/reassigns).
-            createdAt: { gte: new Date(Date.now() - exports.STALE_READY_ORDER_MAX_AGE_MS) },
+            // Counted from packing, not checkout — see isWithinAutoDispatchWindow.
+            AND: [{ OR: [{ readyAt: { gte: freshSince } }, { readyAt: null, createdAt: { gte: freshSince } }] }],
             branch: {
                 latitude: { not: null },
                 longitude: { not: null },
@@ -932,6 +1055,67 @@ async function determineAutoAssignFailureReason(branchId) {
     }
     return "NO_DRIVER_AVAILABLE";
 }
+async function describeAutoAssignFailure(branchId) {
+    const branch = await prisma_1.prisma.branch.findUnique({
+        where: { id: branchId },
+        select: { latitude: true, longitude: true },
+    });
+    if (!branch || branch.latitude == null || branch.longitude == null) {
+        return { code: "NO_BRANCH_COORDINATES" };
+    }
+    const online = await prisma_1.prisma.driver.findMany({
+        where: {
+            isAvailableForAssignment: true,
+            status: client_1.DriverStatus.VERIFIED,
+            OR: [{ shopBranchId: null }, { shopBranchId: branchId }],
+        },
+        select: {
+            lastKnownLatitude: true,
+            lastKnownLongitude: true,
+            lastLocationAt: true,
+            _count: { select: { assignedOrders: { where: { status: { in: exports.ACTIVE_DRIVER_ORDER_STATUSES } } } } },
+        },
+    });
+    if (online.length === 0)
+        return { code: "NO_DRIVER_ONLINE" };
+    const staleBefore = Date.now() - env_1.env.DRIVER_LOCATION_STALE_MINUTES * 60_000;
+    const located = online.filter((d) => d.lastKnownLatitude != null &&
+        d.lastKnownLongitude != null &&
+        d.lastLocationAt != null &&
+        d.lastLocationAt.getTime() >= staleBefore);
+    if (located.length === 0)
+        return { code: "NO_RECENT_LOCATION", onlineCount: online.length };
+    const free = located.filter((d) => d._count.assignedOrders === 0);
+    if (free.length === 0)
+        return { code: "ALL_BUSY", onlineCount: located.length };
+    const origin = { latitude: branch.latitude, longitude: branch.longitude };
+    const nearestKm = Math.min(...free.map((d) => haversineDistanceKm(origin, { latitude: d.lastKnownLatitude, longitude: d.lastKnownLongitude })));
+    if (nearestKm > env_1.env.DRIVER_MATCH_RADIUS_KM) {
+        return {
+            code: "OUT_OF_RANGE",
+            nearestKm: Math.round(nearestKm * 10) / 10,
+            radiusKm: env_1.env.DRIVER_MATCH_RADIUS_KM,
+        };
+    }
+    // A free driver is in range but wasn't picked: they declined this order, or dispatch lost a race.
+    return { code: "NOT_MATCHED" };
+}
+function autoAssignFailureSentence(detail) {
+    switch (detail.code) {
+        case "NO_BRANCH_COORDINATES":
+            return "your shop has no map location set, so drivers can't be matched";
+        case "NO_DRIVER_ONLINE":
+            return "no delivery partner is online right now";
+        case "NO_RECENT_LOCATION":
+            return "drivers are online but their phones haven't shared a location recently";
+        case "ALL_BUSY":
+            return "every nearby driver is busy on another delivery";
+        case "OUT_OF_RANGE":
+            return `the nearest free driver is ${detail.nearestKm} km away (limit ${detail.radiusKm} km)`;
+        case "NOT_MATCHED":
+            return "no free driver has taken it yet";
+    }
+}
 /**
  * Fix (2026-08-07, E2E_SCENARIOS_CONTEXTUAL.md B6 / FAILURE_EDGECASES.md C4): previously, when
  * auto-assignment found no match, a READY order was left completely invisible — no audit log
@@ -952,26 +1136,31 @@ async function determineAutoAssignFailureReason(branchId) {
 async function notifyStaffOfAutoAssignFailure(organizationId, order) {
     try {
         const reason = await determineAutoAssignFailureReason(order.branchId);
+        const detail = await describeAutoAssignFailure(order.branchId);
+        // Dispatch keeps retrying on its own tick only inside the automatic-dispatch window (see
+        // STALE_READY_ORDER_MAX_AGE_MS); past it, "we'll keep looking" was a promise nobody kept.
+        const autoRetry = isWithinAutoDispatchWindow(order);
         await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
             organizationId,
             action: client_1.AuditAction.ORDER_AUTOASSIGN_FAILED,
             entityType: "SalesOrder",
             entityId: order.id,
-            meta: { reason },
+            meta: { reason, detail, autoRetry },
         });
         const title = "Driver auto-assignment failed";
-        const body = `Order #${order.orderNumber} is ready but no driver could be auto-assigned — assign manually.`;
-        const data = { salesOrderId: order.id, reason };
-        void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, {
-            title,
-            body,
-            data,
-            channelId: "order_alert",
-        }).catch((error) => {
+        // Dispatch keeps retrying on its own tick, so "assign manually" was misleading on its own.
+        const body = detail.code === "NO_BRANCH_COORDINATES"
+            ? `Order #${order.orderNumber} is ready but ${autoAssignFailureSentence(detail)}. Set it in Branches, or use your own driver.`
+            : autoRetry
+                ? `Order #${order.orderNumber} is ready but ${autoAssignFailureSentence(detail)}. We'll keep looking — or send your own driver.`
+                : `Order #${order.orderNumber} is ready but ${autoAssignFailureSentence(detail)}. It has been waiting over a day, so we've stopped looking on our own — tap Find a driver to try again, or send your own driver.`;
+        const data = { salesOrderId: order.id, reason, detailCode: detail.code };
+        void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => {
             console.warn(`[sales-orders] Failed to push auto-assign-failure alert to org staff for order ${order.id}`, error);
         });
         await (0, notifications_service_1.recordNotificationLog)(prisma_1.prisma, {
             organizationId,
+            branchId: order.branchId,
             type: client_1.NotificationLogType.ORDER_AUTOASSIGN_FAILED,
             title,
             body,
@@ -1005,11 +1194,12 @@ async function notifyStaffOwnDriverNeeded(organizationId, order, reason, driverN
                 ? `${who} didn't respond to order #${order.orderNumber}. Pick another of your drivers or let NearCart choose.`
                 : `Order #${order.orderNumber} is packed but your driver couldn't take it. Pick another driver or let NearCart choose.`;
         const data = { salesOrderId: order.id, reason: `OWN_DRIVER_${reason}` };
-        void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, { title, body, data, channelId: "order_alert" }).catch((error) => {
+        void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => {
             console.warn(`[sales-orders] Failed to push own-driver alert for order ${order.id}`, error);
         });
         await (0, notifications_service_1.recordNotificationLog)(prisma_1.prisma, {
             organizationId,
+            branchId: order.branchId,
             type: client_1.NotificationLogType.ORDER_AUTOASSIGN_FAILED,
             title,
             body,
@@ -1058,17 +1248,21 @@ async function assertOwnDriverAvailable(branchId, driverId) {
  * the customer was charged one trip. Only while a sibling is still alive; if every other shop of
  * the checkout was rejected/cancelled the order is an ordinary one again.
  */
-async function assertNotCombinedDelivery(order) {
+async function hasLiveBasketSiblings(db, order) {
     if (!order.combinedDelivery || !order.checkoutGroupId)
-        return;
-    const liveSiblings = await prisma_1.prisma.salesOrder.count({
+        return false;
+    const sibling = await db.salesOrder.findFirst({
         where: {
             checkoutGroupId: order.checkoutGroupId,
             id: { not: order.id },
             status: { notIn: [client_1.SalesOrderStatus.CANCELLED, client_1.SalesOrderStatus.REJECTED] },
         },
+        select: { id: true },
     });
-    if (liveSiblings > 0) {
+    return sibling !== null;
+}
+async function assertNotCombinedDelivery(order) {
+    if (await hasLiveBasketSiblings(prisma_1.prisma, order)) {
         throw ApiError_1.ApiError.badRequest("This order is delivered together with the customer's order from another shop, so NearCart's driver will collect it.");
     }
 }
@@ -1077,7 +1271,9 @@ async function assertNotCombinedDelivery(order) {
  * row), held on purpose (waiting to combine — not a failure), or left without a driver.
  */
 async function dispatchAndReport(organizationId, orderId, reason) {
-    await (0, dispatch_service_1.runDispatch)(reason);
+    // The shop asked for THIS order: the run must consider it even past the automatic-dispatch age
+    // cap, or "Find a driver" on an older order could never succeed.
+    await (0, dispatch_service_1.runDispatch)(reason, { orderIds: [orderId] });
     const current = await prisma_1.prisma.salesOrder.findFirst({
         where: { id: orderId, organizationId },
         include: {
@@ -1177,6 +1373,13 @@ async function markSalesOrderReady(organizationId, orderId, actorUserId, dispatc
             return updated;
         }
     }
+    // A counter sale (walk-in/phone/WhatsApp entered by staff) has no delivery address, so no
+    // driver can ever be matched to it — the dispatcher skips it. Before this check every such
+    // "Mark ready" still ended in a loud "Driver auto-assignment failed — assign manually" push and
+    // alert for an order nobody meant to deliver.
+    if (updated.source !== client_1.OrderSource.APP && !deliveryCoords) {
+        return updated;
+    }
     // Dispatch (2026-09-26): the batching dispatcher decides — assign now (alone, with the rest of the
     // customer's basket, or stacked for Saver), or hold briefly to combine. Best-effort: a failure
     // leaves the order READY and unassigned, and the dispatch tick retries every few seconds.
@@ -1235,6 +1438,133 @@ async function dispatchSalesOrder(organizationId, orderId, actorUserId, dispatch
     return current;
 }
 /**
+ * Whether staff may take this order away from its driver. A shared trip moves as a whole, so only
+ * while the driver has collected nothing on it, and only to a driver the dispatcher picks
+ * (`poolOnly`): a shop's own driver can't collect another shop's order.
+ */
+async function getDriverReplacement(db, order, canAccess) {
+    if (order.status !== client_1.SalesOrderStatus.READY || order.pickedUpAt || !order.assignedDriverId || !order.assignedAt)
+        return null;
+    const siblings = order.deliveryTripId
+        ? await db.salesOrder.findMany({
+            where: { deliveryTripId: order.deliveryTripId, id: { not: order.id }, status: { in: exports.ACTIVE_DRIVER_ORDER_STATUSES } },
+            select: { id: true, organizationId: true, branchId: true, status: true, pickedUpAt: true, externalOrderId: true, declinedByDriverIds: true },
+        })
+        : [];
+    if (siblings.some((sibling) => sibling.status !== client_1.SalesOrderStatus.READY || sibling.pickedUpAt || !canAccess(sibling)))
+        return null;
+    return { siblings, poolOnly: siblings.length > 0 || (await hasLiveBasketSiblings(db, order)) };
+}
+/**
+ * Release exactly the assignment shown to staff, then hand the order to the shop's chosen own
+ * driver or ask the pool. An own driver who can't take it is refused before anything changes.
+ */
+async function replaceSalesOrderDriver(organizationId, orderId, actorUserId, expected, canAccess) {
+    const driverId = expected.expectedDriverId;
+    const assignedAt = new Date(expected.expectedAssignedAt);
+    // The old assignment is the idempotency key; there can only be one release of it.
+    const releaseId = `staff-driver-release-${(0, node_crypto_1.createHash)("sha256")
+        .update(JSON.stringify([orderId, driverId, assignedAt.toISOString()])).digest("hex")}`;
+    const ownDriverId = expected.dispatchMode === client_1.DriverDispatchMode.OWN_DRIVER ? expected.driverId : undefined;
+    if (ownDriverId && !(await prisma_1.prisma.auditLog.findUnique({ where: { id: releaseId }, select: { id: true } }))) {
+        const order = await getSalesOrderById(organizationId, orderId);
+        if (ownDriverId === driverId)
+            throw ApiError_1.ApiError.badRequest("Pick a different driver.");
+        await assertOwnDriverAvailable(order.branchId, ownDriverId);
+    }
+    const released = await prisma_1.prisma.$transaction(async (tx) => {
+        const previous = await tx.auditLog.findUnique({ where: { id: releaseId }, select: { id: true } });
+        if (previous)
+            return null;
+        const order = await tx.salesOrder.findFirst({ where: { id: orderId, organizationId } });
+        if (!order)
+            throw ApiError_1.ApiError.notFound("Sales order not found");
+        if (!canAccess(order))
+            throw ApiError_1.ApiError.forbidden("You do not have access to this branch");
+        const replacement = order.assignedDriverId === driverId && order.assignedAt?.getTime() === assignedAt.getTime()
+            ? await getDriverReplacement(tx, order, canAccess)
+            : null;
+        if (!replacement)
+            throw ApiError_1.ApiError.conflict("This assignment changed or cannot be replaced here. Refresh the order.");
+        if (ownDriverId && replacement.poolOnly) {
+            throw ApiError_1.ApiError.badRequest("This driver collects several orders on one trip, so NearCart picks the next driver.");
+        }
+        const { count } = await tx.salesOrder.updateMany({
+            where: {
+                id: orderId, organizationId, status: client_1.SalesOrderStatus.READY, pickedUpAt: null,
+                assignedDriverId: driverId, assignedAt, deliveryTripId: order.deliveryTripId,
+            },
+            data: {
+                assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null,
+                deliveryTripId: null,
+                driverDispatchMode: ownDriverId ? client_1.DriverDispatchMode.OWN_DRIVER : client_1.DriverDispatchMode.NEARCART,
+                declinedByDriverIds: [...new Set([...parseDeclinedDriverIds(order.declinedByDriverIds), driverId])],
+            },
+        });
+        if (count !== 1)
+            throw ApiError_1.ApiError.conflict("This assignment changed. Refresh the order.");
+        await (0, audit_service_1.createAuditLog)(tx, {
+            id: releaseId, organizationId, actorUserId, action: client_1.AuditAction.UPDATE,
+            entityType: "SalesOrder", entityId: orderId,
+            before: { assignedDriverId: driverId, assignedAt, deliveryTripId: order.deliveryTripId },
+            after: { assignedDriverId: null },
+            meta: expected.reason
+                ? { reason: "STAFF_REPLACED", staffReason: expected.reason }
+                : { reason: "STAFF_REPORTED_NO_SHOW" },
+        });
+        for (const sibling of replacement.siblings) {
+            const released = await tx.salesOrder.updateMany({
+                where: { id: sibling.id, deliveryTripId: order.deliveryTripId, assignedDriverId: driverId, status: client_1.SalesOrderStatus.READY, pickedUpAt: null },
+                data: {
+                    assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null, deliveryTripId: null,
+                    declinedByDriverIds: [...new Set([...parseDeclinedDriverIds(sibling.declinedByDriverIds), driverId])],
+                },
+            });
+            if (released.count !== 1)
+                throw ApiError_1.ApiError.conflict("This trip changed. Refresh the order.");
+            await (0, audit_service_1.createAuditLog)(tx, {
+                organizationId: sibling.organizationId, actorUserId, action: client_1.AuditAction.ORDER_DRIVER_DECLINE,
+                entityType: "SalesOrder", entityId: sibling.id,
+                before: { assignedDriverId: driverId, deliveryTripId: order.deliveryTripId },
+                after: { assignedDriverId: null },
+                meta: { reason: "STAFF_REPLACED", requestedOnOrderId: orderId },
+            });
+        }
+        return { ...order, siblings: replacement.siblings };
+    }, INTERACTIVE_TRANSACTION_OPTIONS);
+    if (!released)
+        return getSalesOrderById(organizationId, orderId);
+    await (0, dispatch_service_1.refreshTrip)(released.deliveryTripId);
+    for (const sibling of released.siblings) {
+        if (sibling.externalOrderId)
+            void (0, order_event_webhook_service_1.notifyOrderEvent)({ externalOrderId: sibling.externalOrderId, status: client_1.SalesOrderStatus.READY, eventType: "DRIVER_UNASSIGNED" });
+    }
+    void (0, push_notification_service_1.sendPushToDriver)(driverId, {
+        title: "Pickup assignment ended",
+        body: `The shop requested another driver for order #${released.orderNumber}${released.siblings.length ? " and the rest of this trip" : ""}.`,
+        data: { type: "ORDER_UNASSIGNED", orderId },
+        channelId: "order_alert",
+    }).catch((error) => console.warn("[sales-orders] Failed to notify replaced driver", error));
+    try {
+        if (ownDriverId)
+            return await assignDriverToSalesOrder(organizationId, orderId, actorUserId, ownDriverId);
+        const outcome = await dispatchAndReport(organizationId, orderId, "staff-driver-replacement");
+        if (outcome.assigned && outcome.order)
+            return outcome.order;
+    }
+    catch (error) {
+        console.warn(`[sales-orders] Replacement dispatch failed for ${orderId}`, error);
+    }
+    const current = await getSalesOrderById(organizationId, orderId);
+    // Lost a race since the check above: the order waits for the shop to pick again.
+    if (ownDriverId && !current.assignedDriverId)
+        void notifyStaffOwnDriverNeeded(organizationId, current, "UNAVAILABLE");
+    if (!current.assignedDriverId && current.status === client_1.SalesOrderStatus.READY && current.externalOrderId) {
+        void (0, order_event_webhook_service_1.notifyOrderEvent)({ externalOrderId: current.externalOrderId, status: current.status, eventType: "DRIVER_UNASSIGNED" });
+    }
+    return current;
+}
+/**
  * Assigns a driver to a READY order. Drivers are a platform-wide pool (a standalone `Driver`
  * model, not an OrganizationMembership) — see PHASE1_REQUIREMENTS.md's locked 2026-07-24 decision
  * — so any org's staff may assign any VERIFIED driver, without an organization-membership check
@@ -1258,9 +1588,12 @@ async function assignDriverToSalesOrder(organizationId, orderId, actorUserId, dr
     if (actorUserId) {
         await assertNotCombinedDelivery(order);
     }
+    if (order.assignedDriverId) {
+        throw ApiError_1.ApiError.conflict("This order already has a driver");
+    }
     const driver = await prisma_1.prisma.driver.findUnique({
         where: { id: driverId },
-        select: { id: true, status: true, shopBranchId: true },
+        select: { id: true, fullName: true, status: true, shopBranchId: true, isAvailableForAssignment: true, lastLocationAt: true },
     });
     if (!driver) {
         throw ApiError_1.ApiError.notFound("Driver not found");
@@ -1276,6 +1609,16 @@ async function assignDriverToSalesOrder(organizationId, orderId, actorUserId, dr
     if (order.driverDispatchMode === client_1.DriverDispatchMode.OWN_DRIVER && driver.shopBranchId !== order.branchId) {
         throw ApiError_1.ApiError.badRequest("This order is set to use your own drivers. Pick one of them or let NearCart choose.");
     }
+    // Audit fix 2026-12-09: a person could hand an order to a driver who was offline (or whose phone
+    // had gone quiet) — the staff picker lists every verified driver — and the order then sat with
+    // nobody until the no-show watchdog released it. Same rule the own-driver picker already had.
+    if (actorUserId) {
+        const isFresh = driver.lastLocationAt != null &&
+            driver.lastLocationAt.getTime() >= Date.now() - env_1.env.DRIVER_LOCATION_STALE_MINUTES * 60_000;
+        if (!driver.isAvailableForAssignment || !isFresh) {
+            throw ApiError_1.ApiError.conflict(`${driver.fullName} is offline right now. Pick an online driver or let NearCart choose.`);
+        }
+    }
     const updated = await prisma_1.prisma.$transaction(async (tx) => {
         // Bug fixed 2026-07-28: this previously took a Postgres row lock via
         // `tx.$queryRaw\`SELECT id FROM "Driver" WHERE id = ${driverId} FOR UPDATE\`` to serialize
@@ -1290,14 +1633,20 @@ async function assignDriverToSalesOrder(organizationId, orderId, actorUserId, dr
         // statement is atomic on SQLite/libSQL regardless of isolation level, so the check-then-set race
         // is closed by the statement itself rather than by a preceding lock. Verified this exact
         // UPDATE...NOT EXISTS shape parses and executes against the live Turso DB.
+        // `"assignedDriverId" IS NULL` (audit fix 2026-12-09): without it an assign that raced the
+        // dispatcher (or a second staff member) silently took the order off the driver who already had
+        // it — that driver was never told, and their trip kept a stop for an order no longer theirs.
         const affected = await tx.$executeRaw `
       UPDATE "SalesOrder"
       SET "assignedDriverId" = ${driverId},
           "assignedById" = ${actorUserId},
-          "assignedAt" = ${new Date()}
+          "assignedAt" = ${new Date()},
+          "assignmentPhotosRequired" = ${env_1.env.DRIVER_PHOTOS_REQUIRED},
+          "assignmentPackageProofRequired" = ${env_1.env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED}
       WHERE "id" = ${orderId}
         AND "organizationId" = ${organizationId}
         AND "status" = ${client_1.SalesOrderStatus.READY}
+        AND "assignedDriverId" IS NULL
         AND NOT EXISTS (
           SELECT 1 FROM "SalesOrder" AS "other"
           WHERE "other"."assignedDriverId" = ${driverId}
@@ -1312,15 +1661,20 @@ async function assignDriverToSalesOrder(organizationId, orderId, actorUserId, dr
             // an incorrect assignment through).
             const stillReady = await tx.salesOrder.findFirst({
                 where: { id: orderId, organizationId, status: client_1.SalesOrderStatus.READY },
-                select: { id: true },
+                select: { id: true, assignedDriverId: true },
             });
             if (!stillReady) {
                 throw ApiError_1.ApiError.conflict("Order is no longer READY — it may have already been assigned or its state changed");
             }
+            if (stillReady.assignedDriverId) {
+                throw ApiError_1.ApiError.conflict("This order already has a driver");
+            }
             throw ApiError_1.ApiError.conflict("Driver already has another active delivery assigned");
         }
-        const result = await tx.salesOrder.findUniqueOrThrow({
+        // Assigned on its own, so it pays its own fare — not the share it had on a trip it left.
+        const result = await tx.salesOrder.update({
             where: { id: orderId },
+            data: { driverDeliveryFee: order.estimatedDistanceKm != null ? (0, decimal_1.toDecimal)(computeDriverFare(order.estimatedDistanceKm)) : null },
             include: {
                 items: true,
                 branch: true,
@@ -1486,7 +1840,8 @@ function buildPartialFulfilmentProposal(order, input) {
     // is changing.
     const lines = order.items.map((item) => recomputeLine(item, requestedById.get(item.id) ?? (0, decimal_1.toDecimal)(item.quantity)));
     const keptLines = lines.filter((line) => line.toQuantity.greaterThan(0));
-    if (keptLines.length === 0) {
+    // Photo items the customer already accepted still make an order on their own.
+    if (keptLines.length === 0 && (0, photoItems_1.acceptedPhotoTotal)(order.photoItems) === 0) {
         throw ApiError_1.ApiError.badRequest("You cannot supply any of this order — reject the order instead of proposing a partial fulfilment");
     }
     const changedLines = lines.filter((line) => !line.toQuantity.equals((0, decimal_1.toDecimal)(line.item.quantity)));
@@ -1518,7 +1873,7 @@ function buildPartialFulfilmentProposal(order, input) {
         lineTotal: roundMoney(decimalToNumber(line.lineTotal)),
     }));
     const totals = sumLines(keptLines);
-    const proposedTotal = roundMoney(decimalToNumber(totals.total));
+    const proposedTotal = roundMoney(decimalToNumber(totals.total) + (0, photoItems_1.acceptedPhotoTotal)(order.photoItems));
     const now = new Date();
     const expiresAt = new Date(now.getTime() + env_1.env.PARTIAL_FULFILMENT_TIMEOUT_MINUTES * 60_000);
     const partialFulfilment = {
@@ -1544,21 +1899,37 @@ function buildPartialFulfilmentProposal(order, input) {
  */
 async function proposePartialFulfilment(organizationId, orderId, actorUserId, input) {
     const order = await getSalesOrderById(organizationId, orderId);
+    // Only a NearCart customer can answer a revised order. A counter sale (walk-in/phone, or any
+    // staff-entered order) has nobody to ask, so a proposal would just sit until the sweep cancelled
+    // the order as "customer did not respond" — edit the order's items instead.
+    if (!order.externalOrderId) {
+        throw ApiError_1.ApiError.badRequest("Only NearCart app orders can be sent back to the customer — edit this order's items instead");
+    }
     if (!EDITABLE_ORDER_STATUSES.includes(order.status)) {
         throw ApiError_1.ApiError.badRequest(order.status === client_1.SalesOrderStatus.CONFIRMED
             ? "This order is already confirmed — a partial fulfilment can only be proposed before you confirm it"
             : `This order can no longer be changed (it is ${order.status.toLowerCase().replace(/_/g, " ")})`);
     }
+    (0, add_items_service_1.assertCustomerNotAddingItems)(order);
+    if ((0, photoItems_1.hasOpenPhotoItems)(order.photoItems)) {
+        throw ApiError_1.ApiError.conflict("Finish the photo items (send prices and wait for the customer) before changing other items");
+    }
     const existing = (0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress);
     if (existing?.state === "AWAITING_CUSTOMER") {
         throw ApiError_1.ApiError.conflict("This order is already waiting for the customer to review a revised order");
     }
+    if (existing?.state === "CUSTOMER_ACCEPTED" || existing?.state === "ACCEPTED") {
+        throw ApiError_1.ApiError.conflict("The customer already approved the revised order. Confirm it or reject the order if you can no longer supply it.");
+    }
     const { partialFulfilment, expiresAt } = buildPartialFulfilmentProposal(order, input);
+    if (order.confirmationDeadlineAt) {
+        partialFulfilment.shopTimeLeftMs = Math.max(0, order.confirmationDeadlineAt.getTime() - Date.now());
+    }
     // Atomic compare-and-swap on status, the same guard every other transition in this file uses:
     // a concurrent confirm/reject/cancel that lands between the checks above and this write must
     // win, not be silently overwritten by a proposal on an order that is no longer open.
     const { count } = await prisma_1.prisma.salesOrder.updateMany({
-        where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES } },
+        where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES }, updatedAt: order.updatedAt },
         data: {
             deliveryAddress: (0, json_1.toNullableJsonValue)((0, partialFulfilment_1.withPartialFulfilment)(order.deliveryAddress, partialFulfilment)),
             // The order is now waiting on a HUMAN, not on the shop, so the shop-SLA deadline the
@@ -1624,16 +1995,12 @@ async function notifyStaffOfPartialResponse(organizationId, order, outcome) {
             },
         }[outcome];
         const data = { salesOrderId: order.id, outcome };
-        void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, {
-            title: copy.title,
-            body: copy.body,
-            data,
-            channelId: "order_alert",
-        }).catch((error) => {
+        void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, { title: copy.title, body: copy.body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => {
             console.warn(`[sales-orders] Failed to push partial-fulfilment ${outcome} alert for order ${order.id}`, error);
         });
         await (0, notifications_service_1.recordNotificationLog)(prisma_1.prisma, {
             organizationId,
+            branchId: order.branchId,
             type: client_1.NotificationLogType.ORDER_PARTIAL_RESPONSE,
             title: copy.title,
             body: copy.body,
@@ -1724,10 +2091,10 @@ async function applyAcceptedPartialFulfilment(tx, orderId, proposal) {
     await tx.salesOrder.update({
         where: { id: orderId },
         data: {
-            subtotal: totals.subtotal,
+            subtotal: totals.subtotal.plus((0, photoItems_1.acceptedPhotoTotal)(claimed.photoItems)),
             taxTotal: totals.taxTotal,
             discountTotal: totals.discountTotal,
-            total: totals.total,
+            total: totals.total.plus((0, photoItems_1.acceptedPhotoTotal)(claimed.photoItems)),
             deliveryAddress: (0, json_1.toNullableJsonValue)(deliveryAddress),
         },
     });
@@ -1760,12 +2127,14 @@ async function acceptPartialFulfilment(organizationId, orderId, revisedPayment) 
     // Same atomic compare-and-swap every other transition in this file uses: a concurrent
     // confirm/reject/cancel that lands first must win rather than be overwritten by a late yes.
     const { count } = await prisma_1.prisma.salesOrder.updateMany({
-        where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES } },
+        where: { id: orderId, organizationId, status: { in: EDITABLE_ORDER_STATUSES }, updatedAt: order.updatedAt },
         data: {
             deliveryAddress: (0, json_1.toNullableJsonValue)((0, partialFulfilment_1.withPartialFulfilment)(order.deliveryAddress, acceptedProposal)),
             // The clock is the shop's again, so the order-confirmation sweep's normal SLA applies from
             // here rather than the proposal's own (now spent) customer window.
-            confirmationDeadlineAt: new Date(Date.now() + PARTIAL_SHOP_CONFIRM_WINDOW_MS),
+            confirmationDeadlineAt: proposal.shopTimeLeftMs != null
+                ? (0, photoItems_1.resumedShopDeadline)(proposal.shopTimeLeftMs)
+                : new Date(Date.now() + PARTIAL_SHOP_CONFIRM_WINDOW_MS),
         },
     });
     if (count === 0) {
@@ -1837,7 +2206,7 @@ async function closePartialFulfilment(organizationId, orderId, outcome) {
         entityId: orderId,
         meta: { source: "marketplace_bridge", reason },
     });
-    void notifyStaffOfPartialResponse(organizationId, cancelled, outcome);
+    await notifyStaffOfPartialResponse(organizationId, cancelled, outcome);
     if (cancelled.externalOrderId) {
         void (0, order_event_webhook_service_1.notifyOrderEvent)({
             externalOrderId: cancelled.externalOrderId,

@@ -628,11 +628,11 @@ export function planDispatch(input: PlannerInput): PlannerResult {
   // Rush is judged on customer groups vs idle drivers, before any holding decision.
   result.rush = byKey.size >= 3 && byKey.size > 1.5 * Math.max(idleDrivers.length, 0);
   const holdMin = config.holdMin + (result.rush ? config.rushExtraHoldMin : 0);
-  const extraCapacity = result.rush ? 1 : 0;
+  // Rush can change how long Saver orders wait, but cannot increase vehicle capacity.
   const maxOrders = Math.max(
     1,
-    ...idleDrivers.map((driver) => driver.capacity + extraCapacity),
-    ...busyDrivers.map((driver) => driver.capacity + extraCapacity - (driver.trip?.orders.length ?? 0)),
+    ...idleDrivers.map((driver) => driver.capacity),
+    ...busyDrivers.map((driver) => driver.capacity - (driver.trip?.orders.length ?? 0)),
   );
 
   const usedDrivers = new Set<string>();
@@ -640,18 +640,18 @@ export function planDispatch(input: PlannerInput): PlannerResult {
     const options: Option[] = [];
     for (const driver of busyDrivers) {
       if (usedDrivers.has(driver.id) || !driverMayCarry(driver, job.orders)) continue;
-      if ((driver.trip?.orders.length ?? 0) + job.orders.length > driver.capacity + extraCapacity) continue;
+      if ((driver.trip?.orders.length ?? 0) + job.orders.length > driver.capacity) continue;
       const option = insertionOption(driver, job, config);
       if (option) options.push(option);
     }
     const hasInsertion = options.length > 0;
     for (const driver of idleDrivers) {
       if (usedDrivers.has(driver.id) || !driverMayCarry(driver, job.orders)) continue;
-      if (job.orders.length > driver.capacity + extraCapacity) continue;
+      if (job.orders.length > driver.capacity) continue;
       const option = idleOption(driver, job, config);
       if (option) options.push(option);
     }
-    options.sort((a, b) => a.cost - b.cost);
+    options.sort((a, b) => a.cost - b.cost || a.driver.id.localeCompare(b.driver.id));
     return { job, options, hasInsertion };
   };
 
@@ -737,14 +737,18 @@ export function planDispatch(input: PlannerInput): PlannerResult {
   });
 
   // 4. Regret-greedy assignment: serve first the job that loses most if it misses its best driver.
+  const firstOrderId = (job: Job) => job.orders.reduce((first, order) => order.id < first ? order.id : first, job.orders[0]!.id);
   while (pending.length > 0) {
     let pickIndex = -1;
     let pickRegret = -Infinity;
-    pending.forEach(({ options }, index) => {
+    pending.forEach(({ options, job }, index) => {
       const usable = options.filter((option) => !usedDrivers.has(option.driver.id));
       if (usable.length === 0) return;
       const regret = usable.length > 1 ? usable[1]!.cost - usable[0]!.cost : Number.MAX_SAFE_INTEGER - usable[0]!.cost;
-      if (regret > pickRegret) {
+      const picked = pending[pickIndex]?.job;
+      const earlier = picked && (job.oldestReadyAgoMin > picked.oldestReadyAgoMin ||
+        (job.oldestReadyAgoMin === picked.oldestReadyAgoMin && firstOrderId(job) < firstOrderId(picked)));
+      if (regret > pickRegret || (regret === pickRegret && earlier)) {
         pickRegret = regret;
         pickIndex = index;
       }

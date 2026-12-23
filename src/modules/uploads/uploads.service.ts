@@ -22,6 +22,7 @@ interface UploadImageOptions {
   originalFilename: string;
   scope: ImageUploadScope;
   ownerId: string;
+  driverProof?: "pickup" | "delivery";
 }
 
 let configured = false;
@@ -42,6 +43,48 @@ function ensureCloudinaryConfigured() {
   }
 }
 
+function evidencePhotoViewUrl(reference: string, purpose: "issue-photos" | "driver-pickup" | "driver-delivery"): string | null {
+  try {
+    const url = new URL(reference);
+    const [, cloud, resource, delivery, ...parts] = url.pathname.split("/");
+    if (delivery !== "authenticated" || url.origin !== "https://res.cloudinary.com") return reference;
+    if (cloud !== env.CLOUDINARY_CLOUD_NAME || resource !== "image" || url.search || url.hash || url.username || url.password) return null;
+    if (/^v\d+$/.test(parts[0] ?? "")) parts.shift();
+    const kind = parts.lastIndexOf(purpose);
+    const trailingParts = purpose === "issue-photos" ? 4 : 2;
+    if (kind < 0 || parts.length !== kind + trailingParts || !parts.every((part) => /^[\w.-]+$/.test(part))) return null;
+    const file = parts.at(-1)!;
+    if (!file.endsWith(".jpg")) return null;
+    ensureCloudinaryConfigured();
+    const storageKey = parts.join("/").slice(0, -4);
+    return cloudinary.utils.private_download_url(storageKey, "jpg", {
+      resource_type: "image", type: "authenticated", expires_at: Math.floor(Date.now() / 1000) + 900, attachment: false,
+    });
+  } catch {
+    return null;
+  }
+}
+
+export function casePhotoViewUrl(reference: string): string | null {
+  return evidencePhotoViewUrl(reference, "issue-photos");
+}
+
+export function driverPhotoViewUrls(raw: unknown, kind: "pickup" | "delivery", first?: string | null): string[] {
+  const references = Array.isArray(raw) && raw.length ? raw : (first ? [first] : []);
+  const urls = references.map((url) => typeof url === "string" ? evidencePhotoViewUrl(url, kind === "pickup" ? "driver-pickup" : "driver-delivery") : null);
+  // Package mappings address these photos by index.
+  return urls.every((url): url is string => url !== null) ? urls : [];
+}
+
+export function driverProofView(order: {
+  pickupPhotoUrl?: string | null; pickupPhotoUrls?: unknown;
+  deliveryProofPhotoUrl?: string | null; deliveryProofPhotoUrls?: unknown;
+}) {
+  const pickup = driverPhotoViewUrls(order.pickupPhotoUrls, "pickup", order.pickupPhotoUrl);
+  const delivery = driverPhotoViewUrls(order.deliveryProofPhotoUrls, "delivery", order.deliveryProofPhotoUrl);
+  return { pickupPhotoUrl: pickup[0] ?? null, pickupPhotoUrls: pickup, deliveryProofPhotoUrl: delivery[0] ?? null, deliveryProofPhotoUrls: delivery };
+}
+
 function sanitizePathSegment(value: string) {
   return value
     .trim()
@@ -53,9 +96,12 @@ function sanitizePathSegment(value: string) {
 /** Deletes an uploaded image by its URL. True when it is gone (including "was already gone"). */
 export async function deleteCloudinaryImage(url: string): Promise<boolean> {
   ensureCloudinaryConfigured();
-  const match = /\/image\/upload\/(?:v\d+\/)?(.+)\.\w+$/.exec(url);
-  if (!match) return false;
-  const { result } = await cloudinary.uploader.destroy(decodeURIComponent(match[1]!), { invalidate: true });
+  const parsed = new URL(url);
+  if (parsed.origin !== "https://res.cloudinary.com" || parsed.search || parsed.hash) return false;
+  const match = /^\/([^/]+)\/image\/(upload|authenticated)\/(?:v\d+\/)?(.+)\.\w+$/.exec(parsed.pathname);
+  if (!match || match[1] !== env.CLOUDINARY_CLOUD_NAME) return false;
+  const type = match[2] === "authenticated" ? "authenticated" : "upload";
+  const { result } = await cloudinary.uploader.destroy(decodeURIComponent(match[3]!), { type, invalidate: true });
   return result === "ok" || result === "not found";
 }
 
@@ -64,13 +110,14 @@ export async function uploadImageToCloudinary({
   originalFilename,
   scope,
   ownerId,
+  driverProof,
 }: UploadImageOptions) {
   ensureCloudinaryConfigured();
 
   const folder = [
     env.CLOUDINARY_UPLOAD_FOLDER,
     sanitizePathSegment(ownerId),
-    sanitizePathSegment(scope),
+    driverProof ? `driver-${driverProof}` : sanitizePathSegment(scope),
   ].join("/");
 
   return new Promise<{
@@ -86,6 +133,7 @@ export async function uploadImageToCloudinary({
       {
         folder,
         resource_type: "image",
+        ...(driverProof ? { type: "authenticated", format: "jpg" } : {}),
         unique_filename: true,
         use_filename: true,
         overwrite: false,
@@ -98,7 +146,9 @@ export async function uploadImageToCloudinary({
 
         resolve({
           publicId: result.public_id,
-          url: result.secure_url,
+          url: driverProof
+            ? `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/image/authenticated/${result.public_id}.jpg`
+            : result.secure_url,
           width: result.width,
           height: result.height,
           format: result.format,

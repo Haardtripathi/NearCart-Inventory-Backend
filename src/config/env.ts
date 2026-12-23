@@ -195,7 +195,10 @@ const envSchema = z
       .enum(["true", "false"])
       .default("false")
       .transform((value) => value === "true"),
+    DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED: z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
     DRIVER_PHOTO_RETENTION_DAYS: z.coerce.number().int().positive().default(90),
+    DRIVER_PROOF_PRIVATE_STORAGE: booleanFromEnv.default(true),
+    ISSUE_PHOTO_RETENTION_DAYS: z.coerce.number().int().positive().default(90),
     DISPATCH_TICK_SECONDS: z.coerce.number().int().min(5).max(59).default(20),
     DISPATCH_HOLD_MINUTES: z.coerce.number().nonnegative().default(8),
     DISPATCH_RUSH_EXTRA_HOLD_MINUTES: z.coerce.number().nonnegative().default(3),

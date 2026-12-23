@@ -3,6 +3,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.env = void 0;
 require("dotenv/config");
 const zod_1 = require("zod");
+// "Today", daily earnings and sales trends are all worked out on the server's clock. The VPS runs
+// in UTC, so without this every day started at 5:30 am for our (all-India) shops and drivers.
+process.env.TZ ||= "Asia/Kolkata";
 // `.optional()` alone only allows a var to be ABSENT, not blank — but a `.env` file's `KEY=`
 // line (a common, standard way to document an available-but-unset var) is a present empty
 // string, not undefined. Every `.string().min(1).optional()` field below crashed the whole
@@ -107,9 +110,14 @@ const envSchema = zod_1.z
     // Proposing rewrites `SalesOrder.confirmationDeadlineAt` to the proposal's `expiresAt` so the
     // existing every-minute sweep fires at exactly the right moment either way.
     PARTIAL_FULFILMENT_TIMEOUT_MINUTES: zod_1.z.coerce.number().int().positive().default(30),
+    // How long a shop has to price the photo items on a new order (then confirm it).
+    PHOTO_PRICING_TIMEOUT_MINUTES: zod_1.z.coerce.number().int().positive().default(15),
+    // How long the shop waits at most while the customer adds forgotten items to a new order.
+    ADD_ITEMS_HOLD_MINUTES: zod_1.z.coerce.number().positive().default(5),
     // Max distance (km) a driver's last known location may be from a branch's pickup point to be
     // considered for nearest-free-driver auto-assignment (see sales-orders driver-matching logic).
-    DRIVER_MATCH_RADIUS_KM: zod_1.z.coerce.number().positive().default(15),
+    // 5 km (owner, 2026-12-19): the ride to the shop isn't paid, so nobody should ride far for it.
+    DRIVER_MATCH_RADIUS_KM: zod_1.z.coerce.number().positive().default(5),
     // Bug found live during the 2026-08-09 scenario sweep ("driver location stops updating
     // mid-delivery"): `Driver.lastLocationAt` is written on every location ping (see
     // driver-orders.service.ts updateDriverLocation) but was never read anywhere — a driver whose
@@ -124,6 +132,10 @@ const envSchema = zod_1.z
     // dispatch/the customer see, and should it auto-flag or auto-reassign?) intentionally left
     // unaddressed here.
     DRIVER_LOCATION_STALE_MINUTES: zod_1.z.coerce.number().positive().default(10),
+    // An "online" driver whose phone hasn't reported a location for this long (app killed, phone
+    // off, screen locked for ages) is switched offline by the watchdog and told so by push —
+    // otherwise they believe they're waiting for orders while dispatch silently skips them.
+    DRIVER_AUTO_OFFLINE_MINUTES: zod_1.z.coerce.number().positive().default(30),
     // How long a SalesOrder may sit READY with the same assignedDriverId before the
     // driver-assignment watchdog sweep (jobs/driver-assignment-watchdog.ts) treats the driver as
     // non-responsive and reassigns — see registerDriverAssignmentWatchdog's doc comment for the
@@ -133,6 +145,22 @@ const envSchema = zod_1.z
     // in-app flow, so it needs enough slack for a genuinely-busy driver who simply hasn't opened
     // the app yet or is still en route to pickup.
     DRIVER_ASSIGNMENT_STALE_MINUTES: zod_1.z.coerce.number().positive().default(10),
+    // Same backstop, for an assignment the driver ACCEPTED (POST /driver/orders/:id/accept) but
+    // hasn't reached the shop for yet. 10 minutes is not enough to ride to a shop up to
+    // DRIVER_MATCH_RADIUS_KM away, and an accepted driver riding with the phone locked sends no
+    // location — they used to lose the order (and be switched offline) on the way.
+    DRIVER_ACCEPTED_STALE_MINUTES: zod_1.z.coerce.number().positive().default(45),
+    // Offer expiry (2026-12-09): an assignment the driver hasn't accepted within this many seconds
+    // is released and re-dispatched (checked on every dispatch tick, see jobs/dispatch-tick.ts).
+    // ONLY for drivers whose app has declared it sends accepts (X-Driver-Client-Caps: accept, see
+    // driver-orders/driver-client-caps.ts) — older app builds never call accept, so their drivers
+    // keep the DRIVER_ASSIGNMENT_STALE_MINUTES window above.
+    DRIVER_OFFER_TIMEOUT_SECONDS: zod_1.z.coerce.number().int().min(30).default(90),
+    // A driver who lets this many offers expire (or auto-declines them by the in-app countdown)
+    // within DRIVER_MISSED_OFFER_WINDOW_MINUTES is switched offline — they're not looking at the
+    // phone, and every missed offer delays a customer's order. Manual declines don't count.
+    DRIVER_MISSED_OFFER_LIMIT: zod_1.z.coerce.number().int().positive().default(3),
+    DRIVER_MISSED_OFFER_WINDOW_MINUTES: zod_1.z.coerce.number().positive().default(30),
     // Fallback/legacy flat per-delivery payout — no longer the primary pricing mechanism. Now that
     // `SalesOrder.driverDeliveryFee` is computed and persisted per order at mark-ready time (see
     // computeDriverFare in sales-orders.service.ts), this rate is only used for orders whose
@@ -156,6 +184,16 @@ const envSchema = zod_1.z
         .enum(["true", "false"])
         .default("true")
         .transform((value) => value === "true"),
+    // Owner's decision 2026-12-19: a photo at pickup and at every delivery, kept 90 days. Switch on
+    // only once drivers have an app that can take the pickup photo — older ones can't collect.
+    DRIVER_PHOTOS_REQUIRED: zod_1.z
+        .enum(["true", "false"])
+        .default("false")
+        .transform((value) => value === "true"),
+    DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED: zod_1.z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
+    DRIVER_PHOTO_RETENTION_DAYS: zod_1.z.coerce.number().int().positive().default(90),
+    DRIVER_PROOF_PRIVATE_STORAGE: booleanFromEnv.default(true),
+    ISSUE_PHOTO_RETENTION_DAYS: zod_1.z.coerce.number().int().positive().default(90),
     DISPATCH_TICK_SECONDS: zod_1.z.coerce.number().int().min(5).max(59).default(20),
     DISPATCH_HOLD_MINUTES: zod_1.z.coerce.number().nonnegative().default(8),
     DISPATCH_RUSH_EXTRA_HOLD_MINUTES: zod_1.z.coerce.number().nonnegative().default(3),

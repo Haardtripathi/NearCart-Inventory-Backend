@@ -1,9 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.resolveOrgStaffPushTokens = resolveOrgStaffPushTokens;
+exports.sendPushToAdmins = sendPushToAdmins;
 exports.sendPushToDriver = sendPushToDriver;
 exports.sendPushToOrgStaff = sendPushToOrgStaff;
 exports.sendPushToTokens = sendPushToTokens;
 const prisma_1 = require("../config/prisma");
+const branchAccess_1 = require("../utils/branchAccess");
 const EXPO_PUSH_API_URL = "https://exp.host/--/api/v2/push/send";
 // Expo's documented max messages per request — see
 // https://docs.expo.dev/push-notifications/sending-notifications/#push-tickets-request
@@ -82,20 +85,40 @@ async function sendPushToTokens(input) {
         console.warn(`[push-notification] Failed to send push "${input.title}" — continuing without it`, error);
     }
 }
-/** Sends to every device token registered for every User with an active membership on this org. */
-async function sendPushToOrgStaff(organizationId, payload) {
+/**
+ * The device tokens an org-staff alert should reach: ACTIVE members of the org, narrowed by the
+ * optional audience. Exported for tests.
+ */
+async function resolveOrgStaffPushTokens(organizationId, audience = {}) {
     const memberships = await prisma_1.prisma.organizationMembership.findMany({
-        where: { organizationId, status: "ACTIVE" },
-        select: { userId: true },
+        where: {
+            organizationId,
+            status: "ACTIVE",
+            ...(audience.roles ? { role: { in: [...audience.roles] } } : {}),
+        },
+        select: { userId: true, branchAccess: true },
     });
-    if (memberships.length === 0) {
-        return;
+    const branchId = audience.branchId;
+    const userIds = memberships
+        .filter((membership) => !branchId || (0, branchAccess_1.hasBranchAccess)(membership.branchAccess, branchId))
+        .map((membership) => membership.userId);
+    if (userIds.length === 0) {
+        return [];
     }
     const deviceTokens = await prisma_1.prisma.deviceToken.findMany({
-        where: { ownerType: "USER", ownerId: { in: memberships.map((m) => m.userId) } },
+        where: { ownerType: "USER", ownerId: { in: userIds } },
         select: { expoPushToken: true },
     });
-    await sendPushToTokens({ ...payload, tokens: deviceTokens.map((row) => row.expoPushToken) });
+    return deviceTokens.map((row) => row.expoPushToken);
+}
+/**
+ * Sends to every device token of the org's active members (narrowed by `audience`). The org id is
+ * always added to `data` so the Partner app can switch to the right organization before opening
+ * whatever the alert is about — a member of several orgs otherwise landed in the wrong one.
+ */
+async function sendPushToOrgStaff(organizationId, payload, audience = {}) {
+    const tokens = await resolveOrgStaffPushTokens(organizationId, audience);
+    await sendPushToTokens({ ...payload, data: { ...payload.data, organizationId }, tokens });
 }
 /** Sends to every device token registered for the given driver id. */
 async function sendPushToDriver(driverId, payload) {
@@ -104,4 +127,13 @@ async function sendPushToDriver(driverId, payload) {
         select: { expoPushToken: true },
     });
     await sendPushToTokens({ ...payload, tokens: deviceTokens.map((row) => row.expoPushToken) });
+}
+/** Sends to NearCart's own admins. */
+async function sendPushToAdmins(payload) {
+    const admins = await prisma_1.prisma.user.findMany({ where: { platformRole: "SUPER_ADMIN", isActive: true }, select: { id: true } });
+    const devices = await prisma_1.prisma.deviceToken.findMany({
+        where: { ownerType: "USER", ownerId: { in: admins.map((admin) => admin.id) } },
+        select: { expoPushToken: true },
+    });
+    await sendPushToTokens({ ...payload, tokens: devices.map((row) => row.expoPushToken) });
 }

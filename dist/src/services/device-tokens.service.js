@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.upsertDeviceToken = upsertDeviceToken;
+exports.removeDeviceToken = removeDeviceToken;
 const prisma_1 = require("../config/prisma");
 /**
  * Upserts a DeviceToken row for either a shop-staff User or a Driver (see prisma schema's
@@ -9,8 +10,17 @@ const prisma_1 = require("../config/prisma");
  * Idempotent: re-registering the same (ownerType, ownerId, expoPushToken) tuple just refreshes
  * `platform`/`updatedAt` rather than erroring, since a device may re-register its token on every
  * app launch.
+ *
+ * A physical device belongs to whoever registered it LAST: any row holding the same token for a
+ * different owner of the same type is dropped first. Without this, a phone that had ever been
+ * signed into several shop accounts (or several drivers) kept receiving every one of those
+ * accounts' pushes — found on-device 2026-12-09 as one phone getting every demo shop's morning
+ * "confirm you're open" reminder, and it would equally route another driver's job offers there.
  */
 async function upsertDeviceToken(ownerType, ownerId, input) {
+    await prisma_1.prisma.deviceToken.deleteMany({
+        where: { ownerType, expoPushToken: input.expoPushToken, ownerId: { not: ownerId } },
+    });
     return prisma_1.prisma.deviceToken.upsert({
         where: {
             ownerType_ownerId_expoPushToken: {
@@ -29,4 +39,14 @@ async function upsertDeviceToken(ownerType, ownerId, input) {
             platform: input.platform ?? null,
         },
     });
+}
+/**
+ * Drops this owner's registration of one device token — the Partner app calls it on sign-out.
+ * Without it a signed-out phone kept receiving the shop's new-order pushes (customer names and
+ * all) until someone else happened to sign in on it. Scoped to the caller's own row, so a token
+ * someone else registered since is left alone. Idempotent.
+ */
+async function removeDeviceToken(ownerType, ownerId, expoPushToken) {
+    const { count } = await prisma_1.prisma.deviceToken.deleteMany({ where: { ownerType, ownerId, expoPushToken } });
+    return { removed: count };
 }

@@ -15,6 +15,7 @@
     "prisma:seed:catalog": "SEED_SCOPE=catalog prisma db seed",
     "translations:backfill": "node --import tsx src/scripts/backfill-translations.ts",
     "catalog:backfill": "node --import tsx src/scripts/backfill-industry-defaults.ts",
+    "driver-proof:backfill": "node scripts/backfill-assignment-proof-policy.cjs",
     "translate:start": "bash ../python/libretranslate/start-local.sh",
     "translate:check": "curl -sS -m 5 http://127.0.0.1:5000/languages > /dev/null && echo 'LibreTranslate is reachable at http://127.0.0.1:5000' || (echo 'LibreTranslate is NOT reachable. Auto-translate/translate-item calls will fail-open (return source text unchanged) until you run: npm run translate:start' && exit 1)",
     "postinstall": "prisma generate",
@@ -42,6 +43,7 @@
     "prisma": "7.6.0",
     "rate-limit-redis": "^4.3.1",
     "replicate": "^1.4.0",
+    "sharp": "0.34.5",
     "zod": "^3.24.2"
   },
   "devDependencies": {

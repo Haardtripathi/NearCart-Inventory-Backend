@@ -31,6 +31,8 @@
  * (no routing API). Times are minutes from "now".
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.parseTripStops = parseTripStops;
+exports.remainingTripStops = remainingTripStops;
 exports.haversineKm = haversineKm;
 exports.vehicleCapacity = vehicleCapacity;
 exports.buildStops = buildStops;
@@ -39,6 +41,39 @@ exports.evaluateRoute = evaluateRoute;
 exports.planDispatch = planDispatch;
 exports.tripFare = tripFare;
 exports.allocateFare = allocateFare;
+/** DeliveryTrip.stops may come back as a JSON string through the libSQL adapter (see
+ *  parseDeclinedDriverIds) — tolerate both, and anything malformed as "no plan". */
+function parseTripStops(value) {
+    let parsed = value;
+    if (typeof parsed === "string") {
+        try {
+            parsed = JSON.parse(parsed);
+        }
+        catch {
+            return [];
+        }
+    }
+    if (!Array.isArray(parsed))
+        return [];
+    return parsed.filter((stop) => typeof stop === "object" &&
+        stop !== null &&
+        (stop.kind === "PICKUP" || stop.kind === "DROP") &&
+        Array.isArray(stop.orderIds) &&
+        Number.isFinite(stop.latitude) && Number.isFinite(stop.longitude));
+}
+/** Keep the planned stop order while removing work already completed or reassigned. */
+function remainingTripStops(value, orders) {
+    const drops = new Set(orders.map((order) => order.id));
+    const pickups = new Set(orders.filter((order) => !order.pickedUp).map((order) => order.id));
+    const remaining = [];
+    for (const stop of parseTripStops(value)) {
+        // A drop ahead of its required pickup stays unresolved, so the caller discards that plan.
+        const orderIds = stop.orderIds.filter((id) => stop.kind === "PICKUP" ? pickups.delete(id) : !pickups.has(id) && drops.delete(id));
+        if (orderIds.length > 0)
+            remaining.push({ ...stop, orderIds });
+    }
+    return pickups.size === 0 && drops.size === 0 ? remaining : null;
+}
 // ───────────────────────────── geometry & time ─────────────────────────────
 const EARTH_RADIUS_KM = 6371;
 function haversineKm(from, to) {
@@ -355,13 +390,14 @@ function insertionOption(driver, job, config) {
     const sameCustomerOnly = [...job.customers].every((key) => tripCustomers.has(key)) && tripCustomers.size === job.customers.size;
     if (!sameCustomerOnly && !job.allSaver)
         return null;
-    const current = bestRoute(driver.location, buildStops(trip.orders), {}, config);
+    const current = (trip.stops && evaluateRoute(driver.location, trip.stops, {}, config))
+        || bestRoute(driver.location, buildStops(trip.orders), {}, config);
     if (!current)
         return null;
     const limits = {};
     for (const order of trip.orders) {
-        if (job.customers.has(order.customerKey))
-            continue; // the customer's own orders never "delay" them
+        if (sameCustomerOnly)
+            continue;
         const budget = order.speed === "SAVER" ? config.saverMaxExtraMin / 2 : config.standardMaxExtraMin;
         limits[order.id] = { maxDropAtMin: (current.dropAtMin[order.id] ?? 0) + budget };
     }
@@ -388,7 +424,9 @@ function insertionOption(driver, job, config) {
         return null;
     return {
         driver,
-        cost: marginalKm,
+        // Compare incremental route cost with a fresh driver's full route cost. Both include
+        // travel and drop timing, so a short detour with a long wait isn't treated as free.
+        cost: route.cost - current.cost,
         assignment: {
             driverId: driver.id,
             tripId: trip.id,
@@ -419,7 +457,33 @@ function planDispatch(input) {
     // Rush is judged on customer groups vs idle drivers, before any holding decision.
     result.rush = byKey.size >= 3 && byKey.size > 1.5 * Math.max(idleDrivers.length, 0);
     const holdMin = config.holdMin + (result.rush ? config.rushExtraHoldMin : 0);
-    const maxOrders = Math.max(1, ...input.drivers.map((driver) => driver.capacity)) + (result.rush ? 1 : 0);
+    // Rush can change how long Saver orders wait, but cannot increase vehicle capacity.
+    const maxOrders = Math.max(1, ...idleDrivers.map((driver) => driver.capacity), ...busyDrivers.map((driver) => driver.capacity - (driver.trip?.orders.length ?? 0)));
+    const usedDrivers = new Set();
+    const optionsFor = (job) => {
+        const options = [];
+        for (const driver of busyDrivers) {
+            if (usedDrivers.has(driver.id) || !driverMayCarry(driver, job.orders))
+                continue;
+            if ((driver.trip?.orders.length ?? 0) + job.orders.length > driver.capacity)
+                continue;
+            const option = insertionOption(driver, job, config);
+            if (option)
+                options.push(option);
+        }
+        const hasInsertion = options.length > 0;
+        for (const driver of idleDrivers) {
+            if (usedDrivers.has(driver.id) || !driverMayCarry(driver, job.orders))
+                continue;
+            if (job.orders.length > driver.capacity)
+                continue;
+            const option = idleOption(driver, job, config);
+            if (option)
+                options.push(option);
+        }
+        options.sort((a, b) => a.cost - b.cost || a.driver.id.localeCompare(b.driver.id));
+        return { job, options, hasInsertion };
+    };
     const jobs = [];
     for (const [key, orders] of byKey) {
         // Rule 1: a combined basket waits for its other shops, within the hold window.
@@ -464,8 +528,9 @@ function planDispatch(input) {
                 if (!candidate)
                     continue;
                 const saving = left.ownRouteKm + right.ownRouteKm - candidate.ownRouteKm;
-                if (!bestPair || saving > bestPair.saving)
+                if ((!bestPair || saving > bestPair.saving) && optionsFor(candidate).options.length > 0) {
                     bestPair = { i, j, job: candidate, saving };
+                }
             }
         }
         if (bestPair) {
@@ -475,31 +540,6 @@ function planDispatch(input) {
         }
     }
     // 3. Options per job; SAVER singles with no insertion option wait for a partner (rule 3).
-    const usedDrivers = new Set();
-    const optionsFor = (job) => {
-        const options = [];
-        for (const driver of busyDrivers) {
-            if (!driverMayCarry(driver, job.orders))
-                continue;
-            if ((driver.trip?.orders.length ?? 0) + job.orders.length > driver.capacity + (result.rush ? 1 : 0))
-                continue;
-            const option = insertionOption(driver, job, config);
-            if (option)
-                options.push(option);
-        }
-        const hasInsertion = options.length > 0;
-        for (const driver of idleDrivers) {
-            if (!driverMayCarry(driver, job.orders))
-                continue;
-            if (job.orders.length > driver.capacity + (result.rush ? 1 : 0))
-                continue;
-            const option = idleOption(driver, job, config);
-            if (option)
-                options.push(option);
-        }
-        options.sort((a, b) => a.cost - b.cost);
-        return { job, options, hasInsertion };
-    };
     let pending = [];
     for (const job of jobs) {
         const entry = optionsFor(job);
@@ -516,7 +556,8 @@ function planDispatch(input) {
         pending.push(entry);
     }
     pending = pending.filter(({ job, hasInsertion }) => {
-        const waitForPartner = job.allSaver && job.customers.size === 1 && !hasInsertion && job.oldestReadyAgoMin < holdMin;
+        const waitForPartner = job.allSaver && job.orders.length === 1 && !job.orders[0].groupId &&
+            !hasInsertion && job.oldestReadyAgoMin < holdMin;
         if (waitForPartner) {
             result.holds.push({
                 orderIds: job.orders.map((o) => o.id),
@@ -527,21 +568,39 @@ function planDispatch(input) {
         return !waitForPartner;
     });
     // 4. Regret-greedy assignment: serve first the job that loses most if it misses its best driver.
+    const firstOrderId = (job) => job.orders.reduce((first, order) => order.id < first ? order.id : first, job.orders[0].id);
     while (pending.length > 0) {
         let pickIndex = -1;
         let pickRegret = -Infinity;
-        pending.forEach(({ options }, index) => {
+        pending.forEach(({ options, job }, index) => {
             const usable = options.filter((option) => !usedDrivers.has(option.driver.id));
             if (usable.length === 0)
                 return;
             const regret = usable.length > 1 ? usable[1].cost - usable[0].cost : Number.MAX_SAFE_INTEGER - usable[0].cost;
-            if (regret > pickRegret) {
+            const picked = pending[pickIndex]?.job;
+            const earlier = picked && (job.oldestReadyAgoMin > picked.oldestReadyAgoMin ||
+                (job.oldestReadyAgoMin === picked.oldestReadyAgoMin && firstOrderId(job) < firstOrderId(picked)));
+            if (regret > pickRegret || (regret === pickRegret && earlier)) {
                 pickRegret = regret;
                 pickIndex = index;
             }
         });
-        if (pickIndex === -1)
-            break;
+        if (pickIndex === -1) {
+            // A driver's capacity may have been available when options were built, then consumed
+            // by another job. Retry remaining baskets separately with the still-unused drivers.
+            // Otherwise a pile-up can strand a whole basket beside several idle smaller vehicles.
+            if (!pending.some(({ job }) => job.orders.length > 1))
+                break;
+            pending = pending.flatMap((entry) => {
+                if (entry.job.orders.length === 1)
+                    return [entry];
+                return entry.job.orders.flatMap((order) => {
+                    const single = makeCustomerJob([order], config);
+                    return single ? [optionsFor(single)] : [];
+                });
+            });
+            continue;
+        }
         const { options } = pending[pickIndex];
         const chosen = options.find((option) => !usedDrivers.has(option.driver.id));
         usedDrivers.add(chosen.driver.id);

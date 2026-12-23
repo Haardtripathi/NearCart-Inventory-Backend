@@ -6,6 +6,7 @@ exports.createOrganizationUserController = createOrganizationUserController;
 exports.updateOrganizationUserController = updateOrganizationUserController;
 exports.generateOrganizationUserAccessLinkController = generateOrganizationUserAccessLinkController;
 exports.registerUserDeviceTokenController = registerUserDeviceTokenController;
+exports.removeUserDeviceTokenController = removeUserDeviceTokenController;
 const ApiResponse_1 = require("../../utils/ApiResponse");
 const device_tokens_service_1 = require("../../services/device-tokens.service");
 const users_service_1 = require("./users.service");
@@ -32,4 +33,8 @@ async function generateOrganizationUserAccessLinkController(req, res) {
 async function registerUserDeviceTokenController(req, res) {
     const data = await (0, device_tokens_service_1.upsertDeviceToken)("USER", req.auth.userId, req.body);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Device token registered successfully", data);
+}
+async function removeUserDeviceTokenController(req, res) {
+    const data = await (0, device_tokens_service_1.removeDeviceToken)("USER", req.auth.userId, req.body.expoPushToken);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Device token removed", data);
 }

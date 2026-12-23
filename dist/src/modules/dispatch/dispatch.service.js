@@ -69,6 +69,7 @@ const orderSelect = {
     readyAt: true,
     createdAt: true,
     checkoutGroupId: true,
+    dispatchRecipient: { select: { recipientKey: true } },
     combinedDelivery: true,
     deliverySpeed: true,
     deliveryTripId: true,
@@ -76,16 +77,14 @@ const orderSelect = {
     declinedByDriverIds: true,
     estimatedDistanceKm: true,
     driverDeliveryFee: true,
-    customerId: true,
-    customer: { select: { phone: true } },
     branch: { select: { latitude: true, longitude: true } },
 };
-function customerKeyOf(order, drop) {
-    // One checkout = one person at one address. Otherwise: same phone at (about) the same spot.
+function customerKeyOf(order) {
+    // Keep known checkout siblings together. With older independent orders there is no verified
+    // recipient identity, so keep their handoffs separate even when the pin or phone matches.
     if (order.checkoutGroupId)
         return `g:${order.checkoutGroupId}`;
-    const who = order.customer?.phone ?? order.customerId ?? order.id;
-    return `p:${who}|${drop.latitude.toFixed(4)},${drop.longitude.toFixed(4)}`;
+    return order.dispatchRecipient ? `r:${order.dispatchRecipient.recipientKey}` : `o:${order.id}`;
 }
 function toPlannerOrder(order, now) {
     const drop = (0, sales_orders_service_1.parseDeliveryAddressCoords)(order.deliveryAddress);
@@ -97,7 +96,7 @@ function toPlannerOrder(order, now) {
         branchId: order.branchId,
         pickup: { latitude: order.branch.latitude, longitude: order.branch.longitude },
         drop,
-        customerKey: customerKeyOf(order, drop),
+        customerKey: customerKeyOf(order),
         groupId: order.combinedDelivery && order.checkoutGroupId ? order.checkoutGroupId : null,
         speed: order.deliverySpeed === client_1.DeliverySpeed.SAVER ? "SAVER" : "STANDARD",
         readyAgoMin: Math.max(0, (now - readyAt) / 60_000),
@@ -109,13 +108,40 @@ function standaloneFare(order, planned) {
     const distance = order.estimatedDistanceKm ?? (planned ? (0, dispatch_planner_1.haversineKm)(planned.pickup, planned.drop) : null);
     return distance != null ? (0, sales_orders_service_1.computeDriverFare)(distance) : env_1.env.DRIVER_DELIVERY_FEE;
 }
-async function loadWaitingOrders() {
+/**
+ * Orders a shop explicitly asked to dispatch (mark-ready, "Find a driver"), loaded by the next pass
+ * whatever their age — see loadWaitingOrders. Drained by each pass that reads them.
+ */
+const requestedOrderIds = new Set();
+function takeRequestedOrderIds() {
+    const ids = [...requestedOrderIds];
+    requestedOrderIds.clear();
+    return ids;
+}
+/**
+ * READY orders with no driver that automatic dispatch should still try. The age cap is measured
+ * from when the order was packed (readyAt; createdAt for rows that predate it), not from when it
+ * was placed: an order confirmed and marked ready more than STALE_READY_ORDER_MAX_AGE_MS after
+ * checkout was never dispatched, and "Find a driver" on such an order could never assign it
+ * (found on-device 2026-12-11). `includeOrderIds` — orders a person just asked to dispatch — are
+ * loaded regardless of age.
+ */
+async function loadWaitingOrders(includeOrderIds = []) {
+    const freshSince = new Date(Date.now() - sales_orders_service_1.STALE_READY_ORDER_MAX_AGE_MS);
     return prisma_1.prisma.salesOrder.findMany({
         where: {
             status: client_1.SalesOrderStatus.READY,
             assignedDriverId: null,
             OR: [{ driverDispatchMode: null }, { driverDispatchMode: client_1.DriverDispatchMode.NEARCART }],
-            createdAt: { gte: new Date(Date.now() - sales_orders_service_1.STALE_READY_ORDER_MAX_AGE_MS) },
+            AND: [
+                {
+                    OR: [
+                        { readyAt: { gte: freshSince } },
+                        { readyAt: null, createdAt: { gte: freshSince } },
+                        ...(includeOrderIds.length > 0 ? [{ id: { in: includeOrderIds } }] : []),
+                    ],
+                },
+            ],
         },
         select: orderSelect,
         orderBy: { readyAt: "asc" },
@@ -138,7 +164,7 @@ async function loadDrivers(now) {
             lastKnownLongitude: true,
             assignedOrders: {
                 where: { status: { in: sales_orders_service_1.ACTIVE_DRIVER_ORDER_STATUSES } },
-                select: orderSelect,
+                select: { ...orderSelect, deliveryTrip: { select: { stops: true } } },
             },
         },
     });
@@ -155,7 +181,11 @@ async function loadDrivers(now) {
             capacity: (0, dispatch_planner_1.vehicleCapacity)(driver.vehicleType),
             hasUntrackedActiveOrders: untracked || tripUnmappable,
             trip: active.length > 0 && !untracked && !tripUnmappable
-                ? { id: active[0].deliveryTripId, orders: tripOrders }
+                ? {
+                    id: active[0].deliveryTripId,
+                    orders: tripOrders,
+                    stops: (0, dispatch_planner_1.remainingTripStops)(active[0].deliveryTrip?.stops, tripOrders),
+                }
                 : null,
         };
     });
@@ -170,7 +200,7 @@ async function recomputeTripMoney(tx, tripId, now) {
     const orders = await tx.salesOrder.findMany({
         where: {
             deliveryTripId: tripId,
-            status: { in: [...sales_orders_service_1.ACTIVE_DRIVER_ORDER_STATUSES, client_1.SalesOrderStatus.DELIVERED] },
+            status: { in: [...sales_orders_service_1.ACTIVE_DRIVER_ORDER_STATUSES, ...sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES] },
         },
         select: orderSelect,
     });
@@ -192,11 +222,11 @@ async function recomputeTripMoney(tx, tripId, now) {
         min: env_1.env.DRIVER_FARE_MIN,
         max: env_1.env.DRIVER_FARE_MAX,
     });
-    const delivered = orders.filter((order) => order.status === client_1.SalesOrderStatus.DELIVERED);
+    const delivered = orders.filter((order) => sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES.includes(order.status));
     const deliveredSum = delivered.reduce((sum, order) => sum + Number(order.driverDeliveryFee ?? 0), 0);
     const open = orders
         .map((order, index) => ({ order, weight: standalone[index] }))
-        .filter(({ order }) => order.status !== client_1.SalesOrderStatus.DELIVERED);
+        .filter(({ order }) => !sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES.includes(order.status));
     const split = (0, dispatch_planner_1.allocateFare)(Math.max(0, fare - deliveredSum), open.map(({ order, weight }) => ({ id: order.id, weight })));
     for (const { order } of open) {
         await tx.salesOrder.update({
@@ -246,6 +276,8 @@ async function applyAssignment(assignment, now) {
       SET "assignedDriverId" = ${assignment.driverId},
           "assignedById" = NULL,
           "assignedAt" = ${assignedAt},
+          "assignmentPhotosRequired" = ${env_1.env.DRIVER_PHOTOS_REQUIRED},
+          "assignmentPackageProofRequired" = ${env_1.env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED},
           "deliveryTripId" = ${tripId}
       WHERE "id" IN (${client_1.Prisma.join(orderIds)})
         AND "status" = ${client_1.SalesOrderStatus.READY}
@@ -340,7 +372,7 @@ async function refreshTrip(tripId) {
         await prisma_1.prisma.$transaction(async (tx) => {
             const trip = await tx.deliveryTrip.findUnique({
                 where: { id: tripId },
-                select: { id: true, status: true, driver: { select: { lastKnownLatitude: true, lastKnownLongitude: true } } },
+                select: { id: true, status: true, stops: true, driver: { select: { lastKnownLatitude: true, lastKnownLongitude: true } } },
             });
             if (!trip || trip.status !== client_1.DeliveryTripStatus.ACTIVE)
                 return;
@@ -349,7 +381,7 @@ async function refreshTrip(tripId) {
                 select: orderSelect,
             });
             if (active.length === 0) {
-                const delivered = await tx.salesOrder.count({ where: { deliveryTripId: tripId, status: client_1.SalesOrderStatus.DELIVERED } });
+                const delivered = await tx.salesOrder.count({ where: { deliveryTripId: tripId, status: { in: sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES } } });
                 await tx.deliveryTrip.update({
                     where: { id: tripId },
                     data: {
@@ -364,7 +396,10 @@ async function refreshTrip(tripId) {
             const start = trip.driver.lastKnownLatitude != null && trip.driver.lastKnownLongitude != null
                 ? { latitude: trip.driver.lastKnownLatitude, longitude: trip.driver.lastKnownLongitude }
                 : null;
-            const route = remaining.length > 0 ? (0, dispatch_planner_1.bestRoute)(start, (0, dispatch_planner_1.buildStops)(remaining), {}, plannerConfig()) : null;
+            const config = plannerConfig();
+            const stops = (0, dispatch_planner_1.remainingTripStops)(trip.stops, remaining);
+            const route = (stops && (0, dispatch_planner_1.evaluateRoute)(start, stops, {}, config))
+                || (0, dispatch_planner_1.bestRoute)(start, (0, dispatch_planner_1.buildStops)(remaining), {}, config);
             const money = await recomputeTripMoney(tx, tripId, now);
             await tx.deliveryTrip.update({
                 where: { id: tripId },
@@ -380,7 +415,7 @@ async function refreshTrip(tripId) {
     }
 }
 /**
- * A driver gave up an order before pickup (declined or timed out). If nothing on the trip has
+ * A driver gave up an order before pickup (declined, timed out, or the shop asked for another). If nothing on the trip has
  * been collected yet, the whole trip is given up — a basket must not end up half with this
  * driver and half with someone else. Returns every order id that was released.
  */
@@ -430,11 +465,20 @@ async function releaseTripSiblings(tripId, driverId, reason) {
 }
 let running = null;
 let rerunRequested = false;
-/** Single-flight entry point. Never throws. */
-function runDispatch(reason) {
+/**
+ * Single-flight entry point. Never throws. `orderIds`: orders a person explicitly asked to
+ * dispatch — the run considers them even past the staleness cap (see loadWaitingOrders).
+ */
+function runDispatch(reason, options = {}) {
+    const orderIds = options.orderIds ?? [];
+    orderIds.forEach((id) => requestedOrderIds.add(id));
     if (running) {
         rerunRequested = true;
-        return running;
+        if (orderIds.length === 0)
+            return running;
+        // The run in progress may be on its last pass, already past reading the requested ids: then
+        // they get a run of their own once it ends, so the caller's answer covers its orders.
+        return running.then((summary) => orderIds.some((id) => requestedOrderIds.has(id)) ? runDispatch(reason, { orderIds }) : summary);
     }
     running = (async () => {
         let summary = { assigned: [], held: [], unassigned: [] };
@@ -470,7 +514,7 @@ async function legacyAssign(order) {
 }
 async function legacyDispatchOnce() {
     const summary = { assigned: [], held: [], unassigned: [] };
-    for (const order of await loadWaitingOrders()) {
+    for (const order of await loadWaitingOrders(takeRequestedOrderIds())) {
         (await legacyAssign(order) ? summary.assigned : summary.unassigned).push(order.id);
     }
     return summary;
@@ -478,7 +522,7 @@ async function legacyDispatchOnce() {
 async function dispatchOnce() {
     const now = Date.now();
     const summary = { assigned: [], held: [], unassigned: [] };
-    const waiting = await loadWaitingOrders();
+    const waiting = await loadWaitingOrders(takeRequestedOrderIds());
     if (waiting.length === 0) {
         currentHolds.clear();
         return summary;

@@ -1,14 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.UNTRACKED_AVAILABLE_QTY = void 0;
 exports.selectCatalogCandidates = selectCatalogCandidates;
 const prisma_1 = require("../../config/prisma");
 // Available units the customer can actually buy, matching resolveVariantStockSummary's
 // `Math.max(0, Math.floor(onHand - reserved))`. CAST(... AS INTEGER) truncates toward zero, which
 // is floor for the non-negative values that survive the MAX(0, ...).
-const AVAILABLE_QTY_SQL = `MAX(0, CAST(COALESCE(ib."onHand", 0) - COALESCE(ib."reserved", 0) AS INTEGER))`;
+// A product whose stock the shop chose not to track is always available.
+exports.UNTRACKED_AVAILABLE_QTY = 99;
+const AVAILABLE_QTY_SQL = `(CASE WHEN p."trackInventory" = 0 THEN ${exports.UNTRACKED_AVAILABLE_QTY} ELSE MAX(0, CAST(COALESCE(ib."onHand", 0) - COALESCE(ib."reserved", 0) AS INTEGER)) END)`;
 // Mirrors isLowStock(onHand, reorderLevel, minStockLevel): onHand <= max(reorderLevel,
 // minStockLevel), with the same 0 floor decimalMax applies to nulls.
-const LOW_STOCK_SQL = `COALESCE(ib."onHand", 0) <= MAX(COALESCE(dv."reorderLevel", 0), COALESCE(dv."minStockLevel", 0), 0)`;
+const LOW_STOCK_SQL = `p."trackInventory" = 1 AND COALESCE(ib."onHand", 0) <= MAX(COALESCE(dv."reorderLevel", 0), COALESCE(dv."minStockLevel", 0), 0)`;
 // "IN_STOCK" < "LOW_STOCK" < "OUT_OF_STOCK" — the string ordering the JS comparator relied on,
 // expressed as a rank so the database can sort on it.
 const STOCK_RANK_SQL = `(CASE WHEN ${AVAILABLE_QTY_SQL} <= 0 THEN 2 WHEN ${LOW_STOCK_SQL} THEN 1 ELSE 0 END)`;
@@ -90,7 +93,7 @@ function buildFrom(organizationId, branchId, translationJoins) {
     SELECT v."id" AS "variantId", v."productId", v."sellingPrice", v."reorderLevel", v."minStockLevel",
            ROW_NUMBER() OVER (PARTITION BY v."productId" ORDER BY v."isDefault" DESC, v."createdAt" ASC) AS rn
     FROM "ProductVariant" v
-    WHERE v."organizationId" = ? AND v."deletedAt" IS NULL AND v."isActive" = 1
+    WHERE v."organizationId" = ? AND v."deletedAt" IS NULL AND v."isActive" = 1 AND v."sellingPrice" >= 0.5
   ) dv ON dv."productId" = p."id" AND dv.rn = 1
   LEFT JOIN "InventoryBalance" ib ON ib."variantId" = dv."variantId" AND ib."branchId" = ?
   ${translationJoins.text}`,

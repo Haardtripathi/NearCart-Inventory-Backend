@@ -60,6 +60,8 @@ async function setup(status: "PENDING" | "CONFIRMED" | "DELIVERED" = "DELIVERED"
   return {
     orderId, item, organizationId, branchId, token, at, staff,
     help: async () => (await request(app).get(help).set(INTERNAL)).body.data,
+    expirePhoto: (clientRequestId: string, url: string) =>
+      request(app).post(`${help}/photo-receipts/${clientRequestId}/expire`).set(INTERNAL).send({ url }),
     report: (kind: string, body: object = {}) =>
       request(app).post(`${help}/cases`).set(INTERNAL).send({ clientRequestId: id(), kind, text: "Please look", ...body }),
     missing: (quantity: number, body: object = {}) =>
@@ -78,6 +80,181 @@ const kinds = (help: { topics: Array<{ kind: string }> }) => help.topics.map((to
 beforeEach(() => Object.values(push).forEach((fn) => fn.mockReset().mockResolvedValue(undefined)));
 
 describe("order help", () => {
+  it("keeps an early item escalation private and prevents payback without affected items", async () => {
+    const s = await setup();
+    const response = await s.report("WRONG_ITEMS", { text: "", supportRequested: true });
+    expect(response.status).toBe(201);
+    const { id: caseId } = response.body.data;
+    expect((await s.shop.get(caseId)).status).toBe(404);
+    expect((await s.admin.get(caseId)).body.data).toMatchObject({ status: "WAITING_ADMIN", order: { paybackLimit: 0 } });
+    expect((await s.admin.decide(caseId, 1)).status).toBe(400);
+    expect((await s.admin.say(caseId, "Which items did you receive?")).status).toBe(201);
+  });
+
+  it("keeps photo history immutable while hiding expired images from closed report views", async () => {
+    const s = await setup();
+    const clientRequestId = id();
+    const url = "https://photos.test/expired.jpg";
+    const payload = { clientRequestId, photos: [url] };
+    const created = await s.missing(1, payload);
+    expect(created.status).toBe(201);
+    const { id: caseId } = created.body.data;
+    const old = new Date(Date.now() - 91 * 24 * 60 * 60_000);
+    await prisma.orderCase.update({ where: { id: caseId }, data: { createdAt: old } });
+    expect((await s.expirePhoto(clientRequestId, url)).body.data.expired).toBe(false);
+    expect((await s.shop.decide(caseId, 0, "Reviewed the delivery")).status).toBe(200);
+    expect((await s.customer.accept(caseId)).status).toBe(200);
+    expect((await s.expirePhoto(clientRequestId, url)).body.data.expired).toBe(false);
+    await prisma.orderCase.update({ where: { id: caseId }, data: { closedAt: old } });
+    const changeHold = (hold: boolean, expectedRevision: number, admin = true) =>
+      request(app).patch(`/api/${admin ? "platform/" : ""}order-cases/${caseId}/evidence-hold`)
+        .set(s.staff).send({ hold, expectedRevision, reason: "Records request" });
+    expect((await changeHold(true, 0, false)).status).toBe(403);
+    await prisma.salesOrder.update({ where: { id: s.orderId }, data: { driverPhotoCleanupAt: new Date() } });
+    expect((await changeHold(true, 0)).status).toBe(409);
+    await prisma.salesOrder.update({ where: { id: s.orderId }, data: { driverPhotoCleanupAt: null } });
+    expect((await changeHold(true, 0)).body.data.evidenceHold).toEqual({ revision: 1, reason: "Records request" });
+    expect((await s.shop.get(caseId)).body.data.evidenceHold).toBeUndefined();
+    expect((await s.expirePhoto(clientRequestId, url)).body.data.expired).toBe(false);
+    expect((await changeHold(false, 0)).status).toBe(409);
+    expect((await changeHold(false, 1)).body.data.evidenceHold).toEqual({ revision: 2, reason: null });
+    expect(await prisma.auditLog.count({ where: { entityType: "OrderEvidenceHold", entityId: s.orderId } })).toBe(2);
+    expect((await s.expirePhoto(clientRequestId, "https://photos.test/wrong.jpg")).body.data.expired).toBe(false);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      expect((await s.expirePhoto(clientRequestId, url)).body.data.expired).toBe(true);
+    }
+    expect((await s.shop.get(caseId)).body.data.photos).toEqual([]);
+    expect((await s.admin.get(caseId)).body.data.photos).toEqual([]);
+    expect((await s.help()).cases.find(({ id }: { id: string }) => id === caseId).photos).toEqual([]);
+    expect((await s.missing(1, payload)).body.data).toMatchObject({ id: caseId, photos: [] });
+    expect(await prisma.auditLog.count({ where: { entityId: caseId, entityType: "OrderCasePhoto" } })).toBe(1);
+  });
+
+  it("opens a closed report directly after it leaves the open inbox", async () => {
+    const s = await setup();
+    const other = await setup();
+    const report = (await s.missing(1)).body.data;
+    expect((await s.shop.decide(report.id, 10, "Paid directly")).status).toBe(200);
+    expect((await s.customer.accept(report.id)).status).toBe(200);
+    expect((await s.shop.list()).items.some(({ id }) => id === report.id)).toBe(false);
+    expect((await s.shop.get(report.id)).body.data).toMatchObject({ id: report.id, status: "CLOSED" });
+    expect((await other.shop.get(report.id)).status).toBe(404);
+  });
+
+  it("lets only support assign cases and serializes concurrent ownership changes", async () => {
+    const s = await setup();
+    const report = (await s.report("NOT_RECEIVED")).body.data;
+    const path = `/api/platform/order-cases/${report.id}/assignment`;
+    const agent = await prisma.user.create({
+      data: { fullName: "Second support agent", email: `agent-${uniqueSuffix()}@example.test`, platformRole: "SUPER_ADMIN" },
+    });
+    const directory = await request(app).get("/api/platform/order-cases/agents").set(s.staff);
+    expect(directory.status).toBe(200);
+    const { selfId } = directory.body.data;
+    expect(directory.body.data.items).toContainEqual({ id: agent.id, fullName: agent.fullName });
+    const assign = (agentId: string | null, expectedRevision: number) =>
+      request(app).patch(path).set(s.staff).send({ agentId, expectedRevision });
+
+    expect((await request(app).patch(`/api/order-cases/${report.id}/assignment`).set(s.staff)
+      .send({ agentId: selfId, expectedRevision: 0 })).status).toBe(403);
+    expect((await assign("unavailable-agent", 0)).status).toBe(400);
+    const replies = await Promise.all([assign(selfId, 0), assign(agent.id, 0)]);
+    expect(replies.map(({ status }) => status).sort()).toEqual([200, 409]);
+    const claimed = replies.find(({ status }) => status === 200)!.body.data.assignment;
+    expect(claimed.revision).toBe(1);
+    const next = claimed.agent.id === selfId ? agent.id : selfId;
+    const reassigned = await assign(next, 1);
+    expect(reassigned.body.data.assignment).toMatchObject({ agent: { id: next }, revision: 2 });
+    const filtered = await request(app).get("/api/platform/order-cases").set(s.staff).query({ owner: "unassigned" });
+    expect(filtered.body.data.items.some(({ id }: { id: string }) => id === report.id)).toBe(false);
+    expect((await assign(null, 2)).body.data.assignment).toMatchObject({ agent: null, revision: 3 });
+    expect((await s.help()).cases.find(({ id }: { id: string }) => id === report.id)).not.toHaveProperty("assignment");
+    const audit = await prisma.auditLog.findMany({ where: { entityType: "OrderCase", entityId: report.id } });
+    expect(audit).toHaveLength(3);
+    expect(audit.every(({ organizationId }) => organizationId === null)).toBe(true);
+  });
+
+  it("keeps private notes out of customer and shop responses and replays the same note once", async () => {
+    const s = await setup();
+    const report = (await s.missing(1)).body.data;
+    const body = { clientId: id(), text: "Internal investigation notes" };
+    const endpoint = `/api/platform/order-cases/${report.id}/private-notes`;
+    push.event.mockClear();
+    push.staff.mockClear();
+    push.admins.mockClear();
+    const send = (payload = body) => request(app).post(endpoint).set(s.staff).send(payload);
+
+    expect((await request(app).post(endpoint).send(body)).status).toBe(401);
+    expect((await request(app).post(`/api/order-cases/${report.id}/private-notes`).set(s.staff).send(body)).status).toBe(403);
+    const replies = await Promise.all([send(), send()]);
+    expect(replies.map(({ status }) => status)).toEqual([201, 201]);
+    const notes = replies[0]!.body.data.privateNotes;
+    expect(notes).toEqual([expect.objectContaining({ text: body.text })]);
+    expect(replies[1]!.body.data.privateNotes).toEqual(notes);
+    expect((await send({ ...body, text: "Changed text" })).status).toBe(409);
+    expect((await s.admin.get(report.id)).body.data).toMatchObject({ status: report.status, privateNotes: notes });
+    expect((await s.admin.list()).items.find(({ id }) => id === report.id)?.privateNotes).toEqual(notes);
+    expect((await s.shop.get(report.id)).body.data).not.toHaveProperty("privateNotes");
+    expect(JSON.stringify(await s.shop.list())).not.toContain(body.text);
+    expect(JSON.stringify(await s.help())).not.toContain(body.text);
+    expect(push.event).not.toHaveBeenCalled();
+    expect(push.staff).not.toHaveBeenCalled();
+    expect(push.admins).not.toHaveBeenCalled();
+  });
+
+  it("filters the staff inbox by issue, status, age and order without exposing another shop's cases", async () => {
+    const s = await setup();
+    const other = await setup();
+    const missing = (await s.missing(1)).body.data;
+    const payment = (await s.report("PAYMENT")).body.data;
+    const outside = (await other.missing(1)).body.data;
+    await prisma.orderCase.update({ where: { id: missing.id }, data: { createdAt: new Date(Date.now() - 25 * HOUR) } });
+    const list = async (params: Record<string, string>) => {
+      const response = await request(app).get("/api/order-cases").set(s.staff).query(params);
+      expect(response.status).toBe(200);
+      return response.body.data;
+    };
+
+    expect((await list({ kind: "PAYMENT", status: "WAITING_SHOP" })).items.map(({ id }: { id: string }) => id)).toEqual([payment.id]);
+    const aged = await list({ kind: "MISSING_ITEMS", olderThanHours: "24", orderNumber: missing.order.orderNumber });
+    expect(aged.items.map(({ id }: { id: string }) => id)).toEqual([missing.id]);
+    expect(aged.waiting).toBe(2);
+    expect((await list({ orderNumber: outside.order.orderNumber })).items).toEqual([]);
+    expect((await list({ status: "WAITING_ADMIN" })).items).toEqual([]);
+  });
+
+  it("refreshes help when a driver is removed while a complaint is being submitted", async () => {
+    const s = await setup("CONFIRMED");
+    const driver = await setupVerifiedDriver(s.token, s.at);
+    await prisma.salesOrder.update({
+      where: { id: s.orderId },
+      data: { status: "READY", assignedDriverId: driver.driverId, assignedAt: new Date() },
+    });
+    const accepted = await request(app).post(`/api/driver/orders/${s.orderId}/accept`)
+      .set("Authorization", `Bearer ${driver.token}`);
+    expect(accepted.status).toBe(200);
+    expect(kinds(await s.help())).toContain("DRIVER_PROBLEM");
+
+    const transaction = prisma.$transaction.bind(prisma);
+    const gate = vi.spyOn(prisma, "$transaction").mockImplementationOnce((...args) =>
+      prisma.salesOrder.update({
+        where: { id: s.orderId },
+        data: { assignedDriverId: null, assignedAt: null },
+      }).then(() => Reflect.apply(transaction, prisma, args)),
+    );
+    try {
+      const stale = await s.report("DRIVER_PROBLEM");
+      expect(stale.status).toBe(409);
+      expect(stale.body.errors.code).toBe("NOT_AVAILABLE");
+      expect(gate).toHaveBeenCalledTimes(1);
+    } finally {
+      gate.mockRestore();
+    }
+    expect((await s.help()).cases).toEqual([]);
+    expect(kinds(await s.help())).not.toContain("DRIVER_PROBLEM");
+    expect(push.admins).not.toHaveBeenCalled();
+  });
+
   it("missing items: the shop pays back, the customer confirms", async () => {
     const s = await setup();
     const sent = await s.missing(2, { text: "Two are missing", photos: ["https://example.com/a.jpg"] });
@@ -157,6 +334,10 @@ describe("order help", () => {
     const twice = await Promise.all([s.report("MISSING_ITEMS", same), s.report("MISSING_ITEMS", same)]);
     expect(twice.map((reply) => reply.status)).toEqual([201, 201]);
     expect(new Set(twice.map((reply) => reply.body.data.id)).size).toBe(1);
+    const changed = await s.report("MISSING_ITEMS", { ...same, items: [{ id: s.item, quantity: 2 }] });
+    expect(changed.status).toBe(409);
+    expect(changed.body.errors.code).toBe("CASE_REQUEST_ID_REUSED");
+    expect((await s.report("MISSING_ITEMS", same)).body.data.items[0].quantity).toBe(1);
 
     expect((await s.missing(3)).status).toBe(409);
     // Two different reports at the same moment for the last two packets.
@@ -229,7 +410,15 @@ describe("order help", () => {
     await prisma.orderCase.deleteMany({ where: { salesOrderId: s.orderId } });
     help = await s.help();
     expect(help.answers.map((answer: { id: string; chat: string }) => [answer.id, answer.chat])).toEqual([["WHERE", "DRIVER"], ["FIND_ME", "DRIVER"]]);
+    expect(help.answers[0].text).toMatch(/Estimated arrival in \d+ min/);
+    await prisma.driver.update({
+      where: { id: driver.driverId },
+      data: { lastLocationAt: new Date(Date.now() - 24 * HOUR) },
+    });
+    expect((await s.help()).answers[0].text).toContain("A live arrival estimate is unavailable.");
     expect((await s.report("LATE")).body.data.status).toBe("WAITING_ADMIN"); // the shop can't speed this up
+    await prisma.salesOrder.update({ where: { id: s.orderId }, data: { status: "DELIVERED", deliveredAt: new Date() } });
+    expect((await s.help()).answers[0]).toMatchObject({ id: "WHERE", chat: null, text: expect.stringContaining("marked delivered") });
   });
 
   it("messages: once each, to the right side, never after closing", async () => {
@@ -239,6 +428,7 @@ describe("order help", () => {
     await s.shop.say(caseId, "Which one?", clientId);
     const again = await s.shop.say(caseId, "Which one?", clientId);
     expect(again.body.data.events).toHaveLength(1);
+    expect((await s.shop.say(caseId, "Changed text", clientId)).body.errors.code).toBe("CASE_MESSAGE_ID_REUSED");
     expect(push.event).toHaveBeenCalledTimes(1);
     push.staff.mockClear();
     const reply = await s.customer.say(caseId, "The blue one");
@@ -247,6 +437,27 @@ describe("order help", () => {
     await s.shop.decide(caseId, 30);
     await s.customer.accept(caseId);
     expect((await s.customer.say(caseId, "One more thing")).status).toBe(409);
+    expect((await s.shop.say(caseId, "Which one?", clientId)).status).toBe(201);
+  });
+
+  it("rejects a reply when a report closes just before its write", async () => {
+    const s = await setup();
+    const caseId = (await s.missing(1)).body.data.id;
+    const transaction = prisma.$transaction.bind(prisma);
+    const gate = vi.spyOn(prisma, "$transaction").mockImplementationOnce((...args) =>
+      prisma.orderCase.update({ where: { id: caseId }, data: { status: "CLOSED", closedAt: new Date() } })
+        .then(() => Reflect.apply(transaction, prisma, args)),
+    );
+    try {
+      const reply = await s.shop.say(caseId, "Too late");
+      expect(reply.status).toBe(409);
+      expect(reply.body.errors.code).toBe("CLOSED");
+      expect(gate).toHaveBeenCalledTimes(1);
+    } finally {
+      gate.mockRestore();
+    }
+    expect((await s.shop.get(caseId)).body.data.events).toEqual([]);
+    expect(push.event).not.toHaveBeenCalled();
   });
 
   it("other shops, other orders and other branches see nothing", async () => {

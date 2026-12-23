@@ -1,30 +1,47 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.COULD_NOT_DELIVER_REASONS = void 0;
 exports.listDriverOrders = listDriverOrders;
 exports.getCurrentDriverTrip = getCurrentDriverTrip;
 exports.arriveDriverOrder = arriveDriverOrder;
+exports.findAcceptedAssignments = findAcceptedAssignments;
+exports.resolveDriverAcceptance = resolveDriverAcceptance;
+exports.acceptDriverOrder = acceptDriverOrder;
 exports.pickupDriverOrder = pickupDriverOrder;
 exports.deliverDriverOrder = deliverDriverOrder;
+exports.couldNotDeliverDriverOrder = couldNotDeliverDriverOrder;
 exports.declineDriverOrder = declineDriverOrder;
 exports.updateDriverAvailability = updateDriverAvailability;
 exports.updateDriverLocation = updateDriverLocation;
+exports.getDriverAvailability = getDriverAvailability;
+exports.sweepUnreachableOnlineDrivers = sweepUnreachableOnlineDrivers;
+exports.releaseDriverPrePickupOrders = releaseDriverPrePickupOrders;
+exports.notifyStaffOfSuspendedDriverDeliveries = notifyStaffOfSuspendedDriverDeliveries;
 exports.registerDriverDeviceTokenForDriver = registerDriverDeviceTokenForDriver;
 exports.listDriverOrderHistory = listDriverOrderHistory;
 exports.getDriverEarningsSummary = getDriverEarningsSummary;
 exports.getDriverPerformanceSummary = getDriverPerformanceSummary;
 exports.sweepStaleDriverAssignments = sweepStaleDriverAssignments;
+exports.countMissedOffers = countMissedOffers;
+exports.expireUnacceptedOffers = expireUnacceptedOffers;
 exports.sendNearTimeoutReminders = sendNearTimeoutReminders;
+const dispatch_planner_1 = require("../dispatch/dispatch.planner");
+const photoItems_1 = require("../../utils/photoItems");
 const client_1 = require("@prisma/client");
 const env_1 = require("../../config/env");
 const prisma_1 = require("../../config/prisma");
 const ApiError_1 = require("../../utils/ApiError");
+const evidenceImage_1 = require("../../utils/evidenceImage");
+const prismaErrors_1 = require("../../utils/prismaErrors");
 const audit_service_1 = require("../audit/audit.service");
 const order_event_webhook_service_1 = require("../../services/order-event-webhook.service");
 const push_notification_service_1 = require("../../services/push-notification.service");
 const device_tokens_service_1 = require("../../services/device-tokens.service");
+const driver_client_caps_1 = require("./driver-client-caps");
 const uploads_service_1 = require("../uploads/uploads.service");
 const notifications_service_1 = require("../notifications/notifications.service");
 const orderPayment_1 = require("../../utils/orderPayment");
+const inventory_service_1 = require("../inventory/inventory.service");
 const dispatch_service_1 = require("../dispatch/dispatch.service");
 const sales_orders_service_1 = require("../sales-orders/sales-orders.service");
 const DRIVER_VISIBLE_STATUSES = [client_1.SalesOrderStatus.READY, client_1.SalesOrderStatus.OUT_FOR_DELIVERY];
@@ -34,6 +51,8 @@ function serializeDriverOrder(order) {
         orderNumber: order.orderNumber,
         status: order.status,
         notes: order.notes,
+        // Set on a RETURNED order: why it couldn't be delivered.
+        rejectionReason: order.rejectionReason,
         total: order.total,
         // Lets the driver clients tell cash-to-collect (UNPAID/PARTIAL) from prepaid (PAID) — was
         // omitted, so neither app could show a "Collect ₹X cash" prompt at the customer's door.
@@ -88,23 +107,43 @@ function serializeDriverOrder(order) {
         // address can be stale/wrong for a repeat customer ordering somewhere new, so this fallback
         // is a courtesy for old data, not the primary source going forward.
         deliveryAddress: order.deliveryAddress ?? order.customer?.address ?? null,
-        items: order.items.map((item) => ({
-            productName: item.productNameSnapshot,
-            variantName: item.variantNameSnapshot,
-            sku: item.skuSnapshot,
-            quantity: item.quantity,
-        })),
+        items: [
+            ...order.items.map((item) => ({
+                productName: item.productNameSnapshot,
+                variantName: item.variantNameSnapshot,
+                sku: item.skuSnapshot,
+                quantity: item.quantity,
+            })),
+            // Accepted photo items are part of what the driver carries.
+            ...((0, photoItems_1.parsePhotoItems)(order.photoItems)?.lines ?? [])
+                .filter((line) => line.status === "ACCEPTED")
+                .map((line) => ({
+                productName: line.note || "Item from photo",
+                variantName: "",
+                sku: "",
+                quantity: line.quantity,
+            })),
+        ],
         assignedAt: order.assignedAt,
         readyAt: order.readyAt,
         arrivedForPickupAt: order.arrivedForPickupAt,
         pickedUpAt: order.pickedUpAt,
         deliveredAt: order.deliveredAt,
-        deliveryProofPhotoUrl: order.deliveryProofPhotoUrl,
+        ...(0, uploads_service_1.driverProofView)(order),
+        pickupPackageProof: order.pickupPackageProof,
+        pickupPackageProofRequired: order.assignmentPackageProofRequired ?? env_1.env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED,
+        // Pickup and delivery are refused without a photo — the clients ask for one first.
+        photosRequired: order.assignmentPhotosRequired ?? env_1.env.DRIVER_PHOTOS_REQUIRED,
         // Delivery batching (2026-09-26). Orders sharing a deliveryTripId are one multi-stop trip —
         // see GET /driver/orders/trip for the ordered stop list. SAVER = customer accepted a slower,
         // shared delivery.
         deliveryTripId: order.deliveryTripId,
         deliverySpeed: order.deliverySpeed,
+        // NEARCART = picked from the open pool (an unanswered or declined offer goes to another
+        // driver); OWN_DRIVER = the shop chose this driver, and an unanswered or declined offer goes
+        // back to the shop to choose again. Null for orders marked ready before the mode existed
+        // (treated as NEARCART). Lets both driver clients word the offer countdown honestly.
+        dispatchMode: order.driverDispatchMode ?? null,
     };
 }
 async function findAssignedOrder(driverId, orderId) {
@@ -145,7 +184,7 @@ async function listDriverOrders(driverId) {
     // On a multi-stop trip, list orders in the order the driver should act on them (position of the
     // order's next stop in the plan), so a client that shows "the first order" shows the right one.
     const nextStopIndex = (order) => {
-        const stops = parseTripStops(order.deliveryTrip?.stops);
+        const stops = (0, dispatch_planner_1.parseTripStops)(order.deliveryTrip?.stops);
         const wanted = order.status === client_1.SalesOrderStatus.READY ? "PICKUP" : "DROP";
         const index = stops.findIndex((stop) => stop.kind === wanted && stop.orderIds.includes(order.id));
         return index === -1 ? Number.MAX_SAFE_INTEGER : index;
@@ -153,29 +192,27 @@ async function listDriverOrders(driverId) {
     const ranked = orders
         .map((order, arrival) => ({ order, rank: nextStopIndex(order), arrival }))
         .sort((a, b) => a.rank - b.rank || a.arrival - b.arrival);
+    const accepted = await findAcceptedAssignments(orders);
+    // Offer expiry only applies to apps that send accepts (see expireUnacceptedOffers).
+    const supportsAccept = await (0, driver_client_caps_1.driverSupportsAccept)(driverId);
+    const acceptedTrips = supportsAccept ? await findAcceptedTripIds(orders) : new Set();
+    const offerExpiresAt = (order) => supportsAccept &&
+        order.status === client_1.SalesOrderStatus.READY &&
+        order.assignedAt &&
+        !order.arrivedForPickupAt &&
+        !accepted.has(order.id) &&
+        !(order.deliveryTripId && acceptedTrips.has(order.deliveryTripId))
+        ? new Date(order.assignedAt.getTime() + env_1.env.DRIVER_OFFER_TIMEOUT_SECONDS * 1000)
+        : null;
     return ranked.map(({ order, rank }) => ({
         ...serializeDriverOrder(order),
         tripStopIndex: rank === Number.MAX_SAFE_INTEGER ? null : rank,
+        // When the driver accepted this assignment (null = not yet / accepted before this existed).
+        acceptedAt: accepted.get(order.id) ?? null,
+        // When this unaccepted offer will be given to another driver; null = no deadline (accepted,
+        // part of an accepted trip, already at the shop, or an app that doesn't send accepts).
+        offerExpiresAt: offerExpiresAt(order),
     }));
-}
-/** DeliveryTrip.stops may come back as a JSON string through the libSQL adapter (see
- *  parseDeclinedDriverIds) — tolerate both, and anything malformed as "no plan". */
-function parseTripStops(value) {
-    let parsed = value;
-    if (typeof parsed === "string") {
-        try {
-            parsed = JSON.parse(parsed);
-        }
-        catch {
-            return [];
-        }
-    }
-    if (!Array.isArray(parsed))
-        return [];
-    return parsed.filter((stop) => typeof stop === "object" &&
-        stop !== null &&
-        (stop.kind === "PICKUP" || stop.kind === "DROP") &&
-        Array.isArray(stop.orderIds));
 }
 /**
  * GET /driver/orders/trip — the driver's current trip as an ordered list of stops, each with what
@@ -196,7 +233,7 @@ async function getCurrentDriverTrip(driverId) {
     if (!trip || trip.orders.length === 0)
         return null;
     const byId = new Map(trip.orders.map((order) => [order.id, order]));
-    const stops = parseTripStops(trip.stops)
+    const stops = (0, dispatch_planner_1.parseTripStops)(trip.stops)
         .map((stop) => {
         // A pickup stop only lists orders still waiting to be collected there; a drop only those
         // still to hand over. Orders that left the trip (cancelled/declined) are gone from both.
@@ -298,12 +335,7 @@ async function arriveDriverOrder(driverId, orderId) {
     const title = "Driver arrived for pickup";
     const body = `Driver has arrived for pickup — Order #${updated.orderNumber}.`;
     const notificationData = { salesOrderId: updated.id, driverId };
-    void (0, push_notification_service_1.sendPushToOrgStaff)(updated.organizationId, {
-        title,
-        body,
-        data: notificationData,
-        channelId: "order_alert",
-    }).catch((error) => {
+    void (0, push_notification_service_1.sendPushToOrgStaff)(updated.organizationId, { title, body, data: notificationData, channelId: "order_alert" }, { branchId: updated.branchId }).catch((error) => {
         console.warn(`[driver-orders] Failed to push driver-arrived alert to org staff for order ${updated.id}`, error);
     });
     void (0, notifications_service_1.recordNotificationLog)(prisma_1.prisma, {
@@ -317,11 +349,195 @@ async function arriveDriverOrder(driverId, orderId) {
     });
     return serializeDriverOrder(updated);
 }
-async function pickupDriverOrder(driverId, orderId) {
+/**
+ * Which of these assignments the driver has accepted — an ORDER_DRIVER_ACCEPT audit row by that
+ * driver written after the order's current `assignedAt` (an older row belongs to an earlier
+ * assignment of the same order, e.g. before a decline and re-dispatch).
+ */
+async function findAcceptedAssignments(orders) {
+    const accepted = new Map();
+    const assigned = orders.filter((order) => order.assignedDriverId && order.assignedAt);
+    if (assigned.length === 0)
+        return accepted;
+    const earliest = new Date(Math.min(...assigned.map((order) => order.assignedAt.getTime())));
+    const rows = await prisma_1.prisma.auditLog.findMany({
+        where: {
+            action: client_1.AuditAction.ORDER_DRIVER_ACCEPT,
+            entityType: "SalesOrder",
+            entityId: { in: assigned.map((order) => order.id) },
+            createdAt: { gte: earliest },
+        },
+        select: { entityId: true, meta: true, createdAt: true },
+    });
+    const byId = new Map(assigned.map((order) => [order.id, order]));
+    for (const row of rows) {
+        const order = row.entityId ? byId.get(row.entityId) : undefined;
+        if (!order || row.createdAt < order.assignedAt)
+            continue;
+        let meta = row.meta;
+        if (typeof meta === "string") {
+            try {
+                meta = JSON.parse(meta);
+            }
+            catch {
+                meta = null;
+            }
+        }
+        const driverId = meta && typeof meta === "object" ? meta.driverId : null;
+        if (driverId !== order.assignedDriverId)
+            continue;
+        const previous = accepted.get(order.id);
+        if (!previous || row.createdAt < previous)
+            accepted.set(order.id, row.createdAt);
+    }
+    return accepted;
+}
+/**
+ * When the CURRENT driver took the order, for the shop's and the customer's "Finding a driver… /
+ * X is on the way" line (2026-12-10 — both used to show the driver's name the moment an offer went
+ * out, with nothing saying whether the driver had said yes). The ORDER_DRIVER_ACCEPT audit (see
+ * findAcceptedAssignments); failing that, reaching the shop or picking up proves it too (drivers on
+ * apps that predate the accept call never write the audit). Null = no driver, or an offer still
+ * waiting for an answer. Keyed by order id.
+ */
+async function resolveDriverAcceptance(orders) {
+    const accepted = await findAcceptedAssignments(orders);
+    const result = new Map();
+    for (const order of orders) {
+        result.set(order.id, order.assignedDriverId ? accepted.get(order.id) ?? order.arrivedForPickupAt ?? order.pickedUpAt ?? null : null);
+    }
+    return result;
+}
+/**
+ * POST /driver/orders/:id/accept — the driver took the offer ("I'm on my way"). Until 2026-12-09
+ * accepting was purely client-side, so the server could not tell a driver riding to the shop from
+ * one who never saw the order: the no-show watchdog took every assignment away after
+ * DRIVER_ASSIGNMENT_STALE_MINUTES unless the driver had already reached the shop, and switched the
+ * driver offline too. An accepted assignment now gets DRIVER_ACCEPTED_STALE_MINUTES instead.
+ * Accepting one order of a multi-stop trip accepts the whole trip (the offer card shows the trip
+ * as one). Idempotent.
+ */
+async function acceptDriverOrder(driverId, orderId) {
     const order = await findAssignedOrder(driverId, orderId);
+    if (order.status !== client_1.SalesOrderStatus.READY) {
+        throw ApiError_1.ApiError.badRequest("Only orders waiting for pickup can be accepted");
+    }
+    const orders = order.deliveryTripId
+        ? await prisma_1.prisma.salesOrder.findMany({
+            where: { deliveryTripId: order.deliveryTripId, assignedDriverId: driverId, status: client_1.SalesOrderStatus.READY },
+            select: { id: true, organizationId: true, assignedDriverId: true, assignedAt: true, externalOrderId: true },
+        })
+        : [
+            {
+                id: order.id,
+                organizationId: order.organizationId,
+                assignedDriverId: order.assignedDriverId,
+                assignedAt: order.assignedAt,
+                externalOrderId: order.externalOrderId,
+            },
+        ];
+    const already = await findAcceptedAssignments(orders);
+    const now = new Date();
+    const newlyAccepted = [];
+    for (const item of orders) {
+        if (already.has(item.id))
+            continue;
+        // One id per assignment: the driver app sends the accept from the offer card and again from the
+        // delivery screen it opens, a few ms apart, so both can get past the read above. Only the first
+        // can write this row — the customer used to get "X is on the way" twice (2026-12-19).
+        try {
+            await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
+                id: item.assignedAt ? `accept_${item.id}_${driverId}_${item.assignedAt.getTime()}` : undefined,
+                organizationId: item.organizationId,
+                action: client_1.AuditAction.ORDER_DRIVER_ACCEPT,
+                entityType: "SalesOrder",
+                entityId: item.id,
+                meta: { driverId, tripId: order.deliveryTripId },
+            });
+        }
+        catch (error) {
+            if ((0, prismaErrors_1.isUniqueConstraintError)(error))
+                continue;
+            throw error;
+        }
+        newlyAccepted.push(item);
+    }
+    // Tell NearCart, so the customer's "Finding a driver…" turns into "X is on the way" (2026-12-10).
+    // Only on a first accept — a repeated (idempotent) call changes nothing the customer would see.
+    const bridged = newlyAccepted.filter((item) => item.externalOrderId);
+    if (bridged.length > 0) {
+        const driver = await prisma_1.prisma.driver.findUnique({
+            where: { id: driverId },
+            select: { fullName: true, phone: true, vehicleType: true },
+        });
+        for (const item of bridged) {
+            void (0, order_event_webhook_service_1.notifyOrderEvent)({
+                externalOrderId: item.externalOrderId,
+                status: client_1.SalesOrderStatus.READY,
+                eventType: "DRIVER_ACCEPTED",
+                assignedDriver: driver,
+                driverAcceptedAt: now.toISOString(),
+            });
+        }
+    }
+    return {
+        acceptedOrderIds: orders.map((item) => item.id),
+        acceptedAt: already.get(order.id) ?? now,
+    };
+}
+/** Uploads every photo of one step, or none: if one fails, the ones that got through are removed. */
+async function uploadDriverPhotos(orderId, kind, photos) {
+    const normalized = [];
+    // Decode one at a time to bound memory and finish validation before sending any file.
+    for (const photo of photos)
+        normalized.push(await (0, evidenceImage_1.normalizeEvidenceImage)(photo.buffer));
+    const results = await Promise.allSettled(normalized.map((fileBuffer, index) => (0, uploads_service_1.uploadImageToCloudinary)({
+        fileBuffer,
+        originalFilename: `proof-${index + 1}.jpg`,
+        scope: "general",
+        ownerId: orderId,
+        driverProof: env_1.env.DRIVER_PROOF_PRIVATE_STORAGE ? kind : undefined,
+    })));
+    const urls = results.flatMap((result) => (result.status === "fulfilled" ? [result.value.url] : []));
+    const failed = results.find((result) => result.status === "rejected");
+    if (failed) {
+        void Promise.allSettled(urls.map((url) => (0, uploads_service_1.deleteCloudinaryImage)(url)));
+        throw failed.reason;
+    }
+    return urls;
+}
+/**
+ * Photos are uploaded before the transaction: an external call must not hold it open, and a failed
+ * upload leaves the order where it was. Pickup and delivery both answer a repeated call (the app's
+ * retry after a lost reply) with the finished order instead of an error.
+ */
+async function pickupDriverOrder(driverId, orderId, photos = [], proof) {
+    const order = await findAssignedOrder(driverId, orderId);
+    if (proof && order.assignedAt?.getTime() !== new Date(proof.expectedAssignedAt).getTime()) {
+        throw ApiError_1.ApiError.conflict("The pickup assignment changed. Refresh this order.", { code: "STALE_ASSIGNMENT" });
+    }
+    if (order.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY) {
+        return serializeDriverOrder(order);
+    }
     if (order.status !== client_1.SalesOrderStatus.READY) {
         throw ApiError_1.ApiError.badRequest("Only orders that are READY can be picked up");
     }
+    if (!proof && (order.assignmentPackageProofRequired ?? env_1.env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED)) {
+        throw ApiError_1.ApiError.badRequest("Record the package count and photos before pickup. Update your app if this option is missing.", {
+            code: "PICKUP_PROOF_REQUIRED",
+        });
+    }
+    if (proof) {
+        const numbers = new Set(proof.packages.map(({ number }) => number));
+        if (proof.packages.length !== proof.packageCount || numbers.size !== proof.packageCount ||
+            proof.packages.some(({ number, photoIndexes }) => number > proof.packageCount || photoIndexes.some((index) => index >= photos.length))) {
+            throw ApiError_1.ApiError.badRequest("Add at least one photo for every package before confirming pickup.", { code: "PICKUP_PROOF_INCOMPLETE" });
+        }
+    }
+    if (photos.length === 0 && (order.assignmentPhotosRequired ?? env_1.env.DRIVER_PHOTOS_REQUIRED)) {
+        throw ApiError_1.ApiError.badRequest("Take a photo of the packed order first. If you can't see the camera, update your app.");
+    }
+    const pickupPhotoUrls = await uploadDriverPhotos(order.id, "pickup", photos);
     const updated = await prisma_1.prisma.$transaction(async (tx) => {
         // Guard against two concurrent pickup calls for the same order (e.g. a flaky mobile client
         // retrying the request): the WHERE clause's status + assignedDriverId checks are evaluated
@@ -330,14 +546,18 @@ async function pickupDriverOrder(driverId, orderId) {
         // fuller writeup of why a single atomic UPDATE, not a row lock, is what actually closes this
         // race on this engine), so only the first caller can win.
         const { count } = await tx.salesOrder.updateMany({
-            where: { id: orderId, assignedDriverId: driverId, status: client_1.SalesOrderStatus.READY },
+            where: { id: orderId, assignedDriverId: driverId, assignedAt: order.assignedAt, status: client_1.SalesOrderStatus.READY },
             data: {
                 status: client_1.SalesOrderStatus.OUT_FOR_DELIVERY,
                 pickedUpAt: new Date(),
+                ...(proof && { pickupPackageProof: { packageCount: proof.packageCount, packages: proof.packages } }),
+                ...(pickupPhotoUrls.length > 0
+                    ? { pickupPhotoUrl: pickupPhotoUrls[0], pickupPhotoUrls, pickupPhotoAt: new Date() }
+                    : {}),
             },
         });
         if (count === 0) {
-            throw ApiError_1.ApiError.conflict("Order is no longer READY — it may have already been picked up");
+            return null;
         }
         const result = await tx.salesOrder.findUniqueOrThrow({
             where: { id: orderId },
@@ -359,6 +579,10 @@ async function pickupDriverOrder(driverId, orderId) {
         });
         return result;
     });
+    if (!updated) {
+        await Promise.allSettled(pickupPhotoUrls.map((url) => (0, uploads_service_1.deleteCloudinaryImage)(url)));
+        throw ApiError_1.ApiError.conflict("Order or assignment changed while the pickup photos were uploading");
+    }
     if (updated.externalOrderId) {
         void (0, order_event_webhook_service_1.notifyOrderEvent)({
             externalOrderId: updated.externalOrderId,
@@ -369,44 +593,35 @@ async function pickupDriverOrder(driverId, orderId) {
     void (0, dispatch_service_1.refreshTrip)(updated.deliveryTripId);
     return serializeDriverOrder(updated);
 }
-/**
- * `photo`, when provided, is a delivery-proof snapshot captured by the driver app right before
- * confirming drop-off — uploaded to Cloudinary BEFORE the transaction below (an external network
- * call has no business holding a DB transaction open), so a failed upload throws and the order
- * simply stays OUT_FOR_DELIVERY, same as any other pre-transaction failure. Optional: a driver
- * without a working camera/upload still needs to be able to mark an order delivered, so this
- * never blocks the status transition itself.
- */
-async function deliverDriverOrder(driverId, orderId, photo) {
+async function deliverDriverOrder(driverId, orderId, photos = []) {
     const order = await findAssignedOrder(driverId, orderId);
+    if (order.status === client_1.SalesOrderStatus.DELIVERED) {
+        return serializeDriverOrder(order);
+    }
     if (order.status !== client_1.SalesOrderStatus.OUT_FOR_DELIVERY) {
         throw ApiError_1.ApiError.badRequest("Only orders that are OUT_FOR_DELIVERY can be marked delivered");
     }
-    let deliveryProofPhotoUrl;
-    if (photo) {
-        const upload = await (0, uploads_service_1.uploadImageToCloudinary)({
-            fileBuffer: photo.buffer,
-            originalFilename: photo.originalname,
-            scope: "general",
-            ownerId: `driver-${driverId}`,
-        });
-        deliveryProofPhotoUrl = upload.url;
+    if (photos.length === 0 && (order.assignmentPhotosRequired ?? env_1.env.DRIVER_PHOTOS_REQUIRED)) {
+        throw ApiError_1.ApiError.badRequest("Take a photo of the order at the customer's door first.");
     }
+    const deliveryProofPhotoUrls = await uploadDriverPhotos(order.id, "delivery", photos);
     const updated = await prisma_1.prisma.$transaction(async (tx) => {
         // Guard against two concurrent deliver calls for the same order — see pickupDriverOrder
         // above for the same pattern/rationale.
         const { count } = await tx.salesOrder.updateMany({
-            where: { id: orderId, assignedDriverId: driverId, status: client_1.SalesOrderStatus.OUT_FOR_DELIVERY },
+            where: { id: orderId, assignedDriverId: driverId, assignedAt: order.assignedAt, status: client_1.SalesOrderStatus.OUT_FOR_DELIVERY },
             data: {
                 status: client_1.SalesOrderStatus.DELIVERED,
                 deliveredAt: new Date(),
-                ...(deliveryProofPhotoUrl
-                    ? { deliveryProofPhotoUrl, deliveryProofPhotoAt: new Date() }
+                // Cash on delivery: the driver just took the money — see isSettledOnDelivery.
+                ...((0, orderPayment_1.isSettledOnDelivery)(order) ? { paymentStatus: client_1.PaymentStatus.PAID } : {}),
+                ...(deliveryProofPhotoUrls.length > 0
+                    ? { deliveryProofPhotoUrl: deliveryProofPhotoUrls[0], deliveryProofPhotoUrls, deliveryProofPhotoAt: new Date() }
                     : {}),
             },
         });
         if (count === 0) {
-            throw ApiError_1.ApiError.conflict("Order is no longer OUT_FOR_DELIVERY — it may have already been delivered");
+            return null;
         }
         const result = await tx.salesOrder.findUniqueOrThrow({
             where: { id: orderId },
@@ -428,20 +643,101 @@ async function deliverDriverOrder(driverId, orderId, photo) {
         });
         return result;
     });
+    if (!updated) {
+        await Promise.allSettled(deliveryProofPhotoUrls.map((url) => (0, uploads_service_1.deleteCloudinaryImage)(url)));
+        throw ApiError_1.ApiError.conflict("Order or assignment changed while the delivery photos were uploading");
+    }
     if (updated.externalOrderId) {
         void (0, order_event_webhook_service_1.notifyOrderEvent)({
             externalOrderId: updated.externalOrderId,
             status: updated.status,
             eventType: "DELIVERED",
+            deliveredAt: updated.deliveredAt?.toISOString(),
             // See NotifyOrderEventInput's doc comment — lets NearCart show the same delivery-proof
             // photo shop staff see, when the driver attached one.
             deliveryProofPhotoUrl: updated.deliveryProofPhotoUrl,
+            deliveryProofPhotoUrls: updated.deliveryProofPhotoUrls ?? undefined,
         });
     }
     // Audit fix 2026-09-26: a driver finishing a delivery never triggered any matching, so an order
     // that went READY while every driver was busy sat unassigned until someone toggled online. Close
     // or re-plan the trip, then let the dispatcher use the freed capacity.
     void (0, dispatch_service_1.refreshTrip)(updated.deliveryTripId).then(() => (0, dispatch_service_1.runDispatch)("driver-delivered"));
+    return serializeDriverOrder(updated);
+}
+exports.COULD_NOT_DELIVER_REASONS = {
+    CUSTOMER_UNREACHABLE: "Customer not reachable",
+    WRONG_ADDRESS: "Address is wrong or can't be found",
+    CUSTOMER_REFUSED: "Customer refused the order",
+    OTHER: "Another problem at delivery",
+};
+/**
+ * POST /driver/orders/:id/could-not-deliver — the driver was at the door but nobody could take the
+ * order. OUT_FOR_DELIVERY -> RETURNED in one step: the goods go back into the shop's stock, no
+ * money is due, the shop and the customer are told, and the driver keeps the trip's fare.
+ * `deliveredAt` is set as the time the driver's job ended — history and earnings are dated by it;
+ * everything that means "the customer got it" goes by status.
+ */
+async function couldNotDeliverDriverOrder(driverId, orderId, reasonCode) {
+    const order = await findAssignedOrder(driverId, orderId);
+    // The app's retry of a call whose answer got lost.
+    if (order.status === client_1.SalesOrderStatus.RETURNED) {
+        return serializeDriverOrder(order);
+    }
+    if (order.status !== client_1.SalesOrderStatus.OUT_FOR_DELIVERY) {
+        throw ApiError_1.ApiError.badRequest("Only an order you have picked up can be returned to the shop");
+    }
+    const reason = exports.COULD_NOT_DELIVER_REASONS[reasonCode];
+    const updated = await (0, inventory_service_1.runStockTransaction)(async (tx) => {
+        const { count } = await tx.salesOrder.updateMany({
+            where: { id: orderId, assignedDriverId: driverId, status: client_1.SalesOrderStatus.OUT_FOR_DELIVERY },
+            data: { status: client_1.SalesOrderStatus.RETURNED, rejectionReason: reason, deliveredAt: new Date() },
+        });
+        if (count === 0) {
+            throw ApiError_1.ApiError.conflict("This order has already been closed");
+        }
+        const result = await tx.salesOrder.findUniqueOrThrow({
+            where: { id: orderId },
+            include: { items: { include: { variant: true } }, branch: true, customer: true, organization: true },
+        });
+        await (0, sales_orders_service_1.returnOrderStock)(tx, {
+            organizationId: order.organizationId,
+            order: result,
+            actorUserId: null,
+            note: `Not delivered: ${reason}`,
+        });
+        await (0, audit_service_1.createAuditLog)(tx, {
+            organizationId: order.organizationId,
+            action: client_1.AuditAction.UPDATE,
+            entityType: "SalesOrder",
+            entityId: order.id,
+            before: { status: order.status },
+            after: { status: result.status, rejectionReason: reason },
+            meta: { driverId, event: "COULD_NOT_DELIVER", reason: reasonCode },
+        });
+        return result;
+    }, { maxWait: 10_000, timeout: 20_000 });
+    if (updated.externalOrderId) {
+        void (0, order_event_webhook_service_1.notifyOrderEvent)({
+            externalOrderId: updated.externalOrderId,
+            status: updated.status,
+            eventType: "DELIVERY_FAILED",
+            rejectionReason: reason,
+        });
+    }
+    const driver = await prisma_1.prisma.driver.findUnique({ where: { id: driverId }, select: { fullName: true } });
+    const title = `Order #${order.orderNumber} is coming back`;
+    const body = `${driver?.fullName ?? "The driver"} couldn't deliver it: ${reason.toLowerCase()}. The items were added back to your stock.`;
+    const data = { salesOrderId: order.id, reason: "COULD_NOT_DELIVER" };
+    void (0, push_notification_service_1.sendPushToOrgStaff)(order.organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => console.warn(`[driver-orders] Failed to push returned-order alert for order ${order.id}`, error));
+    void (0, notifications_service_1.recordNotificationLog)(prisma_1.prisma, {
+        organizationId: order.organizationId,
+        type: client_1.NotificationLogType.ORDER_CUSTOMER_CANCELLED,
+        title,
+        body,
+        data,
+    }).catch((error) => console.warn(`[driver-orders] Failed to record returned-order alert for order ${order.id}`, error));
+    void (0, dispatch_service_1.refreshTrip)(updated.deliveryTripId).then(() => (0, dispatch_service_1.runDispatch)("driver-returned"));
     return serializeDriverOrder(updated);
 }
 /**
@@ -464,8 +760,11 @@ async function deliverDriverOrder(driverId, orderId, photo) {
  * persisted `declinedByDriverIds` (see schema.prisma) and excludes the FULL accumulated set on
  * every re-match attempt, not just the latest decliner.
  */
-async function declineDriverOrder(driverId, orderId) {
+async function declineDriverOrder(driverId, orderId, options = {}) {
     const order = await findAssignedOrder(driverId, orderId);
+    // The app's offer countdown ran out (decline body `{ reason: "TIMEOUT" }`): a missed offer, not
+    // a decision — counted towards DRIVER_MISSED_OFFER_LIMIT. Manual declines are not.
+    const missedOffer = options.reason === "TIMEOUT";
     if (order.status !== client_1.SalesOrderStatus.READY) {
         throw ApiError_1.ApiError.badRequest("Only orders that are READY (not yet picked up) can be declined");
     }
@@ -500,10 +799,13 @@ async function declineDriverOrder(driverId, orderId) {
             entityId: order.id,
             before: { status: order.status, assignedDriverId: driverId },
             after: { status: result.status, assignedDriverId: null },
-            meta: { driverId, declinedByDriverIds },
+            meta: { driverId, declinedByDriverIds, ...(missedOffer ? { reason: MISSED_OFFER_REASON_CLIENT } : {}) },
         });
         return result;
     });
+    if (missedOffer) {
+        await enforceMissedOfferLimit(driverId);
+    }
     // The shop chose its own driver for this order: never auto-reassign — the shop picks again.
     if (updated.driverDispatchMode === client_1.DriverDispatchMode.OWN_DRIVER) {
         if (updated.externalOrderId) {
@@ -597,10 +899,11 @@ async function updateDriverAvailability(driverId, isAvailableForAssignment) {
     return { id: updated.id, isAvailableForAssignment: updated.isAvailableForAssignment };
 }
 /**
- * Records a driver's current position for nearest-free-driver matching. Called roughly once a
- * minute by the driver app's foreground `setInterval`, only while the driver is toggled online —
- * deliberately NOT continuous background tracking (Phase 1 explicitly defers live tracking, see
- * root plan doc).
+ * Records a driver's current position for nearest-free-driver matching. Reported only while the
+ * driver is toggled online: by the app's foreground ping (about once a minute while open) and,
+ * since 2026-12-09, by its background location task (every 30–60 s while online, with an Android
+ * foreground-service notification — owner decision, Swiggy-style), so a locked phone stays
+ * matchable. sweepUnreachableOnlineDrivers remains the safety net for phones that go quiet anyway.
  */
 async function updateDriverLocation(driverId, latitude, longitude) {
     return prisma_1.prisma.driver.update({
@@ -613,12 +916,160 @@ async function updateDriverLocation(driverId, latitude, longitude) {
         select: { id: true, lastKnownLatitude: true, lastKnownLongitude: true, lastLocationAt: true },
     });
 }
+/**
+ * The server's view of this driver's online state. The app used to trust only its own cached copy
+ * from login, so a driver switched offline server-side (logout elsewhere, a missed order, a long
+ * silence — see sweepUnreachableOnlineDrivers) still saw "You're online" and waited for nothing.
+ */
+async function getDriverAvailability(driverId) {
+    const driver = await prisma_1.prisma.driver.findUniqueOrThrow({
+        where: { id: driverId },
+        select: { isAvailableForAssignment: true, lastLocationAt: true },
+    });
+    const isLocationFresh = driver.lastLocationAt != null &&
+        driver.lastLocationAt.getTime() >= Date.now() - env_1.env.DRIVER_LOCATION_STALE_MINUTES * 60_000;
+    return {
+        isAvailableForAssignment: driver.isAvailableForAssignment,
+        lastLocationAt: driver.lastLocationAt,
+        // Online but not matchable: dispatch skips drivers without a fresh location.
+        isMatchable: driver.isAvailableForAssignment && isLocationFresh,
+    };
+}
+/**
+ * Takes a driver offline on the server's initiative and tells them why. Only flips a driver who
+ * is still online, so a repeat call (or a driver who already went offline) sends nothing.
+ */
+async function forceDriverOffline(driverId, body) {
+    const { count } = await prisma_1.prisma.driver.updateMany({
+        where: { id: driverId, isAvailableForAssignment: true },
+        data: { isAvailableForAssignment: false },
+    });
+    if (count === 0)
+        return false;
+    void (0, push_notification_service_1.sendPushToDriver)(driverId, {
+        title: "You're offline now",
+        body,
+        data: { type: "DRIVER_SET_OFFLINE" },
+        channelId: "order_alert",
+    }).catch(() => undefined);
+    return true;
+}
+/**
+ * Online drivers whose phone has gone quiet are switched offline. Older app builds only report
+ * location while open, so a locked/killed phone stops pinging; dispatch then skips the driver after
+ * DRIVER_LOCATION_STALE_MINUTES while their app still says "online" — found on-device 2026-12-09.
+ * Newer builds keep reporting in the background while online (NearCart-Driver
+ * lib/background-location.ts); this sweep stays as the safety net for phones that go quiet anyway
+ * (permission denied, phone off, OS killed the service).
+ * Drivers with an order in hand are left alone: they are working, and going offline would not
+ * release the order anyway.
+ */
+async function sweepUnreachableOnlineDrivers() {
+    const cutoff = new Date(Date.now() - env_1.env.DRIVER_AUTO_OFFLINE_MINUTES * 60_000);
+    let wentOffline = 0;
+    try {
+        const quiet = await prisma_1.prisma.driver.findMany({
+            where: {
+                isAvailableForAssignment: true,
+                // No location at all since going online: the toggle itself bumped updatedAt.
+                OR: [{ lastLocationAt: { lt: cutoff } }, { lastLocationAt: null, updatedAt: { lt: cutoff } }],
+                assignedOrders: { none: { status: { in: DRIVER_VISIBLE_STATUSES } } },
+            },
+            select: { id: true },
+            take: 200,
+        });
+        for (const driver of quiet) {
+            if (await forceDriverOffline(driver.id, "We haven't heard from your phone for a while, so we stopped sending you orders. Open the app and go online when you're ready.")) {
+                wentOffline += 1;
+            }
+        }
+    }
+    catch (error) {
+        console.warn("[driver-assignment-watchdog] Failed to sweep unreachable online drivers", error);
+    }
+    if (wentOffline > 0) {
+        console.log(`[driver-assignment-watchdog] Switched ${wentOffline} unreachable driver(s) offline.`);
+    }
+    return { wentOffline };
+}
+/**
+ * A driver who can no longer work (suspended by an admin) must not keep orders they haven't
+ * collected: their app is locked out, so they can't decline, and an order whose pickup they had
+ * already marked "arrived" is exempt from the no-show watchdog — it sat with them forever. Each
+ * READY order goes through the normal decline path (OWN_DRIVER → back to the shop, otherwise
+ * re-dispatched, trip siblings released with it). Orders already in their hands are left for the
+ * shop/admin to resolve in person. Never throws.
+ */
+async function releaseDriverPrePickupOrders(driverId) {
+    let released = 0;
+    try {
+        await prisma_1.prisma.driver.update({ where: { id: driverId }, data: { isAvailableForAssignment: false } });
+        const orders = await prisma_1.prisma.salesOrder.findMany({
+            where: { assignedDriverId: driverId, status: client_1.SalesOrderStatus.READY },
+            select: { id: true },
+            orderBy: { assignedAt: "asc" },
+        });
+        for (const order of orders) {
+            try {
+                await declineDriverOrder(driverId, order.id);
+                released += 1;
+            }
+            catch {
+                // Already released with a trip sibling, or its state changed meanwhile.
+            }
+        }
+    }
+    catch (error) {
+        console.warn(`[driver-orders] Failed to release orders of driver ${driverId}`, error);
+    }
+    return { released };
+}
+/**
+ * Suspension locks the driver's app out, but an order they already collected (OUT_FOR_DELIVERY)
+ * can't be released — the goods are physically with them — and it used to sit assigned to a
+ * driver who could no longer even mark it delivered, with nobody told. Each such order's shop
+ * staff (branch-scoped audience) get a push + in-app alert to reach the customer and then mark the
+ * order delivered or cancel it from the order screen (both allowed from OUT_FOR_DELIVERY; marking
+ * it delivered also closes the driver's trip). Never throws.
+ */
+async function notifyStaffOfSuspendedDriverDeliveries(driverId) {
+    let notified = 0;
+    try {
+        const driver = await prisma_1.prisma.driver.findUnique({ where: { id: driverId }, select: { fullName: true, phone: true } });
+        const orders = await prisma_1.prisma.salesOrder.findMany({
+            where: { assignedDriverId: driverId, status: client_1.SalesOrderStatus.OUT_FOR_DELIVERY },
+            select: { id: true, organizationId: true, branchId: true, orderNumber: true },
+        });
+        for (const order of orders) {
+            const title = "Driver suspended mid-delivery";
+            const who = driver ? `${driver.fullName}${driver.phone ? ` (${driver.phone})` : ""}` : "The driver";
+            const body = `${who} was suspended while carrying order #${order.orderNumber} and can no longer update it. ` +
+                "Contact the customer, then mark the order delivered once it's handed over, or cancel it.";
+            const data = { salesOrderId: order.id, driverId, reason: "DRIVER_SUSPENDED_MID_DELIVERY" };
+            void (0, push_notification_service_1.sendPushToOrgStaff)(order.organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => console.warn(`[driver-orders] Failed to push suspended-driver alert for order ${order.id}`, error));
+            // Same "needs a person to act on this order" alert type the auto-assign failure uses — no
+            // new enum value (schema change) needed for it to show up in the shop's alert list.
+            await (0, notifications_service_1.recordNotificationLog)(prisma_1.prisma, {
+                organizationId: order.organizationId,
+                type: client_1.NotificationLogType.ORDER_AUTOASSIGN_FAILED,
+                title,
+                body,
+                data,
+            }).catch((error) => console.warn(`[driver-orders] Failed to record suspended-driver alert for order ${order.id}`, error));
+            notified += 1;
+        }
+    }
+    catch (error) {
+        console.warn(`[driver-orders] Failed to alert shops about suspended driver ${driverId}`, error);
+    }
+    return { notified };
+}
 async function registerDriverDeviceTokenForDriver(driverId, input) {
     return (0, device_tokens_service_1.upsertDeviceToken)("DRIVER", driverId, input);
 }
 const DRIVER_HISTORY_PAGE_SIZE = 20;
 /**
- * GET /driver/orders/history — DELIVERED orders assigned to the calling driver, newest first.
+ * GET /driver/orders/history — finished (delivered or returned) orders assigned to the calling driver, newest first.
  * A separate call from GET /driver/orders (which only ever returns READY/OUT_FOR_DELIVERY, see
  * DRIVER_VISIBLE_STATUSES above) rather than widening that one, since the "active deliveries"
  * list and a "past deliveries" history feed have different UX needs (pagination here, none there).
@@ -628,14 +1079,14 @@ async function listDriverOrderHistory(driverId, page) {
     const skip = (safePage - 1) * DRIVER_HISTORY_PAGE_SIZE;
     const [orders, total] = await Promise.all([
         prisma_1.prisma.salesOrder.findMany({
-            where: { assignedDriverId: driverId, status: client_1.SalesOrderStatus.DELIVERED },
+            where: { assignedDriverId: driverId, status: { in: sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES } },
             include: { items: true, branch: true, customer: true, organization: true },
             orderBy: { deliveredAt: "desc" },
             skip,
             take: DRIVER_HISTORY_PAGE_SIZE,
         }),
         prisma_1.prisma.salesOrder.count({
-            where: { assignedDriverId: driverId, status: client_1.SalesOrderStatus.DELIVERED },
+            where: { assignedDriverId: driverId, status: { in: sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES } },
         }),
     ]);
     return {
@@ -652,6 +1103,16 @@ function startOfLocalDay(reference) {
     const start = new Date(reference);
     start.setHours(0, 0, 0, 0);
     return start;
+}
+// Server-local calendar day (YYYY-MM-DD), the same day boundary startOfLocalDay and the weekday
+// counts above use. These keys used to come from toISOString() (a UTC day) while the cursor
+// below starts at LOCAL midnight — on any server east of UTC (e.g. IST) local midnight is the
+// previous UTC day, so a driver who delivered today saw a current streak of 0, and consecutive
+// days never chained into a best streak.
+function dayKey(date) {
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${date.getFullYear()}-${month}-${day}`;
 }
 function rangeStartDate(range, now) {
     const startOfToday = startOfLocalDay(now);
@@ -699,7 +1160,7 @@ async function getDriverEarningsSummary(driverId, range) {
     const deliveredOrders = await prisma_1.prisma.salesOrder.findMany({
         where: {
             assignedDriverId: driverId,
-            status: client_1.SalesOrderStatus.DELIVERED,
+            status: { in: sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES },
             ...(startDate ? { deliveredAt: { gte: startDate } } : {}),
         },
         select: {
@@ -718,7 +1179,7 @@ async function getDriverEarningsSummary(driverId, range) {
             continue;
         const earning = resolveDeliveryEarning(order.driverDeliveryFee);
         totalEarnings += earning;
-        const dateKey = order.deliveredAt.toISOString().slice(0, 10);
+        const dateKey = dayKey(order.deliveredAt);
         const existing = perDayMap.get(dateKey) ?? { date: dateKey, deliveries: 0, earnings: 0 };
         existing.deliveries += 1;
         existing.earnings += earning;
@@ -734,7 +1195,7 @@ async function getDriverEarningsSummary(driverId, range) {
     // ever changes, a raw-SQL `SUM(COALESCE(driverDeliveryFee, :fallback))` aggregate would be the
     // next step rather than reverting to the inaccurate count*constant shortcut.
     const lifetimeOrders = await prisma_1.prisma.salesOrder.findMany({
-        where: { assignedDriverId: driverId, status: client_1.SalesOrderStatus.DELIVERED },
+        where: { assignedDriverId: driverId, status: { in: sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES } },
         select: { driverDeliveryFee: true },
     });
     const lifetimeTotalEarnings = lifetimeOrders.reduce((sum, order) => sum + resolveDeliveryEarning(order.driverDeliveryFee), 0);
@@ -814,16 +1275,13 @@ async function getDriverPerformanceSummary(driverId, range) {
         label,
         deliveries: perWeekdayCounts[index] ?? 0,
     }));
-    // Distinct local-day keys (YYYY-MM-DD) with >=1 delivery, across all-time history, newest first —
-    // used to walk backward day-by-day for both streak stats below.
+    // Distinct local-day keys with >=1 delivery, across all-time history, newest first — used to
+    // walk backward day-by-day for both streak stats below.
     const deliveryDayKeys = new Set(allDeliveredDates
         .map((order) => order.deliveredAt)
         .filter((date) => date !== null)
-        .map((date) => date.toISOString().slice(0, 10)));
+        .map(dayKey));
     const sortedDayKeys = Array.from(deliveryDayKeys).sort((a, b) => b.localeCompare(a));
-    function dayKey(date) {
-        return date.toISOString().slice(0, 10);
-    }
     let currentStreakDays = 0;
     {
         const cursor = new Date(now);
@@ -913,6 +1371,8 @@ async function sweepStaleDriverAssignments() {
     let failed = 0;
     const staleThreshold = new Date(Date.now() - env_1.env.DRIVER_ASSIGNMENT_STALE_MINUTES * 60_000);
     let staleOrders;
+    let acceptedAt = new Map();
+    let acceptedTrips = new Set();
     try {
         // A DB error here must never crash the process — this job runs unattended on a schedule,
         // forever (same reasoning as NearCart-Inventory's order-confirmation-sweep).
@@ -933,6 +1393,7 @@ async function sweepStaleDriverAssignments() {
                 branchId: true,
                 orderNumber: true,
                 assignedDriverId: true,
+                assignedAt: true,
                 declinedByDriverIds: true,
                 externalOrderId: true,
                 deliveryTripId: true,
@@ -942,6 +1403,8 @@ async function sweepStaleDriverAssignments() {
             orderBy: { assignedAt: "asc" },
             take: STALE_ASSIGNMENT_SWEEP_BATCH_SIZE,
         });
+        acceptedAt = await findAcceptedAssignments(staleOrders);
+        acceptedTrips = await findAcceptedTripIds(staleOrders);
     }
     catch (error) {
         console.warn("[driver-assignment-watchdog] Failed to query stale assignments — skipping this tick", error);
@@ -953,109 +1416,25 @@ async function sweepStaleDriverAssignments() {
             // Can't happen given the WHERE clause above — defensive only.
             continue;
         }
+        // Accepted ("on my way"): the driver is riding to the shop — allow for that ride. An order the
+        // dispatcher added to a trip the driver already accepted ("Order added to your trip") counts
+        // as accepted too: timing it out would give up the whole accepted trip with it.
+        const acceptedCutoff = Date.now() - env_1.env.DRIVER_ACCEPTED_STALE_MINUTES * 60_000;
+        const isAccepted = acceptedAt.has(order.id) || (order.deliveryTripId != null && acceptedTrips.has(order.deliveryTripId));
+        if (isAccepted && order.assignedAt && order.assignedAt.getTime() >= acceptedCutoff) {
+            continue;
+        }
         try {
             // Delivery batching: on a multi-stop trip the driver may be at (or past) another stop while
             // this one waits its turn — that driver is working, not a no-show. Only a trip nothing has
             // happened on yet can time out.
-            if (order.deliveryTripId) {
-                const tripActivity = await prisma_1.prisma.salesOrder.count({
-                    where: {
-                        deliveryTripId: order.deliveryTripId,
-                        OR: [
-                            { arrivedForPickupAt: { not: null } },
-                            { status: { in: [client_1.SalesOrderStatus.OUT_FOR_DELIVERY, client_1.SalesOrderStatus.DELIVERED] } },
-                        ],
-                    },
-                });
-                if (tripActivity > 0)
-                    continue;
-            }
-            const declinedByDriverIds = Array.from(new Set([...(0, sales_orders_service_1.parseDeclinedDriverIds)(order.declinedByDriverIds), staleDriverId]));
-            const updated = await prisma_1.prisma.$transaction(async (tx) => {
-                // Same atomic guard shape as declineDriverOrder above: only unassign if this exact
-                // driver is still the one assigned and the order is still READY — a genuine pickup or a
-                // real decline racing this same tick must win over the watchdog, not get clobbered by it.
-                const { count } = await tx.salesOrder.updateMany({
-                    where: { id: order.id, assignedDriverId: staleDriverId, status: client_1.SalesOrderStatus.READY },
-                    data: {
-                        assignedDriverId: null,
-                        assignedById: null,
-                        assignedAt: null,
-                        // See declineDriverOrder — a timed-out driver's arrival must not outlive them.
-                        arrivedForPickupAt: null,
-                        deliveryTripId: null,
-                        declinedByDriverIds,
-                    },
-                });
-                if (count === 0) {
-                    return null;
-                }
-                const result = await tx.salesOrder.findUniqueOrThrow({
-                    where: { id: order.id },
-                    include: { items: true, branch: true, customer: true, organization: true },
-                });
-                await (0, audit_service_1.createAuditLog)(tx, {
-                    organizationId: order.organizationId,
-                    action: client_1.AuditAction.ORDER_DRIVER_DECLINE,
-                    entityType: "SalesOrder",
-                    entityId: order.id,
-                    before: { status: client_1.SalesOrderStatus.READY, assignedDriverId: staleDriverId },
-                    after: { status: result.status, assignedDriverId: null },
-                    meta: { driverId: staleDriverId, declinedByDriverIds, reason: "WATCHDOG_TIMEOUT" },
-                });
-                return result;
-            });
-            if (!updated) {
-                // Raced with a genuine pickup/decline/cancel between the query above and this
-                // transaction — nothing to do, the order is no longer in the stale state this tick
-                // detected.
+            if (await hasTripActivity(order.deliveryTripId))
                 continue;
-            }
-            // Own-driver orders go back to the shop to pick again, never to the pool.
-            if (updated.driverDispatchMode === client_1.DriverDispatchMode.OWN_DRIVER) {
+            const outcome = await releaseUnansweredAssignment(order, staleDriverId, "WATCHDOG_TIMEOUT");
+            if (outcome === "reassigned")
+                reassigned += 1;
+            else if (outcome === "unassigned")
                 unassigned += 1;
-                if (updated.externalOrderId) {
-                    void (0, order_event_webhook_service_1.notifyOrderEvent)({
-                        externalOrderId: updated.externalOrderId,
-                        status: updated.status,
-                        eventType: "DRIVER_UNASSIGNED",
-                    });
-                }
-                const staleDriver = await prisma_1.prisma.driver.findUnique({ where: { id: staleDriverId }, select: { fullName: true } });
-                void (0, sales_orders_service_1.notifyStaffOwnDriverNeeded)(updated.organizationId, updated, "TIMED_OUT", staleDriver?.fullName);
-                continue;
-            }
-            try {
-                // The no-show driver's other stops on the same trip go back to the pool with this one.
-                await (0, dispatch_service_1.releaseTripSiblings)(order.deliveryTripId, staleDriverId, "WATCHDOG_TIMEOUT");
-                await (0, dispatch_service_1.runDispatch)("watchdog-timeout");
-                const current = await prisma_1.prisma.salesOrder.findUnique({
-                    where: { id: updated.id },
-                    select: { assignedDriverId: true },
-                });
-                if (current?.assignedDriverId) {
-                    reassigned += 1;
-                    continue;
-                }
-            }
-            catch (error) {
-                console.warn(`[driver-assignment-watchdog] Re-assignment after timeout failed for order ${updated.id}`, error);
-            }
-            unassigned += 1;
-            // Without this, NearCart never learns the assignment was reversed and keeps showing the
-            // timed-out driver's stale name/phone on the order — same reasoning as the matching branch
-            // in declineDriverOrder above.
-            if (updated.externalOrderId) {
-                void (0, order_event_webhook_service_1.notifyOrderEvent)({
-                    externalOrderId: updated.externalOrderId,
-                    status: updated.status,
-                    eventType: "DRIVER_UNASSIGNED",
-                });
-            }
-            // No replacement driver found — escalate to org staff, same as markSalesOrderReady's
-            // auto-assign-failure path and declineDriverOrder's own no-replacement fallback, so a stuck
-            // order is never silent.
-            void (0, sales_orders_service_1.notifyStaffOfAutoAssignFailure)(updated.organizationId, updated);
         }
         catch (error) {
             failed += 1;
@@ -1066,6 +1445,309 @@ async function sweepStaleDriverAssignments() {
         console.log(`[driver-assignment-watchdog] reassigned: ${reassigned}, unassigned (no replacement): ${unassigned}, failed: ${failed}.`);
     }
     return { reassigned, unassigned, failed };
+}
+/** True when something has already happened on this trip (an arrival, a pickup, a delivery). */
+async function hasTripActivity(tripId) {
+    if (!tripId)
+        return false;
+    const count = await prisma_1.prisma.salesOrder.count({
+        where: {
+            deliveryTripId: tripId,
+            OR: [
+                { arrivedForPickupAt: { not: null } },
+                { status: { in: [client_1.SalesOrderStatus.OUT_FOR_DELIVERY, ...sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES] } },
+            ],
+        },
+    });
+    return count > 0;
+}
+/**
+ * Trips (of the given orders) on which the assigned driver has accepted at least one order still
+ * waiting for pickup. An order the dispatcher inserted into such a trip later is part of a job the
+ * driver already took, not a fresh offer.
+ */
+async function findAcceptedTripIds(orders) {
+    const tripIds = [...new Set(orders.map((order) => order.deliveryTripId).filter((id) => id != null))];
+    if (tripIds.length === 0)
+        return new Set();
+    const siblings = await prisma_1.prisma.salesOrder.findMany({
+        where: { deliveryTripId: { in: tripIds }, status: client_1.SalesOrderStatus.READY, assignedDriverId: { not: null } },
+        select: { id: true, assignedDriverId: true, assignedAt: true, deliveryTripId: true },
+    });
+    const accepted = await findAcceptedAssignments(siblings);
+    return new Set(siblings
+        .filter((sibling) => accepted.has(sibling.id) && sibling.deliveryTripId)
+        .map((sibling) => sibling.deliveryTripId));
+}
+/**
+ * Takes an assignment the driver never answered away from them and hands it on — shared by the
+ * no-show watchdog (WATCHDOG_TIMEOUT, after DRIVER_ASSIGNMENT_STALE_MINUTES) and the offer expiry
+ * (OFFER_EXPIRED, after DRIVER_OFFER_TIMEOUT_SECONDS, see expireUnacceptedOffers). The driver is
+ * added to the order's decline history so the order isn't offered straight back to them.
+ * OWN_DRIVER orders go back to the shop to pick again, never to the pool; everything else is
+ * re-dispatched (trip siblings with it), and staff are alerted when no replacement is found.
+ * Returns null when the order changed meanwhile (picked up, declined, cancelled — they win).
+ */
+async function releaseUnansweredAssignment(order, staleDriverId, reason) {
+    const declinedByDriverIds = Array.from(new Set([...(0, sales_orders_service_1.parseDeclinedDriverIds)(order.declinedByDriverIds), staleDriverId]));
+    const updated = await prisma_1.prisma.$transaction(async (tx) => {
+        // Same atomic guard shape as declineDriverOrder above: only unassign if this exact
+        // driver is still the one assigned and the order is still READY — a genuine pickup or a
+        // real decline racing this same tick must win over the watchdog, not get clobbered by it.
+        const { count } = await tx.salesOrder.updateMany({
+            where: { id: order.id, assignedDriverId: staleDriverId, status: client_1.SalesOrderStatus.READY },
+            data: {
+                assignedDriverId: null,
+                assignedById: null,
+                assignedAt: null,
+                // See declineDriverOrder — a timed-out driver's arrival must not outlive them.
+                arrivedForPickupAt: null,
+                deliveryTripId: null,
+                declinedByDriverIds,
+            },
+        });
+        if (count === 0) {
+            return null;
+        }
+        const result = await tx.salesOrder.findUniqueOrThrow({
+            where: { id: order.id },
+            include: { items: true, branch: true, customer: true, organization: true },
+        });
+        await (0, audit_service_1.createAuditLog)(tx, {
+            organizationId: order.organizationId,
+            action: client_1.AuditAction.ORDER_DRIVER_DECLINE,
+            entityType: "SalesOrder",
+            entityId: order.id,
+            before: { status: client_1.SalesOrderStatus.READY, assignedDriverId: staleDriverId },
+            after: { status: result.status, assignedDriverId: null },
+            meta: { driverId: staleDriverId, declinedByDriverIds, reason },
+        });
+        return result;
+    });
+    if (!updated) {
+        // Raced with a genuine pickup/decline/cancel between the caller's query and this transaction
+        // — nothing to do, the order is no longer in the state the caller detected.
+        return null;
+    }
+    if (reason === "WATCHDOG_TIMEOUT") {
+        // A no-show driver left online is simply the first pick for the next order too, which then
+        // waits out another full timeout. Take them offline before re-dispatching.
+        const tookOffline = await forceDriverOffline(staleDriverId, `Order #${updated.orderNumber} went to another driver because it wasn't picked up in time. Go online again when you're ready.`);
+        if (!tookOffline) {
+            // Already offline (they switched off after accepting, e.g. "no new orders, I'll finish
+            // this one"): the order still vanished from their app, so say why instead of silently.
+            // No `salesOrderId` in data on purpose — the apps treat that key as "new assignment".
+            void (0, push_notification_service_1.sendPushToDriver)(staleDriverId, {
+                title: "Order given to another driver",
+                body: `Order #${updated.orderNumber} went to another driver because it wasn't picked up in time.`,
+                data: { type: "ORDER_UNASSIGNED", orderId: updated.id },
+                channelId: "order_alert",
+            }).catch(() => undefined);
+        }
+    }
+    else {
+        // A missed offer alone doesn't take the driver offline — repeated misses do (see
+        // enforceMissedOfferLimit). Either way their offer card must go away with an explanation.
+        const wentOffline = await enforceMissedOfferLimit(staleDriverId);
+        if (!wentOffline) {
+            void (0, push_notification_service_1.sendPushToDriver)(staleDriverId, {
+                title: "Offer expired",
+                body: `Order #${updated.orderNumber} went to another driver because it wasn't accepted in time.`,
+                data: { type: "ORDER_UNASSIGNED", orderId: updated.id },
+                channelId: "order_alert",
+            }).catch(() => undefined);
+        }
+    }
+    // Own-driver orders go back to the shop to pick again, never to the pool.
+    if (updated.driverDispatchMode === client_1.DriverDispatchMode.OWN_DRIVER) {
+        if (updated.externalOrderId) {
+            void (0, order_event_webhook_service_1.notifyOrderEvent)({
+                externalOrderId: updated.externalOrderId,
+                status: updated.status,
+                eventType: "DRIVER_UNASSIGNED",
+            });
+        }
+        const staleDriver = await prisma_1.prisma.driver.findUnique({ where: { id: staleDriverId }, select: { fullName: true } });
+        void (0, sales_orders_service_1.notifyStaffOwnDriverNeeded)(updated.organizationId, updated, "TIMED_OUT", staleDriver?.fullName);
+        return "unassigned";
+    }
+    try {
+        // The driver's other stops on the same trip go back to the pool with this one.
+        await (0, dispatch_service_1.releaseTripSiblings)(order.deliveryTripId, staleDriverId, reason);
+        await (0, dispatch_service_1.runDispatch)(reason === "WATCHDOG_TIMEOUT" ? "watchdog-timeout" : "offer-expired");
+        const current = await prisma_1.prisma.salesOrder.findUnique({
+            where: { id: updated.id },
+            select: { assignedDriverId: true },
+        });
+        if (current?.assignedDriverId) {
+            return "reassigned";
+        }
+    }
+    catch (error) {
+        console.warn(`[driver-assignment-watchdog] Re-assignment after ${reason} failed for order ${updated.id}`, error);
+    }
+    // Without this, NearCart never learns the assignment was reversed and keeps showing the
+    // timed-out driver's stale name/phone on the order — same reasoning as the matching branch
+    // in declineDriverOrder above.
+    if (updated.externalOrderId) {
+        void (0, order_event_webhook_service_1.notifyOrderEvent)({
+            externalOrderId: updated.externalOrderId,
+            status: updated.status,
+            eventType: "DRIVER_UNASSIGNED",
+        });
+    }
+    // No replacement driver found — escalate to org staff, same as markSalesOrderReady's
+    // auto-assign-failure path and declineDriverOrder's own no-replacement fallback, so a stuck
+    // order is never silent.
+    void (0, sales_orders_service_1.notifyStaffOfAutoAssignFailure)(updated.organizationId, updated);
+    return "unassigned";
+}
+// ───────────────────────────── offer expiry & missed offers ─────────────────────────────
+/** Audit `meta.reason` values that count as a missed offer (see enforceMissedOfferLimit). */
+const MISSED_OFFER_REASON_SERVER = "OFFER_EXPIRED";
+const MISSED_OFFER_REASON_CLIENT = "CLIENT_TIMEOUT";
+const MISSED_OFFER_REASONS = new Set([MISSED_OFFER_REASON_SERVER, MISSED_OFFER_REASON_CLIENT]);
+/**
+ * Offers this driver let lapse within DRIVER_MISSED_OFFER_WINDOW_MINUTES: expired server-side
+ * (OFFER_EXPIRED) or auto-declined by the app's countdown (CLIENT_TIMEOUT). Counted from the
+ * ORDER_DRIVER_DECLINE audit rows those write — no schema change. Rows written for trip siblings
+ * released along with the missed order (`releasedWithTrip`) don't count: one offer, one miss.
+ * Misses before the driver was last switched offline for this don't count again.
+ */
+async function countMissedOffers(driverId) {
+    const windowStart = Date.now() - env_1.env.DRIVER_MISSED_OFFER_WINDOW_MINUTES * 60_000;
+    const resetAt = await (0, driver_client_caps_1.getMissedOffersResetAt)(driverId);
+    const since = new Date(Math.max(windowStart, resetAt ? resetAt.getTime() + 1 : 0));
+    const rows = await prisma_1.prisma.auditLog.findMany({
+        where: { action: client_1.AuditAction.ORDER_DRIVER_DECLINE, entityType: "SalesOrder", createdAt: { gte: since } },
+        select: { meta: true },
+        orderBy: { createdAt: "desc" },
+        take: 5_000,
+    });
+    let missed = 0;
+    for (const row of rows) {
+        let meta = row.meta;
+        if (typeof meta === "string") {
+            try {
+                meta = JSON.parse(meta);
+            }
+            catch {
+                continue;
+            }
+        }
+        if (!meta || typeof meta !== "object")
+            continue;
+        const record = meta;
+        if (record.driverId !== driverId || record.releasedWithTrip)
+            continue;
+        if (typeof record.reason === "string" && MISSED_OFFER_REASONS.has(record.reason))
+            missed += 1;
+    }
+    return missed;
+}
+/**
+ * Switches a driver offline once they've missed DRIVER_MISSED_OFFER_LIMIT offers within the
+ * window — they're evidently not watching the phone, and every missed offer costs a customer
+ * DRIVER_OFFER_TIMEOUT_SECONDS. Returns true when it took them offline. Never throws.
+ */
+async function enforceMissedOfferLimit(driverId) {
+    try {
+        const missed = await countMissedOffers(driverId);
+        if (missed < env_1.env.DRIVER_MISSED_OFFER_LIMIT)
+            return false;
+        const tookOffline = await forceDriverOffline(driverId, `You missed ${missed} delivery requests in a row, so we stopped sending you orders. Go online again when you're ready to accept.`);
+        if (tookOffline) {
+            // Start counting afresh once they come back online.
+            await (0, driver_client_caps_1.markMissedOffersReset)(driverId, new Date(), env_1.env.DRIVER_MISSED_OFFER_WINDOW_MINUTES * 60);
+        }
+        return tookOffline;
+    }
+    catch (error) {
+        console.warn(`[driver-orders] Failed to check missed offers for driver ${driverId}`, error);
+        return false;
+    }
+}
+const OFFER_EXPIRY_BATCH_SIZE = 100;
+/**
+ * Releases offers nobody accepted within DRIVER_OFFER_TIMEOUT_SECONDS and re-dispatches them, so a
+ * customer doesn't wait the full no-show window (DRIVER_ASSIGNMENT_STALE_MINUTES) on a driver who
+ * never looked at the phone. Runs on the dispatch tick (jobs/dispatch-tick.ts, every
+ * DISPATCH_TICK_SECONDS) — the 2-minute watchdog cron is too coarse for a 90 s limit.
+ *
+ * HARD CONSTRAINT: only drivers whose app has declared it sends accepts (X-Driver-Client-Caps:
+ * accept, remembered per driver — see driver-client-caps.ts). Older app builds never call
+ * POST /driver/orders/:id/accept; applying this to them would take every order off them after
+ * 90 s. Their assignments keep today's watchdog behaviour. Also skipped: orders the driver
+ * accepted, orders on a trip they accepted, a driver who has reached the shop, and trips already
+ * under way. OWN_DRIVER orders go back to the shop (never auto-reassigned). Never throws.
+ */
+async function expireUnacceptedOffers() {
+    let expired = 0;
+    let reassigned = 0;
+    try {
+        const cutoff = new Date(Date.now() - env_1.env.DRIVER_OFFER_TIMEOUT_SECONDS * 1000);
+        const candidates = await prisma_1.prisma.salesOrder.findMany({
+            where: {
+                status: client_1.SalesOrderStatus.READY,
+                assignedDriverId: { not: null },
+                assignedAt: { lt: cutoff },
+                arrivedForPickupAt: null,
+            },
+            select: {
+                id: true,
+                organizationId: true,
+                orderNumber: true,
+                assignedDriverId: true,
+                assignedAt: true,
+                declinedByDriverIds: true,
+                deliveryTripId: true,
+            },
+            orderBy: { assignedAt: "asc" },
+            take: OFFER_EXPIRY_BATCH_SIZE,
+        });
+        if (candidates.length === 0)
+            return { expired, reassigned };
+        const capable = new Set();
+        for (const driverId of new Set(candidates.map((order) => order.assignedDriverId))) {
+            if (await (0, driver_client_caps_1.driverSupportsAccept)(driverId))
+                capable.add(driverId);
+        }
+        const offers = candidates.filter((order) => capable.has(order.assignedDriverId));
+        if (offers.length === 0)
+            return { expired, reassigned };
+        const accepted = await findAcceptedAssignments(offers);
+        const acceptedTrips = await findAcceptedTripIds(offers);
+        const handledTrips = new Set();
+        for (const order of offers) {
+            if (accepted.has(order.id))
+                continue;
+            if (order.deliveryTripId) {
+                // One offer per trip: releasing one order gives up the trip, siblings included.
+                if (acceptedTrips.has(order.deliveryTripId) || handledTrips.has(order.deliveryTripId))
+                    continue;
+                handledTrips.add(order.deliveryTripId);
+            }
+            try {
+                if (await hasTripActivity(order.deliveryTripId))
+                    continue;
+                const outcome = await releaseUnansweredAssignment(order, order.assignedDriverId, "OFFER_EXPIRED");
+                if (outcome)
+                    expired += 1;
+                if (outcome === "reassigned")
+                    reassigned += 1;
+            }
+            catch (error) {
+                console.warn(`[offer-expiry] Failed to expire the offer of order ${order.orderNumber}`, error);
+            }
+        }
+    }
+    catch (error) {
+        console.warn("[offer-expiry] Failed to sweep unaccepted offers", error);
+    }
+    if (expired > 0) {
+        console.log(`[offer-expiry] Expired ${expired} unaccepted offer(s), ${reassigned} re-assigned.`);
+    }
+    return { expired, reassigned };
 }
 /**
  * NEW FEATURE: best-effort reminder push for a driver whose assignment is approaching — but
@@ -1100,10 +1782,13 @@ async function sendNearTimeoutReminders() {
                 // for a driver already standing at the shop.
                 arrivedForPickupAt: null,
             },
-            select: { id: true, orderNumber: true, assignedDriverId: true },
+            select: { id: true, orderNumber: true, assignedDriverId: true, assignedAt: true },
             orderBy: { assignedAt: "asc" },
             take: NEAR_TIMEOUT_REMINDER_BATCH_SIZE,
         });
+        // A driver who already accepted is on the way; "confirm you're on your way" would be noise.
+        const accepted = await findAcceptedAssignments(candidates);
+        candidates = candidates.filter((order) => !accepted.has(order.id));
     }
     catch (error) {
         console.warn("[driver-assignment-watchdog] Failed to query near-timeout reminders — skipping this tick", error);
@@ -1117,7 +1802,7 @@ async function sendNearTimeoutReminders() {
         try {
             await (0, push_notification_service_1.sendPushToDriver)(order.assignedDriverId, {
                 title: "Don't forget this pickup",
-                body: `Order #${order.orderNumber} is still waiting for pickup — confirm you're on your way, or decline so someone else can take it.`,
+                body: `Order #${order.orderNumber} is still waiting for pickup — open it and accept if you're on your way, or decline so someone else can take it.`,
                 data: { salesOrderId: order.id },
                 channelId: "order_alert",
             });

@@ -15,7 +15,9 @@ exports.organizationsRouter.post("/", auth_middleware_1.requireEmailVerified, (0
 exports.organizationsRouter.get("/my", (0, asyncHandler_1.asyncHandler)(organizations_controller_1.getMyOrganizationsController));
 // Sidebar page-visibility settings for the caller's active organization. Registered before the
 // `/:id` routes below so the literal "page-visibility" segment isn't swallowed as an :id param.
-exports.organizationsRouter.get("/page-visibility", org_middleware_1.requireOrganizationContext, (0, auth_middleware_1.requireRoles)(...roles_1.ADMIN_ROLES), (0, asyncHandler_1.asyncHandler)(organizations_controller_1.getEnabledPagesController));
+// Every member reads it (the sidebar applies it for managers and staff too — an admin-only read
+// meant a 403 for them and every page the owner had hidden still showed); only admins change it.
+exports.organizationsRouter.get("/page-visibility", org_middleware_1.requireOrganizationContext, (0, auth_middleware_1.requireRoles)(...roles_1.READ_WRITE_STAFF_ROLES), (0, asyncHandler_1.asyncHandler)(organizations_controller_1.getEnabledPagesController));
 exports.organizationsRouter.patch("/page-visibility", org_middleware_1.requireOrganizationContext, (0, auth_middleware_1.requireRoles)(...roles_1.ADMIN_ROLES), (0, validate_middleware_1.validateRequest)({ body: organizations_validation_1.updateEnabledPagesSchema }), (0, asyncHandler_1.asyncHandler)(organizations_controller_1.updateEnabledPagesController));
 exports.organizationsRouter.post("/:id/industries", (0, validate_middleware_1.validateRequest)({ body: organizations_validation_1.addOrganizationIndustrySchema }), (0, asyncHandler_1.asyncHandler)(organizations_controller_1.addIndustryToOrganizationController));
 exports.organizationsRouter.get("/:id", (0, asyncHandler_1.asyncHandler)(organizations_controller_1.getOrganizationByIdController));

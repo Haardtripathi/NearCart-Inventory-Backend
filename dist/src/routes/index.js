@@ -33,6 +33,12 @@ const analytics_route_1 = require("../modules/analytics/analytics.route");
 const notifications_route_1 = require("../modules/notifications/notifications.route");
 const shop_status_route_1 = require("../modules/shop-status/shop-status.route");
 const location_route_1 = require("../modules/location/location.route");
+const order_help_route_1 = require("../modules/order-help/order-help.route");
+const order_chat_route_1 = require("../modules/order-chat/order-chat.route");
+const roles_1 = require("../constants/roles");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const org_middleware_1 = require("../middlewares/org.middleware");
+const client_1 = require("@prisma/client");
 exports.apiRouter = (0, express_1.Router)();
 exports.apiRouter.get("/health", (_req, res) => {
     return (0, ApiResponse_1.sendSuccess)(res, 200, "NearCart Inventory backend is healthy", {
@@ -42,6 +48,8 @@ exports.apiRouter.get("/health", (_req, res) => {
 });
 exports.apiRouter.use("/auth", auth_route_1.authRouter);
 exports.apiRouter.use("/meta", meta_route_1.metaRouter);
+exports.apiRouter.use("/platform/chat-reports", auth_middleware_1.authenticate, (0, auth_middleware_1.requireRoles)(client_1.UserRole.SUPER_ADMIN), order_chat_route_1.orderChatReportsRouter);
+exports.apiRouter.use("/platform/order-cases", auth_middleware_1.authenticate, (0, auth_middleware_1.requireRoles)(client_1.UserRole.SUPER_ADMIN), (0, order_help_route_1.createCasesRouter)((req) => ({ side: "ADMIN", userId: req.auth.userId })));
 exports.apiRouter.use("/platform", platform_route_1.platformRouter);
 exports.apiRouter.use("/organizations", organizations_route_1.organizationsRouter);
 exports.apiRouter.use("/branches", branches_route_1.branchesRouter);
@@ -56,6 +64,13 @@ exports.apiRouter.use("/master-catalog", master_catalog_route_1.masterCatalogRou
 exports.apiRouter.use("/inventory", inventory_route_1.inventoryRouter);
 exports.apiRouter.use("/purchases", purchases_route_1.purchasesRouter);
 exports.apiRouter.use("/sales-orders", sales_orders_route_1.salesOrdersRouter);
+// Paying a customer back is a manager's decision, like cancelling an order.
+exports.apiRouter.use("/order-cases", auth_middleware_1.authenticate, org_middleware_1.requireOrganizationContext, (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, order_help_route_1.createCasesRouter)((req) => ({
+    side: "SHOP",
+    organizationId: req.auth.activeOrganizationId,
+    branchAccess: req.membership?.branchAccess,
+    userId: req.auth.userId,
+})));
 exports.apiRouter.use("/stock-transfers", stock_transfers_route_1.stockTransfersRouter);
 exports.apiRouter.use("/audit-logs", audit_route_1.auditRouter);
 exports.apiRouter.use("/users", users_route_1.usersRouter);

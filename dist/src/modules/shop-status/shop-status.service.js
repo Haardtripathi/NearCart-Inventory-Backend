@@ -8,6 +8,7 @@ const prisma_1 = require("../../config/prisma");
 const ApiError_1 = require("../../utils/ApiError");
 const branchAccess_1 = require("../../utils/branchAccess");
 const audit_service_1 = require("../audit/audit.service");
+const nearcart_listing_service_1 = require("./nearcart-listing.service");
 const NEARCART_TIMEOUT_MS = 8000;
 const UNREACHABLE_MESSAGE = "Couldn't reach the NearCart marketplace. Try again.";
 const NOT_LINKED_MESSAGE = "This shop isn't listed on NearCart yet.";
@@ -94,12 +95,39 @@ function filterToAllowedBranches(items, allowedBranchIds) {
 }
 async function getShopStatus(organizationId, membershipBranchAccess, requestedBranchId) {
     const scope = resolveScope(membershipBranchAccess, requestedBranchId);
-    const result = await callNearCart("GET", { organizationId, branchId: scope.branchId });
+    const query = { organizationId, branchId: scope.branchId };
+    let result = await callNearCart("GET", query);
+    let missing = [];
+    // A shop NearCart doesn't know yet (or whose waiting listing is out of date) is sent now. Never
+    // at the cost of the status itself: a failure is logged and retried on the next look.
+    try {
+        const sync = await (0, nearcart_listing_service_1.syncNearCartListings)(organizationId, scope.branchId ?? scope.allowedBranchIds, result.items);
+        missing = sync.missing;
+        if (sync.changed) {
+            result = await callNearCart("GET", query);
+        }
+    }
+    catch (error) {
+        console.warn(`[shop-status] Could not send the NearCart listing for organization ${organizationId}`, error);
+    }
     const items = filterToAllowedBranches(result.items, scope.allowedBranchIds);
     if (items.length === 0) {
-        throw ApiError_1.ApiError.notFound(NOT_LINKED_MESSAGE);
+        throw missing.length > 0 ? (0, nearcart_listing_service_1.listingMissingError)(missing) : ApiError_1.ApiError.notFound(NOT_LINKED_MESSAGE);
     }
-    return { items };
+    return { items, canUpdateAll: canUpdateAllListed(membershipBranchAccess, requestedBranchId) };
+}
+/**
+ * Whether a PATCH WITHOUT a branchId — "open/close everything listed" — would be accepted for this
+ * caller and cover exactly the items GET returned. True for ALL-scope members and SUPER_ADMIN, for
+ * a member limited to a single branch (the PATCH narrows to it), and whenever the request already
+ * names one branch. False for a member limited to several branches: updateShopStatus refuses that
+ * call, so clients must not offer an "all branches" action to them — they toggle per branch.
+ */
+function canUpdateAllListed(membershipBranchAccess, requestedBranchId) {
+    if (requestedBranchId) {
+        return true;
+    }
+    return resolveScope(membershipBranchAccess, undefined).allowedBranchIds === undefined;
 }
 async function updateShopStatus(organizationId, actorUserId, membershipBranchAccess, input) {
     const scope = resolveScope(membershipBranchAccess, input.branchId);

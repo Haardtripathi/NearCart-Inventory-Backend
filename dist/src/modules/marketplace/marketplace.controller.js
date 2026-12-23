@@ -12,6 +12,8 @@ exports.cancelBridgedSalesOrderController = cancelBridgedSalesOrderController;
 exports.getBranchActiveOrderCountController = getBranchActiveOrderCountController;
 exports.sendShopOpenReminderController = sendShopOpenReminderController;
 exports.respondToPartialFulfilmentController = respondToPartialFulfilmentController;
+exports.changeAddedItemsController = changeAddedItemsController;
+exports.respondToPhotoItemsController = respondToPhotoItemsController;
 const ApiResponse_1 = require("../../utils/ApiResponse");
 const localization_1 = require("../../utils/localization");
 const marketplace_service_1 = require("./marketplace.service");
@@ -62,7 +64,11 @@ async function getSalesOrderByExternalIdController(req, res) {
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Sales order fetched successfully", data);
 }
 async function cancelBridgedSalesOrderController(req, res) {
-    const data = await (0, marketplace_service_1.cancelBridgedSalesOrder)(req.params.organizationId, req.params.externalOrderId);
+    const data = await (0, marketplace_service_1.cancelBridgedSalesOrder)(req.params.organizationId, req.params.externalOrderId, {
+        reason: req.body?.reason,
+        preventCreation: req.body?.preventCreation,
+        onlyIfMissing: req.body?.onlyIfMissing,
+    });
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Sales order cancelled successfully", data);
 }
 async function getBranchActiveOrderCountController(req, res) {
@@ -70,7 +76,7 @@ async function getBranchActiveOrderCountController(req, res) {
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Branch active order count fetched successfully", data);
 }
 async function sendShopOpenReminderController(req, res) {
-    const data = await (0, marketplace_service_1.sendShopOpenReminder)(req.params.organizationId);
+    const data = await (0, marketplace_service_1.sendShopOpenReminder)(req.params.organizationId, req.body ?? {});
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Shop-open reminder sent", data);
 }
 async function respondToPartialFulfilmentController(req, res) {
@@ -80,4 +86,12 @@ async function respondToPartialFulfilmentController(req, res) {
             ? "Revised order accepted and confirmed"
             : "Revised order declined and the order was cancelled"
         : "This revised order has already been answered", data);
+}
+async function changeAddedItemsController(req, res) {
+    const data = await (0, marketplace_service_1.changeAddedItems)(req.params.organizationId, req.params.externalOrderId, req.body);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Order updated", data);
+}
+async function respondToPhotoItemsController(req, res) {
+    const data = await (0, marketplace_service_1.respondToPhotoItems)(req.params.organizationId, req.params.externalOrderId, req.body);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Photo items answer recorded", data);
 }

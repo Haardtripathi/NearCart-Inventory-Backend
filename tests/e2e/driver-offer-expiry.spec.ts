@@ -251,7 +251,24 @@ describe("driver offer expiry", () => {
   });
 });
 
-describe("suspending a driver mid-delivery", () => {
+describe("suspending an assigned driver", () => {
+  it("reassigns an accepted order before pickup and keeps the suspended driver offline", async () => {
+    const adminToken = await getSuperAdminToken();
+    const shop = await createShop(adminToken, 360);
+    const driver = await setupVerifiedDriver(adminToken, { latitude: shop.origin.lat, longitude: shop.origin.lng });
+    const { orderId, assignedDriverId } = await readyOrder(shop);
+    expect(assignedDriverId).toBe(driver.driverId);
+    await request(app).post(`/api/driver/orders/${orderId}/accept`).set("Authorization", `Bearer ${driver.token}`).expect(200);
+
+    const replacement = await setupVerifiedDriver(adminToken, { latitude: shop.origin.lat, longitude: shop.origin.lng });
+    await request(app).patch(`/api/platform/drivers/${driver.driverId}/suspend`).set("Authorization", `Bearer ${adminToken}`).expect(200);
+
+    expect(await orderRow(orderId)).toMatchObject({ status: "READY", assignedDriverId: replacement.driverId });
+    expect(await isOnline(driver.driverId)).toBe(false);
+    await request(app).post(`/api/driver/orders/${orderId}/pickup`).set("Authorization", `Bearer ${driver.token}`).expect(403);
+    await request(app).post(`/api/driver/orders/${orderId}/accept`).set("Authorization", `Bearer ${replacement.token}`).expect(200);
+  });
+
   it("alerts the shop about orders already picked up, and the shop can still deliver or cancel them", async () => {
     const adminToken = await getSuperAdminToken();
     const shop = await createShop(adminToken, 200);

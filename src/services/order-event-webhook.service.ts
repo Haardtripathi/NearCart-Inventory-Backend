@@ -51,6 +51,9 @@ interface NotifyOrderEventInput {
   // see, matching the existing pattern of carrying synced fields like driver name/phone on this
   // same webhook.
   deliveryProofPhotoUrl?: string | null;
+  /** All of them; the first is also sent as deliveryProofPhotoUrl for older NearCart versions. */
+  deliveryProofPhotoUrls?: unknown;
+  deliveredAt?: string;
   /** DRIVER_ACCEPTED only: when the driver accepted (ISO). */
   driverAcceptedAt?: string | null;
   /** REJECTED: the reason the shop gave. DELIVERY_FAILED: the driver's. Shown to the customer. */

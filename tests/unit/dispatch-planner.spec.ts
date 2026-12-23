@@ -80,6 +80,23 @@ describe("route search", () => {
 });
 
 describe("scenario table", () => {
+  it("reconsiders the oldest equally eligible waiting orders on each tick with a stable ID tie-break", () => {
+    const pickup = at(0, 0);
+    const drop = at(2, 0);
+    let waiting = [
+      order({ id: "new", pickup, drop, readyAgoMin: 1 }),
+      order({ id: "old-b", pickup, drop, readyAgoMin: 20 }),
+      order({ id: "old-a", pickup, drop, readyAgoMin: 20 }),
+    ];
+    const supply = [driver("one-driver", pickup)];
+    for (const expected of ["old-a", "old-b", "new"]) {
+      const result = plan(waiting, supply);
+      expect(result.assignments.flatMap(({ addOrderIds }) => addOrderIds)).toEqual([expected]);
+      expect(result.unassignedOrderIds.sort()).toEqual(waiting.map(({ id }) => id).filter((id) => id !== expected).sort());
+      waiting = waiting.filter(({ id }) => result.unassignedOrderIds.includes(id));
+    }
+  });
+
   it("splits a basket when another basket takes the only driver able to carry it whole", () => {
     const orders = ["first", "second"].flatMap((groupId) =>
       [0, 1, 2].map((i) => order({
@@ -95,12 +112,15 @@ describe("scenario table", () => {
       .toEqual(orders.map((order) => order.id).sort());
   });
 
-  it("accounts for every order in a nearby Saver pile-up without duplicate drivers or overcapacity", () => {
+  it("accounts for a 24-order Saver queue with opposite routes, busy drivers and mixed capacities", () => {
     const orders = Array.from({ length: 24 }, (_, i) => order({
       branchId: `shop-${i % 2}`, pickup: at((i % 2) * 0.1, 0),
-      drop: at(2 + (i % 4) * 0.05, 0), speed: "SAVER", readyAgoMin: 20,
+      drop: at((i % 3 === 0 ? -1 : 1) * (2 + (i % 4) * 0.05), 0), speed: "SAVER", readyAgoMin: 20 + i,
     }));
-    const drivers = Array.from({ length: 8 }, (_, i) => driver(`driver-${i}`, at(0, 0)));
+    const drivers = Array.from({ length: 8 }, (_, i) => driver(`driver-${i}`, at(0, 0), {
+      capacity: 2 + i % 3,
+      hasUntrackedActiveOrders: i === 0 || i === 1,
+    }));
     const result = plan(orders, drivers);
     expect(result.rush).toBe(true);
     expect(result.holds).toEqual([]);
@@ -108,8 +128,12 @@ describe("scenario table", () => {
     expect(new Set(assigned).size).toBe(assigned.length);
     expect([...assigned, ...result.unassignedOrderIds].sort()).toEqual(orders.map((order) => order.id).sort());
     expect(new Set(result.assignments.map((assignment) => assignment.driverId)).size).toBe(result.assignments.length);
+    expect(assigned.length).toBeGreaterThan(0);
+    expect(result.unassignedOrderIds.length).toBeGreaterThan(0);
     for (const assignment of result.assignments) {
-      expect(assignment.addOrderIds.length).toBeLessThanOrEqual(4);
+      const assignedDriver = drivers.find(({ id }) => id === assignment.driverId)!;
+      expect(assignedDriver.hasUntrackedActiveOrders).toBe(false);
+      expect(assignment.addOrderIds.length).toBeLessThanOrEqual(assignedDriver.capacity);
       const picked = new Set<string>();
       for (const stop of assignment.stops) {
         for (const id of stop.orderIds) {

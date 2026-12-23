@@ -7,6 +7,8 @@ const redis_1 = require("./config/redis");
 const order_confirmation_sweep_1 = require("./jobs/order-confirmation-sweep");
 const driver_assignment_watchdog_1 = require("./jobs/driver-assignment-watchdog");
 const dispatch_tick_1 = require("./jobs/dispatch-tick");
+const driver_photo_cleanup_1 = require("./jobs/driver-photo-cleanup");
+const order_case_sweep_1 = require("./jobs/order-case-sweep");
 void (0, redis_1.connectRedis)().catch((error) => {
     console.error("Redis connection failed, running without Redis", error);
 });
@@ -15,6 +17,8 @@ const server = app_1.app.listen(env_1.env.PORT, () => {
     (0, order_confirmation_sweep_1.registerOrderConfirmationSweep)();
     (0, driver_assignment_watchdog_1.registerDriverAssignmentWatchdog)();
     (0, dispatch_tick_1.registerDispatchTick)();
+    (0, driver_photo_cleanup_1.registerDriverPhotoCleanup)();
+    (0, order_case_sweep_1.registerOrderCaseSweep)();
 });
 server.on("error", (error) => {
     if (error.code === "EADDRINUSE") {

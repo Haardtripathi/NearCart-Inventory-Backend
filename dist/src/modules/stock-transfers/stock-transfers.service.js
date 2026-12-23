@@ -224,7 +224,7 @@ async function approveStockTransfer(organizationId, transferId, actorUserId) {
     if (transfer.fromBranchId === transfer.toBranchId) {
         throw ApiError_1.ApiError.badRequest("Source and destination branch cannot be same");
     }
-    const approved = await prisma_1.prisma.$transaction(async (tx) => {
+    const approved = await (0, inventory_service_1.runStockTransaction)(async (tx) => {
         // Bug fixed: this used to apply both stock movements per item FIRST and only write the
         // DRAFT -> APPROVED status change at the very end, with no re-check of status at write time
         // (the guard above only checked a snapshot read before the transaction even opened). Two

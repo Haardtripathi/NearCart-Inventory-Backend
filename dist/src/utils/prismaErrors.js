@@ -21,18 +21,23 @@ exports.isRecordNotFoundError = isRecordNotFoundError;
  * `externalOrderId` pushes (marketplace.service.ts). Use these helpers instead of comparing
  * `error.code` directly, anywhere this app needs to distinguish "duplicate key" or "dangling
  * reference" from any other database error.
+ *
+ * 2026-12-19: on the live Turso database the same violation can also arrive as a bare
+ * `DriverAdapterError` ("SQLITE_CONSTRAINT: SQLite error: UNIQUE constraint failed: AuditLog.id"),
+ * which is NOT a `PrismaClientKnownRequestError`. So never gate these helpers behind an
+ * `instanceof` check — they take any thrown value.
  */
-// Deliberately typed as plain `boolean`, not a `error is Prisma.PrismaClientKnownRequestError`
-// type predicate: at every call site in this codebase the caller already knows `error` is a
-// `PrismaClientKnownRequestError` (from its own `instanceof` check) before calling these — a
-// same-type predicate would make TypeScript narrow the falsy branch to `never`, which is worse
-// than no narrowing at all.
+function matches(error, code, text) {
+    if (!(error instanceof Error))
+        return false;
+    return error.code === code || (text !== null && text.test(error.message));
+}
 function isUniqueConstraintError(error) {
-    return error.code === "P2002" || /UNIQUE constraint failed/i.test(error.message);
+    return matches(error, "P2002", /UNIQUE constraint failed/i);
 }
 function isForeignKeyConstraintError(error) {
-    return error.code === "P2003" || /FOREIGN KEY constraint failed/i.test(error.message);
+    return matches(error, "P2003", /FOREIGN KEY constraint failed/i);
 }
 function isRecordNotFoundError(error) {
-    return error.code === "P2025";
+    return matches(error, "P2025", null);
 }

@@ -19,7 +19,9 @@ const driverJwt_1 = require("../../utils/driverJwt");
 const driverRefreshToken_1 = require("../../utils/driverRefreshToken");
 const mailer_1 = require("../../utils/mailer");
 const otp_1 = require("../../utils/otp");
+const phone_1 = require("../../utils/phone");
 const prismaErrors_1 = require("../../utils/prismaErrors");
+const device_tokens_service_1 = require("../../services/device-tokens.service");
 const audit_service_1 = require("../audit/audit.service");
 const driver_shop_service_1 = require("../drivers/driver-shop.service");
 /**
@@ -48,9 +50,6 @@ exports.DriverStatusError = DriverStatusError;
 function normalizeEmail(email) {
     return email ? email.trim().toLowerCase() : undefined;
 }
-function normalizePhone(phone) {
-    return phone.trim();
-}
 function serializeDriver(driver) {
     return {
         id: driver.id,
@@ -71,10 +70,10 @@ function serializeDriver(driver) {
     };
 }
 async function registerDriver(input) {
-    const phone = normalizePhone(input.phone);
+    const phone = (0, phone_1.toAccountPhone)(input.phone) ?? input.phone.trim();
     const email = normalizeEmail(input.email);
-    const existingByPhone = await prisma_1.prisma.driver.findUnique({
-        where: { phone },
+    const existingByPhone = await prisma_1.prisma.driver.findFirst({
+        where: { phone: { in: (0, phone_1.accountPhoneVariants)(phone) } },
         select: { id: true },
     });
     if (existingByPhone) {
@@ -120,7 +119,7 @@ async function registerDriver(input) {
         // duplicate rows either way — this just turns the resulting unique-constraint violation into
         // the same friendly conflict response the pre-check above gives, instead of a raw 500. See
         // utils/prismaErrors.ts — can't compare `error.code === "P2002"` directly under this adapter.
-        if (error instanceof client_1.Prisma.PrismaClientKnownRequestError && (0, prismaErrors_1.isUniqueConstraintError)(error)) {
+        if ((0, prismaErrors_1.isUniqueConstraintError)(error)) {
             throw ApiError_1.ApiError.conflict("A driver account with this phone number or email already exists");
         }
         throw error;
@@ -140,10 +139,9 @@ async function registerDriver(input) {
     return { driver: serializeDriver(driver), verificationToken, shop };
 }
 async function loginDriver(input) {
-    const phone = input.phone ? normalizePhone(input.phone) : undefined;
     const email = normalizeEmail(input.email);
     const driver = await prisma_1.prisma.driver.findFirst({
-        where: phone ? { phone } : { email },
+        where: input.phone ? { phone: { in: (0, phone_1.accountPhoneVariants)(input.phone) } } : { email },
     });
     if (!driver) {
         throw ApiError_1.ApiError.unauthorized("Invalid phone/email or password");
@@ -200,8 +198,18 @@ async function refreshDriverSession(rawRefreshToken) {
 }
 /** Revokes a single refresh session (logout). Access tokens are short-lived (1d default) and not
  * separately blocklisted — same tradeoff NearCart's own refresh design already accepts. */
-async function logoutDriver(rawRefreshToken) {
-    await (0, driverRefreshToken_1.revokeDriverRefreshSession)(rawRefreshToken);
+async function logoutDriver(rawRefreshToken, expoPushToken) {
+    const driverId = await (0, driverRefreshToken_1.revokeDriverRefreshSession)(rawRefreshToken);
+    // Same as the Partner app's DELETE /users/device-token on sign-out: without it a signed-out
+    // phone kept receiving this driver's pushes. Scoped to this driver's own row only.
+    if (driverId && expoPushToken) {
+        await (0, device_tokens_service_1.removeDeviceToken)("DRIVER", driverId, expoPushToken);
+    }
+    // A driver who logs out while toggled online used to stay matchable: the next order could be
+    // assigned to a phone nobody was signed in on, and sat there until the watchdog timed it out.
+    if (driverId) {
+        await prisma_1.prisma.driver.update({ where: { id: driverId }, data: { isAvailableForAssignment: false } });
+    }
 }
 const DRIVER_EMAIL_VERIFY_OTP_PURPOSE = "driver-email-verify";
 /**

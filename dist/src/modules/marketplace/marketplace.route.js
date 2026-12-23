@@ -19,6 +19,8 @@ const marketplace_validation_1 = require("./marketplace.validation");
 // address on SalesOrder.deliveryAddress). The two endpoints below it (cancel, active-order-count)
 // ARE org-scoped in their path, unlike the read-by-external endpoint above — see each route's own
 // comment for why.
+const order_chat_route_1 = require("../order-chat/order-chat.route");
+const order_help_route_1 = require("../order-help/order-help.route");
 exports.marketplaceRouter = (0, express_1.Router)();
 exports.marketplaceRouter.use(internalService_middleware_1.requireInternalServiceAuth);
 exports.marketplaceRouter.get("/organizations", (0, validate_middleware_1.validateRequest)({ query: marketplace_validation_1.marketplaceOrganizationsQuerySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.listMarketplaceOrganizationsController));
@@ -32,15 +34,29 @@ exports.marketplaceRouter.get("/sales-orders/by-external/:externalOrderId", (0, 
 // Cancel path is nested under /organizations/:organizationId (unlike the read-by-external
 // endpoint above) so the caller confirms which org it expects the order to belong to —
 // cancelBridgedSalesOrder 404s if the externalOrderId resolves to a different organization.
-exports.marketplaceRouter.patch("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/cancel", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationExternalOrderIdParamSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.cancelBridgedSalesOrderController));
+exports.marketplaceRouter.patch("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/cancel", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationExternalOrderIdParamSchema, body: marketplace_validation_1.cancelBridgedSalesOrderBodySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.cancelBridgedSalesOrderController));
 exports.marketplaceRouter.get("/organizations/:organizationId/branches/:branchId/active-order-count", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationBranchParamSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.getBranchActiveOrderCountController));
 // The customer's answer to a shop's partial-fulfilment proposal ("the shop can only supply 3 of
 // your 5 items — approve?"). Org-scoped in the path for the same reason as the cancel route
 // above. Accepting applies the reduced item set AND confirms the order (moving stock for the
 // final quantities only); declining cancels it. Idempotent — see respondToPartialFulfilment.
 exports.marketplaceRouter.post("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/partial-response", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationExternalOrderIdParamSchema, body: marketplace_validation_1.partialFulfilmentResponseSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.respondToPartialFulfilmentController));
+// The customer's answer to the shop's prices for their photo items.
+exports.marketplaceRouter.post("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/photo-items/respond", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationExternalOrderIdParamSchema, body: marketplace_validation_1.photoItemsResponseSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.respondToPhotoItemsController));
+// The customer adding forgotten items right after checkout: start (the shop waits), add, or cancel.
+exports.marketplaceRouter.post("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/add-items", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationExternalOrderIdParamSchema, body: marketplace_validation_1.addItemsSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.changeAddedItemsController));
 // Daily nudge to this org's staff to confirm the shop is open today. NearCart runs the sweep
 // (it owns the flag and can find unconfirmed shops in one query) and calls here because the
 // staff device tokens live in this database. No body — the copy is fixed in the service so this
 // can't be used to push arbitrary text to a shop.
-exports.marketplaceRouter.post("/organizations/:organizationId/shop-open-reminder", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationParamSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.sendShopOpenReminderController));
+// NearCart has checked that the order is this customer's before it calls.
+exports.marketplaceRouter.use("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/chats", (0, order_chat_route_1.createOrderChatRouter)((req) => ({
+    side: "CUSTOMER",
+    organizationId: req.params.organizationId,
+    externalOrderId: req.params.externalOrderId,
+})));
+exports.marketplaceRouter.use("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/help", (0, order_help_route_1.createOrderHelpRouter)((req) => ({
+    organizationId: req.params.organizationId,
+    externalOrderId: req.params.externalOrderId,
+})));
+exports.marketplaceRouter.post("/organizations/:organizationId/shop-open-reminder", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationParamSchema, body: marketplace_validation_1.shopOpenReminderBodySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.sendShopOpenReminderController));

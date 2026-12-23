@@ -331,6 +331,7 @@ model User {
   createdStockTransfers   StockTransfer[]          @relation("StockTransferCreatedBy")
   approvedStockTransfers  StockTransfer[]          @relation("StockTransferApprovedBy")
   auditLogs               AuditLog[]               @relation("AuditActor")
+  assignedOrderCases      OrderCase[]              @relation("OrderCaseAgent")
 
   @@index([platformRole])
 }
@@ -1202,7 +1203,13 @@ model SalesOrder {
   // Every photo of that step, string[] (an order can be several bags). The single columns above
   // hold the first one, for older clients. Null = only the single column was written.
   pickupPhotoUrls        Json?
+  pickupPackageProof     Json?
+  assignmentPhotosRequired Boolean?
+  assignmentPackageProofRequired Boolean?
   deliveryProofPhotoUrls Json?
+  evidenceHoldReason     String?
+  evidenceHoldRevision   Int       @default(0)
+  driverPhotoCleanupAt   DateTime?
   // Set by POST /driver/orders/:id/arrived (driver-orders.service.ts) when the assigned driver
   // confirms they've physically reached the branch/pickup point, before pickup — a distinct
   // moment from pickedUpAt (goods actually handed over). Nullable: most existing rows predate
@@ -1292,13 +1299,15 @@ enum OrderChatSide {
 }
 
 // One conversation about one order (modules/order-chat). Created by its first message. Another
-// driver on the order is another row, so nobody reads what was written with the one before.
+// assignment on the order is another row, including when the same driver returns.
 model OrderChat {
   id              String             @id @default(cuid())
   salesOrderId    String
   kind            OrderChatKind
   // "" for CUSTOMER_SHOP (not null: SQLite treats every null in a unique index as different).
   driverId        String             @default("")
+  // Empty for customer/shop and conversations created before assignment-scoped chat.
+  assignmentKey   String             @default("")
   // Number of the newest message, and up to which number each side has read.
   lastSeq         Int                @default(0)
   customerReadSeq Int                @default(0)
@@ -1308,7 +1317,7 @@ model OrderChat {
   salesOrder      SalesOrder         @relation(fields: [salesOrderId], references: [id], onDelete: Cascade)
   messages        OrderChatMessage[]
 
-  @@unique([salesOrderId, kind, driverId])
+  @@unique([salesOrderId, kind, driverId, assignmentKey])
 }
 
 model OrderChatMessage {
@@ -1324,9 +1333,25 @@ model OrderChatMessage {
   clientMessageId String
   createdAt       DateTime      @default(now())
   chat            OrderChat     @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  reports         OrderChatReport[]
 
   @@unique([chatId, seq])
   @@unique([chatId, side, clientMessageId])
+}
+
+model OrderChatReport {
+  id          String           @id @default(cuid())
+  messageId   String
+  reporterKey String
+  side        OrderChatSide
+  reason      String
+  createdAt   DateTime         @default(now())
+  reviewedAt  DateTime?
+  reviewedBy  String?
+  message     OrderChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, reporterKey])
+  @@index([reviewedAt, createdAt, id])
 }
 
 enum OrderCaseKind {
@@ -1364,10 +1389,13 @@ model OrderCase {
   status          OrderCaseStatus
   // False for what goes straight to NearCart (driver problem, missing delivery): the shop never sees it.
   shopCanSee      Boolean
+  supportRequested Boolean @default(false)
   // [{ id, name, quantity, unitPrice }] as ordered, quantity = how many are affected.
   items           Json?
   description     String?
   photos          Json?
+  expiredPhotoUrls Json?
+  bagDetails      Json?
   // WAITING_SHOP only: after this the case goes to NearCart.
   shopAnswerBy    DateTime?
   shopRepliedAt   DateTime?
@@ -1378,13 +1406,18 @@ model OrderCase {
   decidedAt       DateTime?
   closedAt        DateTime?
   clientRequestId String
+  assignedAgentId String?
+  assignmentRevision Int      @default(0)
   createdAt       DateTime         @default(now())
   salesOrder      SalesOrder       @relation(fields: [salesOrderId], references: [id], onDelete: Cascade)
   events          OrderCaseEvent[]
+  privateNotes    OrderCasePrivateNote[]
+  assignedAgent   User?            @relation("OrderCaseAgent", fields: [assignedAgentId], references: [id], onDelete: SetNull)
 
   @@unique([salesOrderId, clientRequestId])
   @@index([organizationId, status])
   @@index([status, shopAnswerBy])
+  @@index([assignedAgentId, status])
 }
 
 model OrderCaseEvent {
@@ -1402,6 +1435,20 @@ model OrderCaseEvent {
   case       OrderCase     @relation(fields: [caseId], references: [id], onDelete: Cascade)
 
   @@unique([caseId, side, clientId])
+}
+
+model OrderCasePrivateNote {
+  id          String    @id @default(cuid())
+  caseId      String
+  authorId    String
+  authorName  String?
+  clientId    String
+  text        String
+  createdAt   DateTime  @default(now())
+  case        OrderCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@unique([caseId, authorId, clientId])
+  @@index([caseId, createdAt])
 }
 
 // Only dispatch reads this relation. Order serializers do not expose the grouping key.

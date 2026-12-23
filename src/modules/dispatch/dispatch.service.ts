@@ -326,6 +326,8 @@ async function applyAssignment(assignment: PlannedAssignment, now: number): Prom
       SET "assignedDriverId" = ${assignment.driverId},
           "assignedById" = NULL,
           "assignedAt" = ${assignedAt},
+          "assignmentPhotosRequired" = ${env.DRIVER_PHOTOS_REQUIRED},
+          "assignmentPackageProofRequired" = ${env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED},
           "deliveryTripId" = ${tripId}
       WHERE "id" IN (${Prisma.join(orderIds)})
         AND "status" = ${SalesOrderStatus.READY}

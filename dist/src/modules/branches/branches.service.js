@@ -5,6 +5,7 @@ exports.createBranch = createBranch;
 exports.getBranchById = getBranchById;
 exports.updateBranch = updateBranch;
 exports.deleteBranch = deleteBranch;
+const client_1 = require("@prisma/client");
 const prisma_1 = require("../../config/prisma");
 const ApiError_1 = require("../../utils/ApiError");
 const branchCode_1 = require("../../utils/branchCode");
@@ -161,6 +162,25 @@ async function updateBranch(organizationId, branchId, input, localeContext) {
 }
 async function deleteBranch(organizationId, branchId) {
     await getBranchRecordById(organizationId, branchId);
+    // Every order action needs the branch, so deleting it would leave these orders impossible to
+    // finish or cancel, with the customer still waiting.
+    const openOrders = await prisma_1.prisma.salesOrder.count({
+        where: {
+            organizationId,
+            branchId,
+            status: {
+                in: [
+                    client_1.SalesOrderStatus.PENDING,
+                    client_1.SalesOrderStatus.CONFIRMED,
+                    client_1.SalesOrderStatus.READY,
+                    client_1.SalesOrderStatus.OUT_FOR_DELIVERY,
+                ],
+            },
+        },
+    });
+    if (openOrders > 0) {
+        throw ApiError_1.ApiError.conflict(`This branch still has ${openOrders} open ${openOrders === 1 ? "order" : "orders"}. Finish or cancel ${openOrders === 1 ? "it" : "them"} first.`);
+    }
     return prisma_1.prisma.branch.update({
         where: { id: branchId },
         data: {

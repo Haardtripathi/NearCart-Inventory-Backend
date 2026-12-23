@@ -32,6 +32,7 @@ import { notificationsRouter } from "../modules/notifications/notifications.rout
 import { shopStatusRouter } from "../modules/shop-status/shop-status.route";
 import { locationRouter } from "../modules/location/location.route";
 import { createCasesRouter } from "../modules/order-help/order-help.route";
+import { orderChatReportsRouter } from "../modules/order-chat/order-chat.route";
 import { MANAGER_ROLES } from "../constants/roles";
 import { authenticate, requireRoles } from "../middlewares/auth.middleware";
 import { requireOrganizationContext } from "../middlewares/org.middleware";
@@ -49,6 +50,7 @@ apiRouter.get("/health", (_req, res) => {
 
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/meta", metaRouter);
+apiRouter.use("/platform/chat-reports", authenticate, requireRoles(UserRole.SUPER_ADMIN), orderChatReportsRouter);
 apiRouter.use(
   "/platform/order-cases",
   authenticate,

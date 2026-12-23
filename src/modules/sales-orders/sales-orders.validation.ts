@@ -83,6 +83,7 @@ export const replaceSalesOrderDriverSchema = z
   .object({
     expectedDriverId: trimmedString,
     expectedAssignedAt: z.string().datetime(),
+    reason: z.string().trim().min(1).max(240).optional(),
     dispatchMode: z.nativeEnum(DriverDispatchMode).optional(),
     driverId: trimmedString.optional(),
   })

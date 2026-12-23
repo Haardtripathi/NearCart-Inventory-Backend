@@ -42,7 +42,7 @@ import { applyStockMovement, runStockTransaction } from "../inventory/inventory.
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
-import { getDispatchHold, refreshTrip, releaseTripSiblings, runDispatch } from "../dispatch/dispatch.service";
+import { getDispatchHold, refreshTrip, runDispatch } from "../dispatch/dispatch.service";
 
 /**
  * Automatic dispatch (the dispatch tick, a driver coming online, a decline/timeout re-match) only
@@ -984,6 +984,7 @@ export async function deliverSalesOrder(organizationId: string, orderId: string,
       // carries whatever's already on the row for consistency with that other DELIVERED sender —
       // see NotifyOrderEventInput's doc comment.
       deliveryProofPhotoUrl: updated.deliveryProofPhotoUrl,
+      deliveryProofPhotoUrls: updated.deliveryProofPhotoUrls ?? undefined,
     });
   }
 
@@ -1784,16 +1785,16 @@ type ReplaceableOrder = {
  * while the driver has collected nothing on it, and only to a driver the dispatcher picks
  * (`poolOnly`): a shop's own driver can't collect another shop's order.
  */
-export async function getDriverReplacement(db: DbClient, order: ReplaceableOrder): Promise<{ poolOnly: boolean } | null> {
+export async function getDriverReplacement(db: DbClient, order: ReplaceableOrder, canAccess: (order: { organizationId: string; branchId: string }) => boolean) {
   if (order.status !== SalesOrderStatus.READY || order.pickedUpAt || !order.assignedDriverId || !order.assignedAt) return null;
   const siblings = order.deliveryTripId
     ? await db.salesOrder.findMany({
         where: { deliveryTripId: order.deliveryTripId, id: { not: order.id }, status: { in: ACTIVE_DRIVER_ORDER_STATUSES } },
-        select: { status: true, pickedUpAt: true },
+        select: { id: true, organizationId: true, branchId: true, status: true, pickedUpAt: true, externalOrderId: true, declinedByDriverIds: true },
       })
     : [];
-  if (siblings.some((sibling) => sibling.status !== SalesOrderStatus.READY || sibling.pickedUpAt)) return null;
-  return { poolOnly: siblings.length > 0 || (await hasLiveBasketSiblings(db, order)) };
+  if (siblings.some((sibling) => sibling.status !== SalesOrderStatus.READY || sibling.pickedUpAt || !canAccess(sibling))) return null;
+  return { siblings, poolOnly: siblings.length > 0 || (await hasLiveBasketSiblings(db, order)) };
 }
 
 /**
@@ -1804,7 +1805,8 @@ export async function replaceSalesOrderDriver(
   organizationId: string,
   orderId: string,
   actorUserId: string,
-  expected: { expectedDriverId: string; expectedAssignedAt: string; dispatchMode?: DriverDispatchMode; driverId?: string },
+  expected: { expectedDriverId: string; expectedAssignedAt: string; dispatchMode?: DriverDispatchMode; driverId?: string; reason?: string },
+  canAccess: (order: { organizationId: string; branchId: string }) => boolean,
 ) {
   const driverId = expected.expectedDriverId;
   const assignedAt = new Date(expected.expectedAssignedAt);
@@ -1822,8 +1824,9 @@ export async function replaceSalesOrderDriver(
     if (previous) return null;
     const order = await tx.salesOrder.findFirst({ where: { id: orderId, organizationId } });
     if (!order) throw ApiError.notFound("Sales order not found");
+    if (!canAccess(order)) throw ApiError.forbidden("You do not have access to this branch");
     const replacement = order.assignedDriverId === driverId && order.assignedAt?.getTime() === assignedAt.getTime()
-      ? await getDriverReplacement(tx, order)
+      ? await getDriverReplacement(tx, order, canAccess)
       : null;
     if (!replacement) throw ApiError.conflict("This assignment changed or cannot be replaced here. Refresh the order.");
     if (ownDriverId && replacement.poolOnly) {
@@ -1848,19 +1851,40 @@ export async function replaceSalesOrderDriver(
       entityType: "SalesOrder", entityId: orderId,
       before: { assignedDriverId: driverId, assignedAt, deliveryTripId: order.deliveryTripId },
       after: { assignedDriverId: null },
-      meta: { reason: "STAFF_REPORTED_NO_SHOW" },
+      meta: expected.reason
+        ? { reason: "STAFF_REPLACED", staffReason: expected.reason }
+        : { reason: "STAFF_REPORTED_NO_SHOW" },
     });
-    return order;
+    for (const sibling of replacement.siblings) {
+      const released = await tx.salesOrder.updateMany({
+        where: { id: sibling.id, deliveryTripId: order.deliveryTripId, assignedDriverId: driverId, status: SalesOrderStatus.READY, pickedUpAt: null },
+        data: {
+          assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null, deliveryTripId: null,
+          declinedByDriverIds: [...new Set([...parseDeclinedDriverIds(sibling.declinedByDriverIds), driverId])],
+        },
+      });
+      if (released.count !== 1) throw ApiError.conflict("This trip changed. Refresh the order.");
+      await createAuditLog(tx, {
+        organizationId: sibling.organizationId, actorUserId, action: AuditAction.ORDER_DRIVER_DECLINE,
+        entityType: "SalesOrder", entityId: sibling.id,
+        before: { assignedDriverId: driverId, deliveryTripId: order.deliveryTripId },
+        after: { assignedDriverId: null },
+        meta: { reason: "STAFF_REPLACED", requestedOnOrderId: orderId },
+      });
+    }
+    return { ...order, siblings: replacement.siblings };
   }, INTERACTIVE_TRANSACTION_OPTIONS);
 
   if (!released) return getSalesOrderById(organizationId, orderId);
 
-  // Like a driver's own decline: the rest of the trip goes to the next driver too.
-  const alsoReleased = await releaseTripSiblings(released.deliveryTripId, driverId, "STAFF_REPLACED");
+  await refreshTrip(released.deliveryTripId);
+  for (const sibling of released.siblings) {
+    if (sibling.externalOrderId) void notifyOrderEvent({ externalOrderId: sibling.externalOrderId, status: SalesOrderStatus.READY, eventType: "DRIVER_UNASSIGNED" });
+  }
 
   void sendPushToDriver(driverId, {
     title: "Pickup assignment ended",
-    body: `The shop requested another driver for order #${released.orderNumber}${alsoReleased.length ? " and the rest of this trip" : ""}.`,
+    body: `The shop requested another driver for order #${released.orderNumber}${released.siblings.length ? " and the rest of this trip" : ""}.`,
     data: { type: "ORDER_UNASSIGNED", orderId },
     channelId: "order_alert",
   }).catch((error) => console.warn("[sales-orders] Failed to notify replaced driver", error));
@@ -1972,7 +1996,9 @@ export async function assignDriverToSalesOrder(
       UPDATE "SalesOrder"
       SET "assignedDriverId" = ${driverId},
           "assignedById" = ${actorUserId},
-          "assignedAt" = ${new Date()}
+          "assignedAt" = ${new Date()},
+          "assignmentPhotosRequired" = ${env.DRIVER_PHOTOS_REQUIRED},
+          "assignmentPackageProofRequired" = ${env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED}
       WHERE "id" = ${orderId}
         AND "organizationId" = ${organizationId}
         AND "status" = ${SalesOrderStatus.READY}
@@ -2715,7 +2741,7 @@ async function closePartialFulfilment(
     meta: { source: "marketplace_bridge", reason },
   });
 
-  void notifyStaffOfPartialResponse(organizationId, cancelled, outcome);
+  await notifyStaffOfPartialResponse(organizationId, cancelled, outcome);
 
   if (cancelled.externalOrderId) {
     void notifyOrderEvent({

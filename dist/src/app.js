@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.app = void 0;
+const jwt_1 = require("./utils/jwt");
 const cors_1 = __importDefault(require("cors"));
 const express_1 = __importDefault(require("express"));
 const helmet_1 = __importDefault(require("helmet"));
@@ -38,6 +39,7 @@ exports.app.use((0, cors_1.default)({
         callback(new Error(`Origin ${origin} is not allowed by CORS`));
     },
     credentials: true,
+    exposedHeaders: [jwt_1.RENEWED_TOKEN_HEADER],
 }));
 // Only log API traffic. The server is on a public IP, so internet-wide scanners (e.g. bots
 // brute-forcing Synology NAS logins at /webapi/entry.cgi) flood the log with 404s.

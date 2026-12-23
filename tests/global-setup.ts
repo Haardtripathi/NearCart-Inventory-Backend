@@ -46,13 +46,16 @@ export async function setup() {
   console.log(`[tests/global-setup] Materializing test schema at ${databaseUrl} via prisma db push...`);
 
   const result = spawnSync(
-    process.platform === "win32" ? "npx.cmd" : "npx",
-    ["prisma", "db", "push", "--accept-data-loss", "--schema=./prisma/schema.prisma"],
+    process.execPath,
+    [path.resolve(BACKEND_ROOT, "node_modules/prisma/build/index.js"), "db", "push", "--schema=./prisma/schema.prisma"],
     {
       cwd: BACKEND_ROOT,
       stdio: "inherit",
       env: {
         ...process.env,
+        // Pin Prisma's own dotenv/config load to the guarded test file and keep the test run
+        // disconnected from the default .env's production database credentials and shared Redis.
+        DOTENV_CONFIG_PATH: ENV_TEST_PATH,
         // Explicit override, not a merge-and-hope: whatever DATABASE_URL/DATABASE_AUTH_TOKEN this
         // process inherited from the shell (e.g. a real .env someone has sourced) must not leak
         // into the child `prisma db push` invocation. DATABASE_AUTH_TOKEN is cleared outright since
@@ -60,6 +63,10 @@ export async function setup() {
         // stopping a stray leftover token from being (harmlessly, but confusingly) present.
         DATABASE_URL: databaseUrl,
         DATABASE_AUTH_TOKEN: "",
+        REDIS_URL: "",
+        UPSTASH_REDIS_REST_URL: "",
+        UPSTASH_REDIS_REST_TOKEN: "",
+        RUST_LOG: "debug",
         NODE_ENV: "test",
       },
     },

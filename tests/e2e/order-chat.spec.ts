@@ -61,6 +61,8 @@ async function setup({ withDriver = true } = {}) {
     read: (room: string, query = "") => request(app).get(`${path}/${room}/messages${query}`).set(headers),
     send: (room: string, body: object) => request(app).post(`${path}/${room}/messages`).set(headers).send(body),
     seen: (room: string, seq: number) => request(app).post(`${path}/${room}/read`).set(headers).send({ seq }),
+    report: (room: string, id: string, reason: string) =>
+      request(app).post(`${path}/${room}/messages/${id}/report`).set(headers).send({ reason }),
   });
   Object.values(push).forEach((fn) => fn.mockClear()); // not the alerts about the order itself
   const staffHeaders = { Authorization: `Bearer ${token}`, "x-organization-id": organizationId };
@@ -75,6 +77,44 @@ async function setup({ withDriver = true } = {}) {
 beforeEach(() => Object.values(push).forEach((fn) => fn.mockReset().mockResolvedValue(undefined)));
 
 describe("order chat", () => {
+  it("accepts private reports from recipients once and lets platform support review them", async () => {
+    const s = await setup();
+    const other = await setup({ withDriver: false });
+    const room = (await s.customer.list()).find((chat) => chat.kind === "CUSTOMER_DRIVER")!.room;
+    const driver = s.asDriver(s.driver!.token);
+    const messageId = (await driver.send(room, message("Reported text"))).body.data.id;
+    expect((await driver.report(room, messageId, "Own message")).status).toBe(404);
+    expect((await s.customer.report("CUSTOMER_SHOP", messageId, "Wrong room")).status).toBe(404);
+    expect((await other.customer.report(room, messageId, "Wrong order")).status).toBe(404);
+    const reports = await Promise.all([
+      s.customer.report(room, messageId, "Harassment"),
+      s.customer.report(room, messageId, "Harassment"),
+    ]);
+    expect(reports.map((response) => response.status)).toEqual([201, 201]);
+    const { id } = reports[0]!.body.data;
+    expect(reports[1]!.body.data.id).toBe(id);
+    expect((await request(app).get("/api/platform/chat-reports").set("Authorization", `Bearer ${s.driver!.token}`)).status).toBe(401);
+    const admin = { Authorization: `Bearer ${s.token}` };
+    const inbox = await request(app).get("/api/platform/chat-reports").set(admin);
+    expect(inbox.status).toBe(200);
+    expect(inbox.body.data.items).toEqual([expect.objectContaining({
+      id, reason: "Harassment", message: expect.objectContaining({ id: messageId, body: "Reported text" }),
+    })]);
+    const review = await request(app).post(`/api/platform/chat-reports/${id}/review`).set(admin);
+    expect(review.status).toBe(200);
+    expect(review.body.data.reviewedAt).toBeTruthy();
+    expect((await request(app).get("/api/platform/chat-reports").set(admin)).body.data.items).toEqual([]);
+
+    const receivedByShop = (await s.customer.send("CUSTOMER_SHOP", message("Message for the shop"))).body.data.id;
+    const receivedByDriver = (await s.customer.send(room, message("Message for the driver"))).body.data.id;
+    expect((await s.shop.report("CUSTOMER_SHOP", receivedByShop, "Shop report")).status).toBe(201);
+    expect((await driver.report(room, receivedByDriver, "Driver report")).status).toBe(201);
+    await s.assign(null);
+    expect((await driver.report(room, receivedByDriver, "Driver report")).status).toBe(404);
+    const staffReports = await request(app).get("/api/platform/chat-reports").set(admin);
+    expect(staffReports.body.data.items.map((item: { side: string }) => item.side).sort()).toEqual(["DRIVER", "SHOP"]);
+  });
+
   it("customer and shop write to each other, with unread counts that clear", async () => {
     const s = await setup({ withDriver: false });
     expect((await s.customer.list()).map((chat) => chat.room)).toEqual(["CUSTOMER_SHOP"]);
@@ -83,6 +123,10 @@ describe("order chat", () => {
     expect(sent.status).toBe(201);
     expect(sent.body.data).toMatchObject({ seq: 1, mine: true, body: "Is it ready? મારો ઓર્ડર 🙏" });
     expect(push.staff).toHaveBeenCalledTimes(1);
+    expect(push.staff.mock.calls[0]![1]).toMatchObject({
+      title: "New order message",
+      body: "Open NearCart to read and reply.",
+    });
     // The alert says who wrote, never what.
     expect(JSON.stringify(push.staff.mock.calls[0])).not.toContain("Is it ready");
 
@@ -133,9 +177,9 @@ describe("order chat", () => {
     expect((await first.send("SHOP_DRIVER", message("Ready?"))).status).toBe(201);
     await s.customer.send("CUSTOMER_DRIVER", message("Gate code is 4411"));
 
-    expect(push.driver.mock.calls.at(-1)![1].data).toEqual({ type: "CHAT_MESSAGE", chatOrderId: s.id, chatRoom: `CUSTOMER_DRIVER-${s.driver!.driverId}` });
     // What the customer has on screen when the driver changes.
     const opened = (await s.customer.list()).find((chat) => chat.kind === "CUSTOMER_DRIVER")!.room;
+    expect(push.driver.mock.calls.at(-1)![1].data).toEqual({ type: "CHAT_MESSAGE", chatOrderId: s.id, chatRoom: opened });
 
     const second = await setupVerifiedDriver(s.token, s.at);
     await s.assign(second.driverId);
@@ -162,6 +206,52 @@ describe("order chat", () => {
     expect((await next.read(old)).status).toBe(404);
   });
 
+  it("keeps rooms and unread counts separate when the same driver returns", async () => {
+    const s = await setup();
+    const driver = s.driver!;
+    const asDriver = s.asDriver(driver.token);
+    const legacyRoom = `CUSTOMER_DRIVER-${driver.driverId}`;
+    await prisma.orderChat.create({
+      data: {
+        salesOrderId: s.id,
+        kind: "CUSTOMER_DRIVER",
+        driverId: driver.driverId,
+        lastSeq: 1,
+        messages: { create: { seq: 1, side: "CUSTOMER", clientMessageId: "legacy-message", body: "Message saved before the upgrade" } },
+      },
+    });
+    expect((await s.customer.read(legacyRoom)).body.data.messages).toHaveLength(1);
+    expect((await asDriver.read(legacyRoom)).status).toBe(404);
+    const oldRoom = (await s.customer.list()).find((chat) => chat.kind === "CUSTOMER_DRIVER")!.room;
+    const original = message("Gate code for the first assignment");
+    expect((await s.customer.send(oldRoom, original)).status).toBe(201);
+    const unread = async () => {
+      const orders = await request(app).get("/api/driver/orders").set("Authorization", `Bearer ${driver.token}`);
+      expect(orders.status).toBe(200);
+      return orders.body.data.find((order: { id: string }) => order.id === s.id)?.unreadMessages;
+    };
+    expect(await unread()).toBe(1);
+
+    await s.assign(null);
+    expect((await asDriver.read(oldRoom)).status).toBe(404);
+    await s.assign(driver.driverId);
+    expect((await s.accept(driver.token)).status).toBe(200);
+    const rooms = (await s.customer.list()).filter((chat) => chat.kind === "CUSTOMER_DRIVER");
+    expect(rooms.map(({ current, canWrite }) => [current, canWrite])).toEqual([[true, true], [false, false], [false, false]]);
+    const newRoom = rooms[0]!.room;
+    expect(newRoom).not.toBe(oldRoom);
+    expect(rooms.slice(1).map(({ room }) => room)).toEqual(expect.arrayContaining([legacyRoom, oldRoom]));
+    expect(await unread()).toBe(0);
+    expect((await asDriver.read(oldRoom)).status).toBe(404);
+    expect((await asDriver.seen(oldRoom, 1)).status).toBe(404);
+    expect((await s.customer.read(oldRoom)).body.data.messages).toHaveLength(1);
+    expect((await asDriver.read(newRoom)).body.data.messages).toEqual([]);
+    expect((await s.customer.send(oldRoom, original)).status).toBe(201);
+    expect((await s.customer.send(oldRoom, message("stale draft"))).status).toBe(409);
+    expect((await s.customer.send(newRoom, message("New assignment"))).status).toBe(201);
+    expect(await unread()).toBe(1);
+  });
+
   it("nobody can open a chat that isn't theirs", async () => {
     const s = await setup();
     const other = await setup({ withDriver: false });
@@ -180,6 +270,33 @@ describe("order chat", () => {
     expect((await s.customer.read(chat.id)).status).toBe(404);
   });
 
+  it("rejects a message if the assignment changes after the room was opened and before the write", async () => {
+    const s = await setup();
+    const first = s.asDriver(s.driver!.token);
+    expect((await first.send("CUSTOMER_DRIVER", message("I am on my way"))).status).toBe(201);
+    const archivedRoom = (await s.customer.list()).find((chat) => chat.kind === "CUSTOMER_DRIVER")!.room;
+    const replacement = await setupVerifiedDriver(s.token, s.at);
+    push.event.mockClear();
+
+    const transaction = prisma.$transaction.bind(prisma);
+    const gate = vi.spyOn(prisma, "$transaction").mockImplementationOnce((...args) =>
+      s.assign(replacement.driverId).then(() => Reflect.apply(transaction, prisma, args)),
+    );
+    try {
+      expect((await first.send(archivedRoom, message("stale send"))).status).toBe(404);
+      expect(gate).toHaveBeenCalledTimes(1);
+    } finally {
+      gate.mockRestore();
+    }
+
+    expect(push.event).not.toHaveBeenCalled();
+    const archived = (await s.customer.read(archivedRoom)).body.data;
+    expect(archived.messages.map(({ body }: { body: string }) => body)).toEqual(["I am on my way"]);
+    expect((await s.accept(replacement.token)).status).toBe(200);
+    const newChat = await s.asDriver(replacement.token).read("CUSTOMER_DRIVER");
+    expect(newChat.body.data.messages).toEqual([]);
+  });
+
   it("closes 1 hour (driver) and 48 hours (shop) after delivery, and at once when cancelled", async () => {
     const s = await setup();
     const driver = s.asDriver(s.driver!.token);
@@ -196,6 +313,9 @@ describe("order chat", () => {
     expect(late.body.errors.code).toBe("CHAT_CLOSED");
     // A retry of one that did arrive is not an error.
     expect((await driver.send("CUSTOMER_DRIVER", body)).status).toBe(201);
+    const changed = await driver.send("CUSTOMER_DRIVER", { ...body, text: "different message" });
+    expect(changed.status).toBe(409);
+    expect(changed.body.errors.code).toBe("CHAT_MESSAGE_ID_REUSED");
     expect((await driver.read("CUSTOMER_DRIVER")).body.data.messages).toHaveLength(2);
 
     await deliveredAgo(47 * HOUR);
@@ -213,7 +333,12 @@ describe("order chat", () => {
     const s = await setup({ withDriver: false });
     expect((await s.customer.send("CUSTOMER_SHOP", message("   "))).status).toBe(400);
     expect((await s.customer.send("CUSTOMER_SHOP", message("x".repeat(501)))).status).toBe(400);
-    for (let i = 0; i < 20; i += 1) expect((await s.customer.send("CUSTOMER_SHOP", message(`m${i}`))).status).toBe(201);
+    for (let i = 0; i < 19; i += 1) expect((await s.customer.send("CUSTOMER_SHOP", message(`m${i}`))).status).toBe(201);
+    const contenders = [message("first contender"), message("second contender")];
+    const concurrent = await Promise.all(contenders.map((body) => s.customer.send("CUSTOMER_SHOP", body)));
+    expect(concurrent.map(({ status }) => status).sort()).toEqual([201, 429]);
+    const winningBody = contenders[concurrent.findIndex(({ status }) => status === 201)]!;
+    expect((await s.customer.send("CUSTOMER_SHOP", winningBody)).status).toBe(201);
     expect((await s.customer.send("CUSTOMER_SHOP", message("one too many"))).status).toBe(429);
     // One alert, not twenty, while the shop hasn't looked.
     expect(push.staff).toHaveBeenCalledTimes(1);

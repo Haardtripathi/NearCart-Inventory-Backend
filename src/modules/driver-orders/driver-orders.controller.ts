@@ -2,6 +2,8 @@ import type { Request, Response } from "express";
 
 import { countUnreadChats } from "../order-chat/order-chat.service";
 import { sendSuccess } from "../../utils/ApiResponse";
+import { ApiError } from "../../utils/ApiError";
+import { pickupPackageProofSchema } from "./driver-orders.validation";
 import {
   acceptDriverOrder,
   arriveDriverOrder,
@@ -45,7 +47,18 @@ export async function getCurrentDriverTripController(req: Request, res: Response
 }
 
 export async function pickupDriverOrderController(req: Request, res: Response) {
-  const data = await pickupDriverOrder(req.driverAuth!.driverId, req.params.id!, uploadedPhotos(req));
+  let proof: unknown = req.body?.packageProof;
+  if (typeof proof === "string") {
+    try {
+      proof = JSON.parse(proof);
+    } catch {
+      throw ApiError.badRequest("Invalid package proof");
+    }
+    if (proof === null) throw ApiError.badRequest("Invalid package proof");
+  }
+  const parsed = pickupPackageProofSchema.optional().safeParse(proof);
+  if (!parsed.success) throw ApiError.badRequest("Invalid package proof");
+  const data = await pickupDriverOrder(req.driverAuth!.driverId, req.params.id!, uploadedPhotos(req), parsed.data);
   return sendSuccess(res, 200, "Order picked up successfully", data);
 }
 

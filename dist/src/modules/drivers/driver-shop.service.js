@@ -68,7 +68,7 @@ async function createDriverShopCode(organizationId, branchId, actorUserId) {
             return { code, expiresAt, branch: { id: branch.id, name: branch.name } };
         }
         catch (error) {
-            if (error instanceof client_1.Prisma.PrismaClientKnownRequestError && (0, prismaErrors_1.isUniqueConstraintError)(error)) {
+            if ((0, prismaErrors_1.isUniqueConstraintError)(error)) {
                 continue;
             }
             throw error;

@@ -11,7 +11,8 @@ function createPrismaClient() {
     });
     return new client_1.PrismaClient({
         adapter,
-        log: env_1.env.NODE_ENV === "development" ? ["query", "info", "warn", "error"] : ["warn", "error"],
+        // Query logging is opt-in: on the live server (NODE_ENV=development) it wrote 600 MB of SQL.
+        log: process.env.PRISMA_LOG_QUERIES === "true" ? ["query", "info", "warn", "error"] : ["warn", "error"],
     });
 }
 const prismaClient = global.__prismaClient__ ?? createPrismaClient();

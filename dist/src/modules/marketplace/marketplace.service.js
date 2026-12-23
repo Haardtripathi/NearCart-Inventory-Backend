@@ -12,6 +12,13 @@ exports.cancelBridgedSalesOrder = cancelBridgedSalesOrder;
 exports.getBranchActiveOrderCount = getBranchActiveOrderCount;
 exports.respondToPartialFulfilment = respondToPartialFulfilment;
 exports.sendShopOpenReminder = sendShopOpenReminder;
+exports.changeAddedItems = changeAddedItems;
+exports.respondToPhotoItems = respondToPhotoItems;
+const orderPayment_1 = require("../../utils/orderPayment");
+const photoItems_1 = require("../../utils/photoItems");
+const photo_items_service_1 = require("../sales-orders/photo-items.service");
+const add_items_service_1 = require("../sales-orders/add-items.service");
+const addItems_1 = require("../../utils/addItems");
 const client_1 = require("@prisma/client");
 const prisma_1 = require("../../config/prisma");
 const env_1 = require("../../config/env");
@@ -19,7 +26,7 @@ const ApiError_1 = require("../../utils/ApiError");
 const guards_1 = require("../../utils/guards");
 const decimal_1 = require("../../utils/decimal");
 const json_1 = require("../../utils/json");
-const orderPayment_1 = require("../../utils/orderPayment");
+const orderPayment_2 = require("../../utils/orderPayment");
 const partialFulfilment_1 = require("../../utils/partialFulfilment");
 const localization_1 = require("../../utils/localization");
 const numbering_1 = require("../../utils/numbering");
@@ -29,8 +36,13 @@ const prismaErrors_1 = require("../../utils/prismaErrors");
 const audit_service_1 = require("../audit/audit.service");
 const sales_orders_service_1 = require("../sales-orders/sales-orders.service");
 const sales_orders_service_2 = require("../sales-orders/sales-orders.service");
+const driver_orders_service_1 = require("../driver-orders/driver-orders.service");
+const dispatch_service_1 = require("../dispatch/dispatch.service");
+const dispatch_planner_1 = require("../dispatch/dispatch.planner");
 const notifications_service_1 = require("../notifications/notifications.service");
 const push_notification_service_1 = require("../../services/push-notification.service");
+const roles_1 = require("../../constants/roles");
+const branchAccess_1 = require("../../utils/branchAccess");
 const marketplace_catalog_query_1 = require("./marketplace-catalog.query");
 const marketplace_metadata_cache_1 = require("./marketplace-metadata.cache");
 function toNumber(value) {
@@ -121,6 +133,9 @@ async function hydrateMarketplaceProducts(productWhere, branchId) {
         product: productWhere,
         deletedAt: null,
         isActive: true,
+        // No price yet (e.g. just imported from the master catalog): never sold for ₹0. Prices are
+        // served in whole rupees, so anything under 50 paise is ₹0 too. Same rule in the catalog query.
+        sellingPrice: { gte: 0.5 },
     };
     const [products, productTranslations, variants, variantTranslations, balances] = await Promise.all([
         prisma_1.prisma.product.findMany({
@@ -132,6 +147,7 @@ async function hydrateMarketplaceProducts(productWhere, branchId) {
                 description: true,
                 imageUrl: true,
                 hasVariants: true,
+                trackInventory: true,
                 categoryId: true,
                 brandId: true,
                 primaryUnitId: true,
@@ -212,6 +228,7 @@ async function hydrateMarketplaceProducts(productWhere, branchId) {
             balancesByVariantId.set(balance.variantId, [entry]);
         }
     }
+    const trackedProductIds = new Set(products.filter((product) => product.trackInventory).map((product) => product.id));
     const variantsByProductId = new Map();
     for (const variant of variants) {
         const entry = {
@@ -222,6 +239,7 @@ async function hydrateMarketplaceProducts(productWhere, branchId) {
             imageUrl: variant.imageUrl,
             sellingPrice: variant.sellingPrice,
             mrp: variant.mrp,
+            trackInventory: trackedProductIds.has(variant.productId),
             reorderLevel: variant.reorderLevel,
             minStockLevel: variant.minStockLevel,
             isDefault: variant.isDefault,
@@ -300,6 +318,10 @@ function getDefaultVariant(product) {
     return product.variants.find((variant) => variant.isDefault) ?? product.variants[0] ?? null;
 }
 function resolveVariantStockSummary(variant) {
+    // "Track stock" switched off means the shop keeps no count, not that it has none.
+    if (!variant.trackInventory) {
+        return { availableQty: marketplace_catalog_query_1.UNTRACKED_AVAILABLE_QTY, stockStatus: "IN_STOCK", isAvailable: true };
+    }
     const balance = variant.balances[0] ?? null;
     const onHand = balance?.onHand ?? 0;
     const reserved = balance?.reserved ?? 0;
@@ -583,6 +605,33 @@ async function checkMarketplaceAvailability(organizationId, input, options = {})
                 reason: "Product no longer exists in the mapped catalog",
             };
         }
+        // A cart line that names a variant must get THAT variant or be reported as unavailable. This
+        // used to fall back to the default variant when the id was stale (the shop deleted/deactivated
+        // that size or pack), so NearCart validated — and charged — a different product option than
+        // the customer picked, at a different price, without telling anyone (audit 2026-12-09). Only
+        // a line with no variantId at all means "whatever the default is".
+        if (item.variantId && !product.variants.some((variant) => variant.id === item.variantId)) {
+            let staleLineProduct = serializedProductCache.get(product.id);
+            if (staleLineProduct === undefined) {
+                staleLineProduct = serializeMarketplaceProduct(product, localeContext, metadata);
+                serializedProductCache.set(product.id, staleLineProduct);
+            }
+            return {
+                productId: item.productId,
+                variantId: item.variantId,
+                requestedQuantity: item.quantity,
+                quantityAccepted: 0,
+                availableQuantity: 0,
+                price: null,
+                mrp: null,
+                stockStatus: "OUT_OF_STOCK",
+                status: "NOT_FOUND",
+                code: "VARIANT_UNAVAILABLE",
+                reason: "The option you picked for this item is no longer available. Please remove it and add it again.",
+                // The product itself still exists — sent so NearCart can name the line it is dropping.
+                product: staleLineProduct,
+            };
+        }
         const resolvedVariant = (item.variantId
             ? product.variants.find((variant) => variant.id === item.variantId)
             : null) ?? getDefaultVariant(product);
@@ -696,6 +745,9 @@ async function listMarketplaceBrands(organizationId, options = {}) {
 }
 function summarizeSalesOrder(order) {
     return {
+        // Null = never used; the key itself tells NearCart this side supports adding items.
+        addItems: (0, addItems_1.parseAddItems)(order.addItems),
+        photoItems: (0, photoItems_1.parsePhotoItems)(order.photoItems) ?? undefined,
         salesOrderId: order.id,
         orderNumber: order.orderNumber,
         status: order.status,
@@ -703,6 +755,7 @@ function summarizeSalesOrder(order) {
         confirmedAt: order.confirmedAt?.toISOString(),
         deliveredAt: order.deliveredAt?.toISOString(),
         deliveryProofPhotoUrl: order.deliveryProofPhotoUrl ?? undefined,
+        deliveryProofPhotoUrls: order.deliveryProofPhotoUrls ?? undefined,
         assignedDriver: order.assignedDriver === undefined
             ? undefined
             : order.assignedDriver
@@ -716,17 +769,36 @@ function summarizeSalesOrder(order) {
         // `null` (not `undefined`) when there is no proposal: NearCart treats a missing key as "this
         // bridge deployment is too old to know about partial fulfilment" and an explicit null as
         // "there is genuinely nothing to review", which are meaningfully different on its side.
-        partialFulfilment: (0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress),
+        partialFulfilment: visiblePartialFulfilment(order.status, order.deliveryAddress),
     };
 }
+const PROPOSAL_ANSWERABLE_STATUSES = [client_1.SalesOrderStatus.DRAFT, client_1.SalesOrderStatus.PENDING];
+/**
+ * The proposal as NearCart should see it. An OPEN proposal on an order that is no longer pending
+ * (rejected/cancelled before the customer answered — rows from before reject/cancel cleared it)
+ * is reported as `null`: there is nothing left for the customer to answer, and showing it kept
+ * the order on "waiting for your approval" forever (audit 2026-12-09).
+ */
+function visiblePartialFulfilment(status, deliveryAddress) {
+    const proposal = (0, partialFulfilment_1.parsePartialFulfilment)(deliveryAddress);
+    if (proposal && (0, partialFulfilment_1.isOpenPartialFulfilmentState)(proposal.state) && !PROPOSAL_ANSWERABLE_STATUSES.includes(status)) {
+        return null;
+    }
+    return proposal;
+}
 async function findOrCreateBridgeCustomer(organizationId, customerInput) {
-    const existing = await prisma_1.prisma.customer.findFirst({
+    // Phone AND name: with the phone alone, everyone sharing a number got the first name ever used
+    // on it, and the driver asked for the wrong person at the door.
+    const wanted = customerInput.name.trim().toLowerCase();
+    const samePhone = await prisma_1.prisma.customer.findMany({
         where: {
             organizationId,
             phone: customerInput.phone,
             deletedAt: null,
         },
+        orderBy: { createdAt: "asc" },
     });
+    const existing = samePhone.find((customer) => customer.name.trim().toLowerCase() === wanted);
     if (existing) {
         return existing;
     }
@@ -751,15 +823,6 @@ async function findOrCreateBridgeCustomer(organizationId, customerInput) {
  * HTTP 201 on `created: true` and 200 otherwise, per the documented bridge contract.
  */
 async function createBridgedSalesOrder(organizationId, input) {
-    await (0, guards_1.assertOrganizationExists)(prisma_1.prisma, organizationId);
-    const branch = await (0, guards_1.assertBranchInOrg)(prisma_1.prisma, organizationId, input.branchId);
-    // assertBranchInOrg only checks org membership + not-deleted (it's shared with
-    // purchases/stock-transfers/sales-orders, where staff may deliberately write against a
-    // temporarily-inactive branch). Every *read* endpoint in this file requires isActive, so the
-    // write path should too — otherwise a deactivated branch could still receive bridged orders.
-    if (!branch.isActive) {
-        throw ApiError_1.ApiError.badRequest("This branch is not currently accepting orders");
-    }
     const existing = await prisma_1.prisma.salesOrder.findUnique({
         where: { externalOrderId: input.externalOrderId },
         include: { assignedDriver: { select: { fullName: true, phone: true, vehicleType: true } } },
@@ -769,6 +832,15 @@ async function createBridgedSalesOrder(organizationId, input) {
             throw ApiError_1.ApiError.conflict("This externalOrderId has already been bridged to a different organization");
         }
         return { ...summarizeSalesOrder(existing), created: false };
+    }
+    await (0, guards_1.assertOrganizationExists)(prisma_1.prisma, organizationId);
+    const branch = await (0, guards_1.assertBranchInOrg)(prisma_1.prisma, organizationId, input.branchId);
+    // assertBranchInOrg only checks org membership + not-deleted (it's shared with
+    // purchases/stock-transfers/sales-orders, where staff may deliberately write against a
+    // temporarily-inactive branch). Every *read* endpoint in this file requires isActive, so the
+    // write path should too — otherwise a deactivated branch could still receive bridged orders.
+    if (!branch.isActive) {
+        throw ApiError_1.ApiError.badRequest("This branch is not currently accepting orders");
     }
     const customer = await findOrCreateBridgeCustomer(organizationId, input.customer);
     let subtotal = (0, decimal_1.toDecimal)(0);
@@ -828,9 +900,17 @@ async function createBridgedSalesOrder(organizationId, input) {
         // accepted on the request shape for backward compatibility and logged below when it disagrees
         // meaningfully with the real price, purely as a signal that NearCart's own cart snapshot may
         // be out of sync — it is never used to compute totals.
-        const unitPrice = variant.sellingPrice;
+        //
+        // Rounded to whole rupees exactly like every customer-facing price this bridge serves
+        // (toRoundedPrice — catalog, product detail and availability-check all go through it). The
+        // customer is charged that rounded figure, so storing the raw decimal here made the shop's
+        // goods total differ from the customer's by paise on any 12.50-style price (audit 2026-12-09).
+        const unitPrice = (0, decimal_1.toDecimal)(toRoundedPrice(variant.sellingPrice));
         if (quantity.lessThanOrEqualTo(0)) {
             throw ApiError_1.ApiError.badRequest("Sales quantities must be positive");
+        }
+        if (unitPrice.lessThanOrEqualTo(0)) {
+            throw ApiError_1.ApiError.badRequest(`${variant.product.name} has no price yet`);
         }
         const suppliedUnitPrice = (0, decimal_1.toDecimal)(item.unitPrice);
         if (!suppliedUnitPrice.equals(unitPrice)) {
@@ -861,19 +941,56 @@ async function createBridgedSalesOrder(organizationId, input) {
     // amount the customer actually owes) — `subtotal/total` below stay "goods value" only (stock/
     // sales analytics read them), so without this the driver app asked for the goods total instead
     // of what the customer owes. See utils/orderPayment.ts.
-    const deliveryAddress = (0, orderPayment_1.buildBridgedDeliveryAddress)(input.customer, input.payment);
+    const deliveryAddress = (0, orderPayment_2.buildBridgedDeliveryAddress)(input.customer, input.payment);
     // PAID only when NearCart says an ONLINE payment has actually been received; COD, pay-at-shop
     // and unconfirmed online payments all start UNPAID exactly as before.
-    const paymentStatus = (0, orderPayment_1.isPrepaidOnline)(input.payment) ? client_1.PaymentStatus.PAID : client_1.PaymentStatus.UNPAID;
+    const paymentStatus = (0, orderPayment_2.isPrepaidOnline)(input.payment) ? client_1.PaymentStatus.PAID : client_1.PaymentStatus.UNPAID;
     const notes = input.notes ?? null;
+    const photoItems = input.photoItems?.length
+        ? {
+            state: "AWAITING_SHOP",
+            lines: input.photoItems.map((line) => ({
+                lineId: line.lineId,
+                note: line.note || null,
+                quantity: line.quantity,
+                photos: line.photos,
+                unitPrice: null,
+                status: "WAITING",
+            })),
+        }
+        : null;
     try {
-        const created = await prisma_1.prisma.$transaction(async (tx) => {
+        const { order: created, wasCreated } = await prisma_1.prisma.$transaction(async (tx) => {
+            const replay = await tx.salesOrder.findUnique({
+                where: { externalOrderId: input.externalOrderId },
+                include: { assignedDriver: { select: { fullName: true, phone: true, vehicleType: true } } },
+            });
+            if (replay) {
+                if (replay.organizationId !== organizationId) {
+                    throw ApiError_1.ApiError.conflict("This externalOrderId has already been bridged to a different organization");
+                }
+                return { order: replay, wasCreated: false };
+            }
+            const cancellation = await tx.marketplaceOrderCancellation.findUnique({
+                where: { externalOrderId: input.externalOrderId },
+            });
+            if (cancellation) {
+                throw ApiError_1.ApiError.conflict("This order was cancelled before it reached the shop");
+            }
+            if (input.handoffExpiresAt && Date.parse(input.handoffExpiresAt) <= Date.now()) {
+                throw new ApiError_1.ApiError(422, "The checkout handoff has expired");
+            }
+            // Same number as the customer sees, so "my order NC-…" on the phone can be found by the shop
+            // and the driver. Own number only if a counter sale was already given that one by hand.
+            const customerNumber = input.externalOrderNumber;
+            const numberTaken = !customerNumber ||
+                (await tx.salesOrder.count({ where: { organizationId, orderNumber: customerNumber } })) > 0;
             const order = await tx.salesOrder.create({
                 data: {
                     organizationId,
                     branchId: input.branchId,
                     customerId: customer.id,
-                    orderNumber: (0, numbering_1.generateDocumentNumber)("SO"),
+                    orderNumber: numberTaken ? (0, numbering_1.generateDocumentNumber)("SO") : customerNumber,
                     source: client_1.OrderSource.APP,
                     status: client_1.SalesOrderStatus.PENDING,
                     externalOrderId: input.externalOrderId,
@@ -884,9 +1001,14 @@ async function createBridgedSalesOrder(organizationId, input) {
                     // staff-facing createSalesOrder path sets the same field for consistency, but the
                     // sweep's WHERE clause only ever matches PENDING rows, which is what this always starts
                     // as (see status above).
-                    confirmationDeadlineAt: new Date(Date.now() + env_1.env.ORDER_CONFIRMATION_TIMEOUT_MINUTES * 60_000),
+                    confirmationDeadlineAt: new Date(Date.now() +
+                        (photoItems ? env_1.env.PHOTO_PRICING_TIMEOUT_MINUTES : env_1.env.ORDER_CONFIRMATION_TIMEOUT_MINUTES) * 60_000),
                     deliveryAddress: (0, json_1.toNullableJsonValue)(deliveryAddress),
+                    photoItems: photoItems ? (0, json_1.toNullableJsonValue)(photoItems) : undefined,
                     checkoutGroupId: input.delivery?.checkoutGroupId ?? null,
+                    ...(input.delivery?.dispatchRecipientKey && {
+                        dispatchRecipient: { create: { recipientKey: input.delivery.dispatchRecipientKey } },
+                    }),
                     combinedDelivery: Boolean(input.delivery?.combinedDelivery && input.delivery?.checkoutGroupId),
                     deliverySpeed: input.delivery?.deliverySpeed === "SAVER" ? client_1.DeliverySpeed.SAVER : client_1.DeliverySpeed.STANDARD,
                     paymentStatus,
@@ -909,8 +1031,10 @@ async function createBridgedSalesOrder(organizationId, input) {
                 after: order,
                 meta: { source: "marketplace-bridge", externalOrderId: input.externalOrderId },
             });
-            return order;
+            return { order, wasCreated: true };
         });
+        if (!wasCreated)
+            return { ...summarizeSalesOrder(created), created: false };
         // New order placed -> notify every device belonging to a staff User with an active
         // membership on this org (fire-and-forget: a push failure must never fail order creation,
         // same resilience posture as notifyOrderEvent). Only on an actual new row — not on the
@@ -919,20 +1043,17 @@ async function createBridgedSalesOrder(organizationId, input) {
         // leading `organizationMembership`/`deviceToken` lookups are not guarded, so a transient DB
         // error there would otherwise become an unhandled promise rejection on this fire-and-forget
         // call and crash the process (same bug class documented elsewhere this session).
-        const pushTitle = "New order received";
+        const pushTitle = photoItems ? "New order — photo items to price" : "New order received";
         // When NearCart sent the customer's bill, quote what the customer actually pays + how (the
         // goods-only `total` next to nothing else is what made a 434 COD order read as "360").
         const paymentMethodLabel = { COD: "cash on delivery", ONLINE: "online payment", PAY_ON_PICKUP: "pay at shop" };
-        const pushBody = input.payment?.amountPayable != null && input.payment.method
-            ? `Order #${created.orderNumber} — ${preparedItems.length} item(s), customer pays ${input.payment.amountPayable} (${paymentMethodLabel[input.payment.method]}).`
-            : `Order #${created.orderNumber} — ${preparedItems.length} item(s), ${created.total.toString()} total.`;
+        const pushBody = photoItems
+            ? `Order #${created.orderNumber} — ${photoItems.lines.length} photo item(s) need your price${preparedItems.length > 0 ? `, plus ${preparedItems.length} other item(s)` : ""}.`
+            : input.payment?.amountPayable != null && input.payment.method
+                ? `Order #${created.orderNumber} — ${preparedItems.length} item(s), customer pays ${input.payment.amountPayable} (${paymentMethodLabel[input.payment.method]}).`
+                : `Order #${created.orderNumber} — ${preparedItems.length} item(s), ${created.total.toString()} total.`;
         const pushData = { salesOrderId: created.id };
-        void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, {
-            title: pushTitle,
-            body: pushBody,
-            data: pushData,
-            channelId: "order_alert",
-        }).catch((error) => {
+        void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, { title: pushTitle, body: pushBody, data: pushData, channelId: "order_alert" }, { branchId: input.branchId }).catch((error) => {
             console.warn(`[marketplace] Failed to notify org staff of new order ${created.id}`, error);
         });
         // Persisted alongside the push above so the mobile app's alerts-history screen has something
@@ -959,7 +1080,7 @@ async function createBridgedSalesOrder(organizationId, input) {
         // utils/prismaErrors.ts — can't compare `error.code === "P2002"` directly under this adapter
         // (it silently stopped matching after the Postgres -> Turso migration, which would have
         // turned every idempotent-retry push from NearCart into a hard failure instead of a replay).
-        if (error instanceof client_1.Prisma.PrismaClientKnownRequestError && (0, prismaErrors_1.isUniqueConstraintError)(error)) {
+        if ((0, prismaErrors_1.isUniqueConstraintError)(error)) {
             const raceWinner = await prisma_1.prisma.salesOrder.findUnique({
                 where: { externalOrderId: input.externalOrderId },
                 include: { assignedDriver: { select: { fullName: true, phone: true, vehicleType: true } } },
@@ -974,43 +1095,253 @@ async function createBridgedSalesOrder(organizationId, input) {
 async function getSalesOrderByExternalId(externalOrderId) {
     const order = await prisma_1.prisma.salesOrder.findUnique({
         where: { externalOrderId },
-        include: { assignedDriver: { select: { fullName: true, phone: true, vehicleType: true } } },
+        include: {
+            assignedDriver: {
+                select: { fullName: true, phone: true, vehicleType: true, lastKnownLatitude: true, lastKnownLongitude: true, lastLocationAt: true },
+            },
+            branch: { select: { latitude: true, longitude: true } },
+            deliveryTrip: {
+                select: {
+                    status: true, driverId: true, stops: true,
+                    orders: {
+                        where: { status: { in: [client_1.SalesOrderStatus.READY, client_1.SalesOrderStatus.OUT_FOR_DELIVERY] } },
+                        select: { id: true, status: true, assignedDriverId: true },
+                    },
+                },
+            },
+        },
     });
     if (!order) {
         throw ApiError_1.ApiError.notFound("No sales order found for this externalOrderId");
     }
-    return summarizeSalesOrder(order);
+    // Whether the assigned driver has said yes yet — NearCart's fallback for a lost DRIVER_ACCEPTED
+    // webhook. Null with a driver = the offer is still waiting for an answer.
+    const acceptance = await (0, driver_orders_service_1.resolveDriverAcceptance)([order]);
+    const driverAcceptedAt = acceptance.get(order.id) ?? null;
+    return {
+        ...summarizeSalesOrder(order),
+        driverAcceptedAt: driverAcceptedAt?.toISOString() ?? null,
+        deliveryEtaMinutes: (driverAcceptedAt || order.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY)
+            ? estimateRemainingDeliveryMinutes(order) : null,
+        noDriverCancelAt: noDriverCancelAt(order)?.toISOString() ?? null,
+        notPackedCancelAt: notPackedCancelAt(order)?.toISOString() ?? null,
+    };
+}
+function estimateRemainingDeliveryMinutes(order) {
+    if (order.status !== client_1.SalesOrderStatus.READY && order.status !== client_1.SalesOrderStatus.OUT_FOR_DELIVERY)
+        return null;
+    const driver = order.assignedDriver;
+    if (driver?.lastKnownLatitude == null || driver.lastKnownLongitude == null || !driver.lastLocationAt ||
+        Date.now() - driver.lastLocationAt.getTime() > env_1.env.DRIVER_LOCATION_STALE_MINUTES * 60_000)
+        return null;
+    const stops = [];
+    const trip = order.deliveryTrip;
+    if (trip) {
+        if (trip.status !== "ACTIVE" || trip.driverId !== order.assignedDriverId)
+            return null;
+        const activeOrders = trip.orders.filter((item) => item.assignedDriverId === trip.driverId)
+            .map((item) => ({ id: item.id, pickedUp: item.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY }));
+        const remaining = (0, dispatch_planner_1.remainingTripStops)(trip.stops, activeOrders);
+        if (!remaining)
+            return null;
+        stops.push(...remaining);
+    }
+    else {
+        // Manual and own-driver assignments have no shared trip.
+        const drop = (0, sales_orders_service_1.parseDeliveryAddressCoords)(order.deliveryAddress);
+        if (!drop)
+            return null;
+        if (order.status === client_1.SalesOrderStatus.READY) {
+            const { latitude, longitude } = order.branch;
+            if (latitude == null || longitude == null)
+                return null;
+            stops.push({ kind: "PICKUP", orderIds: [order.id], latitude, longitude });
+        }
+        stops.push({ kind: "DROP", orderIds: [order.id], ...drop });
+    }
+    const route = (0, dispatch_planner_1.evaluateRoute)({ latitude: driver.lastKnownLatitude, longitude: driver.lastKnownLongitude }, stops, {}, (0, dispatch_service_1.plannerConfig)());
+    const minutes = route?.dropAtMin[order.id];
+    return minutes != null && Number.isFinite(minutes) ? Math.max(1, Math.ceil(minutes)) : null;
+}
+const CUSTOMER_CANCELLABLE_STATUSES = [client_1.SalesOrderStatus.DRAFT, client_1.SalesOrderStatus.PENDING];
+/** How long a confirmed order may wait to be packed, or a packed one for a driver, before the
+ *  customer may cancel it for free. */
+const CUSTOMER_WAIT_MS = (Number(process.env.CUSTOMER_NO_DRIVER_CANCEL_MINUTES) || 30) * 60_000;
+/**
+ * When the customer may cancel this order because no driver has come for it: packed, waiting for a
+ * driver, and nobody assigned. Null = not that kind of order (or not right now).
+ */
+function noDriverCancelAt(order) {
+    if (order.status !== client_1.SalesOrderStatus.READY || order.assignedDriverId || !order.readyAt)
+        return null;
+    if ((0, orderPayment_1.parseOrderPayment)(order.deliveryAddress)?.method === "PAY_ON_PICKUP")
+        return null;
+    return new Date(order.readyAt.getTime() + CUSTOMER_WAIT_MS);
+}
+/** When the customer may cancel because the shop said yes and then never packed the order. */
+function notPackedCancelAt(order) {
+    if (order.status !== client_1.SalesOrderStatus.CONFIRMED || !order.confirmedAt)
+        return null;
+    return new Date(order.confirmedAt.getTime() + CUSTOMER_WAIT_MS);
+}
+function cancelConflict(message, order) {
+    // `errors` carries the real current status so NearCart can show the customer what actually
+    // happened ("the shop has already confirmed it") without a second round trip.
+    return ApiError_1.ApiError.conflict(message, { salesOrderId: order.id, orderNumber: order.orderNumber, status: order.status });
 }
 /**
- * Cancels a bridged SalesOrder on behalf of a NearCart customer-app cancel, looked up by
- * externalOrderId (same lookup pattern as getSalesOrderByExternalId above). Routes through the
- * existing staff-facing cancelSalesOrder in sales-orders.service.ts rather than duplicating its
- * stock-reversal/audit logic — passing `actorUserId: null` since this is a service-to-service
- * call, not an authenticated staff user (see the doc comment on cancelSalesOrder itself for why
- * null rather than a fabricated actor id).
+ * Cancels a bridged SalesOrder on behalf of NearCart, looked up by externalOrderId (same lookup
+ * pattern as getSalesOrderByExternalId above).
+ *
+ * Customer cancels (audit 2026-12-09): customers may cancel only while the order is pending. This
+ * used to route every cancel through the staff cancelSalesOrder, which also cancels
+ * CONFIRMED/READY orders and reverses their stock — so a customer cancel racing a shop confirm
+ * cancelled an order the shop had just committed to. Now the status is claimed atomically from
+ * DRAFT/PENDING only, and anything later is a 409 carrying the current status.
+ *
+ * `SYNC_RETRY` still goes through cancelSalesOrder (stock reversal, driver notice, audit), see
+ * BridgedCancelReason.
  */
-async function cancelBridgedSalesOrder(organizationId, externalOrderId) {
-    const order = await prisma_1.prisma.salesOrder.findUnique({
-        where: { externalOrderId },
+/**
+ * The customer cancelled a still-pending app order from NearCart. Until 2026-12-10 the shop heard
+ * nothing — staff could go on picking and packing an order nobody wanted. Pushes the order's branch
+ * (same branch-aware audience as the new-order alert) and records it in the alerts history so the
+ * Partner apps can list it and open the order. Fire-and-forget: the cancel has already committed.
+ */
+function notifyStaffOfCustomerCancel(order, waitedFor) {
+    const title = "Order cancelled by customer";
+    const body = waitedFor === "PACKING"
+        ? `Order #${order.orderNumber} was not packed in time, so the customer cancelled it. Stock is already restored.`
+        : waitedFor === "DRIVER"
+            ? `No driver came for order #${order.orderNumber}, so the customer cancelled it. Put the items back on the shelf — stock is already restored.`
+            : `Order #${order.orderNumber} was cancelled by the customer — don't pack it.`;
+    const data = { salesOrderId: order.id };
+    void (0, push_notification_service_1.sendPushToOrgStaff)(order.organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => {
+        console.warn(`[marketplace] Failed to notify org staff of customer cancel on ${order.id}`, error);
     });
+    void (0, notifications_service_1.recordNotificationLog)(prisma_1.prisma, {
+        organizationId: order.organizationId,
+        type: client_1.NotificationLogType.ORDER_CUSTOMER_CANCELLED,
+        title,
+        body,
+        data,
+        branchId: order.branchId,
+    }).catch((error) => {
+        console.warn(`[marketplace] Failed to record customer-cancel alert for ${order.id}`, error);
+    });
+}
+async function cancelBridgedSalesOrder(organizationId, externalOrderId, options = {}) {
+    const where = { externalOrderId };
+    let order = await prisma_1.prisma.salesOrder.findUnique({ where });
+    if (!order && options.preventCreation) {
+        await (0, guards_1.assertOrganizationExists)(prisma_1.prisma, organizationId);
+        // Make the first statement a write so a concurrent bridge create and this
+        // cancellation are ordered by SQLite before we decide whether an order exists.
+        const result = await prisma_1.prisma.$transaction(async (tx) => {
+            const cancellation = await tx.marketplaceOrderCancellation.upsert({
+                where,
+                create: { externalOrderId, organizationId },
+                update: { externalOrderId },
+            });
+            const current = await tx.salesOrder.findUnique({ where });
+            if (cancellation.organizationId !== organizationId ||
+                (current && current.organizationId !== organizationId)) {
+                throw ApiError_1.ApiError.notFound("No sales order found for this externalOrderId in this organization");
+            }
+            return { current, cancellation };
+        });
+        if (!result.current) {
+            return {
+                salesOrderId: null,
+                orderNumber: null,
+                status: client_1.SalesOrderStatus.CANCELLED,
+                cancelledAt: result.cancellation.createdAt.toISOString(),
+            };
+        }
+        order = result.current;
+    }
     if (!order || order.organizationId !== organizationId) {
         throw ApiError_1.ApiError.notFound("No sales order found for this externalOrderId in this organization");
     }
-    let cancelled;
-    try {
-        cancelled = await (0, sales_orders_service_2.cancelSalesOrder)(order.organizationId, order.id, null);
+    if (options.preventCreation && order.status === client_1.SalesOrderStatus.CANCELLED) {
+        return {
+            salesOrderId: order.id,
+            orderNumber: order.orderNumber,
+            status: order.status,
+            cancelledAt: order.updatedAt.toISOString(),
+        };
     }
-    catch (error) {
-        // cancelSalesOrder throws ApiError.badRequest (400) for its two "already closed" /
-        // "delivered or returned" guards — appropriate for a staff UI showing a form validation-style
-        // error, but not for this bridge endpoint, which the contract specifies should respond 409 on
-        // a blocked cancel (a state conflict, not a malformed request). Remap here rather than
-        // touching cancelSalesOrder's own status codes, since that would also change the
-        // staff-facing /:id/cancel endpoint's behavior.
-        if (error instanceof ApiError_1.ApiError && error.statusCode === 400) {
-            throw ApiError_1.ApiError.conflict(error.message);
+    if (options.onlyIfMissing) {
+        throw cancelConflict("This order has already reached the shop", order);
+    }
+    const existingOrder = order;
+    let cancelled;
+    const waitedAt = noDriverCancelAt(existingOrder) ?? notPackedCancelAt(existingOrder);
+    if ((options.reason ?? "CUSTOMER") === "CUSTOMER" && waitedAt && waitedAt.getTime() <= Date.now()) {
+        try {
+            cancelled = await (0, sales_orders_service_2.cancelSalesOrder)(order.organizationId, order.id, null, {
+                waitingSince: new Date(Date.now() - CUSTOMER_WAIT_MS),
+            });
         }
-        throw error;
+        catch (error) {
+            if (error instanceof ApiError_1.ApiError && (error.statusCode === 400 || error.statusCode === 409)) {
+                const current = await prisma_1.prisma.salesOrder.findUnique({ where: { id: order.id } });
+                throw cancelConflict(error.message, current ?? order);
+            }
+            throw error;
+        }
+        notifyStaffOfCustomerCancel(cancelled, existingOrder.status === client_1.SalesOrderStatus.CONFIRMED ? "PACKING" : "DRIVER");
+    }
+    else if ((options.reason ?? "CUSTOMER") === "CUSTOMER") {
+        if (!CUSTOMER_CANCELLABLE_STATUSES.includes(existingOrder.status)) {
+            throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${existingOrder.status}`, existingOrder);
+        }
+        cancelled = await prisma_1.prisma.$transaction(async (tx) => {
+            // Atomic compare-and-swap: a shop confirm landing between the read above and this write
+            // makes this match nothing instead of cancelling the confirmed order.
+            const claim = await tx.salesOrder.updateMany({
+                where: { id: existingOrder.id, organizationId, status: { in: CUSTOMER_CANCELLABLE_STATUSES } },
+                data: { status: client_1.SalesOrderStatus.CANCELLED },
+            });
+            if (claim.count === 0) {
+                const current = await tx.salesOrder.findUniqueOrThrow({ where: { id: existingOrder.id } });
+                throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${current.status}`, current);
+            }
+            await (0, partialFulfilment_1.clearOpenPartialFulfilment)(tx, existingOrder.id);
+            const updated = await tx.salesOrder.findUniqueOrThrow({ where: { id: existingOrder.id } });
+            // Nothing to reverse: stock only moves at confirm. Same audit shape as cancelSalesOrder's
+            // bridge branch.
+            await (0, audit_service_1.createAuditLog)(tx, {
+                organizationId,
+                actorUserId: null,
+                action: client_1.AuditAction.ORDER_CANCEL_BRIDGE,
+                entityType: "SalesOrder",
+                entityId: existingOrder.id,
+                before: existingOrder,
+                after: updated,
+                meta: { source: "marketplace_bridge", note: "Cancelled via NearCart customer app" },
+            });
+            return updated;
+        });
+        notifyStaffOfCustomerCancel(cancelled);
+    }
+    else {
+        try {
+            cancelled = await (0, sales_orders_service_2.cancelSalesOrder)(order.organizationId, order.id, null, { beforePickupOnly: true });
+        }
+        catch (error) {
+            // cancelSalesOrder throws ApiError.badRequest (400) for its two "already closed" /
+            // "delivered or returned" guards — appropriate for a staff UI, but this bridge endpoint's
+            // contract is 409 for a blocked cancel (a state conflict, not a malformed request).
+            if (error instanceof ApiError_1.ApiError && (error.statusCode === 400 || error.statusCode === 409)) {
+                const current = await prisma_1.prisma.salesOrder.findUnique({ where: { id: order.id } });
+                throw cancelConflict(error.message, current ?? order);
+            }
+            throw error;
+        }
+        // A customer cancel that only reached us now (NearCart's retry sweep) — the shop may well
+        // have confirmed and started packing in the meantime, so it needs telling even more.
+        notifyStaffOfCustomerCancel(cancelled);
     }
     return {
         salesOrderId: cancelled.id,
@@ -1063,6 +1394,16 @@ async function respondToPartialFulfilment(organizationId, externalOrderId, input
         throw ApiError_1.ApiError.notFound("No sales order found for this externalOrderId in this organization");
     }
     const proposal = (0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress);
+    // The shop rejected/cancelled (or otherwise moved) the order before the customer answered. The
+    // answer has nothing left to act on: a quiet no-op that reports the real status, not a 409 that
+    // left the customer stuck on "waiting for your approval" (audit 2026-12-09). Also covers rows
+    // whose open proposal predates reject/cancel clearing it.
+    if (!PROPOSAL_ANSWERABLE_STATUSES.includes(order.status)) {
+        return {
+            ...summarizeSalesOrder(order),
+            applied: false,
+        };
+    }
     if (!proposal) {
         throw ApiError_1.ApiError.conflict("This order has no revised order awaiting a response");
     }
@@ -1073,16 +1414,30 @@ async function respondToPartialFulfilment(organizationId, externalOrderId, input
             applied: false,
         };
     }
-    const updated = input.accepted
-        ? await (0, sales_orders_service_1.acceptPartialFulfilment)(organizationId, order.id, input.revisedPayment)
-        : await (0, sales_orders_service_1.declinePartialFulfilment)(organizationId, order.id);
+    let updated;
+    try {
+        updated = input.accepted
+            ? await (0, sales_orders_service_1.acceptPartialFulfilment)(organizationId, order.id, input.revisedPayment)
+            : await (0, sales_orders_service_1.declinePartialFulfilment)(organizationId, order.id);
+    }
+    catch (error) {
+        // Lost a race with the shop (reject/cancel/confirm landed between the read above and the
+        // write): same quiet no-op as the closed-order branch, with the status as it now stands.
+        if (error instanceof ApiError_1.ApiError && error.statusCode === 409) {
+            const current = await prisma_1.prisma.salesOrder.findUniqueOrThrow({ where: { id: order.id } });
+            if (!PROPOSAL_ANSWERABLE_STATUSES.includes(current.status)) {
+                return { ...summarizeSalesOrder(current), applied: false };
+            }
+        }
+        throw error;
+    }
     return {
         ...summarizeSalesOrder(updated),
         applied: true,
     };
 }
 /**
- * Nudges this organization's staff to confirm, in the Partner app, that the shop is open today.
+ * Nudges this organization's managers to confirm, in the Partner app, that the shop is open today.
  *
  * NearCart owns the "open today" flag (see modules/shop-status), and until it is confirmed each
  * day the storefront shows "Hours not confirmed yet" and every cart-validate/checkout for that
@@ -1090,11 +1445,18 @@ async function respondToPartialFulfilment(organizationId, externalOrderId, input
  * NearCart runs the daily sweep because it is the side that can find the unconfirmed shops in one
  * indexed query; it calls here because the staff device tokens live in THIS database.
  *
+ * Who hears it (audit 2026-12-09): only members who can actually flip the switch (MANAGER_ROLES —
+ * plain STAFF see it read-only), and, when NearCart names the unconfirmed branches
+ * (`branchIds`), only members with access to at least one of them. Everyone gets ONE push per
+ * call naming the branches that concern them: previously a multi-branch org got one identical
+ * org-wide push per listed shop, every hour, on every staff phone. No `branchIds` (an older
+ * NearCart, or a shop linked to the org as a whole) keeps the org-wide audience.
+ *
  * Deliberately takes no message body: the copy is fixed here so this endpoint can never be used
  * to push arbitrary text to a shop's staff. Fire-and-forget, like every other push in this repo —
  * a failed nudge must not fail the caller's sweep.
  */
-async function sendShopOpenReminder(organizationId) {
+async function sendShopOpenReminder(organizationId, input = {}) {
     const organization = await prisma_1.prisma.organization.findUnique({
         where: { id: organizationId },
         select: { id: true, name: true, status: true },
@@ -1102,11 +1464,70 @@ async function sendShopOpenReminder(organizationId) {
     if (!organization || organization.status !== "ACTIVE") {
         throw ApiError_1.ApiError.notFound("No active organization found for this id");
     }
-    void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, {
-        title: "Confirm you're open today",
-        body: "Customers can't order from you until you confirm today's opening hours in the Partner app.",
-        data: { type: "SHOP_OPEN_REMINDER", organizationId },
-        channelId: "order_alert",
+    const requestedBranchIds = input.branchIds?.length ? [...new Set(input.branchIds)] : null;
+    const branches = requestedBranchIds
+        ? await prisma_1.prisma.branch.findMany({
+            where: { organizationId, id: { in: requestedBranchIds }, deletedAt: null },
+            select: { id: true, name: true },
+        })
+        : [];
+    const branchCount = requestedBranchIds ? await prisma_1.prisma.branch.count({ where: { organizationId, deletedAt: null } }) : 0;
+    const memberships = await prisma_1.prisma.organizationMembership.findMany({
+        where: { organizationId, status: "ACTIVE", role: { in: [...roles_1.MANAGER_ROLES] } },
+        select: { userId: true, branchAccess: true },
     });
-    return { organizationId, notified: true };
+    // Group recipients by the exact set of unconfirmed branches they can see, so each person gets
+    // one push that names only their own branches.
+    const groups = new Map();
+    for (const membership of memberships) {
+        const visible = requestedBranchIds ? branches.filter((branch) => (0, branchAccess_1.hasBranchAccess)(membership.branchAccess, branch.id)) : [];
+        if (requestedBranchIds && visible.length === 0)
+            continue;
+        const key = visible.map((branch) => branch.id).sort().join(",");
+        const group = groups.get(key) ?? { branchNames: visible.map((branch) => branch.name), userIds: [] };
+        group.userIds.push(membership.userId);
+        groups.set(key, group);
+    }
+    let recipients = 0;
+    for (const group of groups.values()) {
+        const tokens = await prisma_1.prisma.deviceToken.findMany({
+            where: { ownerType: "USER", ownerId: { in: group.userIds } },
+            select: { expoPushToken: true },
+        });
+        if (tokens.length === 0)
+            continue;
+        recipients += group.userIds.length;
+        // Branch names only help when the org has more than one branch.
+        const where = branchCount > 1 && group.branchNames.length > 0 ? ` (${group.branchNames.join(", ")})` : "";
+        void (0, push_notification_service_1.sendPushToTokens)({
+            tokens: tokens.map((row) => row.expoPushToken),
+            title: `${organization.name}: confirm you're open today`,
+            body: `Customers can't order from you${where} until you confirm today's opening hours in the Partner app.`,
+            data: { type: "SHOP_OPEN_REMINDER", organizationId },
+            channelId: "order_alert",
+        });
+    }
+    return { organizationId, notified: true, recipients };
+}
+/** "Add more items" after checkout, relayed by NearCart — see sales-orders/add-items.service.ts. */
+async function changeAddedItems(organizationId, externalOrderId, input) {
+    if (input.action === "add")
+        await (0, add_items_service_1.addItemsToOrder)(organizationId, externalOrderId, input);
+    else if (input.action === "start")
+        await (0, add_items_service_1.startAddingItems)(organizationId, externalOrderId);
+    else
+        await (0, add_items_service_1.cancelAddingItems)(organizationId, externalOrderId);
+    return getSalesOrderByExternalId(externalOrderId);
+}
+/** NearCart relaying which priced photo items the customer accepted. Idempotent. */
+async function respondToPhotoItems(organizationId, externalOrderId, input) {
+    const order = await prisma_1.prisma.salesOrder.findFirst({
+        where: { externalOrderId, organizationId },
+        select: { id: true },
+    });
+    if (!order) {
+        throw ApiError_1.ApiError.notFound("Sales order not found");
+    }
+    const { applied } = await (0, photo_items_service_1.answerPhotoItems)(organizationId, order.id, input.acceptedLineIds);
+    return { ...(await getSalesOrderByExternalId(externalOrderId)), applied };
 }

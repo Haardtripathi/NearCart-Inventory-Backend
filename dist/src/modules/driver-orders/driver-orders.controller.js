@@ -5,15 +5,22 @@ exports.getCurrentDriverTripController = getCurrentDriverTripController;
 exports.pickupDriverOrderController = pickupDriverOrderController;
 exports.arriveDriverOrderController = arriveDriverOrderController;
 exports.declineDriverOrderController = declineDriverOrderController;
+exports.couldNotDeliverDriverOrderController = couldNotDeliverDriverOrderController;
 exports.deliverDriverOrderController = deliverDriverOrderController;
 exports.listDriverOrderHistoryController = listDriverOrderHistoryController;
 exports.getDriverEarningsSummaryController = getDriverEarningsSummaryController;
 exports.getDriverPerformanceSummaryController = getDriverPerformanceSummaryController;
+exports.getDriverAvailabilityController = getDriverAvailabilityController;
 exports.updateDriverAvailabilityController = updateDriverAvailabilityController;
 exports.updateDriverLocationController = updateDriverLocationController;
 exports.registerDriverDeviceTokenController = registerDriverDeviceTokenController;
+exports.acceptDriverOrderController = acceptDriverOrderController;
+const order_chat_service_1 = require("../order-chat/order-chat.service");
 const ApiResponse_1 = require("../../utils/ApiResponse");
+const ApiError_1 = require("../../utils/ApiError");
+const driver_orders_validation_1 = require("./driver-orders.validation");
 const driver_orders_service_1 = require("./driver-orders.service");
+const uploadedPhotos = (req) => (Array.isArray(req.files) ? req.files : []);
 const EARNINGS_RANGES = ["today", "week", "month", "all"];
 function parseEarningsRange(value) {
     return typeof value === "string" && EARNINGS_RANGES.includes(value)
@@ -21,7 +28,10 @@ function parseEarningsRange(value) {
         : "today";
 }
 async function listDriverOrdersController(req, res) {
-    const data = await (0, driver_orders_service_1.listDriverOrders)(req.driverAuth.driverId);
+    const { driverId } = req.driverAuth;
+    const orders = await (0, driver_orders_service_1.listDriverOrders)(driverId);
+    const unread = await (0, order_chat_service_1.countUnreadChats)("DRIVER", orders, driverId);
+    const data = orders.map((order) => ({ ...order, unreadMessages: unread.get(order.id) ?? 0 }));
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Assigned orders fetched successfully", data);
 }
 async function getCurrentDriverTripController(req, res) {
@@ -29,7 +39,21 @@ async function getCurrentDriverTripController(req, res) {
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Current trip fetched successfully", data);
 }
 async function pickupDriverOrderController(req, res) {
-    const data = await (0, driver_orders_service_1.pickupDriverOrder)(req.driverAuth.driverId, req.params.id);
+    let proof = req.body?.packageProof;
+    if (typeof proof === "string") {
+        try {
+            proof = JSON.parse(proof);
+        }
+        catch {
+            throw ApiError_1.ApiError.badRequest("Invalid package proof");
+        }
+        if (proof === null)
+            throw ApiError_1.ApiError.badRequest("Invalid package proof");
+    }
+    const parsed = driver_orders_validation_1.pickupPackageProofSchema.optional().safeParse(proof);
+    if (!parsed.success)
+        throw ApiError_1.ApiError.badRequest("Invalid package proof");
+    const data = await (0, driver_orders_service_1.pickupDriverOrder)(req.driverAuth.driverId, req.params.id, uploadedPhotos(req), parsed.data);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Order picked up successfully", data);
 }
 async function arriveDriverOrderController(req, res) {
@@ -37,12 +61,18 @@ async function arriveDriverOrderController(req, res) {
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Arrival recorded successfully", data);
 }
 async function declineDriverOrderController(req, res) {
-    const data = await (0, driver_orders_service_1.declineDriverOrder)(req.driverAuth.driverId, req.params.id);
+    // `{ reason: "TIMEOUT" }` = the app's offer countdown ran out (counts as a missed offer);
+    // anything else is a decision the driver made.
+    const reason = req.body?.reason === "TIMEOUT" ? "TIMEOUT" : undefined;
+    const data = await (0, driver_orders_service_1.declineDriverOrder)(req.driverAuth.driverId, req.params.id, { reason });
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Order declined successfully", data);
 }
+async function couldNotDeliverDriverOrderController(req, res) {
+    const data = await (0, driver_orders_service_1.couldNotDeliverDriverOrder)(req.driverAuth.driverId, req.params.id, req.body.reason);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Order marked as not delivered", data);
+}
 async function deliverDriverOrderController(req, res) {
-    const photo = req.file ? { buffer: req.file.buffer, originalname: req.file.originalname } : undefined;
-    const data = await (0, driver_orders_service_1.deliverDriverOrder)(req.driverAuth.driverId, req.params.id, photo);
+    const data = await (0, driver_orders_service_1.deliverDriverOrder)(req.driverAuth.driverId, req.params.id, uploadedPhotos(req));
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Order delivered successfully", data);
 }
 async function listDriverOrderHistoryController(req, res) {
@@ -60,6 +90,10 @@ async function getDriverPerformanceSummaryController(req, res) {
     const data = await (0, driver_orders_service_1.getDriverPerformanceSummary)(req.driverAuth.driverId, range);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Performance summary fetched successfully", data);
 }
+async function getDriverAvailabilityController(req, res) {
+    const data = await (0, driver_orders_service_1.getDriverAvailability)(req.driverAuth.driverId);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Availability fetched successfully", data);
+}
 async function updateDriverAvailabilityController(req, res) {
     const data = await (0, driver_orders_service_1.updateDriverAvailability)(req.driverAuth.driverId, req.body.isAvailableForAssignment);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Availability updated successfully", data);
@@ -71,4 +105,8 @@ async function updateDriverLocationController(req, res) {
 async function registerDriverDeviceTokenController(req, res) {
     const data = await (0, driver_orders_service_1.registerDriverDeviceTokenForDriver)(req.driverAuth.driverId, req.body);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Device token registered successfully", data);
+}
+async function acceptDriverOrderController(req, res) {
+    const data = await (0, driver_orders_service_1.acceptDriverOrder)(req.driverAuth.driverId, req.params.id);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Order accepted", data);
 }

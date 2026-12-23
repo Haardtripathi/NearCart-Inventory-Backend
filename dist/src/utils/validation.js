@@ -63,10 +63,16 @@ exports.paginationQuerySchema = zod_1.z.object({
     limit: zod_1.z.coerce.number().int().min(1).max(100).default(20),
     search: exports.optionalTrimmedString,
 });
-exports.decimalInputSchema = zod_1.z.union([
-    zod_1.z.number(),
-    zod_1.z.string().trim().min(1),
-]);
+// Upper limit for any typed quantity or amount. Mostly there for a barcode scanned into the wrong
+// box: 8901030895566 units would otherwise be saved as real stock.
+const MAX_DECIMAL_INPUT = 10_000_000;
+exports.decimalInputSchema = zod_1.z
+    .union([zod_1.z.number(), zod_1.z.string().trim().min(1)])
+    // Text used to reach `new Prisma.Decimal(...)`, which throws: a 500 for a typing mistake.
+    .refine((value) => Number.isFinite(Number(value)), { message: "Please enter quantities and amounts as numbers" })
+    .refine((value) => !(Math.abs(Number(value)) > MAX_DECIMAL_INPUT), {
+    message: "That number is too large. Check the quantity and price.",
+});
 exports.optionalDecimalInputSchema = exports.decimalInputSchema.optional();
 exports.dateInputSchema = zod_1.z.coerce.date();
 exports.optionalDateInputSchema = zod_1.z.coerce.date().optional();

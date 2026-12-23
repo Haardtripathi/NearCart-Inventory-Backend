@@ -20,6 +20,7 @@ const driver_orders_service_1 = require("../modules/driver-orders/driver-orders.
 // see below).
 let staleSweepInFlight = false;
 let reminderSweepInFlight = false;
+let offlineSweepInFlight = false;
 function registerDriverAssignmentWatchdog() {
     (0, node_cron_1.schedule)("*/2 * * * *", () => {
         // Defense in depth on top of each function's own internal try/catch blocks — a scheduled job
@@ -38,6 +39,19 @@ function registerDriverAssignmentWatchdog() {
             })
                 .finally(() => {
                 staleSweepInFlight = false;
+            });
+        }
+        if (offlineSweepInFlight) {
+            console.warn("[driver-assignment-watchdog] Previous unreachable-driver sweep still running — skipping.");
+        }
+        else {
+            offlineSweepInFlight = true;
+            (0, driver_orders_service_1.sweepUnreachableOnlineDrivers)()
+                .catch((error) => {
+                console.warn("[driver-assignment-watchdog] Unexpected error during unreachable-driver tick", error);
+            })
+                .finally(() => {
+                offlineSweepInFlight = false;
             });
         }
         if (reminderSweepInFlight) {

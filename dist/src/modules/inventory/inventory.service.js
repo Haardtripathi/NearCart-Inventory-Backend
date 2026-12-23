@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.runStockTransaction = runStockTransaction;
 exports.applyStockMovement = applyStockMovement;
 exports.listBalances = listBalances;
 exports.listLedger = listLedger;
@@ -7,6 +8,7 @@ exports.createAdjustment = createAdjustment;
 const client_1 = require("@prisma/client");
 const prisma_1 = require("../../config/prisma");
 const ApiError_1 = require("../../utils/ApiError");
+const prismaErrors_1 = require("../../utils/prismaErrors");
 const decimal_1 = require("../../utils/decimal");
 const entityFieldTranslations_1 = require("../../utils/entityFieldTranslations");
 const guards_1 = require("../../utils/guards");
@@ -20,6 +22,41 @@ const INTERACTIVE_TRANSACTION_OPTIONS = {
     maxWait: 10_000,
     timeout: 30_000,
 };
+/**
+ * Side effects (pushes) that must only happen once the stock transaction that produced them has
+ * committed, keyed by the transaction client applyStockMovement was handed.
+ */
+const afterCommitQueues = new WeakMap();
+function deferUntilCommit(db, effect) {
+    const queue = afterCommitQueues.get(db);
+    if (queue) {
+        queue.push(effect);
+        return;
+    }
+    // Not inside runStockTransaction (the bare client, or a caller that wasn't converted): there is
+    // no commit to wait for that we can see, so run it now rather than lose it.
+    effect();
+}
+/**
+ * `prisma.$transaction(fn, options)` for anything that calls applyStockMovement: effects deferred
+ * with deferUntilCommit run only after the transaction commits, and are dropped if it rolls back.
+ */
+async function runStockTransaction(fn, options = INTERACTIVE_TRANSACTION_OPTIONS) {
+    const effects = [];
+    const result = await prisma_1.prisma.$transaction(async (tx) => {
+        afterCommitQueues.set(tx, effects);
+        return fn(tx);
+    }, options);
+    for (const effect of effects) {
+        try {
+            effect();
+        }
+        catch (error) {
+            console.warn("[inventory] After-commit effect failed", error);
+        }
+    }
+    return result;
+}
 async function upsertBatch(db, input) {
     const delta = (0, decimal_1.toDecimal)(input.quantityDelta);
     const existing = await db.inventoryBatch.findFirst({
@@ -87,7 +124,7 @@ const BALANCE_CAS_MAX_ATTEMPTS = 5;
 async function applyStockMovement(db, input) {
     await (0, guards_1.assertBranchInOrg)(db, input.organizationId, input.branchId);
     const variant = await (0, guards_1.assertVariantInOrg)(db, input.organizationId, input.variantId);
-    if (!variant.product.trackInventory) {
+    if (!variant.product.trackInventory && !input.allowUntracked) {
         throw ApiError_1.ApiError.badRequest("Inventory tracking is disabled for this product");
     }
     const quantityDelta = (0, decimal_1.toDecimal)(input.quantityDelta);
@@ -119,7 +156,9 @@ async function applyStockMovement(db, input) {
             throw ApiError_1.ApiError.badRequest("Reserved stock cannot become negative");
         }
         if ((afterOnHand.isNegative() || availableAfter.isNegative()) && !variant.product.allowNegativeStock) {
-            throw ApiError_1.ApiError.badRequest("Insufficient stock available for this movement");
+            const available = (0, stock_1.getAvailableStock)(beforeOnHand, beforeReserved);
+            const name = variant.product.productType === "VARIABLE" ? `${variant.product.name} (${variant.name})` : variant.product.name;
+            throw ApiError_1.ApiError.badRequest(`Not enough stock of ${name}: ${available.isNegative() ? 0 : available.toString()} available, ${quantityDelta.plus(reservedDelta.negated()).abs().toString()} needed`);
         }
         if (!balance) {
             try {
@@ -139,7 +178,7 @@ async function applyStockMovement(db, input) {
                 // Another concurrent movement created the balance row between our findUnique and this
                 // create (unique constraint on organizationId+branchId+variantId) — loop again, the next
                 // iteration's findUnique will see it and take the update-CAS branch below instead.
-                if (!(error instanceof client_1.Prisma.PrismaClientKnownRequestError && error.code === "P2002")) {
+                if (!(0, prismaErrors_1.isUniqueConstraintError)(error)) {
                     throw error;
                 }
             }
@@ -205,12 +244,9 @@ async function applyStockMovement(db, input) {
         entityId: ledger.id,
         fields: [{ fieldKey: "note", value: input.note }],
     });
-    // Fire a "crossed into low stock" push to shop staff — deliberately only on the ok -> low
-    // transition (not on every movement while it stays low, which would spam staff on every sale of
-    // an already-low item) and only when stock just decreased. `sendPushToOrgStaff` wraps its own
-    // Expo call in a try/catch, so this is fire-and-forget like every other push call site in this
-    // codebase (see sales-orders.service.ts's sendPushToDriver, marketplace.service.ts's
-    // sendPushToOrgStaff) — a push failure must never fail the stock movement itself.
+    // "Crossed into low stock" alert for shop staff — deliberately only on the ok -> low transition
+    // (not on every movement while it stays low, which would spam staff on every sale of an
+    // already-low item) and only when stock just decreased.
     if (quantityDelta.isNegative()) {
         const wasLowBefore = (0, stock_1.isLowStock)(beforeOnHand, variant.reorderLevel, variant.minStockLevel);
         const isLowNow = (0, stock_1.isLowStock)(afterOnHand, variant.reorderLevel, variant.minStockLevel);
@@ -218,33 +254,24 @@ async function applyStockMovement(db, input) {
             const productLabel = variant.product.name ?? variant.name;
             const title = "Low stock alert";
             const body = `${productLabel} (${variant.sku}) is down to ${afterOnHand.toString()} — below its reorder level.`;
-            const notificationData = { type: "low_stock", variantId: variant.id, productId: variant.productId };
-            // sendPushToOrgStaff's own membership/device-token lookups run before its internal
-            // try/catch (see push-notification.service.ts), so this call itself can still reject —
-            // unlike every other fire-and-forget push call site in this codebase, this one was missing
-            // its own `.catch()`, which on Node turns a transient DB error here into an unhandled
-            // promise rejection that crashes the whole process, well after the stock movement above has
-            // already committed. Matches the `.catch()` pattern used at every other call site.
-            void (0, push_notification_service_1.sendPushToOrgStaff)(input.organizationId, {
-                title,
-                body,
-                data: notificationData,
-                channelId: "order_alert",
-            }).catch((error) => {
-                console.warn(`[inventory] Failed to send low-stock push for variant ${variant.id}`, error);
-            });
-            // Persisted alongside the fire-and-forget push above so the mobile app's alerts-history
-            // screen has something to show beyond a transient OS notification — see
-            // notifications.service.ts. Every caller of applyStockMovement runs it inside a
-            // prisma.$transaction and passes that tx as `db`, so — unlike the network push above — this
-            // is awaited on the same client, same as the existing createAuditLog calls elsewhere in
-            // this file.
+            const notificationData = { type: "low_stock", variantId: variant.id, productId: variant.productId, branchId: input.branchId };
+            // The alerts-history row is written on the same transaction client, so it rolls back with
+            // the movement it describes.
             await (0, notifications_service_1.recordNotificationLog)(db, {
                 organizationId: input.organizationId,
+                branchId: input.branchId,
                 type: client_1.NotificationLogType.LOW_STOCK,
                 title,
                 body,
                 data: notificationData,
+            });
+            // The push can't be taken back, so it only goes out once the transaction has committed —
+            // it used to fire from inside it, so a sale that then failed (a later line out of stock, a
+            // lost status race) still told staff the item had run low. See runStockTransaction.
+            deferUntilCommit(db, () => {
+                void (0, push_notification_service_1.sendPushToOrgStaff)(input.organizationId, { title, body, data: notificationData, channelId: "order_alert" }, { branchId: input.branchId }).catch((error) => {
+                    console.warn(`[inventory] Failed to send low-stock push for variant ${variant.id}`, error);
+                });
             });
         }
     }
@@ -398,7 +425,7 @@ async function createAdjustment(organizationId, actorUserId, input) {
     const movementType = input.direction === "IN" ? client_1.StockMovementType.ADJUSTMENT_IN : client_1.StockMovementType.ADJUSTMENT_OUT;
     const quantityDelta = input.direction === "IN" ? quantity : quantity.negated();
     const referenceId = (0, numbering_1.generateDocumentNumber)("ADJ");
-    return prisma_1.prisma.$transaction(async (tx) => {
+    return runStockTransaction(async (tx) => {
         const result = await applyStockMovement(tx, {
             organizationId,
             branchId: input.branchId,

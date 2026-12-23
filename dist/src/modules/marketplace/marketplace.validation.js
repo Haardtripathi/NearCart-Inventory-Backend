@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.partialFulfilmentResponseSchema = exports.organizationParamSchema = exports.organizationBranchParamSchema = exports.organizationExternalOrderIdParamSchema = exports.externalOrderIdParamSchema = exports.createBridgedSalesOrderSchema = exports.marketplaceAvailabilitySchema = exports.marketplaceScopedQuerySchema = exports.marketplaceCatalogQuerySchema = exports.marketplaceOrganizationsQuerySchema = void 0;
+exports.cancelBridgedSalesOrderBodySchema = exports.shopOpenReminderBodySchema = exports.partialFulfilmentResponseSchema = exports.organizationParamSchema = exports.organizationBranchParamSchema = exports.organizationExternalOrderIdParamSchema = exports.externalOrderIdParamSchema = exports.createBridgedSalesOrderSchema = exports.addItemsSchema = exports.photoItemsResponseSchema = exports.marketplaceAvailabilitySchema = exports.marketplaceScopedQuerySchema = exports.marketplaceCatalogQuerySchema = exports.marketplaceOrganizationsQuerySchema = void 0;
 const zod_1 = require("zod");
 const validation_1 = require("../../utils/validation");
 exports.marketplaceOrganizationsQuerySchema = zod_1.z.object({
@@ -22,6 +22,7 @@ exports.marketplaceScopedQuerySchema = zod_1.z.object({
     branchId: validation_1.trimmedString,
     lang: validation_1.optionalTrimmedString,
 });
+// `items` may be empty: a cart of photo items only still needs the shop/branch facts for its quote.
 exports.marketplaceAvailabilitySchema = zod_1.z.object({
     branchId: validation_1.trimmedString,
     items: zod_1.z
@@ -34,8 +35,7 @@ exports.marketplaceAvailabilitySchema = zod_1.z.object({
         // z.string().optional()), rejecting this exact real request shape with a 400.
         variantId: validation_1.nullableTrimmedString,
         quantity: zod_1.z.coerce.number().positive(),
-    }))
-        .min(1),
+    })),
     lang: validation_1.optionalTrimmedString,
 });
 const bridgedSalesOrderCustomerSchema = zod_1.z.object({
@@ -80,12 +80,43 @@ const bridgedSalesOrderPaymentSchema = zod_1.z.object({
     amountPayable: moneyAmountSchema.optional(),
     currency: zod_1.z.string().trim().min(1).max(8).optional(),
 });
+const bridgedPhotoItemSchema = zod_1.z.object({
+    lineId: validation_1.trimmedString,
+    note: zod_1.z.string().trim().max(500).nullable().optional(),
+    quantity: zod_1.z.number().int().min(1).max(99),
+    photos: zod_1.z.array(zod_1.z.string().url().max(500)).min(1).max(3),
+});
+exports.photoItemsResponseSchema = zod_1.z.object({
+    acceptedLineIds: zod_1.z.array(validation_1.trimmedString).max(20),
+});
+exports.addItemsSchema = zod_1.z.discriminatedUnion("action", [
+    zod_1.z.object({ action: zod_1.z.literal("start") }),
+    zod_1.z.object({ action: zod_1.z.literal("cancel") }),
+    zod_1.z.object({
+        action: zod_1.z.literal("add"),
+        requestId: zod_1.z.string().regex(/^[A-Za-z0-9_-]{8,80}$/),
+        lines: zod_1.z
+            .array(zod_1.z.object({
+            itemId: validation_1.trimmedString,
+            inventoryProductId: validation_1.trimmedString,
+            inventoryVariantId: validation_1.trimmedString.nullable(),
+            quantity: zod_1.z.number().int().positive().max(999),
+            unitPrice: zod_1.z.number().positive(),
+            display: zod_1.z.record(zod_1.z.string(), zod_1.z.unknown()).optional(),
+        }))
+            .min(1)
+            .max(100),
+    }),
+]);
 exports.createBridgedSalesOrderSchema = zod_1.z.object({
     branchId: validation_1.trimmedString,
     externalOrderId: validation_1.trimmedString,
     externalOrderNumber: validation_1.optionalTrimmedString,
+    handoffExpiresAt: zod_1.z.string().datetime().optional(),
     customer: bridgedSalesOrderCustomerSchema,
-    items: zod_1.z.array(bridgedSalesOrderItemSchema).min(1),
+    // May be empty when the order is made of photo items only (checked by the refine below).
+    items: zod_1.z.array(bridgedSalesOrderItemSchema),
+    photoItems: zod_1.z.array(bridgedPhotoItemSchema).max(10).optional(),
     // Nullable: NearCart's Order.notes column is `String?` — a caller forwarding it verbatim would
     // send a literal `null` when no notes were given, which optionalTrimmedString would reject.
     notes: validation_1.nullableTrimmedString,
@@ -97,11 +128,15 @@ exports.createBridgedSalesOrderSchema = zod_1.z.object({
     delivery: zod_1.z
         .object({
         checkoutGroupId: zod_1.z.string().trim().min(1).max(64).nullable().optional(),
+        dispatchRecipientKey: zod_1.z.string().regex(/^[a-f0-9]{64}$/).optional(),
         combinedDelivery: zod_1.z.boolean().optional(),
         deliverySpeed: zod_1.z.enum(["STANDARD", "SAVER"]).optional(),
     })
         .nullable()
         .optional(),
+}).refine((value) => value.items.length > 0 || (value.photoItems?.length ?? 0) > 0, {
+    message: "An order needs at least one item",
+    path: ["items"],
 });
 exports.externalOrderIdParamSchema = zod_1.z.object({
     externalOrderId: validation_1.trimmedString,
@@ -135,3 +170,21 @@ exports.partialFulfilmentResponseSchema = zod_1.z.object({
     accepted: zod_1.z.boolean(),
     revisedPayment: revisedPaymentSchema.nullable().optional(),
 });
+// Optional: the branches whose NearCart shops are still unconfirmed today. Absent = org-wide.
+exports.shopOpenReminderBodySchema = zod_1.z
+    .object({
+    branchIds: zod_1.z.array(validation_1.trimmedString).max(200).optional(),
+})
+    .optional()
+    .default({});
+// Optional body of the bridge cancel. No body / no reason = a customer cancel, allowed only while
+// the order is pending (what an older NearCart, which sends nothing, gets). SYNC_RETRY = NearCart's
+// retry sweep re-sending a customer cancel it had already accepted — see cancelBridgedSalesOrder.
+exports.cancelBridgedSalesOrderBodySchema = zod_1.z
+    .object({
+    reason: zod_1.z.enum(["CUSTOMER", "SYNC_RETRY"]).optional(),
+    preventCreation: zod_1.z.boolean().optional(),
+    onlyIfMissing: zod_1.z.boolean().optional(),
+})
+    .optional()
+    .default({});

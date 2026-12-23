@@ -42,6 +42,12 @@ async function preparePurchaseItems(organizationId, items) {
             throw ApiError_1.ApiError.badRequest("Unit cost cannot be negative");
         }
         const lineBase = quantity.mul(unitCost);
+        if (taxRate.isNegative() || taxRate.greaterThan(100)) {
+            throw ApiError_1.ApiError.badRequest("Tax rate must be between 0 and 100");
+        }
+        if (discountAmount.isNegative() || discountAmount.greaterThan(lineBase)) {
+            throw ApiError_1.ApiError.badRequest("Discount cannot be more than the price of the item");
+        }
         const taxAmount = lineBase.mul(taxRate).div(100);
         const lineTotal = lineBase.minus(discountAmount).plus(taxAmount);
         subtotal = subtotal.plus(lineBase);
@@ -266,7 +272,7 @@ async function postPurchase(organizationId, purchaseId, actorUserId) {
     if (purchase.status !== client_1.PurchaseReceiptStatus.DRAFT) {
         throw ApiError_1.ApiError.badRequest("Only draft purchase receipts can be posted");
     }
-    const posted = await prisma_1.prisma.$transaction(async (tx) => {
+    const posted = await (0, inventory_service_1.runStockTransaction)(async (tx) => {
         // Bug fixed: same TOCTOU race already fixed in this session's sales-orders/stock-transfers
         // work — this used to apply every item's stock movement FIRST and only write DRAFT -> POSTED
         // at the end, guarded only by a pre-transaction status snapshot. Two concurrent posts of the

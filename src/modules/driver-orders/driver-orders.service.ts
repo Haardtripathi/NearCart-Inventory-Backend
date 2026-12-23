@@ -5,13 +5,15 @@ import { AuditAction, DriverDispatchMode, NotificationLogType, PaymentStatus, Pr
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
 import { ApiError } from "../../utils/ApiError";
+import { normalizeEvidenceImage } from "../../utils/evidenceImage";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { createAuditLog } from "../audit/audit.service";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
 import { upsertDeviceToken } from "../../services/device-tokens.service";
 import { driverSupportsAccept, getMissedOffersResetAt, markMissedOffersReset } from "./driver-client-caps";
-import { deleteCloudinaryImage, uploadImageToCloudinary } from "../uploads/uploads.service";
+import type { PickupPackageProof } from "./driver-orders.validation";
+import { deleteCloudinaryImage, driverProofView, uploadImageToCloudinary } from "../uploads/uploads.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { buildOrderPaymentView, isSettledOnDelivery } from "../../utils/orderPayment";
 import { runStockTransaction } from "../inventory/inventory.service";
@@ -110,12 +112,11 @@ function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder
     arrivedForPickupAt: order.arrivedForPickupAt,
     pickedUpAt: order.pickedUpAt,
     deliveredAt: order.deliveredAt,
-    deliveryProofPhotoUrl: order.deliveryProofPhotoUrl,
-    pickupPhotoUrl: order.pickupPhotoUrl,
-    deliveryProofPhotoUrls: order.deliveryProofPhotoUrls,
-    pickupPhotoUrls: order.pickupPhotoUrls,
+    ...driverProofView(order),
+    pickupPackageProof: order.pickupPackageProof,
+    pickupPackageProofRequired: order.assignmentPackageProofRequired ?? env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED,
     // Pickup and delivery are refused without a photo — the clients ask for one first.
-    photosRequired: env.DRIVER_PHOTOS_REQUIRED,
+    photosRequired: order.assignmentPhotosRequired ?? env.DRIVER_PHOTOS_REQUIRED,
     // Delivery batching (2026-09-26). Orders sharing a deliveryTripId are one multi-stop trip —
     // see GET /driver/orders/trip for the ordered stop list. SAVER = customer accepted a slower,
     // shared delivery.
@@ -526,14 +527,18 @@ export interface DriverPhoto {
 }
 
 /** Uploads every photo of one step, or none: if one fails, the ones that got through are removed. */
-async function uploadDriverPhotos(driverId: string, photos: DriverPhoto[]): Promise<string[]> {
+async function uploadDriverPhotos(orderId: string, kind: "pickup" | "delivery", photos: DriverPhoto[]): Promise<string[]> {
+  const normalized: Buffer[] = [];
+  // Decode one at a time to bound memory and finish validation before sending any file.
+  for (const photo of photos) normalized.push(await normalizeEvidenceImage(photo.buffer));
   const results = await Promise.allSettled(
-    photos.map((photo) =>
+    normalized.map((fileBuffer, index) =>
       uploadImageToCloudinary({
-        fileBuffer: photo.buffer,
-        originalFilename: photo.originalname,
+        fileBuffer,
+        originalFilename: `proof-${index + 1}.jpg`,
         scope: "general",
-        ownerId: `driver-${driverId}`,
+        ownerId: orderId,
+        driverProof: env.DRIVER_PROOF_PRIVATE_STORAGE ? kind : undefined,
       }),
     ),
   );
@@ -551,8 +556,11 @@ async function uploadDriverPhotos(driverId: string, photos: DriverPhoto[]): Prom
  * upload leaves the order where it was. Pickup and delivery both answer a repeated call (the app's
  * retry after a lost reply) with the finished order instead of an error.
  */
-export async function pickupDriverOrder(driverId: string, orderId: string, photos: DriverPhoto[] = []) {
+export async function pickupDriverOrder(driverId: string, orderId: string, photos: DriverPhoto[] = [], proof?: PickupPackageProof) {
   const order = await findAssignedOrder(driverId, orderId);
+  if (proof && order.assignedAt?.getTime() !== new Date(proof.expectedAssignedAt).getTime()) {
+    throw ApiError.conflict("The pickup assignment changed. Refresh this order.", { code: "STALE_ASSIGNMENT" });
+  }
 
   if (order.status === SalesOrderStatus.OUT_FOR_DELIVERY) {
     return serializeDriverOrder(order);
@@ -560,10 +568,24 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
   if (order.status !== SalesOrderStatus.READY) {
     throw ApiError.badRequest("Only orders that are READY can be picked up");
   }
-  if (photos.length === 0 && env.DRIVER_PHOTOS_REQUIRED) {
+  if (!proof && (order.assignmentPackageProofRequired ?? env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED)) {
+    throw ApiError.badRequest("Record the package count and photos before pickup. Update your app if this option is missing.", {
+      code: "PICKUP_PROOF_REQUIRED",
+    });
+  }
+  if (proof) {
+    const numbers = new Set(proof.packages.map(({ number }) => number));
+    if (
+      proof.packages.length !== proof.packageCount || numbers.size !== proof.packageCount ||
+      proof.packages.some(({ number, photoIndexes }) => number > proof.packageCount || photoIndexes.some((index) => index >= photos.length))
+    ) {
+      throw ApiError.badRequest("Add at least one photo for every package before confirming pickup.", { code: "PICKUP_PROOF_INCOMPLETE" });
+    }
+  }
+  if (photos.length === 0 && (order.assignmentPhotosRequired ?? env.DRIVER_PHOTOS_REQUIRED)) {
     throw ApiError.badRequest("Take a photo of the packed order first. If you can't see the camera, update your app.");
   }
-  const pickupPhotoUrls = await uploadDriverPhotos(driverId, photos);
+  const pickupPhotoUrls = await uploadDriverPhotos(order.id, "pickup", photos);
 
   const updated = await prisma.$transaction(async (tx) => {
     // Guard against two concurrent pickup calls for the same order (e.g. a flaky mobile client
@@ -573,10 +595,11 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
     // fuller writeup of why a single atomic UPDATE, not a row lock, is what actually closes this
     // race on this engine), so only the first caller can win.
     const { count } = await tx.salesOrder.updateMany({
-      where: { id: orderId, assignedDriverId: driverId, status: SalesOrderStatus.READY },
+      where: { id: orderId, assignedDriverId: driverId, assignedAt: order.assignedAt, status: SalesOrderStatus.READY },
       data: {
         status: SalesOrderStatus.OUT_FOR_DELIVERY,
         pickedUpAt: new Date(),
+        ...(proof && { pickupPackageProof: { packageCount: proof.packageCount, packages: proof.packages } }),
         ...(pickupPhotoUrls.length > 0
           ? { pickupPhotoUrl: pickupPhotoUrls[0], pickupPhotoUrls, pickupPhotoAt: new Date() }
           : {}),
@@ -584,7 +607,7 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
     });
 
     if (count === 0) {
-      throw ApiError.conflict("Order is no longer READY — it may have already been picked up");
+      return null;
     }
 
     const result = await tx.salesOrder.findUniqueOrThrow({
@@ -609,6 +632,11 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
 
     return result;
   });
+
+  if (!updated) {
+    await Promise.allSettled(pickupPhotoUrls.map((url) => deleteCloudinaryImage(url)));
+    throw ApiError.conflict("Order or assignment changed while the pickup photos were uploading");
+  }
 
   if (updated.externalOrderId) {
     void notifyOrderEvent({
@@ -636,17 +664,17 @@ export async function deliverDriverOrder(
   if (order.status !== SalesOrderStatus.OUT_FOR_DELIVERY) {
     throw ApiError.badRequest("Only orders that are OUT_FOR_DELIVERY can be marked delivered");
   }
-  if (photos.length === 0 && env.DRIVER_PHOTOS_REQUIRED) {
+  if (photos.length === 0 && (order.assignmentPhotosRequired ?? env.DRIVER_PHOTOS_REQUIRED)) {
     throw ApiError.badRequest("Take a photo of the order at the customer's door first.");
   }
 
-  const deliveryProofPhotoUrls = await uploadDriverPhotos(driverId, photos);
+  const deliveryProofPhotoUrls = await uploadDriverPhotos(order.id, "delivery", photos);
 
   const updated = await prisma.$transaction(async (tx) => {
     // Guard against two concurrent deliver calls for the same order — see pickupDriverOrder
     // above for the same pattern/rationale.
     const { count } = await tx.salesOrder.updateMany({
-      where: { id: orderId, assignedDriverId: driverId, status: SalesOrderStatus.OUT_FOR_DELIVERY },
+      where: { id: orderId, assignedDriverId: driverId, assignedAt: order.assignedAt, status: SalesOrderStatus.OUT_FOR_DELIVERY },
       data: {
         status: SalesOrderStatus.DELIVERED,
         deliveredAt: new Date(),
@@ -659,7 +687,7 @@ export async function deliverDriverOrder(
     });
 
     if (count === 0) {
-      throw ApiError.conflict("Order is no longer OUT_FOR_DELIVERY — it may have already been delivered");
+      return null;
     }
 
     const result = await tx.salesOrder.findUniqueOrThrow({
@@ -685,14 +713,21 @@ export async function deliverDriverOrder(
     return result;
   });
 
+  if (!updated) {
+    await Promise.allSettled(deliveryProofPhotoUrls.map((url) => deleteCloudinaryImage(url)));
+    throw ApiError.conflict("Order or assignment changed while the delivery photos were uploading");
+  }
+
   if (updated.externalOrderId) {
     void notifyOrderEvent({
       externalOrderId: updated.externalOrderId,
       status: updated.status,
       eventType: "DELIVERED",
+      deliveredAt: updated.deliveredAt?.toISOString(),
       // See NotifyOrderEventInput's doc comment — lets NearCart show the same delivery-proof
       // photo shop staff see, when the driver attached one.
       deliveryProofPhotoUrl: updated.deliveryProofPhotoUrl,
+      deliveryProofPhotoUrls: updated.deliveryProofPhotoUrls ?? undefined,
     });
   }
 

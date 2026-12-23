@@ -310,3 +310,27 @@ describe("marketplace bridge: partial-fulfilment answer after the shop closed th
     expect((await bridgeStatus(scenario)).body.data.partialFulfilment).toBeNull();
   });
 });
+
+describe("marketplace bridge: delivery photos on by-external reads", () => {
+  it("returns all persisted photos and keeps the first-photo compatibility field", async () => {
+    const scenario = await setupBridgedOrder();
+    const photos = [
+      "https://res.cloudinary.com/nearcart-test/image/upload/delivery-one.jpg",
+      "https://res.cloudinary.com/nearcart-test/image/upload/delivery-two.jpg",
+    ];
+
+    await prisma.salesOrder.update({
+      where: { id: scenario.orderId },
+      data: {
+        status: "DELIVERED",
+        deliveryProofPhotoUrl: photos[0],
+        deliveryProofPhotoUrls: photos,
+      },
+    });
+
+    const response = await bridgeStatus(scenario);
+    expect(response.status).toBe(200);
+    expect(response.body.data.deliveryProofPhotoUrl).toBe(photos[0]);
+    expect(response.body.data.deliveryProofPhotoUrls).toEqual(photos);
+  });
+});

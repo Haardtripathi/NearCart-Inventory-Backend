@@ -52,7 +52,7 @@ const DRIVER_PHOTO_MAX_BYTES = Math.max(env.IMAGE_UPLOAD_MAX_BYTES, 10 * 1024 * 
 const DRIVER_PHOTOS_MAX = 5;
 const driverPhotoUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: DRIVER_PHOTO_MAX_BYTES, files: DRIVER_PHOTOS_MAX },
+  limits: { fileSize: DRIVER_PHOTO_MAX_BYTES, files: DRIVER_PHOTOS_MAX, fields: 1, fieldSize: 8 * 1024 },
   fileFilter: (_req, file, callback) => {
     if (!file.mimetype.startsWith("image/")) {
       callback(ApiError.badRequest("Only image uploads are supported"));

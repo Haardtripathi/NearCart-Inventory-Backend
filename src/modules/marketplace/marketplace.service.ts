@@ -1023,6 +1023,7 @@ function summarizeSalesOrder(order: {
   // since not every caller of this function selects it (kept optional rather than widening every
   // call site's Prisma `select`).
   deliveryProofPhotoUrl?: string | null;
+  deliveryProofPhotoUrls?: unknown;
   // Assigned-driver identity/contact, mirroring what the DRIVER_ASSIGNED/DRIVER_UNASSIGNED push
   // webhook already carries (order-event-webhook.service.ts's NotifyOrderEventInput) — added so
   // the poll path has a real fallback for driver info instead of relying entirely on that
@@ -1053,6 +1054,7 @@ function summarizeSalesOrder(order: {
     confirmedAt: order.confirmedAt?.toISOString(),
     deliveredAt: order.deliveredAt?.toISOString(),
     deliveryProofPhotoUrl: order.deliveryProofPhotoUrl ?? undefined,
+    deliveryProofPhotoUrls: order.deliveryProofPhotoUrls ?? undefined,
     assignedDriver:
       order.assignedDriver === undefined
         ? undefined

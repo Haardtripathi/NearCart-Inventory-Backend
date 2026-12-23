@@ -8,6 +8,7 @@ const json_1 = require("../../utils/json");
 async function createAuditLog(db, input) {
     const auditLog = await db.auditLog.create({
         data: {
+            id: input.id,
             organizationId: input.organizationId ?? null,
             actorUserId: input.actorUserId ?? null,
             action: input.action,

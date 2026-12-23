@@ -1,9 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.errorMiddleware = void 0;
-const client_1 = require("@prisma/client");
 const zod_1 = require("zod");
-const env_1 = require("../config/env");
 const ApiError_1 = require("../utils/ApiError");
 const prismaErrors_1 = require("../utils/prismaErrors");
 /**
@@ -12,7 +10,7 @@ const prismaErrors_1 = require("../utils/prismaErrors");
  * libSQL/Turso driver adapter it instead carries a `driverAdapterError` blob with the raw SQL
  * error text (table/column names, full constraint message) — verified live. That's fine to log
  * server-side but should never go to the client regardless of environment (unlike the generic
- * 500 branch below, which already gates its raw message behind NODE_ENV=development). Keep only
+ * 500 branch below, which never sends its raw message). Keep only
  * the one genuinely useful, safe field (`modelName`) for callers to act on.
  */
 function sanitizeConstraintMeta(meta) {
@@ -25,6 +23,24 @@ function sanitizeConstraintMeta(meta) {
     }
     return [];
 }
+/**
+ * One readable sentence for a failed validation: the first problem, in the schema's own words when
+ * it has any ("City is required"), else naming the field — never just "Validation failed",
+ * which is what people saw on screen.
+ */
+function describeValidationError(error) {
+    const issue = error.issues[0];
+    if (!issue)
+        return "Please check the details and try again.";
+    if (!/^(invalid|too (big|small)|expected|unrecognized|required|string must|number must|array must)/i.test(issue.message)) {
+        return issue.message;
+    }
+    const field = issue.path.filter((part) => typeof part === "string").pop();
+    if (!field)
+        return "Please check the details and try again.";
+    const label = String(field).replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
+    return `Please check the ${label}.`;
+}
 const errorMiddleware = (error, _req, res, _next) => {
     if (error instanceof ApiError_1.ApiError) {
         return res.status(error.statusCode).json({
@@ -36,37 +52,35 @@ const errorMiddleware = (error, _req, res, _next) => {
     if (error instanceof zod_1.ZodError) {
         return res.status(400).json({
             success: false,
-            message: "Validation failed",
+            message: describeValidationError(error),
             errors: error.flatten().fieldErrors,
         });
     }
-    if (error instanceof client_1.Prisma.PrismaClientKnownRequestError) {
-        // See utils/prismaErrors.ts: the libSQL/Turso driver adapter doesn't map raw SQLite
-        // constraint violations to the standard P2002/P2003 codes, so these checks can't rely on
-        // `error.code` alone.
-        if ((0, prismaErrors_1.isUniqueConstraintError)(error)) {
-            console.warn("[errorMiddleware] Unique constraint violation", error.meta ?? error.message);
-            return res.status(409).json({
-                success: false,
-                message: "A record with the same unique field already exists",
-                errors: sanitizeConstraintMeta(error.meta),
-            });
-        }
-        if ((0, prismaErrors_1.isForeignKeyConstraintError)(error)) {
-            console.warn("[errorMiddleware] Foreign key constraint violation", error.meta ?? error.message);
-            return res.status(409).json({
-                success: false,
-                message: "This action references a related record that doesn't exist or is still in use elsewhere",
-                errors: sanitizeConstraintMeta(error.meta),
-            });
-        }
-        if ((0, prismaErrors_1.isRecordNotFoundError)(error)) {
-            return res.status(404).json({
-                success: false,
-                message: "Requested resource was not found",
-                errors: [],
-            });
-        }
+    // See utils/prismaErrors.ts: the libSQL/Turso driver adapter doesn't map raw SQLite
+    // constraint violations to the standard P2002/P2003 codes, and on the live database does not
+    // even wrap them in a Prisma error class.
+    if ((0, prismaErrors_1.isUniqueConstraintError)(error)) {
+        console.warn("[errorMiddleware] Unique constraint violation", error.meta ?? error.message);
+        return res.status(409).json({
+            success: false,
+            message: "A record with the same unique field already exists",
+            errors: sanitizeConstraintMeta(error.meta),
+        });
+    }
+    if ((0, prismaErrors_1.isForeignKeyConstraintError)(error)) {
+        console.warn("[errorMiddleware] Foreign key constraint violation", error.meta ?? error.message);
+        return res.status(409).json({
+            success: false,
+            message: "This action references a related record that doesn't exist or is still in use elsewhere",
+            errors: sanitizeConstraintMeta(error.meta),
+        });
+    }
+    if ((0, prismaErrors_1.isRecordNotFoundError)(error)) {
+        return res.status(404).json({
+            success: false,
+            message: "Requested resource was not found",
+            errors: [],
+        });
     }
     // Unlike the branches above (known, expected error shapes), reaching here means something
     // genuinely unanticipated blew up mid-request. Previously this branch logged nothing at all,
@@ -78,7 +92,8 @@ const errorMiddleware = (error, _req, res, _next) => {
     return res.status(500).json({
         success: false,
         message: "Internal server error",
-        errors: env_1.env.NODE_ENV === "development" ? [error instanceof Error ? error.message : String(error)] : [],
+        // Never the raw message, whatever NODE_ENV says: the live server runs as `development`.
+        errors: [],
     });
 };
 exports.errorMiddleware = errorMiddleware;

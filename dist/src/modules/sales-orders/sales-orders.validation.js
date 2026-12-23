@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.proposePartialFulfilmentSchema = exports.dispatchSalesOrderSchema = exports.markReadySchema = exports.assignDriverSchema = exports.rejectSalesOrderSchema = exports.updateSalesOrderSchema = exports.createSalesOrderSchema = exports.salesOrderQuerySchema = void 0;
+exports.pricePhotoItemsSchema = exports.proposePartialFulfilmentSchema = exports.replaceSalesOrderDriverSchema = exports.dispatchSalesOrderSchema = exports.markReadySchema = exports.assignDriverSchema = exports.rejectSalesOrderSchema = exports.updateSalesOrderSchema = exports.createSalesOrderSchema = exports.salesOrderQuerySchema = void 0;
 const client_1 = require("@prisma/client");
 const zod_1 = require("zod");
 const validation_1 = require("../../utils/validation");
@@ -65,6 +65,15 @@ exports.dispatchSalesOrderSchema = zod_1.z
     driverId: validation_1.trimmedString.optional(),
 })
     .refine(ownDriverRequired, { message: "Pick one of your drivers", path: ["driverId"] });
+exports.replaceSalesOrderDriverSchema = zod_1.z
+    .object({
+    expectedDriverId: validation_1.trimmedString,
+    expectedAssignedAt: zod_1.z.string().datetime(),
+    reason: zod_1.z.string().trim().min(1).max(240).optional(),
+    dispatchMode: zod_1.z.nativeEnum(client_1.DriverDispatchMode).optional(),
+    driverId: validation_1.trimmedString.optional(),
+})
+    .refine(ownDriverRequired, { message: "Pick one of your drivers", path: ["driverId"] });
 /**
  * Shop-side partial fulfilment: "of what this customer ordered, here is what I can actually
  * supply". `availableQuantity: 0` means "cannot supply this item at all" — which is exactly why
@@ -80,4 +89,14 @@ exports.proposePartialFulfilmentSchema = zod_1.z.object({
     }))
         .min(1),
     note: validation_1.optionalTrimmedString,
+});
+exports.pricePhotoItemsSchema = zod_1.z.object({
+    lines: zod_1.z
+        .array(zod_1.z.object({
+        lineId: validation_1.trimmedString,
+        // Whole rupees; null = not available.
+        unitPrice: zod_1.z.number().int().positive().max(100_000).nullable(),
+    }))
+        .min(1)
+        .max(10),
 });

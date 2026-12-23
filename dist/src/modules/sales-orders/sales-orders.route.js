@@ -9,10 +9,18 @@ const validate_middleware_1 = require("../../middlewares/validate.middleware");
 const asyncHandler_1 = require("../../utils/asyncHandler");
 const sales_orders_controller_1 = require("./sales-orders.controller");
 const sales_orders_validation_1 = require("./sales-orders.validation");
+const order_chat_route_1 = require("../order-chat/order-chat.route");
 exports.salesOrdersRouter = (0, express_1.Router)();
 exports.salesOrdersRouter.use(auth_middleware_1.authenticate, org_middleware_1.requireOrganizationContext);
 exports.salesOrdersRouter.get("/", (0, auth_middleware_1.requireRoles)(...roles_1.READ_WRITE_STAFF_ROLES), (0, validate_middleware_1.validateRequest)({ query: sales_orders_validation_1.salesOrderQuerySchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.listSalesOrdersController));
 exports.salesOrdersRouter.post("/", (0, auth_middleware_1.requireRoles)(...roles_1.READ_WRITE_STAFF_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.createSalesOrderSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.createSalesOrderController));
+exports.salesOrdersRouter.use("/:id/chats", (0, auth_middleware_1.requireRoles)(...roles_1.READ_WRITE_STAFF_ROLES), (0, order_chat_route_1.createOrderChatRouter)((req) => ({
+    side: "SHOP",
+    organizationId: req.auth.activeOrganizationId,
+    orderId: req.params.id,
+    userId: req.auth.userId,
+    branchAccess: req.membership?.branchAccess,
+})));
 exports.salesOrdersRouter.get("/:id", (0, auth_middleware_1.requireRoles)(...roles_1.READ_WRITE_STAFF_ROLES), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.getSalesOrderController));
 exports.salesOrdersRouter.patch("/:id", (0, auth_middleware_1.requireRoles)(...roles_1.READ_WRITE_STAFF_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.updateSalesOrderSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.updateSalesOrderController));
 exports.salesOrdersRouter.post("/:id/confirm", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.confirmSalesOrderController));
@@ -22,6 +30,7 @@ exports.salesOrdersRouter.post("/:id/confirm", (0, auth_middleware_1.requireRole
 // nothing but the proposal itself: no stock moves and no item row changes until the customer
 // accepts (see sales-orders.service.ts).
 exports.salesOrdersRouter.post("/:id/propose-partial", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.proposePartialFulfilmentSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.proposePartialFulfilmentController));
+exports.salesOrdersRouter.post("/:id/photo-items/price", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.pricePhotoItemsSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.pricePhotoItemsController));
 exports.salesOrdersRouter.post("/:id/reject", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.rejectSalesOrderSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.rejectSalesOrderController));
 exports.salesOrdersRouter.post("/:id/cancel", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.cancelSalesOrderController));
 exports.salesOrdersRouter.post("/:id/deliver", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.deliverSalesOrderController));
@@ -29,3 +38,4 @@ exports.salesOrdersRouter.patch("/:id/mark-ready", (0, auth_middleware_1.require
 // Re-pick a driver for a packed order that has none (own driver declined, or switch to NearCart).
 exports.salesOrdersRouter.post("/:id/dispatch", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.dispatchSalesOrderSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.dispatchSalesOrderController));
 exports.salesOrdersRouter.post("/:id/assign-driver", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.assignDriverSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.assignDriverToSalesOrderController));
+exports.salesOrdersRouter.post("/:id/replace-driver", (0, auth_middleware_1.requireRoles)(...roles_1.MANAGER_ROLES), (0, validate_middleware_1.validateRequest)({ body: sales_orders_validation_1.replaceSalesOrderDriverSchema }), (0, asyncHandler_1.asyncHandler)(sales_orders_controller_1.replaceSalesOrderDriverController));

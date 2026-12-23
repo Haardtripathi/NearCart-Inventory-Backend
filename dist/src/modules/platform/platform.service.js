@@ -17,6 +17,7 @@ const autoTranslate_1 = require("../../utils/autoTranslate");
 const ApiError_1 = require("../../utils/ApiError");
 const pagination_1 = require("../../utils/pagination");
 const audit_service_1 = require("../audit/audit.service");
+const driver_orders_service_1 = require("../driver-orders/driver-orders.service");
 function serializeIndustry(industry, localeContext) {
     return (0, localization_1.serializeLocalizedEntity)(industry, localeContext);
 }
@@ -254,8 +255,12 @@ async function suspendPlatformDriver(actorUserId, driverId) {
     const driver = await getDriverOrThrow(driverId);
     const updated = await prisma_1.prisma.driver.update({
         where: { id: driverId },
-        data: { status: client_1.DriverStatus.SUSPENDED },
+        data: { status: client_1.DriverStatus.SUSPENDED, isAvailableForAssignment: false },
     });
+    // Their app is locked out from here on, so orders they haven't collected go back to dispatch.
+    await (0, driver_orders_service_1.releaseDriverPrePickupOrders)(driverId);
+    // Orders already in their hands can't be released: tell each shop to finish them by hand.
+    await (0, driver_orders_service_1.notifyStaffOfSuspendedDriverDeliveries)(driverId);
     await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
         actorUserId,
         action: client_1.AuditAction.DRIVER_SUSPEND,

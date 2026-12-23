@@ -486,6 +486,14 @@ async function importMasterCatalogItem(masterItemId, actorUserId, activeOrganiza
         const brandId = await resolveBrandId(tx, organizationId, masterItem.defaultBrandName);
         const taxRateId = await resolveTaxRateId(tx, organizationId, masterItem.defaultTaxCode);
         const productName = input.namingOverrides?.canonicalName?.trim() || masterItem.canonicalName;
+        // A name the shop typed itself must show in every language: the catalog's translations are what
+        // people actually see, so copying them unchanged would hide the shop's own name.
+        const namedItem = productName === masterItem.canonicalName
+            ? masterItem
+            : {
+                ...masterItem,
+                translations: masterItem.translations.map((translation) => ({ ...translation, name: productName })),
+            };
         const slug = await generateUniqueProductSlug(tx, organizationId, productName);
         const productType = masterItem.variantTemplates.length > 0 || masterItem.hasVariants ? client_1.ProductType.VARIABLE : masterItem.productType;
         const createdProduct = await tx.product.create({
@@ -520,8 +528,8 @@ async function importMasterCatalogItem(masterItemId, actorUserId, activeOrganiza
                 updatedById: actorUserId,
             },
         });
-        await createProductTranslations(tx, createdProduct.id, masterItem);
-        await createImportedVariants(tx, organizationId, createdProduct.id, productName, masterItem, primaryUnit?.id ?? null, input.pricingOverrides, input.defaultVariantTemplateId);
+        await createProductTranslations(tx, createdProduct.id, namedItem);
+        await createImportedVariants(tx, organizationId, createdProduct.id, productName, namedItem, primaryUnit?.id ?? null, input.pricingOverrides, input.defaultVariantTemplateId);
         return createdProduct;
     }, {
         // Imports with several variant templates issue many sequential queries

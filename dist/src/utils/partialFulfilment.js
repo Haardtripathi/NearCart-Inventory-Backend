@@ -1,4 +1,16 @@
 "use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.PARTIAL_FULFILMENT_STATES = void 0;
+exports.parseDeliveryAddressObject = parseDeliveryAddressObject;
+exports.parsePartialFulfilment = parsePartialFulfilment;
+exports.isAwaitingCustomer = isAwaitingCustomer;
+exports.isAwaitingShopConfirmation = isAwaitingShopConfirmation;
+exports.buildPartialFulfilmentView = buildPartialFulfilmentView;
+exports.withPartialFulfilment = withPartialFulfilment;
+exports.withPaymentBlock = withPaymentBlock;
+exports.isOpenPartialFulfilmentState = isOpenPartialFulfilmentState;
+exports.withoutOpenPartialFulfilment = withoutOpenPartialFulfilment;
+exports.clearOpenPartialFulfilment = clearOpenPartialFulfilment;
 /**
  * Shop-side PARTIAL FULFILMENT with customer approval.
  *
@@ -38,15 +50,6 @@
  * serializer's siblings and the marketplace read-back endpoint all expose the parsed
  * `partialFulfilment` object instead.
  */
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.PARTIAL_FULFILMENT_STATES = void 0;
-exports.parseDeliveryAddressObject = parseDeliveryAddressObject;
-exports.parsePartialFulfilment = parsePartialFulfilment;
-exports.isAwaitingCustomer = isAwaitingCustomer;
-exports.isAwaitingShopConfirmation = isAwaitingShopConfirmation;
-exports.buildPartialFulfilmentView = buildPartialFulfilmentView;
-exports.withPartialFulfilment = withPartialFulfilment;
-exports.withPaymentBlock = withPaymentBlock;
 exports.PARTIAL_FULFILMENT_STATES = [
     "AWAITING_CUSTOMER",
     "CUSTOMER_ACCEPTED",
@@ -193,6 +196,7 @@ function parsePartialFulfilment(deliveryAddress) {
         proposedTotal: toAmount(record.proposedTotal) ?? 0,
         proposedAmountPayable: toAmount(record.proposedAmountPayable),
         customerPayment: parseRevisedPayment(record.customerPayment),
+        ...(toAmount(record.shopTimeLeftMs) != null ? { shopTimeLeftMs: toAmount(record.shopTimeLeftMs) } : {}),
     };
 }
 /** True only while the shop is actually waiting on the customer. */
@@ -230,4 +234,37 @@ function withPaymentBlock(deliveryAddress, payment) {
         ...(parseDeliveryAddressObject(deliveryAddress) ?? {}),
         payment,
     };
+}
+/**
+ * True while the proposal still asks something of someone (the customer, or the shop's second
+ * confirmation). These are the states a reject/cancel must clear — once the order is closed the
+ * question is moot, and leaving it in place kept NearCart showing "waiting for your approval" on
+ * an order the shop had already rejected (audit 2026-12-09).
+ */
+function isOpenPartialFulfilmentState(state) {
+    return state === "AWAITING_CUSTOMER" || state === "CUSTOMER_ACCEPTED";
+}
+/**
+ * `deliveryAddress` with an OPEN proposal (see isOpenPartialFulfilmentState) removed, or `null`
+ * when there is nothing to clear — the caller then skips the write. Settled proposals
+ * (ACCEPTED/DECLINED/EXPIRED) are history and stay. Every other key is carried over as-is.
+ */
+function withoutOpenPartialFulfilment(deliveryAddress) {
+    const proposal = parsePartialFulfilment(deliveryAddress);
+    if (!proposal || !isOpenPartialFulfilmentState(proposal.state)) {
+        return null;
+    }
+    const { partialFulfilment: _cleared, ...rest } = parseDeliveryAddressObject(deliveryAddress) ?? {};
+    return rest;
+}
+/**
+ * Clears an open proposal from a just-rejected/cancelled order, inside the caller's transaction
+ * (or with the plain client). Re-reads the row so it never writes back a stale `deliveryAddress`.
+ */
+async function clearOpenPartialFulfilment(client, orderId) {
+    const current = await client.salesOrder.findUnique({ where: { id: orderId }, select: { deliveryAddress: true } });
+    const cleared = current ? withoutOpenPartialFulfilment(current.deliveryAddress) : null;
+    if (cleared) {
+        await client.salesOrder.update({ where: { id: orderId }, data: { deliveryAddress: cleared } });
+    }
 }

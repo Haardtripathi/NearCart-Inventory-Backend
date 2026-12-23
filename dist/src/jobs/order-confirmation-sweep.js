@@ -1,13 +1,21 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.sweepExpiredPendingOrders = sweepExpiredPendingOrders;
+exports.sendConfirmationDeadlineWarnings = sendConfirmationDeadlineWarnings;
+exports.resetConfirmationDeadlineWarnings = resetConfirmationDeadlineWarnings;
+exports.remindUnpackedOrders = remindUnpackedOrders;
 exports.registerOrderConfirmationSweep = registerOrderConfirmationSweep;
 const node_cron_1 = require("node-cron");
 const client_1 = require("@prisma/client");
 const prisma_1 = require("../config/prisma");
+const roles_1 = require("../constants/roles");
+const add_items_service_1 = require("../modules/sales-orders/add-items.service");
 const sales_orders_service_1 = require("../modules/sales-orders/sales-orders.service");
+const push_notification_service_1 = require("../services/push-notification.service");
 const partialFulfilment_1 = require("../utils/partialFulfilment");
+const photoItems_1 = require("../utils/photoItems");
 const AUTO_CANCEL_REASON = "Shop did not confirm in time (auto-cancelled)";
+const PHOTO_PRICES_EXPIRED_REASON = "Customer did not answer the prices in time (auto-cancelled)";
 /**
  * Hard cap on how many overdue orders one tick will touch.
  *
@@ -32,8 +40,9 @@ let sweepInFlight = false;
  * routing through the existing staff-facing rejectSalesOrder (actorUserId: null — same nullable-
  * actor pattern already used for the nearest-free-driver auto-assign path in
  * sales-orders.service.ts) so the exact same audit-log write, stock-untouched invariant (nothing
- * was ever deducted for a PENDING order), and reverse-webhook notification (Phase A.3 ->
- * eventType "REJECTED") all fire identically to a staff-initiated reject — the customer is
+ * was ever deducted for a PENDING order), and reverse-webhook notification all fire identically to a staff-initiated reject — except the
+ * webhook's eventType, which is "AUTO_CANCELLED" (not "REJECTED") so NearCart tells the customer
+ * the shop didn't confirm in time rather than that it declined the order — the customer is
  * notified immediately either way, per the confirmed product decision that auto-cancels notify
  * the customer.
  *
@@ -66,7 +75,7 @@ async function sweepExpiredPendingOrders() {
                 status: client_1.SalesOrderStatus.PENDING,
                 confirmationDeadlineAt: { lt: new Date() },
             },
-            select: { id: true, organizationId: true, deliveryAddress: true },
+            select: { id: true, organizationId: true, deliveryAddress: true, photoItems: true },
             // Oldest deadline first, so a backlog drains in the order customers have been waiting
             // rather than in whatever order the storage engine happens to return.
             orderBy: { confirmationDeadlineAt: "asc" },
@@ -94,7 +103,15 @@ async function sweepExpiredPendingOrders() {
                 processed += 1;
                 continue;
             }
-            await (0, sales_orders_service_1.rejectSalesOrder)(order.organizationId, order.id, null, AUTO_CANCEL_REASON);
+            if ((0, photoItems_1.parsePhotoItems)(order.photoItems)?.state === "AWAITING_CUSTOMER") {
+                await (0, sales_orders_service_1.rejectSalesOrder)(order.organizationId, order.id, null, PHOTO_PRICES_EXPIRED_REASON, {
+                    autoCancelled: true,
+                    photoPricesExpired: true,
+                });
+                processed += 1;
+                continue;
+            }
+            await (0, sales_orders_service_1.rejectSalesOrder)(order.organizationId, order.id, null, AUTO_CANCEL_REASON, { autoCancelled: true });
             processed += 1;
         }
         catch (error) {
@@ -109,6 +126,140 @@ async function sweepExpiredPendingOrders() {
     }
     return { processed, failed };
 }
+/**
+ * How long before the confirmation deadline the branch's managers get a "confirm or it will be
+ * cancelled" push, and how wide the slice of deadlines one tick picks up. The slice is a little
+ * wider than the every-minute tick so a late tick doesn't skip an order; the in-process set below
+ * stops the overlap from sending twice.
+ */
+const DEADLINE_WARNING_LEAD_MS = 2 * 60_000;
+const DEADLINE_WARNING_WINDOW_MS = 75_000;
+const DEADLINE_WARNING_BATCH_SIZE = 200;
+/**
+ * Order ids already warned by this process, with the deadline they were warned about. Pruned once
+ * the deadline has passed, so it never holds more than a few minutes of orders. Not persisted: a
+ * restart inside the 75 s slice can at worst repeat one warning, while a schema change or kv claim
+ * for a best-effort nudge isn't worth it (same trade-off as sendNearTimeoutReminders).
+ */
+const warnedOrders = new Map();
+/**
+ * Pushes the managers of an order's branch (MANAGER and above — STAFF can't confirm; branch-aware
+ * audience, so a manager scoped to other branches isn't told) roughly two minutes before the
+ * confirmation sweep above would auto-cancel it. Once per order: the deadline must fall in a
+ * window that only one tick sees, de-duplicated in-process for the overlap.
+ *
+ * Skips orders the CUSTOMER is deciding on (partial-fulfilment proposal awaiting their answer):
+ * that deadline is theirs, and nothing the shop does would change it.
+ */
+async function sendConfirmationDeadlineWarnings(nowMs = Date.now()) {
+    for (const [orderId, deadlineMs] of warnedOrders) {
+        if (deadlineMs < nowMs) {
+            warnedOrders.delete(orderId);
+        }
+    }
+    let candidates;
+    try {
+        candidates = await prisma_1.prisma.salesOrder.findMany({
+            where: {
+                status: client_1.SalesOrderStatus.PENDING,
+                confirmationDeadlineAt: {
+                    gt: new Date(nowMs + DEADLINE_WARNING_LEAD_MS - DEADLINE_WARNING_WINDOW_MS),
+                    lte: new Date(nowMs + DEADLINE_WARNING_LEAD_MS),
+                },
+            },
+            select: {
+                id: true,
+                organizationId: true,
+                branchId: true,
+                orderNumber: true,
+                deliveryAddress: true,
+                photoItems: true,
+                confirmationDeadlineAt: true,
+            },
+            orderBy: { confirmationDeadlineAt: "asc" },
+            take: DEADLINE_WARNING_BATCH_SIZE,
+        });
+    }
+    catch (error) {
+        console.warn("[order-confirmation-sweep] Failed to query orders nearing their deadline — skipping warnings", error);
+        return { warned: 0 };
+    }
+    let warned = 0;
+    for (const order of candidates) {
+        if (warnedOrders.has(order.id) || !order.confirmationDeadlineAt) {
+            continue;
+        }
+        // The customer is deciding on the shop's prices: nothing for the shop to do.
+        const photoState = (0, photoItems_1.parsePhotoItems)(order.photoItems)?.state;
+        if (photoState === "AWAITING_CUSTOMER") {
+            continue;
+        }
+        if ((0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress)?.state === "AWAITING_CUSTOMER") {
+            continue;
+        }
+        warnedOrders.set(order.id, order.confirmationDeadlineAt.getTime());
+        const minutesLeft = Math.max(1, Math.round((order.confirmationDeadlineAt.getTime() - nowMs) / 60_000));
+        try {
+            await (0, push_notification_service_1.sendPushToOrgStaff)(order.organizationId, {
+                title: photoState === "AWAITING_SHOP" ? "Send your prices now" : "Confirm this order now",
+                body: `Order #${order.orderNumber} will be cancelled automatically in about ${minutesLeft} minute${minutesLeft === 1 ? "" : "s"} unless you ${photoState === "AWAITING_SHOP" ? "price the photo items" : "confirm it"}.`,
+                data: { salesOrderId: order.id, type: "confirmation_deadline" },
+                channelId: "order_alert",
+            }, { branchId: order.branchId, roles: roles_1.MANAGER_ROLES });
+            warned += 1;
+        }
+        catch (error) {
+            console.warn(`[order-confirmation-sweep] Failed to warn staff about order ${order.id}`, error);
+        }
+    }
+    return { warned };
+}
+/** Test hook: forget which orders this process has already warned about. */
+function resetConfirmationDeadlineWarnings() {
+    warnedOrders.clear();
+}
+/** Halfway to the point where the customer may cancel an unpacked order (marketplace.service.ts). */
+const UNPACKED_REMINDER_AFTER_MS = 15 * 60_000;
+const unpackedReminded = new Map();
+/**
+ * The shop confirmed a customer's order and then forgot it: one push to the branch, 15 minutes
+ * after confirming. Same one-tick window and in-process de-duplication as the warnings above.
+ */
+async function remindUnpackedOrders(nowMs = Date.now()) {
+    for (const [orderId, at] of unpackedReminded) {
+        if (at < nowMs - DEADLINE_WARNING_WINDOW_MS * 2)
+            unpackedReminded.delete(orderId);
+    }
+    const due = nowMs - UNPACKED_REMINDER_AFTER_MS;
+    let reminded = 0;
+    try {
+        const orders = await prisma_1.prisma.salesOrder.findMany({
+            where: {
+                status: client_1.SalesOrderStatus.CONFIRMED,
+                externalOrderId: { not: null },
+                confirmedAt: { gt: new Date(due - DEADLINE_WARNING_WINDOW_MS), lte: new Date(due) },
+            },
+            select: { id: true, organizationId: true, branchId: true, orderNumber: true },
+            take: DEADLINE_WARNING_BATCH_SIZE,
+        });
+        for (const order of orders) {
+            if (unpackedReminded.has(order.id))
+                continue;
+            unpackedReminded.set(order.id, nowMs);
+            await (0, push_notification_service_1.sendPushToOrgStaff)(order.organizationId, {
+                title: "Is this order packed?",
+                body: `Order #${order.orderNumber} was confirmed 15 minutes ago. Mark it ready when it's packed — after 30 minutes the customer can cancel.`,
+                data: { salesOrderId: order.id },
+                channelId: "order_alert",
+            }, { branchId: order.branchId });
+            reminded += 1;
+        }
+    }
+    catch (error) {
+        console.warn("[order-confirmation-sweep] Failed to remind shops about unpacked orders", error);
+    }
+    return { reminded };
+}
 /** Registers the every-minute sweep. Called once at server startup (see server.ts). */
 function registerOrderConfirmationSweep() {
     (0, node_cron_1.schedule)("* * * * *", () => {
@@ -122,7 +273,10 @@ function registerOrderConfirmationSweep() {
         sweepInFlight = true;
         // Defense in depth on top of the internal try/catch above — a scheduled job must never be
         // able to produce an unhandled rejection that takes the whole process down with it.
-        sweepExpiredPendingOrders()
+        (0, add_items_service_1.releaseExpiredAddItems)()
+            .then(() => sweepExpiredPendingOrders())
+            .then(() => sendConfirmationDeadlineWarnings())
+            .then(() => remindUnpackedOrders())
             .catch((error) => {
             console.warn("[order-confirmation-sweep] Unexpected error during sweep tick", error);
         })

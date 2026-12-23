@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.hasValidInternalServiceToken = hasValidInternalServiceToken;
 exports.requireInternalServiceAuth = requireInternalServiceAuth;
 const crypto_1 = __importDefault(require("crypto"));
 const env_1 = require("../config/env");
@@ -33,6 +34,17 @@ function readInternalToken(req) {
         }
     }
     return null;
+}
+/**
+ * True when the request carries the marketplace shared secret. Used by the global per-IP rate
+ * limiter to let NearCart's backend through: every bridge call (catalog, availability, checkout,
+ * status lookups, cancels) arrives from that ONE server IP, so the 300-per-15-min per-IP budget
+ * meant for people capped the whole marketplace at ~20 bridge calls a minute in production.
+ */
+function hasValidInternalServiceToken(req) {
+    const configuredToken = env_1.env.MARKETPLACE_INTERNAL_TOKEN?.trim();
+    const providedToken = readInternalToken(req);
+    return Boolean(configuredToken && providedToken && timingSafeEqualStrings(providedToken, configuredToken));
 }
 function requireInternalServiceAuth(req, _res, next) {
     const configuredToken = env_1.env.MARKETPLACE_INTERNAL_TOKEN?.trim();

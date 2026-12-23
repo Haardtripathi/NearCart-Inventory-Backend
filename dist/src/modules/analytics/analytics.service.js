@@ -120,7 +120,7 @@ async function getAnalyticsOverview(organizationId, branchId) {
     ]);
     const trendBuckets = new Map();
     for (let i = 0; i < TREND_DAYS; i += 1) {
-        trendBuckets.set(dayKey(addDays(trendStart, i)), { orders: 0, revenue: (0, decimal_1.toDecimal)(0) });
+        trendBuckets.set(dayKey(addDays(trendStart, i)), { orders: 0, sales: 0, revenue: (0, decimal_1.toDecimal)(0) });
     }
     const topProducts = new Map();
     let revenue7d = (0, decimal_1.toDecimal)(0);
@@ -132,6 +132,7 @@ async function getAnalyticsOverview(organizationId, branchId) {
         if (bucket) {
             bucket.orders += 1;
             if (isRevenue) {
+                bucket.sales += 1;
                 bucket.revenue = bucket.revenue.plus(order.total);
             }
         }
@@ -168,6 +169,8 @@ async function getAnalyticsOverview(organizationId, branchId) {
         .map(([date, bucket]) => ({
         date,
         orders: bucket.orders,
+        // The orders `revenue` comes from — what an average order value divides by.
+        sales: bucket.sales,
         revenue: bucket.revenue.toFixed(2),
     }));
     const topProductsList = Array.from(topProducts.values())

@@ -2,14 +2,17 @@
  * Delivery batching end to end (modules/dispatch), through the real HTTP API and database:
  * bridged NearCart orders → shop confirms → mark-ready → dispatcher → driver endpoints.
  */
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import request from "supertest";
 
 import { app } from "../../src/app";
+import { env } from "../../src/config/env";
 import { prisma } from "../../src/config/prisma";
+import { apiRateLimiter } from "../../src/middlewares/rateLimit.middleware";
 import { getSuperAdminToken } from "../helpers/auth";
 import { confirmSalesOrder, createOrgWithGeoBranch, createTestVariant, markSalesOrderReady } from "../helpers/catalog";
-import { setupVerifiedDriver } from "../helpers/driver";
+import { setDriverAvailability, setupVerifiedDriver } from "../helpers/driver";
+import { runDispatch } from "../../src/modules/dispatch/dispatch.service";
 import { offsetCoords, type LatLng } from "../helpers/geo";
 import { uniqueSuffix } from "../helpers/ids";
 
@@ -80,6 +83,63 @@ async function orderDetail(shop: Shop, id: string) {
 }
 
 describe("delivery batching", () => {
+  beforeEach(async () => {
+    // Independent scenarios share Supertest's loopback IP and would otherwise pool their budgets.
+    if ("resetKey" in apiRateLimiter) {
+      await apiRateLimiter.resetKey("127.0.0.1");
+      await apiRateLimiter.resetKey("::ffff:127.0.0.1");
+    }
+  });
+  it("persists a 24-order rush without exceeding vehicle capacity and assigns more when a driver comes online", async () => {
+    const origin = nextArea();
+    const shops = [await createShop(origin), await createShop(offsetCoords(origin, { north: 0.2, east: 0 }))];
+    const token = shops[0]!.token;
+    const drivers = [];
+    for (const [vehicleType, capacity] of [["cycle", 2], ["bike", 3], ["van", 4]] as const) {
+      const driver = await setupVerifiedDriver(token, { latitude: origin.lat, longitude: origin.lng, available: false });
+      await prisma.driver.update({ where: { id: driver.driverId }, data: { vehicleType } });
+      drivers.push({ ...driver, capacity });
+    }
+    const ids: string[] = [];
+    for (let index = 0; index < 24; index++) {
+      const shop = shops[index % shops.length]!;
+      const drop = offsetCoords(origin, { north: index % 3 === 0 ? -2 : 2, east: index * 0.01 });
+      const id = await pushOrder(shop, { drop, phone: phone(), speed: "SAVER" });
+      await markSalesOrderReady(shop.token, shop.organizationId, id);
+      ids.push(id);
+    }
+    await prisma.salesOrder.updateMany({ where: { id: { in: ids } }, data: { readyAt: new Date(Date.now() - 20 * 60_000) } });
+    const load = () => prisma.salesOrder.findMany({ where: { id: { in: ids } }, select: { id: true, status: true, assignedDriverId: true, deliveryTripId: true } });
+    const assigned = (rows: Awaited<ReturnType<typeof load>>) => rows.filter((row) => row.assignedDriverId !== null);
+    const check = async (online: typeof drivers) => {
+      const rows = await load();
+      expect(rows).toHaveLength(24);
+      expect(rows.every((row) => row.status === "READY")).toBe(true);
+      expect(assigned(rows).every((row) => online.some((driver) => driver.driverId === row.assignedDriverId))).toBe(true);
+      for (const driver of online) {
+        const orders = rows.filter((row) => row.assignedDriverId === driver.driverId);
+        expect(orders.length).toBeLessThanOrEqual(driver.capacity);
+        expect(new Set(orders.map((row) => row.deliveryTripId)).size).toBeLessThanOrEqual(1);
+        expect(orders.every((row) => row.deliveryTripId !== null)).toBe(true);
+      }
+      return rows;
+    };
+    await setDriverAvailability(drivers[0]!.token, true);
+    await setDriverAvailability(drivers[1]!.token, true);
+    await runDispatch("test-mixed-capacity-rush");
+    const first = await check(drivers.slice(0, 2));
+    expect(assigned(first).length).toBeGreaterThan(0);
+    expect(first.some((row) => row.assignedDriverId === null)).toBe(true);
+
+    await setDriverAvailability(drivers[2]!.token, true);
+    await runDispatch("test-capacity-freed");
+    const second = await check(drivers);
+    expect(assigned(second).length).toBeGreaterThan(assigned(first).length);
+    for (const row of assigned(first)) {
+      expect(second.find(({ id }) => id === row.id)).toEqual(row);
+    }
+  }, 45_000);
+
   it("a combined two-shop basket waits for both shops, then rides with ONE driver on one trip", async () => {
     const origin = nextArea();
     const shopA = await createShop(origin);
@@ -139,6 +199,63 @@ describe("delivery batching", () => {
     expect(list.body.data).toHaveLength(2);
     expect(list.body.data[0].tripStopIndex).toBe(0);
   });
+
+  it.each(["approaching", "collected", "collected with a detour", "completed"] as const)(
+    "releases a basket after its hold and dispatches the late Saver sibling with the first order %s",
+    async (stage) => {
+      const origin = nextArea();
+      const shopA = await createShop(origin);
+      const hasDetour = stage === "collected with a detour";
+      const pickupB = offsetCoords(origin, { north: hasDetour ? -4 : 0.4, east: 0 });
+      const shopB = await createShop(pickupB);
+      const drop = offsetCoords(origin, { north: 2.5, east: 0 });
+      const basket = { drop, phone: phone(), groupId: `grp-${uniqueSuffix()}`, combined: true, speed: "SAVER" as const };
+      const first = await pushOrder(shopA, basket);
+      const late = await pushOrder(shopB, basket);
+      const near = offsetCoords(origin, { north: -0.5, east: 0 });
+      const driver = await setupVerifiedDriver(shopA.token, { latitude: near.lat, longitude: near.lng });
+
+      await markSalesOrderReady(shopA.token, shopA.organizationId, first);
+      expect((await orderDetail(shopA, first)).dispatchHold?.reason).toBe("WAITING_FOR_BASKET_SHOPS");
+      const maxHoldMinutes = env.DISPATCH_HOLD_MINUTES + env.DISPATCH_RUSH_EXTRA_HOLD_MINUTES;
+      await prisma.salesOrder.update({
+        where: { id: first },
+        data: { readyAt: new Date(Date.now() - maxHoldMinutes * 60_000) },
+      });
+      await runDispatch("late-basket-test", { orderIds: [first] });
+      const original = await orderRow(first);
+      expect(original.assignedDriverId).toBe(driver.driverId);
+      expect(original.deliveryTripId).toBeTruthy();
+      const waiting = await orderRow(late);
+      expect(waiting.assignedDriverId).toBeNull();
+
+      const auth = { Authorization: `Bearer ${driver.token}` };
+      if (stage !== "approaching") {
+        expect((await request(app).post(`/api/driver/orders/${first}/pickup`).set(auth)).status).toBe(200);
+      }
+      if (stage === "completed") {
+        expect((await request(app).post(`/api/driver/orders/${first}/deliver`).set(auth)).status).toBe(200);
+      }
+      await markSalesOrderReady(shopB.token, shopB.organizationId, late);
+      let eligible = driver;
+      if (hasDetour) {
+        expect((await orderRow(late)).assignedDriverId).toBeNull();
+        expect((await orderDetail(shopB, late)).dispatchHold).toBeNull();
+        eligible = await setupVerifiedDriver(shopB.token, { latitude: pickupB.lat, longitude: pickupB.lng });
+        await runDispatch("late-basket-alternative", { orderIds: [late] });
+      }
+      const sibling = await orderRow(late);
+      expect(sibling.assignedDriverId).toBe(eligible.driverId);
+      expect(sibling.deliveryTripId).toBeTruthy();
+      if (stage === "approaching" || stage === "collected") {
+        expect(sibling.deliveryTripId).toBe(original.deliveryTripId);
+      } else {
+        expect(sibling.deliveryTripId).not.toBe(original.deliveryTripId);
+      }
+      expect(sibling.total.toString()).toBe(waiting.total.toString());
+      expect((await orderRow(first)).deliveryTripId).toBe(original.deliveryTripId);
+    },
+  );
 
   it("declining one stop of an untouched trip hands the WHOLE basket to one other driver", async () => {
     const origin = nextArea();
@@ -253,6 +370,39 @@ describe("delivery batching", () => {
     const [t1, t2] = await Promise.all([orderRow(std1), orderRow(std2)]);
     expect(new Set([t1.assignedDriverId, t2.assignedDriverId])).toEqual(new Set([idleDriver.driverId, third.driverId]));
   });
+
+  it.each(["STANDARD", "SAVER"] as const)(
+    "preserves the first Standard trip when a second customer's %s order cannot join",
+    async (speed) => {
+      const origin = nextArea();
+      const shop = await createShop(origin);
+      const near = offsetCoords(origin, { north: -0.2, east: 0 });
+      const driver = await setupVerifiedDriver(shop.token, { latitude: near.lat, longitude: near.lng });
+      const drop = offsetCoords(origin, { north: 2.5, east: 0 });
+      const first = await pushOrder(shop, { drop, phone: phone() });
+      await markSalesOrderReady(shop.token, shop.organizationId, first);
+      const firstTrip = await orderRow(first);
+      expect(firstTrip.assignedDriverId).toBe(driver.driverId);
+      expect(firstTrip.deliveryTripId).toBeTruthy();
+      const auth = { Authorization: `Bearer ${driver.token}` };
+      expect((await request(app).post(`/api/driver/orders/${first}/accept`).set(auth)).status).toBe(200);
+
+      let secondShop = shop;
+      if (speed === "SAVER") {
+        secondShop = await createShop(offsetCoords(origin, { north: 0, east: 2 }));
+        expect((await request(app).post(`/api/driver/orders/${first}/pickup`).set(auth)).status).toBe(200);
+      }
+      const before = await request(app).get("/api/driver/orders/trip").set(auth);
+      expect(before.status).toBe(200);
+      const second = await pushOrder(secondShop, { drop, phone: phone(), speed });
+      await markSalesOrderReady(secondShop.token, secondShop.organizationId, second);
+      expect(await orderRow(second)).toMatchObject({ status: "READY", assignedDriverId: null, deliveryTripId: null });
+      expect((await orderRow(first)).deliveryTripId).toBe(firstTrip.deliveryTripId);
+      const after = await request(app).get("/api/driver/orders/trip").set(auth);
+      expect(after.status).toBe(200);
+      expect(after.body.data.stops).toEqual(before.body.data.stops);
+    },
+  );
 
   it("an order that left a shared trip pays a hand-picked driver the full single-order fare", async () => {
     const origin = nextArea();

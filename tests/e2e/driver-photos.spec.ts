@@ -2,8 +2,9 @@
  * Photos at pickup and delivery (owner's decision 2026-12-19): required once switched on, safe to
  * send again after a lost reply, and deleted after 90 days.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import request from "supertest";
+import sharp from "sharp";
 
 const cloud = vi.hoisted(() => ({ upload: vi.fn(), remove: vi.fn() }));
 vi.mock("../../src/modules/uploads/uploads.service", async (original) => ({
@@ -23,7 +24,10 @@ import { setupVerifiedDriver } from "../helpers/driver";
 
 // Lucknow — dedicated to this file; each order gets its own area 40+ km from the last.
 let area = 0;
-const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
+let JPEG: Buffer;
+beforeAll(async () => {
+  JPEG = await sharp({ create: { width: 24, height: 24, channels: 3, background: "white" } }).jpeg().toBuffer();
+});
 const DAY = 24 * 60 * 60_000;
 
 async function assignedOrder() {
@@ -53,9 +57,57 @@ beforeEach(() => {
 });
 afterEach(() => {
   env.DRIVER_PHOTOS_REQUIRED = false;
+  env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED = false;
 });
 
 describe("driver photos", () => {
+  it("requires coverage of every package and saves grouped photos for the current assignment", async () => {
+    env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED = true;
+    env.DRIVER_PHOTOS_REQUIRED = true;
+    const { step, row, orders } = await assignedOrder();
+    const { assignedAt } = await row();
+    env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED = false;
+    env.DRIVER_PHOTOS_REQUIRED = false;
+    expect((await orders())[0].pickupPackageProofRequired).toBe(true);
+    const packages = [{ number: 1, photoIndexes: [0] }, { number: 2, photoIndexes: [0] }];
+    const proof = { expectedAssignedAt: assignedAt!.toISOString(), packageCount: 2, packages };
+    const submit = (value: object) => step("pickup", JPEG).field("packageProof", JSON.stringify(value));
+
+    const missing = await step("pickup", JPEG);
+    expect(missing.status).toBe(400);
+    expect(missing.body.errors.code).toBe("PICKUP_PROOF_REQUIRED");
+    for (const bad of [packages.slice(0, 1), [packages[0], packages[0]], [{ ...packages[0], photoIndexes: [1] }, packages[1]]]) {
+      const result = await submit({ ...proof, packages: bad });
+      expect(result.status).toBe(400);
+      expect(result.body.errors.code).toBe("PICKUP_PROOF_INCOMPLETE");
+    }
+    expect((await submit({ ...proof, expectedAssignedAt: "2000-01-01T00:00:00.000Z" })).status).toBe(409);
+    expect((await row()).status).toBe("READY");
+    expect(cloud.upload).not.toHaveBeenCalled();
+    expect((await submit(proof)).status).toBe(200);
+    expect(await row()).toMatchObject({ status: "OUT_FOR_DELIVERY", pickupPackageProof: { packageCount: 2, packages } });
+    expect((await submit(proof)).status).toBe(200);
+    expect(cloud.upload).toHaveBeenCalledTimes(1);
+    expect((await step("deliver")).status).toBe(400);
+    expect((await step("deliver", JPEG)).status).toBe(200);
+  });
+
+  it("decodes the bytes, strips camera metadata, and bounds the resulting image", async () => {
+    const { step, row } = await assignedOrder();
+    expect((await step("pickup", Buffer.from([0xff, 0xd8, 0xff, 0xd9]))).status).toBe(400);
+    expect((await step("pickup", Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'))).status).toBe(400);
+    expect(cloud.upload).not.toHaveBeenCalled();
+    expect((await row()).status).toBe("READY");
+
+    const oriented = await sharp({ create: { width: 800, height: 2000, channels: 3, background: "white" } })
+      .withMetadata({ orientation: 6 }).jpeg().toBuffer();
+    expect((await step("pickup", oriented)).status).toBe(200);
+    const decoded = await sharp(cloud.upload.mock.calls[0]![0].fileBuffer).metadata();
+    expect(decoded).toMatchObject({ format: "jpeg", width: 1600, height: 640 });
+    expect(decoded.exif).toBeUndefined();
+    expect(decoded.orientation).toBeUndefined();
+  });
+
   it("refuses pickup and delivery without a photo, and keeps each photo on the order", async () => {
     env.DRIVER_PHOTOS_REQUIRED = true;
     const { step, row, orders } = await assignedOrder();
@@ -129,6 +181,24 @@ describe("driver photos", () => {
     expect((await step("pickup", JPEG)).status).toBe(200);
   });
 
+  it("discards an upload from an older assignment even if the same driver is assigned again", async () => {
+    const { id, step, row } = await assignedOrder();
+    const original = await row();
+    const url = "https://photos.test/stale-pickup.jpg";
+    cloud.upload.mockImplementationOnce(async () => {
+      await prisma.salesOrder.update({
+        where: { id },
+        data: { assignedAt: new Date(original.assignedAt!.getTime() + 1_000) },
+      });
+      return { url };
+    });
+
+    expect((await step("pickup", JPEG)).status).toBe(409);
+    expect(await row()).toMatchObject({ status: "READY", pickupPhotoUrl: null, pickedUpAt: null });
+    expect(cloud.remove).toHaveBeenCalledExactlyOnceWith(url);
+    expect((await step("pickup", JPEG)).status).toBe(200);
+  });
+
   it("answers a repeated pickup or delivery with the finished order, uploading nothing more", async () => {
     const { step, row } = await assignedOrder();
     for (const [name, status] of [["pickup", "OUT_FOR_DELIVERY"], ["deliver", "DELIVERED"]] as const) {
@@ -144,6 +214,8 @@ describe("driver photos", () => {
 
   it("works without photos while the switch is off, so older apps keep going", async () => {
     const { step, row } = await assignedOrder();
+    env.DRIVER_PHOTOS_REQUIRED = true;
+    env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED = true;
     expect((await step("pickup")).status).toBe(200);
     expect((await step("deliver")).status).toBe(200);
     expect(await row()).toMatchObject({ status: "DELIVERED", pickupPhotoUrl: null });
@@ -175,5 +247,44 @@ describe("driver photos", () => {
     const after = await row();
     expect(after.deliveryProofPhotoUrl).toBeNull();
     expect(after.deliveryProofPhotoAt).not.toBeNull();
+  });
+
+  it("holds expired proof for active custody and support cases, then audits deletion", async () => {
+    const { id, step, row } = await assignedOrder();
+    expect((await step("pickup", JPEG)).status).toBe(200);
+    const now = new Date();
+    const old = new Date(now.getTime() - 91 * DAY);
+    const { branchId, organizationId, pickupPhotoUrl } = await row();
+    await prisma.salesOrder.update({ where: { id }, data: { pickupPhotoAt: old } });
+    await deleteOldDriverPhotos(now);
+    expect((await row()).pickupPhotoUrl).toBe(pickupPhotoUrl);
+    expect(cloud.remove).not.toHaveBeenCalled();
+
+    expect((await step("deliver", JPEG)).status).toBe(200);
+    await prisma.salesOrder.update({ where: { id }, data: { deliveryProofPhotoAt: old } });
+    const incident = await prisma.orderCase.create({ data: {
+      salesOrderId: id, branchId, organizationId, kind: "NOT_RECEIVED", status: "WAITING_ADMIN",
+      shopCanSee: false, clientRequestId: "retention-regression",
+    } });
+    await deleteOldDriverPhotos(now);
+    expect(cloud.remove).not.toHaveBeenCalled();
+    await prisma.orderCase.update({ where: { id: incident.id }, data: { status: "CLOSED", closedAt: now } });
+    await deleteOldDriverPhotos(now);
+    expect(cloud.remove).not.toHaveBeenCalled();
+
+    const later = new Date(now.getTime() + 8 * DAY);
+    await prisma.salesOrder.update({ where: { id }, data: { evidenceHoldReason: "Records request" } });
+    expect(await deleteOldDriverPhotos(later)).toBe(0);
+    expect(cloud.remove).not.toHaveBeenCalled();
+    await prisma.salesOrder.update({ where: { id }, data: { evidenceHoldReason: null } });
+    expect(await deleteOldDriverPhotos(later)).toBe(2);
+    expect(await row()).toMatchObject({ pickupPhotoUrl: null, deliveryProofPhotoUrl: null });
+    expect(await deleteOldDriverPhotos(later)).toBe(0);
+    const log = await prisma.auditLog.findMany({ where: { entityId: id, entityType: "DriverPhoto" } });
+    expect(log.map(({ action, meta }) => ({ action, meta }))).toEqual(expect.arrayContaining([
+      { action: "DELETE", meta: { purpose: "PICKUP", count: 1 } },
+      { action: "DELETE", meta: { purpose: "DELIVERY", count: 1 } },
+    ]));
+    expect(log).toHaveLength(2);
   });
 });

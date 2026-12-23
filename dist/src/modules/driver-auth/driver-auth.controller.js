@@ -54,7 +54,7 @@ async function refreshDriverTokenController(req, res) {
     }
 }
 async function logoutDriverController(req, res) {
-    await (0, driver_auth_service_1.logoutDriver)(req.body.refreshToken);
+    await (0, driver_auth_service_1.logoutDriver)(req.body.refreshToken, req.body.expoPushToken);
     return res.status(200).json({ success: true });
 }
 /**

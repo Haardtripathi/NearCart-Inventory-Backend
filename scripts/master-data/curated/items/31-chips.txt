@@ -1,0 +1,96 @@
+@snacks_chips lays
+~ Classic Salted Chips|~ क्लासिक सॉल्टेड चिप्स|~ ક્લાસિક સોલ્ટેડ ચિપ્સ|salted wafer;yellow lays|f11394=11g f914=50g* f3614=73g f5459=90g
+~ India's Magic Masala Chips|~ मैजिक मसाला चिप्स|~ મેજિક મસાલા ચિપ્સ|blue lays;masala wafer|f282=26.5g f3623=67g f2986=90g*
+~ American Style Cream & Onion Chips|~ क्रीम एंड अनियन चिप्स|~ ક્રીમ એન્ડ ઓનિયન ચિપ્સ|green lays;cream onion|f283=24g f12715=50g* f7203=73g f5438=82g f4541=190g
+~ Spanish Tomato Tango Chips|~ स्पैनिश टोमेटो टैंगो चिप्स|~ સ્પેનિશ ટોમેટો ટેન્ગો ચિપ્સ|red lays;tomato wafer|f8019=26.5g f3981=73.7g f797=90g*
+~ West Indies Hot n Sweet Chilli Chips|~ हॉट एंड स्वीट चिली चिप्स|~ હોટ એન્ડ સ્વીટ ચિલી ચિપ્સ||f284=25g f4610=58g f10816=90g*
+~ Chile Limon Chips|~ चिली लेमन चिप्स|~ ચિલી લેમન ચિપ્સ|nimbu mirch|f4549=25g f286=55g*
+~ Sizzlin Hot Chips|~ सिज़लिन हॉट चिप्स|~ સિઝલિન હોટ ચિપ્સ||f5188=52.9g
+~ Maxx Macho Chilli Chips|~ मैक्स माचो चिली चिप्स|~ મેક્સ માચો ચિલી ચિપ્સ||f6006=20g
+~ Wafer Style Sundried Chilli|~ वेफर स्टाइल सनड्राइड चिली|~ વેફર સ્ટાઇલ સનડ્રાઇડ ચિલી|wafer|f5107=26.5g
+~ Wafer Style Salt with Pepper|~ वेफर स्टाइल सॉल्ट विद पेपर|~ વેફર સ્ટાઇલ સોલ્ટ વિથ પેપર|wafer|f7570=?
+@snacks_chips kurkure
+~ Masala Munch|~ मसाला मंच|~ મસાલા મન્ચ||f1578=41.5g* f7829=84g
+~ Green Chutney Style|~ ग्रीन चटनी|~ ગ્રીન ચટણી||f9185=33g
+~ Naughty Tomato|~ नॉटी टोमेटो|~ નોટી ટોમેટો||f29227=38.5g
+~ Hyderabadi Hungama|~ हैदराबादी हंगामा|~ હૈદરાબાદી હંગામા||f275=47g
+~ Chilli Chatka|~ चिली चटका|~ ચિલી ચટકા||f1956=?
+~ Solid Masti Masala|~ सॉलिड मस्ती मसाला|~ સોલિડ મસ્તી મસાલા||f279=?
+~ Puffcorn Yummy Cheese|~ पफकॉर्न यमी चीज़|~ પફકોર્ન યમી ચીઝ|puff corn|f3594=16g f1120=31.2g f975=58g*
+~ Playz Puff Balls|~ प्लेज़ पफ बॉल्स|~ પ્લેઝ પફ બોલ્સ||f13628=54g
+@snacks_chips uncle_chipps
+~ Plain Salted|~ प्लेन सॉल्टेड|~ પ્લેન સોલ્ટેડ|salted wafer|f17485=25g f3558=50g*
+~ Spicy Treat|~ स्पाइसी ट्रीट|~ સ્પાઇસી ટ્રીટ|masala wafer|f3737=52g
+@snacks_chips doritos
+~ Nacho Cheese|~ नाचो चीज़|~ નાચો ચીઝ|nachos|f3254=53g f288=75g* f2743=142g
+~ Sweet Chilli|~ स्वीट चिली|~ સ્વીટ ચિલી|nachos|f287=39g f11128=56g* f6124=110g
+~ Dinamita Sizzling Hot|~ डिनामिता सिज़लिंग हॉट|~ ડિનામિતા સિઝલિંગ હોટ|nachos|f19557=56g
+@snacks_chips bingo
+~ Mad Angles Achaari Masti|~ मैड एंगल्स अचारी मस्ती|~ મેડ એન્ગલ્સ અચારી મસ્તી|mad angle|f10538=30g f10296=58g*
+~ Mad Angles Tomato Madness|~ मैड एंगल्स टोमेटो मैडनेस|~ મેડ એન્ગલ્સ ટોમેટો મેડનેસ|mad angle|f13045=66g f380=90g*
+~ Mad Angles Chaat Masti|~ मैड एंगल्स चाट मस्ती|~ મેડ એન્ગલ્સ ચાટ મસ્તી|mad angle|f381=90g
+~ Mad Angles Pizza Aaaah|~ मैड एंगल्स पिज़्ज़ा|~ મેડ એન્ગલ્સ પિઝા|mad angle|f3424=36.5g
+~ Mad Angles Red Alert|~ मैड एंगल्स रेड अलर्ट|~ મેડ એન્ગલ્સ રેડ એલર્ટ|mad angle|f12732=30g
+~ Mad Angles Very Peri Peri|~ मैड एंगल्स पेरी पेरी|~ મેડ એન્ગલ્સ પેરી પેરી|mad angle|f25860=60g
+~ Tedhe Medhe Masala Tadka|~ टेढ़े मेढ़े मसाला तड़का|~ ટેઢે મેઢે મસાલા તડકા|kurkure|f1043=50g* f35719=70g
+~ Original Style Chilli Sprinkled Chips|~ ओरिजिनल स्टाइल चिली स्प्रिंकल्ड चिप्स|~ ઓરિજિનલ સ્ટાઇલ ચિલી સ્પ્રિન્કલ્ડ ચિપ્સ|wafer|f6373=90g
+~ Original Style Salted Chips|~ ओरिजिनल स्टाइल सॉल्टेड चिप्स|~ ઓરિજિનલ સ્ટાઇલ સોલ્ટેડ ચિપ્સ|wafer|f22674=21.4g
+~ Original Style Cream & Onion Chips|~ ओरिजिनल स्टाइल क्रीम एंड अनियन चिप्स|~ ઓરિજિનલ સ્ટાઇલ ક્રીમ એન્ડ ઓનિયન ચિપ્સ|wafer|f8154=52g
+~ Original Style Chilli Charged Tomato Chips|~ ओरिजिनल स्टाइल चिली टोमेटो चिप्स|~ ઓરિજિનલ સ્ટાઇલ ચિલી ટોમેટો ચિપ્સ|wafer|f31542=21.4g f37322=58.7g*
+~ Hot & Spicy Korean Style Chips|~ हॉट एंड स्पाइसी कोरियन चिप्स|~ હોટ એન્ડ સ્પાઇસી કોરિયન ચિપ્સ||f16079=42g
+~ Nachos Cheese|~ नाचोस चीज़|~ નાચોસ ચીઝ|nachos|f21862=72g
+@snacks_chips too_yumm
+~ Karare Noodle Masala|~ करारे नूडल मसाला|~ કરારે નૂડલ મસાલા||f9524=70g
+~ Multigrain Chips Dahi Papdi Chaat|~ मल्टीग्रेन चिप्स दही पापड़ी चाट|~ મલ્ટિગ્રેન ચિપ્સ દહીં પાપડી ચાટ||f24399=70g
+~ Rings Tomato Twist|~ रिंग्स टोमेटो ट्विस्ट|~ રિંગ્સ ટોમેટો ટ્વિસ્ટ||f3738=75g
+~ Smoking Hot Bhoot Wafers|~ भूत वेफर्स|~ ભૂત વેફર્સ|bhut chips|f28309=82g
+@snacks_chips cornitos
+~ Nacho Crisps Sizzlin Jalapeno|~ नाचो क्रिस्प्स जलपीनो|~ નાચો ક્રિસ્પ્સ હેલાપીનો|nachos|f2990=33g f3722=60g*
+~ Nacho Crisps Peri Peri|~ नाचो क्रिस्प्स पेरी पेरी|~ નાચો ક્રિસ્પ્સ પેરી પેરી|nachos|f27899=150g
+~ Nacho Crisps Cheese & Herbs|~ नाचो क्रिस्प्स चीज़ एंड हर्ब्स|~ નાચો ક્રિસ્પ્સ ચીઝ એન્ડ હર્બ્સ|nachos|f8434=73g
+@snacks_chips crax
+~ Corn Rings Tangy Tomato|~ कॉर्न रिंग्स टैंगी टोमेटो|~ કોર્ન રિંગ્સ ટેન્ગી ટોમેટો|ring|f28414=12g
+~ Curls Chatpata Masala|~ कर्ल्स चटपटा मसाला|~ કર્લ્સ ચટપટા મસાલા||f22124=78g
+~ Natkhat Classic|~ नटखट क्लासिक|~ નટખટ ક્લાસિક||f8499=82g
+~ Cheese Balls|~ चीज़ बॉल्स|~ ચીઝ બોલ્સ||f31336=54g
+@snacks_chips chhedas
+~ Masala Banana Chips|~ मसाला केला चिप्स|~ મસાલા કેળા વેફર|kela wafer;kela chips|f538=170g
+~ Salt n Pepper Banana Chips|~ सॉल्ट एंड पेपर केला चिप्स|~ સોલ્ટ એન્ડ પેપર કેળા વેફર|kela wafer;kela chips|f3813=150g
+~ Golden Potato Chips|~ गोल्डन आलू चिप्स|~ ગોલ્ડન બટાકા વેફર||f4570=170g
+@snacks_namkeen chhedas
+~ Nylon Sev|~ नायलॉन सेव|~ નાયલોન સેવ|sev|f4696=170g f34457=300g
+~ Diet Poha Chivda|~ डाइट पोहा चिवड़ा|~ ડાયટ પૌંઆ ચેવડો|chevdo|f20984=170g
+@snacks_popcorn jabsons
+~ Classic Hand Roasted Peanuts|~ भुनी मूंगफली क्लासिक|~ શેકેલી ખારી શીંગ|khari sing;khari shing;peanuts|f13365=150g
+~ Khari Sing Nariyal Pani|~ खारी सिंग नारियल पानी|~ ખારી શીંગ નાળિયેર પાણી|khari sing;peanuts|f23747=?
+~ Hing Jeera Roasted Peanuts|~ हींग जीरा मूंगफली|~ હિંગ જીરું શીંગ|sing;peanuts|f27397=15g
+~ Thai Sweet Chilli Roasted Peanuts|~ थाई स्वीट चिली मूंगफली|~ થાઈ સ્વીટ ચિલી શીંગ|sing;peanuts|f4320=140g
+~ Tandoori Roasted Chana|~ तंदूरी भुना चना|~ તંદૂરી શેકેલા ચણા|roasted chana;daliya|f3906=140g
+~ Chilli Garlic Roasted Chana|~ चिली गार्लिक भुना चना|~ ચિલી ગાર્લિક શેકેલા ચણા|roasted chana|f5243=140g
+~ Turmeric & Pepper Roasted Chana|~ हल्दी काली मिर्च भुना चना|~ હળદર મરી શેકેલા ચણા|roasted chana|f7035=140g
+~ Hing Jeera Chana|~ हींग जीरा चना|~ હિંગ જીરું ચણા|roasted chana|f28026=?
+~ Cocktail Nuts|~ कॉकटेल नट्स|~ કોકટેલ નટ્સ||f6630=120g
+@snacks_namkeen jabsons
+~ Chana Jor|~ चना जोर|~ ચણા જોર|chana jor garam|f6582=160g
+~ Soya Sticks Chinese Chatka|~ सोया स्टिक्स चाइनीज़ चटका|~ સોયા સ્ટિક્સ ચાઇનીઝ ચટકા||f6105=180g
+~ Rajwadi Mix|~ राजवाड़ी मिक्स|~ રાજવાડી મિક્સ|chevdo|f3265=?
+@sweets_mithai jabsons
+~ Peanut Chikki Gold|~ मूंगफली चिक्की गोल्ड|~ શીંગ ચીકી ગોલ્ડ|chikki;sing chikki|f3331=400g
+~ Peanut Gud Chikki|~ मूंगफली गुड़ चिक्की|~ શીંગ ગોળ ચીકી|chikki;sing chikki;gol ni chikki|f8438=210g
+~ Til Gud Chikki|~ तिल गुड़ चिक्की|~ તલ ગોળ ચીકી|chikki;tal chikki|f22005=?
+@snacks_papad jabsons
+~ Plain Khakhra|~ सादा खाखरा|~ સાદા ખાખરા|khakhra;khakhara;ખાખરા|f5642=?
+~ Methi Papad|~ मेथी पापड़|~ મેથી પાપડ|papad;પાપડ|f4776=?
+@snacks_popcorn act_ii
+~ Instant Popcorn Classic Salted|~ इंस्टेंट पॉपकॉर्न क्लासिक सॉल्टेड|~ ઇન્સ્ટન્ટ પોપકોર્ન ક્લાસિક સોલ્ટેડ|popcorn;dhani;makai|f8473=40g
+~ Instant Popcorn Butter Delite|~ इंस्टेंट पॉपकॉर्न बटर|~ ઇન્સ્ટન્ટ પોપકોર્ન બટર|popcorn;makai|f33200=30g f15027=150g*
+~ Instant Popcorn Butter Pepper|~ इंस्टेंट पॉपकॉर्न बटर पेपर|~ ઇન્સ્ટન્ટ પોપકોર્ન બટર પેપર|popcorn|f1908=70g
+~ Instant Popcorn Tandoori Tadka|~ इंस्टेंट पॉपकॉर्न तंदूरी तड़का|~ ઇન્સ્ટન્ટ પોપકોર્ન તંદૂરી તડકા|popcorn|f15447=70g
+~ Instant Popcorn Caramel Bliss|~ इंस्टेंट पॉपकॉर्न कैरामेल|~ ઇન્સ્ટન્ટ પોપકોર્ન કેરેમલ|popcorn|f15698=70g
+~ Instant Popcorn Golden Sizzle|~ इंस्टेंट पॉपकॉर्न गोल्डन सिज़ल|~ ઇન્સ્ટન્ટ પોપકોર્ન ગોલ્ડન સિઝલ|popcorn|f11442=?
+~ Microwave Popcorn Butter Lovers|~ माइक्रोवेव पॉपकॉर्न बटर लवर्स|~ માઇક્રોવેવ પોપકોર્ન બટર લવર્સ|popcorn|f5897=33g
+@snacks_papad lijjat
+~ Urad Papad|~ उड़द पापड़|~ અડદ પાપડ|papad;udad papad;पापड़;પાપડ|f948=200g
+~ Mini Urad Papad|~ मिनी उड़द पापड़|~ મીની અડદ પાપડ|papad;udad papad;પાપડ|f31278=200g
+~ Punjabi Masala Papad|~ पंजाबी मसाला पापड़|~ પંજાબી મસાલા પાપડ|papad;પાપડ|f269=200g
+~ Moong Papad|~ मूंग पापड़|~ મગ પાપડ|papad;mag na papad;પાપડ|f8885=?

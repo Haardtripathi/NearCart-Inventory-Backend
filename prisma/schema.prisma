@@ -284,6 +284,9 @@ enum NotificationLogType {
   // AuditAction.ORDER_DRIVER_ACCEPT.
   ORDER_CUSTOMER_CANCELLED
   PRODUCT_REQUEST
+  // Money between the driver and the shop at pickup (modules/goods-payments): "did you get it?",
+  // "give it back". TEXT column, so no DDL, like the values above.
+  GOODS_PAYMENT
 }
 
 model NotificationLog {
@@ -475,6 +478,8 @@ model Branch {
   country                      String?
   postalCode                   String?
   isActive                     Boolean                @default(true)
+  // Off = this branch's own drivers (Driver.shopBranchId) don't pay for the goods at pickup.
+  ownDriverPaysAtPickup        Boolean                @default(true)
   // Pickup-point coordinates for nearest-driver distance matching (see Driver.lastKnownLatitude
   // below) — nullable since existing branches predate this column; backfilled by shop owners
   // editing branch details going forward.
@@ -508,6 +513,7 @@ model Branch {
   transfersTo                  StockTransfer[]        @relation("TransferToBranch")
   shopDrivers                  Driver[]               @relation("BranchShopDrivers")
   driverShopCodes              DriverShopCode[]
+  goodsPayments                GoodsPayment[]
 
   @@unique([organizationId, code])
   @@index([organizationId, deletedAt])
@@ -1225,6 +1231,12 @@ model SalesOrder {
   // getDriverEarningsSummary) rather than treating a missing value as zero.
   estimatedDistanceKm    Float?
   driverDeliveryFee      Decimal?
+  // Who pays the shop for the goods, and when (modules/goods-payments). Written with the driver's
+  // assignment; the shop's choice AFTER_DELIVERY outlives it. Null = the flow from before.
+  goodsPaymentMode       GoodsPaymentMode?
+  // What the driver took from the customer at the door. Only for orders with a goodsPaymentMode:
+  // after delivery paymentStatus says PAID either way, so it can't be worked out again.
+  driverCollectedAmount  Decimal?
   // Persistent per-order decline history for nearest-free-driver matching (see
   // findNearestFreeDriver/declineDriverOrder in sales-orders.service.ts /
   // driver-orders.service.ts). JSON array of Driver.id strings who have ever declined THIS order.
@@ -1261,6 +1273,7 @@ model SalesOrder {
   items                  SalesOrderItem[]
   chats                  OrderChat[]
   cases                  OrderCase[]
+  goodsPayments          GoodsPayment[]
 
   @@unique([organizationId, orderNumber])
   @@index([organizationId, status])
@@ -1554,6 +1567,8 @@ model Driver {
   assignedOrders               SalesOrder[]             @relation("SalesOrderAssignedDriver")
   deliveryTrips                DeliveryTrip[]
   refreshTokens                DriverRefreshToken[]
+  goodsPayments                GoodsPayment[]
+  weekSettlements              DriverWeekSettlement[]
 
   @@index([status])
   @@index([isAvailableForAssignment])
@@ -1707,4 +1722,147 @@ model MarketplaceOrderCancellation {
   externalOrderId String   @id
   organizationId  String
   createdAt       DateTime @default(now())
+}
+
+// ───────────── Money between driver, shop and NearCart (modules/goods-payments) ─────────────
+
+enum GoodsPaymentMode {
+  AT_PICKUP
+  AFTER_DELIVERY
+  // Nothing to pay: the customer paid already, or the shop's own driver with the step switched off.
+  NONE
+}
+
+enum GoodsPaymentMethod {
+  CASH
+  UPI
+}
+
+enum GoodsPaymentStatus {
+  // The driver has the goods or has delivered them, and still owes the shop.
+  DUE
+  // The driver says paid; the shop has not answered.
+  PAID
+  RECEIVED
+  NOT_RECEIVED
+}
+
+enum GoodsRefundStatus {
+  DUE
+  GIVEN
+  RECEIVED
+  DISPUTED
+}
+
+enum GoodsRefundReason {
+  NOT_DELIVERED
+  CANCELLED
+  DRIVER_CHANGED
+  // The shop handed the order to the customer itself.
+  SHOP_DELIVERED
+}
+
+// Why NearCart has to look at a payment.
+enum GoodsDisputeReason {
+  NO_ANSWER
+  NOT_RECEIVED
+  REFUND_NOT_GIVEN
+  REFUND_NO_ANSWER
+  REFUND_DISPUTED
+}
+
+enum GoodsResolution {
+  PAID
+  NOT_PAID
+  REFUNDED
+  NOT_REFUNDED
+}
+
+enum GoodsPaymentSide {
+  DRIVER
+  SHOP
+  ADMIN
+  SYSTEM
+}
+
+// What one driver paid (or owes) the shop for one order, once per assignment: another driver on the
+// same order, or the same one again later, is another row.
+model GoodsPayment {
+  id               String              @id @default(cuid())
+  salesOrderId     String
+  organizationId   String
+  branchId         String
+  driverId         String
+  // driverAssignmentKey(SalesOrder.assignedAt), like OrderChat.
+  assignmentKey    String
+  amount           Decimal
+  method           GoodsPaymentMethod?
+  status           GoodsPaymentStatus
+  paidAt           DateTime?
+  // Orders of one shop paid with one handover share the batch; the shop answers for all of them.
+  batchId          String?
+  batchAmount      Decimal?
+  batchOrders      Int?
+  answeredAt       DateTime?
+  answeredById     String?
+  refundStatus     GoodsRefundStatus?
+  refundReason     GoodsRefundReason?
+  refundDueAt      DateTime?
+  refundGivenAt    DateTime?
+  refundGivenById  String?
+  refundAnsweredAt DateTime?
+  // Set while NearCart has to look at it.
+  disputeReason    GoodsDisputeReason?
+  disputedAt       DateTime?
+  resolution       GoodsResolution?
+  resolutionNote   String?
+  resolvedAt       DateTime?
+  resolvedById     String?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  salesOrder       SalesOrder          @relation(fields: [salesOrderId], references: [id])
+  branch           Branch              @relation(fields: [branchId], references: [id])
+  driver           Driver              @relation(fields: [driverId], references: [id])
+  events           GoodsPaymentEvent[]
+
+  @@unique([salesOrderId, assignmentKey])
+  @@index([organizationId, createdAt])
+  @@index([driverId, status])
+  @@index([batchId])
+  @@index([status, paidAt])
+  @@index([refundStatus, refundDueAt])
+  @@index([disputedAt])
+}
+
+// The history of a payment. Rows are only ever added: a correction is another row.
+model GoodsPaymentEvent {
+  id        String           @id @default(cuid())
+  paymentId String
+  // OWED, PAID, RECEIVED, NOT_RECEIVED, REFUND_DUE, REFUND_GIVEN, REFUND_RECEIVED,
+  // REFUND_NOT_RECEIVED, SENT_TO_ADMIN, RESOLVED_<GoodsResolution>
+  type      String
+  side      GoodsPaymentSide
+  // User for SHOP and ADMIN, Driver for DRIVER.
+  actorId   String?
+  amount    Decimal
+  note      String?
+  createdAt DateTime         @default(now())
+  payment   GoodsPayment     @relation(fields: [paymentId], references: [id])
+
+  @@index([paymentId, createdAt])
+}
+
+// NearCart and a driver are even for that week. Positive = NearCart paid the driver.
+model DriverWeekSettlement {
+  id          String   @id @default(cuid())
+  driverId    String
+  // Monday, IST, as YYYY-MM-DD.
+  weekStart   String
+  amount      Decimal
+  note        String?
+  settledById String
+  settledAt   DateTime @default(now())
+  driver      Driver   @relation(fields: [driverId], references: [id])
+
+  @@unique([driverId, weekStart])
 }

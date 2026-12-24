@@ -970,6 +970,56 @@ function searchWordWhere(word: string): Prisma.MasterCatalogItemWhereInput {
   };
 }
 
+/** Best match first. SQLite can't rank these, so the matches are ranked here before any item is read. */
+async function rankMasterItems(where: Prisma.MasterCatalogItemWhereInput, words: string[]): Promise<string[]> {
+  const matches = await prisma.masterCatalogItem.findMany({
+    where,
+    select: { id: true, canonicalName: true, searchText: true },
+    orderBy: [{ canonicalName: "asc" }, { id: "asc" }],
+  });
+  return matches
+    .map((item) => ({ id: item.id, rank: masterItemSearchRank(item, words) }))
+    .sort((a, b) => a.rank - b.rank)
+    .map((item) => item.id);
+}
+
+/**
+ * What a shop could add for each of these searches: the best catalog items of its kind of shop, or
+ * of any kind when it never said what it is.
+ * A search it already sells something for is left out, and so is one the catalog doesn't know.
+ */
+export async function findMasterItemsToAdd(organizationId: string, searches: string[], localeContext: LocaleContext, itemsPerSearch: number) {
+  const industryIds = [...(await getOrganizationIndustryIds(organizationId))];
+  const ofItsKind = industryIds.length > 0 ? { industryId: { in: industryIds } } : {};
+  const matches = await Promise.all(
+    searches.map(async (search) => {
+      const words = splitMasterCatalogQuery(search);
+      if (words.length === 0) return [];
+      return (await rankMasterItems({ ...ofItsKind, isActive: true, AND: words.map(searchWordWhere) }, words)).slice(0, itemsPerSearch);
+    }),
+  );
+
+  const records = await prisma.masterCatalogItem.findMany({ where: { id: { in: matches.flat() } }, include: masterCatalogItemInclude });
+  const { items } = await serializeItemsForViewer(records, localeContext, { organizationId, isPlatformAdmin: false });
+  const byId = new Map(
+    records.map((record, index) => [
+      record.id,
+      {
+        id: record.id,
+        industryId: record.industryId,
+        name: String(items[index]!.displayName ?? record.canonicalName),
+        imageUrl: record.defaultImageUrl,
+        inShop: items[index]!.inShop !== null,
+      },
+    ]),
+  );
+
+  return matches.map((ids) => {
+    const found = ids.flatMap((id) => byId.get(id) ?? []);
+    return found.some((item) => item.inShop) ? [] : found.map(({ inShop: _, ...item }) => item);
+  });
+}
+
 export async function getMasterCatalogItems(
   query: {
     industryId: string;
@@ -1002,11 +1052,8 @@ export async function getMasterCatalogItems(
   const orderBy = [{ canonicalName: "asc" as const }, { id: "asc" as const }];
 
   if (words.length > 0) {
-    // Best match first. SQLite can't rank these, so the matches are ranked here before one page is read.
-    const matches = (await prisma.masterCatalogItem.findMany({ where, select: { id: true, canonicalName: true, searchText: true }, orderBy }))
-      .map((item) => ({ id: item.id, rank: masterItemSearchRank(item, words) }))
-      .sort((a, b) => a.rank - b.rank);
-    const pageIds = matches.slice(skip, skip + limit).map((item) => item.id);
+    const matches = await rankMasterItems(where, words);
+    const pageIds = matches.slice(skip, skip + limit);
     const byId = new Map(
       (await prisma.masterCatalogItem.findMany({ where: { id: { in: pageIds } }, include: masterCatalogItemInclude })).map((item) => [item.id, item]),
     );

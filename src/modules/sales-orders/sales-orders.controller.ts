@@ -20,6 +20,7 @@ import {
   createSalesOrder,
   deliverSalesOrder,
   getSalesOrderById,
+  withStockLeft,
   listSalesOrders,
   dispatchSalesOrder,
   markSalesOrderReady,
@@ -134,7 +135,7 @@ export async function getSalesOrderController(req: Request, res: Response) {
   const driverReplacement = replacement
     ? { expectedDriverId: data.assignedDriverId, expectedAssignedAt: data.assignedAt?.toISOString(), poolOnly: replacement.poolOnly }
     : null;
-  return sendSuccess(res, 200, "Sales order fetched successfully", { ...await withFullOrderView(data), driverReplacement });
+  return sendSuccess(res, 200, "Sales order fetched successfully", { ...await withFullOrderView(await withStockLeft(data)), driverReplacement });
 }
 
 export async function updateSalesOrderController(req: Request, res: Response) {

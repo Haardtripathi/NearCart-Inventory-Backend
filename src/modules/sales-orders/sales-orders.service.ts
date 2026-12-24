@@ -455,6 +455,29 @@ export async function getSalesOrderById(organizationId: string, orderId: string)
   return order;
 }
 
+/**
+ * How much of each item the branch has left, while the shop still has to answer the order: it sees
+ * what is short before it taps "Confirm". Null when that can't stop it (stock isn't counted, or may
+ * go below zero), and left out once the customer has been asked about a shorter order.
+ */
+export async function withStockLeft<T extends Awaited<ReturnType<typeof getSalesOrderById>>>(order: T) {
+  if (!EDITABLE_ORDER_STATUSES.includes(order.status) || parsePartialFulfilment(order.deliveryAddress)) return order;
+
+  const balances = await prisma.inventoryBalance.findMany({
+    where: { organizationId: order.organizationId, branchId: order.branchId, variantId: { in: order.items.map((item) => item.variantId) } },
+    select: { variantId: true, onHand: true, reserved: true },
+  });
+  const left = new Map(balances.map((balance) => [balance.variantId, Math.max(0, Number(balance.onHand) - Number(balance.reserved))]));
+
+  return {
+    ...order,
+    items: order.items.map((item) => ({
+      ...item,
+      stockLeft: item.product.trackInventory && !item.product.allowNegativeStock && !item.product.deletedAt ? (left.get(item.variantId) ?? 0) : null,
+    })),
+  };
+}
+
 export async function updateSalesOrder(
   organizationId: string,
   orderId: string,

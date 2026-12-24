@@ -286,12 +286,12 @@ export async function arriveDriverOrder(driverId: string, orderId: string) {
 
   if (order.status !== SalesOrderStatus.READY) {
     throw ApiError.badRequest(
-      "Only orders that are READY (assigned but not yet picked up) can be marked arrived",
+      "This order isn't waiting for pickup any more",
     );
   }
 
   if (order.arrivedForPickupAt) {
-    throw ApiError.badRequest("Arrival for this order has already been recorded");
+    throw ApiError.badRequest("The shop already knows you're there");
   }
 
   const updated = await prisma.$transaction(async (tx) => {
@@ -313,7 +313,7 @@ export async function arriveDriverOrder(driverId: string, orderId: string) {
 
     if (count === 0) {
       throw ApiError.conflict(
-        "Order is no longer eligible for an arrival update — it may have changed state or already been marked arrived",
+        "This order has just changed. Check it again",
       );
     }
 
@@ -566,7 +566,7 @@ export async function pickupDriverOrder(driverId: string, orderId: string, photo
     return serializeDriverOrder(order);
   }
   if (order.status !== SalesOrderStatus.READY) {
-    throw ApiError.badRequest("Only orders that are READY can be picked up");
+    throw ApiError.badRequest("This order can't be picked up now. It may be cancelled or already picked up");
   }
   assertGoodsPaid(order, order.goodsPayments);
   if (!proof && (order.assignmentPackageProofRequired ?? env.DRIVER_PICKUP_PACKAGE_PROOF_REQUIRED)) {
@@ -672,7 +672,7 @@ export async function deliverDriverOrder(
     return serializeDriverOrder(order);
   }
   if (order.status !== SalesOrderStatus.OUT_FOR_DELIVERY) {
-    throw ApiError.badRequest("Only orders that are OUT_FOR_DELIVERY can be marked delivered");
+    throw ApiError.badRequest("This order isn't on its way. Pick it up first, or check if it was cancelled");
   }
   if (photos.length === 0 && (order.assignmentPhotosRequired ?? env.DRIVER_PHOTOS_REQUIRED)) {
     throw ApiError.badRequest("Take a photo of the order at the customer's door first.");
@@ -875,7 +875,7 @@ export async function declineDriverOrder(
   const missedOffer = options.reason === "TIMEOUT";
 
   if (order.status !== SalesOrderStatus.READY) {
-    throw ApiError.badRequest("Only orders that are READY (not yet picked up) can be declined");
+    throw ApiError.badRequest("This order can't be given back any more");
   }
 
   const declinedByDriverIds = Array.from(
@@ -901,7 +901,7 @@ export async function declineDriverOrder(
     });
 
     if (count === 0) {
-      throw ApiError.conflict("Order is no longer assigned to you — it may have already changed state");
+      throw ApiError.conflict("This order isn't yours any more");
     }
     refunds = await openGoodsRefunds(tx, driverId, [order], GoodsRefundReason.DRIVER_CHANGED);
 

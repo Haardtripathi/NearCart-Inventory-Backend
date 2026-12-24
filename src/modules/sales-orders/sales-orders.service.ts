@@ -520,7 +520,7 @@ export async function updateSalesOrder(
 
     if (count === 0) {
       throw ApiError.conflict(
-        "Order is no longer draft/pending — it may have changed status concurrently and can no longer be edited",
+        "This order has just changed and can't be edited any more",
       );
     }
 
@@ -727,7 +727,7 @@ export async function rejectSalesOrder(
   });
 
   if (count === 0) {
-    throw ApiError.conflict("Order is no longer draft/pending — it may have already been confirmed or rejected");
+    throw ApiError.conflict("This order has just changed. It may already be confirmed or rejected");
   }
 
   // A rejected order's open partial-fulfilment question is moot — clear it so NearCart stops
@@ -846,7 +846,7 @@ export async function cancelSalesOrder(
       });
 
       if (undeductedClaim.count === 0) {
-        throw ApiError.conflict("Order can no longer be cancelled — its status changed concurrently");
+        throw ApiError.conflict("This order can't be cancelled any more. It has just changed");
       }
     }
 
@@ -951,7 +951,7 @@ export async function deliverSalesOrder(organizationId: string, orderId: string,
     });
 
     if (count === 0) {
-      throw ApiError.conflict("Order is no longer in a deliverable state — it may have already been delivered or cancelled");
+      throw ApiError.conflict("This order has just changed. It may already be delivered or cancelled");
     }
 
     const delivered = await tx.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
@@ -1626,7 +1626,9 @@ export async function markSalesOrderReady(
   const order = await getSalesOrderById(organizationId, orderId);
 
   if (order.status !== SalesOrderStatus.CONFIRMED) {
-    throw ApiError.badRequest("Only confirmed orders can be marked ready");
+    throw ApiError.badRequest(
+      order.status === SalesOrderStatus.READY ? "This order is already marked ready" : "Only confirmed orders can be marked ready",
+    );
   }
 
   // "Let NearCart choose" is the default, so callers that send no choice (the web dashboard, older
@@ -1674,7 +1676,7 @@ export async function markSalesOrderReady(
     });
 
     if (count === 0) {
-      throw ApiError.conflict("Order is no longer confirmed — it may have already been marked ready");
+      throw ApiError.conflict("This order has just changed. It may already be marked ready");
     }
 
     const result = await tx.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
@@ -1966,7 +1968,7 @@ export async function assignDriverToSalesOrder(
   const order = await getSalesOrderById(organizationId, orderId);
 
   if (order.status !== SalesOrderStatus.READY) {
-    throw ApiError.badRequest("Only orders that are READY can be assigned to a driver");
+    throw ApiError.badRequest("Mark the order ready first, then choose a driver");
   }
 
   // A person hand-picking a driver for one part of a combined basket would split a trip the
@@ -2062,7 +2064,7 @@ export async function assignDriverToSalesOrder(
       });
 
       if (!stillReady) {
-        throw ApiError.conflict("Order is no longer READY — it may have already been assigned or its state changed");
+        throw ApiError.conflict("This order has just changed. It may already have a driver");
       }
 
       if (stillReady.assignedDriverId) {
@@ -2432,7 +2434,7 @@ export async function proposePartialFulfilment(
   });
 
   if (count === 0) {
-    throw ApiError.conflict("Order is no longer draft/pending — it may have been confirmed or rejected concurrently");
+    throw ApiError.conflict("This order has just changed. It may already be confirmed or rejected");
   }
 
   const updated = await getSalesOrderById(organizationId, orderId);
@@ -2696,7 +2698,7 @@ export async function acceptPartialFulfilment(
   });
 
   if (count === 0) {
-    throw ApiError.conflict("Order is no longer draft/pending — it may have been confirmed or cancelled concurrently");
+    throw ApiError.conflict("This order has just changed. It may already be confirmed or cancelled");
   }
 
   const accepted = await getSalesOrderById(organizationId, orderId);
@@ -2768,7 +2770,7 @@ async function closePartialFulfilment(
   });
 
   if (count === 0) {
-    throw ApiError.conflict("Order is no longer draft/pending — it may have been confirmed or cancelled concurrently");
+    throw ApiError.conflict("This order has just changed. It may already be confirmed or cancelled");
   }
 
   const cancelled = await cancelSalesOrder(organizationId, orderId, null);

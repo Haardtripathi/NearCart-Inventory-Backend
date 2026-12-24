@@ -23,6 +23,12 @@ const server = app.listen(env.PORT, () => {
   registerGoodsPaymentSweep();
 });
 
+// The phone apps keep a connection open and send on it every 10 to 15 seconds. Node closes an idle
+// one after 5 seconds, sometimes just as a request arrives: a driver's photo then failed with "Can't
+// reach NearCart". The header limit has to be a little longer than the idle limit.
+server.keepAliveTimeout = 75_000;
+server.headersTimeout = 80_000;
+
 server.on("error", (error: NodeJS.ErrnoException) => {
   if (error.code === "EADDRINUSE") {
     console.error(

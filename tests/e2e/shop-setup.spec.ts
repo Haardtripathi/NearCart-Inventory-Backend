@@ -74,12 +74,12 @@ describe("getting a new shop ready", () => {
         });
 
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    const issue = vi.spyOn(otp, "issueOtp").mockRejectedValueOnce(new Error("no mail today"));
+    const send = vi.spyOn(otp, "sendOtp").mockRejectedValueOnce(new Error("no mail today"));
     const failed = await signUp();
     expect(failed.status).toBe(201);
     expect(failed.body.data).toMatchObject({ requiresEmailVerification: true, codeSent: false });
 
-    issue.mockResolvedValueOnce("123456");
+    send.mockResolvedValueOnce();
     expect((await signUp()).body.data).toMatchObject({ requiresEmailVerification: true, codeSent: true });
     vi.restoreAllMocks();
   });

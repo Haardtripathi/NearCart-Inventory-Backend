@@ -3,12 +3,15 @@ import { Router } from "express";
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { authenticateDriver } from "../../middlewares/driverAuth.middleware";
+import { forgotPasswordSchema, resetPasswordWithCodeSchema } from "../auth/auth.validation";
 import {
   deleteDriverAccountController,
+  forgotDriverPasswordController,
   loginDriverController,
   logoutDriverController,
   refreshDriverTokenController,
   registerDriverController,
+  resetDriverPasswordController,
   sendDriverEmailOtpController,
   verifyDriverEmailOtpController,
 } from "./driver-auth.controller";
@@ -45,6 +48,16 @@ driverAuthRouter.post(
   authenticateDriver,
   validateRequest({ body: deleteDriverAccountSchema }),
   asyncHandler(deleteDriverAccountController),
+);
+driverAuthRouter.post(
+  "/forgot-password",
+  validateRequest({ body: forgotPasswordSchema }),
+  asyncHandler(forgotDriverPasswordController),
+);
+driverAuthRouter.post(
+  "/reset-password-code",
+  validateRequest({ body: resetPasswordWithCodeSchema }),
+  asyncHandler(resetDriverPasswordController),
 );
 // Email OTP verification — an ADDITIONAL trust signal alongside (not a replacement for) the
 // admin manual-review gate above. Deliberately unauthenticated (identify the driver by `email` in

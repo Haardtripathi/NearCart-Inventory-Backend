@@ -30,6 +30,16 @@ export function shouldRenewAuthToken(
   return !passwordChangedAt || token.iat >= Math.floor(passwordChangedAt.getTime() / 1000);
 }
 
+/** Requests already on their way when the password changed still count for this long. */
+const PASSWORD_CHANGE_GRACE_SECONDS = 60;
+
+/** A login from before the last password change ends with it, on every device. */
+export function isOlderThanPassword(token: Pick<DecodedAuthToken, "iat">, passwordChangedAt: Date | null, now = Date.now()) {
+  if (!passwordChangedAt || !token.iat) return false;
+  const changedAt = Math.floor(passwordChangedAt.getTime() / 1000);
+  return token.iat < changedAt && now / 1000 - changedAt > PASSWORD_CHANGE_GRACE_SECONDS;
+}
+
 export function signAuthToken(payload: JwtAuthPayload) {
   return jwt.sign({ ...payload, jti: randomUUID() }, env.JWT_SECRET, {
     expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions["expiresIn"],

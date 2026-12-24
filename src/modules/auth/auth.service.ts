@@ -16,7 +16,7 @@ import { syncEntityFieldTranslations } from "../../utils/entityFieldTranslations
 import { signAuthToken } from "../../utils/jwt";
 import { createLocaleContext, type LocaleContext, serializeLocalizedEntity } from "../../utils/localization";
 import { renderOtpEmail, sendMail } from "../../utils/mailer";
-import { issueOtp, verifyOtp } from "../../utils/otp";
+import { sendOtp, sendPasswordCode, verifyOtp } from "../../utils/otp";
 import {
   getUserActionTokenByRawToken,
   markUserActionTokenUsed,
@@ -588,6 +588,60 @@ export async function resetPasswordWithToken(
   return completeCredentialFlow(input.token, UserActionTokenPurpose.PASSWORD_RESET, input.password, meta, localeContext);
 }
 
+const PASSWORD_OTP_PURPOSE = "password-reset";
+
+/** "Forgot password?": emails a code. The answer is the same whether or not the account exists. */
+export async function requestPasswordCode(input: { email: string }) {
+  const email = normalizeEmail(input.email);
+  const user = await prisma.user.findUnique({ where: { email }, select: { id: true, isActive: true } });
+  if (user?.isActive) {
+    await sendPasswordCode(PASSWORD_OTP_PURPOSE, user.id, email);
+  }
+  return { sent: true };
+}
+
+/**
+ * Sets a new password with the emailed code. The code proves who owns the inbox, so it also counts
+ * as verifying the email, and as accepting an invitation whose link was lost. Every login from
+ * before ends (see isOlderThanPassword).
+ */
+export async function resetPasswordWithCode(input: { email: string; code: string; password: string }, meta: RequestMeta) {
+  const user = await prisma.user.findUnique({
+    where: { email: normalizeEmail(input.email) },
+    select: { id: true, isActive: true, passwordSetupRequired: true },
+  });
+  if (!user?.isActive) {
+    throw ApiError.badRequest("This code has expired or was not requested. Please request a new one.");
+  }
+  await verifyOtp(PASSWORD_OTP_PURPOSE, user.id, input.code);
+
+  const passwordHash = await bcrypt.hash(input.password, 12);
+  const now = new Date();
+  await prisma.$transaction(async (tx) => {
+    await tx.user.update({
+      where: { id: user.id },
+      data: { passwordHash, passwordSetupRequired: false, passwordChangedAt: now, emailVerified: true },
+    });
+    if (user.passwordSetupRequired) {
+      await tx.organizationMembership.updateMany({
+        where: { userId: user.id, status: MembershipStatus.INVITED },
+        data: { status: MembershipStatus.ACTIVE, acceptedAt: now },
+      });
+    }
+    await createAuditLog(tx, {
+      actorUserId: user.id,
+      action: AuditAction.UPDATE,
+      entityType: "User",
+      entityId: user.id,
+      after: { purpose: "PASSWORD_RESET_CODE", completedAt: now },
+      ipAddress: meta.ipAddress,
+      userAgent: meta.userAgent,
+    });
+  }, INTERACTIVE_TRANSACTION_OPTIONS);
+
+  return { success: true };
+}
+
 export async function changePassword(userId: string, input: ChangePasswordInput) {
   const user = await prisma.user.findUnique({
     where: {
@@ -739,15 +793,13 @@ export async function sendEmailVerificationOtp(input: { email: string }) {
     return { sent: true };
   }
 
-  const code = await issueOtp(EMAIL_VERIFY_OTP_PURPOSE, user.id);
-  const { html, text } = renderOtpEmail({ code, ttlMinutes: env.OTP_TTL_MINUTES });
-
-  await sendMail({
-    to: email,
-    subject: "Verify your NearCart Inventory email",
-    html,
-    text,
-  });
+  await sendOtp(EMAIL_VERIFY_OTP_PURPOSE, user.id, (code) =>
+    sendMail({
+      to: email,
+      subject: "Verify your NearCart Partner email",
+      ...renderOtpEmail({ code, ttlMinutes: env.OTP_TTL_MINUTES }),
+    }),
+  );
 
   return { sent: true };
 }

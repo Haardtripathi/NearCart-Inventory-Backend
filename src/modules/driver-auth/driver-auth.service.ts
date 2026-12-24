@@ -11,7 +11,7 @@ import {
   rotateDriverRefreshSession,
 } from "../../utils/driverRefreshToken";
 import { renderOtpEmail, sendMail } from "../../utils/mailer";
-import { issueOtp, verifyOtp } from "../../utils/otp";
+import { sendOtp, sendPasswordCode, verifyOtp } from "../../utils/otp";
 import { accountPhoneVariants, toAccountPhone } from "../../utils/phone";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { removeDeviceToken } from "../../services/device-tokens.service";
@@ -320,17 +320,50 @@ export async function sendDriverEmailVerificationOtp(input: { email: string }) {
     return { sent: true };
   }
 
-  const code = await issueOtp(DRIVER_EMAIL_VERIFY_OTP_PURPOSE, driver.id);
-  const { html, text } = renderOtpEmail({ code, ttlMinutes: env.OTP_TTL_MINUTES });
-
-  await sendMail({
-    to: email,
-    subject: "Verify your NearCart Driver email",
-    html,
-    text,
-  });
+  await sendOtp(DRIVER_EMAIL_VERIFY_OTP_PURPOSE, driver.id, (code) =>
+    sendMail({
+      to: email,
+      subject: "Verify your NearCart Driver email",
+      ...renderOtpEmail({ code, ttlMinutes: env.OTP_TTL_MINUTES }),
+    }),
+  );
 
   return { sent: true };
+}
+
+const DRIVER_PASSWORD_OTP_PURPOSE = "driver-password-reset";
+
+/** "Forgot password?" for a driver. The answer is the same whether or not the account exists. */
+export async function requestDriverPasswordCode(input: { email: string }) {
+  const email = normalizeEmail(input.email);
+  const driver = email ? await prisma.driver.findUnique({ where: { email }, select: { id: true } }) : null;
+  if (driver && email) {
+    await sendPasswordCode(DRIVER_PASSWORD_OTP_PURPOSE, driver.id, email);
+  }
+  return { sent: true };
+}
+
+/** Sets a new password with the emailed code, and signs the driver out everywhere else. */
+export async function resetDriverPasswordWithCode(input: { email: string; code: string; password: string }) {
+  const email = normalizeEmail(input.email);
+  const driver = email ? await prisma.driver.findUnique({ where: { email }, select: { id: true } }) : null;
+  if (!driver) {
+    throw ApiError.badRequest("This code has expired or was not requested. Please request a new one.");
+  }
+  await verifyOtp(DRIVER_PASSWORD_OTP_PURPOSE, driver.id, input.code);
+
+  const passwordHash = await bcrypt.hash(input.password, 12);
+  await prisma.$transaction([
+    prisma.driver.update({ where: { id: driver.id }, data: { passwordHash, emailVerified: true } }),
+    prisma.driverRefreshToken.deleteMany({ where: { driverId: driver.id } }),
+  ]);
+  await createAuditLog(prisma, {
+    action: AuditAction.UPDATE,
+    entityType: "Driver",
+    entityId: driver.id,
+    after: { purpose: "PASSWORD_RESET_CODE" },
+  });
+  return { success: true };
 }
 
 export async function verifyDriverEmailVerificationOtp(input: { email: string; code: string }) {

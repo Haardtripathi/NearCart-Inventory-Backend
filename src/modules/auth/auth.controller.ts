@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { UserRole } from "@prisma/client";
 
 import { sendSuccess } from "../../utils/ApiResponse";
+import { RENEWED_TOKEN_HEADER, signAuthToken } from "../../utils/jwt";
 import { resolveLocaleContext } from "../../utils/localization";
 import { getRequestMeta } from "../../utils/request";
 import { blacklistToken } from "../../utils/tokenBlacklist";
@@ -12,6 +13,8 @@ import {
   getMe,
   login,
   registerOrganizationOwner,
+  requestPasswordCode,
+  resetPasswordWithCode,
   resetPasswordWithToken,
   sendEmailVerificationOtp,
   updateMyPreferences,
@@ -52,7 +55,21 @@ export async function resetPasswordController(req: Request, res: Response) {
 
 export async function changePasswordController(req: Request, res: Response) {
   const data = await changePassword(req.auth!.userId, req.body);
+  // Every login from before ends now; this device goes on with a new one.
+  const { userId, activeOrganizationId, role } = req.auth!;
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader(RENEWED_TOKEN_HEADER, signAuthToken({ userId, activeOrganizationId, role }));
   return sendSuccess(res, 200, "Password changed successfully", data);
+}
+
+export async function forgotPasswordController(req: Request, res: Response) {
+  const data = await requestPasswordCode(req.body);
+  return sendSuccess(res, 200, "If this email has an account, a code is on its way", data);
+}
+
+export async function resetPasswordWithCodeController(req: Request, res: Response) {
+  const data = await resetPasswordWithCode(req.body, getRequestMeta(req));
+  return sendSuccess(res, 200, "Password changed", data);
 }
 
 export async function updateMyPreferencesController(req: Request, res: Response) {

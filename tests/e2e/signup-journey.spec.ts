@@ -7,9 +7,9 @@ const outside = vi.hoisted(() => ({ code: "482913", issued: vi.fn(), upload: vi.
 
 // The test environment has no Redis, Cloudinary or photo check.
 vi.mock("../../src/utils/otp", () => ({
-  issueOtp: async (_purpose: string, subject: string) => {
+  sendOtp: async (_purpose: string, subject: string, send: (code: string) => Promise<unknown>) => {
     outside.issued(subject);
-    return outside.code;
+    await send(outside.code);
   },
   verifyOtp: async (_purpose: string, _subject: string, code: string) => {
     const { ApiError } = await import("../../src/utils/ApiError");

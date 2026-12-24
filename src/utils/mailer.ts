@@ -228,6 +228,22 @@ export function renderNoticeEmail(input: { heading: string; lines: string[] }) {
   return { html, text: [input.heading, ...input.lines].join("\n\n") };
 }
 
+/** The emailed code of "Forgot password?". */
+export function renderPasswordCodeEmail(input: { code: string; ttlMinutes: number }) {
+  const html = `
+    <div style="font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 0 auto;">
+      <h2>Choose a new password</h2>
+      <p>Enter this code in the app to choose a new password. It expires in ${input.ttlMinutes} minutes.</p>
+      <p style="font-size:32px;font-weight:700;letter-spacing:6px;">${input.code}</p>
+      <p>Never share this code: NearCart will not ask you for it. If you did not ask for a new password, ignore this email and your password stays as it is.</p>
+    </div>
+  `;
+
+  const text = `Your code to choose a new password is ${input.code}. It expires in ${input.ttlMinutes} minutes.\n\nNever share this code: NearCart will not ask you for it. If you did not ask for a new password, ignore this email and your password stays as it is.`;
+
+  return { html, text };
+}
+
 export function renderOtpEmail(input: { code: string; ttlMinutes: number }) {
   const html = `
     <div style="font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 0 auto;">

@@ -11,7 +11,9 @@ import {
   logoutController,
   meController,
   registerOrganizationOwnerController,
+  forgotPasswordController,
   resetPasswordController,
+  resetPasswordWithCodeController,
   sendEmailOtpController,
   updateMyPreferencesController,
   verifyEmailOtpController,
@@ -22,7 +24,9 @@ import {
   completeAccountSetupSchema,
   loginSchema,
   registerOrganizationOwnerSchema,
+  forgotPasswordSchema,
   resetPasswordSchema,
+  resetPasswordWithCodeSchema,
   sendEmailOtpSchema,
   updateMyPreferencesSchema,
   verifyEmailOtpSchema,
@@ -47,6 +51,10 @@ authRouter.post(
   asyncHandler(completeAccountSetupController),
 );
 authRouter.post("/reset-password", validateRequest({ body: resetPasswordSchema }), asyncHandler(resetPasswordController));
+// "Forgot password?" in the Partner app and the shop website. (/reset-password above is the link an
+// admin makes for a staff member.)
+authRouter.post("/forgot-password", validateRequest({ body: forgotPasswordSchema }), asyncHandler(forgotPasswordController));
+authRouter.post("/reset-password-code", validateRequest({ body: resetPasswordWithCodeSchema }), asyncHandler(resetPasswordWithCodeController));
 authRouter.post("/send-otp", validateRequest({ body: sendEmailOtpSchema }), asyncHandler(sendEmailOtpController));
 authRouter.post("/verify-otp", validateRequest({ body: verifyEmailOtpSchema }), asyncHandler(verifyEmailOtpController));
 authRouter.post("/logout", authenticate, asyncHandler(logoutController));

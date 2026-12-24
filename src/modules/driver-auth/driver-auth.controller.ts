@@ -8,6 +8,8 @@ import {
   logoutDriver,
   refreshDriverSession,
   registerDriver,
+  requestDriverPasswordCode,
+  resetDriverPasswordWithCode,
   sendDriverEmailVerificationOtp,
   verifyDriverEmailVerificationOtp,
 } from "./driver-auth.service";
@@ -79,6 +81,16 @@ export async function logoutDriverController(req: Request, res: Response) {
 export async function sendDriverEmailOtpController(req: Request, res: Response) {
   const data = await sendDriverEmailVerificationOtp(req.body);
   return sendSuccess(res, 200, "If this email exists, a verification code has been sent", data);
+}
+
+export async function forgotDriverPasswordController(req: Request, res: Response) {
+  const data = await requestDriverPasswordCode(req.body);
+  return sendSuccess(res, 200, "If this email has an account, a code is on its way", data);
+}
+
+export async function resetDriverPasswordController(req: Request, res: Response) {
+  const data = await resetDriverPasswordWithCode(req.body);
+  return sendSuccess(res, 200, "Password changed", data);
 }
 
 export async function verifyDriverEmailOtpController(req: Request, res: Response) {

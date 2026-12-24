@@ -83,6 +83,17 @@ export const sendEmailOtpSchema = z.object({
   email: z.string().trim().email(),
 });
 
+// bcrypt only looks at the first 72 bytes.
+const newPassword = z.string().min(8, "Use at least 8 characters").max(72, "Use at most 72 characters");
+
+export const forgotPasswordSchema = z.object({ email: z.string().trim().email() });
+
+export const resetPasswordWithCodeSchema = z.object({
+  email: z.string().trim().email(),
+  code: z.string().trim().length(6),
+  password: newPassword,
+});
+
 export const verifyEmailOtpSchema = z.object({
   email: z.string().trim().email(),
   code: z.string().trim().length(6),

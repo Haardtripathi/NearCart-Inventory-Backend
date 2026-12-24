@@ -3,7 +3,7 @@ import { UserRole } from "@prisma/client";
 
 import { prisma } from "../config/prisma";
 import { ApiError } from "../utils/ApiError";
-import { RENEWED_TOKEN_HEADER, shouldRenewAuthToken, signAuthToken, verifyAuthToken } from "../utils/jwt";
+import { RENEWED_TOKEN_HEADER, shouldRenewAuthToken, signAuthToken, verifyAuthToken, isOlderThanPassword } from "../utils/jwt";
 import { isTokenBlacklisted } from "../utils/tokenBlacklist";
 
 export async function authenticate(req: Request, res: Response, next: NextFunction) {
@@ -45,6 +45,9 @@ export async function authenticate(req: Request, res: Response, next: NextFuncti
 
     if (!user || !user.isActive) {
       throw ApiError.unauthorized("User is inactive or does not exist");
+    }
+    if (isOlderThanPassword(payload, user.passwordChangedAt)) {
+      throw ApiError.unauthorized("Your password was changed. Please log in again.");
     }
 
     req.auth = {

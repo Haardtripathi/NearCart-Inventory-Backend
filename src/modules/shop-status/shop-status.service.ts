@@ -1,11 +1,11 @@
-import { AuditAction } from "@prisma/client";
+import { AuditAction, ProductStatus } from "@prisma/client";
 
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
 import { ApiError } from "../../utils/ApiError";
 import { normalizeBranchAccess, resolveBranchFilter } from "../../utils/branchAccess";
 import { createAuditLog } from "../audit/audit.service";
-import { listingMissingError, syncNearCartListings } from "./nearcart-listing.service";
+import { listingGaps, listingMissingError, syncNearCartListings } from "./nearcart-listing.service";
 import type { UpdateShopStatusInput } from "./shop-status.validation";
 
 /**
@@ -170,6 +170,59 @@ export async function getShopStatus(
   }
 
   return { items, canUpdateAll: canUpdateAllListed(membershipBranchAccess, requestedBranchId) };
+}
+
+/** The marketplace leaves out anything cheaper than this (see modules/marketplace). */
+const LOWEST_SALE_PRICE = 0.5;
+
+/**
+ * What a new shop still has to do before customers can buy from it: the shop photo, the details
+ * NearCart needs to list it, products, and at least one of them with a price and stock. NearCart's
+ * own approval is not here; clients already have it from getShopStatus. null for a business
+ * without a store (a warehouse only), which is never listed.
+ */
+export async function getShopSetup(organizationId: string, membershipBranchAccess: unknown | undefined, requestedBranchId?: string) {
+  const branchFilter = resolveBranchFilter(membershipBranchAccess, requestedBranchId);
+  const branches = await prisma.branch.findMany({
+    where: {
+      organizationId,
+      deletedAt: null,
+      isActive: true,
+      type: { in: ["STORE", "DARK_STORE"] },
+      ...(branchFilter ? { id: Array.isArray(branchFilter) ? { in: branchFilter } : branchFilter } : {}),
+    },
+    include: { organization: { select: { phone: true } } },
+    orderBy: { createdAt: "asc" },
+  });
+  if (branches.length === 0) return null;
+
+  // One branch ready to be listed is enough to start selling; the others are the owner's choice.
+  const gaps = branches.map((branch) => listingGaps(branch, branch.organization.phone));
+  const missing = gaps.reduce((least, gap) => (gap.length < least.length ? gap : least));
+
+  const priced = {
+    organizationId,
+    deletedAt: null,
+    isActive: true,
+    sellingPrice: { gte: LOWEST_SALE_PRICE },
+    product: { deletedAt: null, status: ProductStatus.ACTIVE },
+  };
+  const [products, anyPriced, onSale] = await Promise.all([
+    prisma.product.count({ where: { organizationId, deletedAt: null, status: ProductStatus.ACTIVE } }),
+    prisma.productVariant.findFirst({ where: priced, select: { id: true } }),
+    prisma.productVariant.findFirst({
+      where: {
+        ...priced,
+        OR: [
+          { balances: { some: { branchId: { in: branches.map((branch) => branch.id) }, onHand: { gt: 0 } } } },
+          { product: { OR: [{ trackInventory: false }, { allowNegativeStock: true }] } },
+        ],
+      },
+      select: { id: true },
+    }),
+  ]);
+
+  return { photo: branches.some((branch) => Boolean(branch.shopPhotoUrl)), missing, products, priced: Boolean(anyPriced), onSale: Boolean(onSale) };
 }
 
 /**

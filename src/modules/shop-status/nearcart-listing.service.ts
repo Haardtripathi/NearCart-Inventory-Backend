@@ -1,4 +1,4 @@
-import { OrganizationStatus, UserRole } from "@prisma/client";
+import { OrganizationStatus, UserRole, type Branch } from "@prisma/client";
 
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
@@ -27,6 +27,18 @@ export interface ListingSyncResult {
   changed: boolean;
   /** What the owner still has to fill in before the shop can be listed, in plain words. */
   missing: string[];
+}
+
+type ListingBranch = Pick<Branch, "phone" | "addressLine1" | "city" | "postalCode" | "latitude" | "longitude">;
+
+/** What a branch still needs before NearCart can list it, in plain words. */
+export function listingGaps(branch: ListingBranch, organizationPhone: string | null): string[] {
+  return [
+    branch.phone ?? organizationPhone ? null : "phone number",
+    branch.addressLine1 && branch.city ? null : "address",
+    branch.postalCode ? null : "pincode",
+    branch.latitude !== null && branch.longitude !== null ? null : "location on the map",
+  ].filter((gap): gap is string => gap !== null);
 }
 
 export async function syncNearCartListings(
@@ -77,12 +89,7 @@ export async function syncNearCartListings(
 
   for (const branch of toSend) {
     const phone = branch.phone ?? organization.phone;
-    const gaps = [
-      phone ? null : "phone number",
-      branch.addressLine1 && branch.city ? null : "address",
-      branch.postalCode ? null : "pincode",
-      branch.latitude !== null && branch.longitude !== null ? null : "location on the map",
-    ].filter((gap): gap is string => gap !== null);
+    const gaps = listingGaps(branch, organization.phone);
     if (gaps.length > 0) {
       gaps.forEach((gap) => missing.add(gap));
       continue;

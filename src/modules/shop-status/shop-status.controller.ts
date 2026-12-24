@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 
 import { sendSuccess } from "../../utils/ApiResponse";
-import { getShopStatus, updateShopStatus } from "./shop-status.service";
+import { getShopSetup, getShopStatus, updateShopStatus } from "./shop-status.service";
 
 export async function getShopStatusController(req: Request, res: Response) {
   const data = await getShopStatus(
@@ -10,6 +10,15 @@ export async function getShopStatusController(req: Request, res: Response) {
     (req.query as { branchId?: string }).branchId,
   );
   return sendSuccess(res, 200, "Shop status fetched successfully", data);
+}
+
+export async function getShopSetupController(req: Request, res: Response) {
+  const data = await getShopSetup(
+    req.auth!.activeOrganizationId!,
+    req.membership?.branchAccess,
+    (req.query as { branchId?: string }).branchId,
+  );
+  return sendSuccess(res, 200, "Shop setup fetched successfully", data);
 }
 
 export async function updateShopStatusController(req: Request, res: Response) {

@@ -213,6 +213,12 @@ export const shopOpenReminderBodySchema = z
   .optional()
   .default({});
 
+/** NearCart's admin decided on a shop's listing. Only ids and the answer: the wording is ours. */
+export const listingDecisionBodySchema = z.object({
+  branchId: trimmedString,
+  decision: z.enum(["APPROVED", "REJECTED"]),
+});
+
 // Optional body of the bridge cancel. No body / no reason = a customer cancel, allowed only while
 // the order is pending (what an older NearCart, which sends nothing, gets). SYNC_RETRY = NearCart's
 // retry sweep re-sending a customer cancel it had already accepted — see cancelBridgedSalesOrder.

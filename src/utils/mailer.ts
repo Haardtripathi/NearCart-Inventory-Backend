@@ -216,6 +216,18 @@ export function renderActionLinkEmail(input: { heading: string; intro: string; a
   return { html, text };
 }
 
+/** A plain message: a heading and a few paragraphs. */
+export function renderNoticeEmail(input: { heading: string; lines: string[] }) {
+  const safe = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const html = `
+    <div style="font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 0 auto;">
+      <h2>${safe(input.heading)}</h2>
+      ${input.lines.map((line) => `<p>${safe(line)}</p>`).join("\n      ")}
+    </div>
+  `;
+  return { html, text: [input.heading, ...input.lines].join("\n\n") };
+}
+
 export function renderOtpEmail(input: { code: string; ttlMinutes: number }) {
   const html = `
     <div style="font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 0 auto;">

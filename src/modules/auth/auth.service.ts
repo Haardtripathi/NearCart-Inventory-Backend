@@ -488,14 +488,18 @@ export async function registerOrganizationOwner(
   //
   // The account is already saved, so a mail or Redis hiccup must not report the sign-up as failed
   // (trying again only said the email was taken). The verify screen can send another code.
+  let codeSent = true;
   try {
     await sendEmailVerificationOtp({ email });
   } catch (error) {
+    codeSent = false;
     console.error("[auth] Could not send the first verification code after sign-up", error);
   }
 
   return {
     requiresEmailVerification: true as const,
+    /** false: the account exists but no code is on its way, so the client offers to send one. */
+    codeSent,
     email,
     fullName: input.fullName.trim(),
     organizationId: created.organizationId,

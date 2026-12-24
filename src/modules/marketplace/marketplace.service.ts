@@ -48,6 +48,7 @@ import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service"
 import { plannerConfig } from "../dispatch/dispatch.service";
 import { evaluateRoute, remainingTripStops, type PlannerStop } from "../dispatch/dispatch.planner";
 import { recordNotificationLog } from "../notifications/notifications.service";
+import { renderNoticeEmail, sendMail } from "../../utils/mailer";
 import { sendPushToOrgStaff, sendPushToTokens } from "../../services/push-notification.service";
 import { MANAGER_ROLES } from "../../constants/roles";
 import { hasBranchAccess } from "../../utils/branchAccess";
@@ -2070,6 +2071,56 @@ export async function sendShopOpenReminder(organizationId: string, input: { bran
   }
 
   return { organizationId, notified: true as const, recipients };
+}
+
+/**
+ * NearCart's admin approved a shop's listing, or turned it down: tells the people who run the shop,
+ * who until now only found out by opening the app. An alert in the Partner app, a push, and an
+ * email to the owner.
+ */
+export async function announceListingDecision(organizationId: string, input: { branchId: string; decision: "APPROVED" | "REJECTED" }) {
+  const branch = await prisma.branch.findFirst({
+    where: { id: input.branchId, organizationId, deletedAt: null, organization: { status: "ACTIVE", deletedAt: null } },
+    select: { id: true, name: true, organization: { select: { name: true, _count: { select: { branches: { where: { deletedAt: null } } } } } } },
+  });
+  if (!branch) {
+    throw ApiError.notFound("No active shop found for this branch");
+  }
+
+  const shopName = branch.organization._count.branches > 1 ? `${branch.organization.name} (${branch.name})` : branch.organization.name;
+  const approved = input.decision === "APPROVED";
+  const title = approved ? "Your shop is on NearCart" : "Your shop wasn't approved for NearCart";
+  const body = approved
+    ? `${shopName} is approved. Open it for today in the app so customers near you can order.`
+    : `Customers can't see ${shopName}. Contact NearCart support to find out why.`;
+  const data = { type: "SHOP_LISTING", organizationId };
+
+  const managers = (
+    await prisma.organizationMembership.findMany({
+      where: { organizationId, status: "ACTIVE", role: { in: [...MANAGER_ROLES] } },
+      select: { userId: true, role: true, branchAccess: true, user: { select: { email: true, isActive: true } } },
+      orderBy: { createdAt: "asc" },
+    })
+  ).filter((membership) => membership.user.isActive && hasBranchAccess(membership.branchAccess, branch.id));
+
+  await recordNotificationLog(prisma, { organizationId, type: "SHOP_LISTING", title, body, data, branchId: branch.id });
+
+  const tokens = await prisma.deviceToken.findMany({
+    where: { ownerType: "USER", ownerId: { in: managers.map((membership) => membership.userId) } },
+    select: { expoPushToken: true },
+  });
+  if (tokens.length > 0) {
+    void sendPushToTokens({ tokens: tokens.map((row) => row.expoPushToken), title, body, data, channelId: "order_alert" });
+  }
+
+  const owner = managers.find((membership) => membership.role === "ORG_ADMIN");
+  if (owner) {
+    void sendMail({ to: owner.user.email, subject: title, ...renderNoticeEmail({ heading: title, lines: [body] }) }).catch((error) =>
+      console.warn(`[marketplace] Could not email the listing decision for branch ${branch.id}`, error),
+    );
+  }
+
+  return { organizationId, branchId: branch.id, decision: input.decision };
 }
 
 /** "Add more items" after checkout, relayed by NearCart — see sales-orders/add-items.service.ts. */

@@ -20,6 +20,7 @@ import {
   searchMarketplace,
   respondToPartialFulfilment,
   respondToPhotoItems,
+  announceListingDecision,
   sendShopOpenReminder,
 } from "./marketplace.service";
 
@@ -131,6 +132,11 @@ export async function getBranchActiveOrderCountController(req: Request, res: Res
 export async function sendShopOpenReminderController(req: Request, res: Response) {
   const data = await sendShopOpenReminder(req.params.organizationId!, req.body ?? {});
   return sendSuccess(res, 200, "Shop-open reminder sent", data);
+}
+
+export async function listingDecisionController(req: Request, res: Response) {
+  const data = await announceListingDecision(req.params.organizationId!, req.body);
+  return sendSuccess(res, 200, "Listing decision sent", data);
 }
 
 export async function respondToPartialFulfilmentController(req: Request, res: Response) {

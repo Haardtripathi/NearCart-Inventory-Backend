@@ -18,6 +18,7 @@ import {
   respondToPartialFulfilmentController,
   respondToPhotoItemsController,
   searchMarketplaceController,
+  listingDecisionController,
   sendShopOpenReminderController,
 } from "./marketplace.controller";
 import {
@@ -32,6 +33,7 @@ import {
   marketplaceSearchSchema,
   organizationBranchParamSchema,
   organizationParamSchema,
+  listingDecisionBodySchema,
   shopOpenReminderBodySchema,
   organizationExternalOrderIdParamSchema,
   partialFulfilmentResponseSchema,
@@ -171,6 +173,12 @@ marketplaceRouter.use(
     organizationId: req.params.organizationId!,
     externalOrderId: req.params.externalOrderId!,
   })),
+);
+
+marketplaceRouter.post(
+  "/organizations/:organizationId/listing-decision",
+  validateRequest({ params: organizationParamSchema, body: listingDecisionBodySchema }),
+  asyncHandler(listingDecisionController),
 );
 
 marketplaceRouter.post(

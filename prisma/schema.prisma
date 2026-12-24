@@ -287,6 +287,8 @@ enum NotificationLogType {
   // Money between the driver and the shop at pickup (modules/goods-payments): "did you get it?",
   // "give it back". TEXT column, so no DDL, like the values above.
   GOODS_PAYMENT
+  // NearCart's admin approved the shop's listing, or turned it down. TEXT column, so no DDL.
+  SHOP_LISTING
 }
 
 model NotificationLog {

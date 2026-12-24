@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const outside = vi.hoisted(() => ({ code: "482913", issued: vi.fn(), upload: vi.fn() }));
 
-// The test environment has no Redis or Cloudinary.
+// The test environment has no Redis, Cloudinary or photo check.
 vi.mock("../../src/utils/otp", () => ({
   issueOtp: async (_purpose: string, subject: string) => {
     outside.issued(subject);
@@ -21,6 +21,17 @@ vi.mock("../../src/modules/uploads/uploads.service", async (original) => ({
   ...(await original<object>()),
   uploadImageToCloudinary: outside.upload,
 }));
+vi.mock("../../src/services/replicate.service", async (original) => ({
+  ...(await original<object>()),
+  isReplicateConfigured: () => true,
+  assessShopPhoto: async () => ({ clarityOk: true, nameDetectedInPhoto: null, reasons: [] }),
+  assessVehiclePhoto: async () => ({ clarityOk: true, plateDetected: true, plateText: "GJ01AB1234", reasons: [] }),
+  extractLicenseFields: async () => ({
+    clarityOk: true,
+    extracted: { name: "New Driver", licenseNumber: "GJ0120200012345", dob: "1995-01-01", expiry: "2035-01-01" },
+    reasons: [],
+  }),
+}));
 
 import { app } from "../../src/app";
 import { getOrCreateIndustryId, getSuperAdminToken } from "../helpers/auth";
@@ -29,6 +40,8 @@ import { uniqueSuffix } from "../helpers/ids";
 const PHOTO_URL = "https://res.cloudinary.com/demo/image/upload/v1/shop.jpg";
 const PASSWORD = "OwnerPass123!";
 const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0xff, 0xd9]);
+/** What some phone cameras produce: more than the 5 MB allowed for other pictures. */
+const CAMERA_PHOTO = Buffer.concat([JPEG, Buffer.alloc(6 * 1024 * 1024)]);
 
 beforeEach(() => {
   outside.issued.mockClear();
@@ -88,6 +101,20 @@ describe("signing up", () => {
     expect(saved.body.data).toMatchObject({ addressLine1: "12 Main Road", shopPhotoUrl: PHOTO_URL });
   });
 
+  it("takes a big camera photo of the shop front, and refuses one over 10 MB", async () => {
+    const { headers, branch } = await signUpOwner();
+    const send = (photo: Buffer) =>
+      request(app)
+        .post(`/api/branches/${branch.id}/verification/photo`)
+        .set(headers)
+        .attach("photo", photo, { filename: "shop.jpg", contentType: "image/jpeg" });
+
+    expect((await send(CAMERA_PHOTO)).status).toBe(200);
+    const tooBig = await send(Buffer.alloc(10 * 1024 * 1024 + 1));
+    expect(tooBig.status).toBe(400);
+    expect(tooBig.body.message).toBe("Photo must be smaller than 10MB");
+  });
+
   it("one shop's login can't add a photo to another shop", async () => {
     const first = await signUpOwner();
     outside.issued.mockClear();
@@ -114,6 +141,15 @@ describe("signing up", () => {
 
     expect((await request(app).post("/api/driver-auth/otp/send").send({ email })).status).toBe(200);
     expect((await request(app).post("/api/driver-auth/otp/verify").send({ email, code: outside.code })).status).toBe(200);
+
+    // Vehicle and licence photos are added while the driver still waits for approval.
+    for (const step of ["vehicle-photo", "license"]) {
+      const photo = await request(app)
+        .post(`/api/driver/verification/${step}`)
+        .set("Authorization", `Bearer ${registered.body.verificationToken}`)
+        .attach("photo", CAMERA_PHOTO, { filename: "camera.jpg", contentType: "image/jpeg" });
+      expect(photo.status, `${step}: ${photo.body.message}`).toBe(200);
+    }
 
     const login = () => request(app).post("/api/driver-auth/login").send({ phone, password: PASSWORD });
     expect((await login()).status).toBe(403);

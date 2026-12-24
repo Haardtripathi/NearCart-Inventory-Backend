@@ -2,11 +2,11 @@ import type { NextFunction, Request, Response } from "express";
 import { Router } from "express";
 import multer from "multer";
 
-import { env } from "../../config/env";
 import { authenticateDriver } from "../../middlewares/driverAuth.middleware";
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { ApiError } from "../../utils/ApiError";
+import { CAMERA_PHOTO_MAX_BYTES, CAMERA_PHOTO_TOO_BIG } from "../../utils/cameraPhoto";
 import { deviceTokenSchema } from "../../utils/validation";
 import {
   acceptDriverOrderController,
@@ -48,12 +48,10 @@ driverOrdersRouter.use(trackDriverClientCaps);
 // pickup and delivery photos get streamed straight to Cloudinary, never touching disk. Wired via
 // a small wrapper (not the plain multer middleware) so a bad/oversized upload here degrades to a
 // clean 400 instead of an unhandled multer error, same as that other route.
-// A phone camera can go past the general 5 MB limit, and a refused photo would strand the driver.
-const DRIVER_PHOTO_MAX_BYTES = Math.max(env.IMAGE_UPLOAD_MAX_BYTES, 10 * 1024 * 1024);
 const DRIVER_PHOTOS_MAX = 5;
 const driverPhotoUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: DRIVER_PHOTO_MAX_BYTES, files: DRIVER_PHOTOS_MAX, fields: 1, fieldSize: 8 * 1024 },
+  limits: { fileSize: CAMERA_PHOTO_MAX_BYTES, files: DRIVER_PHOTOS_MAX, fields: 1, fieldSize: 8 * 1024 },
   fileFilter: (_req, file, callback) => {
     if (!file.mimetype.startsWith("image/")) {
       callback(ApiError.badRequest("Only image uploads are supported"));
@@ -68,7 +66,7 @@ function handleDriverPhotoUpload(req: Request, res: Response, next: NextFunction
   driverPhotoUpload.array("photo", DRIVER_PHOTOS_MAX)(req, res, (error: unknown) => {
     if (error instanceof multer.MulterError) {
       if (error.code === "LIMIT_FILE_SIZE") {
-        next(ApiError.badRequest(`Photo must be smaller than ${Math.floor(DRIVER_PHOTO_MAX_BYTES / (1024 * 1024))}MB`));
+        next(ApiError.badRequest(CAMERA_PHOTO_TOO_BIG));
         return;
       }
       if (error.code === "LIMIT_FILE_COUNT" || error.code === "LIMIT_UNEXPECTED_FILE") {

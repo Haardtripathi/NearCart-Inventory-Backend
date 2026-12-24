@@ -6,13 +6,13 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.branchesRouter = void 0;
 const express_1 = require("express");
 const multer_1 = __importDefault(require("multer"));
-const env_1 = require("../../config/env");
 const roles_1 = require("../../constants/roles");
 const auth_middleware_1 = require("../../middlewares/auth.middleware");
 const org_middleware_1 = require("../../middlewares/org.middleware");
 const validate_middleware_1 = require("../../middlewares/validate.middleware");
 const asyncHandler_1 = require("../../utils/asyncHandler");
 const ApiError_1 = require("../../utils/ApiError");
+const cameraPhoto_1 = require("../../utils/cameraPhoto");
 const branches_controller_1 = require("./branches.controller");
 const branches_verification_controller_1 = require("./branches.verification.controller");
 const branches_validation_1 = require("./branches.validation");
@@ -29,7 +29,7 @@ exports.branchesRouter.delete("/:id", (0, auth_middleware_1.requireRoles)(...rol
 // configured yet (only the AI clarity/name check inside the service degrades gracefully).
 const shopPhotoUpload = (0, multer_1.default)({
     storage: multer_1.default.memoryStorage(),
-    limits: { fileSize: env_1.env.IMAGE_UPLOAD_MAX_BYTES, files: 1 },
+    limits: { fileSize: cameraPhoto_1.CAMERA_PHOTO_MAX_BYTES, files: 1 },
     fileFilter: (_req, file, callback) => {
         if (!file.mimetype.startsWith("image/")) {
             callback(ApiError_1.ApiError.badRequest("Only image uploads are supported"));
@@ -42,7 +42,7 @@ exports.branchesRouter.post("/:id/verification/photo", (0, auth_middleware_1.req
     shopPhotoUpload.single("photo")(req, res, (error) => {
         if (error instanceof multer_1.default.MulterError) {
             if (error.code === "LIMIT_FILE_SIZE") {
-                next(ApiError_1.ApiError.badRequest(`Photo must be smaller than ${Math.floor(env_1.env.IMAGE_UPLOAD_MAX_BYTES / (1024 * 1024))}MB`));
+                next(ApiError_1.ApiError.badRequest(cameraPhoto_1.CAMERA_PHOTO_TOO_BIG));
                 return;
             }
             next(ApiError_1.ApiError.badRequest(error.message));

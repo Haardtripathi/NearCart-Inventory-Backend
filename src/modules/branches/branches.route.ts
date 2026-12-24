@@ -1,13 +1,13 @@
 import { Router } from "express";
 import multer from "multer";
 
-import { env } from "../../config/env";
 import { MANAGER_ROLES, READ_WRITE_STAFF_ROLES } from "../../constants/roles";
 import { authenticate, requireRoles } from "../../middlewares/auth.middleware";
 import { requireOrganizationContext } from "../../middlewares/org.middleware";
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { ApiError } from "../../utils/ApiError";
+import { CAMERA_PHOTO_MAX_BYTES, CAMERA_PHOTO_TOO_BIG } from "../../utils/cameraPhoto";
 import {
   createBranchController,
   deleteBranchController,
@@ -34,7 +34,7 @@ branchesRouter.delete("/:id", requireRoles(...MANAGER_ROLES), asyncHandler(delet
 // configured yet (only the AI clarity/name check inside the service degrades gracefully).
 const shopPhotoUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: env.IMAGE_UPLOAD_MAX_BYTES, files: 1 },
+  limits: { fileSize: CAMERA_PHOTO_MAX_BYTES, files: 1 },
   fileFilter: (_req, file, callback) => {
     if (!file.mimetype.startsWith("image/")) {
       callback(ApiError.badRequest("Only image uploads are supported"));
@@ -51,7 +51,7 @@ branchesRouter.post(
     shopPhotoUpload.single("photo")(req, res, (error) => {
       if (error instanceof multer.MulterError) {
         if (error.code === "LIMIT_FILE_SIZE") {
-          next(ApiError.badRequest(`Photo must be smaller than ${Math.floor(env.IMAGE_UPLOAD_MAX_BYTES / (1024 * 1024))}MB`));
+          next(ApiError.badRequest(CAMERA_PHOTO_TOO_BIG));
           return;
         }
         next(ApiError.badRequest(error.message));

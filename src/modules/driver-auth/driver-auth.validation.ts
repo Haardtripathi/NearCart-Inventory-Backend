@@ -47,6 +47,8 @@ export const logoutDriverSchema = z.object({
   expoPushToken: deviceTokenSchema.shape.expoPushToken.optional(),
 });
 
+export const deleteDriverAccountSchema = z.object({ password: z.string().min(1).max(200) });
+
 export const sendDriverEmailOtpSchema = z.object({
   email: z.string().trim().email(),
 });

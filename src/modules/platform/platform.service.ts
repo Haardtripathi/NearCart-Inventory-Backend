@@ -1,4 +1,4 @@
-import { AuditAction, DriverStatus, LanguageCode } from "@prisma/client";
+import { AuditAction, DriverStatus, LanguageCode, Prisma } from "@prisma/client";
 
 import { prisma } from "../../config/prisma";
 import type { LocaleContext } from "../../utils/localization";
@@ -10,6 +10,7 @@ import { enrichWithAutoTranslations } from "../../utils/autoTranslate";
 import { ApiError } from "../../utils/ApiError";
 import { buildPagination, getPagination } from "../../utils/pagination";
 import { createAuditLog } from "../audit/audit.service";
+import { DELETED_DRIVER_PHONE_PREFIX } from "../driver-auth/driver-account-deletion.service";
 import {
   notifyStaffOfSuspendedDriverDeliveries,
   releaseDriverPrePickupOrders,
@@ -246,7 +247,11 @@ function serializeDriver(driver: {
 
 export async function listPlatformDrivers(query: { page: number; limit: number; status?: DriverStatus }) {
   const { page, limit, skip } = getPagination(query.page, query.limit);
-  const where = query.status ? { status: query.status } : {};
+  const where: Prisma.DriverWhereInput = {
+    ...(query.status ? { status: query.status } : {}),
+    // A driver who deleted the account is only a placeholder for past deliveries.
+    NOT: { phone: { startsWith: DELETED_DRIVER_PHONE_PREFIX } },
+  };
 
   const [items, totalItems] = await prisma.$transaction([
     prisma.driver.findMany({

@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 
 import { sendSuccess } from "../../utils/ApiResponse";
+import { deleteDriverAccount } from "./driver-account-deletion.service";
 import {
   DriverStatusError,
   loginDriver,
@@ -57,6 +58,11 @@ export async function refreshDriverTokenController(req: Request, res: Response) 
 
     throw error;
   }
+}
+
+export async function deleteDriverAccountController(req: Request, res: Response) {
+  await deleteDriverAccount(req.driverAuth!.driverId, req.body.password);
+  return sendSuccess(res, 200, "Your account is deleted", { deleted: true });
 }
 
 export async function logoutDriverController(req: Request, res: Response) {

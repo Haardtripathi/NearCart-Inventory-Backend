@@ -2,7 +2,9 @@ import { Router } from "express";
 
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
+import { authenticateDriver } from "../../middlewares/driverAuth.middleware";
 import {
+  deleteDriverAccountController,
   loginDriverController,
   logoutDriverController,
   refreshDriverTokenController,
@@ -11,6 +13,7 @@ import {
   verifyDriverEmailOtpController,
 } from "./driver-auth.controller";
 import {
+  deleteDriverAccountSchema,
   loginDriverSchema,
   logoutDriverSchema,
   refreshDriverTokenSchema,
@@ -36,6 +39,12 @@ driverAuthRouter.post(
   "/logout",
   validateRequest({ body: logoutDriverSchema }),
   asyncHandler(logoutDriverController),
+);
+driverAuthRouter.post(
+  "/delete-account",
+  authenticateDriver,
+  validateRequest({ body: deleteDriverAccountSchema }),
+  asyncHandler(deleteDriverAccountController),
 );
 // Email OTP verification — an ADDITIONAL trust signal alongside (not a replacement for) the
 // admin manual-review gate above. Deliberately unauthenticated (identify the driver by `email` in

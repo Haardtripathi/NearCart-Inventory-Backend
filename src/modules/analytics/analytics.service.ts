@@ -3,6 +3,7 @@ import { SalesOrderStatus } from "@prisma/client";
 import { prisma } from "../../config/prisma";
 import { toDecimal } from "../../utils/decimal";
 import { getAvailableStock, isLowStock } from "../../utils/stock";
+import { REVENUE_STATUSES, addDays, branchWhere, dayKey, startOfDay, type BranchFilter } from "./analytics.shared";
 
 // Shop-owner-facing analytics for the mobile dashboard/analytics screens. Deliberately composed
 // from existing SalesOrder/SalesOrderItem/InventoryBalance rows in plain JS (mirrors the mobile
@@ -15,42 +16,6 @@ import { getAvailableStock, isLowStock } from "../../utils/stock";
 const TREND_DAYS = 7;
 const TOP_PRODUCTS_WINDOW_DAYS = 30;
 const TOP_PRODUCTS_LIMIT = 5;
-
-// Orders that actually represent a completed/in-flight sale — PENDING/DRAFT haven't had stock
-// deducted yet (see sales-orders.service.ts confirmSalesOrder) and REJECTED/CANCELLED/RETURNED
-// never will, so none of those should count toward revenue.
-const REVENUE_STATUSES: SalesOrderStatus[] = [
-  SalesOrderStatus.CONFIRMED,
-  SalesOrderStatus.READY,
-  SalesOrderStatus.OUT_FOR_DELIVERY,
-  SalesOrderStatus.DELIVERED,
-];
-
-function startOfDay(date: Date): Date {
-  const copy = new Date(date);
-  copy.setHours(0, 0, 0, 0);
-  return copy;
-}
-
-// Deliberately NOT `startOfDay(date).toISOString().slice(0, 10)` — toISOString() always renders
-// in UTC, while startOfDay()'s setHours(0,0,0,0) zeroes out the *local* clock, so for any
-// positive-UTC-offset timezone (Asia/Kolkata — this app's own default org timezone — included)
-// local midnight is still the *previous* UTC calendar day, silently shifting every trend/report
-// date label back by one day (confirmed 2026-08-05: an order created at 21:13 IST today was
-// labelled "yesterday"). Building the key from the local getFullYear/getMonth/getDate instead
-// keeps label generation and order-classification in the same (local) calendar, matching what a
-// shop owner actually means by "today".
-function dayKey(date: Date): string {
-  const local = startOfDay(date);
-  const year = local.getFullYear();
-  const month = String(local.getMonth() + 1).padStart(2, "0");
-  const day = String(local.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-function addDays(date: Date, days: number): Date {
-  return new Date(date.getTime() + days * 86_400_000);
-}
 
 /**
  * How many of this organization's stock balances are at or below their reorder threshold.
@@ -66,32 +31,32 @@ function addDays(date: Date, days: number): Date {
  * read-only COUNT; it moves no stock and writes nothing. The comparison mirrors
  * utils/stock.ts's isLowStock exactly, including decimalMax's floor at 0 for null thresholds.
  */
-async function countLowStockBalances(organizationId: string, branchId?: string): Promise<number> {
+async function countLowStockBalances(organizationId: string, branch: BranchFilter): Promise<number> {
   const rows = await prisma.$queryRawUnsafe<Array<{ lowStockCount: number | bigint }>>(
     `SELECT COUNT(*) AS "lowStockCount"
        FROM "InventoryBalance" ib
        JOIN "ProductVariant" v ON v."id" = ib."variantId"
        JOIN "Product" p ON p."id" = ib."productId"
       WHERE ib."organizationId" = ?
-        ${branchId ? `AND ib."branchId" = ?` : ""}
+        ${branch === undefined ? "" : `AND ib."branchId" IN (SELECT value FROM json_each(?))`}
         -- Same soft-delete guard the Prisma version carried: an archived product's stale balance
         -- row must not keep inflating this count forever (confirmed live 2026-08-08).
         AND p."deletedAt" IS NULL
         AND v."deletedAt" IS NULL
         AND ib."onHand" <= MAX(COALESCE(v."reorderLevel", 0), COALESCE(v."minStockLevel", 0), 0)`,
-    ...(branchId ? [organizationId, branchId] : [organizationId]),
+    ...(branch === undefined ? [organizationId] : [organizationId, JSON.stringify([branch].flat())]),
   );
 
   return Number(rows[0]?.lowStockCount ?? 0);
 }
 
-export async function getAnalyticsOverview(organizationId: string, branchId?: string) {
+export async function getAnalyticsOverview(organizationId: string, branch?: BranchFilter) {
   const now = new Date();
   const trendStart = startOfDay(addDays(now, -(TREND_DAYS - 1)));
   const topProductsStart = startOfDay(addDays(now, -(TOP_PRODUCTS_WINDOW_DAYS - 1)));
   const rangeStart = trendStart < topProductsStart ? trendStart : topProductsStart;
 
-  const branchFilter = branchId ? { branchId } : {};
+  const branchFilter = branchWhere(branch);
 
   // `totalOrders`/`orderStatusCounts` used to come from separate, unscoped (all-time) queries
   // while everything else on this endpoint — and the mobile/web screens that render it — is
@@ -126,7 +91,7 @@ export async function getAnalyticsOverview(organizationId: string, branchId?: st
         },
       },
     }),
-    countLowStockBalances(organizationId, branchId),
+    countLowStockBalances(organizationId, branch),
   ]);
 
   const trendBuckets = new Map<string, { orders: number; sales: number; revenue: ReturnType<typeof toDecimal> }>();
@@ -232,9 +197,9 @@ const REORDER_VELOCITY_WINDOW_DAYS = 30;
 const REORDER_URGENT_DAYS_THRESHOLD = 7;
 const REORDER_SUGGESTIONS_LIMIT = 30;
 
-export async function getReorderSuggestions(organizationId: string, branchId?: string) {
+export async function getReorderSuggestions(organizationId: string, branch?: BranchFilter) {
   const windowStart = startOfDay(addDays(new Date(), -(REORDER_VELOCITY_WINDOW_DAYS - 1)));
-  const branchFilter = branchId ? { branchId } : {};
+  const branchFilter = branchWhere(branch);
 
   const [recentItems, balances] = await Promise.all([
     prisma.salesOrderItem.findMany({

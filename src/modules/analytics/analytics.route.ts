@@ -5,8 +5,8 @@ import { authenticate, requireRoles } from "../../middlewares/auth.middleware";
 import { requireOrganizationContext } from "../../middlewares/org.middleware";
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
-import { getAnalyticsOverviewController, getReorderSuggestionsController } from "./analytics.controller";
-import { analyticsOverviewQuerySchema } from "./analytics.validation";
+import { getAnalyticsOverviewController, getReorderSuggestionsController, getSalesReportController } from "./analytics.controller";
+import { analyticsOverviewQuerySchema, salesReportQuerySchema } from "./analytics.validation";
 
 export const analyticsRouter = Router();
 
@@ -24,4 +24,11 @@ analyticsRouter.get(
   requireRoles(...READ_WRITE_STAFF_ROLES),
   validateRequest({ query: analyticsOverviewQuerySchema }),
   asyncHandler(getReorderSuggestionsController),
+);
+
+analyticsRouter.get(
+  "/sales-report",
+  requireRoles(...READ_WRITE_STAFF_ROLES),
+  validateRequest({ query: salesReportQuerySchema }),
+  asyncHandler(getSalesReportController),
 );

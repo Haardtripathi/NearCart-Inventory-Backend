@@ -6,7 +6,7 @@
 """
 import argparse, concurrent.futures, glob, http.client, io, json, os, threading, time, urllib.parse
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "prisma", "master-data")
@@ -55,18 +55,24 @@ def read(url, hops=0):
 
 
 def cover(image, box):
-    """Paints a soft patch in the colours around the box over it."""
+    """Takes the printing inside the box away and fills it from the pack around it, so an empty badge stays an empty badge."""
     left, top, right, bottom = box
-    wide, high = right - left, bottom - top
-    edge = image.crop((left - 2, top - 2, right + 2, bottom + 2))
-    # the colours of the four corners, blended: looks like plain pack, not like a black bar
-    corners = Image.new("RGB", (2, 2))
-    for x, y in ((0, 0), (1, 0), (0, 1), (1, 1)):
-        corners.putpixel((x, y), edge.getpixel((x * (edge.width - 1), y * (edge.height - 1))))
-    patch = corners.resize((wide, high), Image.BICUBIC)
-    mask = Image.new("L", (wide, high), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((1, 1, wide - 2, high - 2), radius=max(2, min(wide, high) // 5), fill=255)
-    image.paste(patch, (left, top), mask.filter(ImageFilter.GaussianBlur(1)))
+    area = (max(0, left - 6), max(0, top - 6), min(image.width, right + 6), min(image.height, bottom + 6))
+    part = image.crop(area)
+    inner = (left - area[0], top - area[1], right - area[0], bottom - area[1])
+    # the colour most of the box has is the ground, everything clearly different from it is printing
+    few = part.crop(inner).filter(ImageFilter.MedianFilter(3)).quantize(5, method=Image.Quantize.MEDIANCUT)
+    main = max(few.getcolors())[1]
+    ground = tuple(few.getpalette()[main * 3:main * 3 + 3])
+    apart = ImageChops.difference(part, Image.new("RGB", part.size, ground)).split()
+    apart = ImageChops.lighter(ImageChops.lighter(apart[0], apart[1]), apart[2])
+    printing = apart.point(lambda v: 255 if v > 26 else 0).filter(ImageFilter.MaxFilter(5))
+    mask = Image.new("L", part.size, 0)
+    mask.paste(printing.crop(inner), inner[:2])
+    part.paste(ground, (0, 0, *part.size), mask)
+    for _ in range(max(60, (right - left + bottom - top) * 2)):  # let the colours around it run in
+        part.paste(part.filter(ImageFilter.BoxBlur(1)), (0, 0), mask)
+    image.paste(part, area[:2])
 
 
 def fetch(job):

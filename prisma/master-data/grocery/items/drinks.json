@@ -164,10 +164,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/105/203/0330/front_en.6.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/105/203/0330/front_en.6.400.jpg#no-price-208535",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/203/0330/front_en.6.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901052030330"
     },
     "source": {
@@ -1218,10 +1218,10 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/105/202/2120/front_en.3.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/105/202/2120/front_en.3.400.jpg#no-price-2ec47a",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/202/2120/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8901052022120"
   },
   "source": {
@@ -1252,10 +1252,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/105/202/2120/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/105/202/2120/front_en.3.400.jpg#no-price-2ec47a",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/202/2120/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901052022120"
     },
     "source": {
@@ -4398,10 +4398,10 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/103/055/3868/front_en.5.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/103/055/3868/front_en.5.400.jpg#no-price-11e148",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/055/3868/front_en.5.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8901030553868"
   },
   "source": {
@@ -4432,10 +4432,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/103/055/3868/front_en.5.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/103/055/3868/front_en.5.400.jpg#no-price-11e148",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/055/3868/front_en.5.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901030553868"
     },
     "source": {
@@ -5192,10 +5192,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/105/801/6055/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/105/801/6055/front_en.3.400.jpg#no-price-57f6eb",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/801/6055/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901058016055"
     },
     "source": {
@@ -5768,10 +5768,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/000/008/908/0955/front_en.4.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/000/008/908/0955/front_en.4.400.jpg#no-price-896686",
      "originalUrl": "https://images.openfoodfacts.org/images/products/000/008/908/0955/front_en.4.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/89080955"
     },
     "source": {
@@ -5802,10 +5802,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/105/800/7473/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/105/800/7473/front_en.3.400.jpg#no-price-0a0c73",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/800/7473/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901058007473"
     },
     "source": {
@@ -5988,10 +5988,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/103/053/5895/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/103/053/5895/front_en.3.400.jpg#no-price-742318",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/053/5895/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901030535895"
     },
     "source": {
@@ -6022,10 +6022,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/910/606/6410/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/910/606/6410/front_en.3.400.jpg#no-price-f582bf",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/910/606/6410/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8909106066410"
     },
     "source": {
@@ -6202,10 +6202,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/103/037/3916/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/103/037/3916/front_en.3.400.jpg#no-price-4256db",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/037/3916/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901030373916"
     },
     "source": {
@@ -7020,10 +7020,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/752/500/0169/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/752/500/0169/front_en.3.400.jpg#no-price-ba0a9b",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/752/500/0169/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8907525000169"
     },
     "source": {
@@ -7240,10 +7240,10 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/176/411/1259/front_en.6.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/176/411/1259/front_en.6.400.jpg#no-price-a627ce",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/411/1259/front_en.6.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8901764111259"
   },
   "source": {
@@ -7308,10 +7308,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/176/411/1259/front_en.6.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/176/411/1259/front_en.6.400.jpg#no-price-a627ce",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/411/1259/front_en.6.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901764111259"
     },
     "source": {
@@ -7876,10 +7876,10 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/176/404/8319/front_en.22.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/176/404/8319/front_en.22.400.jpg#no-price-be6145",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/404/8319/front_en.22.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8901764048319"
   },
   "source": {
@@ -7910,10 +7910,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/176/404/8319/front_en.22.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/176/404/8319/front_en.22.400.jpg#no-price-be6145",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/404/8319/front_en.22.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901764048319"
     },
     "source": {
@@ -9246,10 +9246,10 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/176/424/1253/front_fr.8.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/176/424/1253/front_fr.8.400.jpg#no-price-c519fa",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/424/1253/front_fr.8.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8901764241253"
   },
   "source": {
@@ -9280,10 +9280,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/176/424/1253/front_fr.8.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/176/424/1253/front_fr.8.400.jpg#no-price-c519fa",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/424/1253/front_fr.8.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901764241253"
     },
     "source": {
@@ -9492,10 +9492,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/176/417/5022/front_en.12.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/176/417/5022/front_en.12.400.jpg#no-price-d12199",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/417/5022/front_en.12.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901764175022"
     },
     "source": {
@@ -9840,10 +9840,10 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/176/438/5155/front_en.19.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/176/438/5155/front_en.19.400.jpg#no-price-de8f6a",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/438/5155/front_en.19.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8901764385155"
   },
   "source": {
@@ -9874,10 +9874,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/176/438/5155/front_en.19.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/176/438/5155/front_en.19.400.jpg#no-price-de8f6a",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/176/438/5155/front_en.19.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901764385155"
     },
     "source": {
@@ -10220,10 +10220,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/208/010/4345/front_en.26.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/208/010/4345/front_en.26.400.jpg#no-price-be0bca",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/208/010/4345/front_en.26.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8902080104345"
     },
     "source": {
@@ -10510,10 +10510,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/208/000/2283/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/208/000/2283/front_en.3.400.jpg#no-price-b52702",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/208/000/2283/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8902080002283"
     },
     "source": {
@@ -10840,10 +10840,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/208/020/4342/front_en.32.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/208/020/4342/front_en.32.400.jpg#no-price-782d66",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/208/020/4342/front_en.32.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8902080204342"
     },
     "source": {
@@ -11828,10 +11828,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/208/000/0722/front_en.29.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/208/000/0722/front_en.29.400.jpg#no-price-8757de",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/208/000/0722/front_en.29.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8902080000722"
     },
     "source": {
@@ -11862,10 +11862,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/208/000/1521/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/208/000/1521/front_en.3.400.jpg#no-price-af148d",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/208/000/1521/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8902080001521"
     },
     "source": {
@@ -11896,10 +11896,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/208/040/4025/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/208/040/4025/front_en.3.400.jpg#no-price-d96292",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/208/040/4025/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8902080404025"
     },
     "source": {
@@ -14190,10 +14190,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/188/800/6370/front_en.34.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/188/800/6370/front_en.34.400.jpg#no-price-bc2441",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/188/800/6370/front_en.34.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901888006370"
     },
     "source": {
@@ -14408,10 +14408,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/120/703/2103/front_en.27.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/120/703/2103/front_en.27.400.jpg#no-price-08c97b",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/703/2103/front_en.27.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901207032103"
     },
     "source": {
@@ -14530,10 +14530,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/120/703/2110/front_en.27.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/120/703/2110/front_en.27.400.jpg#no-price-f2809b",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/703/2110/front_en.27.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901207032110"
     },
     "source": {
@@ -15616,10 +15616,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/608/060/3938/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/608/060/3938/front_en.3.400.jpg#no-price-42069d",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/3938/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8906080603938"
     },
     "source": {
@@ -15738,10 +15738,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/608/060/1767/front_en.6.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/608/060/1767/front_en.6.400.jpg#no-price-b2583f",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/1767/front_en.6.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8906080601767"
     },
     "source": {
@@ -15924,10 +15924,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/608/060/2689/front_en.11.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/608/060/2689/front_en.11.400.jpg#no-price-bf7f92",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/2689/front_en.11.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8906080602689"
     },
     "source": {
@@ -15982,10 +15982,10 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/608/060/2726/front_en.16.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/608/060/2726/front_en.16.400.jpg#no-price-654e89",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/2726/front_en.16.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8906080602726"
   },
   "source": {
@@ -16016,10 +16016,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/608/060/1934/front_en.23.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/608/060/1934/front_en.23.400.jpg#no-price-f2920b",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/1934/front_en.23.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8906080601934"
     },
     "source": {
@@ -16050,10 +16050,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/608/060/2726/front_en.16.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/608/060/2726/front_en.16.400.jpg#no-price-654e89",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/2726/front_en.16.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8906080602726"
     },
     "source": {
@@ -16104,10 +16104,10 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/608/060/2184/front_en.5.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/608/060/2184/front_en.5.400.jpg#no-price-b90835",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/2184/front_en.5.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8906080602184"
   },
   "source": {
@@ -16138,10 +16138,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/608/060/2184/front_en.5.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/608/060/2184/front_en.5.400.jpg#no-price-b90835",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/2184/front_en.5.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8906080602184"
     },
     "source": {
@@ -16196,10 +16196,10 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/608/060/1750/front_en.24.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/608/060/1750/front_en.24.400.jpg#no-price-77f66d",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/1750/front_en.24.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8906080601750"
   },
   "source": {
@@ -16230,10 +16230,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/608/060/1750/front_en.24.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/608/060/1750/front_en.24.400.jpg#no-price-77f66d",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/1750/front_en.24.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8906080601750"
     },
     "source": {
@@ -16478,10 +16478,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/608/060/4690/front_en.22.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/608/060/4690/front_en.22.400.jpg#no-price-c5c70e",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/060/4690/front_en.22.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8906080604690"
     },
     "source": {
@@ -16956,10 +16956,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/172/512/0672/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/172/512/0672/front_en.3.400.jpg#no-price-858d7e",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/512/0672/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901725120672"
     },
     "source": {
@@ -18298,10 +18298,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/729/1429/front_en.7.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/601/729/1429/front_en.7.400.jpg#no-price-fb264f",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/729/1429/front_en.7.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8906017291429"
     },
     "source": {
@@ -18486,10 +18486,10 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/601/729/1542/front_en.3.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/601/729/1542/front_en.3.400.jpg#no-price-c8b849",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/729/1542/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8906017291542"
   },
   "source": {
@@ -18520,10 +18520,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/729/1542/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/601/729/1542/front_en.3.400.jpg#no-price-c8b849",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/729/1542/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8906017291542"
     },
     "source": {
@@ -18796,10 +18796,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/413/294/9744/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/413/294/9744/front_en.3.400.jpg#no-price-83c9da",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/413/294/9744/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8904132949744"
     },
     "source": {
@@ -18830,10 +18830,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/413/294/8174/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/413/294/8174/front_en.3.400.jpg#no-price-1ab428",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/413/294/8174/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8904132948174"
     },
     "source": {
@@ -18898,10 +18898,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/413/294/9751/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/413/294/9751/front_en.3.400.jpg#no-price-2a2a0b",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/413/294/9751/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8904132949751"
     },
     "source": {
@@ -19176,10 +19176,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/413/294/9782/front_en.13.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/413/294/9782/front_en.13.400.jpg#no-price-ab4c41",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/413/294/9782/front_en.13.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8904132949782"
     },
     "source": {
@@ -19684,10 +19684,10 @@
   "taxCode": null,
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/413/297/6351/front_en.3.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/413/297/6351/front_en.3.400.jpg#no-price-49d61d",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/413/297/6351/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8904132976351"
   },
   "source": {
@@ -19718,10 +19718,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/413/297/6351/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/413/297/6351/front_en.3.400.jpg#no-price-49d61d",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/413/297/6351/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8904132976351"
     },
     "source": {
@@ -20062,10 +20062,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/103/079/5756/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/103/079/5756/front_en.3.400.jpg#no-price-4f8056",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/079/5756/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901030795756"
     },
     "source": {
@@ -22772,10 +22772,10 @@
   "taxCode": "GST5",
   "tags": [],
   "photo": {
-   "url": "https://images.openfoodfacts.org/images/products/890/184/800/2275/front_en.3.400.jpg",
+   "url": "https://images.openfoodfacts.org/images/products/890/184/800/2275/front_en.3.400.jpg#no-price-fc8222",
    "originalUrl": "https://images.openfoodfacts.org/images/products/890/184/800/2275/front_en.3.400.jpg",
    "licence": "CC BY-SA 3.0",
-   "attribution": "Open Food Facts contributors",
+   "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
    "sourcePage": "https://world.openfoodfacts.org/product/8901848002275"
   },
   "source": {
@@ -22806,10 +22806,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/184/800/2275/front_en.3.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/184/800/2275/front_en.3.400.jpg#no-price-fc8222",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/184/800/2275/front_en.3.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901848002275"
     },
     "source": {

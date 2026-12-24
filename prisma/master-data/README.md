@@ -77,5 +77,5 @@ Every item and size names its source and licence in `source`, and every photo ha
 - `attributes.sizeNote` marks a usual pack size that was not read from a pack. Those sizes have no barcode.
 - `taxCode` is a suggestion for each category. An accountant should check it.
 - Prices are left empty: the sources have none we can trust.
-- A price printed on a pack, or on a shelf label in the picture, goes out of date. `curated/covered-prices.json` lists those spots; `photos.py` paints over them, and the photo's credit says so.
+- A price printed on a pack, or on a shelf label in the picture, goes out of date. `curated/covered-prices.json` lists those spots (pixels of the ~400 px copy). `photos.py` takes the printing in them away and fills it from the pack around it, and the photo's credit says so.
 - `curated/turned-photos.json` lists photos taken sideways.

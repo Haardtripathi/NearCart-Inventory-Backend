@@ -194,10 +194,10 @@
     "mrp": null,
     "sellingPrice": null,
     "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/178/606/1006/front_en.14.400.jpg",
+     "url": "https://images.openfoodfacts.org/images/products/890/178/606/1006/front_en.14.400.jpg#no-price-4fd32d",
      "originalUrl": "https://images.openfoodfacts.org/images/products/890/178/606/1006/front_en.14.400.jpg",
      "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
+     "attribution": "Open Food Facts contributors (printed price covered by NearCart)",
      "sourcePage": "https://world.openfoodfacts.org/product/8901786061006"
     },
     "source": {

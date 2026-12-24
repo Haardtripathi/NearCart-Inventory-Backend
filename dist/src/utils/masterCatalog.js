@@ -8,6 +8,7 @@ exports.readMasterBrand = readMasterBrand;
 exports.getMasterBrand = getMasterBrand;
 exports.getMasterVariantTemplateId = getMasterVariantTemplateId;
 exports.splitMasterCatalogQuery = splitMasterCatalogQuery;
+exports.masterItemSearchRank = masterItemSearchRank;
 exports.sizeSpellings = sizeSpellings;
 exports.categoryNameKey = categoryNameKey;
 const client_1 = require("@prisma/client");
@@ -119,6 +120,21 @@ const UNIT_SPELLINGS = {
     pc: "pc", pcs: "pc", piece: "pc", pieces: "pc",
     pack: "pack", packet: "pack", packets: "pack",
 };
+/** How well an item fits what was typed; lower is better. "parle g" lists Parle-G before Parle Gluco Rusk. */
+function masterItemSearchRank(item, words) {
+    const plain = (text) => ` ${text.toLowerCase().replace(/['’‘`]/g, "").replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim()} `;
+    const typed = plain(words.join(" "));
+    const start = typed.trimEnd();
+    const name = plain(item.canonicalName);
+    if (name.startsWith(typed))
+        return 0;
+    if (name.startsWith(start))
+        return 1;
+    if (start.trim().split(" ").every((word) => name.includes(` ${word}`)))
+        return 2;
+    // Names in the other languages and the names people use for it.
+    return plain(item.searchText).includes(start) ? 3 : 4;
+}
 /**
  * How a word could be written in a size's name ("500 g"), or an empty list when it is not about a
  * size. Shops type "500gm" and "1ltr" while the search text only holds the product's name.

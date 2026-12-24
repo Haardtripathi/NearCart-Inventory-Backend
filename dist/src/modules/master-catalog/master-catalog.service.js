@@ -687,6 +687,7 @@ function searchWordWhere(word) {
 }
 async function getMasterCatalogItems(query, localeContext, viewer) {
     const { page, limit, skip } = (0, pagination_1.getPagination)(query.page, query.limit);
+    const words = (0, masterCatalog_1.splitMasterCatalogQuery)(query.q);
     // A shop can't add a switched-off item, so it only sees one when it asks for them.
     const isActive = query.isActive ?? (viewer.isPlatformAdmin ? undefined : true);
     const where = {
@@ -696,14 +697,28 @@ async function getMasterCatalogItems(query, localeContext, viewer) {
         ...(isActive !== undefined ? { isActive } : {}),
         AND: [
             ...(query.categoryId ? [inCategoryWhere(query.categoryId)] : []),
-            ...(0, masterCatalog_1.splitMasterCatalogQuery)(query.q).map(searchWordWhere),
+            ...words.map(searchWordWhere),
         ],
     };
+    const orderBy = [{ canonicalName: "asc" }, { id: "asc" }];
+    if (words.length > 0) {
+        // Best match first. SQLite can't rank these, so the matches are ranked here before one page is read.
+        const matches = (await prisma_1.prisma.masterCatalogItem.findMany({ where, select: { id: true, canonicalName: true, searchText: true }, orderBy }))
+            .map((item) => ({ id: item.id, rank: (0, masterCatalog_1.masterItemSearchRank)(item, words) }))
+            .sort((a, b) => a.rank - b.rank);
+        const pageIds = matches.slice(skip, skip + limit).map((item) => item.id);
+        const byId = new Map((await prisma_1.prisma.masterCatalogItem.findMany({ where: { id: { in: pageIds } }, include: masterCatalogItemInclude })).map((item) => [item.id, item]));
+        const items = pageIds.flatMap((id) => byId.get(id) ?? []);
+        return {
+            items: (await serializeItemsForViewer(items, localeContext, viewer)).items,
+            pagination: (0, pagination_1.buildPagination)(page, limit, matches.length),
+        };
+    }
     const [items, totalItems] = await Promise.all([
         prisma_1.prisma.masterCatalogItem.findMany({
             where,
             include: masterCatalogItemInclude,
-            orderBy: [{ canonicalName: "asc" }, { id: "asc" }],
+            orderBy,
             skip,
             take: limit,
         }),

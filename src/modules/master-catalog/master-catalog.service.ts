@@ -16,6 +16,7 @@ import {
   getMasterPhotoUrl,
   normalizeMasterCatalogAliasValues,
   parseJsonColumn,
+  masterItemSearchRank,
   readMasterBrand,
   sizeSpellings,
   splitMasterCatalogQuery,
@@ -984,6 +985,7 @@ export async function getMasterCatalogItems(
   viewer: MasterCatalogViewer,
 ) {
   const { page, limit, skip } = getPagination(query.page, query.limit);
+  const words = splitMasterCatalogQuery(query.q);
   // A shop can't add a switched-off item, so it only sees one when it asks for them.
   const isActive = query.isActive ?? (viewer.isPlatformAdmin ? undefined : true);
   const where: Prisma.MasterCatalogItemWhereInput = {
@@ -993,15 +995,34 @@ export async function getMasterCatalogItems(
     ...(isActive !== undefined ? { isActive } : {}),
     AND: [
       ...(query.categoryId ? [inCategoryWhere(query.categoryId)] : []),
-      ...splitMasterCatalogQuery(query.q).map(searchWordWhere),
+      ...words.map(searchWordWhere),
     ],
   };
+
+  const orderBy = [{ canonicalName: "asc" as const }, { id: "asc" as const }];
+
+  if (words.length > 0) {
+    // Best match first. SQLite can't rank these, so the matches are ranked here before one page is read.
+    const matches = (await prisma.masterCatalogItem.findMany({ where, select: { id: true, canonicalName: true, searchText: true }, orderBy }))
+      .map((item) => ({ id: item.id, rank: masterItemSearchRank(item, words) }))
+      .sort((a, b) => a.rank - b.rank);
+    const pageIds = matches.slice(skip, skip + limit).map((item) => item.id);
+    const byId = new Map(
+      (await prisma.masterCatalogItem.findMany({ where: { id: { in: pageIds } }, include: masterCatalogItemInclude })).map((item) => [item.id, item]),
+    );
+    const items = pageIds.flatMap((id) => byId.get(id) ?? []);
+
+    return {
+      items: (await serializeItemsForViewer(items, localeContext, viewer)).items,
+      pagination: buildPagination(page, limit, matches.length),
+    };
+  }
 
   const [items, totalItems] = await Promise.all([
     prisma.masterCatalogItem.findMany({
       where,
       include: masterCatalogItemInclude,
-      orderBy: [{ canonicalName: "asc" }, { id: "asc" }],
+      orderBy,
       skip,
       take: limit,
     }),

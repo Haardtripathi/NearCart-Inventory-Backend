@@ -160,7 +160,7 @@ himalaya_moisturizing_aloe_vera_face_wash|grocery_personal_face|himalaya|~ Moist
 himalaya_oil_clear_lemon_face_wash|grocery_personal_face|himalaya|~ Oil Clear Lemon Face Wash|~ लेमन फेस वॉश|~ લેમન ફેસ વોશ|facewash|8901138509217=50ml 8901138505547=100ml*
 himalaya_natural_glow_kesar_face_wash|grocery_personal_face|himalaya|~ Natural Glow Kesar Face Wash|~ केसर फेस वॉश|~ કેસર ફેસ વોશ|facewash|8901138819668=100ml
 himalaya_neem_face_scrub|grocery_personal_face|himalaya|~ Neem Face Scrub|~ नीम फेस स्क्रब|~ લીમડા ફેસ સ્ક્રબ|scrub|8901138821913=50g-
-himalaya_lip_balm|grocery_personal_face|himalaya|~ Lip Balm|~ लिप बाम|~ લિપ બામ||8901138509231=10g
+himalaya_lip_balm|grocery_personal_skin|himalaya|~ Lip Balm|~ लिप बाम|~ લિપ બામ||8901138509231=10g
 himalaya_nourishing_body_lotion|grocery_personal_skin|himalaya|~ Nourishing Body Lotion|~ नरिशिंग बॉडी लोशन|~ નરિશિંગ બોડી લોશન|cream|8901138508166=400ml
 himalaya_cocoa_butter_intensive_body_lotion|grocery_personal_skin|himalaya|~ Cocoa Butter Intensive Body Lotion|~ कोको बटर बॉडी लोशन|~ કોકો બટર બોડી લોશન|cream|8901138508142=200ml
 himalaya_nourishing_skin_cream|grocery_personal_skin|himalaya|~ Nourishing Skin Cream|~ नरिशिंग स्किन क्रीम|~ નરિશિંગ સ્કિન ક્રીમ|cream|8901138835286=200ml
@@ -196,7 +196,7 @@ boroplus_aloe_neem_body_lotion|grocery_personal_skin|boroplus|~ Aloe Neem Body L
 boroplus_aloe_vera_gel|grocery_personal_skin|boroplus|~ Aloe Vera Gel|~ एलोवेरा जेल|~ એલોવેરા જેલ||8901248154130=150ml
 boroline_antiseptic_cream|grocery_personal_skin|boroline|~ Antiseptic Cream|~ एंटीसेप्टिक क्रीम|~ એન્ટિસેપ્ટિક ક્રીમ|cream|8901531300305=6g
 joy_honey_almonds_body_lotion|grocery_personal_skin|joy|~ Honey & Almonds Body Lotion|~ हनी आलमंड बॉडी लोशन|~ હની આલ્મન્ડ બોડી લોશન|cream|8904035416039=300ml* 8904035422092=750ml
-joy_skin_fruits_face_wash|grocery_personal_skin|joy|~ Skin Fruits Face Wash|~ फ्रूट फेस वॉश|~ ફ્રૂટ ફેસ વોશ|facewash|8904035416411=50ml
+joy_skin_fruits_face_wash|grocery_personal_face|joy|~ Skin Fruits Face Wash|~ फ्रूट फेस वॉश|~ ફ્રૂટ ફેસ વોશ|facewash|8904035416411=50ml
 patanjali_body_lotion|grocery_personal_skin|patanjali|~ Body Lotion|~ बॉडी लोशन|~ બોડી લોશન|cream|8904109400049=100ml
 veet_hair_removal_cream|grocery_personal_skin|veet|~ Hair Removal Cream|~ हेयर रिमूवल क्रीम|~ હેર રિમૂવલ ક્રીમ|baal hatane ki cream|8901396368007=25g
 dermicool_prickly_heat_powder|grocery_personal_talc|dermicool|~ Prickly Heat Powder|~ घमौरी पाउडर|~ અળાઈ પાવડર|alai powder;ghamori|8901248164207=150g

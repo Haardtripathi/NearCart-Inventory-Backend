@@ -7234,40 +7234,6 @@
     }
    },
    {
-    "code": "100G",
-    "names": {
-     "EN": "100 g",
-     "HI": "100 ग्राम",
-     "GU": "100 ગ્રામ"
-    },
-    "skuSuffix": "100G",
-    "barcode": "8906010500818",
-    "attributes": {
-     "size": "100 g",
-     "netQuantity": 100.0,
-     "netUnit": "g"
-    },
-    "weight": 100.0,
-    "unitCode": "pack",
-    "isDefault": false,
-    "sortOrder": 20,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": {
-     "url": "https://images.openfoodfacts.org/images/products/890/601/050/0818/front_en.3.400.jpg",
-     "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0818/front_en.3.400.jpg",
-     "licence": "CC BY-SA 3.0",
-     "attribution": "Open Food Facts contributors",
-     "sourcePage": "https://world.openfoodfacts.org/product/8906010500818"
-    },
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8906010500818",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   },
-   {
     "code": "135G",
     "names": {
      "EN": "135 g",
@@ -7284,7 +7250,7 @@
     "weight": 135.0,
     "unitCode": "pack",
     "isDefault": false,
-    "sortOrder": 30,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": null,
@@ -7687,9 +7653,9 @@
   "brandCode": "balaji",
   "productType": "VARIABLE",
   "names": {
-   "EN": "Balaji Wafers Tomato Twist",
-   "HI": "बालाजी वेफर्स टोमेटो ट्विस्ट",
-   "GU": "બાલાજી વેફર્સ ટોમેટો ટ્વિસ્ટ"
+   "EN": "Balaji Crunchem Tomato Twist",
+   "HI": "बालाजी क्रंचेम टोमेटो ट्विस्ट",
+   "GU": "બાલાજી ક્રન્ચેમ ટોમેટો ટ્વિસ્ટ"
   },
   "shortNames": {},
   "descriptions": {},
@@ -7727,7 +7693,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/050/0498/2.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0498/2.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906010500498"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906010500498",
@@ -8025,7 +7997,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/050/3543/front_en.9.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/3543/front_en.9.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906010503543"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906010500474",
@@ -9877,7 +9855,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/050/0221/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0221/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906010500221"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906010500559",
@@ -9957,7 +9941,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/601/050/0702/3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0702/3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906010500702"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906010500702",
@@ -12729,7 +12719,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/990/139/198/2061/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/990/139/198/2061/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/9901391982061"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901491983198",
@@ -12901,7 +12897,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/149/100/1168/front_fr.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/1168/front_fr.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901491001168"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901491361026",
@@ -16007,7 +16009,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/000/009/424/7848/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/000/009/424/7848/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/94247848"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8908001017855",
@@ -18649,7 +18657,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/144/101/4019/front_en.21.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/144/101/4019/front_en.21.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901441014019"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901441014019",
@@ -20360,7 +20374,7 @@
  },
  {
   "code": "grocery_loose_masala_sing",
-  "categoryCode": "grocery_snacks_namkeen",
+  "categoryCode": "grocery_snacks_popcorn",
   "brandCode": null,
   "productType": "VARIABLE",
   "names": {
@@ -20382,29 +20396,19 @@
    {
     "language": "EN",
     "value": "mungfali"
-   },
-   {
-    "language": "EN",
-    "value": "namkin"
-   },
-   {
-    "language": "EN",
-    "value": "farsan"
-   },
-   {
-    "language": "HI",
-    "value": "नमकीन"
-   },
-   {
-    "language": "GU",
-    "value": "ફરસાણ"
    }
   ],
   "trackMethod": "PIECE",
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Roasted_Peanuts_%2854251297906%29.jpg/500px-Roasted_Peanuts_%2854251297906%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Roasted_Peanuts_%2854251297906%29.jpg",
+   "licence": "CC BY 2.0",
+   "attribution": "Choo Yut Shing from Singapore, Singapore",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Roasted_Peanuts_(54251297906).jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -20472,7 +20476,7 @@
  },
  {
   "code": "grocery_loose_roasted_chana",
-  "categoryCode": "grocery_snacks_namkeen",
+  "categoryCode": "grocery_snacks_popcorn",
   "brandCode": null,
   "productType": "VARIABLE",
   "names": {
@@ -20494,22 +20498,6 @@
    {
     "language": "EN",
     "value": "futana"
-   },
-   {
-    "language": "EN",
-    "value": "namkin"
-   },
-   {
-    "language": "EN",
-    "value": "farsan"
-   },
-   {
-    "language": "HI",
-    "value": "नमकीन"
-   },
-   {
-    "language": "GU",
-    "value": "ફરસાણ"
    }
   ],
   "trackMethod": "PIECE",

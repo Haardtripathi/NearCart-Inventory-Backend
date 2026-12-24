@@ -2455,7 +2455,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/101/401/1117/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/101/401/1117/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901014011117"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901014011124",
@@ -8239,7 +8245,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/602/058/0121/5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/058/0121/5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906020580121"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906020580121",
@@ -8749,7 +8761,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/404/392/2027/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/392/2027/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904043922027"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904043511023",
@@ -10960,7 +10978,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hydrogenuhli%C4%8Ditan_sodn%C3%BD_2.jpg/500px-Hydrogenuhli%C4%8Ditan_sodn%C3%BD_2.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hydrogenuhli%C4%8Ditan_sodn%C3%BD_2.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Kapitánka Nemo",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Hydrogenuhli%C4%8Ditan_sodn%C3%BD_2.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

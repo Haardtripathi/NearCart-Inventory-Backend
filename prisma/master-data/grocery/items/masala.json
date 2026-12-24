@@ -1323,7 +1323,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/881/1483/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/881/1483/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906008811483"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906008812190",
@@ -6165,7 +6171,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/216/700/0331/1.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/216/700/0331/1.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8902167000331"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8902167000331",
@@ -7421,7 +7433,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/119/221/9121/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/119/221/9121/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901192219121"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901192219220",
@@ -10555,7 +10573,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/177/400/2028/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/177/400/2028/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901774002028"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901774001526",
@@ -12087,7 +12111,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/166/202/4798/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/166/202/4798/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901662024798"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901662036968",
@@ -14917,7 +14947,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Indian_bay_leaf_-_tejpatta_-_indisches_Lorbeerblatt.jpg/500px-Indian_bay_leaf_-_tejpatta_-_indisches_Lorbeerblatt.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Indian_bay_leaf_-_tejpatta_-_indisches_Lorbeerblatt.jpg",
+   "licence": "Public domain",
+   "attribution": "Sonja Pauen",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Indian_bay_leaf_-_tejpatta_-_indisches_Lorbeerblatt.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -15135,7 +15171,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Myristica_fragans_001.jpg/500px-Myristica_fragans_001.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Myristica_fragans_001.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "H. Zell",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Myristica_fragans_001.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -15953,7 +15995,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Kokumfruitsdried.jpg/500px-Kokumfruitsdried.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Kokumfruitsdried.jpg",
+   "licence": "CC BY 3.0",
+   "attribution": "Badagnani",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Kokumfruitsdried.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -16743,7 +16791,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Citronens%C3%A4ure.JPG/500px-Citronens%C3%A4ure.JPG",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Citronens%C3%A4ure.JPG",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Renate90",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Citronens%C3%A4ure.JPG"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

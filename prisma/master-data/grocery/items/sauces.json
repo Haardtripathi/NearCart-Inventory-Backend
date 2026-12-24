@@ -1831,7 +1831,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/105/0827/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/105/0827/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906001050827"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906001050865",
@@ -2251,7 +2257,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/108/806/9113/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/806/9113/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901088069113"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901088069083",
@@ -5076,7 +5088,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/103/098/0107/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/098/0107/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901030980107"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901030926549",
@@ -8887,7 +8905,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/078/501/801/2343/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/078/501/801/2343/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/0785018012343"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904246910333",
@@ -9031,7 +9055,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/424/691/0173/1.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/424/691/0173/1.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904246910173"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904246910173",
@@ -12728,7 +12758,7 @@
  },
  {
   "code": "grocery_keya_schezwan_chilli_garlic_chutney",
-  "categoryCode": "grocery_sauces_pickle",
+  "categoryCode": "grocery_sauces_ketchup",
   "brandCode": "keya",
   "productType": "VARIABLE",
   "names": {
@@ -12746,6 +12776,18 @@
    {
     "language": "EN",
     "value": "schezuan"
+   },
+   {
+    "language": "EN",
+    "value": "sauce"
+   },
+   {
+    "language": "HI",
+    "value": "सॉस"
+   },
+   {
+    "language": "GU",
+    "value": "સોસ"
    }
   ],
   "trackMethod": "PIECE",
@@ -13251,7 +13293,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/120/701/4642/1.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/701/4642/1.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901207014642"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901207014642",
@@ -13435,7 +13483,7 @@
  },
  {
   "code": "grocery_dabur_hommade_imli_sauce",
-  "categoryCode": "grocery_sauces_pickle",
+  "categoryCode": "grocery_sauces_ketchup",
   "brandCode": "dabur",
   "productType": "VARIABLE",
   "names": {
@@ -13453,6 +13501,18 @@
    {
     "language": "EN",
     "value": "amli"
+   },
+   {
+    "language": "EN",
+    "value": "sauce"
+   },
+   {
+    "language": "HI",
+    "value": "सॉस"
+   },
+   {
+    "language": "GU",
+    "value": "સોસ"
    }
   ],
   "trackMethod": "PIECE",

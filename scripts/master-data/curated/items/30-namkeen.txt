@@ -72,11 +72,11 @@ bikano_bhelpuri_mixture|grocery_snacks_namkeen|bikano|~ Bhelpuri Mixture|~ भ�
 bikano_gulab_jamun|grocery_sweets_mithai|bikano|~ Gulab Jamun|~ गुलाब जामुन|~ ગુલાબ જાંબુ|gulab jambu|8901414001510=1kg
 bikano_soan_papdi|grocery_sweets_mithai|bikano|~ Soan Papdi|~ सोन पापड़ी|~ સોન પાપડી|son papdi|8901414000551=250g
 bikano_rasgulla|grocery_sweets_mithai|bikano|~ Rasgulla|~ रसगुल्ला|~ રસગુલ્લા|rasogolla|8901414001503=1kg
-balaji_wafers_simply_salted|grocery_snacks_chips|balaji|~ Wafers Simply Salted|~ वेफर्स सिंपली सॉल्टेड|~ વેફર્સ સિમ્પલી સોલ્ટેડ|salted wafer;khari wafer|8906010500016=30g 8906010500818=100g 8906010503512=135g
+balaji_wafers_simply_salted|grocery_snacks_chips|balaji|~ Wafers Simply Salted|~ वेफर्स सिंपली सॉल्टेड|~ વેફર્સ સિમ્પલી સોલ્ટેડ|salted wafer;khari wafer|8906010500016=30g 8906010503512=135g
 balaji_wafers_masala_masti|grocery_snacks_chips|balaji|~ Wafers Masala Masti|~ वेफर्स मसाला मस्ती|~ વેફર્સ મસાલા મસ્તી|masala wafer;crunchem|8906010500047=15g 8906010500030=30g* 8906010500139=35g
 balaji_wafers_chaat_chaska|grocery_snacks_chips|balaji|~ Wafers Chaat Chaska|~ वेफर्स चाट चस्का|~ વેફર્સ ચાટ ચસ્કા|chat chaska|8906010500535=35g 8906010505479=135g*
 balaji_wafers_cream_onion|grocery_snacks_chips|balaji|~ Wafers Cream & Onion|~ वेफर्स क्रीम एंड अनियन|~ વેફર્સ ક્રીમ એન્ડ ઓનિયન||8906010500870=32g
-balaji_wafers_tomato_twist|grocery_snacks_chips|balaji|~ Wafers Tomato Twist|~ वेफर्स टोमेटो ट्विस्ट|~ વેફર્સ ટોમેટો ટ્વિસ્ટ|tomato wafer|8906010500498=30g-
+balaji_wafers_tomato_twist|grocery_snacks_chips|balaji|~ Crunchem Tomato Twist|~ क्रंचेम टोमेटो ट्विस्ट|~ ક્રન્ચેમ ટોમેટો ટ્વિસ્ટ|tomato wafer|8906010500498=30g-
 balaji_crunchex_wafers|grocery_snacks_chips|balaji|~ Crunchex Wafers|~ क्रंचेक्स वेफर्स|~ ક્રન્ચેક્સ વેફર્સ||8906010501570=32g 8906010503611=135g*
 balaji_crunchem_peri_peri|grocery_snacks_chips|balaji|~ Crunchem Peri Peri|~ क्रंचेम पेरी पेरी|~ ક્રન્ચેમ પેરી પેરી||8906010502508=35g
 balaji_crunchem_chaat_chaska|grocery_snacks_chips|balaji|~ Crunchem Chaat Chaska|~ क्रंचेम चाट चस्का|~ ક્રન્ચેમ ચાટ ચસ્કા||8906010500474=15g

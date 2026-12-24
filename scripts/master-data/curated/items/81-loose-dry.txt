@@ -56,7 +56,7 @@ loose_dry_white_peas|grocery_staples_dal||Dry White Peas|सफेद मटर|
 loose_dry_green_peas|grocery_staples_dal||Dry Green Peas|सूखी हरी मटर|સૂકા લીલા વટાણા|vatana;matar|@500g* @1kg
 loose_vaal|grocery_staples_dal||Vaal (Field Beans)|वाल|વાલ|val;lima beans|@500g* @1kg
 loose_soybean|grocery_staples_dal||Soybean|सोयाबीन|સોયાબીન|soya bean;soyabean|@500g* @1kg
-loose_soya_chunks|grocery_staples_dal||Soya Chunks|सोया चंक्स|સોયા વડી|soya vadi;soya badi;nutrela|@250g* @500g
+loose_soya_chunks|grocery_staples_grains||Soya Chunks|सोया चंक्स|સોયા વડી|soya vadi;soya badi;nutrela|@250g* @500g
 loose_groundnut|grocery_staples_dal||Raw Peanuts (Sing Dana)|मूंगफली दाना|સીંગદાણા|sing dana;shing;mungfali;peanut|@500g* @1kg
 loose_sugar|grocery_masala_sugar||Sugar|चीनी|ખાંડ|khand;cheeni;shakkar;chini|@500g @1kg* @5kg
 loose_bura_sugar|grocery_masala_sugar||Powdered Sugar (Bura)|बूरा चीनी|દળેલી ખાંડ|bura;daleli khand;icing sugar|@250g @500g*
@@ -123,8 +123,8 @@ loose_bhakarwadi|grocery_snacks_namkeen||Bhakarwadi|भाकरवड़ी|ભ
 loose_chakri|grocery_snacks_namkeen||Chakri|चकली|ચકરી|chakli;chakri;murukku|@250g* @500g
 loose_shakkarpara|grocery_snacks_namkeen||Shakkarpara|शक्करपारा|શક્કરપારા|sakarpara;shankarpali|@250g* @500g
 loose_farsi_puri|grocery_snacks_namkeen||Farsi Puri (Mathri)|मठरी|ફરસી પૂરી|farsi puri;mathri;kadak puri|@250g* @500g
-loose_masala_sing|grocery_snacks_namkeen||Salted Peanuts (Khari Sing)|नमकीन मूंगफली|ખારી સીંગ|khari sing;shing;mungfali|@250g* @500g
-loose_roasted_chana|grocery_snacks_namkeen||Roasted Chana (Daliya)|भुना चना|શેકેલા ચણા (દાળિયા)|daliya;bhuna chana;futana|@250g* @500g
+loose_masala_sing|grocery_snacks_popcorn||Salted Peanuts (Khari Sing)|नमकीन मूंगफली|ખારી સીંગ|khari sing;shing;mungfali|@250g* @500g
+loose_roasted_chana|grocery_snacks_popcorn||Roasted Chana (Daliya)|भुना चना|શેકેલા ચણા (દાળિયા)|daliya;bhuna chana;futana|@250g* @500g
 loose_banana_wafers|grocery_snacks_chips||Banana Wafers|केला चिप्स|કેળાની વેફર|kela wafer;banana chips|@250g* @500g
 loose_potato_wafers|grocery_snacks_chips||Potato Wafers|आलू चिप्स|બટાકાની વેફર|batata wafer;aloo chips|@250g* @500g
 loose_khaman|grocery_snacks_namkeen||Khaman|खमण|ખમણ|khaman;dhokla;nylon khaman|@250g @500g*

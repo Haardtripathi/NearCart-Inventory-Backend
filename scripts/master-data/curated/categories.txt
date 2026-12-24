@@ -43,7 +43,7 @@ grocery_bakery|bakery||biscuit|Biscuits, Bread & Cakes|बिस्किट, �
 grocery_bakery_biscuits|biscuits*|grocery_bakery|biscuit|Biscuits|बिस्किट|બિસ્કિટ|GST5|biscuit;biskit;बिस्कुट;બિસ્કિટ
 grocery_bakery_cookies|cookies|grocery_bakery|cookie|Cookies|कुकीज़|કૂકીઝ|GST5|biscuit;cookie;बिस्कुट;બિસ્કિટ
 grocery_bakery_bread|bread|grocery_bakery|bread|Bread & Pav|ब्रेड और पाव|બ્રેડ અને પાઉં|GST0|bread;double roti;ब्रेड;બ્રેડ
-grocery_bakery_rusk|rusk|grocery_bakery|rusk|Rusk & Toast|रस्क और टोस्ट|રસ્ક અને ટોસ્ટ|GST5|toast;rusk;टोस्ट;ટોસ્ટ
+grocery_bakery_rusk|rusk|grocery_bakery|rusk|Rusk, Toast & Khari|रस्क, टोस्ट और खारी|રસ્ક, ટોસ્ટ અને ખારી|GST5|toast;rusk;टोस्ट;ટોસ્ટ
 grocery_bakery_cakes|cakes|grocery_bakery|cake|Cakes & Muffins|केक और मफिन|કેક અને મફિન|GST5|cake;केक;કેક
 grocery_sweets|chocolates-sweets||chocolate|Chocolates & Sweets|चॉकलेट और मिठाई|ચોકલેટ અને મીઠાઈ||
 grocery_sweets_chocolates|chocolates|grocery_sweets|chocolate|Chocolates|चॉकलेट|ચોકલેટ|GST5|choclate;चॉकलेट;ચોકલેટ
@@ -81,14 +81,14 @@ grocery_personal|personal-care||soap|Personal Care|पर्सनल केय�
 grocery_personal_soap|soap|grocery_personal|soap|Bath Soap|नहाने का साबुन|નહાવાનો સાબુ|GST5|sabun;sabu;saboon;साबुन;સાબુ
 grocery_personal_handwash|handwash|grocery_personal|handwash|Handwash & Body Wash|हैंडवॉश और बॉडी वॉश|હેન્ડવોશ અને બોડી વોશ|GST18|
 grocery_personal_shampoo|shampoo|grocery_personal|shampoo|Shampoo & Conditioner|शैम्पू और कंडीशनर|શેમ્પૂ અને કંડિશનર||shampu;शैम्पू;શેમ્પૂ
-grocery_personal_hairoil|hair-oil|grocery_personal|hairoil|Hair Oil|बालों का तेल|વાળનું તેલ|GST5|tel;hair oil;baal ka tel;तेल;તેલ
+grocery_personal_hairoil|hair-oil|grocery_personal|hairoil|Hair Oil & Care|बालों का तेल और देखभाल|વાળનું તેલ અને સંભાળ|GST5|tel;hair oil;baal ka tel;तेल;તેલ
 grocery_personal_haircolour|hair-colour|grocery_personal|haircolour|Hair Colour & Styling|हेयर कलर और स्टाइलिंग|હેર કલર અને સ્ટાઇલિંગ|GST18|
 grocery_personal_oral|oral-care|grocery_personal|toothpaste|Toothpaste & Oral Care|टूथपेस्ट और दांतों की देखभाल|ટૂથપેસ્ટ અને દાંતની સંભાળ||
 grocery_personal_face|face-care|grocery_personal|face|Face Wash & Face Care|फेस वॉश और फेस केयर|ફેસ વોશ અને ફેસ કેર|GST18|
 grocery_personal_skin|skin-care|grocery_personal|lotion|Creams & Lotions|क्रीम और लोशन|ક્રીમ અને લોશન|GST18|
 grocery_personal_talc|talcum-powder|grocery_personal|powder|Talcum Powder|टैल्कम पाउडर|ટેલ્કમ પાવડર|GST5|powder;talc;पाउडर;પાવડર
 grocery_personal_deo|deodorants|grocery_personal|perfume|Deodorants & Perfumes|डियो और परफ्यूम|ડિઓ અને પરફ્યુમ|GST18|deo;body spray;scent;डियो;ડિઓ
-grocery_personal_shaving|shaving|grocery_personal|razor|Shaving Needs|शेविंग का सामान|શેવિંગનો સામાન||shaving;dadhi;शेविंग;શેવિંગ
+grocery_personal_shaving|shaving|grocery_personal|razor|Shaving & Men's Grooming|शेविंग और पुरुषों की देखभाल|શેવિંગ અને પુરુષોની સંભાળ||shaving;dadhi;शेविंग;શેવિંગ
 grocery_household|household||cleaning|Cleaning & Household|सफाई और घरेलू सामान|સફાઈ અને ઘરવપરાશ||
 grocery_household_laundry|detergents|grocery_household|detergent|Detergents & Laundry|डिटर्जेंट और कपड़े धोना|ડિટર્જન્ટ અને કપડાં ધોવા|GST18|surf;washing powder;kapde dhone ka;कपड़े धोने का;કપડાં ધોવાનો
 grocery_household_dishwash|dishwash|grocery_household|dishwash|Dishwash|बर्तन धोने का सामान|વાસણ ધોવાનો સામાન|GST18|bartan;vasan;बर्तन;વાસણ
@@ -111,7 +111,7 @@ bakery_fresh_cakes|cakes*|bakery_fresh|cake|Cakes & Pastries|केक और �
 pharmacy_health|first-aid-health||health|First Aid & Health|फर्स्ट एड और सेहत|ફર્સ્ટ એઇડ અને આરોગ્ય||
 pharmacy_health_firstaid|first-aid|pharmacy_health|bandage|Bandages & First Aid|पट्टी और फर्स्ट एड|પાટો અને ફર્સ્ટ એઇડ|GST5|patti;पट्टी;પટ્ટી
 pharmacy_health_antiseptic|antiseptic|pharmacy_health|antiseptic|Antiseptic & Sanitizer|एंटीसेप्टिक और सैनिटाइज़र|એન્ટિસેપ્ટિક અને સેનિટાઇઝર||
-pharmacy_health_balm|pain-relief|pharmacy_health|balm|Balms & Pain Relief|बाम और दर्द निवारक|બામ અને દુખાવામાં રાહત|GST5|balm;bam;बाम;બામ
+pharmacy_health_balm|pain-relief|pharmacy_health|balm|Cold, Cough & Pain Relief|सर्दी, खांसी और दर्द निवारक|શરદી, ઉધરસ અને દુખાવામાં રાહત|GST5|balm;bam;cough;khansi;sardi;बाम;બામ
 pharmacy_health_ors|ors|pharmacy_health|ors|ORS & Glucose|ओआरएस और ग्लूकोज़|ઓઆરએસ અને ગ્લુકોઝ|GST5|
 pharmacy_health_digestive|digestive-care|pharmacy_health|digestive|Digestive Care|पाचन|પાચન|GST5|
 pharmacy_health_wellness|wellness*|pharmacy_health|wellness|Chyawanprash & Wellness|च्यवनप्राश और सेहत|ચ્યવનપ્રાશ અને આરોગ્ય|GST5|

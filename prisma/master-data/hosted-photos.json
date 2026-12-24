@@ -67,6 +67,10 @@
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Butterscotch_pastery_cake.jpg/500px-Butterscotch_pastery_cake.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070114/nearcart-inventory/master-catalog/bakery_loose_pastry.jpg"
  },
+ "bakery_loose_pizza_base": {
+  "originalUrl": "https://live.staticflickr.com/5822/20156327303_3045cc0862_b.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131921/nearcart-inventory/master-catalog/bakery_loose_pizza_base.jpg"
+ },
  "bakery_loose_plum_cake": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Fruit_cake_%2812687031114%29.jpg/500px-Fruit_cake_%2812687031114%29.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070114/nearcart-inventory/master-catalog/bakery_loose_plum_cake.jpg"
@@ -571,6 +575,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/218/0023/front_en.4.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070234/nearcart-inventory/master-catalog/grocery_amul_malai_paneer--1KG.jpg"
  },
+ "grocery_amul_masala_buttermilk": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/220/2015/front_en.8.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131924/nearcart-inventory/master-catalog/grocery_amul_masala_buttermilk.jpg"
+ },
  "grocery_amul_masti_buttermilk": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/220/0196/front_en.54.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070221/nearcart-inventory/master-catalog/grocery_amul_masti_buttermilk.jpg"
@@ -674,6 +682,10 @@
  "grocery_amul_shahi_mewa_khazana_ice_cream": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/230/1671/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070251/nearcart-inventory/master-catalog/grocery_amul_shahi_mewa_khazana_ice_cream.jpg"
+ },
+ "grocery_amul_shrikhand_elaichi": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/204/0051/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131924/nearcart-inventory/master-catalog/grocery_amul_shrikhand_elaichi.jpg"
  },
  "grocery_amul_slim_n_trim_skimmed_milk": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/226/1197/front_en.7.400.jpg",
@@ -903,6 +915,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/500/8307/front_en.16.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070329/nearcart-inventory/master-catalog/grocery_b_natural_tender_coconut_water--750ML.jpg"
  },
+ "grocery_badshah_biryani_masala": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/177/400/2028/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131931/nearcart-inventory/master-catalog/grocery_badshah_biryani_masala.jpg"
+ },
  "grocery_badshah_rajwadi_garam_masala": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/362/3498/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070481/nearcart-inventory/master-catalog/grocery_badshah_rajwadi_garam_masala.jpg"
@@ -991,6 +1007,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/2041/front_en.11.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070650/nearcart-inventory/master-catalog/grocery_balaji_bhel_mix.jpg"
  },
+ "grocery_balaji_chana_dal": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0702/3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131936/nearcart-inventory/master-catalog/grocery_balaji_chana_dal.jpg"
+ },
  "grocery_balaji_chana_jor_garam": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/2201/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070653/nearcart-inventory/master-catalog/grocery_balaji_chana_jor_garam.jpg"
@@ -1010,6 +1030,10 @@
  "grocery_balaji_chataka_pataka_masala_masti--48G": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0511/front_en.9.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070647/nearcart-inventory/master-catalog/grocery_balaji_chataka_pataka_masala_masti--48G.jpg"
+ },
+ "grocery_balaji_crunchem_chaat_chaska": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/3543/front_en.9.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131936/nearcart-inventory/master-catalog/grocery_balaji_crunchem_chaat_chaska.jpg"
  },
  "grocery_balaji_crunchem_peri_peri": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/2508/front_en.3.400.jpg",
@@ -1054,6 +1078,10 @@
  "grocery_balaji_masala_shing": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0443/front_en.16.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070652/nearcart-inventory/master-catalog/grocery_balaji_masala_shing.jpg"
+ },
+ "grocery_balaji_mung_dal": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0221/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131936/nearcart-inventory/master-catalog/grocery_balaji_mung_dal.jpg"
  },
  "grocery_balaji_pop_rings_masala": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/1419/front_en.14.400.jpg",
@@ -1134,6 +1162,10 @@
  "grocery_balaji_wafers_simply_salted--100G": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0818/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070644/nearcart-inventory/master-catalog/grocery_balaji_wafers_simply_salted--100G.jpg"
+ },
+ "grocery_balaji_wafers_tomato_twist": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0498/2.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131935/nearcart-inventory/master-catalog/grocery_balaji_wafers_tomato_twist.jpg"
  },
  "grocery_balaji_wheelos_masala": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0900/front_en.20.400.jpg",
@@ -1422,6 +1454,10 @@
  "grocery_bisleri_vedica_himalayan_water": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/729/0125/front_en.7.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070330/nearcart-inventory/master-catalog/grocery_bisleri_vedica_himalayan_water.jpg"
+ },
+ "grocery_bonn_brown_bread": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/447/400/0004/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131923/nearcart-inventory/master-catalog/grocery_bonn_brown_bread.jpg"
  },
  "grocery_bonn_multigrain_bread": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/447/400/0332/front_en.3.400.jpg",
@@ -1899,6 +1935,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/340/6025/front_en.8.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070257/nearcart-inventory/master-catalog/grocery_britannia_paneer.jpg"
  },
+ "grocery_britannia_pav": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/334/4235/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131923/nearcart-inventory/master-catalog/grocery_britannia_pav.jpg"
+ },
  "grocery_britannia_potazos_masala_biscuits": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/301/7559/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070143/nearcart-inventory/master-catalog/grocery_britannia_potazos_masala_biscuits.jpg"
@@ -1942,6 +1982,10 @@
  "grocery_britannia_tiger_krunch_chocochips_biscuits--400G": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/315/5329/front_en.4.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070154/nearcart-inventory/master-catalog/grocery_britannia_tiger_krunch_chocochips_biscuits--400G.jpg"
+ },
+ "grocery_britannia_tiger_krunch_coconut_biscuits": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/315/5497/3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131921/nearcart-inventory/master-catalog/grocery_britannia_tiger_krunch_coconut_biscuits.jpg"
  },
  "grocery_britannia_toastea_butter_rusk": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/332/5708/front_en.3.400.jpg",
@@ -2006,6 +2050,10 @@
  "grocery_britannia_treat_croissant_mixed_fruit": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/303/2484/front_en.21.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070188/nearcart-inventory/master-catalog/grocery_britannia_treat_croissant_mixed_fruit.jpg"
+ },
+ "grocery_britannia_treat_croissant_vanilla": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/302/3453/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131923/nearcart-inventory/master-catalog/grocery_britannia_treat_croissant_vanilla.jpg"
  },
  "grocery_britannia_treat_hazelnut_cream_wafers": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/315/1031/front_en.14.400.jpg",
@@ -2178,6 +2226,10 @@
  "grocery_cadbury_dairy_milk_silk_chocolate--250G": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/123/303/3570/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070723/nearcart-inventory/master-catalog/grocery_cadbury_dairy_milk_silk_chocolate--250G.jpg"
+ },
+ "grocery_cadbury_dairy_milk_silk_fruit_nut": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/762/220/176/1561/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131940/nearcart-inventory/master-catalog/grocery_cadbury_dairy_milk_silk_fruit_nut.jpg"
  },
  "grocery_cadbury_dairy_milk_silk_oreo": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/123/302/4233/front_id.3.400.jpg",
@@ -2431,6 +2483,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/119/220/2116/front_en.4.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070474/nearcart-inventory/master-catalog/grocery_catch_sambhar_masala.jpg"
  },
+ "grocery_catch_super_garam_masala": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/119/221/9121/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131931/nearcart-inventory/master-catalog/grocery_catch_super_garam_masala.jpg"
+ },
  "grocery_catch_table_salt_sprinkler": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/119/200/0101/front_en.5.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070480/nearcart-inventory/master-catalog/grocery_catch_table_salt_sprinkler.jpg"
@@ -2566,6 +2622,10 @@
  "grocery_chings_whole_wheat_hakka_noodles": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/159/585/3861/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070421/nearcart-inventory/master-catalog/grocery_chings_whole_wheat_hakka_noodles.jpg"
+ },
+ "grocery_chupa_chups_lollipop": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/49814521/front_en.29.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131940/nearcart-inventory/master-catalog/grocery_chupa_chups_lollipop.jpg"
  },
  "grocery_chupa_chups_sour_bites": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/139/301/8134/front_en.15.400.jpg",
@@ -2775,6 +2835,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/257/2072/front_en.16.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070672/nearcart-inventory/master-catalog/grocery_cornitos_nacho_crisps_cheese_herbs.jpg"
  },
+ "grocery_cornitos_nacho_crisps_peri_peri": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/000/009/424/7848/front_en.4.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131937/nearcart-inventory/master-catalog/grocery_cornitos_nacho_crisps_peri_peri.jpg"
+ },
  "grocery_cornitos_nacho_crisps_sizzlin_jalapeno": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/800/101/7237/front_en.4.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070671/nearcart-inventory/master-catalog/grocery_cornitos_nacho_crisps_sizzlin_jalapeno.jpg"
@@ -2942,6 +3006,10 @@
  "grocery_dabur_hommade_imli_sauce": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/703/3551/front_en.21.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070617/nearcart-inventory/master-catalog/grocery_dabur_hommade_imli_sauce.jpg"
+ },
+ "grocery_dabur_hommade_tomato_puree": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/701/4642/1.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131935/nearcart-inventory/master-catalog/grocery_dabur_hommade_tomato_puree.jpg"
  },
  "grocery_dabur_honey": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/704/5370/front_en.6.400.jpg",
@@ -3254,6 +3322,10 @@
  "grocery_dove_intense_repair_shampoo--650ML": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/094/5366/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070529/nearcart-inventory/master-catalog/grocery_dove_intense_repair_shampoo--650ML.jpg"
+ },
+ "grocery_drainex_drain_cleaner": {
+  "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/603/0176/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131928/nearcart-inventory/master-catalog/grocery_drainex_drain_cleaner.jpg"
  },
  "grocery_dukes_nibbles_jeera_biscuits": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/197/206/8826/front_en.3.400.jpg",
@@ -3698,6 +3770,10 @@
  "grocery_fortune_soya_chunks--1KG": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/728/3120/front_en.15.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070689/nearcart-inventory/master-catalog/grocery_fortune_soya_chunks--1KG.jpg"
+ },
+ "grocery_fortune_sugar": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/881/1483/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131930/nearcart-inventory/master-catalog/grocery_fortune_sugar.jpg"
  },
  "grocery_fortune_suji_rawa": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/881/1131/front_en.5.400.jpg",
@@ -4847,6 +4923,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/113/881/9668/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070552/nearcart-inventory/master-catalog/grocery_himalaya_natural_glow_kesar_face_wash.jpg"
  },
+ "grocery_himalaya_neem_face_scrub": {
+  "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/881/6582/front_en.5.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131933/nearcart-inventory/master-catalog/grocery_himalaya_neem_face_scrub.jpg"
+ },
  "grocery_himalaya_neem_pomegranate_toothpaste": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/113/881/6629/front_fr.17.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070511/nearcart-inventory/master-catalog/grocery_himalaya_neem_pomegranate_toothpaste.jpg"
@@ -4990,6 +5070,10 @@
  "grocery_id_fresh_idli_dosa_batter--2KG": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/058/0541/front_en.6.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070440/nearcart-inventory/master-catalog/grocery_id_fresh_idli_dosa_batter--2KG.jpg"
+ },
+ "grocery_id_fresh_malabar_parota": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/058/0121/5.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131929/nearcart-inventory/master-catalog/grocery_id_fresh_malabar_parota.jpg"
  },
  "grocery_id_fresh_paneer": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/058/0572/front_en.3.400.jpg",
@@ -5287,6 +5371,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/066/0283/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070586/nearcart-inventory/master-catalog/grocery_kissan_chilli_tomato_sauce.jpg"
  },
+ "grocery_kissan_hazelnut_choco_peanut_spread": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/098/0107/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131934/nearcart-inventory/master-catalog/grocery_kissan_hazelnut_choco_peanut_spread.jpg"
+ },
  "grocery_kissan_ketchup": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/065/3407/front_en.6.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070585/nearcart-inventory/master-catalog/grocery_kissan_ketchup.jpg"
@@ -5387,6 +5475,10 @@
   "originalUrl": "https://images.openproductsfacts.org/images/products/890/427/120/1123/front_en.7.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070408/nearcart-inventory/master-catalog/grocery_kiwi_instant_polish_brown.jpg"
  },
+ "grocery_kiwi_shoe_polish": {
+  "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/643/2475/1.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131929/nearcart-inventory/master-catalog/grocery_kiwi_shoe_polish.jpg"
+ },
  "grocery_knorr_classic_thick_tomato_soup": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/061/8581/front_en.7.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070423/nearcart-inventory/master-catalog/grocery_knorr_classic_thick_tomato_soup.jpg"
@@ -5459,6 +5551,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/104/706/5057/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070696/nearcart-inventory/master-catalog/grocery_kohinoor_everyday_basmati_rice.jpg"
  },
+ "grocery_kopiko_coffee_candy": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/477/371/402/2373/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131940/nearcart-inventory/master-catalog/grocery_kopiko_coffee_candy.jpg"
+ },
  "grocery_kurkure_green_chutney_style": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/110/3046/front_en.8.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070661/nearcart-inventory/master-catalog/grocery_kurkure_green_chutney_style.jpg"
@@ -5466,6 +5562,10 @@
  "grocery_kurkure_hyderabadi_hungama": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/110/3060/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070662/nearcart-inventory/master-catalog/grocery_kurkure_hyderabadi_hungama.jpg"
+ },
+ "grocery_kurkure_masala_munch": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/1168/front_fr.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131937/nearcart-inventory/master-catalog/grocery_kurkure_masala_munch.jpg"
  },
  "grocery_kurkure_naughty_tomato": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/110/3329/front_en.17.400.jpg",
@@ -5490,6 +5590,10 @@
  "grocery_kwality_walls_butterscotch_ice_cream": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/054/3067/front_en.12.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070255/nearcart-inventory/master-catalog/grocery_kwality_walls_butterscotch_ice_cream.jpg"
+ },
+ "grocery_kwality_walls_choco_brownie_fudge_ice_cream": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/097/0238/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131925/nearcart-inventory/master-catalog/grocery_kwality_walls_choco_brownie_fudge_ice_cream.jpg"
  },
  "grocery_kwality_walls_cornetto_double_chocolate": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/089/1830/front_en.5.400.jpg",
@@ -5583,6 +5687,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/1069/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070658/nearcart-inventory/master-catalog/grocery_lays_indias_magic_masala_chips--67G.jpg"
  },
+ "grocery_lays_maxx_macho_chilli_chips": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/990/139/198/2061/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131936/nearcart-inventory/master-catalog/grocery_lays_maxx_macho_chilli_chips.jpg"
+ },
  "grocery_lays_sizzlin_hot_chips": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/1809/front_en.19.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070660/nearcart-inventory/master-catalog/grocery_lays_sizzlin_hot_chips.jpg"
@@ -5642,6 +5750,10 @@
  "grocery_lijjat_mini_urad_papad": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/144/101/0059/front_en.6.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070679/nearcart-inventory/master-catalog/grocery_lijjat_mini_urad_papad.jpg"
+ },
+ "grocery_lijjat_moong_papad": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/144/101/4019/front_en.21.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131937/nearcart-inventory/master-catalog/grocery_lijjat_moong_papad.jpg"
  },
  "grocery_lijjat_punjabi_masala_papad": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/144/101/7010/front_en.57.400.jpg",
@@ -5706,6 +5818,10 @@
  "grocery_lion_qyno_deseeded_dates--200G": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/672/0039/front_en.4.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070356/nearcart-inventory/master-catalog/grocery_lion_qyno_deseeded_dates--200G.jpg"
+ },
+ "grocery_lipton_green_tea_clear_light": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/098/7397/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131927/nearcart-inventory/master-catalog/grocery_lipton_green_tea_clear_light.jpg"
  },
  "grocery_lipton_green_tea_honey_lemon": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/078/1063/front_en.3.400.jpg",
@@ -5783,6 +5899,10 @@
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/20220601_shelled_almonds.jpg/500px-20220601_shelled_almonds.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070367/nearcart-inventory/master-catalog/grocery_loose_almonds.jpg"
  },
+ "grocery_loose_amaranth_leaves": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Vegetables_amaranth.jpg/500px-Vegetables_amaranth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131928/nearcart-inventory/master-catalog/grocery_loose_amaranth_leaves.jpg"
+ },
  "grocery_loose_amla": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Amla.jpg/500px-Amla.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070381/nearcart-inventory/master-catalog/grocery_loose_amla.jpg"
@@ -5807,6 +5927,10 @@
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Farine_de_mil.jpg/500px-Farine_de_mil.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070710/nearcart-inventory/master-catalog/grocery_loose_bajra_flour.jpg"
  },
+ "grocery_loose_baking_soda": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hydrogenuhli%C4%8Ditan_sodn%C3%BD_2.jpg/500px-Hydrogenuhli%C4%8Ditan_sodn%C3%BD_2.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131930/nearcart-inventory/master-catalog/grocery_loose_baking_soda.jpg"
+ },
  "grocery_loose_banana": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Banana-Single.jpg/500px-Banana-Single.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070384/nearcart-inventory/master-catalog/grocery_loose_banana.jpg"
@@ -5814,6 +5938,10 @@
  "grocery_loose_banana_wafers": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/%22Nenthran_Chips%22.jpg/500px-%22Nenthran_Chips%22.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070683/nearcart-inventory/master-catalog/grocery_loose_banana_wafers.jpg"
+ },
+ "grocery_loose_barfi": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Barfi.JPG/500px-Barfi.JPG",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131940/nearcart-inventory/master-catalog/grocery_loose_barfi.jpg"
  },
  "grocery_loose_barley": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Barley_%28Jo%29.JPG/500px-Barley_%28Jo%29.JPG",
@@ -5826,6 +5954,10 @@
  "grocery_loose_basmati_rice": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Basmati_Rice_India%2C_raw.jpg/500px-Basmati_Rice_India%2C_raw.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070711/nearcart-inventory/master-catalog/grocery_loose_basmati_rice.jpg"
+ },
+ "grocery_loose_bay_leaf": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Indian_bay_leaf_-_tejpatta_-_indisches_Lorbeerblatt.jpg/500px-Indian_bay_leaf_-_tejpatta_-_indisches_Lorbeerblatt.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131931/nearcart-inventory/master-catalog/grocery_loose_bay_leaf.jpg"
  },
  "grocery_loose_beetroot": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/A_basket_of_Beetroot.jpg/500px-A_basket_of_Beetroot.jpg",
@@ -5907,6 +6039,10 @@
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Brown_Rice.jpg/500px-Brown_Rice.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070711/nearcart-inventory/master-catalog/grocery_loose_brown_rice.jpg"
  },
+ "grocery_loose_buffalo_milk": {
+  "originalUrl": "https://live.staticflickr.com/6102/6331771638_4bf2593829_b.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131925/nearcart-inventory/master-catalog/grocery_loose_buffalo_milk.jpg"
+ },
  "grocery_loose_bura_sugar": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/PowderedSugar.png/500px-PowderedSugar.png",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070486/nearcart-inventory/master-catalog/grocery_loose_bura_sugar.jpg"
@@ -5967,6 +6103,10 @@
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Cinnamon_Bark_Madagascar.jpg/500px-Cinnamon_Bark_Madagascar.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070489/nearcart-inventory/master-catalog/grocery_loose_cinnamon.jpg"
  },
+ "grocery_loose_citric_acid": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Citronens%C3%A4ure.JPG/500px-Citronens%C3%A4ure.JPG",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131932/nearcart-inventory/master-catalog/grocery_loose_citric_acid.jpg"
+ },
  "grocery_loose_clay_diya": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/A_Deeya_Diya_oil_lamp_with_a_swastika_sign%2C_Hinduism_Varanasi_India.jpg/500px-A_Deeya_Diya_oil_lamp_with_a_swastika_sign%2C_Hinduism_Varanasi_India.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070570/nearcart-inventory/master-catalog/grocery_loose_clay_diya.jpg"
@@ -5987,6 +6127,10 @@
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Coconuts%2C_Shaheed_Island%2C_Andamans.jpg/500px-Coconuts%2C_Shaheed_Island%2C_Andamans.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070392/nearcart-inventory/master-catalog/grocery_loose_coconut.jpg"
  },
+ "grocery_loose_coconut_broom": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Sapu_Lidi.jpg/500px-Sapu_Lidi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131929/nearcart-inventory/master-catalog/grocery_loose_coconut_broom.jpg"
+ },
  "grocery_loose_colocasia_leaves": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/2006-10-22Colocasia01.jpg/500px-2006-10-22Colocasia01.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070384/nearcart-inventory/master-catalog/grocery_loose_colocasia_leaves.jpg"
@@ -5998,6 +6142,10 @@
  "grocery_loose_coriander_seeds": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Coriandri_fructus_207071.jpg/500px-Coriandri_fructus_207071.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070488/nearcart-inventory/master-catalog/grocery_loose_coriander_seeds.jpg"
+ },
+ "grocery_loose_cotton_wicks": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Cotton_wicks.jpg/500px-Cotton_wicks.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131933/nearcart-inventory/master-catalog/grocery_loose_cotton_wicks.jpg"
  },
  "grocery_loose_cow_milk": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Glass_of_milk.jpg/500px-Glass_of_milk.jpg",
@@ -6042,6 +6190,10 @@
  "grocery_loose_dhokla": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Gujarati_snake_-_Dhokla.jpg/500px-Gujarati_snake_-_Dhokla.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070683/nearcart-inventory/master-catalog/grocery_loose_dhokla.jpg"
+ },
+ "grocery_loose_dill": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Adas_Sowa_di_Bale_Tani.jpg/500px-Adas_Sowa_di_Bale_Tani.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131928/nearcart-inventory/master-catalog/grocery_loose_dill.jpg"
  },
  "grocery_loose_dragon_fruit": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Dragon_fruit_%28Pitaya%29.jpg/500px-Dragon_fruit_%28Pitaya%29.jpg",
@@ -6171,6 +6323,10 @@
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Cajanu_caja_080716-1074_ayot.JPG/500px-Cajanu_caja_080716-1074_ayot.JPG",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070382/nearcart-inventory/master-catalog/grocery_loose_green_tuver.jpg"
  },
+ "grocery_loose_groundnut": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Amendoim_no_mercado_de_Wanchaq.JPG/500px-Amendoim_no_mercado_de_Wanchaq.JPG",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131940/nearcart-inventory/master-catalog/grocery_loose_groundnut.jpg"
+ },
  "grocery_loose_guava": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Allahabadi_Amrood_-_Allahabadi_guava.jpg/500px-Allahabadi_Amrood_-_Allahabadi_guava.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070388/nearcart-inventory/master-catalog/grocery_loose_guava.jpg"
@@ -6194,6 +6350,14 @@
  "grocery_loose_jamun": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/091538jfCuisine_of_Bulacan_Foods_and_fruitsfvf_21.JPG/500px-091538jfCuisine_of_Bulacan_Foods_and_fruitsfvf_21.JPG",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070391/nearcart-inventory/master-catalog/grocery_loose_jamun.jpg"
+ },
+ "grocery_loose_jowar": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/LPCC-975-Sorgo_blanc.jpg/500px-LPCC-975-Sorgo_blanc.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131938/nearcart-inventory/master-catalog/grocery_loose_jowar.jpg"
+ },
+ "grocery_loose_jowar_flour": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Sorghum_powder.jpg/500px-Sorghum_powder.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131939/nearcart-inventory/master-catalog/grocery_loose_jowar_flour.jpg"
  },
  "grocery_loose_kabuli_chana": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/3803Cicer_arietinum_%28seeds%29.jpg/500px-3803Cicer_arietinum_%28seeds%29.jpg",
@@ -6222,6 +6386,10 @@
  "grocery_loose_kiwi": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Kiwi_Kaleidoscope_Nature%27s_Circular_Elegance_by_Raju_C_Reddy.jpg/500px-Kiwi_Kaleidoscope_Nature%27s_Circular_Elegance_by_Raju_C_Reddy.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070389/nearcart-inventory/master-catalog/grocery_loose_kiwi.jpg"
+ },
+ "grocery_loose_kokum": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Kokumfruitsdried.jpg/500px-Kokumfruitsdried.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131932/nearcart-inventory/master-catalog/grocery_loose_kokum.jpg"
  },
  "grocery_loose_kolam_rice": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/White_rice_on_a_brown_table.jpg/500px-White_rice_on_a_brown_table.jpg",
@@ -6287,9 +6455,21 @@
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Mango_Sandersha_Asit_fs8.jpg/500px-Mango_Sandersha_Asit_fs8.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070386/nearcart-inventory/master-catalog/grocery_loose_mango_totapuri.jpg"
  },
+ "grocery_loose_masala_sing": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Roasted_Peanuts_%2854251297906%29.jpg/500px-Roasted_Peanuts_%2854251297906%29.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131937/nearcart-inventory/master-catalog/grocery_loose_masala_sing.jpg"
+ },
  "grocery_loose_masoor_dal": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Lots_of_something_-_Middle_-_Flickr_-_Rosmarie_Voegtli.jpg/500px-Lots_of_something_-_Middle_-_Flickr_-_Rosmarie_Voegtli.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070712/nearcart-inventory/master-catalog/grocery_loose_masoor_dal.jpg"
+ },
+ "grocery_loose_masoor_whole": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Brown_lentils.JPG/500px-Brown_lentils.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131938/nearcart-inventory/master-catalog/grocery_loose_masoor_whole.jpg"
+ },
+ "grocery_loose_mawa": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Khoya.JPG/500px-Khoya.JPG",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131925/nearcart-inventory/master-catalog/grocery_loose_mawa.jpg"
  },
  "grocery_loose_melon_seeds": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/WATERMELON_SEEDS.jpg/500px-WATERMELON_SEEDS.jpg",
@@ -6350,6 +6530,14 @@
  "grocery_loose_mustard_seeds": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Mustard.png/500px-Mustard.png",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070487/nearcart-inventory/master-catalog/grocery_loose_mustard_seeds.jpg"
+ },
+ "grocery_loose_nutmeg": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Myristica_fragans_001.jpg/500px-Myristica_fragans_001.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131932/nearcart-inventory/master-catalog/grocery_loose_nutmeg.jpg"
+ },
+ "grocery_loose_oily_tuver_dal": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/A_closeup_of_lentil.JPG/500px-A_closeup_of_lentil.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131939/nearcart-inventory/master-catalog/grocery_loose_oily_tuver_dal.jpg"
  },
  "grocery_loose_okra": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Bucket_of_raw_okra_pods.jpg/500px-Bucket_of_raw_okra_pods.jpg",
@@ -6519,6 +6707,10 @@
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Sa_semolina_far.jpg/500px-Sa_semolina_far.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070708/nearcart-inventory/master-catalog/grocery_loose_sooji.jpg"
  },
+ "grocery_loose_soya_chunks": {
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Textured-Soy-Protein-%282006-02-16%29.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131939/nearcart-inventory/master-catalog/grocery_loose_soya_chunks.jpg"
+ },
  "grocery_loose_soybean": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/09978jfCuisine_Breads_Fruits_Baliuag_Landmarks_Bulacanfvf_34.jpg/500px-09978jfCuisine_Breads_Fruits_Baliuag_Landmarks_Bulacanfvf_34.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070714/nearcart-inventory/master-catalog/grocery_loose_soybean.jpg"
@@ -6530,6 +6722,10 @@
  "grocery_loose_spine_gourd": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Spiny_gourd_%28Momordica_dioica%29.jpg/500px-Spiny_gourd_%28Momordica_dioica%29.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070374/nearcart-inventory/master-catalog/grocery_loose_spine_gourd.jpg"
+ },
+ "grocery_loose_sponge_gourd": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Luffa_aegyptiaca_%282%29.jpg/500px-Luffa_aegyptiaca_%282%29.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131928/nearcart-inventory/master-catalog/grocery_loose_sponge_gourd.jpg"
  },
  "grocery_loose_spring_onion": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Gem%C3%BCse_auf_einem_Markt_in_Gallicano_01.jpg/500px-Gem%C3%BCse_auf_einem_Markt_in_Gallicano_01.jpg",
@@ -6587,6 +6783,10 @@
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Tur_Dal.JPG/500px-Tur_Dal.JPG",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070712/nearcart-inventory/master-catalog/grocery_loose_tuver_dal.jpg"
  },
+ "grocery_loose_urad_dal": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Ulundhu_dhaal-broken.jpg/500px-Ulundhu_dhaal-broken.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131939/nearcart-inventory/master-catalog/grocery_loose_urad_dal.jpg"
+ },
  "grocery_loose_urad_whole": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Black_gram.jpg/500px-Black_gram.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070713/nearcart-inventory/master-catalog/grocery_loose_urad_whole.jpg"
@@ -6594,6 +6794,10 @@
  "grocery_loose_vermicelli": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sindhi_vermicelli.jpg/500px-Sindhi_vermicelli.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070709/nearcart-inventory/master-catalog/grocery_loose_vermicelli.jpg"
+ },
+ "grocery_loose_walnut_kernels": {
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Whole_Walnut_Kernel.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131927/nearcart-inventory/master-catalog/grocery_loose_walnut_kernels.jpg"
  },
  "grocery_loose_watermelon": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/22880_Yaylak%C3%B6y-Ke%C5%9Fan-Edirne%2C_Turkey_-_panoramio_%286%29.jpg/500px-22880_Yaylak%C3%B6y-Ke%C5%9Fan-Edirne%2C_Turkey_-_panoramio_%286%29.jpg",
@@ -6606,6 +6810,10 @@
  "grocery_loose_wheat_flour": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Atta_flour.jpg/500px-Atta_flour.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070709/nearcart-inventory/master-catalog/grocery_loose_wheat_flour.jpg"
+ },
+ "grocery_loose_wheat_tukdi": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/A_aesthetic_wheat_grains.JPG/500px-A_aesthetic_wheat_grains.JPG",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131938/nearcart-inventory/master-catalog/grocery_loose_wheat_tukdi.jpg"
  },
  "grocery_loose_white_butter": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Desi_makhan.jpg/500px-Desi_makhan.jpg",
@@ -6847,6 +7055,10 @@
   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/608/777/2491/front_en.5.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070544/nearcart-inventory/master-catalog/grocery_mamaearth_onion_hair_oil.jpg"
  },
+ "grocery_mamaearth_onion_shampoo": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/777/2187/front_en.7.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131933/nearcart-inventory/master-catalog/grocery_mamaearth_onion_shampoo.jpg"
+ },
  "grocery_mamaearth_ubtan_face_wash": {
   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/608/777/0671/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070554/nearcart-inventory/master-catalog/grocery_mamaearth_ubtan_face_wash.jpg"
@@ -7014,6 +7226,10 @@
  "grocery_mdh_black_pepper_powder--100G": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/216/700/0317/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070472/nearcart-inventory/master-catalog/grocery_mdh_black_pepper_powder--100G.jpg"
+ },
+ "grocery_mdh_chana_dal_masala": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/216/700/0331/1.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131931/nearcart-inventory/master-catalog/grocery_mdh_chana_dal_masala.jpg"
  },
  "grocery_mdh_chicken_masala": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/216/700/0836/front_en.4.400.jpg",
@@ -7295,6 +7511,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/355/1555/front_en.22.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070194/nearcart-inventory/master-catalog/grocery_modern_atta_shakti_bread.jpg"
  },
+ "grocery_modern_brown_bread": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/355/1586/front_en.26.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131923/nearcart-inventory/master-catalog/grocery_modern_brown_bread.jpg"
+ },
  "grocery_modern_fruity_bread": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/355/1494/front_en.19.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070195/nearcart-inventory/master-catalog/grocery_modern_fruity_bread.jpg"
@@ -7350,6 +7570,10 @@
  "grocery_mother_dairy_butter": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/164/809/3329/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070230/nearcart-inventory/master-catalog/grocery_mother_dairy_butter.jpg"
+ },
+ "grocery_mother_dairy_cheese_slices": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/164/809/2612/front_en.6.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131924/nearcart-inventory/master-catalog/grocery_mother_dairy_cheese_slices.jpg"
  },
  "grocery_mother_dairy_chocolate_milk": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/164/800/0860/front_en.3.400.jpg",
@@ -7418,6 +7642,10 @@
  "grocery_mothers_recipe_ginger_garlic_paste": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/105/6379/front_fr.4.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070578/nearcart-inventory/master-catalog/grocery_mothers_recipe_ginger_garlic_paste.jpg"
+ },
+ "grocery_mothers_recipe_green_chilli_pickle": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/105/0827/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131934/nearcart-inventory/master-catalog/grocery_mothers_recipe_green_chilli_pickle.jpg"
  },
  "grocery_mothers_recipe_gujarati_chhundo": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/105/1145/front_fr.3.400.jpg",
@@ -7774,6 +8002,10 @@
  "grocery_nissin_geki_hot_spicy_noodles": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/101/400/0166/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070420/nearcart-inventory/master-catalog/grocery_nissin_geki_hot_spicy_noodles.jpg"
+ },
+ "grocery_nissin_top_ramen_atta_masala_noodles": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/101/401/1117/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131930/nearcart-inventory/master-catalog/grocery_nissin_top_ramen_atta_masala_noodles.jpg"
  },
  "grocery_nissin_top_ramen_curry_noodles": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/101/400/3174/front_fr.3.400.jpg",
@@ -8283,6 +8515,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/912/4143/front_en.8.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070124/nearcart-inventory/master-catalog/grocery_parle_g_gold_biscuits--75G.jpg"
  },
+ "grocery_parle_g_oats_berries_biscuits": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/912/9933/front_en.7.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131921/nearcart-inventory/master-catalog/grocery_parle_g_oats_berries_biscuits.jpg"
+ },
  "grocery_parle_g_royale_biscuits": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/913/5491/front_en.17.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070125/nearcart-inventory/master-catalog/grocery_parle_g_royale_biscuits.jpg"
@@ -8550,6 +8786,10 @@
  "grocery_patanjali_aarogya_multigrain_biscuits": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/271/1303/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070191/nearcart-inventory/master-catalog/grocery_patanjali_aarogya_multigrain_biscuits.jpg"
+ },
+ "grocery_patanjali_amla_chatpata_candy": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/2417/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131939/nearcart-inventory/master-catalog/grocery_patanjali_amla_chatpata_candy.jpg"
  },
  "grocery_patanjali_black_salt": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/1106/front_en.3.400.jpg",
@@ -8951,6 +9191,14 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/424/691/0111/front_en.5.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070602/nearcart-inventory/master-catalog/grocery_priya_cut_mango_pickle_without_garlic.jpg"
  },
+ "grocery_priya_ginger_pickle": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/424/691/0173/1.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131935/nearcart-inventory/master-catalog/grocery_priya_ginger_pickle.jpg"
+ },
+ "grocery_priya_mango_pickle": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/078/501/801/2343/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131934/nearcart-inventory/master-catalog/grocery_priya_mango_pickle.jpg"
+ },
  "grocery_priyagold_butter_bite_biscuits": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/165/214/2044/front_es.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070173/nearcart-inventory/master-catalog/grocery_priyagold_butter_bite_biscuits.jpg"
@@ -9310,6 +9558,10 @@
  "grocery_saffola_gold_blended_oil--5L": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/801/7411/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070496/nearcart-inventory/master-catalog/grocery_saffola_gold_blended_oil--5L.jpg"
+ },
+ "grocery_saffola_honey": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/806/9113/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131934/nearcart-inventory/master-catalog/grocery_saffola_honey.jpg"
  },
  "grocery_saffola_honey_active": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/806/9120/front_en.7.400.jpg",
@@ -9731,6 +9983,14 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/166/202/3517/front_en.6.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070484/nearcart-inventory/master-catalog/grocery_suhana_pav_bhaji_masala.jpg"
  },
+ "grocery_suhana_sambar_masala": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/166/202/4798/front_en.4.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131931/nearcart-inventory/master-catalog/grocery_suhana_sambar_masala.jpg"
+ },
+ "grocery_sumul_chhas": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/372/1309/1.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131924/nearcart-inventory/master-catalog/grocery_sumul_chhas.jpg"
+ },
  "grocery_sundrop_heart_blended_oil": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/151/268/0204/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070497/nearcart-inventory/master-catalog/grocery_sundrop_heart_blended_oil.jpg"
@@ -9826,6 +10086,10 @@
  "grocery_sunfeast_dark_fantasy_vanilla_creme": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/908/100/0300/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070164/nearcart-inventory/master-catalog/grocery_sunfeast_dark_fantasy_vanilla_creme.jpg"
+ },
+ "grocery_sunfeast_farmlite_5_grain_digestive": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/500/2206/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131922/nearcart-inventory/master-catalog/grocery_sunfeast_farmlite_5_grain_digestive.jpg"
  },
  "grocery_sunfeast_farmlite_digestive_high_fibre": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/908/100/1550/front_en.3.400.jpg",
@@ -10015,6 +10279,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/123/303/4560/front_en.4.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070347/nearcart-inventory/master-catalog/grocery_tang_orange_drink_mix.jpg"
  },
+ "grocery_tata_cooking_soda": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/392/2027/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131930/nearcart-inventory/master-catalog/grocery_tata_cooking_soda.jpg"
+ },
  "grocery_tata_himalayan_rock_salt": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/392/6612/front_en.24.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070457/nearcart-inventory/master-catalog/grocery_tata_himalayan_rock_salt.jpg"
@@ -10030,6 +10298,10 @@
  "grocery_tata_salt_lite": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/1077/front_en.9.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070457/nearcart-inventory/master-catalog/grocery_tata_salt_lite.jpg"
+ },
+ "grocery_tata_sampann_besan": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/094/440/622/6728/front_en.3.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131938/nearcart-inventory/master-catalog/grocery_tata_sampann_besan.jpg"
  },
  "grocery_tata_sampann_california_almonds": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/390/4627/front_en.3.400.jpg",
@@ -10178,6 +10450,10 @@
  "grocery_tata_tea_agni--1KG": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/203/4574/front_en.4.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070271/nearcart-inventory/master-catalog/grocery_tata_tea_agni--1KG.jpg"
+ },
+ "grocery_tata_tea_agni_elaichi": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/200/6045/front_en.5.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131926/nearcart-inventory/master-catalog/grocery_tata_tea_agni_elaichi.jpg"
  },
  "grocery_tata_tea_chakra_gold": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/200/5604/front_en.3.400.jpg",
@@ -10395,6 +10671,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/611/266/0120/front_en.5.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070213/nearcart-inventory/master-catalog/grocery_true_elements_rolled_oats--100G.jpg"
  },
+ "grocery_tulips_cotton_buds": {
+  "originalUrl": "https://images.openbeautyfacts.org/images/products/890/411/740/0307/front_en.5.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131921/nearcart-inventory/master-catalog/grocery_tulips_cotton_buds.jpg"
+ },
  "grocery_tulsi_california_almonds": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/601/0083/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070359/nearcart-inventory/master-catalog/grocery_tulsi_california_almonds.jpg"
@@ -10446,6 +10726,14 @@
  "grocery_unibic_choco_chip_cookies--67_5G": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/618/896/0025/front_en.13.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070170/nearcart-inventory/master-catalog/grocery_unibic_choco_chip_cookies--67_5G.jpg"
+ },
+ "grocery_unibic_choco_kiss_cookies": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/907/0445/front_en.4.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131922/nearcart-inventory/master-catalog/grocery_unibic_choco_kiss_cookies.jpg"
+ },
+ "grocery_unibic_choco_nut_cookies": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/907/2678/front_en.5.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131922/nearcart-inventory/master-catalog/grocery_unibic_choco_nut_cookies.jpg"
  },
  "grocery_unibic_choco_ripple_cookies": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/907/6744/front_en.3.400.jpg",
@@ -10550,6 +10838,10 @@
  "grocery_vandevi_hing_powder": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/604/446/9013/front_en.5.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070485/nearcart-inventory/master-catalog/grocery_vandevi_hing_powder.jpg"
+ },
+ "grocery_vanish_stain_remover_liquid": {
+  "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/604/0705/1.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131927/nearcart-inventory/master-catalog/grocery_vanish_stain_remover_liquid.jpg"
  },
  "grocery_vaseline_cocoa_glow_body_lotion": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/097/1921/front_en.14.400.jpg",
@@ -10763,6 +11055,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/174/700/2093/front_fr.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070274/nearcart-inventory/master-catalog/grocery_wagh_bakri_spiced_tea.jpg"
  },
+ "grocery_wagh_bakri_strong_dust_tea": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/394/874/700/0938/front_en.5.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131926/nearcart-inventory/master-catalog/grocery_wagh_bakri_strong_dust_tea.jpg"
+ },
  "grocery_wai_wai_veg_masala_instant_noodles": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/303/0947/front_en.8.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070425/nearcart-inventory/master-catalog/grocery_wai_wai_veg_masala_instant_noodles.jpg"
@@ -10846,6 +11142,10 @@
  "grocery_winkies_chocolate_swiss_roll": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/561/8030/front_fr.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070198/nearcart-inventory/master-catalog/grocery_winkies_chocolate_swiss_roll.jpg"
+ },
+ "grocery_winkies_fruit_cake": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/561/0591/front_en.4.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131923/nearcart-inventory/master-catalog/grocery_winkies_fruit_cake.jpg"
  },
  "grocery_winkies_marble_cake_sliced": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/561/0683/front_en.6.400.jpg",
@@ -10943,6 +11243,10 @@
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/122/000/4811/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070753/nearcart-inventory/master-catalog/pharmacy_baidyanath_isabgol.jpg"
  },
+ "pharmacy_baidyanath_triphala_churna": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/122/044/8134/front_en.4.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131941/nearcart-inventory/master-catalog/pharmacy_baidyanath_triphala_churna.jpg"
+ },
  "pharmacy_baidyanath_vansaar_amla_juice": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/437/960/0002/front_en.4.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070753/nearcart-inventory/master-catalog/pharmacy_baidyanath_vansaar_amla_juice.jpg"
@@ -11035,6 +11339,10 @@
   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/157/101/2459/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070758/nearcart-inventory/master-catalog/pharmacy_iodex_balm.jpg"
  },
+ "pharmacy_loose_adhesive_bandage": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg/500px-Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131941/nearcart-inventory/master-catalog/pharmacy_loose_adhesive_bandage.jpg"
+ },
  "pharmacy_loose_cotton_roll": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Vatta2.jpg/500px-Vatta2.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070762/nearcart-inventory/master-catalog/pharmacy_loose_cotton_roll.jpg"
@@ -11042,6 +11350,14 @@
  "pharmacy_loose_crepe_bandage": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/2023_Opaski_Hartmann_P%C3%BCtterbinde.jpg/500px-2023_Opaski_Hartmann_P%C3%BCtterbinde.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070762/nearcart-inventory/master-catalog/pharmacy_loose_crepe_bandage.jpg"
+ },
+ "pharmacy_loose_digital_thermometer": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Omron_digital_thermometer.jpg/500px-Omron_digital_thermometer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131941/nearcart-inventory/master-catalog/pharmacy_loose_digital_thermometer.jpg"
+ },
+ "pharmacy_loose_hot_water_bag": {
+  "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Hot_Water_Bag.jpg/500px-Hot_Water_Bag.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131942/nearcart-inventory/master-catalog/pharmacy_loose_hot_water_bag.jpg"
  },
  "pharmacy_loose_medical_gloves": {
   "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/PVC-Handschuh.jpg/500px-PVC-Handschuh.jpg",
@@ -11190,5 +11506,9 @@
  "pharmacy_zandu_chyavanplus": {
   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/874/4027/front_en.3.400.jpg",
   "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798070752/nearcart-inventory/master-catalog/pharmacy_zandu_chyavanplus.jpg"
+ },
+ "pharmacy_zandu_chyavanprash": {
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/870/3062/front_en.8.400.jpg",
+  "url": "https://res.cloudinary.com/dy1fforu1/image/upload/v1798131941/nearcart-inventory/master-catalog/pharmacy_zandu_chyavanprash.jpg"
  }
 }

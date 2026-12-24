@@ -6,12 +6,14 @@
 """
 import argparse, concurrent.futures, glob, http.client, io, json, os, threading, time, urllib.parse
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "prisma", "master-data")
 CACHE = os.path.expanduser("~/.cache/nearcart-master-data/photos")
 AGENT = "grocery-catalog-photo-picker/1.0 (python-urllib)"
+TURN = json.load(open(os.path.join(HERE, "curated", "turned-photos.json")))  # photos taken sideways: address -> degrees to turn left
+COVER = json.load(open(os.path.join(HERE, "curated", "covered-prices.json")))  # printed prices: address -> boxes [left, top, right, bottom] on the ~400 px copy
 
 
 def wanted(root, include_sample):
@@ -52,6 +54,21 @@ def read(url, hops=0):
     return body
 
 
+def cover(image, box):
+    """Paints a soft patch in the colours around the box over it."""
+    left, top, right, bottom = box
+    wide, high = right - left, bottom - top
+    edge = image.crop((left - 2, top - 2, right + 2, bottom + 2))
+    # the colours of the four corners, blended: looks like plain pack, not like a black bar
+    corners = Image.new("RGB", (2, 2))
+    for x, y in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        corners.putpixel((x, y), edge.getpixel((x * (edge.width - 1), y * (edge.height - 1))))
+    patch = corners.resize((wide, high), Image.BICUBIC)
+    mask = Image.new("L", (wide, high), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((1, 1, wide - 2, high - 2), radius=max(2, min(wide, high) // 5), fill=255)
+    image.paste(patch, (left, top), mask.filter(ImageFilter.GaussianBlur(1)))
+
+
 def fetch(job):
     name, url, _, _ = job
     target = os.path.join(CACHE, name + ".jpg")
@@ -61,7 +78,12 @@ def fetch(job):
     for attempt in range(4):
         try:
             image = ImageOps.exif_transpose(Image.open(io.BytesIO(read(url)))).convert("RGB")
+            turn = TURN.get(url.split("#")[0])
+            if turn:
+                image = image.rotate(turn, expand=True)
             image.thumbnail((400, 400))
+            for box in COVER.get(url.split("#")[0], []):
+                cover(image, box)
             image.save(target, "JPEG", quality=86)
             open(stamp, "w").write(url)
             time.sleep(0.15)

@@ -11262,7 +11262,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/608/777/2187/front_en.7.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/777/2187/front_en.7.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906087772187"
+  },
   "source": {
    "name": "Open Beauty Facts",
    "url": "https://world.openbeautyfacts.org/product/8906087775829",
@@ -16686,7 +16692,13 @@
   "unitCode": "pack",
   "taxCode": "GST18",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/113/881/6582/front_en.5.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/881/6582/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8901138816582"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901138821913",
@@ -16726,7 +16738,7 @@
  },
  {
   "code": "grocery_himalaya_lip_balm",
-  "categoryCode": "grocery_personal_face",
+  "categoryCode": "grocery_personal_skin",
   "brandCode": "himalaya",
   "productType": "VARIABLE",
   "names": {
@@ -19863,7 +19875,7 @@
  },
  {
   "code": "grocery_joy_skin_fruits_face_wash",
-  "categoryCode": "grocery_personal_skin",
+  "categoryCode": "grocery_personal_face",
   "brandCode": "joy",
   "productType": "VARIABLE",
   "names": {

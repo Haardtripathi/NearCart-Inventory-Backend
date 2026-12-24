@@ -601,7 +601,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Cotton_wicks.jpg/500px-Cotton_wicks.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Cotton_wicks.jpg",
+   "licence": "CC BY 2.5",
+   "attribution": "Rajesh dangi at en.wikipedia",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Cotton_wicks.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

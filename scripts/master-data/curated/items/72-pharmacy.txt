@@ -9,8 +9,8 @@ vicks_vaporub|pharmacy_health_balm|vicks|~ VapoRub|~ वेपोरब|~ વે
 vicks_vaporub_xtra_strong|pharmacy_health_balm|vicks|~ VapoRub Xtra Strong|~ वेपोरब एक्स्ट्रा स्ट्रॉन्ग|~ વેપોરબ એક્સ્ટ્રા સ્ટ્રોંગ|balm;bam|4987176147349=50ml
 vicks_babyrub|pharmacy_health_balm|vicks|~ BabyRub|~ बेबीरब|~ બેબીરબ|baby balm|4987176168405=25ml 4987176168399=50ml*
 vicks_inhaler|pharmacy_health_balm|vicks|~ Inhaler|~ इनहेलर|~ ઇન્હેલર|nak;sardi|4987176131331=0.5ml 4987176191380=2pcs
-vicks_cough_drops_ginger|pharmacy_health_digestive|vicks|~ Cough Drops Ginger|~ कफ ड्रॉप्स अदरक|~ કફ ડ્રોપ્સ આદુ|goli;khansi;udhras|4987176033697=20pcs
-vicks_medicated_throat_lozenges|pharmacy_health_digestive|vicks|~ Medicated Throat Lozenges|~ थ्रोट लोज़ेंजेस|~ થ્રોટ લોઝેન્જીસ|goli;khansi;udhras|4987176265395=40g
+vicks_cough_drops_ginger|pharmacy_health_balm|vicks|~ Cough Drops Ginger|~ कफ ड्रॉप्स अदरक|~ કફ ડ્રોપ્સ આદુ|goli;khansi;udhras|4987176033697=20pcs
+vicks_medicated_throat_lozenges|pharmacy_health_balm|vicks|~ Medicated Throat Lozenges|~ थ्रोट लोज़ेंजेस|~ થ્રોટ લોઝેન્જીસ|goli;khansi;udhras|4987176265395=40g
 zandu_balm|pharmacy_health_balm|zandu_balm|~|~|~|bam;headache;sir dard|8901248701488=50ml
 amrutanjan_extra_power_pain_balm|pharmacy_health_balm|amrutanjan|~ Extra Power Pain Balm|~ एक्स्ट्रा पावर बाम|~ એક્સ્ટ્રા પાવર બામ|bam;headache|8901803001404=50ml
 amrutanjan_headache_roll_on|pharmacy_health_balm|amrutanjan|~ Headache Roll-On|~ रोल ऑन|~ રોલ ઓન|bam;headache|8901803000162=10ml^

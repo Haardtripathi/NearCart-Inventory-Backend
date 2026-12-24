@@ -1015,7 +1015,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/124/870/3062/front_en.8.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/870/3062/front_en.8.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901248703062"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901248703697",
@@ -1525,7 +1531,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/122/044/8134/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/122/044/8134/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901220448134"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904084519156",
@@ -2537,6 +2549,14 @@
     "value": "sardi"
    },
    {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
     "language": "HI",
     "value": "बाम"
    },
@@ -2659,6 +2679,18 @@
     "value": "bam"
    },
    {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
+   },
+   {
     "language": "HI",
     "value": "बाम"
    },
@@ -2749,6 +2781,18 @@
    {
     "language": "EN",
     "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
    },
    {
     "language": "HI",
@@ -2881,6 +2925,14 @@
     "value": "bam"
    },
    {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
     "language": "HI",
     "value": "बाम"
    },
@@ -2977,7 +3029,7 @@
  },
  {
   "code": "pharmacy_vicks_cough_drops_ginger",
-  "categoryCode": "pharmacy_health_digestive",
+  "categoryCode": "pharmacy_health_balm",
   "brandCode": "vicks",
   "productType": "VARIABLE",
   "names": {
@@ -2999,6 +3051,30 @@
    {
     "language": "EN",
     "value": "udhras"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
    },
    {
     "language": "EN",
@@ -3061,7 +3137,7 @@
  },
  {
   "code": "pharmacy_vicks_medicated_throat_lozenges",
-  "categoryCode": "pharmacy_health_digestive",
+  "categoryCode": "pharmacy_health_balm",
   "brandCode": "vicks",
   "productType": "VARIABLE",
   "names": {
@@ -3083,6 +3159,30 @@
    {
     "language": "EN",
     "value": "udhras"
+   },
+   {
+    "language": "EN",
+    "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
+   },
+   {
+    "language": "HI",
+    "value": "बाम"
+   },
+   {
+    "language": "GU",
+    "value": "બામ"
    },
    {
     "language": "EN",
@@ -3171,6 +3271,18 @@
    {
     "language": "EN",
     "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
    },
    {
     "language": "HI",
@@ -3265,6 +3377,18 @@
     "value": "balm"
    },
    {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
+   },
+   {
     "language": "HI",
     "value": "बाम"
    },
@@ -3351,6 +3475,18 @@
    {
     "language": "EN",
     "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
    },
    {
     "language": "HI",
@@ -3444,6 +3580,18 @@
    {
     "language": "EN",
     "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
    },
    {
     "language": "HI",
@@ -3540,6 +3688,18 @@
    {
     "language": "EN",
     "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
    },
    {
     "language": "HI",
@@ -3702,6 +3862,18 @@
     "value": "bam"
    },
    {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
+   },
+   {
     "language": "HI",
     "value": "बाम"
    },
@@ -3788,6 +3960,18 @@
    {
     "language": "EN",
     "value": "bam"
+   },
+   {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
    },
    {
     "language": "HI",
@@ -3912,6 +4096,18 @@
     "value": "balm"
    },
    {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
+   },
+   {
+    "language": "EN",
+    "value": "sardi"
+   },
+   {
     "language": "HI",
     "value": "बाम"
    },
@@ -3998,6 +4194,14 @@
    {
     "language": "EN",
     "value": "balm"
+   },
+   {
+    "language": "EN",
+    "value": "cough"
+   },
+   {
+    "language": "EN",
+    "value": "khansi"
    },
    {
     "language": "HI",
@@ -5102,7 +5306,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg/500px-Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg",
+   "licence": "CC BY 4.0",
+   "attribution": "Foto: Jonn Leffmann",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -5320,7 +5530,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Omron_digital_thermometer.jpg/500px-Omron_digital_thermometer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Omron_digital_thermometer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Santeri Viinamäki",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Omron_digital_thermometer.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -5396,7 +5612,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Hot_Water_Bag.jpg/500px-Hot_Water_Bag.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Hot_Water_Bag.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Gaurav Dhwaj Khadka",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Hot_Water_Bag.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

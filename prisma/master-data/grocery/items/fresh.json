@@ -1307,7 +1307,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Luffa_aegyptiaca_%282%29.jpg/500px-Luffa_aegyptiaca_%282%29.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Luffa_aegyptiaca_%282%29.jpg",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Dinkun Chen",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptiaca_(2).jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -6571,7 +6577,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Adas_Sowa_di_Bale_Tani.jpg/500px-Adas_Sowa_di_Bale_Tani.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Adas_Sowa_di_Bale_Tani.jpg",
+   "licence": "CC BY 3.0",
+   "attribution": "Indonesiagood",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Adas_Sowa_di_Bale_Tani.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,
@@ -6741,7 +6753,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Vegetables_amaranth.jpg/500px-Vegetables_amaranth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Vegetables_amaranth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY-SA 4.0",
+   "attribution": "Senator BNB",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Vegetables_amaranth.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

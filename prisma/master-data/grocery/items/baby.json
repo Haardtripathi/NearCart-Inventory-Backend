@@ -1888,7 +1888,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openbeautyfacts.org/images/products/890/411/740/0307/front_en.5.400.jpg",
+   "originalUrl": "https://images.openbeautyfacts.org/images/products/890/411/740/0307/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Beauty Facts contributors",
+   "sourcePage": "https://world.openbeautyfacts.org/product/8904117400307"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904117400734",

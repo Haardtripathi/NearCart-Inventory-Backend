@@ -16,7 +16,7 @@ Short form while writing: a line "@<category> <brand>" and below it EN|HI|GU|ali
 category may leave out "grocery_"; the code is made from the English name. --resolve-ids turns short
 lines into full ones, so that a code stays the same when a name is corrected later.
 """
-import argparse, collections, json, os, re, sys
+import argparse, collections, hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -173,6 +173,15 @@ def photo_of(row):
             "sourcePage": f"{site}/product/{row['code']}"}
 
 
+def without_price(photo, covered):
+    """A price printed on the pack goes out of date, so photos.py covers it. The mark behind the address makes the changed copy a photo of its own."""
+    spots = covered.get(photo["url"]) if photo else None
+    if not spots:
+        return photo
+    mark = hashlib.md5(json.dumps(spots).encode()).hexdigest()[:6]
+    return {**photo, "url": f"{photo['url']}#no-price-{mark}", "attribution": f"{photo['attribution']} (printed price covered by NearCart)"}
+
+
 def source_of(row):
     name, site = SOURCES[row["src"]]
     return {"name": name, "url": f"{site}/product/{row['code']}", "licence": "ODbL 1.0", "fetchedAt": FETCHED}
@@ -227,6 +236,7 @@ def build(raw):
     categories, brands = load_categories(), load_brands()
     commons = load_json("commons-photos.json", {})
     rejected = set(load_json("rejected-photos.json", []))
+    covered = load_json("covered-prices.json", {})
     items, seen_barcodes, seen_codes, seen_names = [], {}, set(), {}
     for file in item_files():
         for number, parts in read_items(file):
@@ -314,7 +324,9 @@ def build(raw):
                 if entry["value"].lower() not in seen:
                     seen.add(entry["value"].lower())
                     all_aliases.append(entry)
+            photo = without_price(photo, covered)
             for variant in built:
+                variant["photo"] = without_price(variant["photo"], covered)
                 del variant["_total"], variant["_star"]
             items.append({"industry": industry, "code": code, "categoryCode": category, "brandCode": brand or None, "productType": "VARIABLE",
                           "names": names, "shortNames": {}, "descriptions": {}, "aliases": all_aliases, "trackMethod": "PIECE", "unitCode": "pack",

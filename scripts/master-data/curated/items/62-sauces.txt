@@ -54,7 +54,7 @@ nilons_ginger_garlic_paste|grocery_sauces_paste|nilons|~ Ginger Garlic Paste|~ �
 nilons_green_chilli_sauce|grocery_sauces_ketchup|nilons|~ Green Chilli Sauce|~ ग्रीन चिली सॉस|~ ગ્રીન ચિલી સોસ|chilly sauce|8901560053036=80g
 nilons_mixed_pickle|grocery_sauces_pickle|nilons|~ Mixed Pickle|~ मिक्स अचार|~ મિક્સ અથાણું|achar;athanu|8901560170641=1kg
 nilons_green_chilli_pickle|grocery_sauces_pickle|nilons|~ Green Chilli Pickle|~ हरी मिर्च अचार|~ લીલા મરચાંનું અથાણું|achar;athanu;marcha|8901560000436=400g
-nilons_soya_chunks|grocery_staples_dal|nilons|~ Soya Chunks|~ सोया चंक्स|~ સોયા ચંક્સ|soya badi;soyabean vadi|8901560600223=100g
+nilons_soya_chunks|grocery_staples_grains|nilons|~ Soya Chunks|~ सोया चंक्स|~ સોયા ચંક્સ|soya badi;soyabean vadi|8901560600223=100g
 priya_mango_pickle|grocery_sauces_pickle|priya|~ Mango Pickle|~ आम का अचार|~ કેરીનું અથાણું|achar;athanu|8904246910333=300g
 priya_cut_mango_pickle_without_garlic|grocery_sauces_pickle|priya|~ Cut Mango Pickle Without Garlic|~ कटा आम अचार|~ કટ કેરી અથાણું|achar;athanu|8904246910111=300g
 priya_ginger_pickle|grocery_sauces_pickle|priya|~ Ginger Pickle|~ अदरक अचार|~ આદુનું અથાણું|achar;athanu;adrak|8904246910173=300g
@@ -108,7 +108,7 @@ ashoka_gor_keri_pickle|grocery_sauces_pickle|ashoka|~ Gor Keri Pickle|~ गो�
 ashoka_fresh_turmeric_pickle|grocery_sauces_pickle|ashoka|~ Fresh Turmeric Pickle|~ हल्दी अचार|~ લીલી હળદરનું અથાણું|haldar;athanu|8901552000727=500g
 ashoka_date_tamarind_chutney|grocery_sauces_pickle|ashoka|~ Date & Tamarind Chutney|~ खजूर इमली चटनी|~ ખજૂર આંબલીની ચટણી|khajur amli;meethi chutney|8901552023382=230g
 ashoka_coriander_chutney|grocery_sauces_pickle|ashoka|~ Coriander Chutney|~ हरा धनिया चटनी|~ લીલા ધાણાની ચટણી|green chutney;kothmir|8901552020183=265g
-keya_schezwan_chilli_garlic_chutney|grocery_sauces_pickle|keya|~ Schezwan Chilli Garlic Chutney|~ शेज़वान चटनी|~ સેઝવાન ચટણી|sezwan;schezuan|8906066207648=250g
+keya_schezwan_chilli_garlic_chutney|grocery_sauces_ketchup|keya|~ Schezwan Chilli Garlic Chutney|~ शेज़वान चटनी|~ સેઝવાન ચટણી|sezwan;schezuan|8906066207648=250g
 hellmanns_real_mayonnaise|grocery_sauces_mayo|hellmanns|~ Real Mayonnaise|~ रियल मेयोनेज़|~ રિયલ મેયોનીઝ|mayo|8901030833892=275g
 hellmanns_veg_mayonnaise|grocery_sauces_mayo|hellmanns|~ Veg Mayonnaise|~ वेज मेयोनेज़|~ વેજ મેયોનીઝ|mayo;eggless|8901030877131=85g 8901030898105=250g* 8901030872693=800g
 nutralite_creamy_peanut_butter|grocery_sauces_jam|nutralite|~ Creamy Peanut Butter|~ पीनट बटर|~ પીનટ બટર||8901548101148=340g
@@ -117,7 +117,7 @@ dabur_hommade_coconut_milk|grocery_sauces_paste|dabur|~ Hommade Coconut Milk|~ �
 dabur_hommade_tomato_puree|grocery_sauces_paste|dabur|~ Hommade Tomato Puree|~ होममेड टमाटर प्यूरी|~ હોમમેડ ટામેટા પ્યુરી|tomato paste|8901207014642=200g
 dabur_himalayan_apple_cider_vinegar|grocery_sauces_paste|dabur|~ Himalayan Apple Cider Vinegar|~ एप्पल साइडर विनेगर|~ એપલ સાઇડર વિનેગર|sirka|8901207035838=500ml
 dabur_hommade_garlic_chutney|grocery_sauces_pickle|dabur|~ Hommade Garlic Chutney|~ होममेड लहसुन चटनी|~ હોમમેડ લસણની ચટણી|lasan chutney|8901207035517=200g
-dabur_hommade_imli_sauce|grocery_sauces_pickle|dabur|~ Hommade Imli Sauce|~ होममेड इमली सॉस|~ હોમમેડ આંબલી સોસ|imli chutney;amli|8901207033551=100g
+dabur_hommade_imli_sauce|grocery_sauces_ketchup|dabur|~ Hommade Imli Sauce|~ होममेड इमली सॉस|~ હોમમેડ આંબલી સોસ|imli chutney;amli|8901207033551=100g
 dabur_honey|grocery_sauces_honey|dabur|~ Honey|~ शहद|~ મધ|madh;shahad|8901207045370=50g 8901207035364=250g 8901207025372=500g* 8901207047473=1kg
 dabur_honey_squeezy|grocery_sauces_honey|dabur|~ Honey Squeezy|~ शहद स्क्वीज़ी|~ મધ સ્ક્વીઝી|madh;shahad|8901207047879=225g 8901888001504=400g*
 dabur_glucose_d|grocery_drinks_sharbat|dabur|~ Glucose-D|~ ग्लूकोज़-डी|~ ગ્લુકોઝ-ડી|glucon d;glukoj|8901207032424=125g 8901207028304=1kg*

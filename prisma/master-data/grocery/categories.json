@@ -608,9 +608,9 @@
   "iconKey": "rusk",
   "imageUrl": null,
   "names": {
-   "EN": "Rusk & Toast",
-   "HI": "रस्क और टोस्ट",
-   "GU": "રસ્ક અને ટોસ્ટ"
+   "EN": "Rusk, Toast & Khari",
+   "HI": "रस्क, टोस्ट और खारी",
+   "GU": "રસ્ક, ટોસ્ટ અને ખારી"
   },
   "descriptions": {}
  },
@@ -1178,9 +1178,9 @@
   "iconKey": "hairoil",
   "imageUrl": null,
   "names": {
-   "EN": "Hair Oil",
-   "HI": "बालों का तेल",
-   "GU": "વાળનું તેલ"
+   "EN": "Hair Oil & Care",
+   "HI": "बालों का तेल और देखभाल",
+   "GU": "વાળનું તેલ અને સંભાળ"
   },
   "descriptions": {}
  },
@@ -1283,9 +1283,9 @@
   "iconKey": "razor",
   "imageUrl": null,
   "names": {
-   "EN": "Shaving Needs",
-   "HI": "शेविंग का सामान",
-   "GU": "શેવિંગનો સામાન"
+   "EN": "Shaving & Men's Grooming",
+   "HI": "शेविंग और पुरुषों की देखभाल",
+   "GU": "શેવિંગ અને પુરુષોની સંભાળ"
   },
   "descriptions": {}
  },

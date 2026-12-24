@@ -72,7 +72,7 @@ amul_malai_paneer|grocery_dairy_paneer|amul|~ Malai Paneer|~ मलाई पन
 amul_high_protein_paneer|grocery_dairy_paneer|amul|~ High Protein Paneer|~ हाई प्रोटीन पनीर|~ હાઈ પ્રોટીન પનીર||8901262180429=400g
 mother_dairy_malai_paneer|grocery_dairy_paneer|mother_dairy|~ Malai Paneer|~ मलाई पनीर|~ મલાઈ પનીર||8901648000716=200g
 milky_mist_paneer|grocery_dairy_paneer|milky_mist|~ Paneer|~ पनीर|~ પનીર||8904083300021=200g 8904083300045=500g
-epigamia_paneer|grocery_dairy_paneer|epigamia|~ Paneer|~ पनीर|~ પનીર||8906059639784=50g
+epigamia_paneer|grocery_dairy_paneer|epigamia|~ Turbo High Protein Paneer|~ टर्बो हाई प्रोटीन पनीर|~ ટર્બો હાઈ પ્રોટીન પનીર|protein paneer|8906059639784=200g^
 amul_pure_ghee|grocery_dairy_ghee|amul|~ Pure Ghee|~ शुद्ध घी|~ શુદ્ધ ઘી|desi ghee|8901262030700=1l* 8901262030144=500ml 8901262030533=200ml 8901262030175=5l
 amul_cow_ghee|grocery_dairy_ghee|amul|~ Cow Ghee|~ गाय का घी|~ ગાયનું ઘી|desi ghee;gay nu ghee|8901262030878=1l* 8901262030663=200ml 8901262030670=500ml
 amul_buffalo_ghee|grocery_dairy_ghee|amul|~ Buffalo Ghee|~ भैंस का घी|~ ભેંસનું ઘી|desi ghee|8901262030892=1l^

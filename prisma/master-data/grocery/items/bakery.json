@@ -847,7 +847,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/171/912/9933/front_en.7.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/912/9933/front_en.7.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901719129933"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901719128004",
@@ -4031,7 +4037,7 @@
  },
  {
   "code": "grocery_parle_hide_seek_fab_choco_chip_cream_biscuits",
-  "categoryCode": "grocery_bakery_cookies",
+  "categoryCode": "grocery_bakery_biscuits",
   "brandCode": "parle",
   "productType": "VARIABLE",
   "names": {
@@ -4048,7 +4054,7 @@
    },
    {
     "language": "EN",
-    "value": "cookie"
+    "value": "biskit"
    },
    {
     "language": "HI",
@@ -4153,7 +4159,7 @@
  },
  {
   "code": "grocery_parle_hide_seek_fab_orange_cream_biscuits",
-  "categoryCode": "grocery_bakery_cookies",
+  "categoryCode": "grocery_bakery_biscuits",
   "brandCode": "parle",
   "productType": "VARIABLE",
   "names": {
@@ -4170,7 +4176,7 @@
    },
    {
     "language": "EN",
-    "value": "cookie"
+    "value": "biskit"
    },
    {
     "language": "HI",
@@ -7699,7 +7705,7 @@
  },
  {
   "code": "grocery_britannia_nutrichoice_oats_cookies",
-  "categoryCode": "grocery_bakery_biscuits",
+  "categoryCode": "grocery_bakery_cookies",
   "brandCode": "britannia",
   "productType": "VARIABLE",
   "names": {
@@ -7720,7 +7726,7 @@
    },
    {
     "language": "EN",
-    "value": "biskit"
+    "value": "cookie"
    },
    {
     "language": "HI",
@@ -8383,7 +8389,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/106/315/5497/3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/315/5497/3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901063155497"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901063155497",
@@ -12355,7 +12367,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/172/500/2206/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/500/2206/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901725002206"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901725016562",
@@ -13537,7 +13555,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/907/2678/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/907/2678/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906009072678"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906009071602",
@@ -13693,7 +13717,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/907/0445/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/907/0445/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906009070445"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906009077581",
@@ -15365,7 +15395,7 @@
  },
  {
   "code": "grocery_mcvities_tasties_butter_cookies",
-  "categoryCode": "grocery_bakery_biscuits",
+  "categoryCode": "grocery_bakery_cookies",
   "brandCode": "mcvities",
   "productType": "VARIABLE",
   "names": {
@@ -15382,7 +15412,7 @@
    },
    {
     "language": "EN",
-    "value": "biskit"
+    "value": "cookie"
    },
    {
     "language": "HI",
@@ -17959,7 +17989,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/106/334/4235/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/334/4235/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901063344235"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901063338494",
@@ -19239,7 +19275,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/106/302/3453/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/302/3453/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901063023453"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901063032453",
@@ -21239,7 +21281,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/404/355/1586/front_en.26.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/355/1586/front_en.26.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904043551586"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904043500065",
@@ -22423,7 +22471,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/447/400/0004/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/447/400/0004/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904474000004"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904474000530",
@@ -22579,7 +22633,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/600/561/0591/front_en.4.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/561/0591/front_en.4.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8906005610591"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8906005611147",

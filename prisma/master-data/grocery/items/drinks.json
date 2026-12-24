@@ -585,7 +585,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/105/200/6045/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/200/6045/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901052006045"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901052006052",
@@ -1070,86 +1076,6 @@
   ]
  },
  {
-  "code": "grocery_tata_green_tea",
-  "categoryCode": "grocery_drinks_tea",
-  "brandCode": "tata",
-  "productType": "VARIABLE",
-  "names": {
-   "EN": "Tata Green Tea",
-   "HI": "टाटा ग्रीन टी",
-   "GU": "ટાટા ગ્રીન ટી"
-  },
-  "shortNames": {},
-  "descriptions": {},
-  "aliases": [
-   {
-    "language": "EN",
-    "value": "chai"
-   },
-   {
-    "language": "EN",
-    "value": "cha"
-   },
-   {
-    "language": "EN",
-    "value": "chai patti"
-   },
-   {
-    "language": "HI",
-    "value": "चाय पत्ती"
-   },
-   {
-    "language": "GU",
-    "value": "ચાની ભૂકી"
-   },
-   {
-    "language": "GU",
-    "value": "ચા"
-   }
-  ],
-  "trackMethod": "PIECE",
-  "unitCode": "pack",
-  "taxCode": "GST5",
-  "tags": [],
-  "photo": null,
-  "source": {
-   "name": "Open Food Facts",
-   "url": "https://world.openfoodfacts.org/product/8901052087808",
-   "licence": "ODbL 1.0",
-   "fetchedAt": "2026-12-23"
-  },
-  "variants": [
-   {
-    "code": "100G",
-    "names": {
-     "EN": "100 g",
-     "HI": "100 ग्राम",
-     "GU": "100 ગ્રામ"
-    },
-    "skuSuffix": "100G",
-    "barcode": "8901052087808",
-    "attributes": {
-     "size": "100 g",
-     "netQuantity": 100.0,
-     "netUnit": "g"
-    },
-    "weight": 100.0,
-    "unitCode": "pack",
-    "isDefault": true,
-    "sortOrder": 10,
-    "mrp": null,
-    "sellingPrice": null,
-    "photo": null,
-    "source": {
-     "name": "Open Food Facts",
-     "url": "https://world.openfoodfacts.org/product/8901052087808",
-     "licence": "ODbL 1.0",
-     "fetchedAt": "2026-12-23"
-    }
-   }
-  ]
- },
- {
   "code": "grocery_tetley_immune_green_tea_classic_bags",
   "categoryCode": "grocery_drinks_tea",
   "brandCode": "tetley",
@@ -1402,6 +1328,34 @@
   },
   "variants": [
    {
+    "code": "100G",
+    "names": {
+     "EN": "100 g",
+     "HI": "100 ग्राम",
+     "GU": "100 ગ્રામ"
+    },
+    "skuSuffix": "100G",
+    "barcode": "8901052087808",
+    "attributes": {
+     "size": "100 g",
+     "netQuantity": 100.0,
+     "netUnit": "g"
+    },
+    "weight": 100.0,
+    "unitCode": "pack",
+    "isDefault": false,
+    "sortOrder": 10,
+    "mrp": null,
+    "sellingPrice": null,
+    "photo": null,
+    "source": {
+     "name": "Open Food Facts",
+     "url": "https://world.openfoodfacts.org/product/8901052087808",
+     "licence": "ODbL 1.0",
+     "fetchedAt": "2026-12-23"
+    }
+   },
+   {
     "code": "250G",
     "names": {
      "EN": "250 g",
@@ -1418,7 +1372,7 @@
     "weight": 250.0,
     "unitCode": "pack",
     "isDefault": true,
-    "sortOrder": 10,
+    "sortOrder": 20,
     "mrp": null,
     "sellingPrice": null,
     "photo": {
@@ -2113,7 +2067,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/394/874/700/0938/front_en.5.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/394/874/700/0938/front_en.5.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/3948747000938"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901747001140",
@@ -4351,7 +4311,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/103/098/7397/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/098/7397/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8901030987397"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901030987403",

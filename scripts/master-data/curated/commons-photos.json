@@ -118,6 +118,13 @@
   "attribution": "K. SAI SINDHU",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Butterscotch_pastery_cake.jpg"
  },
+ "bakery_loose_pizza_base": {
+  "url": "https://live.staticflickr.com/5822/20156327303_3045cc0862_b.jpg",
+  "originalUrl": "https://live.staticflickr.com/5822/20156327303_3045cc0862_b.jpg",
+  "licence": "CC BY 2.0",
+  "attribution": "EatLiveGrowPaleo.com",
+  "sourcePage": "https://www.flickr.com/photos/134876953@N03/20156327303"
+ },
  "bakery_loose_plum_cake": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Fruit_cake_%2812687031114%29.jpg/500px-Fruit_cake_%2812687031114%29.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Fruit_cake_%2812687031114%29.jpg",
@@ -146,6 +153,202 @@
   "attribution": "Saral Shots",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Bread_slices.jpg"
  },
+ "grocery_amul_masala_buttermilk": {
+  "url": "https://images.openfoodfacts.org/images/products/890/126/220/2015/front_en.8.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/220/2015/front_en.8.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901262202015"
+ },
+ "grocery_amul_shrikhand_elaichi": {
+  "url": "https://images.openfoodfacts.org/images/products/890/126/204/0051/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/126/204/0051/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901262040051"
+ },
+ "grocery_badshah_biryani_masala": {
+  "url": "https://images.openfoodfacts.org/images/products/890/177/400/2028/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/177/400/2028/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901774002028"
+ },
+ "grocery_balaji_chana_dal": {
+  "url": "https://images.openfoodfacts.org/images/products/890/601/050/0702/3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0702/3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906010500702"
+ },
+ "grocery_balaji_crunchem_chaat_chaska": {
+  "url": "https://images.openfoodfacts.org/images/products/890/601/050/3543/front_en.9.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/3543/front_en.9.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906010503543"
+ },
+ "grocery_balaji_mung_dal": {
+  "url": "https://images.openfoodfacts.org/images/products/890/601/050/0221/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0221/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906010500221"
+ },
+ "grocery_balaji_wafers_tomato_twist": {
+  "url": "https://images.openfoodfacts.org/images/products/890/601/050/0498/2.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/601/050/0498/2.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906010500498"
+ },
+ "grocery_bonn_brown_bread": {
+  "url": "https://images.openfoodfacts.org/images/products/890/447/400/0004/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/447/400/0004/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8904474000004"
+ },
+ "grocery_britannia_pav": {
+  "url": "https://images.openfoodfacts.org/images/products/890/106/334/4235/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/334/4235/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901063344235"
+ },
+ "grocery_britannia_tiger_krunch_coconut_biscuits": {
+  "url": "https://images.openfoodfacts.org/images/products/890/106/315/5497/3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/315/5497/3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901063155497"
+ },
+ "grocery_britannia_treat_croissant_vanilla": {
+  "url": "https://images.openfoodfacts.org/images/products/890/106/302/3453/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/106/302/3453/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901063023453"
+ },
+ "grocery_cadbury_dairy_milk_silk_fruit_nut": {
+  "url": "https://images.openfoodfacts.org/images/products/762/220/176/1561/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/762/220/176/1561/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/7622201761561"
+ },
+ "grocery_catch_super_garam_masala": {
+  "url": "https://images.openfoodfacts.org/images/products/890/119/221/9121/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/119/221/9121/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901192219121"
+ },
+ "grocery_chupa_chups_lollipop": {
+  "url": "https://images.openfoodfacts.org/images/products/49814521/front_en.29.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/49814521/front_en.29.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/49814521"
+ },
+ "grocery_cornitos_nacho_crisps_peri_peri": {
+  "url": "https://images.openfoodfacts.org/images/products/000/009/424/7848/front_en.4.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/000/009/424/7848/front_en.4.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/94247848"
+ },
+ "grocery_dabur_hommade_tomato_puree": {
+  "url": "https://images.openfoodfacts.org/images/products/890/120/701/4642/1.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/120/701/4642/1.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901207014642"
+ },
+ "grocery_drainex_drain_cleaner": {
+  "url": "https://images.openproductsfacts.org/images/products/890/600/603/0176/front_en.3.400.jpg",
+  "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/603/0176/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Products Facts contributors",
+  "sourcePage": "https://world.openproductsfacts.org/product/8906006030176"
+ },
+ "grocery_fortune_sugar": {
+  "url": "https://images.openfoodfacts.org/images/products/890/600/881/1483/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/881/1483/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906008811483"
+ },
+ "grocery_himalaya_neem_face_scrub": {
+  "url": "https://images.openbeautyfacts.org/images/products/890/113/881/6582/front_en.5.400.jpg",
+  "originalUrl": "https://images.openbeautyfacts.org/images/products/890/113/881/6582/front_en.5.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Beauty Facts contributors",
+  "sourcePage": "https://world.openbeautyfacts.org/product/8901138816582"
+ },
+ "grocery_id_fresh_malabar_parota": {
+  "url": "https://images.openfoodfacts.org/images/products/890/602/058/0121/5.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/058/0121/5.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906020580121"
+ },
+ "grocery_kissan_hazelnut_choco_peanut_spread": {
+  "url": "https://images.openfoodfacts.org/images/products/890/103/098/0107/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/098/0107/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901030980107"
+ },
+ "grocery_kiwi_shoe_polish": {
+  "url": "https://images.openproductsfacts.org/images/products/890/600/643/2475/1.400.jpg",
+  "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/643/2475/1.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Products Facts contributors",
+  "sourcePage": "https://world.openproductsfacts.org/product/8906006432475"
+ },
+ "grocery_kopiko_coffee_candy": {
+  "url": "https://images.openfoodfacts.org/images/products/477/371/402/2373/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/477/371/402/2373/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/4773714022373"
+ },
+ "grocery_kurkure_masala_munch": {
+  "url": "https://images.openfoodfacts.org/images/products/890/149/100/1168/front_fr.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/149/100/1168/front_fr.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901491001168"
+ },
+ "grocery_kwality_walls_choco_brownie_fudge_ice_cream": {
+  "url": "https://images.openfoodfacts.org/images/products/890/103/097/0238/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/097/0238/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901030970238"
+ },
+ "grocery_lays_maxx_macho_chilli_chips": {
+  "url": "https://images.openfoodfacts.org/images/products/990/139/198/2061/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/990/139/198/2061/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/9901391982061"
+ },
+ "grocery_lijjat_moong_papad": {
+  "url": "https://images.openfoodfacts.org/images/products/890/144/101/4019/front_en.21.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/144/101/4019/front_en.21.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901441014019"
+ },
+ "grocery_lipton_green_tea_clear_light": {
+  "url": "https://images.openfoodfacts.org/images/products/890/103/098/7397/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/103/098/7397/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901030987397"
+ },
  "grocery_loose_ajwain": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ajowan.jpg/500px-Ajowan.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Ajowan.jpg",
@@ -159,6 +362,13 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Abraham",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:20220601_shelled_almonds.jpg"
+ },
+ "grocery_loose_amaranth_leaves": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Vegetables_amaranth.jpg/500px-Vegetables_amaranth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Vegetables_amaranth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Senator BNB",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Vegetables_amaranth.jpg"
  },
  "grocery_loose_amla": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Amla.jpg/500px-Amla.jpg",
@@ -202,6 +412,13 @@
   "attribution": "Kalsoum17",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Farine_de_mil.jpg"
  },
+ "grocery_loose_baking_soda": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hydrogenuhli%C4%8Ditan_sodn%C3%BD_2.jpg/500px-Hydrogenuhli%C4%8Ditan_sodn%C3%BD_2.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Hydrogenuhli%C4%8Ditan_sodn%C3%BD_2.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Kapitánka Nemo",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Hydrogenuhli%C4%8Ditan_sodn%C3%BD_2.jpg"
+ },
  "grocery_loose_banana": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Banana-Single.jpg/500px-Banana-Single.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg",
@@ -215,6 +432,13 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Thamizhpparithi Maari",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:%22Nenthran_Chips%22.jpg"
+ },
+ "grocery_loose_barfi": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Barfi.JPG/500px-Barfi.JPG",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Barfi.JPG",
+  "licence": "Public domain",
+  "attribution": "Miansari66",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Barfi.JPG"
  },
  "grocery_loose_barley": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Barley_%28Jo%29.JPG/500px-Barley_%28Jo%29.JPG",
@@ -236,6 +460,13 @@
   "licence": "CC BY 2.0",
   "attribution": "cookbookman17",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Basmati_Rice_India,_raw.jpg"
+ },
+ "grocery_loose_bay_leaf": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Indian_bay_leaf_-_tejpatta_-_indisches_Lorbeerblatt.jpg/500px-Indian_bay_leaf_-_tejpatta_-_indisches_Lorbeerblatt.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Indian_bay_leaf_-_tejpatta_-_indisches_Lorbeerblatt.jpg",
+  "licence": "Public domain",
+  "attribution": "Sonja Pauen",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Indian_bay_leaf_-_tejpatta_-_indisches_Lorbeerblatt.jpg"
  },
  "grocery_loose_beetroot": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/A_basket_of_Beetroot.jpg/500px-A_basket_of_Beetroot.jpg",
@@ -377,6 +608,13 @@
   "attribution": "Gaurav Dhwaj Khadka",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Brown_Rice.jpg"
  },
+ "grocery_loose_buffalo_milk": {
+  "url": "https://live.staticflickr.com/6102/6331771638_4bf2593829_b.jpg",
+  "originalUrl": "https://live.staticflickr.com/6102/6331771638_4bf2593829_b.jpg",
+  "licence": "CC BY-SA 2.0",
+  "attribution": "Marina Shemesh",
+  "sourcePage": "https://www.flickr.com/photos/52743784@N05/6331771638"
+ },
  "grocery_loose_bura_sugar": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/PowderedSugar.png/500px-PowderedSugar.png",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/PowderedSugar.png",
@@ -482,6 +720,13 @@
   "attribution": "Équinoxe Madagascar - www.equinoxemadagascar.fr",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Cinnamon_Bark_Madagascar.jpg"
  },
+ "grocery_loose_citric_acid": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Citronens%C3%A4ure.JPG/500px-Citronens%C3%A4ure.JPG",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Citronens%C3%A4ure.JPG",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Renate90",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Citronens%C3%A4ure.JPG"
+ },
  "grocery_loose_clay_diya": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/A_Deeya_Diya_oil_lamp_with_a_swastika_sign%2C_Hinduism_Varanasi_India.jpg/500px-A_Deeya_Diya_oil_lamp_with_a_swastika_sign%2C_Hinduism_Varanasi_India.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/A_Deeya_Diya_oil_lamp_with_a_swastika_sign%2C_Hinduism_Varanasi_India.jpg",
@@ -517,6 +762,13 @@
   "attribution": "Vyacheslav Argenberg",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Coconuts,_Shaheed_Island,_Andamans.jpg"
  },
+ "grocery_loose_coconut_broom": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Sapu_Lidi.jpg/500px-Sapu_Lidi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Sapu_Lidi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY 4.0",
+  "attribution": "Rahdetya",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Sapu_Lidi.jpg"
+ },
  "grocery_loose_colocasia_leaves": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/2006-10-22Colocasia01.jpg/500px-2006-10-22Colocasia01.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/2006-10-22Colocasia01.jpg",
@@ -537,6 +789,13 @@
   "licence": "CC BY-SA 3.0 de",
   "attribution": "Rillke",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Coriandri_fructus_207071.jpg"
+ },
+ "grocery_loose_cotton_wicks": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Cotton_wicks.jpg/500px-Cotton_wicks.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Cotton_wicks.jpg",
+  "licence": "CC BY 2.5",
+  "attribution": "Rajesh dangi at en.wikipedia",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Cotton_wicks.jpg"
  },
  "grocery_loose_cow_milk": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Glass_of_milk.jpg/500px-Glass_of_milk.jpg",
@@ -614,6 +873,13 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Heenah",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Gujarati_snake_-_Dhokla.jpg"
+ },
+ "grocery_loose_dill": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Adas_Sowa_di_Bale_Tani.jpg/500px-Adas_Sowa_di_Bale_Tani.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Adas_Sowa_di_Bale_Tani.jpg",
+  "licence": "CC BY 3.0",
+  "attribution": "Indonesiagood",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Adas_Sowa_di_Bale_Tani.jpg"
  },
  "grocery_loose_dragon_fruit": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Dragon_fruit_%28Pitaya%29.jpg/500px-Dragon_fruit_%28Pitaya%29.jpg",
@@ -839,6 +1105,13 @@
   "attribution": "Wibowo Djatmiko ( Wie146 )",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Cajanu_caja_080716-1074_ayot.JPG"
  },
+ "grocery_loose_groundnut": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Amendoim_no_mercado_de_Wanchaq.JPG/500px-Amendoim_no_mercado_de_Wanchaq.JPG",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Amendoim_no_mercado_de_Wanchaq.JPG",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Rodrigo.Argenton",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Amendoim_no_mercado_de_Wanchaq.JPG"
+ },
  "grocery_loose_guava": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Allahabadi_Amrood_-_Allahabadi_guava.jpg/500px-Allahabadi_Amrood_-_Allahabadi_guava.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Allahabadi_Amrood_-_Allahabadi_guava.jpg",
@@ -880,6 +1153,20 @@
   "licence": "Public domain",
   "attribution": "Judgefloro",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:091538jfCuisine_of_Bulacan_Foods_and_fruitsfvf_21.JPG"
+ },
+ "grocery_loose_jowar": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/LPCC-975-Sorgo_blanc.jpg/500px-LPCC-975-Sorgo_blanc.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/LPCC-975-Sorgo_blanc.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Miquel Pujol Palol and Jordi Comas",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:LPCC-975-Sorgo_blanc.jpg"
+ },
+ "grocery_loose_jowar_flour": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Sorghum_powder.jpg/500px-Sorghum_powder.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Sorghum_powder.jpg",
+  "licence": "CC0",
+  "attribution": "Fumikas Sagisavas",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Sorghum_powder.jpg"
  },
  "grocery_loose_kabuli_chana": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/3803Cicer_arietinum_%28seeds%29.jpg/500px-3803Cicer_arietinum_%28seeds%29.jpg",
@@ -929,6 +1216,13 @@
   "licence": "CC0",
   "attribution": "rajucreddy",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Kiwi_Kaleidoscope_Nature%27s_Circular_Elegance_by_Raju_C_Reddy.jpg"
+ },
+ "grocery_loose_kokum": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Kokumfruitsdried.jpg/500px-Kokumfruitsdried.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Kokumfruitsdried.jpg",
+  "licence": "CC BY 3.0",
+  "attribution": "Badagnani",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Kokumfruitsdried.jpg"
  },
  "grocery_loose_kolam_rice": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/White_rice_on_a_brown_table.jpg/500px-White_rice_on_a_brown_table.jpg",
@@ -1042,12 +1336,33 @@
   "attribution": "Asit K. Ghosh Thaumaturgist",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Mango_Sandersha_Asit_fs8.jpg"
  },
+ "grocery_loose_masala_sing": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Roasted_Peanuts_%2854251297906%29.jpg/500px-Roasted_Peanuts_%2854251297906%29.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Roasted_Peanuts_%2854251297906%29.jpg",
+  "licence": "CC BY 2.0",
+  "attribution": "Choo Yut Shing from Singapore, Singapore",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Roasted_Peanuts_(54251297906).jpg"
+ },
  "grocery_loose_masoor_dal": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Lots_of_something_-_Middle_-_Flickr_-_Rosmarie_Voegtli.jpg/500px-Lots_of_something_-_Middle_-_Flickr_-_Rosmarie_Voegtli.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Lots_of_something_-_Middle_-_Flickr_-_Rosmarie_Voegtli.jpg",
   "licence": "CC BY 4.0",
   "attribution": "Rosmarie Voegtli",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Lots_of_something_-_Middle_-_Flickr_-_Rosmarie_Voegtli.jpg"
+ },
+ "grocery_loose_masoor_whole": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Brown_lentils.JPG/500px-Brown_lentils.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Brown_lentils.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Illustratedjc",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Brown_lentils.JPG"
+ },
+ "grocery_loose_mawa": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Khoya.JPG/500px-Khoya.JPG",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Khoya.JPG",
+  "licence": "Public domain",
+  "attribution": "Miansari66",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Khoya.JPG"
  },
  "grocery_loose_melon_seeds": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/WATERMELON_SEEDS.jpg/500px-WATERMELON_SEEDS.jpg",
@@ -1153,6 +1468,20 @@
   "licence": "CC BY-SA 3.0",
   "attribution": "Novalis at en.wikipedia",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Mustard.png"
+ },
+ "grocery_loose_nutmeg": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Myristica_fragans_001.jpg/500px-Myristica_fragans_001.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Myristica_fragans_001.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "H. Zell",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Myristica_fragans_001.jpg"
+ },
+ "grocery_loose_oily_tuver_dal": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/A_closeup_of_lentil.JPG/500px-A_closeup_of_lentil.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/A_closeup_of_lentil.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Thamizhpparithi Maari",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:A_closeup_of_lentil.JPG"
  },
  "grocery_loose_okra": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Bucket_of_raw_okra_pods.jpg/500px-Bucket_of_raw_okra_pods.jpg",
@@ -1448,6 +1777,13 @@
   "attribution": "Sanjay ach",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Sa_semolina_far.jpg"
  },
+ "grocery_loose_soya_chunks": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Textured-Soy-Protein-%282006-02-16%29.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Textured-Soy-Protein-%282006-02-16%29.jpg",
+  "licence": "Public domain",
+  "attribution": "Unknown author",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Textured-Soy-Protein-(2006-02-16).jpg"
+ },
  "grocery_loose_soybean": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/09978jfCuisine_Breads_Fruits_Baliuag_Landmarks_Bulacanfvf_34.jpg/500px-09978jfCuisine_Breads_Fruits_Baliuag_Landmarks_Bulacanfvf_34.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/09978jfCuisine_Breads_Fruits_Baliuag_Landmarks_Bulacanfvf_34.jpg",
@@ -1468,6 +1804,13 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Salil Kumar Mukherjee",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Spiny_gourd_(Momordica_dioica).jpg"
+ },
+ "grocery_loose_sponge_gourd": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Luffa_aegyptiaca_%282%29.jpg/500px-Luffa_aegyptiaca_%282%29.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Luffa_aegyptiaca_%282%29.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Dinkun Chen",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Luffa_aegyptiaca_(2).jpg"
  },
  "grocery_loose_spring_onion": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Gem%C3%BCse_auf_einem_Markt_in_Gallicano_01.jpg/500px-Gem%C3%BCse_auf_einem_Markt_in_Gallicano_01.jpg",
@@ -1567,6 +1910,13 @@
   "attribution": "Miansari66",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Tur_Dal.JPG"
  },
+ "grocery_loose_urad_dal": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Ulundhu_dhaal-broken.jpg/500px-Ulundhu_dhaal-broken.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Ulundhu_dhaal-broken.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Parvathisri",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Ulundhu_dhaal-broken.jpg"
+ },
  "grocery_loose_urad_whole": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Black_gram.jpg/500px-Black_gram.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Black_gram.jpg",
@@ -1580,6 +1930,13 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "سونھن راڻي",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Sindhi_vermicelli.jpg"
+ },
+ "grocery_loose_walnut_kernels": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Whole_Walnut_Kernel.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Whole_Walnut_Kernel.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Lawrencekhoo",
+  "sourcePage": "https://commons.wikimedia.org/w/index.php?curid=18303993"
  },
  "grocery_loose_watermelon": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/22880_Yaylak%C3%B6y-Ke%C5%9Fan-Edirne%2C_Turkey_-_panoramio_%286%29.jpg/500px-22880_Yaylak%C3%B6y-Ke%C5%9Fan-Edirne%2C_Turkey_-_panoramio_%286%29.jpg",
@@ -1601,6 +1958,13 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Nga Ahorangi",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Atta_flour.jpg"
+ },
+ "grocery_loose_wheat_tukdi": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/A_aesthetic_wheat_grains.JPG/500px-A_aesthetic_wheat_grains.JPG",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/A_aesthetic_wheat_grains.JPG",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Thamizhpparithi Maari",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:A_aesthetic_wheat_grains.JPG"
  },
  "grocery_loose_white_butter": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Desi_makhan.jpg/500px-Desi_makhan.jpg",
@@ -1630,6 +1994,181 @@
   "attribution": "Evan-Amos",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg"
  },
+ "grocery_mamaearth_onion_shampoo": {
+  "url": "https://images.openfoodfacts.org/images/products/890/608/777/2187/front_en.7.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/608/777/2187/front_en.7.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906087772187"
+ },
+ "grocery_mdh_chana_dal_masala": {
+  "url": "https://images.openfoodfacts.org/images/products/890/216/700/0331/1.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/216/700/0331/1.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8902167000331"
+ },
+ "grocery_modern_brown_bread": {
+  "url": "https://images.openfoodfacts.org/images/products/890/404/355/1586/front_en.26.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/355/1586/front_en.26.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8904043551586"
+ },
+ "grocery_mother_dairy_cheese_slices": {
+  "url": "https://images.openfoodfacts.org/images/products/890/164/809/2612/front_en.6.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/164/809/2612/front_en.6.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901648092612"
+ },
+ "grocery_mothers_recipe_green_chilli_pickle": {
+  "url": "https://images.openfoodfacts.org/images/products/890/600/105/0827/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/105/0827/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906001050827"
+ },
+ "grocery_nissin_top_ramen_atta_masala_noodles": {
+  "url": "https://images.openfoodfacts.org/images/products/890/101/401/1117/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/101/401/1117/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901014011117"
+ },
+ "grocery_parle_g_oats_berries_biscuits": {
+  "url": "https://images.openfoodfacts.org/images/products/890/171/912/9933/front_en.7.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/171/912/9933/front_en.7.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901719129933"
+ },
+ "grocery_patanjali_amla_chatpata_candy": {
+  "url": "https://images.openfoodfacts.org/images/products/890/442/270/2417/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/2417/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8904422702417"
+ },
+ "grocery_priya_ginger_pickle": {
+  "url": "https://images.openfoodfacts.org/images/products/890/424/691/0173/1.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/424/691/0173/1.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8904246910173"
+ },
+ "grocery_priya_mango_pickle": {
+  "url": "https://images.openfoodfacts.org/images/products/078/501/801/2343/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/078/501/801/2343/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/0785018012343"
+ },
+ "grocery_saffola_honey": {
+  "url": "https://images.openfoodfacts.org/images/products/890/108/806/9113/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/108/806/9113/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901088069113"
+ },
+ "grocery_suhana_sambar_masala": {
+  "url": "https://images.openfoodfacts.org/images/products/890/166/202/4798/front_en.4.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/166/202/4798/front_en.4.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901662024798"
+ },
+ "grocery_sumul_chhas": {
+  "url": "https://images.openfoodfacts.org/images/products/890/602/372/1309/1.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/602/372/1309/1.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906023721309"
+ },
+ "grocery_sunfeast_farmlite_5_grain_digestive": {
+  "url": "https://images.openfoodfacts.org/images/products/890/172/500/2206/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/172/500/2206/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901725002206"
+ },
+ "grocery_tata_cooking_soda": {
+  "url": "https://images.openfoodfacts.org/images/products/890/404/392/2027/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/404/392/2027/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8904043922027"
+ },
+ "grocery_tata_sampann_besan": {
+  "url": "https://images.openfoodfacts.org/images/products/094/440/622/6728/front_en.3.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/094/440/622/6728/front_en.3.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/0944406226728"
+ },
+ "grocery_tata_tea_agni_elaichi": {
+  "url": "https://images.openfoodfacts.org/images/products/890/105/200/6045/front_en.5.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/105/200/6045/front_en.5.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901052006045"
+ },
+ "grocery_tulips_cotton_buds": {
+  "url": "https://images.openbeautyfacts.org/images/products/890/411/740/0307/front_en.5.400.jpg",
+  "originalUrl": "https://images.openbeautyfacts.org/images/products/890/411/740/0307/front_en.5.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Beauty Facts contributors",
+  "sourcePage": "https://world.openbeautyfacts.org/product/8904117400307"
+ },
+ "grocery_unibic_choco_kiss_cookies": {
+  "url": "https://images.openfoodfacts.org/images/products/890/600/907/0445/front_en.4.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/907/0445/front_en.4.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906009070445"
+ },
+ "grocery_unibic_choco_nut_cookies": {
+  "url": "https://images.openfoodfacts.org/images/products/890/600/907/2678/front_en.5.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/907/2678/front_en.5.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906009072678"
+ },
+ "grocery_vanish_stain_remover_liquid": {
+  "url": "https://images.openproductsfacts.org/images/products/890/139/604/0705/1.400.jpg",
+  "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/604/0705/1.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Products Facts contributors",
+  "sourcePage": "https://world.openproductsfacts.org/product/8901396040705"
+ },
+ "grocery_wagh_bakri_strong_dust_tea": {
+  "url": "https://images.openfoodfacts.org/images/products/394/874/700/0938/front_en.5.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/394/874/700/0938/front_en.5.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/3948747000938"
+ },
+ "grocery_winkies_fruit_cake": {
+  "url": "https://images.openfoodfacts.org/images/products/890/600/561/0591/front_en.4.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/600/561/0591/front_en.4.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8906005610591"
+ },
+ "pharmacy_baidyanath_triphala_churna": {
+  "url": "https://images.openfoodfacts.org/images/products/890/122/044/8134/front_en.4.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/122/044/8134/front_en.4.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901220448134"
+ },
+ "pharmacy_loose_adhesive_bandage": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg/500px-Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg",
+  "licence": "CC BY 4.0",
+  "attribution": "Foto: Jonn Leffmann",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Pl%C3%A5ster_-_Adhesive_bandage_-_2025.jpg"
+ },
  "pharmacy_loose_cotton_roll": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Vatta2.jpg/500px-Vatta2.jpg",
   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Vatta2.jpg",
@@ -1643,6 +2182,20 @@
   "licence": "CC BY-SA 4.0",
   "attribution": "Jacek Halicki",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:2023_Opaski_Hartmann_P%C3%BCtterbinde.jpg"
+ },
+ "pharmacy_loose_digital_thermometer": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Omron_digital_thermometer.jpg/500px-Omron_digital_thermometer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Omron_digital_thermometer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Santeri Viinamäki",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Omron_digital_thermometer.jpg"
+ },
+ "pharmacy_loose_hot_water_bag": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Hot_Water_Bag.jpg/500px-Hot_Water_Bag.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Hot_Water_Bag.jpg",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Gaurav Dhwaj Khadka",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Hot_Water_Bag.jpg"
  },
  "pharmacy_loose_medical_gloves": {
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/PVC-Handschuh.jpg/500px-PVC-Handschuh.jpg",
@@ -1664,5 +2217,12 @@
   "licence": "CC BY 2.0",
   "attribution": "dronepicr",
   "sourcePage": "https://commons.wikimedia.org/wiki/File:Covid_surgical_face_mask_(50576541798).jpg"
+ },
+ "pharmacy_zandu_chyavanprash": {
+  "url": "https://images.openfoodfacts.org/images/products/890/124/870/3062/front_en.8.400.jpg",
+  "originalUrl": "https://images.openfoodfacts.org/images/products/890/124/870/3062/front_en.8.400.jpg",
+  "licence": "CC BY-SA 3.0",
+  "attribution": "Open Food Facts contributors",
+  "sourcePage": "https://world.openfoodfacts.org/product/8901248703062"
  }
 }

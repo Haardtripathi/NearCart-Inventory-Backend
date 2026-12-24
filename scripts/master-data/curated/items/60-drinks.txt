@@ -6,10 +6,9 @@ tata_tea_elaichi|grocery_drinks_tea|tata|~ Tea Elaichi|~ टी इलायच�
 tata_tea_gold_care|grocery_drinks_tea|tata|~ Tea Gold Care|~ टी गोल्ड केयर|~ ટી ગોલ્ડ કેર|tata chai|8901052005154=250g 8901052005161=500g*
 tata_tea_chakra_gold|grocery_drinks_tea|tata|~ Tea Chakra Gold|~ टी चक्र गोल्ड|~ ટી ચક્ર ગોલ્ડ|tata chai|8901052005604=250g
 tata_tea_kanan_devan_strong|grocery_drinks_tea|tata|~ Tea Kanan Devan Strong|~ टी कानन देवन|~ ટી કાનન દેવન|tata chai|8901052003372=200g 8901052031504=500g*
-tata_green_tea|grocery_drinks_tea|tata|~ Green Tea|~ ग्रीन टी|~ ગ્રીન ટી||8901052087808=100g
 tetley_immune_green_tea_classic_bags|grocery_drinks_tea|tetley|~ Immune Green Tea Classic Bags|~ इम्यून ग्रीन टी|~ ઇમ્યુન ગ્રીન ટી|green tea|8901052022106=25pcs
 tetley_green_tea_ginger_mint_lemon_bags|grocery_drinks_tea|tetley|~ Green Tea Ginger Mint & Lemon Bags|~ ग्रीन टी अदरक पुदीना नींबू|~ ગ્રીન ટી આદુ ફુદીનો લીંબુ|green tea|8901052022120=25pcs
-tetley_green_tea_long_leaf|grocery_drinks_tea|tetley|~ Green Tea Long Leaf|~ ग्रीन टी लॉन्ग लीफ|~ ગ્રીન ટી લોંગ લીફ|green tea|8901052087440=250g
+tetley_green_tea_long_leaf|grocery_drinks_tea|tetley|~ Green Tea Long Leaf|~ ग्रीन टी लॉन्ग लीफ|~ ગ્રીન ટી લોંગ લીફ|green tea|8901052087808=100g 8901052087440=250g*
 wagh_bakri_premium_leaf_tea|grocery_drinks_tea|wagh_bakri|~ Premium Leaf Tea|~ प्रीमियम लीफ चाय|~ પ્રીમિયમ લીફ ચા|cha;chai|8901747001553=250g 8901747001546=500g*
 wagh_bakri_premium_leaf_tea_jar|grocery_drinks_tea|wagh_bakri|~ Premium Leaf Tea Jar|~ प्रीमियम चाय जार|~ પ્રીમિયમ ચા જાર|cha;chai|8901747001515=1kg
 wagh_bakri_navchetan_tea|grocery_drinks_tea|wagh_bakri|~ Navchetan Tea|~ नवचेतन चाय|~ નવચેતન ચા|cha;chai|8901747000426=250g 8901747003410=500g* 8901747000631=1kg

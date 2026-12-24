@@ -1987,7 +1987,13 @@
   "unitCode": "pack",
   "taxCode": "GST18",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/139/604/0705/1.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/139/604/0705/1.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8901396040705"
+  },
   "source": {
    "name": "Open Products Facts",
    "url": "https://world.openproductsfacts.org/product/8901396040705",
@@ -4724,7 +4730,13 @@
   "unitCode": "pack",
   "taxCode": "GST18",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/600/603/0176/front_en.3.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/603/0176/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8906006030176"
+  },
   "source": {
    "name": "Open Products Facts",
    "url": "https://world.openproductsfacts.org/product/8906006432598",
@@ -6285,7 +6297,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openproductsfacts.org/images/products/890/600/643/2475/1.400.jpg",
+   "originalUrl": "https://images.openproductsfacts.org/images/products/890/600/643/2475/1.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Products Facts contributors",
+   "sourcePage": "https://world.openproductsfacts.org/product/8906006432475"
+  },
   "source": {
    "name": "Open Products Facts",
    "url": "https://world.openproductsfacts.org/product/8906006432475",
@@ -7663,7 +7681,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Sapu_Lidi.jpg/500px-Sapu_Lidi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Sapu_Lidi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "licence": "CC BY 4.0",
+   "attribution": "Rahdetya",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Sapu_Lidi.jpg"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

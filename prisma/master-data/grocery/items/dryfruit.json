@@ -5772,7 +5772,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Whole_Walnut_Kernel.jpg",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Whole_Walnut_Kernel.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Lawrencekhoo",
+   "sourcePage": "https://commons.wikimedia.org/w/index.php?curid=18303993"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

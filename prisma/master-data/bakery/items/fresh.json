@@ -397,7 +397,13 @@
   "unitCode": "pack",
   "taxCode": "GST0",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://live.staticflickr.com/5822/20156327303_3045cc0862_b.jpg",
+   "originalUrl": "https://live.staticflickr.com/5822/20156327303_3045cc0862_b.jpg",
+   "licence": "CC BY 2.0",
+   "attribution": "EatLiveGrowPaleo.com",
+   "sourcePage": "https://www.flickr.com/photos/134876953@N03/20156327303"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

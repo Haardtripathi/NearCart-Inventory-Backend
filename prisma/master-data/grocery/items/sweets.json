@@ -2145,7 +2145,13 @@
   "unitCode": "pack",
   "taxCode": null,
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/890/442/270/2417/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/890/442/270/2417/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/8904422702417"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8904109463549",
@@ -3038,7 +3044,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/762/220/176/1561/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/762/220/176/1561/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/7622201761561"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901233025476",
@@ -9117,7 +9129,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/49814521/front_en.29.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/49814521/front_en.29.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/49814521"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8901393019483",
@@ -10365,7 +10383,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://images.openfoodfacts.org/images/products/477/371/402/2373/front_en.3.400.jpg",
+   "originalUrl": "https://images.openfoodfacts.org/images/products/477/371/402/2373/front_en.3.400.jpg",
+   "licence": "CC BY-SA 3.0",
+   "attribution": "Open Food Facts contributors",
+   "sourcePage": "https://world.openfoodfacts.org/product/4773714022373"
+  },
   "source": {
    "name": "Open Food Facts",
    "url": "https://world.openfoodfacts.org/product/8907459000587",
@@ -11215,7 +11239,13 @@
   "unitCode": "pack",
   "taxCode": "GST5",
   "tags": [],
-  "photo": null,
+  "photo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Barfi.JPG/500px-Barfi.JPG",
+   "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Barfi.JPG",
+   "licence": "Public domain",
+   "attribution": "Miansari66",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Barfi.JPG"
+  },
   "source": {
    "name": "NearCart",
    "url": null,

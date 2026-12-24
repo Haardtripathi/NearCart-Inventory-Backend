@@ -28,8 +28,8 @@ parle_20_20_nice_sugar_biscuits|grocery_bakery_cookies|parle|~ 20-20 Nice Sugar 
 parle_happy_happy_choco_chip_cookies|grocery_bakery_cookies|parle|~ Happy Happy Choco Chip Cookies|~ हैप्पी हैप्पी चोको चिप कुकीज़|~ હેપ્પી હેપ્પી ચોકો ચિપ કૂકીઝ|chocolate biscuit|8901719124044=60g 8901719122644=400g*
 parle_hide_seek_choco_chip_cookies|grocery_bakery_cookies|parle|~ Hide & Seek Choco Chip Cookies|~ हाइड एंड सीक चोको चिप कुकीज़|~ હાઇડ એન્ડ સીક ચોકો ચિપ કૂકીઝ|chocolate biscuit;hide and seek|8901719100369=33g 8901719104046=82.5g 8901719100826=120g* 8901719117220=200g 8901719123122=400g
 parle_hide_seek_caffe_mocha_cookies|grocery_bakery_cookies|parle|~ Hide & Seek Caffe Mocha Cookies|~ हाइड एंड सीक कैफे मोका कुकीज़|~ હાઇડ એન્ડ સીક કેફે મોકા કૂકીઝ|coffee biscuit|8901719404412=75g 8901719117206=100g 8901719116520=250g
-parle_hide_seek_fab_choco_chip_cream_biscuits|grocery_bakery_cookies|parle|~ Hide & Seek Fab Choco Chip Cream Biscuits|~ हाइड एंड सीक फैब चोको चिप क्रीम बिस्किट|~ હાઇડ એન્ડ સીક ફેબ ચોકો ચિપ ક્રીમ બિસ્કિટ||8901719920752=100g 8901719115639=120g
-parle_hide_seek_fab_orange_cream_biscuits|grocery_bakery_cookies|parle|~ Hide & Seek Fab Orange Cream Biscuits|~ हाइड एंड सीक फैब ऑरेंज क्रीम बिस्किट|~ હાઇડ એન્ડ સીક ફેબ ઓરેન્જ ક્રીમ બિસ્કિટ||8901719115608=120g
+parle_hide_seek_fab_choco_chip_cream_biscuits|grocery_bakery_biscuits|parle|~ Hide & Seek Fab Choco Chip Cream Biscuits|~ हाइड एंड सीक फैब चोको चिप क्रीम बिस्किट|~ હાઇડ એન્ડ સીક ફેબ ચોકો ચિપ ક્રીમ બિસ્કિટ||8901719920752=100g 8901719115639=120g
+parle_hide_seek_fab_orange_cream_biscuits|grocery_bakery_biscuits|parle|~ Hide & Seek Fab Orange Cream Biscuits|~ हाइड एंड सीक फैब ऑरेंज क्रीम बिस्किट|~ હાઇડ એન્ડ સીક ફેબ ઓરેન્જ ક્રીમ બિસ્કિટ||8901719115608=120g
 parle_hide_seek_choco_rolls|grocery_bakery_cookies|parle|~ Hide & Seek Choco Rolls|~ हाइड एंड सीक चोको रोल्स|~ હાઇડ એન્ડ સીક ચોકો રોલ્સ|wafer roll|8901719126505=125g 8901719127366=250g
 parle_milano_choco_chip_cookies|grocery_bakery_cookies|parle|~ Milano Choco Chip Cookies|~ मिलानो चोको चिप कुकीज़|~ મિલાનો ચોકો ચિપ કૂકીઝ|milano|8901719125768=75g 8901719127113=150g
 parle_milano_choco_filled_cookies|grocery_bakery_cookies|parle|~ Milano Choco Filled Cookies|~ मिलानो चोको फिल्ड कुकीज़|~ મિલાનો ચોકો ફિલ્ડ કૂકીઝ|milano|8901719125812=75g 8901719130069=250g
@@ -55,7 +55,7 @@ britannia_nutrichoice_sugar_free_cracker|grocery_bakery_biscuits|britannia|~ Nut
 britannia_nutrichoice_arrowroot_biscuits|grocery_bakery_biscuits|britannia|~ NutriChoice Arrowroot Biscuits|~ न्यूट्रीचॉइस अरारोट बिस्किट|~ ન્યુટ્રીચોઇસ એરોરૂટ બિસ્કિટ|nutri choice|8901063138162=300g
 britannia_nutrichoice_herbs_biscuits|grocery_bakery_biscuits|britannia|~ NutriChoice Herbs Biscuits|~ न्यूट्रीचॉइस हर्ब्स बिस्किट|~ ન્યુટ્રીચોઇસ હર્બ્સ બિસ્કિટ|nutri choice|8901063142459=100g
 britannia_nutrichoice_5_grain_digestive|grocery_bakery_biscuits|britannia|~ NutriChoice 5 Grain Digestive|~ न्यूट्रीचॉइस 5 ग्रेन डाइजेस्टिव|~ ન્યુટ્રીચોઇસ 5 ગ્રેન ડાયજેસ્ટિવ|nutri choice|8901063136403=300g
-britannia_nutrichoice_oats_cookies|grocery_bakery_biscuits|britannia|~ NutriChoice Oats Cookies|~ न्यूट्रीचॉइस ओट्स कुकीज़|~ ન્યુટ્રીચોઇસ ઓટ્સ કૂકીઝ|nutri choice|8901063142114=75g
+britannia_nutrichoice_oats_cookies|grocery_bakery_cookies|britannia|~ NutriChoice Oats Cookies|~ न्यूट्रीचॉइस ओट्स कुकीज़|~ ન્યુટ્રીચોઇસ ઓટ્સ કૂકીઝ|nutri choice|8901063142114=75g
 britannia_nutrichoice_seeds_biscuits|grocery_bakery_biscuits|britannia|~ NutriChoice Seeds Biscuits|~ न्यूट्रीचॉइस सीड्स बिस्किट|~ ન્યુટ્રીચોઇસ સીડ્સ બિસ્કિટ|nutri choice|8901063142442=75g
 britannia_nutrichoice_thin_arrowroot|grocery_bakery_biscuits|britannia|~ NutriChoice Thin Arrowroot|~ न्यूट्रीचॉइस थिन अरारोट|~ ન્યુટ્રીચોઇસ થિન એરોરૂટ||8901063138469=150g
 britannia_digestive_original_biscuits|grocery_bakery_biscuits|britannia|~ Digestive Original Biscuits|~ डाइजेस्टिव ओरिजिनल बिस्किट|~ ડાયજેસ્ટિવ ઓરિજિનલ બિસ્કિટ||8901063151017=225g 8901063136809=250g 8901063151024=400g
@@ -127,7 +127,7 @@ mcvities_digestive_biscuits|grocery_bakery_biscuits|mcvities|~ Digestive Biscuit
 mcvities_digestive_0_added_sugar_biscuits|grocery_bakery_biscuits|mcvities|~ Digestive 0% Added Sugar Biscuits|~ डाइजेस्टिव 0% ऐडेड शुगर बिस्किट|~ ડાયજેસ્ટિવ 0% એડેડ સુગર બિસ્કિટ|sugar free digestive|8906033742455=75g 8906033741366=150g*
 mcvities_bourbon_biscuits|grocery_bakery_biscuits|mcvities|~ Bourbon Biscuits|~ बॉर्बन बिस्किट|~ બોર્બન બિસ્કિટ|borbon|8906033740963=100g
 mcvities_wholewheat_marie_biscuits|grocery_bakery_biscuits|mcvities|~ Wholewheat Marie Biscuits|~ होलव्हीट मारी बिस्किट|~ હોલવ્હીટ મારી બિસ્કિટ||8906033741595=100g
-mcvities_tasties_butter_cookies|grocery_bakery_biscuits|mcvities|~ Tasties Butter Cookies|~ टेस्टीज़ बटर कुकीज़|~ ટેસ્ટીઝ બટર કૂકીઝ||8906033740208=52.6g 8906033745050=68g
+mcvities_tasties_butter_cookies|grocery_bakery_cookies|mcvities|~ Tasties Butter Cookies|~ टेस्टीज़ बटर कुकीज़|~ ટેસ્ટીઝ બટર કૂકીઝ||8906033740208=52.6g 8906033745050=68g
 dukes_waffy_chocolate_wafers|grocery_bakery_biscuits|dukes|~ Waffy Chocolate Wafers|~ वैफी चॉकलेट वेफर्स|~ વેફી ચોકલેટ વેફર્સ|wafer biscuit|8901972058612=60g 8901972055161=360g
 dukes_waffy_orange_wafers|grocery_bakery_biscuits|dukes|~ Waffy Orange Wafers|~ वैफी ऑरेंज वेफर्स|~ વેફી ઓરેન્જ વેફર્સ|wafer biscuit|8906009809663=100g
 dukes_waffy_strawberry_wafers|grocery_bakery_biscuits|dukes|~ Waffy Strawberry Wafers|~ वैफी स्ट्रॉबेरी वेफर्स|~ વેફી સ્ટ્રોબેરી વેફર્સ|wafer biscuit|8906009803784=250g

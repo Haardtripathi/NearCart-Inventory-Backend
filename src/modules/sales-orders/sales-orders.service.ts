@@ -1775,6 +1775,23 @@ export async function dispatchSalesOrder(
     return assignDriverToSalesOrder(organizationId, orderId, actorUserId, dispatch.driverId!);
   }
 
+  // A person asks again, so drivers who missed or declined it may be asked again. With one driver
+  // around, a single missed ring otherwise left the order without a driver for good. A combined
+  // basket needs one driver for all its orders, so the ones still waiting start over together.
+  await prisma.salesOrder.updateMany({
+    where: {
+      status: SalesOrderStatus.READY,
+      assignedDriverId: null,
+      OR: [
+        { id: orderId },
+        ...(order.combinedDelivery && order.checkoutGroupId
+          ? [{ checkoutGroupId: order.checkoutGroupId, combinedDelivery: true, driverDispatchMode: DriverDispatchMode.NEARCART }]
+          : []),
+      ],
+    },
+    data: { declinedByDriverIds: Prisma.DbNull },
+  });
+
   try {
     const outcome = await dispatchAndReport(organizationId, orderId, "re-dispatch");
     if ((outcome.assigned || outcome.held) && outcome.order) return outcome.order;

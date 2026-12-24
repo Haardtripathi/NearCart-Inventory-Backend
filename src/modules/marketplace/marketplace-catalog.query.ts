@@ -378,3 +378,60 @@ export async function listShopWords(shops: SearchedShop[]): Promise<string[]> {
   );
   return rows.map((row) => row.words);
 }
+
+export interface OwnProductsQuery {
+  search: string;
+  status?: string;
+  categoryId?: string;
+  brandId?: string;
+  hasVariants?: boolean;
+  limit: number;
+  offset?: number;
+}
+
+/**
+ * The shop searching its own products, also hidden ones: the same everyday words customers use, plus
+ * a piece of a barcode, SKU or variant name. A scanned barcode comes first, then the closest names.
+ */
+export async function searchOwnProducts(organizationId: string, query: OwnProductsQuery): Promise<{ ids: string[]; totalItems: number }> {
+  const typed = query.search.trim().toLowerCase();
+  if (!typed) return { ids: [], totalItems: 0 };
+  const terms = parseSearch(query.search);
+  const match = buildSearchMatch(terms, `s."text"`);
+  const rank = terms.length > 0 ? buildSearchRank(terms) : null;
+  const variant = (test: string) => `EXISTS (SELECT 1 FROM "ProductVariant" v WHERE v."productId" = p."id" AND v."deletedAt" IS NULL AND (${test}))`;
+  const filters: SqlFragment[] = [
+    ...(query.status ? [{ text: `p."status" = ?`, params: [query.status] }] : []),
+    ...(query.categoryId ? [{ text: `p."categoryId" = ?`, params: [query.categoryId] }] : []),
+    ...(query.brandId ? [{ text: `p."brandId" = ?`, params: [query.brandId] }] : []),
+    ...(query.hasVariants !== undefined ? [{ text: `p."hasVariants" = ?`, params: [query.hasVariants ? 1 : 0] }] : []),
+  ];
+
+  const rows = await prisma.$queryRawUnsafe<Array<{ id: string; totalItems: number | bigint }>>(
+    `WITH s AS MATERIALIZED (
+    SELECT p."id" AS "productId", ${SEARCH_TEXT_SQL} AS "text"
+    FROM "Product" p WHERE p."organizationId" = ? AND p."deletedAt" IS NULL
+  )
+  SELECT p."id" AS "id", COUNT(*) OVER () AS "totalItems"
+  FROM "Product" p JOIN s ON s."productId" = p."id"
+  WHERE ((${match.text})
+      OR INSTR(LOWER(p."name"), ?) > 0
+      OR ${variant(`INSTR(LOWER(v."name"), ?) > 0 OR INSTR(LOWER(v."sku"), ?) > 0 OR INSTR(LOWER(COALESCE(v."barcode", '')), ?) > 0
+        OR EXISTS (SELECT 1 FROM "ProductVariantTranslation" vt WHERE vt."variantId" = v."id" AND INSTR(LOWER(vt."name"), ?) > 0)`)})
+    ${filters.map((filter) => `AND ${filter.text}`).join("\n    ")}
+  ORDER BY (CASE WHEN ${variant(`LOWER(v."sku") = ? OR LOWER(COALESCE(v."barcode", '')) = ?`)} THEN 0 ELSE 1 END),
+    ${rank ? `${rank.text},` : ""} (p."status" = 'ACTIVE') DESC, p."createdAt" DESC, p."id"
+  LIMIT ? OFFSET ?`,
+    organizationId,
+    ...match.params,
+    ...Array.from({ length: 5 }, () => typed),
+    ...filters.flatMap((filter) => filter.params),
+    typed,
+    typed,
+    ...(rank?.params ?? []),
+    query.limit,
+    query.offset ?? 0,
+  );
+
+  return { ids: rows.map((row) => row.id), totalItems: Number(rows[0]?.totalItems ?? 0) };
+}

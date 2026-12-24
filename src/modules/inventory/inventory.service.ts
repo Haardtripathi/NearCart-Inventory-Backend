@@ -17,9 +17,17 @@ import { assertBranchInOrg, assertVariantInOrg } from "../../utils/guards";
 import { generateDocumentNumber } from "../../utils/numbering";
 import { buildPagination, getPagination } from "../../utils/pagination";
 import { getAvailableStock, isLowStock } from "../../utils/stock";
+import { searchOwnProducts } from "../marketplace/marketplace-catalog.query";
 import { createAuditLog } from "../audit/audit.service";
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { sendPushToOrgStaff } from "../../services/push-notification.service";
+
+/** Prisma sends longer id lists as separate queries, which breaks sorting and paging. */
+const MAX_FOUND_PRODUCTS = 900;
+
+async function findProductIds(organizationId: string, search?: string): Promise<string[]> {
+  return search?.trim() ? (await searchOwnProducts(organizationId, { search, limit: MAX_FOUND_PRODUCTS })).ids : [];
+}
 
 interface ApplyStockMovementInput {
   /** Putting back what was taken while the product was still tracked. */
@@ -375,6 +383,7 @@ export async function listBalances(
   },
 ) {
   const { page, limit, skip } = getPagination(query.page, query.limit);
+  const foundProductIds = await findProductIds(organizationId, query.search);
   const where = {
     organizationId,
     // Unlike every other product-facing list in this codebase (see products.service.ts's
@@ -396,7 +405,7 @@ export async function listBalances(
     ...(query.search
       ? {
           OR: [
-            { product: { name: { contains: query.search } } },
+            { productId: { in: foundProductIds } },
             { variant: { name: { contains: query.search } } },
             { variant: { sku: { contains: query.search } } },
             { variant: { barcode: { contains: query.search } } },
@@ -470,6 +479,7 @@ export async function listLedger(
   },
 ) {
   const { page, limit, skip } = getPagination(query.page, query.limit);
+  const foundProductIds = await findProductIds(organizationId, query.search);
   const where = {
     organizationId,
     // See listBalances above — branchId may be a single explicit filter or a branch-scoped
@@ -493,7 +503,7 @@ export async function listLedger(
           OR: [
             { note: { contains: query.search } },
             { referenceId: { contains: query.search } },
-            { product: { name: { contains: query.search } } },
+            { productId: { in: foundProductIds } },
             { variant: { name: { contains: query.search } } },
             { variant: { sku: { contains: query.search } } },
             { variant: { barcode: { contains: query.search } } },

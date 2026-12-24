@@ -28,6 +28,7 @@ import { mergeTranslationsForUpdate, upsertTranslations } from "../../utils/tran
 import { toNullableJsonValue } from "../../utils/json";
 import type { DbClient } from "../../types/prisma";
 import { enrichWithAutoTranslations } from "../../utils/autoTranslate";
+import { searchOwnProducts } from "../marketplace/marketplace-catalog.query";
 import { createAuditLog } from "../audit/audit.service";
 
 interface ProductTranslationInput {
@@ -562,6 +563,18 @@ export async function listProducts(
   localeContext: LocaleContext,
 ) {
   const { page, limit, skip } = getPagination(query.page, query.limit);
+
+  if (query.search?.trim()) {
+    const { search, status, categoryId, brandId, hasVariants } = query;
+    const { ids, totalItems } = await searchOwnProducts(organizationId, { search, status, categoryId, brandId, hasVariants, limit, offset: skip });
+    const products = await prisma.product.findMany({ where: { id: { in: ids } }, include: productInclude });
+    const productById = new Map(products.map((product) => [product.id, product]));
+    return {
+      items: ids.flatMap((id) => productById.get(id) ?? []).map((item) => serializeProduct(item, localeContext)),
+      pagination: buildPagination(page, limit, totalItems),
+    };
+  }
+
   const where = {
     organizationId,
     deletedAt: null,
@@ -569,40 +582,6 @@ export async function listProducts(
     ...(query.categoryId ? { categoryId: query.categoryId } : {}),
     ...(query.brandId ? { brandId: query.brandId } : {}),
     ...(query.hasVariants !== undefined ? { hasVariants: query.hasVariants } : {}),
-    ...(query.search
-      ? {
-          OR: [
-            { name: { contains: query.search } },
-            { slug: { contains: query.search } },
-            {
-              translations: {
-                some: {
-                  name: { contains: query.search },
-                },
-              },
-            },
-            {
-              variants: {
-                some: {
-                  deletedAt: null,
-                  OR: [
-                    { name: { contains: query.search } },
-                    { sku: { contains: query.search } },
-                    { barcode: { contains: query.search } },
-                    {
-                      translations: {
-                        some: {
-                          name: { contains: query.search },
-                        },
-                      },
-                    },
-                  ],
-                },
-              },
-            },
-          ],
-        }
-      : {}),
   };
 
   const [items, totalItems] = await prisma.$transaction([

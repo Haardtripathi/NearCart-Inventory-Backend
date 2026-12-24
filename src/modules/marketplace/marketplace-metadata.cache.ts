@@ -1,4 +1,4 @@
-import { LanguageCode } from "@prisma/client";
+import type { LanguageCode, Prisma } from "@prisma/client";
 
 import { prisma } from "../../config/prisma";
 import { getRedisClient } from "../../config/redis";
@@ -331,6 +331,34 @@ export async function getOrgCatalogMetadata(organizationId: string): Promise<Org
   return buildIndex(metadata);
 }
 
+const CATEGORY_SELECT = {
+  id: true,
+  slug: true,
+  name: true,
+  description: true,
+  isActive: true,
+  deletedAt: true,
+  sortOrder: true,
+  translations: { select: { language: true, name: true, description: true }, orderBy: { language: "asc" } },
+} satisfies Prisma.CategorySelect;
+
+const BRAND_SELECT = {
+  id: true,
+  slug: true,
+  name: true,
+  isActive: true,
+  deletedAt: true,
+  translations: { select: { language: true, name: true }, orderBy: { language: "asc" } },
+} satisfies Prisma.BrandSelect;
+
+const UNIT_SELECT = {
+  id: true,
+  code: true,
+  name: true,
+  symbol: true,
+  translations: { select: { language: true, name: true }, orderBy: { language: "asc" } },
+} satisfies Prisma.UnitSelect;
+
 /**
  * Fills in any category/brand/unit a product actually references but the snapshot does not know
  * about. This is the cache's correctness backstop: a shop that creates a new category and a
@@ -354,45 +382,50 @@ export async function ensureCatalogMetadataCoverage(
     missingCategoryIds.length
       ? prisma.category.findMany({
           where: { id: { in: missingCategoryIds } },
-          select: {
-            id: true,
-            slug: true,
-            name: true,
-            description: true,
-            isActive: true,
-            deletedAt: true,
-            sortOrder: true,
-            translations: { select: { language: true, name: true, description: true }, orderBy: { language: "asc" } },
-          },
+          select: CATEGORY_SELECT,
         })
       : Promise.resolve([]),
     missingBrandIds.length
       ? prisma.brand.findMany({
           where: { id: { in: missingBrandIds } },
-          select: {
-            id: true,
-            slug: true,
-            name: true,
-            isActive: true,
-            deletedAt: true,
-            translations: { select: { language: true, name: true }, orderBy: { language: "asc" } },
-          },
+          select: BRAND_SELECT,
         })
       : Promise.resolve([]),
     missingUnitIds.length
       ? prisma.unit.findMany({
           where: { id: { in: missingUnitIds } },
-          select: {
-            id: true,
-            code: true,
-            name: true,
-            symbol: true,
-            translations: { select: { language: true, name: true }, orderBy: { language: "asc" } },
-          },
+          select: UNIT_SELECT,
         })
       : Promise.resolve([]),
   ]);
 
+  addToIndex(index, categories, brands, units);
+}
+
+/**
+ * The categories, brands and units of these products, whichever shops they belong to, read together
+ * with the products themselves (by relation, so their ids need not be known first).
+ */
+export async function loadMetadataOfProducts(index: OrgCatalogMetadataIndex, productIds: string[]): Promise<void> {
+  if (productIds.length === 0) return;
+  const id = { in: productIds };
+  const [categories, brands, units] = await Promise.all([
+    prisma.category.findMany({ where: { products: { some: { id } } }, select: CATEGORY_SELECT }),
+    prisma.brand.findMany({ where: { products: { some: { id } } }, select: BRAND_SELECT }),
+    prisma.unit.findMany({
+      where: { OR: [{ primaryProducts: { some: { id } } }, { variants: { some: { productId: id } } }] },
+      select: UNIT_SELECT,
+    }),
+  ]);
+  addToIndex(index, categories, brands, units);
+}
+
+function addToIndex(
+  index: OrgCatalogMetadataIndex,
+  categories: Array<Prisma.CategoryGetPayload<{ select: typeof CATEGORY_SELECT }>>,
+  brands: Array<Prisma.BrandGetPayload<{ select: typeof BRAND_SELECT }>>,
+  units: Array<Prisma.UnitGetPayload<{ select: typeof UNIT_SELECT }>>,
+) {
   for (const category of categories) {
     index.categoryById.set(category.id, {
       id: category.id,

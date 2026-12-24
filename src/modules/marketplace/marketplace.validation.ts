@@ -26,6 +26,13 @@ export const marketplaceCatalogQuerySchema = paginationQuerySchema.extend({
   lang: optionalTrimmedString,
 });
 
+export const marketplaceSearchSchema = z.object({
+  shops: z.array(z.object({ organizationId: trimmedString, branchId: trimmedString })).min(1).max(50),
+  search: z.string().trim().min(1).max(200),
+  limitPerShop: z.number().int().min(1).max(50).default(8),
+  inStockOnly: z.boolean().default(true),
+});
+
 export const marketplaceScopedQuerySchema = z.object({
   branchId: trimmedString,
   lang: optionalTrimmedString,

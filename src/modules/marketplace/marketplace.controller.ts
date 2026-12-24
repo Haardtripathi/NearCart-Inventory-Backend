@@ -17,6 +17,7 @@ import {
   listMarketplaceCatalog,
   listMarketplaceCategories,
   listMarketplaceOrganizations,
+  searchMarketplace,
   respondToPartialFulfilment,
   respondToPhotoItems,
   sendShopOpenReminder,
@@ -47,6 +48,11 @@ export async function listMarketplaceCatalogController(req: Request, res: Respon
   );
 
   return sendSuccess(res, 200, "Marketplace catalog fetched successfully", data);
+}
+
+export async function searchMarketplaceController(req: Request, res: Response) {
+  const data = await searchMarketplace(req.body, { requestedLanguage: resolveRequestedLanguage(req) });
+  return sendSuccess(res, 200, "Marketplace search completed successfully", data);
 }
 
 export async function getMarketplaceCatalogProductController(req: Request, res: Response) {

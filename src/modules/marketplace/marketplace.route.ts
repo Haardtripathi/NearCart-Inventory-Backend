@@ -17,6 +17,7 @@ import {
   listMarketplaceOrganizationsController,
   respondToPartialFulfilmentController,
   respondToPhotoItemsController,
+  searchMarketplaceController,
   sendShopOpenReminderController,
 } from "./marketplace.controller";
 import {
@@ -28,6 +29,7 @@ import {
   marketplaceCatalogQuerySchema,
   marketplaceOrganizationsQuerySchema,
   marketplaceScopedQuerySchema,
+  marketplaceSearchSchema,
   organizationBranchParamSchema,
   organizationParamSchema,
   shopOpenReminderBodySchema,
@@ -60,6 +62,12 @@ marketplaceRouter.get(
   "/organizations",
   validateRequest({ query: marketplaceOrganizationsQuerySchema }),
   asyncHandler(listMarketplaceOrganizationsController),
+);
+
+marketplaceRouter.post(
+  "/search",
+  validateRequest({ body: marketplaceSearchSchema }),
+  asyncHandler(searchMarketplaceController),
 );
 
 marketplaceRouter.get(

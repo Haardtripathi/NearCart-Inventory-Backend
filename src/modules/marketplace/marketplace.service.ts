@@ -51,10 +51,20 @@ import { recordNotificationLog } from "../notifications/notifications.service";
 import { sendPushToOrgStaff, sendPushToTokens } from "../../services/push-notification.service";
 import { MANAGER_ROLES } from "../../constants/roles";
 import { hasBranchAccess } from "../../utils/branchAccess";
-import { UNTRACKED_AVAILABLE_QTY, selectCatalogCandidates, type CatalogSort } from "./marketplace-catalog.query";
+import {
+  UNTRACKED_AVAILABLE_QTY,
+  findLiveShops,
+  listShopWords,
+  searchShops,
+  selectCatalogCandidates,
+  type CatalogSort,
+  type SearchedShop,
+} from "./marketplace-catalog.query";
+import { correctSearch, parseSearch, searchRelevance } from "../../utils/searchWords";
 import {
   ensureCatalogMetadataCoverage,
   getOrgCatalogMetadata,
+  loadMetadataOfProducts,
   readThroughJsonCache,
   type OrgCatalogMetadataIndex,
 } from "./marketplace-metadata.cache";
@@ -205,7 +215,8 @@ interface MarketplaceProductRecord {
  */
 async function hydrateMarketplaceProducts(
   productWhere: Prisma.ProductWhereInput,
-  branchId: string,
+  // Several only when each belongs to another organization: stock is then still one row per variant.
+  branchId: string | string[],
 ): Promise<MarketplaceProductRecord[]> {
   const activeVariantWhere: Prisma.ProductVariantWhereInput = {
     product: productWhere,
@@ -263,7 +274,7 @@ async function hydrateMarketplaceProducts(
       orderBy: { language: "asc" },
     }),
     prisma.inventoryBalance.findMany({
-      where: { branchId, variant: activeVariantWhere },
+      where: { branchId: Array.isArray(branchId) ? { in: branchId } : branchId, variant: activeVariantWhere },
       select: { variantId: true, onHand: true, reserved: true },
     }),
   ]);
@@ -715,6 +726,102 @@ export async function listMarketplaceCatalog(
       },
       branch,
     },
+  };
+}
+
+/**
+ * One search over the shops near a customer (NearCart sends them). Best matches first, at most
+ * `limitPerShop` from each shop, with live prices and stock. A shop missing from `shops` in the
+ * answer is not open for business here.
+ *
+ * When nothing matches, typing slips are put right from the words these shops use, and
+ * `correctedSearch` says what was searched for instead.
+ */
+export async function searchMarketplace(
+  input: { shops: SearchedShop[]; search: string; limitPerShop: number; inStockOnly: boolean },
+  options: RequestedLocaleOptions = {},
+) {
+  // Two storefronts can point at one branch; it is searched once.
+  const asked = [...new Map(input.shops.map((shop) => [shop.branchId, shop])).values()];
+  let search = input.search;
+  let correctedSearch: string | null = null;
+  const [liveShops, firstHits] = await Promise.all([findLiveShops(asked), searchShops(asked, search, input.inStockOnly)]);
+  const live = new Map(liveShops.map((shop) => [shop.branchId, shop]));
+  let hits = firstHits.filter((hit) => live.has(hit.branchId));
+
+  if (hits.length === 0 && liveShops.length > 0) {
+    const corrected = correctSearch(search, await listShopWords(liveShops));
+    if (corrected) {
+      hits = await searchShops(liveShops, corrected, input.inStockOnly);
+      if (hits.length > 0) search = correctedSearch = corrected;
+    }
+  }
+
+  const terms = parseSearch(search);
+  const best = liveShops.map((shop) => {
+    const found = hits.filter((hit) => hit.branchId === shop.branchId);
+    return {
+      shop,
+      totalItems: found[0]?.totalItems ?? 0,
+      hits: found
+        .map((hit) => ({ id: hit.id, relevance: searchRelevance({ name: hit.name, category: hit.categoryName }, terms) }))
+        .sort((a, b) => b.relevance - a.relevance)
+        .slice(0, input.limitPerShop),
+    };
+  });
+
+  // Normally one group. Two branches of one organization go in different groups, because the same
+  // product has its own stock in each.
+  const groups: Array<typeof best> = [];
+  for (const entry of best) {
+    if (entry.hits.length === 0) continue;
+    const group = groups.find((others) => others.every((other) => other.shop.organizationId !== entry.shop.organizationId));
+    if (group) group.push(entry);
+    else groups.push([entry]);
+  }
+  const productIds = [...new Set(best.flatMap((entry) => entry.hits.map((hit) => hit.id)))];
+  const metadata: OrgCatalogMetadataIndex = {
+    metadata: { categories: [], brands: [], units: [] },
+    categoryById: new Map(),
+    brandById: new Map(),
+    unitById: new Map(),
+  };
+  const [productsByGroup] = await Promise.all([
+    Promise.all(
+      groups.map((group) =>
+        hydrateMarketplaceProducts(
+          { id: { in: [...new Set(group.flatMap((entry) => entry.hits.map((hit) => hit.id)))] } },
+          group.map((entry) => entry.shop.branchId),
+        ),
+      ),
+    ),
+    loadMetadataOfProducts(metadata, productIds),
+  ]);
+  const productsByBranch = new Map(
+    groups.flatMap((group, index) => {
+      const byId = new Map(productsByGroup[index]!.map((product) => [product.id, product]));
+      return group.map((entry) => [entry.shop.branchId, byId] as const);
+    }),
+  );
+
+  return {
+    correctedSearch,
+    shops: best.map(({ shop, totalItems, hits: shopHits }) => {
+      const localeContext = createLocaleContext({
+        requestedLanguage: options.requestedLanguage ?? null,
+        orgDefaultLanguage: shop.defaultLanguage,
+      });
+      return {
+        organizationId: shop.organizationId,
+        branchId: shop.branchId,
+        totalItems,
+        items: shopHits.flatMap(({ id, relevance }) => {
+          const product = productsByBranch.get(shop.branchId)?.get(id);
+          const item = product && serializeMarketplaceProduct(product, localeContext, metadata);
+          return item ? [{ ...item, relevance }] : [];
+        }),
+      };
+    }),
   };
 }
 

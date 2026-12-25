@@ -166,6 +166,26 @@ async function upsertBatch(db: DbClient, input: {
   });
 }
 
+/**
+ * Sales don't reduce a dated delivery (nobody says which packet went). Before new stock arrives, write
+ * down what the deliveries still had, as if the oldest was sold first: otherwise a delivery that was
+ * sold out long ago would look like it is back on the shelf (see expiring.service.ts).
+ */
+export async function settleDatedBatches(db: DbClient, input: { organizationId: string; branchId: string; variantId: string }, onHand: Prisma.Decimal) {
+  const batches = await db.inventoryBatch.findMany({
+    where: { organizationId: input.organizationId, branchId: input.branchId, variantId: input.variantId, expiryDate: { not: null }, quantityOnHand: { gt: 0 } },
+    orderBy: [{ expiryDate: "desc" }, { id: "desc" }],
+    select: { id: true, quantityOnHand: true },
+  });
+  let shelf = onHand.isNegative() ? toDecimal(0) : onHand;
+  for (const batch of batches) {
+    const left = shelf.lessThan(batch.quantityOnHand) ? shelf : toDecimal(batch.quantityOnHand);
+    shelf = shelf.minus(left);
+    if (left.equals(batch.quantityOnHand)) continue;
+    await db.inventoryBatch.update({ where: { id: batch.id }, data: { quantityOnHand: left, ...(left.isZero() ? { status: BatchStatus.CONSUMED } : {}) } });
+  }
+}
+
 // Two concurrent applyStockMovement calls against the SAME organizationId+branchId+variantId
 // (e.g. two staff members confirming two different sales orders for the same product at the same
 // branch, or a sale confirm racing a manual adjustment) previously read `InventoryBalance` once,
@@ -282,13 +302,17 @@ export async function applyStockMovement(db: DbClient, input: ApplyStockMovement
     );
   }
 
-  const batch = input.batchNumber
+  if (quantityDelta.greaterThan(0)) await settleDatedBatches(db, input, beforeOnHand);
+  // Few shops type a batch number. The date alone is enough to say later what expires (expiring.service.ts).
+  const batchNumber =
+    input.batchNumber ?? (input.expiryDate && quantityDelta.isPositive() && !quantityDelta.isZero() ? `EXP-${input.expiryDate.toISOString().slice(0, 10)}` : undefined);
+  const batch = batchNumber
     ? await upsertBatch(db, {
         organizationId: input.organizationId,
         branchId: input.branchId,
         variantId: input.variantId,
         allowNegativeStock: variant.product.allowNegativeStock,
-        batchNumber: input.batchNumber,
+        batchNumber,
         quantityDelta,
         expiryDate: input.expiryDate,
         manufactureDate: input.manufactureDate,

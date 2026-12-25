@@ -45,3 +45,12 @@ export const createAdjustmentSchema = z.object({
   expiryDate: optionalDateInputSchema,
   manufactureDate: optionalDateInputSchema,
 });
+
+export const expiringQuerySchema = z.object({
+  branchId: optionalTrimmedString,
+  days: z.coerce.number().int().min(0).max(365).default(30),
+});
+
+export const clearExpiringSchema = z.object({ removed: z.number().min(0).max(100_000) });
+
+export const dateShelfSchema = z.object({ branchId: trimmedString, variantId: trimmedString, expiryDate: z.coerce.date() });

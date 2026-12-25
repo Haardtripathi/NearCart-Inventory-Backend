@@ -65,7 +65,8 @@ export const assignDriverSchema = z.object({
 });
 
 // Shop-owned drivers (2026-09-24). Both optional on mark-ready: no body = "Let NearCart choose",
-// exactly the old behaviour, so the web dashboard and older app builds are unaffected.
+// exactly the old behaviour, so the web dashboard and older app builds are unaffected. Whether an
+// own driver has to be named depends on the order: not when it's packed long before its hour.
 const ownDriverRequired = (value: { dispatchMode?: DriverDispatchMode; driverId?: string }) =>
   value.dispatchMode !== DriverDispatchMode.OWN_DRIVER || Boolean(value.driverId);
 
@@ -73,15 +74,13 @@ export const markReadySchema = z
   .object({
     dispatchMode: z.nativeEnum(DriverDispatchMode).optional(),
     driverId: trimmedString.optional(),
-  })
-  .refine(ownDriverRequired, { message: "Pick one of your drivers", path: ["driverId"] });
+  });
 
 export const dispatchSalesOrderSchema = z
   .object({
     dispatchMode: z.nativeEnum(DriverDispatchMode),
     driverId: trimmedString.optional(),
-  })
-  .refine(ownDriverRequired, { message: "Pick one of your drivers", path: ["driverId"] });
+  });
 
 export const replaceSalesOrderDriverSchema = z
   .object({

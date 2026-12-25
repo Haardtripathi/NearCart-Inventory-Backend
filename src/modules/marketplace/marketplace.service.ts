@@ -73,6 +73,7 @@ import {
   type OrgCatalogMetadataIndex,
 } from "./marketplace-metadata.cache";
 import { avoidedDriversOf } from "../drivers/driver-ratings.service";
+import { nextPackCall, windowText } from "../../utils/deliveryWindow";
 
 type RequestedLocaleOptions = {
   requestedLanguage?: LanguageCode | null;
@@ -1118,6 +1119,9 @@ interface CreateBridgedSalesOrderInput {
     dispatchRecipientKey?: string;
     combinedDelivery?: boolean;
     deliverySpeed?: "STANDARD" | "SAVER";
+    deliverFrom?: string;
+    deliverUntil?: string;
+    shopAnswersAt?: string;
   } | null;
 }
 
@@ -1248,6 +1252,9 @@ export async function findOrCreateBridgeCustomer(
  * already been bridged before — returns the existing SalesOrder untouched. Callers should return
  * HTTP 201 on `created: true` and 200 otherwise, per the documented bridge contract.
  */
+/** How long a shop has after opening to answer what came in overnight. */
+const OPENING_ANSWER_MINUTES = 30;
+
 export async function createBridgedSalesOrder(
   organizationId: string,
   input: CreateBridgedSalesOrderInput,
@@ -1431,6 +1438,15 @@ export async function createBridgedSalesOrder(
       }
     : null;
 
+  const { deliverFrom, deliverUntil, shopAnswersAt } = input.delivery ?? {};
+  const slot = deliverFrom && deliverUntil
+    ? { deliverFrom: new Date(deliverFrom), deliverUntil: new Date(deliverUntil) }
+    : { deliverFrom: null, deliverUntil: null };
+  // Ordered for later while the shop is closed: nobody is woken up. The shop hears about it when it
+  // opens, and its time to answer starts there.
+  const opensAt = slot.deliverFrom && shopAnswersAt && Date.parse(shopAnswersAt) > Date.now() + 60_000 ? new Date(shopAnswersAt) : null;
+  const answerMinutes = photoItems ? env.PHOTO_PRICING_TIMEOUT_MINUTES : env.ORDER_CONFIRMATION_TIMEOUT_MINUTES;
+
   try {
     const { order: created, wasCreated } = await prisma.$transaction(async (tx) => {
       const replay = await tx.salesOrder.findUnique({
@@ -1479,10 +1495,11 @@ export async function createBridgedSalesOrder(
           // staff-facing createSalesOrder path sets the same field for consistency, but the
           // sweep's WHERE clause only ever matches PENDING rows, which is what this always starts
           // as (see status above).
-          confirmationDeadlineAt: new Date(
-            Date.now() +
-              (photoItems ? env.PHOTO_PRICING_TIMEOUT_MINUTES : env.ORDER_CONFIRMATION_TIMEOUT_MINUTES) * 60_000,
-          ),
+          confirmationDeadlineAt: opensAt
+            ? new Date(opensAt.getTime() + Math.max(answerMinutes, OPENING_ANSWER_MINUTES) * 60_000)
+            : new Date(Date.now() + answerMinutes * 60_000),
+          ...slot,
+          shopCallAt: opensAt ?? (slot.deliverFrom && nextPackCall(slot.deliverFrom)),
           deliveryAddress: toNullableJsonValue(deliveryAddress),
           photoItems: photoItems ? toNullableJsonValue(photoItems) : undefined,
           checkoutGroupId: input.delivery?.checkoutGroupId ?? null,
@@ -1525,7 +1542,10 @@ export async function createBridgedSalesOrder(
     // leading `organizationMembership`/`deviceToken` lookups are not guarded, so a transient DB
     // error there would otherwise become an unhandled promise rejection on this fire-and-forget
     // call and crash the process (same bug class documented elsewhere this session).
-    const pushTitle = photoItems ? "New order — photo items to price" : "New order received";
+    const when = windowText(slot);
+    const pushTitle = when
+      ? `New order for ${when}`
+      : photoItems ? "New order — photo items to price" : "New order received";
     // When NearCart sent the customer's bill, quote what the customer actually pays + how (the
     // goods-only `total` next to nothing else is what made a 434 COD order read as "360").
     const paymentMethodLabel = { COD: "cash on delivery", ONLINE: "online payment", PAY_ON_PICKUP: "pay at shop" } as const;
@@ -1536,13 +1556,15 @@ export async function createBridgedSalesOrder(
         : `Order #${created.orderNumber} — ${preparedItems.length} item(s), ${created.total.toString()} total.`;
     const pushData = { salesOrderId: created.id };
 
-    void sendPushToOrgStaff(
-      organizationId,
-      { title: pushTitle, body: pushBody, data: pushData, channelId: "order_alert" },
-      { branchId: input.branchId },
-    ).catch((error) => {
-      console.warn(`[marketplace] Failed to notify org staff of new order ${created.id}`, error);
-    });
+    if (!opensAt) {
+      void sendPushToOrgStaff(
+        organizationId,
+        { title: pushTitle, body: pushBody, data: pushData, channelId: "order_alert" },
+        { branchId: input.branchId },
+      ).catch((error) => {
+        console.warn(`[marketplace] Failed to notify org staff of new order ${created.id}`, error);
+      });
+    }
 
     // Persisted alongside the push above so the mobile app's alerts-history screen has something
     // to show beyond a transient OS notification — see notifications.service.ts. Runs after the
@@ -1728,9 +1750,9 @@ function noDriverCancelAt(order: {
 }
 
 /** When the customer may cancel because the shop said yes and then never packed the order. */
-function notPackedCancelAt(order: { status: SalesOrderStatus; confirmedAt: Date | null }): Date | null {
+function notPackedCancelAt(order: { status: SalesOrderStatus; confirmedAt: Date | null; deliverFrom: Date | null }): Date | null {
   if (order.status !== SalesOrderStatus.CONFIRMED || !order.confirmedAt) return null;
-  return new Date(order.confirmedAt.getTime() + CUSTOMER_WAIT_MS);
+  return new Date(Math.max(order.confirmedAt.getTime() + CUSTOMER_WAIT_MS, order.deliverFrom?.getTime() ?? 0));
 }
 
 function cancelConflict(message: string, order: { id: string; orderNumber: string; status: SalesOrderStatus }) {

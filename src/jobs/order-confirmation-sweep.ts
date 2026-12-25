@@ -1,14 +1,21 @@
 import { schedule } from "node-cron";
-import { SalesOrderStatus } from "@prisma/client";
+import { DriverDispatchMode, type SalesOrder, SalesOrderStatus } from "@prisma/client";
 
 import { env } from "../config/env";
 import { prisma } from "../config/prisma";
 import { MANAGER_ROLES } from "../constants/roles";
 import { releaseExpiredAddItems } from "../modules/sales-orders/add-items.service";
 import { closeShopNotAnswering } from "../modules/shop-status/shop-status.service";
-import { expirePartialFulfilment, rejectSalesOrder } from "../modules/sales-orders/sales-orders.service";
+import { getDispatchHold } from "../modules/dispatch/dispatch.service";
+import {
+  expirePartialFulfilment,
+  notifyStaffOfAutoAssignFailure,
+  notifyStaffOwnDriverNeeded,
+  rejectSalesOrder,
+} from "../modules/sales-orders/sales-orders.service";
 import { recordNotificationLog } from "../modules/notifications/notifications.service";
 import { sendPushToOrgStaff } from "../services/push-notification.service";
+import { isPackTime, nextPackCall, windowText } from "../utils/deliveryWindow";
 import { parsePartialFulfilment } from "../utils/partialFulfilment";
 import { parsePhotoItems } from "../utils/photoItems";
 
@@ -307,6 +314,8 @@ export async function remindUnpackedOrders(nowMs: number = Date.now()): Promise<
       where: {
         status: SalesOrderStatus.CONFIRMED,
         externalOrderId: { not: null },
+        // Orders for later have their own reminders (callShopsForLaterOrders).
+        deliverFrom: null,
         confirmedAt: { gt: new Date(due - DEADLINE_WARNING_WINDOW_MS), lte: new Date(due) },
       },
       select: { id: true, organizationId: true, branchId: true, orderNumber: true },
@@ -335,6 +344,88 @@ export async function remindUnpackedOrders(nowMs: number = Date.now()): Promise<
   return { reminded };
 }
 
+const LATER_STATUSES = [SalesOrderStatus.PENDING, SalesOrderStatus.CONFIRMED, SalesOrderStatus.READY];
+
+/**
+ * "Order for later": tells the shop at the right moments. When it opens (the order came in while it
+ * was closed), when it's time to pack, once more if it still isn't packed, and when a driver is due.
+ * `shopCallAt` is moved on in the same statement that claims the call, so nothing is sent twice.
+ */
+export async function callShopsForLaterOrders(now = Date.now()): Promise<{ called: number }> {
+  let called = 0;
+  try {
+    const due = await prisma.salesOrder.findMany({
+      where: { shopCallAt: { lte: new Date(now) }, status: { in: LATER_STATUSES } },
+      orderBy: { shopCallAt: "asc" },
+      take: CONFIRMATION_SWEEP_BATCH_SIZE,
+    });
+    for (const order of due) {
+      try {
+        if (await callShop(order, now)) called += 1;
+      } catch (error) {
+        console.warn(`[order-confirmation-sweep] Failed to call the shop for order ${order.id}`, error);
+      }
+    }
+  } catch (error) {
+    console.warn("[order-confirmation-sweep] Failed to query orders for later", error);
+  }
+  return { called };
+}
+
+async function callShop(order: SalesOrder, now: number): Promise<boolean> {
+  const { deliverFrom, status } = order;
+  const pending = status === SalesOrderStatus.PENDING;
+  const answerBy = now + env.ORDER_CONFIRMATION_TIMEOUT_MINUTES * 60_000;
+  const { count } = await prisma.salesOrder.updateMany({
+    where: { id: order.id, status, shopCallAt: order.shopCallAt },
+    data: {
+      shopCallAt: deliverFrom && status !== SalesOrderStatus.READY ? nextPackCall(deliverFrom, now) : null,
+      // The server may have been down at opening time: the shop still gets its time to answer.
+      ...(pending && order.confirmationDeadlineAt && order.confirmationDeadlineAt.getTime() < answerBy
+        ? { confirmationDeadlineAt: new Date(answerBy) }
+        : {}),
+    },
+  });
+  if (count === 0 || !deliverFrom) return false;
+
+  if (status === SalesOrderStatus.READY) {
+    if (order.assignedDriverId || getDispatchHold(order.id)) return false;
+    if (order.driverDispatchMode === DriverDispatchMode.OWN_DRIVER) {
+      await notifyStaffOwnDriverNeeded(order.organizationId, order, "TIME_TO_GO");
+    } else {
+      await notifyStaffOfAutoAssignFailure(order.organizationId, order);
+    }
+    return true;
+  }
+
+  if (pending) {
+    // The customer has to answer first: nothing for the shop to do.
+    const photos = parsePhotoItems(order.photoItems)?.state;
+    if (photos === "AWAITING_CUSTOMER" || parsePartialFulfilment(order.deliveryAddress)?.state === "AWAITING_CUSTOMER") return false;
+  } else if (!isPackTime(deliverFrom, now)) {
+    // Accepted before the shop opened: this was the opening call. The next one says "pack".
+    return false;
+  }
+
+  const when = windowText(order, now);
+  const late = !pending && nextPackCall(deliverFrom, now) === null;
+  await sendPushToOrgStaff(
+    order.organizationId,
+    {
+      title: pending ? `New order for ${when}` : late ? "Is this order packed?" : "Time to pack an order",
+      body: pending
+        ? `Order #${order.orderNumber} is waiting for your answer. Please accept it now.`
+        : late
+          ? `The customer wants order #${order.orderNumber} ${when}. Mark it ready as soon as it's packed.`
+          : `The customer wants order #${order.orderNumber} ${when}. Please pack it now.`,
+      data: { salesOrderId: order.id },
+      channelId: "order_alert",
+    },
+    { branchId: order.branchId },
+  );
+  return true;
+}
+
 /** Registers the every-minute sweep. Called once at server startup (see server.ts). */
 export function registerOrderConfirmationSweep(): void {
   schedule("* * * * *", () => {
@@ -351,6 +442,7 @@ export function registerOrderConfirmationSweep(): void {
     // Defense in depth on top of the internal try/catch above — a scheduled job must never be
     // able to produce an unhandled rejection that takes the whole process down with it.
     releaseExpiredAddItems()
+      .then(() => callShopsForLaterOrders())
       .then(() => sweepExpiredPendingOrders())
       .then(() => sendConfirmationDeadlineWarnings())
       .then(() => remindUnpackedOrders())

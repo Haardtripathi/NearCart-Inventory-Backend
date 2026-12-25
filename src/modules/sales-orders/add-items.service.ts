@@ -6,6 +6,7 @@ import { sendPushToOrgStaff } from "../../services/push-notification.service";
 import { isAddingItems, parseAddItems, type AddedLine, type AddItemsInfo } from "../../utils/addItems";
 import { ApiError } from "../../utils/ApiError";
 import { toDecimal } from "../../utils/decimal";
+import { shopNotToldYet } from "../../utils/deliveryWindow";
 import { toNullableJsonValue } from "../../utils/json";
 import { parseOrderPayment } from "../../utils/orderPayment";
 import { parseDeliveryAddressObject, parsePartialFulfilment, withPaymentBlock } from "../../utils/partialFulfilment";
@@ -33,6 +34,7 @@ function closed(code: "SHOP_STARTED" | "ALREADY_USED" | "TIME_UP" | "WAITING_FOR
 }
 
 function tellStaff(order: BridgedOrder, title: string, body: string) {
+  if (shopNotToldYet(order)) return;
   const data = { salesOrderId: order.id };
   void sendPushToOrgStaff(
     order.organizationId,

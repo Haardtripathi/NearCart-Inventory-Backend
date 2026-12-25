@@ -4,6 +4,7 @@ import type { Request, Response } from "express";
 import { prisma } from "../../config/prisma";
 import { assertBranchAccessOrThrow, hasBranchAccess, resolveBranchFilter } from "../../utils/branchAccess";
 import { sendSuccess } from "../../utils/ApiResponse";
+import { driverCalledAt } from "../../utils/deliveryWindow";
 import { buildOrderPaymentView } from "../../utils/orderPayment";
 import { blockCustomerOfOrder, customerHistory } from "./customer-trust.service";
 import { buildAddItemsView } from "../../utils/addItems";
@@ -44,18 +45,20 @@ import { avoidedDriverIds } from "../drivers/driver-ratings.service";
 //
 // Renamed from `withPaymentView` when partial fulfilment was added — it is no longer only about
 // money.
-function withOrderView<T extends { id: string; total: unknown; paymentStatus: unknown; deliveryAddress?: unknown; status: string; addItemsUntil: Date | null; addItems: unknown } & Parameters<typeof driverProofView>[0] & {
+function withOrderView<T extends { id: string; total: unknown; paymentStatus: unknown; deliveryAddress?: unknown; status: string; addItemsUntil: Date | null; addItems: unknown; deliverFrom: Date | null; readyAt: Date | null } & Parameters<typeof driverProofView>[0] & {
   evidenceHoldReason?: string | null; evidenceHoldRevision?: number; driverPhotoCleanupAt?: Date | null;
-  goodsPaymentMode?: unknown; driverCollectedAmount?: unknown; customerKey?: unknown;
+  goodsPaymentMode?: unknown; driverCollectedAmount?: unknown; customerKey?: unknown; shopCallAt?: unknown;
 }>(order: T) {
   const { evidenceHoldReason: _hold, evidenceHoldRevision: _revision, driverPhotoCleanupAt: _cleanup,
-    goodsPaymentMode: _mode, driverCollectedAmount: _collected, customerKey: _customerKey, ...publicOrder } = order;
+    goodsPaymentMode: _mode, driverCollectedAmount: _collected, customerKey: _customerKey, shopCallAt: _callAt, ...publicOrder } = order;
   return {
     ...publicOrder,
     ...driverProofView(order),
     ...buildOrderPaymentView(order),
     ...buildPartialFulfilmentView(order),
     ...buildAddItemsView(order),
+    // "Order for later": when a driver is called for it. Null once that time has come.
+    driverCalledAt: driverCalledAt(order),
     // Delivery batching: non-null while the dispatcher is deliberately holding this packed order
     // to combine it (the customer's other shop isn't ready yet, or a Saver order waiting for a
     // partner) — so the shop sees "waiting to combine" rather than "no driver found".

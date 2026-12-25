@@ -47,6 +47,7 @@ import { getDispatchHold, refreshTrip, runDispatch } from "../dispatch/dispatch.
 import { openGoodsRefunds, recordOwedAfterDelivery, tellAboutRefunds } from "../goods-payments/goods-payments.ledger";
 import { cashNeededNote, goodsPaymentModeSql, goodsPaymentModesFor } from "../goods-payments/goods-payments.rules";
 import { avoidedDriversOf } from "../drivers/driver-ratings.service";
+import { collectableFrom } from "../../utils/deliveryWindow";
 
 /**
  * Automatic dispatch (the dispatch tick, a driver coming online, a decline/timeout re-match) only
@@ -848,7 +849,11 @@ export async function cancelSalesOrder(
             organizationId,
             OR: [
               { status: SalesOrderStatus.READY, assignedDriverId: null, readyAt: { lte: options.waitingSince } },
-              { status: SalesOrderStatus.CONFIRMED, confirmedAt: { lte: options.waitingSince } },
+              {
+                status: SalesOrderStatus.CONFIRMED,
+                confirmedAt: { lte: options.waitingSince },
+                AND: [{ OR: [{ deliverFrom: null }, { deliverFrom: { lte: new Date() } }] }],
+              },
             ],
           }
         : { id: orderId, organizationId, status: { in: options.beforePickupOnly
@@ -1271,7 +1276,7 @@ export async function findNearestUnassignedOrderForDriver(
       // was pushed to whichever driver next came online — on-device 2026-09-20 a driver going
       // online was handed a 5-week-old order. Older ones need a human (shop cancels/reassigns).
       // Counted from packing, not checkout — see isWithinAutoDispatchWindow.
-      AND: [{ OR: [{ readyAt: { gte: freshSince } }, { readyAt: null, createdAt: { gte: freshSince } }] }],
+      AND: [{ OR: [{ readyAt: { gte: freshSince, lte: new Date() } }, { readyAt: null, createdAt: { gte: freshSince } }] }],
       branch: {
         latitude: { not: null },
         longitude: { not: null },
@@ -1493,7 +1498,7 @@ export async function notifyStaffOfAutoAssignFailure(
   }
 }
 
-export type OwnDriverNeededReason = "UNAVAILABLE" | "DECLINED" | "TIMED_OUT";
+export type OwnDriverNeededReason = "UNAVAILABLE" | "DECLINED" | "TIMED_OUT" | "TIME_TO_GO";
 
 /**
  * OWN_DRIVER orders are never auto-reassigned: when the picked driver can't take it, declines, or
@@ -1523,7 +1528,9 @@ export async function notifyStaffOwnDriverNeeded(
         ? `${who} declined order #${order.orderNumber}. Pick another of your drivers or let NearCart choose.`
         : reason === "TIMED_OUT"
           ? `${who} didn't respond to order #${order.orderNumber}. Pick another of your drivers or let NearCart choose.`
-          : `Order #${order.orderNumber} is packed but your driver couldn't take it. Pick another driver or let NearCart choose.`;
+          : reason === "TIME_TO_GO"
+            ? `It's time for order #${order.orderNumber} to leave. Pick one of your drivers or let NearCart choose.`
+            : `Order #${order.orderNumber} is packed but your driver couldn't take it. Pick another driver or let NearCart choose.`;
     const data = { salesOrderId: order.id, reason: `OWN_DRIVER_${reason}` };
 
     void sendPushToOrgStaff(organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => {
@@ -1629,6 +1636,11 @@ async function dispatchAndReport(organizationId: string, orderId: string, reason
   };
 }
 
+/** When to look at an order that was packed early: to ask for an own driver, or to say none was found. */
+function driverCheckAt(readyAt: Date, mode: DriverDispatchMode): Date {
+  return mode === DriverDispatchMode.OWN_DRIVER ? readyAt : new Date(readyAt.getTime() + 5 * 60_000);
+}
+
 export interface DispatchChoice {
   mode?: DriverDispatchMode;
   driverId?: string;
@@ -1658,13 +1670,18 @@ export async function markSalesOrderReady(
   // "Let NearCart choose" is the default, so callers that send no choice (the web dashboard, older
   // app builds) keep today's behaviour exactly.
   const dispatchMode = dispatch.mode ?? DriverDispatchMode.NEARCART;
+  // Packed long before the hour the customer chose: nobody is sent yet, only the choice is kept.
+  const readyAt = collectableFrom(order.deliverFrom);
+  const early = readyAt.getTime() > Date.now();
 
   if (dispatchMode === DriverDispatchMode.OWN_DRIVER) {
-    if (!dispatch.driverId) {
-      throw ApiError.badRequest("Pick one of your drivers.");
-    }
     await assertNotCombinedDelivery(order);
-    await assertOwnDriverAvailable(order.branchId, dispatch.driverId);
+    if (!early) {
+      if (!dispatch.driverId) {
+        throw ApiError.badRequest("Pick one of your drivers.");
+      }
+      await assertOwnDriverAvailable(order.branchId, dispatch.driverId);
+    }
   }
 
   // Distance-based driver fare (branch pickup-point <-> delivery address), computed here — before
@@ -1691,7 +1708,8 @@ export async function markSalesOrderReady(
       where: { id: orderId, organizationId, status: SalesOrderStatus.CONFIRMED },
       data: {
         status: SalesOrderStatus.READY,
-        readyAt: new Date(),
+        readyAt,
+        shopCallAt: early ? driverCheckAt(readyAt, dispatchMode) : null,
         readyById: actorUserId,
         estimatedDistanceKm,
         driverDeliveryFee: driverDeliveryFee != null ? toDecimal(driverDeliveryFee) : null,
@@ -1725,6 +1743,8 @@ export async function markSalesOrderReady(
       eventType: "READY",
     });
   }
+
+  if (early) return updated;
 
   if (dispatchMode === DriverDispatchMode.OWN_DRIVER) {
     try {
@@ -1782,6 +1802,15 @@ export async function dispatchSalesOrder(
   }
   if (order.assignedDriverId) {
     throw ApiError.conflict("This order already has a driver");
+  }
+
+  if (order.readyAt && order.readyAt.getTime() > Date.now()) {
+    if (dispatch.mode === DriverDispatchMode.OWN_DRIVER) await assertNotCombinedDelivery(order);
+    await prisma.salesOrder.updateMany({
+      where: { id: orderId, organizationId, status: SalesOrderStatus.READY, assignedDriverId: null },
+      data: { driverDispatchMode: dispatch.mode, shopCallAt: driverCheckAt(order.readyAt, dispatch.mode) },
+    });
+    return getSalesOrderById(organizationId, orderId);
   }
 
   if (dispatch.mode === DriverDispatchMode.OWN_DRIVER) {

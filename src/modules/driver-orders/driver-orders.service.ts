@@ -129,6 +129,9 @@ export function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssign
     weightKg: estimateWeightKg(order.items),
     assignedAt: order.assignedAt,
     readyAt: order.readyAt,
+    // The hour the customer chose. Null = as soon as possible.
+    deliverFrom: order.deliverFrom,
+    deliverUntil: order.deliverUntil,
     arrivedForPickupAt: order.arrivedForPickupAt,
     // What the driver reported on the road (driver-road.service.ts).
     arrivedForDropAt: order.arrivedForDropAt,

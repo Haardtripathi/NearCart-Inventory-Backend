@@ -1205,6 +1205,12 @@ model SalesOrder {
   // sweep cron auto-rejects PENDING orders past this deadline — null for orders created before
   // this column existed (never auto-cancelled, matching pre-existing behavior).
   confirmationDeadlineAt DateTime?
+  // "Order for later": the hour the customer chose (utils/deliveryWindow.ts). Null = as soon as possible.
+  deliverFrom            DateTime?
+  deliverUntil           DateTime?
+  // When the shop is next told about such an order: at opening, when it's time to pack, when it's
+  // time to send its own driver.
+  shopCallAt             DateTime?
   // Structured per-order delivery address, shape `{ addressLine, latitude, longitude }`
   // (all nullable). Populated at bridge order-creation time from the marketplace bridge's
   // customer payload (see marketplace.service.ts createBridgedSalesOrder) — kept separate from
@@ -1226,6 +1232,7 @@ model SalesOrder {
   confirmedById          String?
   deliveredById          String?
   readyById              String?
+  // From when a driver can collect it: the moment it was packed, or shortly before `deliverFrom`.
   readyAt                DateTime?
   assignedDriverId       String?
   assignedById           String?
@@ -1335,6 +1342,7 @@ model SalesOrder {
   @@index([organizationId, status])
   @@index([assignedDriverId, status])
   @@index([status, confirmationDeadlineAt])
+  @@index([shopCallAt])
   // Branch-scoped status counting (e.g. the marketplace bridge's active-order-count endpoint)
   // filters by branchId + status without organizationId in the WHERE — the existing
   // [organizationId, status] index above doesn't help there since branchId isn't its leading

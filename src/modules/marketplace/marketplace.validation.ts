@@ -167,7 +167,12 @@ export const createBridgedSalesOrderSchema = z.object({
       dispatchRecipientKey: z.string().regex(/^[a-f0-9]{64}$/).optional(),
       combinedDelivery: z.boolean().optional(),
       deliverySpeed: z.enum(["STANDARD", "SAVER"]).optional(),
+      // "Order for later": the hour the customer chose, and when the shop next looks at orders.
+      deliverFrom: z.string().datetime().optional(),
+      deliverUntil: z.string().datetime().optional(),
+      shopAnswersAt: z.string().datetime().optional(),
     })
+    .refine((value) => Boolean(value.deliverFrom) === Boolean(value.deliverUntil), { message: "A delivery hour needs a start and an end" })
     .nullable()
     .optional(),
 }).refine((value) => value.items.length > 0 || (value.photoItems?.length ?? 0) > 0, {

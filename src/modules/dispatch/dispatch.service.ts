@@ -175,6 +175,8 @@ function takeRequestedOrderIds(): string[] {
  */
 async function loadWaitingOrders(includeOrderIds: string[] = []) {
   const freshSince = new Date(Date.now() - STALE_READY_ORDER_MAX_AGE_MS);
+  // Packed early for a later hour: `readyAt` is still ahead, and no driver is called yet.
+  const now = new Date();
   return prisma.salesOrder.findMany({
     where: {
       status: SalesOrderStatus.READY,
@@ -185,9 +187,9 @@ async function loadWaitingOrders(includeOrderIds: string[] = []) {
       AND: [
         {
           OR: [
-            { readyAt: { gte: freshSince } },
+            { readyAt: { gte: freshSince, lte: now } },
             { readyAt: null, createdAt: { gte: freshSince } },
-            ...(includeOrderIds.length > 0 ? [{ id: { in: includeOrderIds } }] : []),
+            ...(includeOrderIds.length > 0 ? [{ id: { in: includeOrderIds }, OR: [{ readyAt: null }, { readyAt: { lte: now } }] }] : []),
           ],
         },
       ],

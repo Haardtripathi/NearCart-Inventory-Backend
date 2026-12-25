@@ -118,6 +118,8 @@ const envSchema = z
     DRIVER_APP_MIN_VERSION: z.string().trim().default(""),
     DRIVER_APP_LATEST_VERSION: z.string().trim().default(""),
     DRIVER_APP_URL: z.string().trim().default("https://play.google.com/store/apps/details?id=com.nearcart.driver"),
+    // "Order for later": a driver is called this long before the hour the customer chose.
+    SCHEDULED_DRIVER_LEAD_MINUTES: z.coerce.number().min(0).max(120).default(20),
     // Minutes between "I'm at the door" and "customer not reachable": time to come down or call back.
     DROP_WAIT_MINUTES: z.coerce.number().min(0).default(5),
     // An order still on the road this long after pickup is late: the driver and the shop hear about

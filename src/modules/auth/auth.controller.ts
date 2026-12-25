@@ -4,6 +4,7 @@ import { sendSuccess } from "../../utils/ApiResponse";
 import { RENEWED_TOKEN_HEADER, signAuthToken } from "../../utils/jwt";
 import { resolveLocaleContext } from "../../utils/localization";
 import { getRequestMeta } from "../../utils/request";
+import { deleteUserAccount, previewAccountDeletion } from "./account-deletion.service";
 import { blacklistToken } from "../../utils/tokenBlacklist";
 import {
   bootstrapSuperAdmin,
@@ -50,6 +51,15 @@ export async function resetPasswordController(req: Request, res: Response) {
   const localeContext = await resolveLocaleContext(req);
   const data = await resetPasswordWithToken(req.body, getRequestMeta(req), localeContext);
   return sendSuccess(res, 200, "Password reset successfully", data);
+}
+
+/** GET: which shops close with this account. POST: do it. */
+export async function previewAccountDeletionController(req: Request, res: Response) {
+  return sendSuccess(res, 200, "What happens when you delete your account", await previewAccountDeletion(req.auth!.userId));
+}
+
+export async function deleteMyAccountController(req: Request, res: Response) {
+  return sendSuccess(res, 200, "Your account is deleted", await deleteUserAccount(req.auth!.userId, req.body.password));
 }
 
 export async function changePasswordController(req: Request, res: Response) {

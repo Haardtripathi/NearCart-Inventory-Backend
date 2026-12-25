@@ -75,6 +75,8 @@ export const changePasswordSchema = z.object({
   newPassword: z.string().min(8),
 });
 
+export const deleteMyAccountSchema = z.object({ password: z.string().min(1).max(200) });
+
 export const updateMyPreferencesSchema = z.object({
   preferredLanguage: z.nativeEnum(LanguageCode),
 });

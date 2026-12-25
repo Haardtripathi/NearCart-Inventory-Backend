@@ -660,7 +660,8 @@ export async function changePassword(userId: string, input: ChangePasswordInput)
   const passwordMatches = await bcrypt.compare(input.currentPassword, user.passwordHash);
 
   if (!passwordMatches) {
-    throw ApiError.unauthorized("Current password is incorrect");
+    // Not 401: the website and the app read that as "signed out".
+    throw ApiError.forbidden("Current password is incorrect");
   }
 
   const passwordHash = await bcrypt.hash(input.newPassword, 12);

@@ -8,9 +8,11 @@ import {
   bootstrapSuperAdminController,
   changePasswordController,
   completeAccountSetupController,
+  deleteMyAccountController,
   loginController,
   logoutController,
   meController,
+  previewAccountDeletionController,
   registerOrganizationOwnerController,
   forgotPasswordController,
   resetPasswordController,
@@ -23,6 +25,7 @@ import {
   bootstrapSuperAdminSchema,
   changePasswordSchema,
   completeAccountSetupSchema,
+  deleteMyAccountSchema,
   loginSchema,
   registerOrganizationOwnerSchema,
   forgotPasswordSchema,
@@ -60,6 +63,8 @@ authRouter.post("/send-otp", validateRequest({ body: sendEmailOtpSchema }), asyn
 authRouter.post("/verify-otp", validateRequest({ body: verifyEmailOtpSchema }), asyncHandler(verifyEmailOtpController));
 authRouter.post("/logout", authenticate, asyncHandler(logoutController));
 authRouter.get("/me", authenticate, asyncHandler(meController));
+authRouter.get("/delete-account", authenticate, asyncHandler(previewAccountDeletionController));
+authRouter.post("/delete-account", authenticate, validateRequest({ body: deleteMyAccountSchema }), asyncHandler(deleteMyAccountController));
 authRouter.patch(
   "/me/preferences",
   authenticate,

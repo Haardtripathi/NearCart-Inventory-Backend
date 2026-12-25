@@ -36,6 +36,15 @@ export async function tellAdminsAboutWaitingDriver(
   }
 }
 
+/** An approved driver rides something else now: the papers the admin looked at were for the old one. */
+export async function tellAdminsAboutChangedDriver(before: { id: string; fullName: string; vehicleType: string; vehicleNumber: string }, vehicle: string) {
+  await sendPushToAdmins({
+    title: `${before.fullName} has a new vehicle`,
+    body: `${vehicle}. Before: ${before.vehicleType} ${before.vehicleNumber}. A new photo comes under Drivers.`,
+    data: { type: "DRIVER_WAITING", driverId: before.id },
+  }).catch(warn(`Could not push about the new vehicle of driver ${before.id}`));
+}
+
 /** Tells a driver what the admin decided, on their phone and by email. */
 export async function tellDriverAboutDecision(
   driver: { id: string; email: string | null },

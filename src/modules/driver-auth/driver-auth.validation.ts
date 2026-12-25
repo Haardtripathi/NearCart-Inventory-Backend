@@ -3,11 +3,13 @@ import { z } from "zod";
 import { INDIAN_MOBILE_MESSAGE, toAccountPhone } from "../../utils/phone";
 import { deviceTokenSchema, optionalEmailSchema, trimmedString } from "../../utils/validation";
 
+const accountPhoneSchema = trimmedString
+  .refine((value) => toAccountPhone(value) !== null, INDIAN_MOBILE_MESSAGE)
+  .transform((value) => toAccountPhone(value) as string);
+
 export const registerDriverSchema = z.object({
   fullName: trimmedString,
-  phone: trimmedString
-    .refine((value) => toAccountPhone(value) !== null, INDIAN_MOBILE_MESSAGE)
-    .transform((value) => toAccountPhone(value) as string),
+  phone: accountPhoneSchema,
   email: optionalEmailSchema,
   password: z.string().min(8),
   vehicleType: trimmedString,
@@ -23,6 +25,13 @@ export const registerDriverSchema = z.object({
       .pipe(z.string().regex(/^[A-Z0-9]{6}$/, "Store code is 6 letters/numbers"))
       .optional(),
   ),
+});
+
+export const updateDriverDetailsSchema = z.object({
+  phone: accountPhoneSchema.optional(),
+  vehicleType: trimmedString.pipe(z.string().max(40)).optional(),
+  // A bicycle has none.
+  vehicleNumber: z.string().trim().max(20).optional(),
 });
 
 export const loginDriverSchema = z

@@ -77,6 +77,9 @@ export const changePasswordSchema = z.object({
 
 export const deleteMyAccountSchema = z.object({ password: z.string().min(1).max(200) });
 
+export const startEmailChangeSchema = z.object({ email: z.string().trim().email().max(200), password: z.string().min(1).max(200) });
+export const finishEmailChangeSchema = z.object({ email: z.string().trim().email().max(200), code: z.string().trim().length(6) });
+
 export const updateMyPreferencesSchema = z.object({
   preferredLanguage: z.nativeEnum(LanguageCode),
 });

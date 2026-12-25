@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import { env } from "../config/env";
 import { getRedisClient } from "../config/redis";
 import { ApiError } from "./ApiError";
-import { renderPasswordCodeEmail, sendMail } from "./mailer";
+import { renderOtpEmail, renderPasswordCodeEmail, sendMail } from "./mailer";
 
 interface OtpRecord {
   codeHash: string;
@@ -95,8 +95,8 @@ export async function sendOtp(purpose: string, subjectId: string, send: (code: s
   }
 }
 
-/** Codes one account can ask for in a day. Each allows OTP_MAX_ATTEMPTS guesses at a new password. */
-const PASSWORD_CODES_PER_DAY = 10;
+/** Codes of one kind one account can ask for in a day. Each allows OTP_MAX_ATTEMPTS guesses. */
+const CODES_PER_DAY = 10;
 
 /**
  * "Forgot password?": emails a code for a new password. A second request within the cooldown is
@@ -104,23 +104,42 @@ const PASSWORD_CODES_PER_DAY = 10;
  * whether the address has an account.
  */
 export async function sendPasswordCode(purpose: string, subjectId: string, email: string) {
+  await withDailyLimit(purpose, subjectId, () =>
+    sendOtp(purpose, subjectId, (code) =>
+      sendMail({ to: email, subject: "Your code for a new NearCart password", ...renderPasswordCodeEmail({ code, ttlMinutes: env.OTP_TTL_MINUTES }) }),
+    ),
+  );
+}
+
+/** Asking again within the cooldown changes nothing: the code that went out still works. */
+async function withDailyLimit(purpose: string, accountId: string, send: () => Promise<void>) {
   const redis = requireRedis();
-  const countKey = `otp:${purpose}:today:${subjectId}`;
+  const countKey = `otp:${purpose}:today:${accountId}`;
   const sent = Number(await redis.get(countKey)) || 0;
-  if (sent >= PASSWORD_CODES_PER_DAY) {
+  if (sent >= CODES_PER_DAY) {
     throw new ApiError(429, "You've asked for too many codes today. Try again tomorrow, or contact support.");
   }
-
   try {
-    await sendOtp(purpose, subjectId, (code) =>
-      sendMail({ to: email, subject: "Your code for a new NearCart password", ...renderPasswordCodeEmail({ code, ttlMinutes: env.OTP_TTL_MINUTES }) }),
-    );
+    await send();
   } catch (error) {
     if (error instanceof ApiError && error.statusCode === 409) return;
     throw error;
   }
   await redis.set(countKey, String(sent + 1), "EX", 24 * 60 * 60);
 }
+
+const EMAIL_CHANGE = "email-change";
+
+/** To the new address. The code belongs to that address, so another typing mistake can be put right at once. */
+export async function sendEmailChangeCode(accountId: string, email: string) {
+  await withDailyLimit(EMAIL_CHANGE, accountId, () =>
+    sendOtp(EMAIL_CHANGE, `${accountId}:${email}`, (code) =>
+      sendMail({ to: email, subject: "Your code for your new NearCart email", ...renderOtpEmail({ code, ttlMinutes: env.OTP_TTL_MINUTES }) }),
+    ),
+  );
+}
+
+export const verifyEmailChangeCode = (accountId: string, email: string, code: string) => verifyOtp(EMAIL_CHANGE, `${accountId}:${email}`, code);
 
 // Runs the whole "read record, check attempt limit, compare hash, then delete-on-match or
 // increment-on-mismatch" sequence as a single atomic Redis operation via EVAL, instead of the

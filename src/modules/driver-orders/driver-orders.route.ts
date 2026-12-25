@@ -46,6 +46,10 @@ import {
   joinDriverShopController,
   leaveDriverShopController,
 } from "../drivers/driver-shop.controller";
+import { finishEmailChangeSchema, startEmailChangeSchema } from "../auth/auth.validation";
+import { finishEmailChange, startEmailChange } from "../auth/email-change.service";
+import { updateDriverDetails } from "../driver-auth/driver-details.service";
+import { updateDriverDetailsSchema } from "../driver-auth/driver-auth.validation";
 import { joinDriverShopSchema } from "../drivers/drivers.validation";
 import { noticesForDriver } from "../notices/notices.service";
 import { trackDriverClientCaps } from "./driver-client-caps";
@@ -111,6 +115,21 @@ driverOrdersRouter.post("/orders/:id/at-door", asyncHandler(reportAtDoorControll
 driverOrdersRouter.post("/delay", validateRequest({ body: reportDelaySchema }), asyncHandler(reportDelayController));
 driverOrdersRouter.post("/sos", validateRequest({ body: sosSchema }), asyncHandler(raiseSosController));
 driverOrdersRouter.get("/notices", asyncHandler(async (req, res) => sendSuccess(res, 200, "Notices fetched", { items: await noticesForDriver(req.driverAuth!.driverId) })));
+driverOrdersRouter.patch(
+  "/details",
+  validateRequest({ body: updateDriverDetailsSchema }),
+  asyncHandler(async (req, res) => sendSuccess(res, 200, "Saved", await updateDriverDetails(req.driverAuth!.driverId, req.body))),
+);
+driverOrdersRouter.post(
+  "/change-email",
+  validateRequest({ body: startEmailChangeSchema }),
+  asyncHandler(async (req, res) => sendSuccess(res, 200, "Code sent", await startEmailChange({ kind: "Driver", id: req.driverAuth!.driverId }, req.body))),
+);
+driverOrdersRouter.post(
+  "/change-email/confirm",
+  validateRequest({ body: finishEmailChangeSchema }),
+  asyncHandler(async (req, res) => sendSuccess(res, 200, "Email changed", await finishEmailChange({ kind: "Driver", id: req.driverAuth!.driverId }, req.body))),
+);
 driverOrdersRouter.get("/upi", asyncHandler(getDriverUpiController));
 driverOrdersRouter.put("/upi", validateRequest({ body: driverUpiSchema }), asyncHandler(updateDriverUpiController));
 driverOrdersRouter.post("/orders/:id/pickup", handleDriverPhotoUpload, asyncHandler(pickupDriverOrderController));

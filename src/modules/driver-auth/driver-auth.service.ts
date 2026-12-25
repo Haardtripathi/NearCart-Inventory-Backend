@@ -63,7 +63,7 @@ function normalizeEmail(email?: string) {
   return email ? email.trim().toLowerCase() : undefined;
 }
 
-function serializeDriver(driver: {
+export function serializeDriver(driver: {
   id: string;
   fullName: string;
   phone: string;

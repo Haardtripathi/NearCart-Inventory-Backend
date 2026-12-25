@@ -250,6 +250,34 @@ function serializeDriver(driver: {
   };
 }
 
+const plain = (text: string | null) => text?.replace(/[^a-z0-9]/gi, "").toUpperCase() ?? "";
+
+/** What an admin should know before approving: a suspended driver who signed up again, or somebody too young. */
+async function driverWarnings(drivers: Array<{ id: string; vehicleType: string; vehicleNumber: string; licenseNumber: string | null; licenseDob: string | null }>) {
+  const others = await prisma.driver.findMany({ select: { id: true, fullName: true, status: true, vehicleNumber: true, licenseNumber: true } });
+  return new Map(
+    drivers.map((driver) => {
+      const same = (what: "licenseNumber" | "vehicleNumber", words: string) =>
+        // A few letters are a typing test, not a number plate.
+        plain(driver[what]).length < 6
+          ? []
+          : others
+              .filter((other) => other.id !== driver.id && plain(other[what]) === plain(driver[what]))
+              .map((other) => `${words} as ${other.fullName}${other.status === DriverStatus.SUSPENDED ? ", who is suspended" : ""}`);
+      const born = isoDate(driver.licenseDob);
+      const birthday18 = born ? `${Number(born.slice(0, 4)) + 18}${born.slice(4)}` : null;
+      return [
+        driver.id,
+        [
+          ...same("licenseNumber", "Same licence number"),
+          ...same("vehicleNumber", "Same vehicle number"),
+          ...(birthday18 && birthday18 > todayInIndia() ? ["Under 18, by the licence"] : []),
+        ],
+      ] as const;
+    }),
+  );
+}
+
 /** Drivers who can't go online because their licence has ended. The day is stored as text. */
 async function driversWithEndedLicence() {
   const drivers = await prisma.driver.findMany({
@@ -282,9 +310,9 @@ export async function listPlatformDrivers(query: { page: number; limit: number; 
     prisma.driver.count({ where }),
   ]);
 
-  const ratings = await driverRatings(items.map((driver) => driver.id));
+  const [ratings, warnings] = await Promise.all([driverRatings(items.map((driver) => driver.id)), driverWarnings(items)]);
   return {
-    items: items.map((driver) => ({ ...serializeDriver(driver), rating: ratings.get(driver.id) ?? null })),
+    items: items.map((driver) => ({ ...serializeDriver(driver), rating: ratings.get(driver.id) ?? null, warnings: warnings.get(driver.id) ?? [] })),
     pagination: buildPagination(page, limit, totalItems),
   };
 }

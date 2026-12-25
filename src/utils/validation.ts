@@ -71,6 +71,25 @@ export const optionalEmailSchema = z.preprocess((value) => {
   return trimmed.length === 0 ? undefined : trimmed.toLowerCase();
 }, z.string().email().optional());
 
+const isEmptied = (value: unknown) => value === null || (typeof value === "string" && value.trim() === "");
+
+function orCleared<S extends z.ZodTypeAny, C>(schema: S, cleared: C) {
+  return z.unknown().transform((value, context): C | z.output<S> => {
+    if (isEmptied(value)) return cleared;
+    const parsed = schema.safeParse(value);
+    if (parsed.success) return parsed.data;
+    parsed.error.issues.forEach((issue) => context.addIssue(issue));
+    return z.NEVER;
+  });
+}
+
+/**
+ * For edits: a field the person emptied (null or blank) becomes "", which the services store as
+ * null. The plain optional schemas read blank as "leave it as it is", so a wrong phone number or
+ * note could never be removed, and null was refused (the shop app sends it: saving a product
+ * without a description, brand or tax rate failed from 2026-08-15 to 2026-12-26).
+ */
+export const clearable = <S extends z.ZodTypeAny>(schema: S) => orCleared(schema, "" as const);
 export const jsonValueSchema = z.record(z.any()).or(z.array(z.any())).or(z.string()).or(z.number()).or(z.boolean()).or(z.null());
 
 export const optionalJsonSchema = z.unknown().optional();
@@ -94,6 +113,8 @@ export const decimalInputSchema = z
   });
 
 export const optionalDecimalInputSchema = decimalInputSchema.optional();
+/** As `clearable`, for amounts: an emptied one becomes null. */
+export const clearableDecimalSchema = orCleared(optionalDecimalInputSchema, null);
 
 export const dateInputSchema = z.coerce.date();
 

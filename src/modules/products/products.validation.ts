@@ -2,6 +2,8 @@ import { ProductStatus, ProductType, TrackMethod } from "@prisma/client";
 import { z } from "zod";
 
 import {
+  clearable,
+  clearableDecimalSchema,
   decimalInputSchema,
   languageCodeSchema,
   optionalDecimalInputSchema,
@@ -59,6 +61,7 @@ const productBaseSchema = z.object({
   trackInventory: z.boolean().optional(),
   allowBackorder: z.boolean().optional(),
   allowNegativeStock: z.boolean().optional(),
+  shopOnly: z.boolean().optional(),
   trackMethod: z.nativeEnum(TrackMethod).optional(),
   primaryUnitId: optionalTrimmedString,
   imageUrl: optionalTrimmedString,
@@ -87,7 +90,27 @@ export const createProductSchema = productBaseSchema.extend({
   variants: z.array(variantInputSchema).min(1).optional(),
 });
 
-export const updateProductSchema = productBaseSchema.partial();
+const clearableText = clearable(optionalTrimmedString);
+
+export const updateProductSchema = productBaseSchema.partial().extend({
+  categoryId: clearableText,
+  brandId: clearableText,
+  taxRateId: clearableText,
+  industryId: clearableText,
+  primaryUnitId: clearableText,
+  description: clearableText,
+  imageUrl: clearableText,
+});
 
 export const createVariantSchema = variantInputSchema;
-export const updateVariantSchema = variantInputSchema.partial();
+export const updateVariantSchema = variantInputSchema.partial().extend({
+  name: clearableText,
+  barcode: clearableText,
+  unitId: clearableText,
+  imageUrl: clearableText,
+  mrp: clearableDecimalSchema,
+  reorderLevel: clearableDecimalSchema,
+  minStockLevel: clearableDecimalSchema,
+  maxStockLevel: clearableDecimalSchema,
+  weight: clearableDecimalSchema,
+});

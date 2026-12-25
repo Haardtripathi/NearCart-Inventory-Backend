@@ -692,6 +692,8 @@ model Product {
   trackInventory       Boolean               @default(true)
   allowBackorder       Boolean               @default(false)
   allowNegativeStock   Boolean               @default(false)
+  /// Sold at the counter only: customers don't see it on NearCart.
+  shopOnly             Boolean               @default(false)
   trackMethod          TrackMethod           @default(PIECE)
   primaryUnitId        String?
   imageUrl             String?

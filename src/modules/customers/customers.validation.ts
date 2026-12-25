@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import {
+  clearable,
   optionalEmailSchema,
   paginationQuerySchema,
   optionalTrimmedString,
@@ -23,4 +24,8 @@ export const createCustomerSchema = z.object({
   isActive: z.boolean().optional(),
 });
 
-export const updateCustomerSchema = createCustomerSchema.partial();
+export const updateCustomerSchema = createCustomerSchema.partial().extend({
+  phone: clearable(optionalTrimmedString),
+  email: clearable(optionalEmailSchema),
+  notes: clearable(optionalTrimmedString),
+});

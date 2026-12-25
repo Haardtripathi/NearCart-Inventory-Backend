@@ -262,7 +262,7 @@ export async function getShopSetup(organizationId: string, membershipBranchAcces
     deletedAt: null,
     isActive: true,
     sellingPrice: { gte: LOWEST_SALE_PRICE },
-    product: { deletedAt: null, status: ProductStatus.ACTIVE },
+    product: { deletedAt: null, status: ProductStatus.ACTIVE, shopOnly: false },
   };
   const [products, anyPriced, onSale] = await Promise.all([
     prisma.product.count({ where: { organizationId, deletedAt: null, status: ProductStatus.ACTIVE } }),

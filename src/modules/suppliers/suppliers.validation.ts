@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import {
+  clearable,
   languageCodeSchema,
   optionalEmailSchema,
   paginationQuerySchema,
@@ -33,4 +34,10 @@ export const createSupplierSchema = z.object({
   translations: uniqueLanguageArraySchema(supplierTranslationSchema).optional(),
 });
 
-export const updateSupplierSchema = createSupplierSchema.partial();
+export const updateSupplierSchema = createSupplierSchema.partial().extend({
+  code: clearable(optionalTrimmedString),
+  phone: clearable(optionalTrimmedString),
+  email: clearable(optionalEmailSchema),
+  taxNumber: clearable(optionalTrimmedString),
+  notes: clearable(optionalTrimmedString),
+});

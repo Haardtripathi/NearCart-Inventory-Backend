@@ -220,10 +220,11 @@ interface MarketplaceProductRecord {
  * present: `balances` is read live, on every request, and is never cached anywhere.
  */
 async function hydrateMarketplaceProducts(
-  productWhere: Prisma.ProductWhereInput,
+  onlineWhere: Prisma.ProductWhereInput,
   // Several only when each belongs to another organization: stock is then still one row per variant.
   branchId: string | string[],
 ): Promise<MarketplaceProductRecord[]> {
+  const productWhere: Prisma.ProductWhereInput = { ...onlineWhere, shopOnly: false };
   const activeVariantWhere: Prisma.ProductVariantWhereInput = {
     product: productWhere,
     deletedAt: null,
@@ -686,7 +687,7 @@ export async function listMarketplaceCatalog(
     // parent category, so a new shop's rail was mostly "No products here" dead ends.
     prisma.product.groupBy({
       by: ["categoryId"],
-      where: { organizationId, deletedAt: null, status: ProductStatus.ACTIVE, categoryId: { not: null } },
+      where: { organizationId, deletedAt: null, status: ProductStatus.ACTIVE, shopOnly: false, categoryId: { not: null } },
       _count: { _all: true },
     }),
   ]);

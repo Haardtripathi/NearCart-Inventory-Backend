@@ -73,7 +73,7 @@ async function sellableVariants(order: OrderForReplacement, where: object, take:
   });
 }
 
-const activeProduct = { deletedAt: null, status: ProductStatus.ACTIVE };
+const activeProduct = { deletedAt: null, status: ProductStatus.ACTIVE, shopOnly: false };
 
 /** Without a search: other sizes, then its category, then the ones next to it; likest name and closest price first. */
 export async function findReplacements(organizationId: string, orderId: string, itemId: string, search?: string) {

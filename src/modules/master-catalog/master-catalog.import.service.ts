@@ -7,6 +7,7 @@ import {
 } from "@prisma/client";
 
 import { prisma } from "../../config/prisma";
+import { notSoldOnline } from "../../utils/notSoldOnline";
 import { ApiError } from "../../utils/ApiError";
 import { assertCategoryInOrg, assertOrganizationExists } from "../../utils/guards";
 import type { LocaleContext } from "../../utils/localization";
@@ -767,6 +768,7 @@ export async function importMasterCatalogItem(
         trackInventory: masterItem.trackInventory,
         allowBackorder: masterItem.allowBackorder,
         allowNegativeStock: masterItem.allowNegativeStock,
+        shopOnly: notSoldOnline(productName) !== null,
         trackMethod: masterItem.defaultTrackMethod,
         primaryUnitId: primaryUnit?.id ?? null,
         imageUrl: masterItem.defaultImageUrl,

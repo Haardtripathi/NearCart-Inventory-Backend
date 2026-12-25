@@ -144,7 +144,7 @@ function buildSearchRank(terms: SearchTerm[]): SqlFragment {
 }
 
 function buildWhere(organizationId: string, query: CatalogCandidateQuery): SqlFragment {
-  const clauses: string[] = [`p."organizationId" = ?`, `p."deletedAt" IS NULL`, `p."status" = 'ACTIVE'`];
+  const clauses: string[] = [`p."organizationId" = ?`, `p."deletedAt" IS NULL`, `p."status" = 'ACTIVE'`, `p."shopOnly" = 0`];
   const params: unknown[] = [organizationId];
 
   // See buildSearchMatch. The text is worked out once per product (`search_text` in the query below).
@@ -238,7 +238,7 @@ export async function selectCatalogCandidates(
     ? {
         text: `WITH search_text AS MATERIALIZED (
     SELECT p."id" AS "productId", ${SEARCH_TEXT_SQL} AS "text"
-    FROM "Product" p WHERE p."organizationId" = ? AND p."deletedAt" IS NULL AND p."status" = 'ACTIVE'
+    FROM "Product" p WHERE p."organizationId" = ? AND p."deletedAt" IS NULL AND p."status" = 'ACTIVE' AND p."shopOnly" = 0
   ) `,
         params: [organizationId],
       }
@@ -321,7 +321,7 @@ export async function searchShops(shops: SearchedShop[], search: string, inStock
   search_text AS MATERIALIZED (
     SELECT p."id" AS "productId", ${SEARCH_TEXT_SQL} AS "text"
     FROM "Product" p
-    WHERE p."organizationId" IN (SELECT "organizationId" FROM shop) AND p."deletedAt" IS NULL AND p."status" = 'ACTIVE'
+    WHERE p."organizationId" IN (SELECT "organizationId" FROM shop) AND p."deletedAt" IS NULL AND p."status" = 'ACTIVE' AND p."shopOnly" = 0
   ),
   hit AS MATERIALIZED (SELECT st."productId" FROM search_text st WHERE ${match.text}),
   dv AS (
@@ -372,7 +372,7 @@ export async function listShopWords(shops: SearchedShop[]): Promise<string[]> {
   const rows = await prisma.$queryRawUnsafe<Array<{ words: string }>>(
     `SELECT DISTINCT p."name" || ' ' || COALESCE(b."name", '') || ' ' || COALESCE(c."name", '') AS "words"
   FROM "Product" p LEFT JOIN "Brand" b ON b."id" = p."brandId" LEFT JOIN "Category" c ON c."id" = p."categoryId"
-  WHERE p."organizationId" IN (${organizationIds.map(() => "?").join(", ")}) AND p."deletedAt" IS NULL AND p."status" = 'ACTIVE'
+  WHERE p."organizationId" IN (${organizationIds.map(() => "?").join(", ")}) AND p."deletedAt" IS NULL AND p."status" = 'ACTIVE' AND p."shopOnly" = 0
   LIMIT 5000`,
     ...organizationIds,
   );

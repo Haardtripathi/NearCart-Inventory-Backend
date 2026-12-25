@@ -57,6 +57,53 @@ export function mergeTranslationsForUpdate<TInput extends TranslationInput>(
   return Array.from(merged.values());
 }
 
+interface EditedText {
+  name?: string;
+  description?: string | null;
+}
+
+/**
+ * The translations to store after an edit.
+ *
+ * Customers and shop staff read the translation, not the base column, so English has to follow the
+ * name and description that were just typed or a rename changes nothing on screen. The shop's own
+ * English text wins only when it was retyped: forms send back the translations they loaded.
+ * A description that was emptied is emptied in every language.
+ */
+export function translationsAfterEdit<T extends TranslationInput & { name: string; description?: string }>(
+  existing: EditedText & { translations: Array<{ language: LanguageCode; name: string; description?: string | null }> },
+  input: EditedText & { translations?: T[] },
+): T[] {
+  const stored = new Map(existing.translations.map((row) => [row.language, row]));
+  const sent = new Map((input.translations ?? []).map((row) => [row.language, row]));
+  const loaded = existing.translations.map(
+    ({ language, name, description }) => ({ language, name, ...(description ? { description } : {}) }) as T,
+  );
+
+  return mergeTranslationsForUpdate(loaded, input.translations).map((row) => {
+    const before = stored.get(row.language);
+    const given = sent.get(row.language);
+    const next = { ...row };
+
+    // Without a translator the other languages hold a copy of the English text: that follows as well.
+    if (input.name?.trim() && (row.language === LanguageCode.EN || before?.name === existing.name)) {
+      const retyped = given && given.name.trim() !== before?.name;
+      if (!retyped && (!given || input.name.trim() !== existing.name)) next.name = input.name.trim();
+    }
+
+    if (input.description !== undefined) {
+      const text = input.description?.trim() ?? "";
+      const changed = text !== (existing.description ?? "");
+      const retyped = given && (given.description ?? "") !== (before?.description ?? "");
+      const copied = Boolean(existing.description) && before?.description === existing.description;
+      const follows = row.language === LanguageCode.EN || copied || text === "";
+      if (follows && !retyped && (!given || changed)) next.description = text || undefined;
+    }
+
+    return next;
+  });
+}
+
 export async function upsertTranslations<TInput extends TranslationInput, TExisting extends TranslationRecord>(
   options: UpsertTranslationsOptions<TInput, TExisting>,
 ) {

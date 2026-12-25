@@ -2,6 +2,7 @@ import { BranchType } from "@prisma/client";
 import { z } from "zod";
 
 import {
+  clearable,
   optionalEmailSchema,
   optionalLatitudeSchema,
   optionalLongitudeSchema,
@@ -42,4 +43,8 @@ export const createBranchSchema = z.object({
   upiId: upiIdSchema.optional(),
 });
 
-export const updateBranchSchema = createBranchSchema.partial();
+// The rest of the address and the phone stay as they are when left empty: NearCart needs them.
+export const updateBranchSchema = createBranchSchema.partial().extend({
+  email: clearable(optionalEmailSchema),
+  addressLine2: clearable(optionalTrimmedString),
+});

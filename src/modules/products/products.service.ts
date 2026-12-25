@@ -9,6 +9,7 @@ import {
 } from "@prisma/client";
 
 import { prisma } from "../../config/prisma";
+import { notSoldOnline } from "../../utils/notSoldOnline";
 import { toDecimal } from "../../utils/decimal";
 import { ApiError } from "../../utils/ApiError";
 import {
@@ -24,7 +25,7 @@ import type { LocaleContext } from "../../utils/localization";
 import { serializeLocalizedEntity } from "../../utils/localization";
 import { buildPagination, getPagination } from "../../utils/pagination";
 import { slugify } from "../../utils/slug";
-import { mergeTranslationsForUpdate, upsertTranslations } from "../../utils/translations";
+import { mergeTranslationsForUpdate, translationsAfterEdit, upsertTranslations } from "../../utils/translations";
 import { toNullableJsonValue } from "../../utils/json";
 import type { DbClient } from "../../types/prisma";
 import { enrichWithAutoTranslations } from "../../utils/autoTranslate";
@@ -49,11 +50,11 @@ interface VariantInput {
   attributes?: unknown;
   costPrice: Prisma.Decimal.Value;
   sellingPrice: Prisma.Decimal.Value;
-  mrp?: Prisma.Decimal.Value;
-  reorderLevel?: Prisma.Decimal.Value;
-  minStockLevel?: Prisma.Decimal.Value;
-  maxStockLevel?: Prisma.Decimal.Value;
-  weight?: Prisma.Decimal.Value;
+  mrp?: Prisma.Decimal.Value | null;
+  reorderLevel?: Prisma.Decimal.Value | null;
+  minStockLevel?: Prisma.Decimal.Value | null;
+  maxStockLevel?: Prisma.Decimal.Value | null;
+  weight?: Prisma.Decimal.Value | null;
   unitId?: string;
   isDefault?: boolean;
   isActive?: boolean;
@@ -191,6 +192,8 @@ function serializeProduct(product: ProductRecord, localeContext: LocaleContext) 
 
   return {
     ...localizedProduct,
+    /** Why customers can never buy it on NearCart; null = the shop decides (`shopOnly`). */
+    notSoldOnline: notSoldOnline(product.name),
     category: product.category
       ? {
           ...serializeLocalizedEntity(product.category, localeContext),
@@ -361,6 +364,8 @@ function assertNonNegativeVariantFields(fields: {
 }
 
 /** Selling above the printed MRP is against the law in India, so the shop hears it here first. */
+const decimalOrNull = (value: Prisma.Decimal.Value | null) => (value === null ? null : toDecimal(value));
+
 function assertNotAboveMrp(sellingPrice: Prisma.Decimal, mrp: Prisma.Decimal | null) {
   if (mrp && mrp.greaterThan(0) && sellingPrice.greaterThan(mrp)) {
     throw ApiError.badRequest(`The selling price can't be more than the MRP (₹${mrp.toString()})`);
@@ -381,11 +386,11 @@ function normalizeVariantPayload(
   return variants.map((variant, index) => {
     const costPrice = toDecimal(variant.costPrice);
     const sellingPrice = toDecimal(variant.sellingPrice);
-    const mrp = variant.mrp !== undefined ? toDecimal(variant.mrp) : null;
+    const mrp = variant.mrp != null ? toDecimal(variant.mrp) : null;
     const reorderLevel = variant.reorderLevel !== undefined ? toDecimal(variant.reorderLevel) : new Prisma.Decimal(0);
     const minStockLevel = variant.minStockLevel !== undefined ? toDecimal(variant.minStockLevel) : new Prisma.Decimal(0);
-    const maxStockLevel = variant.maxStockLevel !== undefined ? toDecimal(variant.maxStockLevel) : null;
-    const weight = variant.weight !== undefined ? toDecimal(variant.weight) : null;
+    const maxStockLevel = variant.maxStockLevel != null ? toDecimal(variant.maxStockLevel) : null;
+    const weight = variant.weight != null ? toDecimal(variant.weight) : null;
 
     assertNonNegativeVariantFields({ costPrice, sellingPrice, mrp, reorderLevel, minStockLevel, maxStockLevel, weight });
     assertNotAboveMrp(sellingPrice, mrp);
@@ -628,6 +633,7 @@ export async function createProduct(
     trackInventory?: boolean;
     allowBackorder?: boolean;
     allowNegativeStock?: boolean;
+    shopOnly?: boolean;
     trackMethod?: TrackMethod;
     primaryUnitId?: string;
     imageUrl?: string;
@@ -707,6 +713,7 @@ export async function createProduct(
           trackInventory: input.trackInventory ?? true,
           allowBackorder: input.allowBackorder ?? false,
           allowNegativeStock: input.allowNegativeStock ?? false,
+          shopOnly: Boolean(input.shopOnly || notSoldOnline(input.name)),
           trackMethod: input.trackMethod ?? TrackMethod.PIECE,
           primaryUnitId: input.primaryUnitId ?? null,
           imageUrl: input.imageUrl ?? null,
@@ -769,6 +776,7 @@ export async function updateProduct(
     trackInventory: boolean;
     allowBackorder: boolean;
     allowNegativeStock: boolean;
+    shopOnly: boolean;
     trackMethod: TrackMethod;
     primaryUnitId: string;
     imageUrl: string;
@@ -780,42 +788,11 @@ export async function updateProduct(
   localeContext: LocaleContext,
 ) {
   const existing = await getProductRecordById(organizationId, productId);
-  const mergedTranslations = mergeTranslationsForUpdate(
-    existing.translations.map((translation) => ({
-      language: translation.language,
-      name: translation.name,
-      description: translation.description ?? undefined,
-    })),
-    input.translations,
-  );
-
-  // A name/description-only PATCH (no `translations` array) previously left the EN translation
-  // row stale forever: enrichWithAutoTranslations only fills in languages *missing* from the
-  // merged list, and EN already has a row from creation, so it never got regenerated. Since
-  // `getDisplayName()` (frontend) prefers the translation over the base column, this silently
-  // showed users the OLD name everywhere after a rename. EN is always an enabled language (see
-  // parseEnabledLanguages in autoTranslate.ts), so keep it in sync with the base name/description
-  // whenever the caller changed those without also supplying their own explicit EN override.
-  const callerOverrodeEnTranslation = (input.translations ?? []).some(
-    (translation) => translation.language === LanguageCode.EN,
-  );
-  const baseSyncedTranslations = callerOverrodeEnTranslation
-    ? mergedTranslations
-    : mergedTranslations.map((translation) =>
-        translation.language === LanguageCode.EN
-          ? {
-              ...translation,
-              ...(input.name !== undefined ? { name: input.name.trim() } : {}),
-              ...(input.description !== undefined ? { description: input.description || undefined } : {}),
-            }
-          : translation,
-      );
-
   const translations = await enrichWithAutoTranslations<ProductTranslationInput>({
     organizationId,
     baseName: input.name ?? existing.name,
-    baseDescription: input.description ?? existing.description ?? undefined,
-    existingTranslations: baseSyncedTranslations,
+    baseDescription: (input.description ?? existing.description) || undefined,
+    existingTranslations: translationsAfterEdit(existing, input),
   });
   await validateProductReferences(organizationId, input);
 
@@ -848,6 +825,9 @@ export async function updateProduct(
           ...(input.trackInventory !== undefined ? { trackInventory: input.trackInventory } : {}),
           ...(input.allowBackorder !== undefined ? { allowBackorder: input.allowBackorder } : {}),
           ...(input.allowNegativeStock !== undefined ? { allowNegativeStock: input.allowNegativeStock } : {}),
+          ...(notSoldOnline(input.name ?? existing.name)
+            ? { shopOnly: true }
+            : input.shopOnly !== undefined ? { shopOnly: input.shopOnly } : {}),
           ...(input.trackMethod ? { trackMethod: input.trackMethod } : {}),
           ...(input.primaryUnitId !== undefined ? { primaryUnitId: input.primaryUnitId || null } : {}),
           ...(input.imageUrl !== undefined ? { imageUrl: input.imageUrl || null } : {}),
@@ -859,6 +839,17 @@ export async function updateProduct(
       });
 
       await upsertProductTranslations(tx, productId, translations);
+
+      // A size nobody named carries the product's name; left as it was, customers would read the
+      // old name as the size.
+      const newName = input.name?.trim();
+      if (newName && newName !== existing.name) {
+        for (const variant of existing.variants.filter((row) => row.name === existing.name)) {
+          await tx.productVariant.update({ where: { id: variant.id }, data: { name: newName } });
+          await tx.productVariantTranslation.deleteMany({ where: { variantId: variant.id } });
+          await upsertVariantTranslations(tx, variant.id, translations.map(({ language, name }) => ({ language, name })));
+        }
+      }
     },
     INTERACTIVE_TRANSACTION_OPTIONS,
   );
@@ -1032,15 +1023,15 @@ export async function updateVariant(
   assertNonNegativeVariantFields({
     costPrice: input.costPrice !== undefined ? toDecimal(input.costPrice) : existing.costPrice,
     sellingPrice: input.sellingPrice !== undefined ? toDecimal(input.sellingPrice) : existing.sellingPrice,
-    mrp: input.mrp !== undefined ? toDecimal(input.mrp) : existing.mrp,
+    mrp: input.mrp !== undefined ? decimalOrNull(input.mrp) : existing.mrp,
     reorderLevel: input.reorderLevel !== undefined ? toDecimal(input.reorderLevel) : existing.reorderLevel,
     minStockLevel: input.minStockLevel !== undefined ? toDecimal(input.minStockLevel) : existing.minStockLevel,
-    maxStockLevel: input.maxStockLevel !== undefined ? toDecimal(input.maxStockLevel) : existing.maxStockLevel,
-    weight: input.weight !== undefined ? toDecimal(input.weight) : existing.weight,
+    maxStockLevel: input.maxStockLevel !== undefined ? decimalOrNull(input.maxStockLevel) : existing.maxStockLevel,
+    weight: input.weight !== undefined ? decimalOrNull(input.weight) : existing.weight,
   });
   // Old rows above their MRP stay editable: only a new price or a new MRP is checked.
   const sellingPrice = input.sellingPrice !== undefined ? toDecimal(input.sellingPrice) : existing.sellingPrice;
-  const mrp = input.mrp !== undefined ? toDecimal(input.mrp) : existing.mrp;
+  const mrp = input.mrp !== undefined ? decimalOrNull(input.mrp) : existing.mrp;
   if (!sellingPrice.equals(existing.sellingPrice) || (mrp && !(existing.mrp && mrp.equals(existing.mrp)))) {
     assertNotAboveMrp(sellingPrice, mrp);
   }
@@ -1058,16 +1049,19 @@ export async function updateVariant(
     variantId,
   );
 
+  const nextName = input.name !== undefined ? input.name.trim() || product.name : existingVariant.name;
+  const renamed = nextName !== existingVariant.name;
+  const storedTranslations = existingVariant.translations.map(({ language, name }) => ({ language, name }));
+  // Customers read the translated size, so a corrected size drops the translations of the wrong one
+  // (also when a form sends them back unchanged) and keeps only what the shop retyped.
   const translations = await enrichWithAutoTranslations<VariantTranslationInput>({
     organizationId,
-    baseName: input.name ?? existingVariant.name,
-    existingTranslations: mergeTranslationsForUpdate(
-      existingVariant.translations.map((translation) => ({
-        language: translation.language,
-        name: translation.name,
-      })),
-      input.translations,
-    ),
+    baseName: nextName,
+    existingTranslations: renamed
+      ? (input.translations ?? []).filter(
+          (sent) => !storedTranslations.some((stored) => stored.language === sent.language && stored.name === sent.name.trim()),
+        )
+      : mergeTranslationsForUpdate(storedTranslations, input.translations),
   });
 
   const shouldBeDefault = input.isDefault === true;
@@ -1094,17 +1088,17 @@ export async function updateVariant(
       const variant = await tx.productVariant.update({
         where: { id: variantId },
         data: {
-          ...(input.name !== undefined ? { name: input.name || product.name } : {}),
+          name: nextName,
           ...(input.sku ? { sku: input.sku.trim() } : {}),
           ...(input.barcode !== undefined ? { barcode: input.barcode || null } : {}),
           ...(input.attributes !== undefined ? { attributes: toNullableJsonValue(input.attributes) } : {}),
           ...(input.costPrice !== undefined ? { costPrice: toDecimal(input.costPrice) } : {}),
           ...(input.sellingPrice !== undefined ? { sellingPrice: toDecimal(input.sellingPrice) } : {}),
-          ...(input.mrp !== undefined ? { mrp: toDecimal(input.mrp) } : {}),
+          ...(input.mrp !== undefined ? { mrp: decimalOrNull(input.mrp) } : {}),
           ...(input.reorderLevel !== undefined ? { reorderLevel: toDecimal(input.reorderLevel) } : {}),
           ...(input.minStockLevel !== undefined ? { minStockLevel: toDecimal(input.minStockLevel) } : {}),
-          ...(input.maxStockLevel !== undefined ? { maxStockLevel: toDecimal(input.maxStockLevel) } : {}),
-          ...(input.weight !== undefined ? { weight: toDecimal(input.weight) } : {}),
+          ...(input.maxStockLevel !== undefined ? { maxStockLevel: decimalOrNull(input.maxStockLevel) } : {}),
+          ...(input.weight !== undefined ? { weight: decimalOrNull(input.weight) } : {}),
           ...(input.unitId !== undefined
             ? input.unitId
               ? { unit: { connect: { id: input.unitId } } }
@@ -1118,6 +1112,7 @@ export async function updateVariant(
         },
       });
 
+      if (renamed) await tx.productVariantTranslation.deleteMany({ where: { variantId } });
       await upsertVariantTranslations(tx, variantId, translations);
 
       return variant;

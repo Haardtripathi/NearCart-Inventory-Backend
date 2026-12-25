@@ -5,7 +5,7 @@ import { ApiError } from "../../utils/ApiError";
 import type { LocaleContext } from "../../utils/localization";
 import { serializeLocalizedEntity } from "../../utils/localization";
 import { buildPagination, getPagination } from "../../utils/pagination";
-import { mergeTranslationsForUpdate, upsertTranslations } from "../../utils/translations";
+import { translationsAfterEdit, upsertTranslations } from "../../utils/translations";
 import { enrichWithAutoTranslations } from "../../utils/autoTranslate";
 import { createAuditLog } from "../audit/audit.service";
 import { invalidateOrgCatalogMetadata } from "../marketplace/marketplace-metadata.cache";
@@ -210,13 +210,7 @@ export async function updateUnit(
   const translations = await enrichWithAutoTranslations<UnitTranslationInput>({
     organizationId: existing.organizationId ?? organizationId,
     baseName: input.name ?? existing.name,
-    existingTranslations: mergeTranslationsForUpdate(
-      existing.translations.map((translation) => ({
-        language: translation.language,
-        name: translation.name,
-      })),
-      input.translations,
-    ),
+    existingTranslations: translationsAfterEdit(existing, input),
   });
 
   await prisma.$transaction(async (tx) => {

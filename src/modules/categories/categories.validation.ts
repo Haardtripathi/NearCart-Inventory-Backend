@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import {
+  clearable,
   languageCodeSchema,
   paginationQuerySchema,
   optionalTrimmedString,
@@ -34,4 +35,7 @@ export const createCategorySchema = z.object({
   translations: uniqueLanguageArraySchema(categoryTranslationSchema).optional(),
 });
 
-export const updateCategorySchema = createCategorySchema.partial();
+export const updateCategorySchema = createCategorySchema.partial().extend({
+  parentId: clearable(optionalTrimmedString),
+  description: clearable(optionalTrimmedString),
+});

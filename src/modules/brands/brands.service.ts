@@ -6,7 +6,7 @@ import type { LocaleContext } from "../../utils/localization";
 import { serializeLocalizedEntity } from "../../utils/localization";
 import { buildPagination, getPagination } from "../../utils/pagination";
 import { slugify } from "../../utils/slug";
-import { mergeTranslationsForUpdate, upsertTranslations } from "../../utils/translations";
+import { translationsAfterEdit, upsertTranslations } from "../../utils/translations";
 import { enrichWithAutoTranslations } from "../../utils/autoTranslate";
 import { createAuditLog } from "../audit/audit.service";
 import { invalidateOrgCatalogMetadata } from "../marketplace/marketplace-metadata.cache";
@@ -186,13 +186,7 @@ export async function updateBrand(
   const translations = await enrichWithAutoTranslations<BrandTranslationInput>({
     organizationId,
     baseName: input.name ?? existing.name,
-    existingTranslations: mergeTranslationsForUpdate(
-      existing.translations.map((translation) => ({
-        language: translation.language,
-        name: translation.name,
-      })),
-      input.translations,
-    ),
+    existingTranslations: translationsAfterEdit(existing, input),
   });
 
   await prisma.$transaction(async (tx) => {

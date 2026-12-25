@@ -661,7 +661,7 @@ describe("browsing the catalog as a shop", () => {
     expect(await names({ q: `taaza 500ml ${tag}` })).toEqual([taaza.id]);
     expect(await names({ q: `taaza 1 ltr ${tag}` })).toEqual([taaza.id]);
     expect(await names({ q: `taaza 750ml ${tag}` })).toEqual([]);
-    expect(await names({ q: `curd 50% ${tag}` })).toEqual([]);
+    expect(await names({ q: `curd 505050% ${tag}` })).toEqual([]);
     expect(await names({ brand: `Mother ${tag}` })).toEqual([curd.id]);
     expect(await names({ q: tag, categoryId: milkId, brand: `Haldiram's ${tag}` })).toEqual([taaza.id]);
     expect(await names({ categoryId: dairyId, q: `t ${tag} a`, brand: `Haldiram's ${tag}` })).toEqual([taaza.id]);

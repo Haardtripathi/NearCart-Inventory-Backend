@@ -8,7 +8,7 @@ import { buildPagination, getPagination } from "../../utils/pagination";
 import { slugify } from "../../utils/slug";
 import { assertCategoryInOrg } from "../../utils/guards";
 import { toNullableJsonValue } from "../../utils/json";
-import { mergeTranslationsForUpdate, upsertTranslations } from "../../utils/translations";
+import { translationsAfterEdit, upsertTranslations } from "../../utils/translations";
 import { enrichWithAutoTranslations } from "../../utils/autoTranslate";
 import { createAuditLog } from "../audit/audit.service";
 import { invalidateOrgCatalogMetadata } from "../marketplace/marketplace-metadata.cache";
@@ -321,15 +321,8 @@ export async function updateCategory(
   const translations = await enrichWithAutoTranslations<CategoryTranslationInput>({
     organizationId,
     baseName: input.name ?? existing.name,
-    baseDescription: input.description ?? existing.description ?? undefined,
-    existingTranslations: mergeTranslationsForUpdate(
-      existing.translations.map((translation) => ({
-        language: translation.language,
-        name: translation.name,
-        description: translation.description ?? undefined,
-      })),
-      input.translations,
-    ),
+    baseDescription: (input.description ?? existing.description) || undefined,
+    existingTranslations: translationsAfterEdit(existing, input),
   });
 
   if (input.parentId !== undefined) {

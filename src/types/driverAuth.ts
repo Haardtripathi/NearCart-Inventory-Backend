@@ -1,6 +1,7 @@
 export interface DriverJwtPayload {
   driverId: string;
   type: "driver";
+  iat: number;
 }
 
 // Distinct `type` discriminator (not just a shorter-lived "driver" token) so this can never be

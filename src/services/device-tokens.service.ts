@@ -43,6 +43,11 @@ export async function upsertDeviceToken(
   });
 }
 
+/** A changed password logs every other phone out, so none of them may go on showing the alerts. */
+export async function keepOnlyDeviceToken(ownerType: "USER" | "DRIVER", ownerId: string, expoPushToken?: string) {
+  await prisma.deviceToken.deleteMany({ where: { ownerType, ownerId, ...(expoPushToken ? { expoPushToken: { not: expoPushToken } } : {}) } });
+}
+
 /**
  * Drops this owner's registration of one device token — the Partner app calls it on sign-out.
  * Without it a signed-out phone kept receiving the shop's new-order pushes (customer names and

@@ -46,8 +46,9 @@ import {
   joinDriverShopController,
   leaveDriverShopController,
 } from "../drivers/driver-shop.controller";
-import { finishEmailChangeSchema, startEmailChangeSchema } from "../auth/auth.validation";
+import { changePasswordSchema, finishEmailChangeSchema, startEmailChangeSchema } from "../auth/auth.validation";
 import { finishEmailChange, startEmailChange } from "../auth/email-change.service";
+import { changeDriverPassword } from "../driver-auth/driver-auth.service";
 import { updateDriverDetails } from "../driver-auth/driver-details.service";
 import { updateDriverDetailsSchema } from "../driver-auth/driver-auth.validation";
 import { joinDriverShopSchema } from "../drivers/drivers.validation";
@@ -129,6 +130,11 @@ driverOrdersRouter.post(
   "/change-email/confirm",
   validateRequest({ body: finishEmailChangeSchema }),
   asyncHandler(async (req, res) => sendSuccess(res, 200, "Email changed", await finishEmailChange({ kind: "Driver", id: req.driverAuth!.driverId }, req.body))),
+);
+driverOrdersRouter.post(
+  "/change-password",
+  validateRequest({ body: changePasswordSchema }),
+  asyncHandler(async (req, res) => sendSuccess(res, 200, "Password changed", await changeDriverPassword(req.driverAuth!.driverId, req.body))),
 );
 driverOrdersRouter.get("/upi", asyncHandler(getDriverUpiController));
 driverOrdersRouter.put("/upi", validateRequest({ body: driverUpiSchema }), asyncHandler(updateDriverUpiController));

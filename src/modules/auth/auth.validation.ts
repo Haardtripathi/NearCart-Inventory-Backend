@@ -71,8 +71,10 @@ export const completeAccountSetupSchema = z.object({
 export const resetPasswordSchema = completeAccountSetupSchema;
 
 export const changePasswordSchema = z.object({
-  currentPassword: z.string().min(8),
-  newPassword: z.string().min(8),
+  currentPassword: z.string().min(1).max(200),
+  newPassword: z.string().min(8).max(200),
+  /** The phone this comes from: it goes on getting alerts. */
+  expoPushToken: z.string().max(200).optional(),
 });
 
 export const deleteMyAccountSchema = z.object({ password: z.string().min(1).max(200) });

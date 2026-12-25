@@ -14,7 +14,7 @@ import { renderOtpEmail, sendMail } from "../../utils/mailer";
 import { sendOtp, sendPasswordCode, verifyOtp } from "../../utils/otp";
 import { accountPhoneVariants, toAccountPhone } from "../../utils/phone";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
-import { removeDeviceToken } from "../../services/device-tokens.service";
+import { keepOnlyDeviceToken, removeDeviceToken } from "../../services/device-tokens.service";
 import { tellAdminsAboutWaitingDriver } from "../../services/driver-notices.service";
 import { createAuditLog } from "../audit/audit.service";
 import { isPedalCycle, NO_PLATE } from "../driver-verification/licence-validity";
@@ -358,9 +358,10 @@ export async function resetDriverPasswordWithCode(input: { email: string; code: 
 
   const passwordHash = await bcrypt.hash(input.password, 12);
   await prisma.$transaction([
-    prisma.driver.update({ where: { id: driver.id }, data: { passwordHash, emailVerified: true } }),
+    prisma.driver.update({ where: { id: driver.id }, data: { passwordHash, passwordChangedAt: new Date(), emailVerified: true } }),
     prisma.driverRefreshToken.deleteMany({ where: { driverId: driver.id } }),
   ]);
+  await keepOnlyDeviceToken("DRIVER", driver.id);
   await createAuditLog(prisma, {
     action: AuditAction.UPDATE,
     entityType: "Driver",
@@ -368,6 +369,22 @@ export async function resetDriverPasswordWithCode(input: { email: string; code: 
     after: { purpose: "PASSWORD_RESET_CODE" },
   });
   return { success: true };
+}
+
+/** Every other phone is logged out; this one goes on with the new login. */
+export async function changeDriverPassword(driverId: string, input: { currentPassword: string; newPassword: string; expoPushToken?: string }) {
+  const driver = await prisma.driver.findUniqueOrThrow({ where: { id: driverId }, select: { passwordHash: true } });
+  // Not 401: the app reads that as "signed out".
+  if (!(await bcrypt.compare(input.currentPassword, driver.passwordHash))) throw ApiError.forbidden("Your password is wrong. Type the one you use now.");
+
+  const passwordHash = await bcrypt.hash(input.newPassword, 12);
+  await prisma.$transaction([
+    prisma.driver.update({ where: { id: driverId }, data: { passwordHash, passwordChangedAt: new Date() } }),
+    prisma.driverRefreshToken.deleteMany({ where: { driverId } }),
+  ]);
+  await keepOnlyDeviceToken("DRIVER", driverId, input.expoPushToken);
+  await createAuditLog(prisma, { action: AuditAction.UPDATE, entityType: "Driver", entityId: driverId, after: { purpose: "PASSWORD_CHANGED" } });
+  return { token: signDriverAuthToken({ driverId }), refreshToken: await createDriverRefreshSession(driverId) };
 }
 
 export async function verifyDriverEmailVerificationOtp(input: { email: string; code: string }) {

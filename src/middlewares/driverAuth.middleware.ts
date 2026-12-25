@@ -3,6 +3,7 @@ import { DriverStatus } from "@prisma/client";
 
 import { prisma } from "../config/prisma";
 import { ApiError } from "../utils/ApiError";
+import { isOlderThanPassword } from "../utils/jwt";
 import { verifyDriverAuthToken, verifyDriverVerificationPendingToken } from "../utils/driverJwt";
 
 /**
@@ -24,11 +25,14 @@ export async function authenticateDriver(req: Request, _res: Response, next: Nex
 
     const driver = await prisma.driver.findUnique({
       where: { id: payload.driverId },
-      select: { id: true, status: true },
+      select: { id: true, status: true, passwordChangedAt: true },
     });
 
     if (!driver) {
       throw ApiError.unauthorized("Driver account not found");
+    }
+    if (isOlderThanPassword(payload, driver.passwordChangedAt)) {
+      throw ApiError.unauthorized("Your password was changed. Please log in again.");
     }
 
     if (driver.status !== DriverStatus.VERIFIED) {
@@ -72,11 +76,14 @@ export async function authenticateDriverForVerification(req: Request, _res: Resp
     const payload = verifyDriverAuthToken(token);
     const driver = await prisma.driver.findUnique({
       where: { id: payload.driverId },
-      select: { id: true, status: true },
+      select: { id: true, status: true, passwordChangedAt: true },
     });
 
     if (!driver) {
       return next(ApiError.unauthorized("Driver account not found"));
+    }
+    if (isOlderThanPassword(payload, driver.passwordChangedAt)) {
+      return next(ApiError.unauthorized("Your password was changed. Please log in again."));
     }
 
     if (driver.status !== DriverStatus.VERIFIED) {

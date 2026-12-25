@@ -26,6 +26,7 @@ import {
   createOrganizationWithResolvedOwner,
   type CreateOrganizationInput,
 } from "../organizations/organizations.service";
+import { keepOnlyDeviceToken } from "../../services/device-tokens.service";
 import { createAuditLog } from "../audit/audit.service";
 
 interface RequestMeta {
@@ -75,6 +76,7 @@ interface ActionTokenPasswordInput {
 interface ChangePasswordInput {
   currentPassword: string;
   newPassword: string;
+  expoPushToken?: string;
 }
 
 interface UpdatePreferencesInput {
@@ -638,7 +640,7 @@ export async function resetPasswordWithCode(input: { email: string; code: string
       userAgent: meta.userAgent,
     });
   }, INTERACTIVE_TRANSACTION_OPTIONS);
-
+  await keepOnlyDeviceToken("USER", user.id);
   return { success: true };
 }
 
@@ -676,6 +678,7 @@ export async function changePassword(userId: string, input: ChangePasswordInput)
       passwordChangedAt: new Date(),
     },
   });
+  await keepOnlyDeviceToken("USER", userId, input.expoPushToken);
 
   return {
     success: true,

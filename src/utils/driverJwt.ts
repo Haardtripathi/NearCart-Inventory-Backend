@@ -14,7 +14,7 @@ import type { DriverJwtPayload, DriverVerificationPendingJwtPayload } from "../t
  * refreshes.
  */
 export function signDriverAuthToken(payload: { driverId: string }) {
-  return jwt.sign({ driverId: payload.driverId, type: "driver" } satisfies DriverJwtPayload, env.JWT_SECRET, {
+  return jwt.sign({ driverId: payload.driverId, type: "driver" } satisfies Omit<DriverJwtPayload, "iat">, env.JWT_SECRET, {
     expiresIn: env.DRIVER_JWT_EXPIRES_IN as jwt.SignOptions["expiresIn"],
   });
 }

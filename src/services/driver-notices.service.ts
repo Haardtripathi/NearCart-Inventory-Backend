@@ -1,0 +1,59 @@
+import { prisma } from "../config/prisma";
+import { renderNoticeEmail, sendMail } from "../utils/mailer";
+import { sendPushToAdmins, sendPushToDriver } from "./push-notification.service";
+
+/** The sign-up and the admin's decision are already saved: a message that fails must not undo them. */
+function warn(about: string) {
+  return (error: unknown) => console.warn(`[driver-notices] ${about}`, error);
+}
+
+/** Tells the NearCart admins that a new driver is waiting for them. */
+export async function tellAdminsAboutWaitingDriver(
+  driver: { id: string; fullName: string; phone: string; vehicleType: string; vehicleNumber: string },
+  shopName: string | null,
+) {
+  const title = `New driver waiting: ${driver.fullName}`;
+  void sendPushToAdmins({
+    title,
+    body: "Open Drivers on the NearCart Inventory website to approve them.",
+    data: { type: "DRIVER_WAITING", driverId: driver.id },
+  }).catch(warn(`Could not push about waiting driver ${driver.id}`));
+
+  const admins = await prisma.user
+    .findMany({ where: { platformRole: "SUPER_ADMIN", isActive: true }, select: { email: true } })
+    .catch(() => []);
+  const lines = [
+    `${driver.fullName} signed up as a driver and can't log in until you approve them.`,
+    `Phone: ${driver.phone}`,
+    `Vehicle: ${driver.vehicleType}, ${driver.vehicleNumber}`,
+    ...(shopName ? [`Joined with a store code from ${shopName}.`] : []),
+    "Open Drivers on the NearCart Inventory website to decide.",
+  ];
+  for (const admin of admins) {
+    await sendMail({ to: admin.email, subject: title, ...renderNoticeEmail({ heading: title, lines }) }).catch(
+      warn(`Could not email an admin about waiting driver ${driver.id}`),
+    );
+  }
+}
+
+/** Tells a driver what the admin decided, on their phone and by email. */
+export async function tellDriverAboutDecision(
+  driver: { id: string; email: string | null },
+  decision: "APPROVED" | "ACTIVE_AGAIN" | "SUSPENDED",
+) {
+  const messages: Record<typeof decision, [title: string, body: string]> = {
+    APPROVED: ["You're approved", "Log in to NearCart Driver, add your vehicle and licence photos, and start delivering."],
+    ACTIVE_AGAIN: ["Your driver account works again", "Log in to NearCart Driver to start delivering."],
+    SUSPENDED: ["Your driver account is suspended", "You can't log in or get orders for now. Contact NearCart support to find out why."],
+  };
+  const [title, body] = messages[decision];
+
+  void sendPushToDriver(driver.id, { title, body, data: { type: "DRIVER_ACCOUNT" }, channelId: "order_alert" }).catch(
+    warn(`Could not push the decision to driver ${driver.id}`),
+  );
+  if (driver.email) {
+    void sendMail({ to: driver.email, subject: title, ...renderNoticeEmail({ heading: title, lines: [body] }) }).catch(
+      warn(`Could not email the decision to driver ${driver.id}`),
+    );
+  }
+}

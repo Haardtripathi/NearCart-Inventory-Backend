@@ -15,6 +15,7 @@ import { sendOtp, sendPasswordCode, verifyOtp } from "../../utils/otp";
 import { accountPhoneVariants, toAccountPhone } from "../../utils/phone";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { removeDeviceToken } from "../../services/device-tokens.service";
+import { tellAdminsAboutWaitingDriver } from "../../services/driver-notices.service";
 import { createAuditLog } from "../audit/audit.service";
 import { redeemDriverShopCode } from "../drivers/driver-shop.service";
 
@@ -166,6 +167,8 @@ export async function registerDriver(input: RegisterDriverInput) {
     entityId: driver.id,
     after: serializeDriver(driver),
   });
+
+  void tellAdminsAboutWaitingDriver(driver, (shop as { shopName: string } | null)?.shopName ?? null);
 
   // See driverJwt.ts's signDriverVerificationPendingToken doc comment: a freshly-registered driver
   // is PENDING_VERIFICATION and `loginDriver` won't issue a real session until a SUPER_ADMIN

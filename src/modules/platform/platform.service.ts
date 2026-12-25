@@ -10,6 +10,7 @@ import { enrichWithAutoTranslations } from "../../utils/autoTranslate";
 import { ApiError } from "../../utils/ApiError";
 import { buildPagination, getPagination } from "../../utils/pagination";
 import { createAuditLog } from "../audit/audit.service";
+import { tellDriverAboutDecision } from "../../services/driver-notices.service";
 import { DELETED_DRIVER_PHONE_PREFIX } from "../driver-auth/driver-account-deletion.service";
 import {
   notifyStaffOfSuspendedDriverDeliveries,
@@ -256,9 +257,10 @@ export async function listPlatformDrivers(query: { page: number; limit: number; 
   const [items, totalItems] = await prisma.$transaction([
     prisma.driver.findMany({
       where,
+      // Waiting drivers first: the status is stored as text, and PENDING_VERIFICATION sorts first.
       // `id` tie-breaker: seeded/bulk drivers share a createdAt, and offset paging over ties skips
       // or repeats rows between pages.
-      orderBy: [{ createdAt: "desc" }, { id: "asc" }],
+      orderBy: [{ status: "asc" }, { createdAt: "desc" }, { id: "asc" }],
       skip,
       take: limit,
       include: { shopBranch: { select: { name: true, organization: { select: { name: true } } } } },
@@ -298,6 +300,10 @@ export async function verifyPlatformDriver(actorUserId: string, driverId: string
     before: { status: driver.status },
     after: { status: updated.status },
   });
+
+  if (driver.status !== DriverStatus.VERIFIED) {
+    void tellDriverAboutDecision(updated, driver.status === DriverStatus.SUSPENDED ? "ACTIVE_AGAIN" : "APPROVED");
+  }
 
   return serializeDriver(updated);
 }
@@ -365,6 +371,8 @@ export async function suspendPlatformDriver(actorUserId: string, driverId: strin
     before: { status: driver.status },
     after: { status: updated.status },
   });
+
+  if (driver.status !== DriverStatus.SUSPENDED) void tellDriverAboutDecision(updated, "SUSPENDED");
 
   return serializeDriver(updated);
 }

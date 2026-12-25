@@ -2,7 +2,9 @@ import { Router } from "express";
 
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
-import { authenticateDriver } from "../../middlewares/driverAuth.middleware";
+import { authenticateDriver, authenticateDriverForVerification } from "../../middlewares/driverAuth.middleware";
+import { deviceTokenSchema } from "../../utils/validation";
+import { registerDriverDeviceTokenController } from "../driver-orders/driver-orders.controller";
 import { forgotPasswordSchema, resetPasswordWithCodeSchema } from "../auth/auth.validation";
 import {
   deleteDriverAccountController,
@@ -31,6 +33,14 @@ driverAuthRouter.post(
   "/register",
   validateRequest({ body: registerDriverSchema }),
   asyncHandler(registerDriverController),
+);
+// A driver who waits for approval has no login yet, so this takes the sign-up's `verificationToken`:
+// it is how "You're approved" reaches the phone.
+driverAuthRouter.post(
+  "/device-token",
+  authenticateDriverForVerification,
+  validateRequest({ body: deviceTokenSchema }),
+  asyncHandler(registerDriverDeviceTokenController),
 );
 driverAuthRouter.post("/login", validateRequest({ body: loginDriverSchema }), asyncHandler(loginDriverController));
 driverAuthRouter.post(

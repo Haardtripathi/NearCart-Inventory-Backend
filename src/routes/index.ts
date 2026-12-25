@@ -34,6 +34,7 @@ import { reviewsRouter } from "../modules/reviews/reviews.route";
 import { shopStatusRouter } from "../modules/shop-status/shop-status.route";
 import { locationRouter } from "../modules/location/location.route";
 import { createCasesRouter } from "../modules/order-help/order-help.route";
+import { reviewReportsRouter } from "../modules/reviews/review-reports.route";
 import { orderChatReportsRouter } from "../modules/order-chat/order-chat.route";
 import { goodsPaymentsRouter, platformCashRouter } from "../modules/goods-payments/goods-payments.route";
 import { MANAGER_ROLES } from "../constants/roles";
@@ -53,6 +54,7 @@ apiRouter.get("/health", (_req, res) => {
 
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/meta", metaRouter);
+apiRouter.use("/platform/review-reports", authenticate, requireRoles(UserRole.SUPER_ADMIN), reviewReportsRouter);
 apiRouter.use("/platform/chat-reports", authenticate, requireRoles(UserRole.SUPER_ADMIN), orderChatReportsRouter);
 apiRouter.use(
   "/platform/order-cases",

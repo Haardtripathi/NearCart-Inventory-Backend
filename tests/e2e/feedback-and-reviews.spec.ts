@@ -13,6 +13,7 @@ import { app } from "../../src/app";
 import { env } from "../../src/config/env";
 import { prisma } from "../../src/config/prisma";
 import { sendPushToOrgStaff } from "../../src/services/push-notification.service";
+import { getSuperAdminToken } from "../helpers/auth";
 import { addMember, areaMaker, asDriver, asShop, createShop, INTERNAL_TOKEN, newDriver, readyOrder, row, type Shop } from "../helpers/goods-payment";
 import { uniqueSuffix } from "../helpers/ids";
 
@@ -140,5 +141,31 @@ describe("reviews of the shop", () => {
     expect((await call(shop.token, "put", "/r1/reply", { text: "Hi" })).body.message).toBe("This review is gone");
     answer = { status: 500, body: {} };
     expect((await call(shop.token, "get", "")).body.message).toBe("Couldn't reach NearCart. Try again.");
+  });
+
+  it("lets everyone in the shop report one, and only a NearCart admin decide", async () => {
+    const shop = await createShop(nextArea());
+    const { token: staff } = await addMember(shop, "STAFF", { scope: "SELECTED", branchIds: [shop.branchId] });
+    const call = (token: string, method: "get" | "post", path: string, body?: object) =>
+      request(app)[method](`/api${path}`).set("Authorization", `Bearer ${token}`).set("x-organization-id", shop.organizationId).send(body);
+
+    answer = { status: 200, body: { ok: true } };
+    expect((await call(staff, "post", "/reviews/r1/report", { reason: "BORING" })).status).toBe(400);
+    expect((await call(staff, "post", "/reviews/r1/report", { reason: "RUDE" })).status).toBe(200);
+    expect(asked).toMatchObject([
+      { method: "POST", url: { pathname: "/api/internal/shops/reviews/r1/report" }, body: { organizationId: shop.organizationId, branchIds: shop.branchId, reason: "RUDE" } },
+    ]);
+
+    const { token: manager } = await addMember(shop, "MANAGER");
+    expect((await call(manager, "get", "/platform/review-reports")).status).toBe(403);
+    expect((await call(manager, "post", "/platform/review-reports/r1", { decision: "REMOVE_WORDS" })).status).toBe(403);
+    expect(asked).toHaveLength(1);
+
+    const admin = await getSuperAdminToken();
+    answer = { status: 200, body: { items: [{ id: "r1" }] } };
+    expect((await call(admin, "get", "/platform/review-reports")).body.data.items).toHaveLength(1);
+    expect((await call(admin, "post", "/platform/review-reports/r1", { decision: "DELETE_SHOP" })).status).toBe(400);
+    expect((await call(admin, "post", "/platform/review-reports/r1", { decision: "REMOVE_WORDS" })).status).toBe(200);
+    expect(asked.at(-1)).toMatchObject({ method: "POST", url: { pathname: "/api/internal/reviews/reported/r1" }, body: { decision: "REMOVE_WORDS" } });
   });
 });

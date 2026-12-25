@@ -42,6 +42,8 @@ const listQuery = z.object({
 });
 const replyBody = z.object({ text: z.string().trim().max(500, "Please use up to 500 characters") });
 
+const reportBody = z.object({ reason: z.enum(["RUDE", "PRIVATE", "NOT_TRUE", "OTHER"]) });
+
 const branchIds = (req: Request, branchId?: string) => {
   const branches = resolveBranchFilter(req.membership?.branchAccess, branchId);
   return branches === undefined ? undefined : [branches].flat().join(",");
@@ -60,6 +62,21 @@ reviewsRouter.get(
       query: { organizationId: req.auth!.activeOrganizationId!, branchIds: branchIds(req, branchId), page, toAnswer },
     });
     return sendSuccess(res, 200, "Reviews fetched successfully", answer);
+  }),
+);
+
+// Everyone who works there may report: the NearCart admin decides.
+reviewsRouter.post(
+  "/:id/report",
+  requireRoles(...READ_WRITE_STAFF_ROLES),
+  validateRequest({ body: reportBody }),
+  asyncHandler(async (req, res) => {
+    const organizationId = req.auth!.activeOrganizationId!;
+    await askNearCart(`${REVIEWS_PATH}/${encodeURIComponent(req.params.id!)}/report`, {
+      method: "POST",
+      body: { organizationId, branchIds: branchIds(req), reason: (req.body as z.infer<typeof reportBody>).reason },
+    });
+    return sendSuccess(res, 200, "Thank you. NearCart will look at it.", null);
   }),
 );
 

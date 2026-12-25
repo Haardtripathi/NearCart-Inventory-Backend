@@ -33,7 +33,13 @@ async function shopsThatClose(userId: string) {
           id: true,
           name: true,
           memberships: {
-            where: { userId: { not: userId }, role: UserRole.ORG_ADMIN, status: MembershipStatus.ACTIVE, user: { isActive: true } },
+            where: {
+              userId: { not: userId },
+              role: UserRole.ORG_ADMIN,
+              status: MembershipStatus.ACTIVE,
+              // The NearCart admin may hold a row in the shop, but does not run it.
+              user: { isActive: true, platformRole: null },
+            },
             select: { id: true },
             take: 1,
           },

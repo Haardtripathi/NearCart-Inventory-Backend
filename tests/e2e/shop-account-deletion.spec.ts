@@ -149,3 +149,28 @@ describe("deleting an account in the Partner app", () => {
     expect([answer.status, answer.body.message]).toEqual([403, "Current password is incorrect"]);
   });
 });
+
+describe("a shop with two owners", () => {
+  const change = (shop: Shop, token: string, userId: string, body: object) =>
+    request(app).patch(`/api/users/${userId}`).set("Authorization", `Bearer ${token}`).set("x-organization-id", shop.organizationId).send(body);
+
+  it("can change who runs it, but always keeps one, and NearCart's admin doesn't count", async () => {
+    const { shop, token, userId } = await shopWithOwner();
+    // Support staff with a row in the shop: not somebody who runs it.
+    const { token: support } = await addMember(shop, "MANAGER");
+    const supportId = await userOf(support);
+    await prisma.organizationMembership.updateMany({ where: { userId: supportId }, data: { role: "ORG_ADMIN" } });
+    await prisma.user.update({ where: { id: supportId }, data: { platformRole: "SUPER_ADMIN" } });
+    expect((await call(token, "get", "/auth/delete-account")).body.data.closes).toHaveLength(1);
+    expect((await change(shop, token, userId, { role: "MANAGER" })).status).toBe(409);
+
+    // The shop is sold: the new owner comes in, the old one goes.
+    const { token: buyer } = await addMember(shop, "MANAGER");
+    const buyerId = await userOf(buyer);
+    expect((await change(shop, token, buyerId, { role: "ORG_ADMIN" })).status).toBe(200);
+    expect((await call(token, "get", "/auth/delete-account")).body.data.closes).toEqual([]);
+    expect((await change(shop, buyer, userId, { status: "SUSPENDED" })).status).toBe(200);
+    expect((await call(token, "get", "/auth/me")).body.data.memberships).toEqual([]);
+    expect((await change(shop, buyer, buyerId, { role: "STAFF" })).status).toBe(409);
+  });
+});

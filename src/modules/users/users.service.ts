@@ -124,7 +124,9 @@ async function assertNotRemovingLastActiveOrgAdmin(
         // warning whenever the platform super-admin also happened to have a membership row in
         // that org, silently leaving the organization with no practical admin. Exclude
         // SUPER_ADMIN-held memberships so this only counts real org-level admins.
-        platformRole: { not: UserRole.SUPER_ADMIN },
+        // `null`, not `{ not: SUPER_ADMIN }`: SQL skips empty values there, so no owner was ever
+        // counted and a shop with two owners could never remove one.
+        platformRole: null,
       },
     },
   });

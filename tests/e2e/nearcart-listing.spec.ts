@@ -1,18 +1,21 @@
 // GET /shop-status puts an unlisted shop on NearCart (waiting for approval). NearCart is stubbed at
 // `fetch`; the branches are real rows.
+import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { app } from "../../src/app";
 import { env } from "../../src/config/env";
 import { prisma } from "../../src/config/prisma";
 import { getShopStatus } from "../../src/modules/shop-status/shop-status.service";
 import { getSuperAdminToken } from "../helpers/auth";
 import { createOrgWithGeoBranch } from "../helpers/catalog";
+import { addMember, type Shop } from "../helpers/goods-payment";
 
 const ALL = { scope: "ALL", branchIds: [] };
 type Listing = Record<string, unknown> & { branchId: string };
 
-function fakeNearCart(options: { putStatus?: number } = {}) {
-  const listings = new Map<string, { body: Listing; approvalStatus: string; updatedAt: Date }>();
+function fakeNearCart(options: { putStatus?: number; older?: boolean } = {}) {
+  const listings = new Map<string, { body: Listing; approvalStatus: string; updatedAt: Date; syncedAt: Date | null }>();
   const puts: Listing[] = [];
   vi.stubGlobal(
     "fetch",
@@ -21,7 +24,7 @@ function fakeNearCart(options: { putStatus?: number } = {}) {
         const body = JSON.parse(init.body!) as Listing;
         puts.push(body);
         if (options.putStatus) return new Response("{}", { status: options.putStatus });
-        listings.set(body.branchId, { body, approvalStatus: "PENDING", updatedAt: new Date() });
+        listings.set(body.branchId, { body, approvalStatus: listings.get(body.branchId)?.approvalStatus ?? "PENDING", updatedAt: new Date(), syncedAt: new Date() });
         return new Response("{}", { status: 200 });
       }
       const items = [...listings].map(([inventoryBranchId, row]) => ({
@@ -30,6 +33,7 @@ function fakeNearCart(options: { putStatus?: number } = {}) {
         todayStatus: "PENDING_CONFIRMATION",
         approvalStatus: row.approvalStatus,
         updatedAt: row.updatedAt.toISOString(),
+        ...(options.older ? {} : { listingSyncedAt: row.syncedAt?.toISOString() ?? null }),
       }));
       return new Response(JSON.stringify({ items }), { status: 200, headers: { "Content-Type": "application/json" } });
     }),
@@ -60,7 +64,7 @@ describe("NearCart listing for a new shop", () => {
     vi.restoreAllMocks();
   });
 
-  it("is sent once, again only after an edit while waiting, and never after the decision", async () => {
+  it("is sent once, and again only after an edit, also once it is approved", async () => {
     const { organizationId, branchId } = await newShop();
     const { listings, puts } = fakeNearCart();
 
@@ -77,10 +81,76 @@ describe("NearCart listing for a new shop", () => {
     expect(puts).toHaveLength(2);
     expect(puts[1]).toMatchObject({ addressLine1: "2 Market Road" });
 
-    listings.get(branchId)!.approvalStatus = "APPROVED";
-    await prisma.branch.update({ where: { id: branchId }, data: { addressLine1: "3 Market Road", updatedAt: new Date(Date.now() + 60_000) } });
+    const listing = listings.get(branchId)!;
+    listing.approvalStatus = "APPROVED";
     await getShopStatus(organizationId, ALL);
     expect(puts).toHaveLength(2);
+    await prisma.branch.update({ where: { id: branchId }, data: { phone: "8888888888", fssaiNumber: "10012345678901", gstin: "24ABCDE1234F1Z5", updatedAt: new Date(Date.now() + 5) } });
+    await getShopStatus(organizationId, ALL);
+    expect(puts).toHaveLength(3);
+    expect(puts[2]).toMatchObject({ phone: "8888888888", fssaiNumber: "10012345678901", gstin: "24ABCDE1234F1Z5" });
+
+    // With one shop, the business's name is what customers see.
+    await prisma.organization.update({ where: { id: organizationId }, data: { name: "Ramesh Super Mart", updatedAt: new Date(Date.now() + 5) } });
+    await getShopStatus(organizationId, ALL);
+    expect(puts).toHaveLength(4);
+    expect(puts[3]).toMatchObject({ name: "Ramesh Super Mart" });
+
+    listings.get(branchId)!.approvalStatus = "REJECTED";
+    await prisma.branch.update({ where: { id: branchId }, data: { addressLine1: "3 Market Road", updatedAt: new Date(Date.now() + 60_000) } });
+    await getShopStatus(organizationId, ALL);
+    expect(puts).toHaveLength(4);
+  });
+
+  it("a shop approved before details followed is sent once; an older NearCart isn't asked over and over", async () => {
+    const { organizationId, branchId } = await newShop();
+    const { listings, puts } = fakeNearCart();
+    listings.set(branchId, { body: { branchId }, approvalStatus: "APPROVED", updatedAt: new Date(), syncedAt: null });
+    await getShopStatus(organizationId, ALL);
+    await getShopStatus(organizationId, ALL);
+    expect(puts).toHaveLength(1);
+
+    const older = fakeNearCart({ older: true });
+    older.listings.set(branchId, { body: { branchId }, approvalStatus: "APPROVED", updatedAt: new Date(0), syncedAt: null });
+    await getShopStatus(organizationId, ALL);
+    expect(older.puts).toHaveLength(0);
+  });
+
+  it("a change in the app goes out at once, and only the owner may change the shop's name", async () => {
+    const token = await getSuperAdminToken();
+    const { organizationId, branchId } = await newShop();
+    const { listings, puts } = fakeNearCart();
+    listings.set(branchId, { body: { branchId }, approvalStatus: "APPROVED", updatedAt: new Date(0), syncedAt: new Date() });
+    const as = (call: request.Test) => call.set("Authorization", `Bearer ${token}`).set("x-organization-id", organizationId);
+
+    expect((await as(request(app).patch(`/api/branches/${branchId}`)).send({ fssaiNumber: "123" })).status).toBe(400);
+    expect((await as(request(app).patch(`/api/branches/${branchId}`)).send({ gstin: "24ABCDE" })).status).toBe(400);
+    const saved = await as(request(app).patch(`/api/branches/${branchId}`)).send({ fssaiNumber: "1001 2345 678901", gstin: "24abcde1234f1z5" });
+    expect(saved.body.data).toMatchObject({ fssaiNumber: "10012345678901", gstin: "24ABCDE1234F1Z5" });
+    await vi.waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0]).toMatchObject({ fssaiNumber: "10012345678901", gstin: "24ABCDE1234F1Z5" });
+
+    expect((await as(request(app).patch("/api/organizations/name")).send({ name: " " })).status).toBe(400);
+    expect((await as(request(app).patch("/api/organizations/name")).send({ name: "Ramesh Super Mart" })).status).toBe(200);
+    await vi.waitFor(() => expect(puts).toHaveLength(2));
+    expect(puts[1]).toMatchObject({ name: "Ramesh Super Mart" });
+
+    const { token: managerToken } = await addMember({ organizationId } as Shop, "MANAGER");
+    const refused = await request(app).patch("/api/organizations/name").set("Authorization", `Bearer ${managerToken}`).set("x-organization-id", organizationId).send({ name: "Mine now" });
+    expect(refused.status).toBe(403);
+  });
+
+  it("a blurry new photo doesn't replace the one customers see", async () => {
+    const { organizationId, branchId } = await newShop({ shopPhotoUrl: "https://example.com/blurry.jpg", shopPhotoClarityOk: false });
+    const { listings, puts } = fakeNearCart();
+    listings.set(branchId, { body: { branchId }, approvalStatus: "APPROVED", updatedAt: new Date(), syncedAt: null });
+    await getShopStatus(organizationId, ALL);
+    expect(puts[0]).toMatchObject({ logoImageUrl: null });
+    // The admin deciding on a new shop does see it.
+    listings.get(branchId)!.approvalStatus = "PENDING";
+    listings.get(branchId)!.syncedAt = null;
+    await getShopStatus(organizationId, ALL);
+    expect(puts[1]).toMatchObject({ logoImageUrl: "https://example.com/blurry.jpg" });
   });
 
   it("tells the owner what is missing instead of listing a shop nobody can find", async () => {

@@ -3,6 +3,8 @@ import { z } from "zod";
 
 import {
   clearable,
+  fssaiSchema,
+  gstinSchema,
   optionalEmailSchema,
   optionalLatitudeSchema,
   optionalLongitudeSchema,
@@ -41,6 +43,8 @@ export const createBranchSchema = z.object({
   ownDriverPaysAtPickup: z.boolean().optional(),
   // Where drivers send the money for the goods when they pay by UPI.
   upiId: upiIdSchema.optional(),
+  fssaiNumber: fssaiSchema.optional(),
+  gstin: gstinSchema.optional(),
 });
 
 // The rest of the address and the phone stay as they are when left empty: NearCart needs them.

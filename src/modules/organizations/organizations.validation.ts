@@ -65,6 +65,10 @@ export const addOrganizationIndustrySchema = z.object({
   customSettings: z.unknown().optional(),
 });
 
+export const renameOrganizationSchema = z.object({
+  name: z.string().trim().min(2, "Type the name of your shop").max(80, "Use at most 80 letters"),
+});
+
 const sidebarModuleKeyEnum = z.enum(SIDEBAR_MODULE_KEYS as [string, ...string[]]);
 
 export const updateEnabledPagesSchema = z.object({

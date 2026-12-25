@@ -1050,6 +1050,18 @@ export async function getEnabledPages(organizationId: string) {
   };
 }
 
+export async function renameOrganization(organizationId: string, actorUserId: string, name: string) {
+  const before = await prisma.organization.findUnique({ where: { id: organizationId }, select: { id: true, name: true } });
+  if (!before) throw ApiError.notFound("Organization not found");
+  if (before.name === name) return before;
+
+  return prisma.$transaction(async (tx) => {
+    const after = await tx.organization.update({ where: { id: organizationId }, data: { name }, select: { id: true, name: true } });
+    await createAuditLog(tx, { organizationId, actorUserId, action: AuditAction.UPDATE, entityType: "Organization", entityId: organizationId, before, after });
+    return after;
+  });
+}
+
 export async function updateEnabledPages(
   organizationId: string,
   actorUserId: string,

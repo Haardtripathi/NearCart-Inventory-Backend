@@ -249,7 +249,8 @@ export const shopOpenReminderBodySchema = z
 /** NearCart's admin decided on a shop's listing. Only ids and the answer: the wording is ours. */
 export const listingDecisionBodySchema = z.object({
   branchId: trimmedString,
-  decision: z.enum(["APPROVED", "REJECTED"]),
+  // DETAILS_*: about a new name or address of a shop that is already listed.
+  decision: z.enum(["APPROVED", "REJECTED", "DETAILS_APPROVED", "DETAILS_REJECTED"]),
 });
 
 // Optional body of the bridge cancel. No body / no reason = a customer cancel, allowed only while

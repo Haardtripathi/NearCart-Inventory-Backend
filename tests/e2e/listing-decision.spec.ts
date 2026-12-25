@@ -25,5 +25,9 @@ describe("a shop hears about its NearCart listing", () => {
     const alerts = await prisma.notificationLog.findMany({ where: { organizationId, type: "SHOP_LISTING" }, orderBy: { createdAt: "asc" } });
     expect(alerts.map((alert) => alert.title)).toEqual(["Your shop is on NearCart", "Your shop wasn't approved for NearCart"]);
     expect(alerts[0]!.data).toMatchObject({ type: "SHOP_LISTING", branchId });
+
+    expect((await tell(organizationId, { branchId, decision: "DETAILS_APPROVED" })).status).toBe(200);
+    expect((await tell(organizationId, { branchId, decision: "DETAILS_REJECTED" })).status).toBe(200);
+    expect(await prisma.notificationLog.count({ where: { organizationId, type: "SHOP_LISTING", title: { startsWith: "Your new shop details" } } })).toBe(2);
   });
 });

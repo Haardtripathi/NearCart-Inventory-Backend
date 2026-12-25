@@ -11,11 +11,13 @@ import {
   getEnabledPagesController,
   getMyOrganizationsController,
   getOrganizationByIdController,
+  renameOrganizationController,
   updateEnabledPagesController,
 } from "./organizations.controller";
 import {
   addOrganizationIndustrySchema,
   createOrganizationSchema,
+  renameOrganizationSchema,
   updateEnabledPagesSchema,
 } from "./organizations.validation";
 
@@ -47,6 +49,16 @@ organizationsRouter.patch(
   requireRoles(...ADMIN_ROLES),
   validateRequest({ body: updateEnabledPagesSchema }),
   asyncHandler(updateEnabledPagesController),
+);
+
+// A name typed wrong at sign-up, or a shop with a new sign. NearCart's admin still agrees to it
+// before customers see it.
+organizationsRouter.patch(
+  "/name",
+  requireOrganizationContext,
+  requireRoles(...ADMIN_ROLES),
+  validateRequest({ body: renameOrganizationSchema }),
+  asyncHandler(renameOrganizationController),
 );
 
 organizationsRouter.post(

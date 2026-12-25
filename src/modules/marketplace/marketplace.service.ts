@@ -2151,12 +2151,20 @@ export async function sendShopOpenReminder(organizationId: string, input: { bran
   return { organizationId, notified: true as const, recipients };
 }
 
+const listingNews = (shopName: string) =>
+  ({
+    APPROVED: ["Your shop is on NearCart", `${shopName} is approved. Open it for today in the app so customers near you can order.`],
+    REJECTED: ["Your shop wasn't approved for NearCart", `Customers can't see ${shopName}. Contact NearCart support to find out why.`],
+    DETAILS_APPROVED: ["Your new shop details are live", `Customers now see the new name or address of ${shopName}.`],
+    DETAILS_REJECTED: ["Your new shop details weren't approved", `Customers still see the old name and address of ${shopName}. Contact NearCart support to find out why.`],
+  }) as const;
+
 /**
  * NearCart's admin approved a shop's listing, or turned it down: tells the people who run the shop,
  * who until now only found out by opening the app. An alert in the Partner app, a push, and an
  * email to the owner.
  */
-export async function announceListingDecision(organizationId: string, input: { branchId: string; decision: "APPROVED" | "REJECTED" }) {
+export async function announceListingDecision(organizationId: string, input: { branchId: string; decision: keyof ReturnType<typeof listingNews> }) {
   const branch = await prisma.branch.findFirst({
     where: { id: input.branchId, organizationId, deletedAt: null, organization: { status: "ACTIVE", deletedAt: null } },
     select: { id: true, name: true, organization: { select: { name: true, _count: { select: { branches: { where: { deletedAt: null } } } } } } },
@@ -2166,11 +2174,7 @@ export async function announceListingDecision(organizationId: string, input: { b
   }
 
   const shopName = branch.organization._count.branches > 1 ? `${branch.organization.name} (${branch.name})` : branch.organization.name;
-  const approved = input.decision === "APPROVED";
-  const title = approved ? "Your shop is on NearCart" : "Your shop wasn't approved for NearCart";
-  const body = approved
-    ? `${shopName} is approved. Open it for today in the app so customers near you can order.`
-    : `Customers can't see ${shopName}. Contact NearCart support to find out why.`;
+  const [title, body] = listingNews(shopName)[input.decision];
   const data = { type: "SHOP_LISTING", organizationId };
 
   const managers = (

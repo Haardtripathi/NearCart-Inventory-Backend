@@ -10,7 +10,8 @@ import { ApiError } from "../../utils/ApiError";
  *
  * Driven by GET /shop-status, which the Partner app's Home and the website both poll, rather than
  * by sign-up: reaching Home takes a verified email, and a listing missed because NearCart was down
- * is simply sent on the next look.
+ * is simply sent on the next look. Later changes of the shop go the same way; NearCart asks its
+ * admin first about a new name or a move.
  */
 
 const LISTING_PATH = "/api/internal/shops/listing";
@@ -20,6 +21,8 @@ interface ExistingListing {
   inventoryBranchId: string | null;
   approvalStatus?: string;
   updatedAt?: string;
+  /** When these details last went to NearCart. Null before the first time, absent on an older NearCart. */
+  listingSyncedAt?: string | null;
 }
 
 export interface ListingSyncResult {
@@ -59,12 +62,18 @@ export async function syncNearCartListings(
       organization: { status: OrganizationStatus.ACTIVE, deletedAt: null },
       ...(branchFilter ? { id: Array.isArray(branchFilter) ? { in: branchFilter } : branchFilter } : {}),
     },
+    include: { organization: { select: { updatedAt: true } } },
     orderBy: { createdAt: "asc" },
   });
 
   const toSend = branches.filter((branch) => {
     const item = existing.find((candidate) => candidate.inventoryBranchId === branch.id);
     if (!item) return true;
+    if (item.approvalStatus === "REJECTED") return false;
+    // With one shop the name customers see is the business's.
+    const changedAt = branch.updatedAt > branch.organization.updatedAt ? branch.updatedAt : branch.organization.updatedAt;
+    if (item.listingSyncedAt !== undefined) return item.listingSyncedAt === null || new Date(item.listingSyncedAt) < changedAt;
+    // An older NearCart leaves an approved shop as it is: sending again would never end.
     return item.approvalStatus === "PENDING" && item.updatedAt !== undefined && new Date(item.updatedAt) < branch.updatedAt;
   });
   if (toSend.length === 0) return result;
@@ -85,6 +94,7 @@ export async function syncNearCartListings(
     prisma.branch.count({ where: { organizationId, deletedAt: null, isActive: true, type: { in: ["STORE", "DARK_STORE"] } } }),
   ]);
   const owner = organization.memberships[0]?.user;
+  const isListed = (branchId: string) => existing.some((item) => item.inventoryBranchId === branchId && item.approvalStatus === "APPROVED");
   const missing = new Set<string>();
 
   for (const branch of toSend) {
@@ -123,7 +133,10 @@ export async function syncNearCartListings(
         pincode: branch.postalCode,
         latitude: branch.latitude,
         longitude: branch.longitude,
-        logoImageUrl: branch.shopPhotoUrl,
+        // Customers of a listed shop keep the old photo while the new one is too blurry.
+        logoImageUrl: isListed(branch.id) && branch.shopPhotoClarityOk === false ? null : branch.shopPhotoUrl,
+        fssaiNumber: branch.fssaiNumber,
+        gstin: branch.gstin,
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

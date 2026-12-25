@@ -43,6 +43,18 @@ export const upiIdSchema = z.preprocess(
   z.string().regex(/^[a-zA-Z0-9._-]{2,100}@[a-zA-Z][a-zA-Z0-9.-]{1,60}$/, "That doesn't look like a UPI ID. It looks like name@bank").nullable(),
 );
 
+/** Food licence: 14 digits. Empty clears it. */
+export const fssaiSchema = z.preprocess(
+  (value) => (typeof value === "string" ? value.replace(/\s/g, "") || null : value),
+  z.string().regex(/^\d{14}$/, "A food licence (FSSAI) number has 14 digits").nullable(),
+);
+
+/** GST number, e.g. 24ABCDE1234F1Z5. Empty clears it. */
+export const gstinSchema = z.preprocess(
+  (value) => (typeof value === "string" ? value.replace(/\s/g, "").toUpperCase() || null : value),
+  z.string().regex(/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/, "That doesn't look like a GST number. It looks like 24ABCDE1234F1Z5").nullable(),
+);
+
 // `z.coerce.boolean()` is a common Zod footgun for query params: it does `Boolean(value)`, so the
 // literal string "false" (any non-empty string) coerces to `true` instead of `false`. Use this for
 // any boolean query/body field where a caller might legitimately send an explicit `false`.

@@ -51,6 +51,9 @@ interface ShopStatusItem {
   /** PENDING = waiting for the NearCart admin, hidden from customers. Absent on older NearCart builds. */
   approvalStatus?: "PENDING" | "APPROVED" | "REJECTED";
   updatedAt?: string;
+  listingSyncedAt?: string | null;
+  /** Changes the NearCart admin still has to agree to; customers see the old ones until then. */
+  detailsWaiting?: Array<"name" | "address">;
   /** Added here: orders for later that fall on a time the shop is now closed. */
   ordersWhileClosed?: Array<{ id: string; orderNumber: string; when: string }>;
 }
@@ -227,6 +230,13 @@ export async function getShopStatus(
     items: await withOrdersWhileClosed(organizationId, items),
     canUpdateAll: canUpdateAllListed(membershipBranchAccess, requestedBranchId),
   };
+}
+
+/** After the shop changed its details: customers should see them now, not when its Home is opened next. */
+export function sendDetailsToNearCart(organizationId: string): void {
+  if (!env.NEARCART_SERVICE_URL || !env.MARKETPLACE_INTERNAL_TOKEN) return;
+  // Not on NearCart yet, or NearCart is away: Home's next look sends them.
+  void getShopStatus(organizationId, undefined).catch(() => undefined);
 }
 
 /** The marketplace leaves out anything cheaper than this (see modules/marketplace). */

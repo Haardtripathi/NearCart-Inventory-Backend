@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import { assertBranchAccessOrThrow } from "../../utils/branchAccess";
 import { sendSuccess } from "../../utils/ApiResponse";
 import { ApiError } from "../../utils/ApiError";
+import { sendDetailsToNearCart } from "../shop-status/shop-status.service";
 import { verifyShopPhoto } from "./branches.verification.service";
 
 // Bug fixed (this sweep): this route was the one place in the branches module the 2026-08-10
@@ -25,6 +26,8 @@ export async function verifyShopPhotoController(req: Request, res: Response) {
     req.auth!.userId,
     { buffer: req.file.buffer, originalname: req.file.originalname },
   );
+
+  sendDetailsToNearCart(req.auth!.activeOrganizationId!);
 
   return sendSuccess(res, 200, "Shop photo verification completed", data);
 }

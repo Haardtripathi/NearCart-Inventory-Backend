@@ -2,12 +2,14 @@ import type { Request, Response } from "express";
 
 import { sendSuccess } from "../../utils/ApiResponse";
 import { resolveLocaleContext } from "../../utils/localization";
+import { sendDetailsToNearCart } from "../shop-status/shop-status.service";
 import {
   addIndustryToOrganization,
   createOrganization,
   getEnabledPages,
   getMyOrganizations,
   getOrganizationById,
+  renameOrganization,
   updateEnabledPages,
 } from "./organizations.service";
 
@@ -36,6 +38,12 @@ export async function addIndustryToOrganizationController(req: Request, res: Res
 export async function getEnabledPagesController(req: Request, res: Response) {
   const data = await getEnabledPages(req.auth!.activeOrganizationId!);
   return sendSuccess(res, 200, "Sidebar page visibility fetched successfully", data);
+}
+
+export async function renameOrganizationController(req: Request, res: Response) {
+  const data = await renameOrganization(req.auth!.activeOrganizationId!, req.auth!.userId, req.body.name);
+  sendDetailsToNearCart(req.auth!.activeOrganizationId!);
+  return sendSuccess(res, 200, "Shop name changed", data);
 }
 
 export async function updateEnabledPagesController(req: Request, res: Response) {

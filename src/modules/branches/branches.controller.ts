@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import { assertBranchAccessOrThrow, normalizeBranchAccess } from "../../utils/branchAccess";
 import { sendSuccess } from "../../utils/ApiResponse";
 import { resolveLocaleContext } from "../../utils/localization";
+import { sendDetailsToNearCart } from "../shop-status/shop-status.service";
 import { createBranch, deleteBranch, getBranchById, listBranches, updateBranch } from "./branches.service";
 
 // Independent-verification fix (2026-08-10): the branch record itself carries phone, email,
@@ -46,6 +47,7 @@ export async function updateBranchController(req: Request, res: Response) {
   assertBranchAccessOrThrow(req.membership?.branchAccess, req.params.id!);
   const localeContext = await resolveLocaleContext(req);
   const data = await updateBranch(req.auth!.activeOrganizationId!, req.params.id!, req.body, localeContext);
+  sendDetailsToNearCart(req.auth!.activeOrganizationId!);
   return sendSuccess(res, 200, "Branch updated successfully", data);
 }
 

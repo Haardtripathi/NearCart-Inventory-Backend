@@ -44,7 +44,7 @@ app.use(
       callback(new Error(`Origin ${origin} is not allowed by CORS`));
     },
     credentials: true,
-    exposedHeaders: [RENEWED_TOKEN_HEADER],
+    exposedHeaders: [RENEWED_TOKEN_HEADER, "Date"],
   }),
 );
 // Only log API traffic. The server is on a public IP, so internet-wide scanners (e.g. bots

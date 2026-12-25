@@ -113,6 +113,12 @@ export const proposePartialFulfilmentSchema = z.object({
   note: optionalTrimmedString,
 });
 
+/** "Something is missing" after accepting: what is there after all. */
+export const takeOffItemsSchema = z.object({
+  items: z.array(z.object({ salesOrderItemId: trimmedString, availableQuantity: z.coerce.number().nonnegative() })).min(1).max(200),
+  soldOut: z.boolean().optional(),
+});
+
 export const replacementSearchSchema = z.object({ search: z.string().trim().max(80).optional() });
 
 export const pricePhotoItemsSchema = z.object({

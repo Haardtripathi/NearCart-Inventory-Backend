@@ -10,6 +10,7 @@ import { buildOrderPaymentView } from "../../utils/orderPayment";
 import { blockCustomerOfOrder, customerHistory } from "./customer-trust.service";
 import { buildAddItemsView } from "../../utils/addItems";
 import { buildPartialFulfilmentView } from "../../utils/partialFulfilment";
+import { takenOffView } from "../../utils/takenOff";
 import { countUnreadChats } from "../order-chat/order-chat.service";
 import { driverProofView } from "../uploads/uploads.service";
 import { getDispatchHold } from "../dispatch/dispatch.service";
@@ -32,6 +33,7 @@ import {
   replaceSalesOrderDriver,
   updateSalesOrder,
 } from "./sales-orders.service";
+import { takeOffItems } from "./taken-off.service";
 import { avoidedDriverIds } from "../drivers/driver-ratings.service";
 
 // Every order this controller returns (list rows, detail, and the order echoed back by each
@@ -57,6 +59,7 @@ function withOrderView<T extends { id: string; total: unknown; paymentStatus: un
     ...driverProofView(order),
     ...buildOrderPaymentView(order),
     ...buildPartialFulfilmentView(order),
+    takenOff: takenOffView(order),
     ...buildAddItemsView(order),
     // "Order for later": when a driver is called for it. Null once that time has come.
     driverCalledAt: driverCalledAt(order),
@@ -242,6 +245,12 @@ export async function proposePartialFulfilmentController(req: Request, res: Resp
     req.body,
   );
   return sendSuccess(res, 200, "Revised order sent to the customer for approval", await withFullOrderView(data));
+}
+
+export async function takeOffItemsController(req: Request, res: Response) {
+  await assertCanAccessOrder(req, req.auth!.activeOrganizationId!, req.params.id!);
+  const data = await takeOffItems(req.auth!.activeOrganizationId!, req.params.id!, req.auth!.userId, req.body);
+  return sendSuccess(res, 200, data.externalOrderId ? "Order updated. The customer has been told" : "Order updated", await withFullOrderView(data));
 }
 
 export async function findReplacementsController(req: Request, res: Response) {

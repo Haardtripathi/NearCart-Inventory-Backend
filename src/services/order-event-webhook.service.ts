@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { env } from "../config/env";
 import type { PartialFulfilmentInfo } from "../utils/partialFulfilment";
+import type { TakenOffInfo } from "../utils/takenOff";
 import type { PhotoItems } from "../utils/photoItems";
 
 type OrderEventType =
@@ -29,6 +30,8 @@ type OrderEventType =
   | "PARTIAL_ACCEPTED"
   | "PARTIAL_DECLINED"
   | "PARTIAL_EXPIRED"
+  // The shop accepted, then found something missing while packing. No status change.
+  | "ITEMS_TAKEN_OFF"
   // The shop priced the photo items; the customer must accept or remove them. No status change.
   | "PHOTO_ITEMS_PRICED"
   // The customer never answered those prices and the order was cancelled.
@@ -69,6 +72,9 @@ interface NotifyOrderEventInput {
   // the review screen (and word its customer push) without an extra bridge round trip. Absent on
   // every other event type.
   partialFulfilment?: PartialFulfilmentInfo | null;
+  /** ITEMS_TAKEN_OFF only: everything missing so far, and the names of what went this time. */
+  takenOff?: TakenOffInfo | null;
+  takenOffNow?: string[];
   /** PHOTO_ITEMS_PRICED only. */
   photoItems?: PhotoItems | null;
   /** DRIVER_AT_DOOR and DRIVER_DELAYED only. */

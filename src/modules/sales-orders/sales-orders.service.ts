@@ -929,8 +929,8 @@ export async function cancelSalesOrder(
       title: "Order cancelled",
       body:
         order.status === SalesOrderStatus.OUT_FOR_DELIVERY
-          ? `Order #${order.orderNumber} was cancelled by the shop. Please return it to the shop.`
-          : `Order #${order.orderNumber} was cancelled by the shop — skip that pickup.`,
+          ? `Order #${order.orderNumber} was cancelled by the ${actorUserId ? "shop" : "customer"}. Please return it to the shop.`
+          : `Order #${order.orderNumber} was cancelled by the ${actorUserId ? "shop" : "customer"}. Skip that pickup.`,
       data: { salesOrderId: order.id },
       channelId: "order_alert",
     }).catch((error) => {
@@ -2230,7 +2230,7 @@ function decimalToNumber(value: Prisma.Decimal.Value | null | undefined): number
 }
 
 /** Money is stored as `Decimal` but travels to the clients as JSON numbers — keep it to paise. */
-function roundMoney(value: number): number {
+export function roundMoney(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
@@ -2270,7 +2270,7 @@ interface RecomputedLine {
  * discount". Bridged NearCart orders carry `taxRate`/`discountAmount` of 0 on every line (see
  * createBridgedSalesOrder), so for them this reduces to quantity × unitPrice.
  */
-function recomputeLine(item: PartialFulfilmentOrderItem, toQuantity: Prisma.Decimal): RecomputedLine {
+export function recomputeLine(item: PartialFulfilmentOrderItem, toQuantity: Prisma.Decimal): RecomputedLine {
   const originalQuantity = toDecimal(item.quantity);
   const lineBase = toQuantity.mul(item.unitPrice);
   const discountAmount = originalQuantity.isZero()
@@ -2288,7 +2288,7 @@ function recomputeLine(item: PartialFulfilmentOrderItem, toQuantity: Prisma.Deci
   };
 }
 
-function sumLines(lines: RecomputedLine[]) {
+export function sumLines(lines: RecomputedLine[]) {
   return lines.reduce(
     (totals, line) => ({
       subtotal: totals.subtotal.plus(line.lineBase),
@@ -2307,7 +2307,7 @@ function sumLines(lines: RecomputedLine[]) {
  * order, or a push from a NearCart old enough to predate that block): there is no
  * "amount payable" concept for those, and inventing one would be worse than saying nothing.
  */
-function computeProposedAmountPayable(payment: OrderPaymentInfo | null, proposedItemTotal: number): number | null {
+export function computeProposedAmountPayable(payment: OrderPaymentInfo | null, proposedItemTotal: number): number | null {
   if (!payment || payment.amountPayable == null) {
     return null;
   }

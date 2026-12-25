@@ -13,6 +13,7 @@ import {
   PaymentStatus,
   ProductStatus,
   Prisma,
+  type SalesOrder,
   SalesOrderStatus,
 } from "@prisma/client";
 
@@ -30,6 +31,7 @@ import {
   isOpenPartialFulfilmentState,
   parsePartialFulfilment,
 } from "../../utils/partialFulfilment";
+import { takenOffView } from "../../utils/takenOff";
 import {
   createLocaleContext,
   type LocaleContext,
@@ -1159,6 +1161,7 @@ function summarizeSalesOrder(order: {
   // items — approve?" screen gets its data without a second endpoint. Optional on the input type
   // for the same reason as deliveryProofPhotoUrl above.
   deliveryAddress?: unknown;
+  pickedUpAt?: Date | null;
   photoItems?: unknown;
   addItems?: unknown;
 }) {
@@ -1189,6 +1192,7 @@ function summarizeSalesOrder(order: {
     // bridge deployment is too old to know about partial fulfilment" and an explicit null as
     // "there is genuinely nothing to review", which are meaningfully different on its side.
     partialFulfilment: visiblePartialFulfilment(order.status, order.deliveryAddress),
+    takenOff: takenOffView(order),
   };
 }
 
@@ -1783,11 +1787,13 @@ function cancelConflict(message: string, order: { id: string; orderNumber: strin
  */
 function notifyStaffOfCustomerCancel(
   order: { id: string; organizationId: string; branchId: string; orderNumber: string },
-  waitedFor?: "DRIVER" | "PACKING",
+  waitedFor?: "DRIVER" | "PACKING" | "MISSING_ITEMS",
 ) {
   const title = "Order cancelled by customer";
   const body = waitedFor === "PACKING"
     ? `Order #${order.orderNumber} was not packed in time, so the customer cancelled it. Stock is already restored.`
+    : waitedFor === "MISSING_ITEMS"
+    ? `Order #${order.orderNumber}: the customer didn't want the rest without the missing items. Put it back on the shelf. Stock is already restored.`
     : waitedFor === "DRIVER"
     ? `No driver came for order #${order.orderNumber}, so the customer cancelled it. Put the items back on the shelf — stock is already restored.`
     : `Order #${order.orderNumber} was cancelled by the customer — don't pack it.`;
@@ -1811,6 +1817,22 @@ function notifyStaffOfCustomerCancel(
   }).catch((error) => {
     console.warn(`[marketplace] Failed to record customer-cancel alert for ${order.id}`, error);
   });
+}
+
+async function cancelBeforePickup(order: SalesOrder) {
+  try {
+    return await cancelSalesOrder(order.organizationId, order.id, null, { beforePickupOnly: true });
+  } catch (error) {
+    // cancelSalesOrder throws ApiError.badRequest (400) for its two "already closed" /
+    // "delivered or returned" guards — appropriate for a staff UI, but this bridge endpoint's
+    // contract is 409 for a blocked cancel (a state conflict, not a malformed request).
+    if (error instanceof ApiError && (error.statusCode === 400 || error.statusCode === 409)) {
+      const current = await prisma.salesOrder.findUnique({ where: { id: order.id } });
+      throw cancelConflict(error.message, current ?? order);
+    }
+
+    throw error;
+  }
 }
 
 export async function cancelBridgedSalesOrder(
@@ -1884,6 +1906,9 @@ export async function cancelBridgedSalesOrder(
     }
 
     notifyStaffOfCustomerCancel(cancelled, existingOrder.status === SalesOrderStatus.CONFIRMED ? "PACKING" : "DRIVER");
+  } else if ((options.reason ?? "CUSTOMER") === "CUSTOMER" && takenOffView(existingOrder)?.customerMayCancel) {
+    cancelled = await cancelBeforePickup(existingOrder);
+    notifyStaffOfCustomerCancel(cancelled, "MISSING_ITEMS");
   } else if ((options.reason ?? "CUSTOMER") === "CUSTOMER") {
     if (!CUSTOMER_CANCELLABLE_STATUSES.includes(existingOrder.status)) {
       throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${existingOrder.status}`, existingOrder);
@@ -1923,19 +1948,7 @@ export async function cancelBridgedSalesOrder(
 
     notifyStaffOfCustomerCancel(cancelled);
   } else {
-    try {
-      cancelled = await cancelSalesOrder(order.organizationId, order.id, null, { beforePickupOnly: true });
-    } catch (error) {
-      // cancelSalesOrder throws ApiError.badRequest (400) for its two "already closed" /
-      // "delivered or returned" guards — appropriate for a staff UI, but this bridge endpoint's
-      // contract is 409 for a blocked cancel (a state conflict, not a malformed request).
-      if (error instanceof ApiError && (error.statusCode === 400 || error.statusCode === 409)) {
-        const current = await prisma.salesOrder.findUnique({ where: { id: order.id } });
-        throw cancelConflict(error.message, current ?? order);
-      }
-
-      throw error;
-    }
+    cancelled = await cancelBeforePickup(order);
 
     // A customer cancel that only reached us now (NearCart's retry sweep) — the shop may well
     // have confirmed and started packing in the meantime, so it needs telling even more.

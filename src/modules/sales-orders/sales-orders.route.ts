@@ -24,6 +24,7 @@ import {
   pricePhotoItemsController,
   rejectSalesOrderController,
   replaceSalesOrderDriverController,
+  takeOffItemsController,
   updateSalesOrderController,
 } from "./sales-orders.controller";
 import {
@@ -34,6 +35,7 @@ import {
   createSalesOrderSchema,
   proposePartialFulfilmentSchema,
   replacementSearchSchema,
+  takeOffItemsSchema,
   pricePhotoItemsSchema,
   rejectSalesOrderSchema,
   replaceSalesOrderDriverSchema,
@@ -74,6 +76,14 @@ salesOrdersRouter.post(
   requireRoles(...MANAGER_ROLES),
   validateRequest({ body: proposePartialFulfilmentSchema }),
   asyncHandler(proposePartialFulfilmentController),
+);
+// The same after accepting, up to pickup: the order gets smaller at once (see utils/takenOff.ts).
+// Whoever packs finds out, so this is not a manager's call.
+salesOrdersRouter.post(
+  "/:id/take-off",
+  requireRoles(...READ_WRITE_STAFF_ROLES),
+  validateRequest({ body: takeOffItemsSchema }),
+  asyncHandler(takeOffItemsController),
 );
 // What the shop can offer for an item it is short of: like it and in stock, or found by name.
 salesOrdersRouter.get(

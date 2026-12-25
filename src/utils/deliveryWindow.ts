@@ -40,7 +40,8 @@ export function shopNotToldYet(order: { deliverFrom: Date | null; shopCallAt: Da
   return Boolean(deliverFrom && shopCallAt && shopCallAt.getTime() > now && !isPackTime(deliverFrom, shopCallAt.getTime()));
 }
 
-const dayKey = (time: number) => new Date(time).toLocaleDateString("en-CA", { timeZone: TIME_ZONE });
+/** "2026-12-26" in India. */
+export const indiaDay = (time: number) => new Date(time).toLocaleDateString("en-CA", { timeZone: TIME_ZONE });
 
 function hourText(date: Date): [string, string] {
   const [time, half] = date
@@ -52,11 +53,11 @@ function hourText(date: Date): [string, string] {
 /** "today, 6–7 PM", "tomorrow, 11 AM–12 PM", "Mon 28 Dec, 8–9 AM". Null = as soon as possible. */
 export function windowText({ deliverFrom, deliverUntil }: DeliveryWindow, now = Date.now()): string | null {
   if (!deliverFrom || !deliverUntil) return null;
-  const day = dayKey(deliverFrom.getTime());
+  const day = indiaDay(deliverFrom.getTime());
   const name =
-    day === dayKey(now)
+    day === indiaDay(now)
       ? "today"
-      : day === dayKey(now + 24 * 60 * MINUTE)
+      : day === indiaDay(now + 24 * 60 * MINUTE)
         ? "tomorrow"
         : deliverFrom.toLocaleDateString("en-GB", { timeZone: TIME_ZONE, weekday: "short", day: "numeric", month: "short" }).replace(",", "");
   const [from, fromHalf] = hourText(deliverFrom);

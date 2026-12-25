@@ -1,9 +1,10 @@
-import { AuditAction, ProductStatus } from "@prisma/client";
+import { AuditAction, ProductStatus, SalesOrderStatus } from "@prisma/client";
 
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
 import { ApiError } from "../../utils/ApiError";
 import { normalizeBranchAccess, resolveBranchFilter } from "../../utils/branchAccess";
+import { indiaDay, windowText } from "../../utils/deliveryWindow";
 import { createAuditLog } from "../audit/audit.service";
 import { listingGaps, listingMissingError, syncNearCartListings } from "./nearcart-listing.service";
 import type { UpdateShopScheduleInput, UpdateShopStatusInput } from "./shop-status.validation";
@@ -50,6 +51,8 @@ interface ShopStatusItem {
   /** PENDING = waiting for the NearCart admin, hidden from customers. Absent on older NearCart builds. */
   approvalStatus?: "PENDING" | "APPROVED" | "REJECTED";
   updatedAt?: string;
+  /** Added here: orders for later that fall on a time the shop is now closed. */
+  ordersWhileClosed?: Array<{ id: string; orderNumber: string; when: string }>;
 }
 
 const NEARCART_TIMEOUT_MS = 8000;
@@ -153,6 +156,45 @@ function filterToAllowedBranches(items: ShopStatusItem[], allowedBranchIds: stri
   return items.filter((item) => item.inventoryBranchId === null || allowedBranchIds.includes(item.inventoryBranchId));
 }
 
+const isPlannedOff = (item: ShopStatusItem, day: string) =>
+  Boolean(item.weeklyOffDays?.includes(new Date(`${day}T00:00:00Z`).getUTCDay())) ||
+  Boolean(item.holidays?.some(({ from, to }) => from <= day && day <= to));
+
+/**
+ * An order for Sunday 10 AM is taken on Friday; on Saturday the owner closes the shop for Sunday.
+ * Without this nobody notices until the driver stands at a closed shop. Never at the cost of the
+ * status itself.
+ */
+async function withOrdersWhileClosed(organizationId: string, items: ShopStatusItem[]): Promise<ShopStatusItem[]> {
+  try {
+    const orders = await prisma.salesOrder.findMany({
+      where: {
+        organizationId,
+        status: { in: [SalesOrderStatus.PENDING, SalesOrderStatus.CONFIRMED, SalesOrderStatus.READY] },
+        deliverUntil: { gt: new Date() },
+      },
+      select: { id: true, orderNumber: true, branchId: true, deliverFrom: true, deliverUntil: true },
+      orderBy: { deliverFrom: "asc" },
+      take: 50,
+    });
+    const today = indiaDay(Date.now());
+    return items.map((item) => ({
+      ...item,
+      ordersWhileClosed: orders
+        .filter((order) => {
+          if (!order.deliverFrom || (item.inventoryBranchId && order.branchId !== item.inventoryBranchId)) return false;
+          const day = indiaDay(order.deliverFrom.getTime());
+          // Today is what the owner said this morning, whatever the plan was.
+          return day === today ? item.todayStatus === "CLOSED" : isPlannedOff(item, day);
+        })
+        .map((order) => ({ id: order.id, orderNumber: order.orderNumber, when: windowText(order)! })),
+    }));
+  } catch (error) {
+    console.warn(`[shop-status] Could not look for later orders of organization ${organizationId}`, error);
+    return items;
+  }
+}
+
 export async function getShopStatus(
   organizationId: string,
   membershipBranchAccess: unknown | undefined,
@@ -181,7 +223,10 @@ export async function getShopStatus(
     throw missing.length > 0 ? listingMissingError(missing) : ApiError.notFound(NOT_LINKED_MESSAGE);
   }
 
-  return { items, canUpdateAll: canUpdateAllListed(membershipBranchAccess, requestedBranchId) };
+  return {
+    items: await withOrdersWhileClosed(organizationId, items),
+    canUpdateAll: canUpdateAllListed(membershipBranchAccess, requestedBranchId),
+  };
 }
 
 /** The marketplace leaves out anything cheaper than this (see modules/marketplace). */
@@ -311,7 +356,7 @@ async function patchShops(
     console.warn("[shop-status] Failed to write audit log for shop today-status change", error);
   }
 
-  return { items: result.items };
+  return { items: await withOrdersWhileClosed(organizationId, result.items) };
 }
 
 const statusAudit = (item: ShopStatusItem) => ({ todayStatus: item.todayStatus, todayStatusReason: item.todayStatusReason });

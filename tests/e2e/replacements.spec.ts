@@ -27,7 +27,10 @@ async function sells(shop: Shop, { name, price, stock, categoryId }: OtherItem) 
 /** An order of 4 butter at ₹50, and what else the shop has. */
 async function scene(extra?: object) {
   const shop = await createShop(nextArea());
-  const category = await prisma.category.create({ data: { organizationId: shop.organizationId, name: "Dairy", slug: "dairy" } });
+  const parent = await prisma.category.create({ data: { organizationId: shop.organizationId, name: "Food", slug: "food" } });
+  const newCategory = (name: string) =>
+    prisma.category.create({ data: { organizationId: shop.organizationId, name, slug: name.toLowerCase(), parentId: parent.id } });
+  const category = await newCategory("Dairy");
   await prisma.product.update({ where: { id: shop.productId }, data: { name: "Amul Butter", categoryId: category.id } });
   const other = await sells(shop, { name: "Britannia Butter", price: 60, stock: 3, categoryId: category.id });
   const order = await pushOrder(shop, { quantity: 4, extra });
@@ -40,21 +43,22 @@ async function scene(extra?: object) {
   const offer = (availableQuantity: number, replacement: object | null) =>
     asShop(shop).call("post", `/sales-orders/${order.id}/propose-partial`, { items: [{ salesOrderItemId: item!.id, availableQuantity, replacement }] });
   const view = async () => (await asShop(shop).order(order.id)) as { status: string; partialFulfilment: any; items: any[]; total: string };
-  return { shop, category, other, order, item: item!, answer, offer, view };
+  return { shop, category, newCategory, other, order, item: item!, answer, offer, view };
 }
 
 describe("what the shop can offer", () => {
   it("is like the missing item, sold here and in stock, or found by name", async () => {
-    const { shop, category, other, order, item } = await scene();
+    const { shop, category, newCategory, other, order, item } = await scene();
     const cheese = await sells(shop, { name: "Amul Cheese", price: 52, stock: 5, categoryId: category.id });
     const milk = await sells(shop, { name: "Fresh Milk", price: 49, stock: 5, categoryId: category.id });
     await sells(shop, { name: "Nutralite Butter", price: 50, stock: 0, categoryId: category.id });
+    const jam = await sells(shop, { name: "Kissan Jam", price: 50, stock: 5, categoryId: (await newCategory("Spreads")).id });
     const soap = await sells(shop, { name: "Lux Soap", price: 50, stock: 5 });
     const find = async (search = "") =>
       (await asShop(shop).call("get", `/sales-orders/${order.id}/items/${item.id}/replacements?search=${search}`)).body.data.items;
 
     const found = await find();
-    expect(found.map((entry: any) => entry.productId)).toEqual([cheese.productId, other.productId, milk.productId]);
+    expect(found.map((entry: any) => entry.productId)).toEqual([cheese.productId, other.productId, milk.productId, jam.productId]);
     expect(found[1]).toMatchObject({ name: "Britannia Butter", size: "500 g", unitPrice: 60, stockLeft: 3 });
     expect((await find("soap%20lux")).map((entry: any) => entry.productId)).toEqual([soap.productId]);
     expect(await find("nutralite")).toEqual([]);

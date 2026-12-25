@@ -75,13 +75,13 @@ async function sellableVariants(order: OrderForReplacement, where: object, take:
 
 const activeProduct = { deletedAt: null, status: ProductStatus.ACTIVE };
 
-/** Without a search: other sizes first, then the likest names in the category, then the closest price. */
+/** Without a search: other sizes, then its category, then the ones next to it; likest name and closest price first. */
 export async function findReplacements(organizationId: string, orderId: string, itemId: string, search?: string) {
   const order = await prisma.salesOrder.findFirst({
     where: { id: orderId, organizationId },
     select: {
       organizationId: true, branchId: true,
-      items: { select: { id: true, variantId: true, productNameSnapshot: true, quantity: true, unitPrice: true, product: { select: { id: true, categoryId: true } } } },
+      items: { select: { id: true, variantId: true, productNameSnapshot: true, quantity: true, unitPrice: true, product: { select: { id: true, categoryId: true, category: { select: { parentId: true } } } } } },
     },
   });
   const item = order?.items.find((entry) => entry.id === itemId);
@@ -93,16 +93,16 @@ export async function findReplacements(organizationId: string, orderId: string, 
     return (await sellableVariants(order, { product: { ...activeProduct, AND: matching } }, CANDIDATE_LIMIT)).slice(0, RESULT_LIMIT);
   }
 
-  const { id: productId, categoryId } = item.product;
+  const { id: productId, categoryId, category } = item.product;
   const candidates = await sellableVariants(
     order,
-    { product: { ...activeProduct, OR: [{ id: productId }, ...(categoryId ? [{ categoryId }] : [])] } },
+    { product: { ...activeProduct, OR: [{ id: productId }, ...(categoryId ? [{ categoryId }] : []), ...(category?.parentId ? [{ category: { parentId: category.parentId } }] : [])] } },
     CANDIDATE_LIMIT,
   );
   const wanted = new Set(words(item.productNameSnapshot));
   const price = Number(item.unitPrice);
   const rank = (candidate: (typeof candidates)[number]) => [
-    candidate.productId === productId ? 0 : 1,
+    candidate.productId === productId ? 0 : candidate.categoryId === categoryId ? 1 : 2,
     -words(candidate.name).filter((word) => wanted.has(word)).length,
     Math.abs(candidate.unitPrice - price),
   ];

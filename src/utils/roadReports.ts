@@ -9,6 +9,8 @@ export const DELAY_REASONS = {
   VEHICLE: "a vehicle problem",
   SHOP: "a long wait at a shop",
   OTHER: "a delay on the way",
+  /** Said by the shop, before a driver has it: "I need more time to pack". */
+  PACKING: "more time to pack",
 } as const;
 export type DelayReason = keyof typeof DELAY_REASONS;
 
@@ -17,6 +19,8 @@ export interface DeliveryDelay {
   minutes: number;
   at: Date;
   until: Date;
+  /** PACKING: how often the shop asked. */
+  times?: number;
 }
 
 export const PICKUP_PROBLEMS = ["NOT_READY", "CLOSED"] as const;
@@ -47,7 +51,7 @@ export function parseDelay(value: unknown): DeliveryDelay | null {
   const until = asDate(row?.until);
   if (!row || !at || !until || typeof row.minutes !== "number") return null;
   const reason = typeof row.reason === "string" && row.reason in DELAY_REASONS ? (row.reason as DelayReason) : "OTHER";
-  return { reason, minutes: row.minutes, at, until };
+  return { reason, minutes: row.minutes, at, until, ...(typeof row.times === "number" ? { times: row.times } : {}) };
 }
 
 export function parsePickupProblem(value: unknown): PickupProblem | null {

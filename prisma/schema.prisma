@@ -697,6 +697,8 @@ model Product {
   allowNegativeStock   Boolean               @default(false)
   /// Sold at the counter only: customers don't see it on NearCart.
   shopOnly             Boolean               @default(false)
+  /// Offers: how many of each size one NearCart order may take. Null = no limit.
+  maxPerOrder          Int?
   trackMethod          TrackMethod           @default(PIECE)
   primaryUnitId        String?
   imageUrl             String?

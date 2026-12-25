@@ -193,6 +193,7 @@ interface MarketplaceProductRecord {
   description: string | null;
   imageUrl: string | null;
   hasVariants: boolean;
+  maxPerOrder: number | null;
   categoryId: string | null;
   brandId: string | null;
   primaryUnitId: string | null;
@@ -246,6 +247,7 @@ async function hydrateMarketplaceProducts(
         description: true,
         imageUrl: true,
         hasVariants: true,
+        maxPerOrder: true,
         trackInventory: true,
         categoryId: true,
         brandId: true,
@@ -371,6 +373,7 @@ async function hydrateMarketplaceProducts(
     description: product.description,
     imageUrl: product.imageUrl,
     hasVariants: product.hasVariants,
+    maxPerOrder: product.maxPerOrder,
     categoryId: product.categoryId,
     brandId: product.brandId,
     primaryUnitId: product.primaryUnitId,
@@ -452,10 +455,13 @@ function getDefaultVariant(product: MarketplaceProductRecord) {
 
 function resolveVariantStockSummary(
   variant: NonNullable<MarketplaceProductRecord["variants"][number]>,
+  maxPerOrder: number | null,
 ) {
+  // Every cart and checkout already stops at `availableQty`, so the shop's limit needs nothing more.
+  const cap = maxPerOrder ?? Infinity;
   // "Track stock" switched off means the shop keeps no count, not that it has none.
   if (!variant.trackInventory) {
-    return { availableQty: UNTRACKED_AVAILABLE_QTY, stockStatus: "IN_STOCK", isAvailable: true };
+    return { availableQty: Math.min(cap, UNTRACKED_AVAILABLE_QTY), stockStatus: "IN_STOCK", isAvailable: true };
   }
 
   const balance = variant.balances[0] ?? null;
@@ -466,7 +472,7 @@ function resolveVariantStockSummary(
   const lowStock = availableQty > 0 && isLowStock(onHand, variant.reorderLevel, variant.minStockLevel);
 
   return {
-    availableQty,
+    availableQty: Math.min(cap, availableQty),
     stockStatus:
       availableQty <= 0 ? "OUT_OF_STOCK" : lowStock ? "LOW_STOCK" : "IN_STOCK",
     isAvailable: availableQty > 0,
@@ -475,13 +481,14 @@ function resolveVariantStockSummary(
 
 function serializeMarketplaceVariant(
   variant: MarketplaceProductRecord["variants"][number],
+  maxPerOrder: number | null,
   localeContext: LocaleContext,
   metadata: OrgCatalogMetadataIndex,
 ) {
   const localizedVariant = serializeLocalizedEntity(variant, localeContext);
   const unit = variant.unitId ? metadata.unitById.get(variant.unitId) ?? null : null;
   const localizedUnit = unit ? serializeLocalizedEntity(unit, localeContext) : null;
-  const stock = resolveVariantStockSummary(variant);
+  const stock = resolveVariantStockSummary(variant, maxPerOrder);
 
   return {
     id: variant.id,
@@ -516,7 +523,7 @@ function serializeMarketplaceProduct(
   const localizedPrimaryUnit = primaryUnit ? serializeLocalizedEntity(primaryUnit, localeContext) : null;
   const defaultVariant = getDefaultVariant(product);
   const serializedVariants = product.variants.map((variant) =>
-    serializeMarketplaceVariant(variant, localeContext, metadata),
+    serializeMarketplaceVariant(variant, product.maxPerOrder, localeContext, metadata),
   );
   const primaryVariant = defaultVariant
     ? serializedVariants.find((variant) => variant.id === defaultVariant.id) ?? null
@@ -536,6 +543,7 @@ function serializeMarketplaceProduct(
     mrp: primaryVariant.mrp,
     stockStatus: primaryVariant.stock.stockStatus,
     availableQty: primaryVariant.stock.availableQty,
+    maxPerOrder: product.maxPerOrder,
     isAvailable: primaryVariant.stock.isAvailable,
     category: localizedCategory
       ? {
@@ -978,7 +986,7 @@ export async function checkMarketplaceAvailability(
       serializedProductCache.set(product.id, serializedProduct);
     }
 
-    const serializedVariant = serializeMarketplaceVariant(resolvedVariant, localeContext, metadata);
+    const serializedVariant = serializeMarketplaceVariant(resolvedVariant, product.maxPerOrder, localeContext, metadata);
     const availableQuantity = serializedVariant.stock.availableQty;
     const quantityAccepted = Math.min(item.quantity, availableQuantity);
     const status =
@@ -1002,7 +1010,7 @@ export async function checkMarketplaceAvailability(
         status === "OUT_OF_STOCK"
           ? "Item is currently out of stock"
           : status === "INSUFFICIENT_STOCK"
-            ? "Requested quantity exceeds current stock"
+            ? availableQuantity === product.maxPerOrder ? `At most ${availableQuantity} per order` : "Requested quantity exceeds current stock"
             : null,
       product: serializedProduct,
     };
@@ -1656,14 +1664,16 @@ export async function getSalesOrderByExternalId(externalOrderId: string) {
 /** What the driver reported, as far as it still matters to the customer. Null = nothing to say. */
 function roadView(order: Prisma.SalesOrderGetPayload<{ include: { assignedDriver: { select: { fullName: true; upiId: true } } } }>) {
   const onTheWay = order.status === SalesOrderStatus.OUT_FOR_DELIVERY;
-  if (!onTheWay && order.status !== SalesOrderStatus.READY) return null;
+  // Before a driver has it, only the shop can be late (sales-orders/more-time.service.ts).
+  const packing = order.status === SalesOrderStatus.CONFIRMED && order.deliveryDelay !== null;
+  if (!onTheWay && !packing && order.status !== SalesOrderStatus.READY) return null;
   const atDoorSince = onTheWay ? order.arrivedForDropAt : null;
   const delay = atDoorSince ? null : parseDelay(order.deliveryDelay);
   const amount = computeAmountToCollect(order);
   return {
     atDoorSince,
     // A few minutes past the promised time it says nothing any more.
-    delay: order.assignedDriverId && delay && delay.until.getTime() > Date.now() - 10 * 60_000 ? delay : null,
+    delay: (order.assignedDriverId || packing) && delay && delay.until.getTime() > Date.now() - 10 * 60_000 ? delay : null,
     late: onTheWay && !atDoorSince && order.lateAlertLevel > 0,
     shopClosed: !order.assignedDriverId && parsePickupProblem(order.pickupProblem)?.reason === "CLOSED",
     // Only at the door: money sent before the goods are there is hard to get back.

@@ -65,3 +65,37 @@ describe("products a shop sells only at its counter", () => {
     expect((await row(id)).status).toBe("PENDING");
   });
 });
+
+describe("an offer with a limit per order", () => {
+  it("stops every cart at the limit, for each size, until the shop lifts it", async () => {
+    const shop = await createShop(area());
+    const id = shop.productId;
+    await prisma.product.update({ where: { id }, data: { trackInventory: true } });
+    const { id: variantId } = await prisma.productVariant.findFirstOrThrow({ where: { productId: id } });
+    await prisma.inventoryBalance.create({ data: { organizationId: shop.organizationId, branchId: shop.branchId, productId: id, variantId, onHand: 40 } });
+    const item = async () => (await bridge(shop, "get", `/catalog?branchId=${shop.branchId}&limit=50`)).body.data.items[0];
+    const ask = async (quantity: number) =>
+      (await bridge(shop, "post", "/availability-check", { branchId: shop.branchId, items: [{ productId: id, quantity }] })).body.data.items[0];
+
+    expect(await item()).toMatchObject({ availableQty: 40, maxPerOrder: null });
+    expect((await save(shop, id, { maxPerOrder: 0 })).status).toBe(400);
+    expect((await save(shop, id, { maxPerOrder: 2 })).body.data.maxPerOrder).toBe(2);
+
+    const limited = await item();
+    expect(limited).toMatchObject({ availableQty: 2, maxPerOrder: 2, stockStatus: "IN_STOCK" });
+    expect(limited.variants.every((variant: { stock: { availableQty: number } }) => variant.stock.availableQty <= 2)).toBe(true);
+    expect(await ask(2)).toMatchObject({ status: "VALID", quantityAccepted: 2 });
+    expect(await ask(3)).toMatchObject({ status: "INSUFFICIENT_STOCK", quantityAccepted: 2, reason: "At most 2 per order" });
+
+    // One left on the shelf: the shelf is the limit now, not the offer.
+    await prisma.inventoryBalance.updateMany({ where: { organizationId: shop.organizationId }, data: { onHand: 1 } });
+    expect(await ask(2)).toMatchObject({ quantityAccepted: 1, reason: "Requested quantity exceeds current stock" });
+
+    await prisma.inventoryBalance.updateMany({ where: { organizationId: shop.organizationId }, data: { onHand: 40 } });
+    // Saving anything else keeps the limit; emptying the field lifts it.
+    await save(shop, id, { description: "Diwali offer" });
+    expect((await item()).availableQty).toBe(2);
+    await save(shop, id, { maxPerOrder: null });
+    expect((await item()).availableQty).toBe(40);
+  });
+});

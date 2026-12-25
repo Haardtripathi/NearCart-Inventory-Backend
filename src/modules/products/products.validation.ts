@@ -62,6 +62,7 @@ const productBaseSchema = z.object({
   allowBackorder: z.boolean().optional(),
   allowNegativeStock: z.boolean().optional(),
   shopOnly: z.boolean().optional(),
+  maxPerOrder: z.number().int().min(1).max(999).nullable().optional(),
   trackMethod: z.nativeEnum(TrackMethod).optional(),
   primaryUnitId: optionalTrimmedString,
   imageUrl: optionalTrimmedString,

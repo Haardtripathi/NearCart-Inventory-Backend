@@ -114,6 +114,8 @@ export const proposePartialFulfilmentSchema = z.object({
 });
 
 /** "Something is missing" after accepting: what is there after all. */
+export const moreTimeSchema = z.object({ minutes: z.number().int().min(5).max(45) });
+
 export const takeOffItemsSchema = z.object({
   items: z.array(z.object({ salesOrderItemId: trimmedString, availableQuantity: z.coerce.number().nonnegative() })).min(1).max(200),
   soldOut: z.boolean().optional(),

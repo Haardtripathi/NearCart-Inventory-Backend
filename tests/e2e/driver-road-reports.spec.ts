@@ -5,10 +5,12 @@ import request from "supertest";
 import { app } from "../../src/app";
 import { env } from "../../src/config/env";
 import { prisma } from "../../src/config/prisma";
+import { remindUnpackedOrders } from "../../src/jobs/order-confirmation-sweep";
 import { sweepStaleDriverAssignments } from "../../src/modules/driver-orders/driver-orders.service";
 import { sweepLateDeliveries } from "../../src/modules/driver-orders/driver-road.service";
+import * as push from "../../src/services/push-notification.service";
 import { getSuperAdminToken } from "../helpers/auth";
-import { addMember, areaMaker, asDriver, asShop, createShop, FEE, INTERNAL_TOKEN, newDriver, PRICE, readyOrder, row, type OrderOptions } from "../helpers/goods-payment";
+import { addMember, areaMaker, asDriver, asShop, confirmedOrder, createShop, FEE, INTERNAL_TOKEN, newDriver, PRICE, readyOrder, row, type OrderOptions } from "../helpers/goods-payment";
 
 const area = areaMaker({ lat: 23.3, lng: 72.1 });
 interface OrderEvent { externalOrderId: string; eventType: string; road?: { amountToCollect?: number; minutes?: number; reason?: string } }
@@ -91,6 +93,38 @@ describe("at the customer's door", () => {
     const { d, id } = await onTheRoad();
     expect((await d.step(id, "deliver", { paidBy: "GOLD", latitude: "north" })).status).toBe(200);
     expect(await row(id)).toMatchObject({ status: "DELIVERED", customerPaidBy: null, deliveredDistanceM: null });
+  });
+});
+
+describe("the shop needs more time to pack", () => {
+  it("gives the customer the new time, at most twice, until the order is ready", async () => {
+    const shop = await createShop(area());
+    const id = await confirmedOrder(shop);
+    const externalOrderId = (await row(id)).externalOrderId!;
+    const { token: packer } = await addMember(shop, "STAFF");
+    const ask = (minutes: number, token = packer) => asShop(shop, token).call("post", `/sales-orders/${id}/more-time`, { minutes });
+    expect((await customerView(externalOrderId)).road).toBeNull();
+
+    expect((await ask(500)).status).toBe(400);
+    expect((await ask(20)).status).toBe(200);
+    await vi.waitFor(() => expect(told(externalOrderId, "DRIVER_DELAYED")).toHaveLength(1));
+    expect(told(externalOrderId, "DRIVER_DELAYED")[0]!.road).toMatchObject({ minutes: 20, reason: "PACKING" });
+    expect((await customerView(externalOrderId)).road).toMatchObject({ delay: { minutes: 20, reason: "PACKING" }, late: false, shopClosed: false });
+
+    // No "Is this order packed?" while the time they asked for runs.
+    await prisma.salesOrder.update({ where: { id }, data: { confirmedAt: minutesAgo(15.2) } });
+    const pushes = vi.spyOn(push, "sendPushToOrgStaff").mockResolvedValue(undefined);
+    await remindUnpackedOrders();
+    expect(pushes.mock.calls.filter(([organizationId]) => organizationId === shop.organizationId)).toHaveLength(0);
+    pushes.mockRestore();
+
+    // The second time counts on from the first promise.
+    expect((await ask(10)).body.data.deliveryDelay).toMatchObject({ minutes: 30, times: 2 });
+    expect((await ask(10)).status).toBe(400);
+
+    expect((await asShop(shop).call("patch", `/sales-orders/${id}/mark-ready`, {})).status).toBe(200);
+    expect((await customerView(externalOrderId)).road.delay).toBeNull();
+    expect((await ask(10)).status).toBe(400);
   });
 });
 

@@ -1718,6 +1718,8 @@ export async function markSalesOrderReady(
         estimatedDistanceKm,
         driverDeliveryFee: driverDeliveryFee != null ? toDecimal(driverDeliveryFee) : null,
         driverDispatchMode: dispatchMode,
+        // "Needs more time to pack" is over; from here on it is the driver's.
+        deliveryDelay: Prisma.DbNull,
       },
     });
 

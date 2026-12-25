@@ -18,6 +18,7 @@ import { sendPushToOrgStaff } from "../services/push-notification.service";
 import { isPackTime, nextPackCall, windowText } from "../utils/deliveryWindow";
 import { parsePartialFulfilment } from "../utils/partialFulfilment";
 import { parsePhotoItems } from "../utils/photoItems";
+import { parseDelay } from "../utils/roadReports";
 
 const AUTO_CANCEL_REASON = "Shop did not confirm in time (auto-cancelled)";
 const PHOTO_PRICES_EXPIRED_REASON = "Customer did not answer the prices in time (auto-cancelled)";
@@ -318,12 +319,14 @@ export async function remindUnpackedOrders(nowMs: number = Date.now()): Promise<
         deliverFrom: null,
         confirmedAt: { gt: new Date(due - DEADLINE_WARNING_WINDOW_MS), lte: new Date(due) },
       },
-      select: { id: true, organizationId: true, branchId: true, orderNumber: true },
+      select: { id: true, organizationId: true, branchId: true, orderNumber: true, deliveryDelay: true },
       take: DEADLINE_WARNING_BATCH_SIZE,
     });
 
     for (const order of orders) {
       if (unpackedReminded.has(order.id)) continue;
+      // They said themselves that it takes longer.
+      if ((parseDelay(order.deliveryDelay)?.until.getTime() ?? 0) > nowMs) continue;
       unpackedReminded.set(order.id, nowMs);
       await sendPushToOrgStaff(
         order.organizationId,

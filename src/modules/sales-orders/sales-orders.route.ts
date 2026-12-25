@@ -24,6 +24,7 @@ import {
   pricePhotoItemsController,
   rejectSalesOrderController,
   replaceSalesOrderDriverController,
+  moreTimeController,
   takeOffItemsController,
   updateSalesOrderController,
 } from "./sales-orders.controller";
@@ -35,6 +36,7 @@ import {
   createSalesOrderSchema,
   proposePartialFulfilmentSchema,
   replacementSearchSchema,
+  moreTimeSchema,
   takeOffItemsSchema,
   pricePhotoItemsSchema,
   rejectSalesOrderSchema,
@@ -85,6 +87,8 @@ salesOrdersRouter.post(
   validateRequest({ body: takeOffItemsSchema }),
   asyncHandler(takeOffItemsController),
 );
+// A rush at the counter: whoever packs may say so.
+salesOrdersRouter.post("/:id/more-time", requireRoles(...READ_WRITE_STAFF_ROLES), validateRequest({ body: moreTimeSchema }), asyncHandler(moreTimeController));
 // What the shop can offer for an item it is short of: like it and in stock, or found by name.
 salesOrdersRouter.get(
   "/:id/items/:itemId/replacements",

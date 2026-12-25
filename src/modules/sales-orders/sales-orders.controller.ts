@@ -33,6 +33,7 @@ import {
   replaceSalesOrderDriver,
   updateSalesOrder,
 } from "./sales-orders.service";
+import { askForMoreTime } from "./more-time.service";
 import { takeOffItems } from "./taken-off.service";
 import { avoidedDriverIds } from "../drivers/driver-ratings.service";
 
@@ -251,6 +252,13 @@ export async function takeOffItemsController(req: Request, res: Response) {
   await assertCanAccessOrder(req, req.auth!.activeOrganizationId!, req.params.id!);
   const data = await takeOffItems(req.auth!.activeOrganizationId!, req.params.id!, req.auth!.userId, req.body);
   return sendSuccess(res, 200, data.externalOrderId ? "Order updated. The customer has been told" : "Order updated", await withFullOrderView(data));
+}
+
+export async function moreTimeController(req: Request, res: Response) {
+  const organizationId = req.auth!.activeOrganizationId!;
+  await assertCanAccessOrder(req, organizationId, req.params.id!);
+  await askForMoreTime(organizationId, req.params.id!, req.auth!.userId, req.body.minutes);
+  return sendOrder(res, "The customer knows the new time", { organizationId, orderId: req.params.id! });
 }
 
 export async function findReplacementsController(req: Request, res: Response) {

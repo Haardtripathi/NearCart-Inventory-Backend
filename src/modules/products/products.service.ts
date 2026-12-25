@@ -634,6 +634,7 @@ export async function createProduct(
     allowBackorder?: boolean;
     allowNegativeStock?: boolean;
     shopOnly?: boolean;
+    maxPerOrder?: number | null;
     trackMethod?: TrackMethod;
     primaryUnitId?: string;
     imageUrl?: string;
@@ -714,6 +715,7 @@ export async function createProduct(
           allowBackorder: input.allowBackorder ?? false,
           allowNegativeStock: input.allowNegativeStock ?? false,
           shopOnly: Boolean(input.shopOnly || notSoldOnline(input.name)),
+          maxPerOrder: input.maxPerOrder ?? null,
           trackMethod: input.trackMethod ?? TrackMethod.PIECE,
           primaryUnitId: input.primaryUnitId ?? null,
           imageUrl: input.imageUrl ?? null,
@@ -777,6 +779,7 @@ export async function updateProduct(
     allowBackorder: boolean;
     allowNegativeStock: boolean;
     shopOnly: boolean;
+    maxPerOrder: number | null;
     trackMethod: TrackMethod;
     primaryUnitId: string;
     imageUrl: string;
@@ -828,6 +831,7 @@ export async function updateProduct(
           ...(notSoldOnline(input.name ?? existing.name)
             ? { shopOnly: true }
             : input.shopOnly !== undefined ? { shopOnly: input.shopOnly } : {}),
+          ...(input.maxPerOrder !== undefined ? { maxPerOrder: input.maxPerOrder } : {}),
           ...(input.trackMethod ? { trackMethod: input.trackMethod } : {}),
           ...(input.primaryUnitId !== undefined ? { primaryUnitId: input.primaryUnitId || null } : {}),
           ...(input.imageUrl !== undefined ? { imageUrl: input.imageUrl || null } : {}),

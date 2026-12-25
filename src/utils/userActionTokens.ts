@@ -123,9 +123,10 @@ const ACTION_LINK_COPY: Record<
 > = {
   [UserActionTokenPurpose.ACCOUNT_SETUP]: {
     pathname: "/account-setup",
-    heading: "Set up your NearCart Inventory account",
-    intro: "You've been invited to NearCart Inventory. Click below to set your password and activate your account.",
-    actionLabel: "Set up account",
+    heading: "Choose your password for NearCart",
+    intro:
+      "Choose a password with the button below, then log in with this email address. Or do it on your phone: open the NearCart Partner app, tap “Forgot password?” and enter this email address to get a code.",
+    actionLabel: "Choose a password",
   },
   [UserActionTokenPurpose.PASSWORD_RESET]: {
     pathname: "/reset-password",
@@ -146,12 +147,14 @@ export async function sendUserActionEmail(input: {
   purpose: UserActionTokenPurpose;
   rawToken: string;
   expiresAt: Date;
+  /** Said first when somebody is added to a shop, so they know who it is from. */
+  shopName?: string;
 }) {
   const copy = ACTION_LINK_COPY[input.purpose];
   const url = buildUserActionLink(copy.pathname, input.rawToken);
   const { html, text } = renderActionLinkEmail({
     heading: copy.heading,
-    intro: copy.intro,
+    intro: input.shopName && input.purpose === UserActionTokenPurpose.ACCOUNT_SETUP ? `${input.shopName} added you to their shop on NearCart. ${copy.intro}` : copy.intro,
     actionLabel: copy.actionLabel,
     url,
     expiresAt: input.expiresAt,
@@ -159,7 +162,7 @@ export async function sendUserActionEmail(input: {
 
   await sendMail({
     to: input.to,
-    subject: copy.heading,
+    subject: input.shopName && input.purpose === UserActionTokenPurpose.ACCOUNT_SETUP ? `${input.shopName} added you on NearCart` : copy.heading,
     html,
     text,
   });

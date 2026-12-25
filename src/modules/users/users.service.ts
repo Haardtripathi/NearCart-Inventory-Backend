@@ -58,6 +58,10 @@ function serializeAccessLink(link: { purpose: UserActionTokenPurpose; expiresAt:
   };
 }
 
+async function shopNameOf(organizationId: string) {
+  return (await prisma.organization.findUnique({ where: { id: organizationId }, select: { name: true } }))?.name;
+}
+
 async function getMembershipRecord(organizationId: string, userId: string) {
   const membership = await prisma.organizationMembership.findFirst({
     where: {
@@ -476,6 +480,7 @@ export async function createOrganizationUser(
       purpose: result.accessLink.purpose,
       rawToken: result.accessLink.rawToken,
       expiresAt: result.accessLink.expiresAt,
+      shopName: await shopNameOf(organizationId),
     });
 
     sentAccessLink = {
@@ -648,6 +653,7 @@ export async function generateOrganizationUserAccessLink(
     purpose,
     rawToken: token.rawToken,
     expiresAt: token.record.expiresAt,
+    shopName: await shopNameOf(organizationId),
   });
 
   return serializeAccessLink({

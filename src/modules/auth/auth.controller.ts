@@ -1,5 +1,4 @@
 import type { Request, Response } from "express";
-import { UserRole } from "@prisma/client";
 
 import { sendSuccess } from "../../utils/ApiResponse";
 import { RENEWED_TOKEN_HEADER, signAuthToken } from "../../utils/jwt";
@@ -101,9 +100,7 @@ export async function logoutController(req: Request, res: Response) {
 export async function meController(req: Request, res: Response) {
   const localeContext = await resolveLocaleContext(req);
   const requestedOrganizationId =
-    req.auth!.role === UserRole.SUPER_ADMIN && typeof req.headers["x-organization-id"] === "string"
-      ? req.headers["x-organization-id"]
-      : req.auth!.activeOrganizationId;
+    typeof req.headers["x-organization-id"] === "string" ? req.headers["x-organization-id"] : req.auth!.activeOrganizationId;
   const data = await getMe(req.auth!.userId, requestedOrganizationId, req.auth!.role, localeContext);
   return sendSuccess(res, 200, "Authenticated user fetched successfully", data);
 }

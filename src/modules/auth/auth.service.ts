@@ -703,9 +703,14 @@ export async function updateMyPreferences(userId: string, input: UpdatePreferenc
   return user;
 }
 
+/**
+ * `requestedOrganizationId` is the shop the app or website shows now. The login itself remembers the
+ * shop and the role of the day it was made, so a promotion, a removal or a second shop would only
+ * show after logging out and in again: answer with what the memberships say today.
+ */
 export async function getMe(
   userId: string,
-  activeOrganizationId: string | null,
+  requestedOrganizationId: string | null,
   role: UserRole,
   localeContext?: LocaleContext,
 ) {
@@ -761,6 +766,12 @@ export async function getMe(
       userPreferredLanguage: user.preferredLanguage,
     });
 
+  const current =
+    user.memberships.find((membership) => membership.organizationId === requestedOrganizationId) ??
+    user.memberships.find((membership) => membership.isDefault) ??
+    user.memberships[0];
+  const isAdmin = role === UserRole.SUPER_ADMIN;
+
   return {
     id: user.id,
     fullName: user.fullName,
@@ -769,8 +780,8 @@ export async function getMe(
     platformRole: user.platformRole,
     preferredLanguage: user.preferredLanguage,
     emailVerified: user.emailVerified,
-    activeOrganizationId,
-    role,
+    activeOrganizationId: isAdmin ? requestedOrganizationId : (current?.organizationId ?? null),
+    role: isAdmin ? role : (current?.role ?? role),
     memberships: serializeMemberships(user.memberships, resolvedLocaleContext),
     lastLoginAt: user.lastLoginAt,
   };

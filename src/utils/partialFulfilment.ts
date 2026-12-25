@@ -78,6 +78,27 @@ export interface PartialFulfilmentReducedItem {
   lineTotal: number;
 }
 
+/** Something else the shop offers for an item it is short of. The customer takes it or leaves it out. */
+export interface PartialFulfilmentReplacement {
+  /** The order item it stands in for. */
+  itemId: string;
+  forName: string;
+  productId: string;
+  variantId: string;
+  name: string;
+  variantName: string | null;
+  /** "500 g". Null when the shop keeps no size. */
+  size: string | null;
+  brand: string | null;
+  imageUrl: string | null;
+  quantity: number;
+  unitPrice: number;
+  mrp: number | null;
+  lineTotal: number;
+  /** Null until the customer answers. */
+  accepted: boolean | null;
+}
+
 export interface PartialFulfilmentInfo {
   state: PartialFulfilmentState;
   proposedAt: string;
@@ -86,9 +107,13 @@ export interface PartialFulfilmentInfo {
   note: string | null;
   removedItems: PartialFulfilmentRemovedItem[];
   reducedItems: PartialFulfilmentReducedItem[];
+  replacements: PartialFulfilmentReplacement[];
   /** Goods value (`SalesOrder.total`) before the proposal. */
   originalTotal: number;
-  /** Goods value if the customer accepts. */
+  /**
+   * Goods value if the customer accepts. The replacements they take are only in it once they have
+   * answered, so an app that knows nothing of replacements shows (and gets) the right total.
+   */
   proposedTotal: number;
   /**
    * What the customer would owe if they accept — item total change only; the delivery fee is
@@ -245,6 +270,46 @@ function parseReducedItems(value: unknown): PartialFulfilmentReducedItem[] {
   });
 }
 
+function parseReplacements(value: unknown): PartialFulfilmentReplacement[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value.flatMap((entry) => {
+    const record = (typeof entry === "object" && entry !== null ? entry : {}) as Record<string, unknown>;
+    const [itemId, productId, variantId] = [toText(record.itemId), toText(record.productId), toText(record.variantId)];
+    const [quantity, unitPrice] = [toAmount(record.quantity), toAmount(record.unitPrice)];
+
+    if (!itemId || !productId || !variantId || !quantity || unitPrice == null) {
+      return [];
+    }
+
+    return [
+      {
+        itemId,
+        forName: toText(record.forName) ?? "Item",
+        productId,
+        variantId,
+        name: toText(record.name) ?? "Item",
+        variantName: toText(record.variantName),
+        size: toText(record.size),
+        brand: toText(record.brand),
+        imageUrl: toText(record.imageUrl),
+        quantity,
+        unitPrice,
+        mrp: toAmount(record.mrp),
+        lineTotal: toAmount(record.lineTotal) ?? quantity * unitPrice,
+        accepted: typeof record.accepted === "boolean" ? record.accepted : null,
+      },
+    ];
+  });
+}
+
+/** The replacements the customer said yes to. */
+export function takenReplacements(proposal: PartialFulfilmentInfo): PartialFulfilmentReplacement[] {
+  return proposal.replacements.filter((replacement) => replacement.accepted === true);
+}
+
 /**
  * Reads `deliveryAddress.partialFulfilment` back out. Returns null (never throws) when there is
  * no proposal, or when the stored value is unrecognizable — same posture as parseOrderPayment.
@@ -284,6 +349,7 @@ export function parsePartialFulfilment(deliveryAddress: unknown): PartialFulfilm
     note: toText(record.note),
     removedItems: parseRemovedItems(record.removedItems),
     reducedItems: parseReducedItems(record.reducedItems),
+    replacements: parseReplacements(record.replacements),
     originalTotal: toAmount(record.originalTotal) ?? 0,
     proposedTotal: toAmount(record.proposedTotal) ?? 0,
     proposedAmountPayable: toAmount(record.proposedAmountPayable),

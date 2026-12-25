@@ -1,4 +1,5 @@
 import { pricePhotoItems } from "./photo-items.service";
+import { findReplacements } from "./replacements.service";
 import type { Request, Response } from "express";
 
 import { prisma } from "../../config/prisma";
@@ -241,6 +242,13 @@ export async function proposePartialFulfilmentController(req: Request, res: Resp
     req.body,
   );
   return sendSuccess(res, 200, "Revised order sent to the customer for approval", await withFullOrderView(data));
+}
+
+export async function findReplacementsController(req: Request, res: Response) {
+  await assertCanAccessOrder(req, req.auth!.activeOrganizationId!, req.params.id!);
+  const { search } = req.query as { search?: string };
+  const items = await findReplacements(req.auth!.activeOrganizationId!, req.params.id!, req.params.itemId!, search);
+  return sendSuccess(res, 200, "Replacements fetched", { items });
 }
 
 export async function pricePhotoItemsController(req: Request, res: Response) {

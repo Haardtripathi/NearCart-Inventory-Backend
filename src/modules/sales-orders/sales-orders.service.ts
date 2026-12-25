@@ -30,15 +30,19 @@ import {
   parseDeliveryAddressObject,
   clearOpenPartialFulfilment,
   parsePartialFulfilment,
+  takenReplacements,
   withPartialFulfilment,
   withPaymentBlock,
   type PartialFulfilmentInfo,
   type PartialFulfilmentReducedItem,
   type PartialFulfilmentRemovedItem,
+  type PartialFulfilmentReplacement,
 } from "../../utils/partialFulfilment";
+import { parseOrderWishes } from "../../utils/orderWishes";
 import { acceptedPhotoTotal, hasOpenPhotoItems, parsePhotoItems, resumedShopDeadline } from "../../utils/photoItems";
 import { createAuditLog } from "../audit/audit.service";
 import { assertCustomerNotAddingItems } from "./add-items.service";
+import { resolveReplacements, type ReplacementInput } from "./replacements.service";
 import { applyStockMovement, runStockTransaction } from "../inventory/inventory.service";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
@@ -2234,6 +2238,7 @@ interface PartialFulfilmentItemInput {
   salesOrderItemId: string;
   /** 0 means "cannot supply this at all". */
   availableQuantity: string | number;
+  replacement?: ReplacementInput | null;
 }
 
 type PartialFulfilmentOrderItem = {
@@ -2322,6 +2327,7 @@ function computeProposedAmountPayable(payment: OrderPaymentInfo | null, proposed
 function buildPartialFulfilmentProposal(
   order: { total: Prisma.Decimal; deliveryAddress: unknown; photoItems?: unknown; items: PartialFulfilmentOrderItem[] },
   input: { items: PartialFulfilmentItemInput[]; note?: string | null },
+  replacements: PartialFulfilmentReplacement[],
 ) {
   const itemsById = new Map(order.items.map((item) => [item.id, item]));
   const requestedById = new Map<string, Prisma.Decimal>();
@@ -2357,8 +2363,9 @@ function buildPartialFulfilmentProposal(
   const lines = order.items.map((item) => recomputeLine(item, requestedById.get(item.id) ?? toDecimal(item.quantity)));
   const keptLines = lines.filter((line) => line.toQuantity.greaterThan(0));
 
-  // Photo items the customer already accepted still make an order on their own.
-  if (keptLines.length === 0 && acceptedPhotoTotal(order.photoItems) === 0) {
+  // Photo items the customer already accepted still make an order on their own, and so does
+  // something offered instead (if the customer refuses that too, they cancel the order).
+  if (keptLines.length === 0 && acceptedPhotoTotal(order.photoItems) === 0 && replacements.length === 0) {
     throw ApiError.badRequest(
       "You cannot supply any of this order — reject the order instead of proposing a partial fulfilment",
     );
@@ -2411,6 +2418,7 @@ function buildPartialFulfilmentProposal(
     note: input.note?.trim() || null,
     removedItems,
     reducedItems,
+    replacements,
     originalTotal: roundMoney(decimalToNumber(order.total)),
     proposedTotal,
     proposedAmountPayable: computeProposedAmountPayable(parseOrderPayment(order.deliveryAddress), proposedTotal),
@@ -2466,7 +2474,8 @@ export async function proposePartialFulfilment(
     throw ApiError.conflict("The customer already approved the revised order. Confirm it or reject the order if you can no longer supply it.");
   }
 
-  const { partialFulfilment, expiresAt } = buildPartialFulfilmentProposal(order, input);
+  const replacements = await resolveReplacements(order, input.items);
+  const { partialFulfilment, expiresAt } = buildPartialFulfilmentProposal(order, input, replacements);
   if (order.confirmationDeadlineAt) {
     partialFulfilment.shopTimeLeftMs = Math.max(0, order.confirmationDeadlineAt.getTime() - Date.now());
   }
@@ -2503,6 +2512,7 @@ export async function proposePartialFulfilment(
     meta: {
       removedItemCount: partialFulfilment.removedItems.length,
       reducedItemCount: partialFulfilment.reducedItems.length,
+      replacementCount: replacements.length,
       originalTotal: partialFulfilment.originalTotal,
       proposedTotal: partialFulfilment.proposedTotal,
     },
@@ -2529,17 +2539,24 @@ export async function proposePartialFulfilment(
  */
 async function notifyStaffOfPartialResponse(
   organizationId: string,
-  order: { id: string; orderNumber: string; branchId: string },
+  order: { id: string; orderNumber: string; branchId: string; deliveryAddress: unknown },
   outcome: "ACCEPTED" | "DECLINED" | "EXPIRED",
 ): Promise<void> {
   try {
+    const named = (accepted: boolean) =>
+      (parsePartialFulfilment(order.deliveryAddress)?.replacements ?? [])
+        .filter((replacement) => replacement.accepted === accepted)
+        .map((replacement) => replacement.name)
+        .join(", ");
+    const [taken, refused] = [named(true), named(false)];
+    const instead = `${taken ? ` They take ${taken} instead.` : ""}${refused ? ` They don't want ${refused}.` : ""}`;
     const copy = {
       // NOT "confirmed", and stock has NOT moved: the customer's yes hands the order back to this
       // shop, which still has to confirm it. This push is the shop's cue to act, so it has to say
       // so — the old wording told staff the job was done and nothing needed doing.
       ACCEPTED: {
         title: "Customer accepted — confirm to start packing",
-        body: `Order #${order.orderNumber}: the customer agreed to the items you can supply. Confirm the order to commit it and update stock.`,
+        body: `Order #${order.orderNumber}: the customer agreed to the items you can supply.${instead} Confirm the order to commit it and update stock.`,
       },
       DECLINED: {
         title: "Customer declined — order cancelled",
@@ -2678,6 +2695,27 @@ async function applyAcceptedPartialFulfilment(
     }
   }
 
+  for (const replacement of takenReplacements(proposal)) {
+    const variant = await tx.productVariant.findUniqueOrThrow({ where: { id: replacement.variantId }, select: { sku: true } });
+    const quantity = toDecimal(replacement.quantity);
+    // The price the customer said yes to, even if the shop changed it since.
+    const unitPrice = toDecimal(replacement.unitPrice);
+    const item = await tx.salesOrderItem.create({
+      data: {
+        salesOrderId: orderId,
+        productId: replacement.productId,
+        variantId: replacement.variantId,
+        productNameSnapshot: replacement.name,
+        variantNameSnapshot: replacement.variantName ?? replacement.name,
+        skuSnapshot: variant.sku,
+        quantity,
+        unitPrice,
+        lineTotal: quantity.mul(unitPrice),
+      },
+    });
+    keptLines.push(recomputeLine(item, quantity));
+  }
+
   const totals = sumLines(keptLines);
   const settledProposal: PartialFulfilmentInfo = {
     ...proposal,
@@ -2720,7 +2758,8 @@ export async function acceptPartialFulfilment(
   organizationId: string,
   orderId: string,
   revisedPayment?: RevisedPaymentInput | null,
-  options: { agreedInAdvance?: boolean } = {},
+  /** `replacementIds`: the items (by the id of what they replace) the customer takes instead. */
+  options: { agreedInAdvance?: boolean; replacementIds?: string[] } = {},
 ) {
   const order = await getSalesOrderById(organizationId, orderId);
   const proposal = parsePartialFulfilment(order.deliveryAddress);
@@ -2729,8 +2768,23 @@ export async function acceptPartialFulfilment(
     throw ApiError.conflict("This order is not waiting for a customer response");
   }
 
+  const replacements = proposal.replacements.map((replacement) => ({
+    ...replacement,
+    accepted: options.replacementIds?.includes(replacement.itemId) ?? false,
+  }));
+  const taken = replacements.filter((replacement) => replacement.accepted);
+  const nothingKept = proposal.removedItems.length === order.items.length && acceptedPhotoTotal(order.photoItems) === 0;
+
+  if (nothingKept && taken.length === 0) {
+    throw ApiError.badRequest("Nothing is left in this order. It can only be cancelled");
+  }
+
+  const proposedTotal = roundMoney(taken.reduce((sum, replacement) => sum + replacement.lineTotal, proposal.proposedTotal));
   const acceptedProposal: PartialFulfilmentInfo = {
     ...proposal,
+    replacements,
+    proposedTotal,
+    proposedAmountPayable: computeProposedAmountPayable(parseOrderPayment(order.deliveryAddress), proposedTotal),
     state: "CUSTOMER_ACCEPTED",
     respondedAt: new Date().toISOString(),
     customerPayment: revisedPayment ?? null,
@@ -2884,5 +2938,21 @@ export async function declinePartialFulfilment(organizationId: string, orderId: 
  * be able to hang an order forever.
  */
 export async function expirePartialFulfilment(organizationId: string, orderId: string) {
+  const order = await getSalesOrderById(organizationId, orderId);
+  const proposal = parsePartialFulfilment(order.deliveryAddress);
+
+  // "If something is missing, send the rest": the customer was only asked because the shop offered
+  // something else. No answer means no to that, not to the whole order (NearCart applies the same
+  // rule of one half to a proposal without replacements).
+  if (
+    proposal?.state === "AWAITING_CUSTOMER" &&
+    proposal.replacements.length > 0 &&
+    parseOrderWishes(order.deliveryAddress)?.ifMissing === "SEND_REST" &&
+    proposal.proposedTotal > 0 &&
+    proposal.proposedTotal * 2 >= proposal.originalTotal
+  ) {
+    return acceptPartialFulfilment(organizationId, orderId, null, { agreedInAdvance: true });
+  }
+
   return closePartialFulfilment(organizationId, orderId, "EXPIRED");
 }

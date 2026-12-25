@@ -19,6 +19,7 @@ import {
   listSalesOrdersController,
   dispatchSalesOrderController,
   markSalesOrderReadyController,
+  findReplacementsController,
   proposePartialFulfilmentController,
   pricePhotoItemsController,
   rejectSalesOrderController,
@@ -32,6 +33,7 @@ import {
   markReadySchema,
   createSalesOrderSchema,
   proposePartialFulfilmentSchema,
+  replacementSearchSchema,
   pricePhotoItemsSchema,
   rejectSalesOrderSchema,
   replaceSalesOrderDriverSchema,
@@ -72,6 +74,13 @@ salesOrdersRouter.post(
   requireRoles(...MANAGER_ROLES),
   validateRequest({ body: proposePartialFulfilmentSchema }),
   asyncHandler(proposePartialFulfilmentController),
+);
+// What the shop can offer for an item it is short of: like it and in stock, or found by name.
+salesOrdersRouter.get(
+  "/:id/items/:itemId/replacements",
+  requireRoles(...MANAGER_ROLES),
+  validateRequest({ query: replacementSearchSchema }),
+  asyncHandler(findReplacementsController),
 );
 salesOrdersRouter.post(
   "/:id/photo-items/price",

@@ -1994,7 +1994,7 @@ export async function getBranchActiveOrderCount(organizationId: string, branchId
 export async function respondToPartialFulfilment(
   organizationId: string,
   externalOrderId: string,
-  input: { accepted: boolean; agreedInAdvance?: boolean; revisedPayment?: RevisedPaymentInput | null },
+  input: { accepted: boolean; agreedInAdvance?: boolean; replacementIds?: string[]; revisedPayment?: RevisedPaymentInput | null },
 ) {
   const order = await prisma.salesOrder.findUnique({ where: { externalOrderId } });
 
@@ -2032,7 +2032,10 @@ export async function respondToPartialFulfilment(
 
   try {
     updated = input.accepted
-      ? await acceptPartialFulfilment(organizationId, order.id, input.revisedPayment, { agreedInAdvance: input.agreedInAdvance })
+      ? await acceptPartialFulfilment(organizationId, order.id, input.revisedPayment, {
+          agreedInAdvance: input.agreedInAdvance,
+          replacementIds: input.replacementIds,
+        })
       : await declinePartialFulfilment(organizationId, order.id);
   } catch (error) {
     // Lost a race with the shop (reject/cancel/confirm landed between the read above and the

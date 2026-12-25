@@ -105,11 +105,15 @@ export const proposePartialFulfilmentSchema = z.object({
       z.object({
         salesOrderItemId: trimmedString,
         availableQuantity: z.coerce.number().nonnegative(),
+        /** "Take this instead": another item of the shop, for what is missing. */
+        replacement: z.object({ variantId: trimmedString, quantity: z.number().int().positive().max(99) }).nullish(),
       }),
     )
     .min(1),
   note: optionalTrimmedString,
 });
+
+export const replacementSearchSchema = z.object({ search: z.string().trim().max(80).optional() });
 
 export const pricePhotoItemsSchema = z.object({
   lines: z

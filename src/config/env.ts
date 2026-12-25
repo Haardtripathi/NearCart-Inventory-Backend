@@ -110,6 +110,14 @@ const envSchema = z
     // So many customer orders in a row without an answer, and the shop is closed on NearCart for the
     // day (the owner is told and can open again). 0 = never.
     SHOP_AUTO_CLOSE_AFTER_MISSED: z.coerce.number().int().min(0).default(2),
+    // Apps older than ..._MIN_VERSION are asked to update before they go on; older than
+    // ..._LATEST_VERSION see a hint. Empty = nothing.
+    PARTNER_APP_MIN_VERSION: z.string().trim().default(""),
+    PARTNER_APP_LATEST_VERSION: z.string().trim().default(""),
+    PARTNER_APP_URL: z.string().trim().default("https://play.google.com/store/apps/details?id=com.nearcart.inventory"),
+    DRIVER_APP_MIN_VERSION: z.string().trim().default(""),
+    DRIVER_APP_LATEST_VERSION: z.string().trim().default(""),
+    DRIVER_APP_URL: z.string().trim().default("https://play.google.com/store/apps/details?id=com.nearcart.driver"),
     // Minutes between "I'm at the door" and "customer not reachable": time to come down or call back.
     DROP_WAIT_MINUTES: z.coerce.number().min(0).default(5),
     // An order still on the road this long after pickup is late: the driver and the shop hear about

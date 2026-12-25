@@ -1,5 +1,6 @@
 import { Router } from "express";
 
+import { loginRateLimiter } from "../../middlewares/rateLimit.middleware";
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { authenticateDriver, authenticateDriverForVerification } from "../../middlewares/driverAuth.middleware";
@@ -42,7 +43,7 @@ driverAuthRouter.post(
   validateRequest({ body: deviceTokenSchema }),
   asyncHandler(registerDriverDeviceTokenController),
 );
-driverAuthRouter.post("/login", validateRequest({ body: loginDriverSchema }), asyncHandler(loginDriverController));
+driverAuthRouter.post("/login", loginRateLimiter, validateRequest({ body: loginDriverSchema }), asyncHandler(loginDriverController));
 driverAuthRouter.post(
   "/refresh",
   validateRequest({ body: refreshDriverTokenSchema }),

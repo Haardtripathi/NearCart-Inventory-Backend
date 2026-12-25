@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import { apiRateLimiter } from "../../middlewares/rateLimit.middleware";
+import { locationRateLimiter } from "../../middlewares/rateLimit.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { autocompleteController, geocodeController, reverseGeocodeController } from "./location.controller";
 
@@ -10,6 +10,6 @@ export const locationRouter = Router();
 // reaches the client, and the limiter protects that key's quota from abuse. Must stay
 // unauthenticated: the signup/onboarding shop-location step (RegisterScreen) uses this before an
 // account exists.
-locationRouter.get("/autocomplete", apiRateLimiter, asyncHandler(autocompleteController));
-locationRouter.get("/geocode", apiRateLimiter, asyncHandler(geocodeController));
-locationRouter.get("/reverse-geocode", apiRateLimiter, asyncHandler(reverseGeocodeController));
+locationRouter.get("/autocomplete", locationRateLimiter, asyncHandler(autocompleteController));
+locationRouter.get("/geocode", locationRateLimiter, asyncHandler(geocodeController));
+locationRouter.get("/reverse-geocode", locationRateLimiter, asyncHandler(reverseGeocodeController));

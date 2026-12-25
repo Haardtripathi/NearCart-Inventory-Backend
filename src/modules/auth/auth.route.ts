@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import { authenticate } from "../../middlewares/auth.middleware";
+import { loginRateLimiter } from "../../middlewares/rateLimit.middleware";
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
 import {
@@ -39,7 +40,7 @@ authRouter.post(
   validateRequest({ body: bootstrapSuperAdminSchema }),
   asyncHandler(bootstrapSuperAdminController),
 );
-authRouter.post("/login", validateRequest({ body: loginSchema }), asyncHandler(loginController));
+authRouter.post("/login", loginRateLimiter, validateRequest({ body: loginSchema }), asyncHandler(loginController));
 authRouter.post(
   "/register-organization-owner",
   validateRequest({ body: registerOrganizationOwnerSchema }),

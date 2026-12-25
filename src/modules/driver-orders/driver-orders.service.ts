@@ -33,6 +33,7 @@ import {
   parseDeclinedDriverIds,
   returnOrderStock,
 } from "../sales-orders/sales-orders.service";
+import { ownDriverRating } from "../drivers/driver-ratings.service";
 
 export const driverOrderInclude = { items: true, branch: true, customer: true, organization: true, goodsPayments: true } satisfies Prisma.SalesOrderInclude;
 
@@ -1452,7 +1453,8 @@ export async function getDriverPerformanceSummary(driverId: string, range: Drive
   const now = new Date();
   const startDate = rangeStartDate(range, now);
 
-  const [rangeOrders, allDeliveredDates] = await Promise.all([
+  const [rating, rangeOrders, allDeliveredDates] = await Promise.all([
+    ownDriverRating(driverId),
     prisma.salesOrder.findMany({
       where: {
         assignedDriverId: driverId,
@@ -1548,6 +1550,7 @@ export async function getDriverPerformanceSummary(driverId: string, range: Drive
     perWeekday,
     currentStreakDays,
     bestStreakDays,
+    rating,
   };
 }
 

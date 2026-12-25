@@ -72,6 +72,7 @@ import {
   readThroughJsonCache,
   type OrgCatalogMetadataIndex,
 } from "./marketplace-metadata.cache";
+import { avoidedDriversOf } from "../drivers/driver-ratings.service";
 
 type RequestedLocaleOptions = {
   requestedLanguage?: LanguageCode | null;
@@ -1466,6 +1467,7 @@ export async function createBridgedSalesOrder(
           branchId: input.branchId,
           customerId: customer.id,
           customerKey: input.customer.key ?? null,
+          declinedByDriverIds: await avoidedDriversOf(tx, input.customer.key),
           orderNumber: numberTaken ? generateDocumentNumber("SO") : customerNumber,
           source: OrderSource.APP,
           status: SalesOrderStatus.PENDING,

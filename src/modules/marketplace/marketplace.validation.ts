@@ -182,6 +182,15 @@ export const deliveryDetailsSchema = z.object({
   notes: nullableTrimmedString,
 });
 
+const starsSchema = z.number().int().min(1).max(5);
+
+export const orderFeedbackSchema = z.object({
+  customerKey: customerKeySchema,
+  driverRating: starsSchema.nullable().optional(),
+  avoidDriver: z.boolean().optional(),
+  shopReview: z.object({ rating: starsSchema, comment: z.string().max(2000).nullable().optional() }).optional(),
+});
+
 export const externalOrderIdParamSchema = z.object({
   externalOrderId: trimmedString,
 });

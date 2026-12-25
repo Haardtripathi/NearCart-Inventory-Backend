@@ -627,6 +627,16 @@ model Supplier {
 }
 
 /// Customers this shop takes no more orders from (fake orders, never at the door).
+/// "Don't send this driver again": `customerKey` is the same hash as on SalesOrder.
+model AvoidedDriver {
+  customerKey String
+  driverId    String
+  createdAt   DateTime @default(now())
+  driver      Driver   @relation(fields: [driverId], references: [id], onDelete: Cascade)
+
+  @@id([customerKey, driverId])
+}
+
 model BlockedCustomer {
   id             String       @id @default(cuid())
   organizationId String
@@ -1280,6 +1290,8 @@ model SalesOrder {
   // What the driver took from the customer at the door. Only for orders with a goodsPaymentMode:
   // after delivery paymentStatus says PAID either way, so it can't be worked out again.
   driverCollectedAmount  Decimal?
+  /// The customer's stars for the driver, 1 to 5.
+  driverRating           Int?
   // Persistent per-order decline history for nearest-free-driver matching (see
   // findNearestFreeDriver/declineDriverOrder in sales-orders.service.ts /
   // driver-orders.service.ts). JSON array of Driver.id strings who have ever declined THIS order.
@@ -1615,6 +1627,7 @@ model Driver {
   refreshTokens                DriverRefreshToken[]
   goodsPayments                GoodsPayment[]
   weekSettlements              DriverWeekSettlement[]
+  avoidedBy                    AvoidedDriver[]
   sosAlerts                    DriverSosAlert[]
 
   @@index([status])

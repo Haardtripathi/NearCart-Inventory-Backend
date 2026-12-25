@@ -16,6 +16,7 @@ import {
   notifyStaffOfSuspendedDriverDeliveries,
   releaseDriverPrePickupOrders,
 } from "../driver-orders/driver-orders.service";
+import { driverRatings } from "../drivers/driver-ratings.service";
 
 interface IndustryTranslationInput {
   language: LanguageCode;
@@ -268,8 +269,9 @@ export async function listPlatformDrivers(query: { page: number; limit: number; 
     prisma.driver.count({ where }),
   ]);
 
+  const ratings = await driverRatings(items.map((driver) => driver.id));
   return {
-    items: items.map(serializeDriver),
+    items: items.map((driver) => ({ ...serializeDriver(driver), rating: ratings.get(driver.id) ?? null })),
     pagination: buildPagination(page, limit, totalItems),
   };
 }

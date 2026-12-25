@@ -30,6 +30,7 @@ import {
   replaceSalesOrderDriver,
   updateSalesOrder,
 } from "./sales-orders.service";
+import { avoidedDriverIds } from "../drivers/driver-ratings.service";
 
 // Every order this controller returns (list rows, detail, and the order echoed back by each
 // lifecycle action — the Partner app replaces its cached detail with those) gets three explicit
@@ -147,6 +148,8 @@ export async function getSalesOrderController(req: Request, res: Response) {
     : null;
   return sendSuccess(res, 200, "Sales order fetched successfully", {
     ...await withFullOrderView(await withStockLeft(data)), driverReplacement, customerHistory: await customerHistory(data),
+    /** The customer asked not to get these drivers again. */
+    unwantedDriverIds: await avoidedDriverIds(prisma, data.customerKey),
   });
 }
 

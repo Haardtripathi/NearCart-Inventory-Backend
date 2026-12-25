@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 
+import { receiveOrderFeedback } from "../drivers/driver-ratings.service";
 import { updateDeliveryDetails } from "../sales-orders/delivery-details.service";
 import { sendSuccess } from "../../utils/ApiResponse";
 import {
@@ -173,4 +174,9 @@ export async function respondToPhotoItemsController(req: Request, res: Response)
 export async function updateDeliveryDetailsController(req: Request, res: Response) {
   await updateDeliveryDetails(req.params.organizationId!, req.params.externalOrderId!, req.body);
   return sendSuccess(res, 200, "Delivery details updated");
+}
+
+export async function receiveOrderFeedbackController(req: Request, res: Response) {
+  await receiveOrderFeedback(req.params.organizationId!, req.params.externalOrderId!, req.body);
+  return sendSuccess(res, 200, "Thanks for the feedback");
 }

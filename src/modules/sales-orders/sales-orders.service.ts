@@ -46,6 +46,7 @@ import { recordNotificationLog } from "../notifications/notifications.service";
 import { getDispatchHold, refreshTrip, runDispatch } from "../dispatch/dispatch.service";
 import { openGoodsRefunds, recordOwedAfterDelivery, tellAboutRefunds } from "../goods-payments/goods-payments.ledger";
 import { cashNeededNote, goodsPaymentModeSql, goodsPaymentModesFor } from "../goods-payments/goods-payments.rules";
+import { avoidedDriversOf } from "../drivers/driver-ratings.service";
 
 /**
  * Automatic dispatch (the dispatch tick, a driver coming online, a decline/timeout re-match) only
@@ -1814,7 +1815,7 @@ export async function dispatchSalesOrder(
           : []),
       ],
     },
-    data: { declinedByDriverIds: Prisma.DbNull },
+    data: { declinedByDriverIds: await avoidedDriversOf(prisma, order.customerKey) },
   });
 
   try {

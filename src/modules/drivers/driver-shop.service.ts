@@ -9,6 +9,7 @@ import { ApiError } from "../../utils/ApiError";
 import { assertBranchInOrg } from "../../utils/guards";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { createAuditLog } from "../audit/audit.service";
+import { driverRatings } from "./driver-ratings.service";
 
 /**
  * SHOP-OWNED DRIVERS (2026-09-24).
@@ -103,6 +104,7 @@ export async function listShopDrivers(organizationId: string, branchIds?: string
   });
 
   const freshSince = Date.now() - env.DRIVER_LOCATION_STALE_MINUTES * 60_000;
+  const ratings = await driverRatings(drivers.map((driver) => driver.id));
 
   return drivers.map((driver) => ({
     id: driver.id,
@@ -116,6 +118,7 @@ export async function listShopDrivers(organizationId: string, branchIds?: string
     isOnline:
       driver.isAvailableForAssignment && driver.lastLocationAt != null && driver.lastLocationAt.getTime() >= freshSince,
     isBusy: driver._count.assignedOrders > 0,
+    rating: ratings.get(driver.id) ?? null,
   }));
 }
 

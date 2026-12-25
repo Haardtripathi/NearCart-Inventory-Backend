@@ -4,6 +4,7 @@ import multer from "multer";
 
 import { authenticateDriver } from "../../middlewares/driverAuth.middleware";
 import { validateRequest } from "../../middlewares/validate.middleware";
+import { sendSuccess } from "../../utils/ApiResponse";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { ApiError } from "../../utils/ApiError";
 import { CAMERA_PHOTO_MAX_BYTES, CAMERA_PHOTO_TOO_BIG } from "../../utils/cameraPhoto";
@@ -46,6 +47,7 @@ import {
   leaveDriverShopController,
 } from "../drivers/driver-shop.controller";
 import { joinDriverShopSchema } from "../drivers/drivers.validation";
+import { noticesForDriver } from "../notices/notices.service";
 import { trackDriverClientCaps } from "./driver-client-caps";
 
 import { driverGoodsPaymentsRouter } from "../goods-payments/goods-payments.route";
@@ -108,6 +110,7 @@ driverOrdersRouter.post("/orders/:id/pickup-problem", validateRequest({ body: pi
 driverOrdersRouter.post("/orders/:id/at-door", asyncHandler(reportAtDoorController));
 driverOrdersRouter.post("/delay", validateRequest({ body: reportDelaySchema }), asyncHandler(reportDelayController));
 driverOrdersRouter.post("/sos", validateRequest({ body: sosSchema }), asyncHandler(raiseSosController));
+driverOrdersRouter.get("/notices", asyncHandler(async (req, res) => sendSuccess(res, 200, "Notices fetched", { items: await noticesForDriver(req.driverAuth!.driverId) })));
 driverOrdersRouter.get("/upi", asyncHandler(getDriverUpiController));
 driverOrdersRouter.put("/upi", validateRequest({ body: driverUpiSchema }), asyncHandler(updateDriverUpiController));
 driverOrdersRouter.post("/orders/:id/pickup", handleDriverPhotoUpload, asyncHandler(pickupDriverOrderController));

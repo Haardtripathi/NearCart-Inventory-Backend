@@ -1914,6 +1914,26 @@ model GoodsPaymentEvent {
 
 // NearCart and a driver are even for that week. Positive = NearCart paid the driver.
 // A driver asked NearCart for help on the road.
+/// A message from NearCart itself, optionally stopping new orders in an area (rain, curfew, festival).
+model ServiceNotice {
+  id           String    @id @default(cuid())
+  title        String
+  message      String
+  audience     String    @default("ALL") // ALL | CUSTOMERS | SHOPS | DRIVERS
+  pausesOrders Boolean   @default(false)
+  // No radius = everywhere.
+  areaName     String?
+  latitude     Float?
+  longitude    Float?
+  radiusKm     Float?
+  endsAt       DateTime
+  endedEarlyAt DateTime?
+  createdById  String?
+  createdAt    DateTime  @default(now())
+
+  @@index([endsAt])
+}
+
 model DriverSosAlert {
   id           String    @id @default(cuid())
   driverId     String

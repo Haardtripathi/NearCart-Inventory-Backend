@@ -29,6 +29,7 @@ import { driversRouter } from "../modules/drivers/drivers.route";
 import { driverVerificationRouter } from "../modules/driver-verification/driver-verification.route";
 import { analyticsRouter } from "../modules/analytics/analytics.route";
 import { notificationsRouter } from "../modules/notifications/notifications.route";
+import { noticesRouter, platformNoticesRouter } from "../modules/notices/notices.route";
 import { reviewsRouter } from "../modules/reviews/reviews.route";
 import { shopStatusRouter } from "../modules/shop-status/shop-status.route";
 import { locationRouter } from "../modules/location/location.route";
@@ -60,6 +61,7 @@ apiRouter.use(
   createCasesRouter((req) => ({ side: "ADMIN", userId: req.auth!.userId })),
 );
 apiRouter.use("/platform/cash", platformCashRouter);
+apiRouter.use("/platform/notices", platformNoticesRouter);
 apiRouter.use("/platform", platformRouter);
 apiRouter.use("/organizations", organizationsRouter);
 apiRouter.use("/branches", branchesRouter);
@@ -115,4 +117,5 @@ apiRouter.use("/analytics", analyticsRouter);
 apiRouter.use("/notifications", notificationsRouter);
 apiRouter.use("/shop-status", shopStatusRouter);
 apiRouter.use("/reviews", reviewsRouter);
+apiRouter.use("/notices", noticesRouter);
 apiRouter.use("/location", locationRouter);

@@ -57,6 +57,8 @@ import {
 // ARE org-scoped in their path, unlike the read-by-external endpoint above — see each route's own
 // comment for why.
 
+import { sendSuccess } from "../../utils/ApiResponse";
+import { noticesForCustomers } from "../notices/notices.service";
 import { createOrderChatRouter } from "../order-chat/order-chat.route";
 import { createOrderHelpRouter } from "../order-help/order-help.route";
 
@@ -69,6 +71,8 @@ marketplaceRouter.get(
   validateRequest({ query: marketplaceOrganizationsQuerySchema }),
   asyncHandler(listMarketplaceOrganizationsController),
 );
+
+marketplaceRouter.get("/notices", asyncHandler(async (_req, res) => sendSuccess(res, 200, "Notices fetched", { items: await noticesForCustomers() })));
 
 marketplaceRouter.post(
   "/search",

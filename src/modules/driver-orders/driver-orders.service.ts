@@ -24,7 +24,7 @@ import { estimateWeightKg } from "../../utils/orderWeight";
 import { changeToBring, parseOrderWishes } from "../../utils/orderWishes";
 import { distanceToDropM, formatClock, parseDelay, parsePickupProblem, unreachableFrom } from "../../utils/roadReports";
 import { runStockTransaction } from "../inventory/inventory.service";
-import { refreshTrip, releaseTripSiblings, runDispatch } from "../dispatch/dispatch.service";
+import { extraPayForAdded, refreshTrip, releaseTripSiblings, runDispatch } from "../dispatch/dispatch.service";
 import { COULD_NOT_DELIVER_REASONS, type CouldNotDeliverReason } from "./could-not-deliver-reasons";
 import {
   FINISHED_BY_DRIVER_STATUSES,
@@ -202,14 +202,25 @@ export async function listDriverOrders(driverId: string) {
   const accepted = await findAcceptedAssignments(orders);
   // Offer expiry only applies to apps that send accepts (see expireUnacceptedOffers).
   const supportsAccept = await driverSupportsAccept(driverId);
-  const acceptedTrips = supportsAccept ? await findAcceptedTripIds(orders) : new Set<string>();
+  // Added to a trip the driver already took: a question of its own, with what it adds to the pay.
+  const extraPay = new Map<string, number>();
+  if (supportsAccept) {
+    const isOpenOffer = (order: (typeof orders)[number]) =>
+      order.status === SalesOrderStatus.READY && !accepted.has(order.id) && !order.arrivedForPickupAt;
+    for (const tripId of new Set(orders.filter(isOpenOffer).flatMap((order) => order.deliveryTripId ?? []))) {
+      const onTrip = orders.filter((order) => order.deliveryTripId === tripId);
+      const added = onTrip.filter(isOpenOffer).map((order) => order.id);
+      if (added.length === onTrip.length) continue;
+      const extra = await extraPayForAdded(tripId, new Set(added));
+      if (extra != null) added.forEach((id) => extraPay.set(id, extra));
+    }
+  }
   const offerExpiresAt = (order: (typeof orders)[number]) =>
     supportsAccept &&
     order.status === SalesOrderStatus.READY &&
     order.assignedAt &&
     !order.arrivedForPickupAt &&
-    !accepted.has(order.id) &&
-    !(order.deliveryTripId && acceptedTrips.has(order.deliveryTripId))
+    !accepted.has(order.id)
       ? new Date(order.assignedAt.getTime() + env.DRIVER_OFFER_TIMEOUT_SECONDS * 1000)
       : null;
 
@@ -221,8 +232,11 @@ export async function listDriverOrders(driverId: string) {
     // When the driver accepted this assignment (null = not yet / accepted before this existed).
     acceptedAt: accepted.get(order.id) ?? null,
     // When this unaccepted offer will be given to another driver; null = no deadline (accepted,
-    // part of an accepted trip, already at the shop, or an app that doesn't send accepts).
+    // already at the shop, or an app that doesn't send accepts).
     offerExpiresAt: offerExpiresAt(order),
+    // An order added to the trip the driver is already on: how much more the trip pays with it.
+    // null = not an added order that waits for an answer.
+    addedTripPay: extraPay.get(order.id) ?? null,
   }));
 }
 
@@ -909,6 +923,7 @@ export async function declineDriverOrder(
   if (order.status !== SalesOrderStatus.READY) {
     throw ApiError.badRequest("This order can't be given back any more");
   }
+  const kept = await keptOnTrip(order, driverId);
 
   const declinedByDriverIds = Array.from(
     new Set([...parseDeclinedDriverIds(order.declinedByDriverIds), driverId]),
@@ -954,6 +969,7 @@ export async function declineDriverOrder(
       meta: {
         driverId, declinedByDriverIds,
         ...(missedOffer ? { reason: MISSED_OFFER_REASON_CLIENT } : options.reason ? { reason: options.reason } : {}),
+        ...(kept.size > 0 ? { addedToTrip: order.deliveryTripId } : {}),
       },
     });
 
@@ -984,9 +1000,10 @@ export async function declineDriverOrder(
   }
 
   // Delivery batching: declining one stop of a trip nothing has been collected on gives up the
-  // whole trip (a basket must not end up split between this driver and another). Then the
-  // dispatcher re-plans everything that is now waiting, this driver excluded via decline history.
-  await releaseTripSiblings(order.deliveryTripId, driverId, options.reason === NOT_ENOUGH_CASH ? NOT_ENOUGH_CASH : "DECLINED");
+  // whole trip (a basket must not end up split between this driver and another), except when it was
+  // only added to a trip they had taken (see keptOnTrip). Then the dispatcher re-plans everything
+  // that is now waiting, this driver excluded via decline history.
+  await releaseTripSiblings(order.deliveryTripId, driverId, options.reason === NOT_ENOUGH_CASH ? NOT_ENOUGH_CASH : "DECLINED", kept);
   await runDispatch("driver-declined");
   const afterDispatch = await prisma.salesOrder.findUniqueOrThrow({
     where: { id: updated.id },
@@ -1745,8 +1762,9 @@ async function hasTripActivity(tripId: string | null): Promise<boolean> {
 
 /**
  * Trips (of the given orders) on which the assigned driver has accepted at least one order still
- * waiting for pickup. An order the dispatcher inserted into such a trip later is part of a job the
- * driver already took, not a fresh offer.
+ * waiting for pickup. The no-show watchdog gives an order added to such a trip the longer time too,
+ * and it may be paid along with the rest at the shop. (An unanswered one normally goes earlier, see
+ * expireUnacceptedOffers; this is for apps that never answer.)
  */
 export async function findAcceptedTripIds(
   orders: Array<{ deliveryTripId: string | null }>,
@@ -1766,6 +1784,34 @@ export async function findAcceptedTripIds(
 }
 
 /**
+ * Orders the driver keeps when they give this one up. An order added to a trip they already took is
+ * a question of its own: if they say no to it, or don't answer, everything they accepted (or already
+ * started on) stays with them. Empty when the order is one they had accepted, or part of a trip
+ * nobody has answered yet: then the whole trip is given up. Call it before the order is unassigned.
+ */
+async function keptOnTrip(
+  order: { id: string; deliveryTripId: string | null },
+  driverId: string,
+): Promise<Set<string>> {
+  if (!order.deliveryTripId) return new Set();
+  const onTrip = await prisma.salesOrder.findMany({
+    where: { deliveryTripId: order.deliveryTripId, assignedDriverId: driverId, status: { in: [SalesOrderStatus.READY, SalesOrderStatus.OUT_FOR_DELIVERY] } },
+    select: {
+      id: true, status: true, assignedDriverId: true, assignedAt: true, arrivedForPickupAt: true,
+      goodsPayments: { where: { driverId, refundStatus: null }, select: { id: true } },
+    },
+  });
+  const accepted = await findAcceptedAssignments(onTrip);
+  if (accepted.size === 0) return new Set();
+  const taken = new Set(
+    onTrip
+      .filter((item) => accepted.has(item.id) || item.status !== SalesOrderStatus.READY || item.arrivedForPickupAt || item.goodsPayments.length > 0)
+      .map((item) => item.id),
+  );
+  return taken.has(order.id) ? new Set() : taken;
+}
+
+/**
  * Takes an assignment the driver never answered away from them and hands it on — shared by the
  * no-show watchdog (WATCHDOG_TIMEOUT, after DRIVER_ASSIGNMENT_STALE_MINUTES) and the offer expiry
  * (OFFER_EXPIRED, after DRIVER_OFFER_TIMEOUT_SECONDS, see expireUnacceptedOffers). The driver is
@@ -1782,6 +1828,8 @@ async function releaseUnansweredAssignment(
   const declinedByDriverIds = Array.from(
     new Set([...parseDeclinedDriverIds(order.declinedByDriverIds), staleDriverId]),
   );
+  // A driver who never came loses the whole trip; an unanswered offer costs only what was offered.
+  const kept = reason === "OFFER_EXPIRED" ? await keptOnTrip(order, staleDriverId) : new Set<string>();
 
   let refunds: string[] = [];
   const updated = await prisma.$transaction(async (tx) => {
@@ -1821,7 +1869,7 @@ async function releaseUnansweredAssignment(
       entityId: order.id,
       before: { status: SalesOrderStatus.READY, assignedDriverId: staleDriverId },
       after: { status: result.status, assignedDriverId: null },
-      meta: { driverId: staleDriverId, declinedByDriverIds, reason },
+      meta: { driverId: staleDriverId, declinedByDriverIds, reason, ...(kept.size > 0 ? { addedToTrip: order.deliveryTripId } : {}) },
     });
 
     return result;
@@ -1882,7 +1930,7 @@ async function releaseUnansweredAssignment(
 
   try {
     // The driver's other stops on the same trip go back to the pool with this one.
-    await releaseTripSiblings(order.deliveryTripId, staleDriverId, reason);
+    await releaseTripSiblings(order.deliveryTripId, staleDriverId, reason, kept);
     await runDispatch(reason === "WATCHDOG_TIMEOUT" ? "watchdog-timeout" : "offer-expired");
     const current = await prisma.salesOrder.findUnique({
       where: { id: updated.id },
@@ -1927,7 +1975,8 @@ const MISSED_OFFER_REASONS = new Set([MISSED_OFFER_REASON_SERVER, MISSED_OFFER_R
  * Offers this driver let lapse within DRIVER_MISSED_OFFER_WINDOW_MINUTES: expired server-side
  * (OFFER_EXPIRED) or auto-declined by the app's countdown (CLIENT_TIMEOUT). Counted from the
  * ORDER_DRIVER_DECLINE audit rows those write — no schema change. Rows written for trip siblings
- * released along with the missed order (`releasedWithTrip`) don't count: one offer, one miss.
+ * released along with the missed order (`releasedWithTrip`) don't count: one offer, one miss. Nor do
+ * orders added to a trip (`addedToTrip`): someone riding can't be expected to answer the phone.
  * Misses before the driver was last switched offline for this don't count again.
  */
 export async function countMissedOffers(driverId: string): Promise<number> {
@@ -1954,7 +2003,7 @@ export async function countMissedOffers(driverId: string): Promise<number> {
     }
     if (!meta || typeof meta !== "object") continue;
     const record = meta as Record<string, unknown>;
-    if (record.driverId !== driverId || record.releasedWithTrip) continue;
+    if (record.driverId !== driverId || record.releasedWithTrip || record.addedToTrip) continue;
     if (typeof record.reason === "string" && MISSED_OFFER_REASONS.has(record.reason)) missed += 1;
   }
   return missed;
@@ -1996,8 +2045,8 @@ const OFFER_EXPIRY_BATCH_SIZE = 100;
  * accept, remembered per driver — see driver-client-caps.ts). Older app builds never call
  * POST /driver/orders/:id/accept; applying this to them would take every order off them after
  * 90 s. Their assignments keep today's watchdog behaviour. Also skipped: orders the driver
- * accepted, orders on a trip they accepted, a driver who has reached the shop, and trips already
- * under way. OWN_DRIVER orders go back to the shop (never auto-reassigned). Never throws.
+ * accepted and a driver who has reached the shop. An order added to a trip they had taken goes
+ * alone, the rest of the trip stays theirs (see keptOnTrip). OWN_DRIVER orders go back to the shop (never auto-reassigned). Never throws.
  */
 export async function expireUnacceptedOffers(): Promise<{ expired: number; reassigned: number }> {
   let expired = 0;
@@ -2035,18 +2084,18 @@ export async function expireUnacceptedOffers(): Promise<{ expired: number; reass
     if (offers.length === 0) return { expired, reassigned };
 
     const accepted = await findAcceptedAssignments(offers);
-    const acceptedTrips = await findAcceptedTripIds(offers);
     const handledTrips = new Set<string>();
 
     for (const order of offers) {
       if (accepted.has(order.id)) continue;
       if (order.deliveryTripId) {
-        // One offer per trip: releasing one order gives up the trip, siblings included.
-        if (acceptedTrips.has(order.deliveryTripId) || handledTrips.has(order.deliveryTripId)) continue;
+        // One offer per trip: releasing one order releases everything offered with it.
+        if (handledTrips.has(order.deliveryTripId)) continue;
         handledTrips.add(order.deliveryTripId);
       }
       try {
-        if (await hasTripActivity(order.deliveryTripId)) continue;
+        // Working on a trip they never formally accepted (hasTripActivity): that is an answer too.
+        if ((await keptOnTrip(order, order.assignedDriverId!)).size === 0 && (await hasTripActivity(order.deliveryTripId))) continue;
         const outcome = await releaseUnansweredAssignment(order, order.assignedDriverId!, "OFFER_EXPIRED");
         if (outcome) expired += 1;
         if (outcome === "reassigned") reassigned += 1;

@@ -32,6 +32,7 @@ import { openGoodsRefunds, tellAboutRefunds } from "../goods-payments/goods-paym
 import { cashNeededNote, goodsPaymentModeSql, goodsPaymentModesFor, NOT_ENOUGH_CASH } from "../goods-payments/goods-payments.rules";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
 import { sendPushToDriver } from "../../services/push-notification.service";
+import { driverSupportsAccept } from "../driver-orders/driver-client-caps";
 import {
   ACTIVE_DRIVER_ORDER_STATUSES,
   FINISHED_BY_DRIVER_STATUSES,
@@ -254,15 +255,47 @@ async function loadDrivers(now: number) {
  * they were already credited; the rest of the fare is split across the undelivered ones.
  */
 async function recomputeTripMoney(tx: Prisma.TransactionClient, tripId: string, now: number) {
-  const orders = await tx.salesOrder.findMany({
+  const orders = await loadPaidTripOrders(tx, tripId);
+  if (orders.length === 0) return null;
+  const { routeKm, fare, standalone } = tripPay(orders, now);
+
+  const delivered = orders.filter((order) => FINISHED_BY_DRIVER_STATUSES.includes(order.status));
+  const deliveredSum = delivered.reduce((sum, order) => sum + Number(order.driverDeliveryFee ?? 0), 0);
+  const open = orders
+    .map((order, index) => ({ order, weight: standalone[index]! }))
+    .filter(({ order }) => !FINISHED_BY_DRIVER_STATUSES.includes(order.status));
+  const split = allocateFare(Math.max(0, fare - deliveredSum), open.map(({ order, weight }) => ({ id: order.id, weight })));
+
+  for (const { order } of open) {
+    await tx.salesOrder.update({
+      where: { id: order.id },
+      data: { driverDeliveryFee: toDecimal(split[order.id] ?? 0) },
+    });
+  }
+
+  return { routeKm, fare };
+}
+
+/** What a trip still pays more for the orders in `addedIds`, compared with going without them. */
+export async function extraPayForAdded(tripId: string, addedIds: ReadonlySet<string>): Promise<number | null> {
+  const orders = await loadPaidTripOrders(prisma, tripId);
+  const without = orders.filter((order) => !addedIds.has(order.id));
+  if (without.length === 0 || without.length === orders.length) return null;
+  const now = Date.now();
+  return Math.max(0, Math.round((tripPay(orders, now).fare - tripPay(without, now).fare) * 100) / 100);
+}
+
+function loadPaidTripOrders(tx: Prisma.TransactionClient, tripId: string) {
+  return tx.salesOrder.findMany({
     where: {
       deliveryTripId: tripId,
       status: { in: [...ACTIVE_DRIVER_ORDER_STATUSES, ...FINISHED_BY_DRIVER_STATUSES] },
     },
     select: orderSelect,
   });
-  if (orders.length === 0) return null;
+}
 
+function tripPay(orders: LoadedOrder[], now: number) {
   const planned = orders.map((order) => toPlannerOrder(order, now));
   const mappable = planned.filter((order): order is PlannerOrder => order !== null).map((order) => ({ ...order, pickedUp: false }));
   const config = plannerConfig();
@@ -280,21 +313,7 @@ async function recomputeTripMoney(tx: Prisma.TransactionClient, tripId: string, 
     max: env.DRIVER_FARE_MAX,
   });
 
-  const delivered = orders.filter((order) => FINISHED_BY_DRIVER_STATUSES.includes(order.status));
-  const deliveredSum = delivered.reduce((sum, order) => sum + Number(order.driverDeliveryFee ?? 0), 0);
-  const open = orders
-    .map((order, index) => ({ order, weight: standalone[index]! }))
-    .filter(({ order }) => !FINISHED_BY_DRIVER_STATUSES.includes(order.status));
-  const split = allocateFare(Math.max(0, fare - deliveredSum), open.map(({ order, weight }) => ({ id: order.id, weight })));
-
-  for (const { order } of open) {
-    await tx.salesOrder.update({
-      where: { id: order.id },
-      data: { driverDeliveryFee: toDecimal(split[order.id] ?? 0) },
-    });
-  }
-
-  return { routeKm, fare };
+  return { routeKm, fare, standalone };
 }
 
 // ───────────────────────────── applying one assignment ─────────────────────────────
@@ -413,7 +432,11 @@ async function applyAssignment(assignment: PlannedAssignment, now: number): Prom
   const numbers = result.assigned.map((order) => `#${order.orderNumber}`).join(", ");
   const push =
     assignment.kind === "INSERTED"
-      ? { title: "Order added to your trip", body: `${numbers} is on your way. Your trip: ${describeTrip(assignment.stops)}.` }
+      ? {
+          // An app that can answer is asked; an older one can only be told.
+          title: (await driverSupportsAccept(assignment.driverId)) ? "One more order for your trip?" : "Order added to your trip",
+          body: `${numbers} is on your way. Your trip: ${describeTrip(assignment.stops)}.`,
+        }
       : assignment.kind === "SINGLE"
         ? { title: "New delivery assigned", body: `You've been assigned order ${numbers}.` }
         : { title: "New multi-stop trip", body: `${describeTrip(assignment.stops)} — orders ${numbers}.` };
@@ -492,18 +515,23 @@ export async function refreshTrip(tripId: string | null | undefined): Promise<vo
  * A driver gave up an order before pickup (declined, timed out, or the shop asked for another). If nothing on the trip has
  * been collected or paid for yet, the whole trip is given up — a basket must not end up half with this
  * driver and half with someone else. Returns every order id that was released.
+ *
+ * `keep`: orders that stay with the driver whatever happens to the others (see keptOnTrip in
+ * driver-orders.service.ts) — saying no to an order added on the way must not cost them the one
+ * they accepted and are riding to.
  */
 export async function releaseTripSiblings(
   tripId: string | null | undefined,
   driverId: string,
   reason: "DECLINED" | "WATCHDOG_TIMEOUT" | "OFFER_EXPIRED" | "STAFF_REPLACED" | typeof NOT_ENOUGH_CASH,
+  keep: ReadonlySet<string> = new Set(),
 ): Promise<string[]> {
   if (!tripId) return [];
-  const siblings = await prisma.salesOrder.findMany({
+  const siblings = (await prisma.salesOrder.findMany({
     where: { deliveryTripId: tripId, assignedDriverId: driverId, status: { in: ACTIVE_DRIVER_ORDER_STATUSES } },
     select: { id: true, organizationId: true, status: true, declinedByDriverIds: true, externalOrderId: true, pickedUpAt: true, goodsPaymentMode: true,
       goodsPayments: { where: { driverId, refundStatus: null }, select: { id: true } } },
-  });
+  })).filter((order) => !keep.has(order.id));
   if (siblings.some((order) => order.status === SalesOrderStatus.OUT_FOR_DELIVERY || order.pickedUpAt || order.goodsPayments.length > 0)) {
     await refreshTrip(tripId);
     return [];

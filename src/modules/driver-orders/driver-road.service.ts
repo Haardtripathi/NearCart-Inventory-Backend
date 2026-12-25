@@ -294,7 +294,7 @@ export async function sweepLateDeliveries(now = Date.now()): Promise<{ warned: n
     const minutes = Math.round((now - order.pickedUpAt!.getTime()) / 60_000);
     void sendPushToDriver(driver.id, {
       title: `Order #${order.orderNumber} is still open`,
-      body: "Delivered? Slide to finish it. Still on the way? Tap \"Running late\" so the customer knows.",
+      body: "Delivered? Slide to finish it. Still on the way? Tap \"I'm late\" so the customer knows.",
       data: { type: "ORDER_LATE", orderId: order.id },
       channelId: "order_alert",
     }).catch(warn(`Could not nudge the driver of order ${order.id}`));

@@ -27,7 +27,9 @@ describe("notices", () => {
   it("reaches the shops and drivers around the place, and tells them when it ends", async () => {
     const [near, far] = [await createShop(nextArea()), await createShop(nextArea())];
     const [nearDriver, farDriver] = [await newDriver(near), await newDriver(far)];
-    const places = (await admin("get", "/places")).body.data.items;
+    // By name: the list shows 30 places, and other tests' shops are in the same database.
+    const { name } = await prisma.branch.findUniqueOrThrow({ where: { id: near.branchId } });
+    const places = (await admin("get", `/places?search=${encodeURIComponent(name)}`)).body.data.items;
     expect(places).toEqual(expect.arrayContaining([expect.objectContaining({ id: near.branchId })]));
 
     const created = await admin("post", "", {

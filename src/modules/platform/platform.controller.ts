@@ -7,6 +7,7 @@ import {
   listIndustries,
   listPlatformDrivers,
   listPlatformOrganizations,
+  setDriverLicenceDate,
   suspendPlatformDriver,
   updateIndustry,
   verifyPlatformDriver,
@@ -43,6 +44,10 @@ export async function getPlatformDriversController(req: Request, res: Response) 
 export async function verifyPlatformDriverController(req: Request, res: Response) {
   const data = await verifyPlatformDriver(req.auth!.userId, req.params.id!);
   return sendSuccess(res, 200, "Driver verified successfully", data);
+}
+
+export async function setDriverLicenceDateController(req: Request, res: Response) {
+  return sendSuccess(res, 200, "Licence saved", await setDriverLicenceDate(req.auth!.userId, req.params.id!, req.body.validUntil));
 }
 
 export async function suspendPlatformDriverController(req: Request, res: Response) {

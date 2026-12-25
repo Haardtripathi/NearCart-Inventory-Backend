@@ -11,12 +11,14 @@ import {
   getIndustriesController,
   getPlatformDriversController,
   getPlatformOrganizationsController,
+  setDriverLicenceDateController,
   suspendPlatformDriverController,
   updateIndustryController,
   verifyPlatformDriverController,
 } from "./platform.controller";
 import {
   createIndustrySchema,
+  driverLicenceSchema,
   industriesQuerySchema,
   platformDriversQuerySchema,
   resolveSosAlertSchema,
@@ -77,6 +79,13 @@ platformRouter.patch(
   requireRoles(UserRole.SUPER_ADMIN),
   validateRequest({ params: idParamSchema }),
   asyncHandler(verifyPlatformDriverController),
+);
+platformRouter.patch(
+  "/drivers/:id/licence",
+  authenticate,
+  requireRoles(UserRole.SUPER_ADMIN),
+  validateRequest({ params: idParamSchema, body: driverLicenceSchema }),
+  asyncHandler(setDriverLicenceDateController),
 );
 platformRouter.patch(
   "/drivers/:id/suspend",

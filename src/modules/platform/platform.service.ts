@@ -1,4 +1,4 @@
-import { AuditAction, DriverStatus, LanguageCode, Prisma } from "@prisma/client";
+import { AuditAction, DriverStatus, DriverVerificationStatus, LanguageCode, Prisma } from "@prisma/client";
 
 import { prisma } from "../../config/prisma";
 import type { LocaleContext } from "../../utils/localization";
@@ -17,6 +17,8 @@ import {
   releaseDriverPrePickupOrders,
 } from "../driver-orders/driver-orders.service";
 import { driverRatings } from "../drivers/driver-ratings.service";
+import { dayText, isoDate, licenceState, todayInIndia } from "../driver-verification/licence-validity";
+import { sendPushToDriver } from "../../services/push-notification.service";
 
 interface IndustryTranslationInput {
   language: LanguageCode;
@@ -241,16 +243,27 @@ function serializeDriver(driver: {
     licenseHolderName: driver.licenseHolderName,
     licenseDob: driver.licenseDob,
     licenseExpiry: driver.licenseExpiry,
+    licence: licenceState(driver),
     licenseVerified: driver.licenseVerified,
     licenseMatchScore: driver.licenseMatchScore,
     onboardingVerificationStatus: driver.onboardingVerificationStatus,
   };
 }
 
-export async function listPlatformDrivers(query: { page: number; limit: number; status?: DriverStatus }) {
+/** Drivers who can't go online because their licence has ended. The day is stored as text. */
+async function driversWithEndedLicence() {
+  const drivers = await prisma.driver.findMany({
+    where: { status: { not: DriverStatus.SUSPENDED }, licenseExpiry: { not: null } },
+    select: { id: true, vehicleType: true, licenseExpiry: true },
+  });
+  return drivers.filter((driver) => licenceState(driver)?.ended).map((driver) => driver.id);
+}
+
+export async function listPlatformDrivers(query: { page: number; limit: number; status?: DriverStatus; licence?: "ENDED" }) {
   const { page, limit, skip } = getPagination(query.page, query.limit);
   const where: Prisma.DriverWhereInput = {
     ...(query.status ? { status: query.status } : {}),
+    ...(query.licence ? { id: { in: await driversWithEndedLicence() } } : {}),
     // A driver who deleted the account is only a placeholder for past deliveries.
     NOT: { phone: { startsWith: DELETED_DRIVER_PHONE_PREFIX } },
   };
@@ -307,6 +320,44 @@ export async function verifyPlatformDriver(actorUserId: string, driverId: string
     void tellDriverAboutDecision(updated, driver.status === DriverStatus.SUSPENDED ? "ACTIVE_AGAIN" : "APPROVED");
   }
 
+  return serializeDriver(updated);
+}
+
+/** An admin looked at the licence and types until when it is valid: the reader sometimes gets it wrong. */
+export async function setDriverLicenceDate(actorUserId: string, driverId: string, validUntil: string) {
+  const driver = await getDriverOrThrow(driverId);
+  const endsOn = isoDate(validUntil);
+  if (!endsOn) throw ApiError.badRequest("Type the day like 20/05/2031.");
+  const wasEnded = licenceState(driver)?.ended ?? false;
+  const valid = endsOn >= todayInIndia();
+  const updated = await prisma.driver.update({
+    where: { id: driverId },
+    data: {
+      licenseExpiry: endsOn,
+      ...(valid
+        ? {
+            licenseVerified: true,
+            onboardingVerificationStatus: driver.vehiclePlateVerified ? DriverVerificationStatus.VERIFIED : DriverVerificationStatus.PENDING_VERIFICATION,
+          }
+        : { licenseVerified: false }),
+    },
+  });
+  await createAuditLog(prisma, {
+    actorUserId,
+    action: AuditAction.DRIVER_LICENSE_VERIFY,
+    entityType: "Driver",
+    entityId: driverId,
+    before: { licenseExpiry: driver.licenseExpiry },
+    after: { licenseExpiry: endsOn },
+  });
+  if (wasEnded && valid) {
+    void sendPushToDriver(driverId, {
+      title: "Your driving licence is fine",
+      body: `Valid until ${dayText(endsOn)}. You can go online again.`,
+      data: { type: "LICENCE_OK" },
+      channelId: "order_alert",
+    }).catch(() => undefined);
+  }
   return serializeDriver(updated);
 }
 

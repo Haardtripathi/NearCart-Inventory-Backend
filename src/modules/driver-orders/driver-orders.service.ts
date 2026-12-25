@@ -33,6 +33,7 @@ import {
   parseDeclinedDriverIds,
   returnOrderStock,
 } from "../sales-orders/sales-orders.service";
+import { licenceEndedMessage, licenceState } from "../driver-verification/licence-validity";
 import { ownDriverRating } from "../drivers/driver-ratings.service";
 
 export const driverOrderInclude = { items: true, branch: true, customer: true, organization: true, goodsPayments: true } satisfies Prisma.SalesOrderInclude;
@@ -1058,6 +1059,10 @@ export async function declineDriverOrder(
  * availability update into an error response.
  */
 export async function updateDriverAvailability(driverId: string, isAvailableForAssignment: boolean) {
+  if (isAvailableForAssignment) {
+    const licence = licenceState(await prisma.driver.findUniqueOrThrow({ where: { id: driverId }, select: { vehicleType: true, licenseExpiry: true } }));
+    if (licence?.ended) throw ApiError.conflict(licenceEndedMessage(licence.endsOn), { code: "LICENCE_ENDED" });
+  }
   const updated = await prisma.driver.update({
     where: { id: driverId },
     data: { isAvailableForAssignment },

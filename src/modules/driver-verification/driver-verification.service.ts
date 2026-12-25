@@ -5,8 +5,13 @@ import { getRedisClient } from "../../config/redis";
 import { ApiError } from "../../utils/ApiError";
 import { createAuditLog } from "../audit/audit.service";
 import { uploadImageToCloudinary } from "../uploads/uploads.service";
+import { isoDate, licenceState, todayInIndia } from "./licence-validity";
 import { nameSimilarity } from "../../services/google-places.service";
 import { assessVehiclePhoto, extractLicenseFields, type LicenseOcrResult } from "../../services/replicate.service";
+
+/** The photo says 2031-05-20, the driver may type 20/05/2031. */
+const sameDate = (a: string | null, b: string | null) =>
+  (isoDate(a) ?? normalizeForCompare(a)) === (isoDate(b) ?? normalizeForCompare(b));
 
 function normalizeForCompare(value: string | null | undefined): string {
   return (value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
@@ -84,6 +89,8 @@ export interface DriverVerificationStatusResult {
   licenseExpiry: string | null;
   licenseVerified: boolean;
   licenseMatchScore: number | null;
+  /** Until when the licence counts; null when the day can't be read. */
+  licence: ReturnType<typeof licenceState>;
   onboardingVerificationStatus: DriverVerificationStatus;
 }
 
@@ -112,6 +119,7 @@ export async function getDriverVerificationStatus(driverId: string): Promise<Dri
     licenseExpiry: driver.licenseExpiry,
     licenseVerified: driver.licenseVerified,
     licenseMatchScore: driver.licenseMatchScore,
+    licence: licenceState(driver),
     onboardingVerificationStatus: driver.onboardingVerificationStatus,
   };
 }
@@ -235,6 +243,8 @@ export interface ConfirmLicenseResult {
   verified: boolean;
   matchScore: number;
   mismatches: string[];
+  /** The licence is no longer valid: the day it ended. */
+  endedOn: string | null;
 }
 
 const MATCH_SCORE_VERIFIED_THRESHOLD = 0.75;
@@ -278,18 +288,26 @@ export async function confirmDriverLicense(
     },
     {
       field: "dob",
-      matches: normalizeForCompare(input.dob) === normalizeForCompare(ocr.extracted.dob),
+      matches: sameDate(input.dob, ocr.extracted.dob),
     },
     {
       field: "expiry",
-      matches: normalizeForCompare(input.expiry) === normalizeForCompare(ocr.extracted.expiry),
+      matches: sameDate(input.expiry, ocr.extracted.expiry),
     },
   ];
 
   const mismatches = fieldChecks.filter((check) => !check.matches).map((check) => check.field);
   const matchScore = (fieldChecks.length - mismatches.length) / fieldChecks.length;
   const requiredFieldsMatch = REQUIRED_MATCH_FIELDS.every((field) => !mismatches.includes(field));
-  const verified = ocr.clarityOk && requiredFieldsMatch && matchScore >= MATCH_SCORE_VERIFIED_THRESHOLD;
+
+  // A licence that has ended doesn't count, and typing a later day than the photo shows doesn't
+  // make it valid. When the photo was misread, an admin puts the day right (setDriverLicenceDate).
+  const today = todayInIndia();
+  const typed = isoDate(input.expiry);
+  const read = isoDate(ocr.extracted.expiry);
+  const expiry = typed && read && read < today && typed > read ? read : (typed ?? input.expiry);
+  const endedOn = isoDate(expiry) && expiry < today ? expiry : null;
+  const verified = ocr.clarityOk && requiredFieldsMatch && matchScore >= MATCH_SCORE_VERIFIED_THRESHOLD && !endedOn;
 
   const onboardingVerificationStatus =
     verified && driver.vehiclePlateVerified
@@ -305,7 +323,7 @@ export async function confirmDriverLicense(
       licenseNumber: input.licenseNumber,
       licenseHolderName: input.name,
       licenseDob: input.dob,
-      licenseExpiry: input.expiry,
+      licenseExpiry: expiry,
       licenseVerified: verified,
       licenseMatchScore: matchScore,
       onboardingVerificationStatus,
@@ -316,9 +334,9 @@ export async function confirmDriverLicense(
     action: AuditAction.DRIVER_LICENSE_VERIFY,
     entityType: "Driver",
     entityId: driverId,
-    after: { verified, matchScore, mismatches, onboardingVerificationStatus },
+    after: { verified, matchScore, mismatches, endedOn, onboardingVerificationStatus },
     meta: { driverId },
   });
 
-  return { verified, matchScore, mismatches };
+  return { verified, matchScore, mismatches, endedOn };
 }

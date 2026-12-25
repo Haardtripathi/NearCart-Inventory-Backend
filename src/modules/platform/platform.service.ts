@@ -17,7 +17,7 @@ import {
   releaseDriverPrePickupOrders,
 } from "../driver-orders/driver-orders.service";
 import { driverRatings } from "../drivers/driver-ratings.service";
-import { dayText, isoDate, licenceState, todayInIndia } from "../driver-verification/licence-validity";
+import { dayText, isoDate, isPedalCycle, licenceState, todayInIndia } from "../driver-verification/licence-validity";
 import { sendPushToDriver } from "../../services/push-notification.service";
 
 interface IndustryTranslationInput {
@@ -270,7 +270,7 @@ async function driverWarnings(drivers: Array<{ id: string; vehicleType: string; 
         driver.id,
         [
           ...same("licenseNumber", "Same licence number"),
-          ...same("vehicleNumber", "Same vehicle number"),
+          ...(isPedalCycle(driver.vehicleType) ? [] : same("vehicleNumber", "Same vehicle number")),
           ...(birthday18 && birthday18 > todayInIndia() ? ["Under 18, by the licence"] : []),
         ],
       ] as const;

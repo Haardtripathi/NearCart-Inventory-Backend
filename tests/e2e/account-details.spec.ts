@@ -104,11 +104,33 @@ describe("a driver's own details", () => {
   });
 
   it("needs a licence to go from a bicycle to a scooter", async () => {
-    await prisma.driver.update({ where: { id: driver.driverId }, data: { vehicleType: "Bicycle", vehicleNumber: "", licensePhotoUrl: null } });
+    await prisma.driver.update({ where: { id: driver.driverId }, data: { vehicleType: "Bicycle", vehicleNumber: "No number plate", licensePhotoUrl: null } });
     const refused = await save({ vehicleType: "Scooter", vehicleNumber: "GJ05XY9999" });
     expect([refused.status, refused.body.errors?.code]).toEqual([409, "LICENCE_NEEDED"]);
     await prisma.driver.update({ where: { id: driver.driverId }, data: { licensePhotoUrl: "https://example.com/licence.jpg" } });
+    expect((await save({ vehicleType: "Scooter" })).status).toBe(400);
     expect((await save({ vehicleType: "Scooter", vehicleNumber: "GJ05XY9999" })).status).toBe(200);
+    expect((await save({ vehicleType: "Bicycle" })).body.data.vehicleNumber).toBe("No number plate");
+  });
+});
+
+describe("a bicycle", () => {
+  const signUp = (vehicleType: string, vehicleNumber?: string) =>
+    request(app).post("/api/driver-auth/register").send({ fullName: "Cycle Rider", phone: phone(), password: DRIVER_PASSWORD, vehicleType, vehicleNumber });
+
+  it("needs no number plate and no licence", async () => {
+    expect((await signUp("Scooter")).status).toBe(400);
+    const signedUp = await signUp("Bicycle");
+    expect([signedUp.status, signedUp.body.driver.vehicleNumber]).toEqual([201, "No number plate"]);
+    const id = signedUp.body.driver.id as string;
+    const status = async () => (await as(signedUp.body.verificationToken, "get", "/driver/verification/status")).body.data;
+    expect(await status()).toMatchObject({ needsLicence: false, documentsOnFile: false });
+    await prisma.driver.update({ where: { id }, data: { vehiclePhotoUrl: "https://example.com/cycle.jpg" } });
+    expect(await status()).toMatchObject({ documentsOnFile: true });
+    // Two bicycles are not "the same vehicle".
+    await signUp("Bicycle");
+    const list = await as(admin, "get", "/platform/drivers?limit=100&status=PENDING_VERIFICATION");
+    expect(list.body.data.items.find((item: { id: string }) => item.id === id).warnings).toEqual([]);
   });
 });
 

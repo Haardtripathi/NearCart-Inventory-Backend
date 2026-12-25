@@ -6,7 +6,7 @@ import { ApiError } from "../../utils/ApiError";
 import { accountPhoneVariants } from "../../utils/phone";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { createAuditLog } from "../audit/audit.service";
-import { isPedalCycle } from "../driver-verification/licence-validity";
+import { isPedalCycle, NO_PLATE } from "../driver-verification/licence-validity";
 import { deleteCloudinaryImage } from "../uploads/uploads.service";
 import { serializeDriver } from "./driver-auth.service";
 
@@ -19,17 +19,18 @@ const plate = (text: string) => text.replace(/[^a-z0-9]/gi, "").toUpperCase();
  */
 export async function updateDriverDetails(driverId: string, input: { phone?: string; vehicleType?: string; vehicleNumber?: string }) {
   const driver = await prisma.driver.findUniqueOrThrow({ where: { id: driverId } });
+  const vehicleType = input.vehicleType ?? driver.vehicleType;
   const next = {
     phone: input.phone ?? driver.phone,
-    vehicleType: input.vehicleType ?? driver.vehicleType,
-    vehicleNumber: input.vehicleNumber ?? driver.vehicleNumber,
+    vehicleType,
+    vehicleNumber: isPedalCycle(vehicleType) ? NO_PLATE : (input.vehicleNumber ?? driver.vehicleNumber),
   };
   const newPhone = next.phone !== driver.phone;
   const newVehicle = next.vehicleType !== driver.vehicleType || plate(next.vehicleNumber) !== plate(driver.vehicleNumber);
   if (!newPhone && !newVehicle && next.vehicleNumber === driver.vehicleNumber) return serializeDriver(driver);
 
   if (!isPedalCycle(next.vehicleType)) {
-    if (!plate(next.vehicleNumber)) throw ApiError.badRequest("Type the number on the number plate.");
+    if (!plate(next.vehicleNumber) || next.vehicleNumber === NO_PLATE) throw ApiError.badRequest("Type the number on the number plate.");
     if (newVehicle && isPedalCycle(driver.vehicleType) && !driver.licensePhotoUrl) {
       throw ApiError.conflict("You need a driving licence for this vehicle. Add a photo of it under Documents first.", { code: "LICENCE_NEEDED" });
     }

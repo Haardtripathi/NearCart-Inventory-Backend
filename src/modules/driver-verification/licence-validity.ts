@@ -18,6 +18,9 @@ export function isoDate(text: string | null | undefined): string | null {
 
 export const dayText = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+/** What a bicycle has where other vehicles have a number. */
+export const NO_PLATE = "No number plate";
+
 export const isPedalCycle = (vehicleType: string) => /cycle/i.test(vehicleType) && !/motor/i.test(vehicleType);
 
 /** null: no date we can read (nobody is stopped for that), or a vehicle without a licence. */

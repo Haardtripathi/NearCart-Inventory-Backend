@@ -17,6 +17,7 @@ import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { removeDeviceToken } from "../../services/device-tokens.service";
 import { tellAdminsAboutWaitingDriver } from "../../services/driver-notices.service";
 import { createAuditLog } from "../audit/audit.service";
+import { isPedalCycle, NO_PLATE } from "../driver-verification/licence-validity";
 import { redeemDriverShopCode } from "../drivers/driver-shop.service";
 
 interface RegisterDriverInput {
@@ -134,7 +135,7 @@ export async function registerDriver(input: RegisterDriverInput) {
             email: email ?? null,
             passwordHash,
             vehicleType: input.vehicleType.trim(),
-            vehicleNumber: input.vehicleNumber.trim(),
+            vehicleNumber: isPedalCycle(input.vehicleType) ? NO_PLATE : input.vehicleNumber.trim(),
             status: DriverStatus.PENDING_VERIFICATION,
           },
         });

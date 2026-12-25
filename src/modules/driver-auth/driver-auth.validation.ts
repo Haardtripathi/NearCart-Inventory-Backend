@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { INDIAN_MOBILE_MESSAGE, toAccountPhone } from "../../utils/phone";
+import { isPedalCycle } from "../driver-verification/licence-validity";
 import { deviceTokenSchema, optionalEmailSchema, trimmedString } from "../../utils/validation";
 
 const accountPhoneSchema = trimmedString
@@ -13,7 +14,8 @@ export const registerDriverSchema = z.object({
   email: optionalEmailSchema,
   password: z.string().min(8),
   vehicleType: trimmedString,
-  vehicleNumber: trimmedString,
+  // A bicycle has none.
+  vehicleNumber: z.string().trim().max(40).default(""),
   // Optional one-time store code from a shop (2026-09-24): makes this a shop-owned driver. Blank
   // is treated as not given.
   storeCode: z.preprocess(
@@ -25,13 +27,12 @@ export const registerDriverSchema = z.object({
       .pipe(z.string().regex(/^[A-Z0-9]{6}$/, "Store code is 6 letters/numbers"))
       .optional(),
   ),
-});
+}).refine((value) => isPedalCycle(value.vehicleType) || value.vehicleNumber !== "", { path: ["vehicleNumber"], message: "Type the number on the number plate" });
 
 export const updateDriverDetailsSchema = z.object({
   phone: accountPhoneSchema.optional(),
   vehicleType: trimmedString.pipe(z.string().max(40)).optional(),
-  // A bicycle has none.
-  vehicleNumber: z.string().trim().max(20).optional(),
+  vehicleNumber: z.string().trim().max(40).optional(),
 });
 
 export const loginDriverSchema = z

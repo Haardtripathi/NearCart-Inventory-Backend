@@ -5,7 +5,7 @@ import { getRedisClient } from "../../config/redis";
 import { ApiError } from "../../utils/ApiError";
 import { createAuditLog } from "../audit/audit.service";
 import { uploadImageToCloudinary } from "../uploads/uploads.service";
-import { isoDate, licenceState, todayInIndia } from "./licence-validity";
+import { isoDate, isPedalCycle, licenceState, todayInIndia } from "./licence-validity";
 import { nameSimilarity } from "../../services/google-places.service";
 import { assessVehiclePhoto, extractLicenseFields, type LicenseOcrResult } from "../../services/replicate.service";
 
@@ -92,6 +92,9 @@ export interface DriverVerificationStatusResult {
   /** Until when the licence counts; null when the day can't be read. */
   licence: ReturnType<typeof licenceState>;
   onboardingVerificationStatus: DriverVerificationStatus;
+  needsLicence: boolean;
+  /** Every photo this driver has to give is here: a new phone need not ask again. */
+  documentsOnFile: boolean;
 }
 
 /**
@@ -121,6 +124,8 @@ export async function getDriverVerificationStatus(driverId: string): Promise<Dri
     licenseMatchScore: driver.licenseMatchScore,
     licence: licenceState(driver),
     onboardingVerificationStatus: driver.onboardingVerificationStatus,
+    needsLicence: !isPedalCycle(driver.vehicleType),
+    documentsOnFile: Boolean(driver.vehiclePhotoUrl && (driver.licensePhotoUrl || isPedalCycle(driver.vehicleType))),
   };
 }
 
@@ -148,10 +153,12 @@ export async function verifyDriverVehiclePhoto(
   });
 
   const assessment = await assessVehiclePhoto(upload.url);
-  const verified = assessment.clarityOk && assessment.plateDetected;
+  const cycle = isPedalCycle(driver.vehicleType);
+  // A bicycle has no number plate, and its rider needs no licence.
+  const verified = assessment.clarityOk && (cycle || assessment.plateDetected);
 
   const onboardingVerificationStatus =
-    verified && driver.licenseVerified
+    verified && (cycle || driver.licenseVerified)
       ? DriverVerificationStatus.VERIFIED
       : verified
         ? DriverVerificationStatus.PENDING_VERIFICATION

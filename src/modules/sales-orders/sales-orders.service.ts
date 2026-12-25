@@ -2690,6 +2690,7 @@ export async function acceptPartialFulfilment(
   organizationId: string,
   orderId: string,
   revisedPayment?: RevisedPaymentInput | null,
+  options: { agreedInAdvance?: boolean } = {},
 ) {
   const order = await getSalesOrderById(organizationId, orderId);
   const proposal = parsePartialFulfilment(order.deliveryAddress);
@@ -2736,8 +2737,15 @@ export async function acceptPartialFulfilment(
     meta: {
       source: "marketplace_bridge",
       note: "Customer accepted the revised order — awaiting the shop's confirmation",
+      agreedInAdvance: options.agreedInAdvance ?? false,
     },
   });
+
+  if (options.agreedInAdvance) {
+    // No time passed since the shop said what it has, so its proposal is its confirmation.
+    const confirmed = await confirmAsProposer(organizationId, orderId);
+    if (confirmed) return confirmed;
+  }
 
   void notifyStaffOfPartialResponse(organizationId, accepted, "ACCEPTED");
 
@@ -2751,6 +2759,21 @@ export async function acceptPartialFulfilment(
   }
 
   return accepted;
+}
+
+/** Null when it can't be confirmed right now (stock sold meanwhile): the shop is then asked as usual. */
+async function confirmAsProposer(organizationId: string, orderId: string) {
+  try {
+    const proposed = await prisma.auditLog.findFirst({
+      where: { entityType: "SalesOrder", entityId: orderId, action: AuditAction.ORDER_PARTIAL_PROPOSE },
+      orderBy: { createdAt: "desc" },
+      select: { actorUserId: true },
+    });
+    return proposed?.actorUserId ? await confirmSalesOrder(organizationId, orderId, proposed.actorUserId) : null;
+  } catch (error) {
+    console.warn(`[sales-orders] Could not confirm order ${orderId} right after its customer's advance yes`, error);
+    return null;
+  }
 }
 
 /**

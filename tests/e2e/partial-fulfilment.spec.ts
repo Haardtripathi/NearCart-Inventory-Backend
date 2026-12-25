@@ -498,3 +498,35 @@ describe("partial fulfilment: expiry and the confirmation sweep", () => {
     expect(await countSaleMovements(scenario.orderId)).toBe(0);
   });
 });
+
+describe("partial fulfilment: the customer agreed at checkout", () => {
+  const respondInAdvance = (scenario: Scenario) =>
+    request(app)
+      .post(`/api/internal/marketplace/organizations/${scenario.organizationId}/sales-orders/by-external/${scenario.externalOrderId}/partial-response`)
+      .set("x-internal-service-token", INTERNAL_TOKEN)
+      .send({ accepted: true, agreedInAdvance: true });
+
+  it("confirms the smaller order at once, with stock taken for what is left", async () => {
+    const scenario = await setupBridgedOrder();
+    await proposePartial(scenario, [{ salesOrderItemId: scenario.items[1]!.id, availableQuantity: 0 }]);
+
+    const response = await respondInAdvance(scenario);
+    expect(response.status).toBe(200);
+    expect(response.body.data).toMatchObject({ applied: true, status: "CONFIRMED" });
+
+    const stored = await prisma.salesOrder.findUniqueOrThrow({ where: { id: scenario.orderId }, include: { items: true } });
+    expect(stored).toMatchObject({ status: "CONFIRMED", confirmedById: expect.any(String) });
+    expect(stored.items).toHaveLength(1);
+    expect(await countSaleMovements(scenario.orderId)).toBe(1);
+    expect((await getOrderDetail(scenario)).body.data.partialFulfilment.state).toBe("ACCEPTED");
+  });
+
+  it("asks the shop to confirm when that can't happen at once", async () => {
+    const scenario = await setupBridgedOrder();
+    await proposePartial(scenario, [{ salesOrderItemId: scenario.items[1]!.id, availableQuantity: 0 }]);
+    await prisma.auditLog.deleteMany({ where: { entityId: scenario.orderId, action: "ORDER_PARTIAL_PROPOSE" } }); // nobody to confirm for
+
+    expect((await respondInAdvance(scenario)).body.data).toMatchObject({ applied: true, status: "PENDING" });
+    expect((await getOrderDetail(scenario)).body.data.partialFulfilment.state).toBe("CUSTOMER_ACCEPTED");
+  });
+});

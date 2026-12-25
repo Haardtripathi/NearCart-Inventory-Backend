@@ -217,6 +217,8 @@ const revisedPaymentSchema = z.object({
 
 export const partialFulfilmentResponseSchema = z.object({
   accepted: z.boolean(),
+  /** The customer chose "send the rest" at checkout: nobody was asked, and the shop needn't confirm again. */
+  agreedInAdvance: z.boolean().optional(),
   revisedPayment: revisedPaymentSchema.nullable().optional(),
 });
 

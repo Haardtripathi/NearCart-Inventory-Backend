@@ -15,7 +15,7 @@ import { sendOtp, sendPasswordCode, verifyOtp } from "../../utils/otp";
 import { accountPhoneVariants, toAccountPhone } from "../../utils/phone";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { keepOnlyDeviceToken, removeDeviceToken } from "../../services/device-tokens.service";
-import { tellAdminsAboutWaitingDriver } from "../../services/driver-notices.service";
+import { tellAdminsAboutWaitingDriver, tellOtherPhones } from "../../services/driver-notices.service";
 import { createAuditLog } from "../audit/audit.service";
 import { isPedalCycle, NO_PLATE } from "../driver-verification/licence-validity";
 import { redeemDriverShopCode } from "../drivers/driver-shop.service";
@@ -217,6 +217,15 @@ export async function loginDriver(input: LoginDriverInput) {
     );
   }
 
+  // One phone at a time: with two, offers ring on both and the driver seems to jump between them.
+  const otherPhones = await prisma.deviceToken.findMany({ where: { ownerType: "DRIVER", ownerId: driver.id }, select: { expoPushToken: true } });
+  await prisma.$transaction([
+    prisma.driver.update({ where: { id: driver.id }, data: { loginsValidFrom: new Date() } }),
+    prisma.driverRefreshToken.deleteMany({ where: { driverId: driver.id } }),
+    prisma.deviceToken.deleteMany({ where: { ownerType: "DRIVER", ownerId: driver.id } }),
+  ]);
+  // On the very first login the only phone known is this one, from the sign-up.
+  if (driver.loginsValidFrom) tellOtherPhones(otherPhones.map((phone) => phone.expoPushToken));
   const token = signDriverAuthToken({ driverId: driver.id });
   const refreshToken = await createDriverRefreshSession(driver.id);
 
@@ -358,7 +367,7 @@ export async function resetDriverPasswordWithCode(input: { email: string; code: 
 
   const passwordHash = await bcrypt.hash(input.password, 12);
   await prisma.$transaction([
-    prisma.driver.update({ where: { id: driver.id }, data: { passwordHash, passwordChangedAt: new Date(), emailVerified: true } }),
+    prisma.driver.update({ where: { id: driver.id }, data: { passwordHash, loginsValidFrom: new Date(), emailVerified: true } }),
     prisma.driverRefreshToken.deleteMany({ where: { driverId: driver.id } }),
   ]);
   await keepOnlyDeviceToken("DRIVER", driver.id);
@@ -379,7 +388,7 @@ export async function changeDriverPassword(driverId: string, input: { currentPas
 
   const passwordHash = await bcrypt.hash(input.newPassword, 12);
   await prisma.$transaction([
-    prisma.driver.update({ where: { id: driverId }, data: { passwordHash, passwordChangedAt: new Date() } }),
+    prisma.driver.update({ where: { id: driverId }, data: { passwordHash, loginsValidFrom: new Date() } }),
     prisma.driverRefreshToken.deleteMany({ where: { driverId } }),
   ]);
   await keepOnlyDeviceToken("DRIVER", driverId, input.expoPushToken);

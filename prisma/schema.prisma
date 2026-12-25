@@ -1585,8 +1585,8 @@ model Driver {
   phone                        String                   @unique
   email                        String?                  @unique
   passwordHash                 String
-  /// A login from before this ends, on every phone.
-  passwordChangedAt            DateTime?
+  /// Logins from before this have ended: the driver logged in on another phone, or changed the password.
+  loginsValidFrom              DateTime?
   vehicleType                  String
   vehicleNumber                String
   status                       DriverStatus             @default(PENDING_VERIFICATION)

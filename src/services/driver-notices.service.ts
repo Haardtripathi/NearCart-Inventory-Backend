@@ -1,6 +1,6 @@
 import { prisma } from "../config/prisma";
 import { renderNoticeEmail, sendMail } from "../utils/mailer";
-import { sendPushToAdmins, sendPushToDriver } from "./push-notification.service";
+import { sendPushToAdmins, sendPushToDriver, sendPushToTokens } from "./push-notification.service";
 
 /** The sign-up and the admin's decision are already saved: a message that fails must not undo them. */
 function warn(about: string) {
@@ -52,6 +52,18 @@ export async function tellAdminsAboutUncheckedPhoto(driver: { id: string; fullNa
     body: `The automatic check is down. Open Drivers to see the new ${what} photo${what === "licence" ? " and set until when it is valid" : ""}.`,
     data: { type: "DRIVER_WAITING", driverId: driver.id },
   }).catch(warn(`Could not push about the ${what} photo of driver ${driver.id}`));
+}
+
+/** The phones a driver is logged out on, because the account was opened on a new one. */
+export function tellOtherPhones(tokens: string[]) {
+  if (!tokens.length) return;
+  void sendPushToTokens({
+    tokens,
+    title: "Logged in on another phone",
+    body: "This phone gets no more orders. Not you? Log in here and change your password.",
+    data: { type: "DRIVER_ACCOUNT" },
+    channelId: "order_alert",
+  }).catch(warn("Could not push about a login on another phone"));
 }
 
 /** Tells a driver what the admin decided, on their phone and by email. */

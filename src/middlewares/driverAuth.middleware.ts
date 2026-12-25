@@ -6,6 +6,9 @@ import { ApiError } from "../utils/ApiError";
 import { isOlderThanPassword } from "../utils/jwt";
 import { verifyDriverAuthToken, verifyDriverVerificationPendingToken } from "../utils/driverJwt";
 
+/** The Driver app shows this on its login screen (its lib/axios.ts looks for the start of it). */
+const LOGIN_ENDED = "You were logged out because this account was opened on another phone, or the password was changed.";
+
 /**
  * Mirrors middlewares/auth.middleware.ts's `authenticate`, but for the driver-app JWT flow
  * (a Driver is not a User — see prisma schema + modules/driver-auth). Only VERIFIED drivers may
@@ -25,14 +28,14 @@ export async function authenticateDriver(req: Request, _res: Response, next: Nex
 
     const driver = await prisma.driver.findUnique({
       where: { id: payload.driverId },
-      select: { id: true, status: true, passwordChangedAt: true },
+      select: { id: true, status: true, loginsValidFrom: true },
     });
 
     if (!driver) {
       throw ApiError.unauthorized("Driver account not found");
     }
-    if (isOlderThanPassword(payload, driver.passwordChangedAt)) {
-      throw ApiError.unauthorized("Your password was changed. Please log in again.");
+    if (isOlderThanPassword(payload, driver.loginsValidFrom)) {
+      throw ApiError.unauthorized(LOGIN_ENDED);
     }
 
     if (driver.status !== DriverStatus.VERIFIED) {
@@ -76,14 +79,14 @@ export async function authenticateDriverForVerification(req: Request, _res: Resp
     const payload = verifyDriverAuthToken(token);
     const driver = await prisma.driver.findUnique({
       where: { id: payload.driverId },
-      select: { id: true, status: true, passwordChangedAt: true },
+      select: { id: true, status: true, loginsValidFrom: true },
     });
 
     if (!driver) {
       return next(ApiError.unauthorized("Driver account not found"));
     }
-    if (isOlderThanPassword(payload, driver.passwordChangedAt)) {
-      return next(ApiError.unauthorized("Your password was changed. Please log in again."));
+    if (isOlderThanPassword(payload, driver.loginsValidFrom)) {
+      return next(ApiError.unauthorized(LOGIN_ENDED));
     }
 
     if (driver.status !== DriverStatus.VERIFIED) {

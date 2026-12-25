@@ -289,6 +289,8 @@ enum NotificationLogType {
   GOODS_PAYMENT
   // NearCart's admin approved the shop's listing, or turned it down. TEXT column, so no DDL.
   SHOP_LISTING
+  // NearCart closed the shop for the day because orders went unanswered. TEXT column, so no DDL.
+  SHOP_AUTO_CLOSED
 }
 
 model NotificationLog {

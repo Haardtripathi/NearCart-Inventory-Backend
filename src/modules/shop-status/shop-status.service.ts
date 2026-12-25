@@ -6,7 +6,7 @@ import { ApiError } from "../../utils/ApiError";
 import { normalizeBranchAccess, resolveBranchFilter } from "../../utils/branchAccess";
 import { createAuditLog } from "../audit/audit.service";
 import { listingGaps, listingMissingError, syncNearCartListings } from "./nearcart-listing.service";
-import type { UpdateShopStatusInput } from "./shop-status.validation";
+import type { UpdateShopScheduleInput, UpdateShopStatusInput } from "./shop-status.validation";
 
 /**
  * Daily "is the shop open today" switch, proxied to NearCart.
@@ -37,6 +37,16 @@ interface ShopStatusItem {
   todayStatusUpdatedAt: string | null;
   openingTime?: string | null;
   closingTime?: string | null;
+  /** The rest comes from NearCart as it is: see its utils/shop-availability.ts. Absent on older builds. */
+  takingOrders?: boolean;
+  openNote?: string | null;
+  closedKind?: "TODAY" | "PLANNED" | "PAUSED" | "BREAK" | "HOURS" | null;
+  hoursText?: string | null;
+  breakStart?: string | null;
+  breakEnd?: string | null;
+  weeklyOffDays?: number[];
+  holidays?: Array<{ from: string; to: string; reason?: string }>;
+  pausedUntil?: string | null;
   /** PENDING = waiting for the NearCart admin, hidden from customers. Absent on older NearCart builds. */
   approvalStatus?: "PENDING" | "APPROVED" | "REJECTED";
   updatedAt?: string;
@@ -46,19 +56,21 @@ const NEARCART_TIMEOUT_MS = 8000;
 const UNREACHABLE_MESSAGE = "Couldn't reach the NearCart marketplace. Try again.";
 const NOT_LINKED_MESSAGE = "This shop isn't listed on NearCart yet.";
 const TODAY_STATUS_PATH = "/api/internal/shops/today-status";
+const SCHEDULE_PATH = "/api/internal/shops/schedule";
 const NEARCART_NOT_LINKED_CODE = "SHOP_NOT_LINKED";
 
 async function callNearCart(
   method: "GET" | "PATCH",
   query: Record<string, string | undefined>,
   body?: Record<string, unknown>,
+  path = TODAY_STATUS_PATH,
 ): Promise<{ status: number; items: ShopStatusItem[] }> {
   if (!env.NEARCART_SERVICE_URL || !env.MARKETPLACE_INTERNAL_TOKEN) {
     console.warn("[shop-status] NearCart service URL/token not configured — cannot reach the marketplace.");
     throw ApiError.serviceUnavailable(UNREACHABLE_MESSAGE);
   }
 
-  const url = new URL(TODAY_STATUS_PATH, env.NEARCART_SERVICE_URL);
+  const url = new URL(path, env.NEARCART_SERVICE_URL);
   for (const [key, value] of Object.entries(query)) {
     if (value) {
       url.searchParams.set(key, value);
@@ -77,7 +89,7 @@ async function callNearCart(
       signal: AbortSignal.timeout(NEARCART_TIMEOUT_MS),
     });
   } catch (error) {
-    console.warn(`[shop-status] ${method} ${TODAY_STATUS_PATH} failed to reach NearCart`, error);
+    console.warn(`[shop-status] ${method} ${path} failed to reach NearCart`, error);
     throw ApiError.serviceUnavailable(UNREACHABLE_MESSAGE);
   }
 
@@ -94,7 +106,7 @@ async function callNearCart(
   if (!response.ok) {
     // Anything else (403 token mismatch, 5xx, a NearCart build that predates these endpoints…) is
     // an integration fault the shop owner can't act on — log the real status, show the calm one.
-    console.warn(`[shop-status] NearCart returned ${response.status} for ${method} ${TODAY_STATUS_PATH}`);
+    console.warn(`[shop-status] NearCart returned ${response.status} for ${method} ${path}`);
     throw ApiError.serviceUnavailable(UNREACHABLE_MESSAGE);
   }
 
@@ -102,7 +114,7 @@ async function callNearCart(
     const payload = (await response.json()) as { items?: ShopStatusItem[] };
     return { status: response.status, items: Array.isArray(payload.items) ? payload.items : [] };
   } catch (error) {
-    console.warn(`[shop-status] NearCart sent an unreadable ${method} ${TODAY_STATUS_PATH} response`, error);
+    console.warn(`[shop-status] NearCart sent an unreadable ${method} ${path} response`, error);
     throw ApiError.serviceUnavailable(UNREACHABLE_MESSAGE);
   }
 }
@@ -240,13 +252,9 @@ function canUpdateAllListed(membershipBranchAccess: unknown | undefined, request
   return resolveScope(membershipBranchAccess, undefined).allowedBranchIds === undefined;
 }
 
-export async function updateShopStatus(
-  organizationId: string,
-  actorUserId: string,
-  membershipBranchAccess: unknown | undefined,
-  input: UpdateShopStatusInput,
-) {
-  const scope = resolveScope(membershipBranchAccess, input.branchId);
+/** One branch, or everything the caller may switch at once. Several-but-not-all is refused. */
+function resolveUpdateBranch(membershipBranchAccess: unknown | undefined, requestedBranchId: string | undefined, action: string) {
+  const scope = resolveScope(membershipBranchAccess, requestedBranchId);
 
   // NearCart's PATCH updates every shop matching (org, branch?) — a caller limited to several
   // branches can't be expressed as one such call, so they must say which branch they mean rather
@@ -254,31 +262,29 @@ export async function updateShopStatus(
   if (scope.allowedBranchIds) {
     const access = normalizeBranchAccess(membershipBranchAccess);
     throw ApiError.badRequest(
-      access.branchIds.length === 0
-        ? "You do not have access to any branch"
-        : "Choose a branch to open or close",
+      access.branchIds.length === 0 ? "You do not have access to any branch" : `Choose a branch to ${action}`,
     );
   }
 
+  return scope.branchId;
+}
+
+/** The change itself: what it was, the PATCH, and a line in the audit log per shop. */
+async function patchShops(
+  organizationId: string,
+  actorUserId: string | null,
+  branchId: string | undefined,
+  path: string,
+  body: Record<string, unknown>,
+  audited: (item: ShopStatusItem) => Record<string, unknown>,
+) {
   // Snapshot for the audit trail's `before` — best-effort; the PATCH below is the real action.
-  const before = await callNearCart("GET", { organizationId, branchId: scope.branchId });
+  const before = await callNearCart("GET", { organizationId, branchId });
   if (before.status === 404 || before.items.length === 0) {
     throw ApiError.notFound(NOT_LINKED_MESSAGE);
   }
 
-  const reason = input.isOpen ? undefined : input.reason?.trim() || undefined;
-  const result = await callNearCart(
-    "PATCH",
-    {},
-    {
-      organizationId,
-      ...(scope.branchId ? { branchId: scope.branchId } : {}),
-      isOpen: input.isOpen,
-      ...(reason ? { reason } : {}),
-      ...(input.isOpen && input.openingTime ? { openingTime: input.openingTime } : {}),
-      ...(input.isOpen && input.closingTime ? { closingTime: input.closingTime } : {}),
-    },
-  );
+  const result = await callNearCart("PATCH", {}, { organizationId, ...(branchId ? { branchId } : {}), ...body }, path);
 
   if (result.status === 404 || result.items.length === 0) {
     throw ApiError.notFound(NOT_LINKED_MESSAGE);
@@ -296,11 +302,9 @@ export async function updateShopStatus(
         action: AuditAction.UPDATE,
         entityType: "ShopTodayStatus",
         entityId: item.shopId,
-        before: previous
-          ? { todayStatus: previous.todayStatus, todayStatusReason: previous.todayStatusReason }
-          : null,
-        after: { todayStatus: item.todayStatus, todayStatusReason: item.todayStatusReason },
-        meta: { shopName: item.name, branchId: scope.branchId ?? null, source: "NEARCART_MARKETPLACE" },
+        before: previous ? audited(previous) : null,
+        after: audited(item),
+        meta: { shopName: item.name, branchId: branchId ?? null, source: "NEARCART_MARKETPLACE" },
       });
     }
   } catch (error) {
@@ -308,4 +312,53 @@ export async function updateShopStatus(
   }
 
   return { items: result.items };
+}
+
+const statusAudit = (item: ShopStatusItem) => ({ todayStatus: item.todayStatus, todayStatusReason: item.todayStatusReason });
+
+export async function updateShopStatus(
+  organizationId: string,
+  actorUserId: string,
+  membershipBranchAccess: unknown | undefined,
+  input: UpdateShopStatusInput,
+) {
+  const branchId = resolveUpdateBranch(membershipBranchAccess, input.branchId, "open or close");
+  const reason = input.isOpen ? undefined : input.reason?.trim() || undefined;
+
+  return patchShops(organizationId, actorUserId, branchId, TODAY_STATUS_PATH, {
+    isOpen: input.isOpen,
+    ...(reason ? { reason } : {}),
+    ...(input.isOpen && input.openingTime ? { openingTime: input.openingTime } : {}),
+    ...(input.isOpen && input.closingTime ? { closingTime: input.closingTime } : {}),
+  }, statusAudit);
+}
+
+/** Daily break, weekly days off, holidays, and "no orders for 30 minutes". */
+export async function updateShopSchedule(
+  organizationId: string,
+  actorUserId: string,
+  membershipBranchAccess: unknown | undefined,
+  { branchId: requestedBranchId, ...changes }: UpdateShopScheduleInput,
+) {
+  const branchId = resolveUpdateBranch(membershipBranchAccess, requestedBranchId, "change its hours");
+  return patchShops(organizationId, actorUserId, branchId, SCHEDULE_PATH, changes, (item) => ({
+    breakStart: item.breakStart ?? null,
+    breakEnd: item.breakEnd ?? null,
+    weeklyOffDays: item.weeklyOffDays ?? [],
+    holidays: item.holidays ?? [],
+    pausedUntil: item.pausedUntil ?? null,
+  }));
+}
+
+export const NOT_ANSWERING_REASON = "The shop isn't answering orders right now";
+
+/**
+ * Closes a branch whose customers get no answer (the owner forgot to close, or the phone is off), so
+ * the next customer doesn't wait ten minutes for nothing. Returns whether it closed anything.
+ */
+export async function closeShopNotAnswering(organizationId: string, branchId: string): Promise<boolean> {
+  const { items } = await callNearCart("GET", { organizationId, branchId });
+  if (!items.some((item) => item.todayStatus === "OPEN")) return false;
+  await patchShops(organizationId, null, branchId, TODAY_STATUS_PATH, { isOpen: false, reason: NOT_ANSWERING_REASON }, statusAudit);
+  return true;
 }

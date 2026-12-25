@@ -1,10 +1,13 @@
 import { schedule } from "node-cron";
 import { SalesOrderStatus } from "@prisma/client";
 
+import { env } from "../config/env";
 import { prisma } from "../config/prisma";
 import { MANAGER_ROLES } from "../constants/roles";
 import { releaseExpiredAddItems } from "../modules/sales-orders/add-items.service";
+import { closeShopNotAnswering } from "../modules/shop-status/shop-status.service";
 import { expirePartialFulfilment, rejectSalesOrder } from "../modules/sales-orders/sales-orders.service";
+import { recordNotificationLog } from "../modules/notifications/notifications.service";
 import { sendPushToOrgStaff } from "../services/push-notification.service";
 import { parsePartialFulfilment } from "../utils/partialFulfilment";
 import { parsePhotoItems } from "../utils/photoItems";
@@ -59,7 +62,7 @@ let sweepInFlight = false;
  * tests/manual verification without waiting for the schedule to tick.
  */
 export async function sweepExpiredPendingOrders(): Promise<{ processed: number; failed: number }> {
-  let overdue: Array<{ id: string; organizationId: string; deliveryAddress: unknown; photoItems: unknown }>;
+  let overdue: Array<{ id: string; organizationId: string; branchId: string; deliveryAddress: unknown; photoItems: unknown }>;
 
   try {
     // Bug fixed 2026-07-27 (found via live end-to-end test): this query previously ran
@@ -74,7 +77,7 @@ export async function sweepExpiredPendingOrders(): Promise<{ processed: number; 
         status: SalesOrderStatus.PENDING,
         confirmationDeadlineAt: { lt: new Date() },
       },
-      select: { id: true, organizationId: true, deliveryAddress: true, photoItems: true },
+      select: { id: true, organizationId: true, branchId: true, deliveryAddress: true, photoItems: true },
       // Oldest deadline first, so a backlog drains in the order customers have been waiting
       // rather than in whatever order the storage engine happens to return.
       orderBy: { confirmationDeadlineAt: "asc" },
@@ -89,6 +92,7 @@ export async function sweepExpiredPendingOrders(): Promise<{ processed: number; 
   let failed = 0;
 
   const now = Date.now();
+  const unansweredBranches = new Map<string, string>();
 
   for (const order of overdue) {
     try {
@@ -118,6 +122,7 @@ export async function sweepExpiredPendingOrders(): Promise<{ processed: number; 
       }
 
       await rejectSalesOrder(order.organizationId, order.id, null, AUTO_CANCEL_REASON, { autoCancelled: true });
+      unansweredBranches.set(order.branchId, order.organizationId);
       processed += 1;
     } catch (error) {
       // One bad row (e.g. a concurrent staff confirm/reject racing this same order) must never
@@ -127,6 +132,12 @@ export async function sweepExpiredPendingOrders(): Promise<{ processed: number; 
     }
   }
 
+  for (const [branchId, organizationId] of unansweredBranches) {
+    await closeIfNotAnswering(organizationId, branchId).catch((error) =>
+      console.warn(`[order-confirmation-sweep] Could not close branch ${branchId} after unanswered orders`, error),
+    );
+  }
+
   if (processed > 0 || failed > 0) {
     console.log(
       `[order-confirmation-sweep] Processed ${processed} auto-cancellation(s), ${failed} failure(s).`,
@@ -134,6 +145,30 @@ export async function sweepExpiredPendingOrders(): Promise<{ processed: number; 
   }
 
   return { processed, failed };
+}
+
+const UNANSWERED_WITHIN_MS = 3 * 60 * 60_000;
+
+/** The branch's newest customer orders all ran out unanswered: close it for the day and say so. */
+async function closeIfNotAnswering(organizationId: string, branchId: string): Promise<void> {
+  const limit = env.SHOP_AUTO_CLOSE_AFTER_MISSED;
+  if (limit === 0) return;
+
+  const latest = await prisma.salesOrder.findMany({
+    where: { branchId, externalOrderId: { not: null }, createdAt: { gt: new Date(Date.now() - UNANSWERED_WITHIN_MS) } },
+    orderBy: { createdAt: "desc" },
+    take: limit,
+    select: { status: true, rejectionReason: true },
+  });
+  const unanswered = latest.filter((order) => order.status === SalesOrderStatus.REJECTED && order.rejectionReason === AUTO_CANCEL_REASON);
+  if (unanswered.length < limit || !(await closeShopNotAnswering(organizationId, branchId))) return;
+
+  const branch = await prisma.branch.findUnique({ where: { id: branchId }, select: { name: true } });
+  const title = "We closed your shop for now";
+  const body = `${limit === 1 ? "An order" : `The last ${limit} orders`} at ${branch?.name ?? "your shop"} got no answer, so customers can't order. Open again when you're back.`;
+  const data = { type: "SHOP_AUTO_CLOSED", organizationId };
+  await recordNotificationLog(prisma, { organizationId, type: "SHOP_AUTO_CLOSED", title, body, data, branchId });
+  await sendPushToOrgStaff(organizationId, { title, body, data, channelId: "order_alert" }, { branchId, roles: MANAGER_ROLES });
 }
 
 /**

@@ -12,7 +12,7 @@ vi.mock("../../src/config/prisma", () => ({ prisma: { branch: { findMany: async 
 const createAuditLog = vi.fn(async () => ({}));
 vi.mock("../../src/modules/audit/audit.service", () => ({ createAuditLog: (...args: unknown[]) => createAuditLog(...(args as [])) }));
 
-import { getShopStatus, updateShopStatus } from "../../src/modules/shop-status/shop-status.service";
+import { getShopStatus, updateShopSchedule, updateShopStatus } from "../../src/modules/shop-status/shop-status.service";
 
 function item(overrides: Record<string, unknown> = {}) {
   return {
@@ -196,5 +196,17 @@ describe("shop-status proxy", () => {
     const result = await updateShopStatus("org-1", "user-1", { scope: "SELECTED", branchIds: ["branch-a", "branch-b"] }, { branchId: "branch-b", isOpen: true });
     expect(result.items[0]!.todayStatus).toBe("OPEN");
     expect(JSON.parse(fetchMock.mock.calls.at(-1)![1].body)).toEqual({ organizationId: "org-1", branchId: "branch-b", isOpen: true });
+  });
+
+  it("sends only the hours that were changed, for the branch the manager may change", async () => {
+    fetchMock.mockImplementation(async () => jsonResponse(200, { items: [item({ breakStart: "13:00", breakEnd: "16:00" })] }));
+
+    await updateShopSchedule("org-1", "user-1", { scope: "SELECTED", branchIds: ["branch-a"] }, { breakTime: { from: "13:00", to: "16:00" } });
+    const [url, init] = fetchMock.mock.calls[1]!;
+    expect(url).toBe("http://nearcart.test/api/internal/shops/schedule");
+    expect(JSON.parse(init.body)).toEqual({ organizationId: "org-1", branchId: "branch-a", breakTime: { from: "13:00", to: "16:00" } });
+
+    await expect(updateShopSchedule("org-1", "user-1", { scope: "SELECTED", branchIds: ["branch-a", "branch-b"] }, { pauseMinutes: 30 })).rejects.toThrow("Choose a branch to change its hours");
+    await expect(updateShopSchedule("org-1", "user-1", { scope: "SELECTED", branchIds: ["branch-a"] }, { branchId: "branch-b", pauseMinutes: 30 })).rejects.toThrow();
   });
 });

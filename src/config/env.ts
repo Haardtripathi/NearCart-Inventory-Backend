@@ -107,6 +107,9 @@ const envSchema = z
     // How long a bridged/created PENDING SalesOrder waits for shop confirmation before the
     // order-confirmation-sweep cron auto-rejects it (see jobs/order-confirmation-sweep.ts).
     ORDER_CONFIRMATION_TIMEOUT_MINUTES: z.coerce.number().int().positive().default(10),
+    // So many customer orders in a row without an answer, and the shop is closed on NearCart for the
+    // day (the owner is told and can open again). 0 = never.
+    SHOP_AUTO_CLOSE_AFTER_MISSED: z.coerce.number().int().min(0).default(2),
     // How long a partial-fulfilment proposal (shop: "I can only supply 3 of your 5 items") waits
     // for the customer to accept or refuse before the order-confirmation sweep expires it and
     // cancels the order — see utils/partialFulfilment.ts and jobs/order-confirmation-sweep.ts.

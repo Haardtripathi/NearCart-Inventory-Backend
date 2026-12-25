@@ -360,6 +360,13 @@ function assertNonNegativeVariantFields(fields: {
   }
 }
 
+/** Selling above the printed MRP is against the law in India, so the shop hears it here first. */
+function assertNotAboveMrp(sellingPrice: Prisma.Decimal, mrp: Prisma.Decimal | null) {
+  if (mrp && mrp.greaterThan(0) && sellingPrice.greaterThan(mrp)) {
+    throw ApiError.badRequest(`The selling price can't be more than the MRP (₹${mrp.toString()})`);
+  }
+}
+
 function normalizeVariantPayload(
   productName: string,
   hasVariants: boolean,
@@ -381,6 +388,7 @@ function normalizeVariantPayload(
     const weight = variant.weight !== undefined ? toDecimal(variant.weight) : null;
 
     assertNonNegativeVariantFields({ costPrice, sellingPrice, mrp, reorderLevel, minStockLevel, maxStockLevel, weight });
+    assertNotAboveMrp(sellingPrice, mrp);
 
     return {
       name: variant.name?.trim() || (hasVariants ? `${productName.trim()} ${index + 1}` : productName.trim()),
@@ -1030,6 +1038,12 @@ export async function updateVariant(
     maxStockLevel: input.maxStockLevel !== undefined ? toDecimal(input.maxStockLevel) : existing.maxStockLevel,
     weight: input.weight !== undefined ? toDecimal(input.weight) : existing.weight,
   });
+  // Old rows above their MRP stay editable: only a new price or a new MRP is checked.
+  const sellingPrice = input.sellingPrice !== undefined ? toDecimal(input.sellingPrice) : existing.sellingPrice;
+  const mrp = input.mrp !== undefined ? toDecimal(input.mrp) : existing.mrp;
+  if (!sellingPrice.equals(existing.sellingPrice) || (mrp && !(existing.mrp && mrp.equals(existing.mrp)))) {
+    assertNotAboveMrp(sellingPrice, mrp);
+  }
 
   await ensureVariantUniquenessInDb(
     organizationId,

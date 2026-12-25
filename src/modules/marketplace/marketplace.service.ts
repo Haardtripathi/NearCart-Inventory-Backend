@@ -23,6 +23,8 @@ import { assertBranchInOrg, assertOrganizationExists } from "../../utils/guards"
 import { toDecimal } from "../../utils/decimal";
 import { toNullableJsonValue } from "../../utils/json";
 import { buildBridgedDeliveryAddress, isPrepaidOnline, type BridgedOrderPaymentInput } from "../../utils/orderPayment";
+import type { OrderWishes } from "../../utils/orderWishes";
+import { isCustomerBlocked } from "../sales-orders/customer-trust.service";
 import {
   clearOpenPartialFulfilment,
   isOpenPartialFulfilmentState,
@@ -1097,7 +1099,9 @@ interface CreateBridgedSalesOrderInput {
     addressLine?: string;
     latitude?: number | null;
     longitude?: number | null;
+    key?: string;
   };
+  wishes?: Partial<OrderWishes> | null;
   items: Array<{
     inventoryProductId: string;
     inventoryVariantId: string | null;
@@ -1200,9 +1204,9 @@ function visiblePartialFulfilment(status: SalesOrderStatus, deliveryAddress: unk
   return proposal;
 }
 
-async function findOrCreateBridgeCustomer(
+export async function findOrCreateBridgeCustomer(
   organizationId: string,
-  customerInput: CreateBridgedSalesOrderInput["customer"],
+  customerInput: Omit<CreateBridgedSalesOrderInput["customer"], "key">,
 ) {
   // Phone AND name: with the phone alone, everyone sharing a number got the first name ever used
   // on it, and the driver asked for the wrong person at the door.
@@ -1269,6 +1273,10 @@ export async function createBridgedSalesOrder(
   // write path should too — otherwise a deactivated branch could still receive bridged orders.
   if (!branch.isActive) {
     throw ApiError.badRequest("This branch is not currently accepting orders");
+  }
+
+  if (await isCustomerBlocked(organizationId, input.customer)) {
+    throw ApiError.conflict("This shop doesn't take orders from this customer", { code: "CUSTOMER_BLOCKED" });
   }
 
   const customer = await findOrCreateBridgeCustomer(organizationId, input.customer);
@@ -1403,7 +1411,7 @@ export async function createBridgedSalesOrder(
   // amount the customer actually owes) — `subtotal/total` below stay "goods value" only (stock/
   // sales analytics read them), so without this the driver app asked for the goods total instead
   // of what the customer owes. See utils/orderPayment.ts.
-  const deliveryAddress = buildBridgedDeliveryAddress(input.customer, input.payment);
+  const deliveryAddress = buildBridgedDeliveryAddress(input.customer, input.payment, input.wishes);
   // PAID only when NearCart says an ONLINE payment has actually been received; COD, pay-at-shop
   // and unconfirmed online payments all start UNPAID exactly as before.
   const paymentStatus = isPrepaidOnline(input.payment) ? PaymentStatus.PAID : PaymentStatus.UNPAID;
@@ -1457,6 +1465,7 @@ export async function createBridgedSalesOrder(
           organizationId,
           branchId: input.branchId,
           customerId: customer.id,
+          customerKey: input.customer.key ?? null,
           orderNumber: numberTaken ? generateDocumentNumber("SO") : customerNumber,
           source: OrderSource.APP,
           status: SalesOrderStatus.PENDING,

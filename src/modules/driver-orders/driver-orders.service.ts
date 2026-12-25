@@ -20,9 +20,12 @@ import { deleteCloudinaryImage, driverProofView, uploadImageToCloudinary } from 
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { buildOrderPaymentView, computeAmountToCollect, isSettledOnDelivery } from "../../utils/orderPayment";
 import { toDecimal } from "../../utils/decimal";
+import { estimateWeightKg } from "../../utils/orderWeight";
+import { changeToBring, parseOrderWishes } from "../../utils/orderWishes";
 import { distanceToDropM, formatClock, parseDelay, parsePickupProblem, unreachableFrom } from "../../utils/roadReports";
 import { runStockTransaction } from "../inventory/inventory.service";
 import { refreshTrip, releaseTripSiblings, runDispatch } from "../dispatch/dispatch.service";
+import { COULD_NOT_DELIVER_REASONS, type CouldNotDeliverReason } from "./could-not-deliver-reasons";
 import {
   FINISHED_BY_DRIVER_STATUSES,
   notifyStaffOfAutoAssignFailure,
@@ -121,6 +124,8 @@ export function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssign
           quantity: line.quantity,
         })),
     ],
+    // About how heavy the bag is, so nobody turns up on a bicycle for 25 kg of rice.
+    weightKg: estimateWeightKg(order.items),
     assignedAt: order.assignedAt,
     readyAt: order.readyAt,
     arrivedForPickupAt: order.arrivedForPickupAt,
@@ -249,6 +254,9 @@ export async function getCurrentDriverTrip(driverId: string) {
       const address = first.deliveryAddress as { addressLine?: string } | string | null;
       const addressLine =
         typeof address === "object" && address !== null ? address.addressLine ?? null : null;
+      const amountToCollect = stop.kind === "DROP"
+        ? orders.reduce((sum, order) => sum + Number(buildOrderPaymentView(order).amountToCollect ?? 0), 0)
+        : 0;
       return {
         kind: stop.kind,
         latitude: stop.latitude,
@@ -262,10 +270,8 @@ export async function getCurrentDriverTrip(driverId: string) {
             ? [first.branch.addressLine1, first.branch.addressLine2, first.branch.city].filter(Boolean).join(", ")
             : addressLine,
         // Cash to collect at this drop, summed over its orders (0 when prepaid).
-        amountToCollect:
-          stop.kind === "DROP"
-            ? orders.reduce((sum, order) => sum + Number(buildOrderPaymentView(order).amountToCollect ?? 0), 0)
-            : 0,
+        amountToCollect,
+        changeToBring: changeToBring(amountToCollect, orders.map((order) => parseOrderWishes(order.deliveryAddress)?.paysWith).find(Boolean)),
         // Still to pay to the shop at this pickup.
         goodsAmount: stop.kind === "PICKUP" ? sumOwedAtPickup(orders) : 0,
       };
@@ -760,15 +766,6 @@ export async function deliverDriverOrder(
   return serializeDriverOrder(updated);
 }
 
-export const COULD_NOT_DELIVER_REASONS = {
-  CUSTOMER_UNREACHABLE: "Customer not reachable",
-  WRONG_ADDRESS: "Address is wrong or can't be found",
-  CUSTOMER_REFUSED: "Customer refused the order",
-  VEHICLE_PROBLEM: "The delivery partner's vehicle broke down",
-  OTHER: "Another problem at delivery",
-} as const;
-
-export type CouldNotDeliverReason = keyof typeof COULD_NOT_DELIVER_REASONS;
 
 /**
  * POST /driver/orders/:id/could-not-deliver — the driver was at the door but nobody could take the
@@ -842,6 +839,7 @@ export async function couldNotDeliverDriverOrder(driverId: string, orderId: stri
       status: updated.status,
       eventType: "DELIVERY_FAILED",
       rejectionReason: reason,
+      failureCode: reasonCode,
     });
   }
 

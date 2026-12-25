@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 
+import { updateDeliveryDetails } from "../sales-orders/delivery-details.service";
 import { sendSuccess } from "../../utils/ApiResponse";
 import {
   normalizeLanguageCode,
@@ -167,4 +168,9 @@ export async function respondToPhotoItemsController(req: Request, res: Response)
   const data = await respondToPhotoItems(req.params.organizationId!, req.params.externalOrderId!, req.body);
 
   return sendSuccess(res, 200, "Photo items answer recorded", data);
+}
+
+export async function updateDeliveryDetailsController(req: Request, res: Response) {
+  await updateDeliveryDetails(req.params.organizationId!, req.params.externalOrderId!, req.body);
+  return sendSuccess(res, 200, "Delivery details updated");
 }

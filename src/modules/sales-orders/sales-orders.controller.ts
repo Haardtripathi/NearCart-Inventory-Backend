@@ -5,6 +5,7 @@ import { prisma } from "../../config/prisma";
 import { assertBranchAccessOrThrow, hasBranchAccess, resolveBranchFilter } from "../../utils/branchAccess";
 import { sendSuccess } from "../../utils/ApiResponse";
 import { buildOrderPaymentView } from "../../utils/orderPayment";
+import { blockCustomerOfOrder, customerHistory } from "./customer-trust.service";
 import { buildAddItemsView } from "../../utils/addItems";
 import { buildPartialFulfilmentView } from "../../utils/partialFulfilment";
 import { countUnreadChats } from "../order-chat/order-chat.service";
@@ -44,10 +45,10 @@ import {
 // money.
 function withOrderView<T extends { id: string; total: unknown; paymentStatus: unknown; deliveryAddress?: unknown; status: string; addItemsUntil: Date | null; addItems: unknown } & Parameters<typeof driverProofView>[0] & {
   evidenceHoldReason?: string | null; evidenceHoldRevision?: number; driverPhotoCleanupAt?: Date | null;
-  goodsPaymentMode?: unknown; driverCollectedAmount?: unknown;
+  goodsPaymentMode?: unknown; driverCollectedAmount?: unknown; customerKey?: unknown;
 }>(order: T) {
   const { evidenceHoldReason: _hold, evidenceHoldRevision: _revision, driverPhotoCleanupAt: _cleanup,
-    goodsPaymentMode: _mode, driverCollectedAmount: _collected, ...publicOrder } = order;
+    goodsPaymentMode: _mode, driverCollectedAmount: _collected, customerKey: _customerKey, ...publicOrder } = order;
   return {
     ...publicOrder,
     ...driverProofView(order),
@@ -117,10 +118,19 @@ function replacementScope(req: Request, organizationId: string) {
 export async function listSalesOrdersController(req: Request, res: Response) {
   const branchId = resolveBranchFilter(req.membership?.branchAccess, (req.query as { branchId?: string }).branchId);
   const data = await listSalesOrders(req.auth!.activeOrganizationId!, { ...req.query, branchId } as never);
+  const items = await withOrderViews(data.items);
+  // Only while the shop still decides whether to take the order; each one costs three small counts.
+  const histories = await Promise.all(data.items.map((order) => (order.status === "PENDING" ? customerHistory(order) : null)));
   return sendSuccess(res, 200, "Sales orders fetched successfully", {
     ...data,
-    items: await withOrderViews(data.items),
+    items: items.map((order, index) => ({ ...order, customerHistory: histories[index] })),
   });
+}
+
+export async function blockCustomerController(req: Request, res: Response) {
+  const order = await assertCanAccessOrder(req, req.auth!.activeOrganizationId!, req.params.id!);
+  await blockCustomerOfOrder(order, req.auth!.userId, req.body.reason || null);
+  return sendSuccess(res, 200, "Customer blocked", { customerHistory: await customerHistory(order) });
 }
 
 export async function createSalesOrderController(req: Request, res: Response) {
@@ -135,7 +145,9 @@ export async function getSalesOrderController(req: Request, res: Response) {
   const driverReplacement = replacement
     ? { expectedDriverId: data.assignedDriverId, expectedAssignedAt: data.assignedAt?.toISOString(), poolOnly: replacement.poolOnly }
     : null;
-  return sendSuccess(res, 200, "Sales order fetched successfully", { ...await withFullOrderView(await withStockLeft(data)), driverReplacement });
+  return sendSuccess(res, 200, "Sales order fetched successfully", {
+    ...await withFullOrderView(await withStockLeft(data)), driverReplacement, customerHistory: await customerHistory(data),
+  });
 }
 
 export async function updateSalesOrderController(req: Request, res: Response) {

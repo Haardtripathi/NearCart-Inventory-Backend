@@ -252,7 +252,8 @@ describe("order help", () => {
     }
     expect((await s.help()).cases).toEqual([]);
     expect(kinds(await s.help())).not.toContain("DRIVER_PROBLEM");
-    expect(push.admins).not.toHaveBeenCalled();
+    // Setting up the driver tells the admins that somebody waits for approval; that may arrive late.
+    expect(push.admins.mock.calls.filter(([notice]) => !notice.data?.driverId)).toEqual([]);
   });
 
   it("missing items: the shop pays back, the customer confirms", async () => {

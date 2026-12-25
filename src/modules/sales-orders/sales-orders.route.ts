@@ -11,6 +11,7 @@ import {
   assignDriverToSalesOrderController,
   cancelSalesOrderController,
   confirmSalesOrderController,
+  blockCustomerController,
   createSalesOrderController,
   deliverSalesOrderController,
   getSalesOrderController,
@@ -26,6 +27,7 @@ import {
 } from "./sales-orders.controller";
 import {
   assignDriverSchema,
+  blockCustomerSchema,
   dispatchSalesOrderSchema,
   markReadySchema,
   createSalesOrderSchema,
@@ -87,6 +89,12 @@ salesOrdersRouter.patch(
   asyncHandler(markSalesOrderReadyController),
 );
 // Re-pick a driver for a packed order that has none (own driver declined, or switch to NearCart).
+salesOrdersRouter.post(
+  "/:id/block-customer",
+  requireRoles(...MANAGER_ROLES),
+  validateRequest({ body: blockCustomerSchema }),
+  asyncHandler(blockCustomerController),
+);
 salesOrdersRouter.post(
   "/:id/dispatch",
   requireRoles(...MANAGER_ROLES),

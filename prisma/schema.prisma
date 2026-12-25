@@ -374,6 +374,7 @@ model Organization {
   units            Unit[]
   taxRates         TaxRate[]
   suppliers        Supplier[]
+  blockedCustomers BlockedCustomer[]
   customers        Customer[]
   products         Product[]
   variants         ProductVariant[]
@@ -623,6 +624,22 @@ model Supplier {
   translations     SupplierTranslation[]
 
   @@index([organizationId, deletedAt])
+}
+
+/// Customers this shop takes no more orders from (fake orders, never at the door).
+model BlockedCustomer {
+  id             String       @id @default(cuid())
+  organizationId String
+  customerKey    String?
+  phone          String
+  name           String
+  reason         String?
+  createdById    String?
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, phone])
+  @@index([organizationId, customerKey])
 }
 
 model Customer {
@@ -1162,6 +1179,8 @@ model SalesOrder {
   organizationId         String
   branchId               String
   customerId             String?
+  /// Which NearCart account ordered (a hash). Null = counter sale, or from before 2026-12-25.
+  customerKey            String?
   orderNumber            String
   source                 OrderSource
   status                 SalesOrderStatus    @default(PENDING)
@@ -1300,6 +1319,7 @@ model SalesOrder {
   goodsPayments          GoodsPayment[]
 
   @@unique([organizationId, orderNumber])
+  @@index([organizationId, customerKey])
   @@index([organizationId, status])
   @@index([assignedDriverId, status])
   @@index([status, confirmationDeadlineAt])

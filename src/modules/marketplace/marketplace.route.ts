@@ -17,6 +17,7 @@ import {
   listMarketplaceOrganizationsController,
   respondToPartialFulfilmentController,
   respondToPhotoItemsController,
+  updateDeliveryDetailsController,
   searchMarketplaceController,
   listingDecisionController,
   sendShopOpenReminderController,
@@ -25,6 +26,7 @@ import {
   addItemsSchema,
   cancelBridgedSalesOrderBodySchema,
   createBridgedSalesOrderSchema,
+  deliveryDetailsSchema,
   externalOrderIdParamSchema,
   marketplaceAvailabilitySchema,
   marketplaceCatalogQuerySchema,
@@ -137,6 +139,12 @@ marketplaceRouter.post(
   "/organizations/:organizationId/sales-orders/by-external/:externalOrderId/partial-response",
   validateRequest({ params: organizationExternalOrderIdParamSchema, body: partialFulfilmentResponseSchema }),
   asyncHandler(respondToPartialFulfilmentController),
+);
+
+marketplaceRouter.patch(
+  "/organizations/:organizationId/sales-orders/by-external/:externalOrderId/delivery-details",
+  validateRequest({ params: organizationExternalOrderIdParamSchema, body: deliveryDetailsSchema }),
+  asyncHandler(updateDeliveryDetailsController),
 );
 
 // The customer's answer to the shop's prices for their photo items.

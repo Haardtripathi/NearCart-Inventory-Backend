@@ -1,3 +1,5 @@
+import { changeToBring, type OrderWishes, parseOrderWishes } from "./orderWishes";
+
 /**
  * Money facts for a marketplace (NearCart) order, carried inside `SalesOrder.deliveryAddress`
  * under a `payment` key — see createBridgedSalesOrder in marketplace.service.ts.
@@ -161,9 +163,13 @@ export function isSettledOnDelivery(order: { paymentStatus: unknown; deliveryAdd
  * no client ever has to dig through the `deliveryAddress` Json blob.
  */
 export function buildOrderPaymentView(order: { total: unknown; paymentStatus: unknown; deliveryAddress?: unknown }) {
+  const amountToCollect = computeAmountToCollect(order);
+  const wishes = parseOrderWishes(order.deliveryAddress);
   return {
     payment: parseOrderPayment(order.deliveryAddress),
-    amountToCollect: computeAmountToCollect(order),
+    amountToCollect,
+    wishes,
+    changeToBring: changeToBring(amountToCollect, wishes?.paysWith),
   };
 }
 
@@ -190,11 +196,12 @@ export interface BridgedOrderPaymentInput {
 export function buildBridgedDeliveryAddress(
   customer: { addressLine?: string | null; latitude?: number | null; longitude?: number | null },
   payment?: BridgedOrderPaymentInput | null,
+  wishes?: Partial<OrderWishes> | null,
 ) {
   const hasAddress = Boolean(customer.addressLine) || customer.latitude != null || customer.longitude != null;
   const hasPayment = payment != null && Object.values(payment).some((entry) => entry !== undefined);
 
-  if (!hasAddress && !hasPayment) {
+  if (!hasAddress && !hasPayment && !wishes) {
     return null;
   }
 
@@ -203,5 +210,6 @@ export function buildBridgedDeliveryAddress(
     latitude: customer.latitude ?? null,
     longitude: customer.longitude ?? null,
     ...(hasPayment ? { payment } : {}),
+    ...(wishes ? { wishes } : {}),
   };
 }

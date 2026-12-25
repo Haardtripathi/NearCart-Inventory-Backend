@@ -57,6 +57,8 @@ export const marketplaceAvailabilitySchema = z.object({
   lang: optionalTrimmedString,
 });
 
+const customerKeySchema = z.string().regex(/^[a-f0-9]{64}$/);
+
 const bridgedSalesOrderCustomerSchema = z.object({
   name: trimmedString,
   phone: trimmedString,
@@ -66,6 +68,8 @@ const bridgedSalesOrderCustomerSchema = z.object({
   // literal `null` to 0 (Number(null) === 0) instead of rejecting/preserving it as unknown.
   latitude: z.coerce.number().min(-90).max(90).nullable().optional(),
   longitude: z.coerce.number().min(-180).max(180).nullable().optional(),
+  /** Which NearCart account this is, as a hash. Same person, whatever name or phone they type. */
+  key: customerKeySchema.optional(),
 });
 
 const bridgedSalesOrderItemSchema = z.object({
@@ -149,6 +153,10 @@ export const createBridgedSalesOrderSchema = z.object({
   // send a literal `null` when no notes were given, which optionalTrimmedString would reject.
   notes: nullableTrimmedString,
   payment: bridgedSalesOrderPaymentSchema.nullable().optional(),
+  wishes: z
+    .object({ ifMissing: z.enum(["ASK", "SEND_REST"]).optional(), paysWith: z.number().int().min(10).max(2000).nullable().optional() })
+    .nullable()
+    .optional(),
   // Delivery batching (2026-09-26). All optional so older NearCart builds keep working:
   // checkoutGroupId = one checkout's per-shop orders; combinedDelivery = NearCart priced this
   // order as part of one shared trip with its group siblings; deliverySpeed SAVER = the customer
@@ -165,6 +173,13 @@ export const createBridgedSalesOrderSchema = z.object({
 }).refine((value) => value.items.length > 0 || (value.photoItems?.length ?? 0) > 0, {
   message: "An order needs at least one item",
   path: ["items"],
+});
+
+/** The customer corrects flat, landmark, phone or note while the order runs. The place on the map stays. */
+export const deliveryDetailsSchema = z.object({
+  addressLine: trimmedString.max(1000),
+  phone: trimmedString.max(20),
+  notes: nullableTrimmedString,
 });
 
 export const externalOrderIdParamSchema = z.object({

@@ -25,6 +25,7 @@ import {
 
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
+import { estimateWeightKg } from "../../utils/orderWeight";
 import { toDecimal } from "../../utils/decimal";
 import { createAuditLog } from "../audit/audit.service";
 import { openGoodsRefunds, tellAboutRefunds } from "../goods-payments/goods-payments.ledger";
@@ -51,6 +52,7 @@ import {
   planDispatch,
   tripFare,
   vehicleCapacity,
+  vehicleLoadKg,
   type PlannedAssignment,
   type PlannerConfig,
   type PlannerDriver,
@@ -114,6 +116,7 @@ const orderSelect = {
   estimatedDistanceKm: true,
   driverDeliveryFee: true,
   branch: { select: { latitude: true, longitude: true } },
+  items: { select: { productNameSnapshot: true, variantNameSnapshot: true, quantity: true } },
 } satisfies Prisma.SalesOrderSelect;
 
 type LoadedOrder = Prisma.SalesOrderGetPayload<{ select: typeof orderSelect }>;
@@ -139,6 +142,7 @@ function toPlannerOrder(order: LoadedOrder, now: number): PlannerOrder | null {
     speed: order.deliverySpeed === DeliverySpeed.SAVER ? "SAVER" : "STANDARD",
     readyAgoMin: Math.max(0, (now - readyAt) / 60_000),
     declinedBy: parseDeclinedDriverIds(order.declinedByDriverIds),
+    weightKg: estimateWeightKg(order.items),
     pickedUp: order.status === SalesOrderStatus.OUT_FOR_DELIVERY,
   };
 }
@@ -226,6 +230,7 @@ async function loadDrivers(now: number) {
       location: { latitude: driver.lastKnownLatitude as number, longitude: driver.lastKnownLongitude as number },
       shopBranchId: driver.shopBranchId,
       capacity: vehicleCapacity(driver.vehicleType),
+      maxLoadKg: vehicleLoadKg(driver.vehicleType),
       hasUntrackedActiveOrders: untracked || tripUnmappable,
       trip:
         active.length > 0 && !untracked && !tripUnmappable

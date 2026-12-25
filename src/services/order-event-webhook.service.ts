@@ -63,6 +63,8 @@ interface NotifyOrderEventInput {
   driverAcceptedAt?: string | null;
   /** REJECTED: the reason the shop gave. DELIVERY_FAILED: the driver's. Shown to the customer. */
   rejectionReason?: string | null;
+  /** DELIVERY_FAILED only: the same reason as a code, so NearCart can tell whose fault it was. */
+  failureCode?: string;
   // The full partial-fulfilment proposal, sent on every PARTIAL_* event so NearCart can render
   // the review screen (and word its customer push) without an extra bridge round trip. Absent on
   // every other event type.

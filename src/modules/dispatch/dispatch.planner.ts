@@ -50,6 +50,8 @@ export interface PlannerOrder {
   /** Minutes before now the order became READY (>= 0). */
   readyAgoMin: number;
   declinedBy: string[];
+  /** Estimated weight of the goods. Missing = not considered. */
+  weightKg?: number;
   /** Only for orders already on a trip: goods are in the driver's hands, so no pickup stop. */
   pickedUp?: boolean;
 }
@@ -111,6 +113,8 @@ export interface PlannerDriver {
   /** Shop-owned driver: only ever carries this branch's orders. */
   shopBranchId: string | null;
   capacity: number;
+  /** What the vehicle carries at once, see vehicleLoadKg. Missing = no limit. */
+  maxLoadKg?: number;
   /** Driver has active orders that were assigned outside the trip system (manual/own-driver):
    *  treated as busy and never inserted into. */
   hasUntrackedActiveOrders: boolean;
@@ -201,6 +205,26 @@ export function vehicleCapacity(vehicleType: string | null | undefined): number 
   if (/cycle|bicycle|walk|foot/.test(type) && !/motor/.test(type)) return 2;
   if (/car|auto|rickshaw|van|tempo|truck|three|3/.test(type)) return 4;
   return 3; // bike / scooter / motorcycle / unknown
+}
+
+/** Above this an order is not for a bicycle or somebody on foot. */
+const LIGHT_LOAD_KG = 10;
+
+/** Kilos a vehicle carries at once. */
+export function vehicleLoadKg(vehicleType: string | null | undefined): number {
+  const orders = vehicleCapacity(vehicleType);
+  return orders === 2 ? LIGHT_LOAD_KG : orders === 4 ? 150 : 30;
+}
+
+/**
+ * One heavy order alone still goes on a scooter (a sack of rice does every day); it only isn't
+ * combined with others. A bicycle never gets more than it can carry.
+ */
+function canLift(driver: PlannerDriver, orders: PlannerOrder[]): boolean {
+  if (driver.maxLoadKg === undefined) return true;
+  const load = [...(driver.trip?.orders ?? []), ...orders];
+  const kg = load.reduce((sum, order) => sum + (order.weightKg ?? 0), 0);
+  return kg <= driver.maxLoadKg || (load.length === 1 && driver.maxLoadKg > LIGHT_LOAD_KG);
 }
 
 // ───────────────────────────── stops ─────────────────────────────
@@ -517,7 +541,7 @@ function mergeJobs(a: Job, b: Job, maxOrders: number, config: PlannerConfig): Jo
 // ───────────────────────────── eligibility ─────────────────────────────
 
 function driverMayCarry(driver: PlannerDriver, orders: PlannerOrder[]): boolean {
-  return orders.every(
+  return canLift(driver, orders) && orders.every(
     (order) =>
       !order.declinedBy.includes(driver.id) &&
       (driver.shopBranchId === null || driver.shopBranchId === order.branchId),

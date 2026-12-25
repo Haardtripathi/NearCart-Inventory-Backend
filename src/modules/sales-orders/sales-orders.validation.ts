@@ -56,6 +56,10 @@ export const rejectSalesOrderSchema = z.object({
   rejectionReason: trimmedString,
 });
 
+export const blockCustomerSchema = z.object({
+  reason: z.string().trim().max(300).nullable().optional(),
+});
+
 export const assignDriverSchema = z.object({
   driverId: trimmedString,
 });

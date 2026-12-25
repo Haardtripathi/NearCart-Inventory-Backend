@@ -33,6 +33,11 @@ type OrderEventType =
   | "PHOTO_ITEMS_PRICED"
   // The customer never answered those prices and the order was cancelled.
   | "PHOTO_PRICES_EXPIRED"
+  // From the road (driver-road.service.ts), none with a status change: the driver stands at the
+  // customer's door; is running late; found the shop closed and left without the order.
+  | "DRIVER_AT_DOOR"
+  | "DRIVER_DELAYED"
+  | "PICKUP_FAILED"
   // The shop or the driver wrote to the customer. No status change.
   | "CHAT_MESSAGE"
   // The shop or NearCart answered the customer's report. No status change.
@@ -64,6 +69,8 @@ interface NotifyOrderEventInput {
   partialFulfilment?: PartialFulfilmentInfo | null;
   /** PHOTO_ITEMS_PRICED only. */
   photoItems?: PhotoItems | null;
+  /** DRIVER_AT_DOOR and DRIVER_DELAYED only. */
+  road?: { driverName: string; amountToCollect?: number; minutes?: number; reason?: string };
   /** CHAT_MESSAGE only. `senderName` null = the shop (NearCart knows its name). */
   chat?: { room: string; senderName: string | null };
   /** CASE_UPDATE only. `fromShop` false = NearCart answered. */

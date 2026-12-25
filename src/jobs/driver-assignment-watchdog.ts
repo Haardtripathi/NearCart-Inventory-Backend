@@ -1,5 +1,6 @@
 import { schedule } from "node-cron";
 
+import { sweepLateDeliveries } from "../modules/driver-orders/driver-road.service";
 import {
   sendNearTimeoutReminders,
   sweepStaleDriverAssignments,
@@ -24,6 +25,7 @@ import {
 let staleSweepInFlight = false;
 let reminderSweepInFlight = false;
 let offlineSweepInFlight = false;
+let lateSweepInFlight = false;
 
 export function registerDriverAssignmentWatchdog(): void {
   schedule("*/2 * * * *", () => {
@@ -57,6 +59,18 @@ export function registerDriverAssignmentWatchdog(): void {
         })
         .finally(() => {
           offlineSweepInFlight = false;
+        });
+    }
+
+    if (!lateSweepInFlight) {
+      lateSweepInFlight = true;
+
+      sweepLateDeliveries()
+        .catch((error) => {
+          console.warn("[driver-assignment-watchdog] Unexpected error during late-delivery tick", error);
+        })
+        .finally(() => {
+          lateSweepInFlight = false;
         });
     }
 

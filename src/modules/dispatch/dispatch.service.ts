@@ -175,6 +175,8 @@ async function loadWaitingOrders(includeOrderIds: string[] = []) {
     where: {
       status: SalesOrderStatus.READY,
       assignedDriverId: null,
+      // A driver found this shop closed: nobody else rides there until the shop asks again.
+      pickupProblem: { equals: Prisma.DbNull },
       OR: [{ driverDispatchMode: null }, { driverDispatchMode: DriverDispatchMode.NEARCART }],
       AND: [
         {
@@ -511,6 +513,8 @@ export async function releaseTripSiblings(
           assignedById: null,
           assignedAt: null,
           arrivedForPickupAt: null,
+          pickupProblem: Prisma.DbNull,
+          deliveryDelay: Prisma.DbNull,
           deliveryTripId: null,
           declinedByDriverIds,
         },

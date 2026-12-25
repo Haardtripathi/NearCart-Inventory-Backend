@@ -35,3 +35,5 @@ export const updateIndustrySchema = createIndustrySchema.partial();
 export const platformDriversQuerySchema = paginationQuerySchema.extend({
   status: z.nativeEnum(DriverStatus).optional(),
 });
+
+export const resolveSosAlertSchema = z.object({ note: optionalTrimmedString }).default({});

@@ -37,6 +37,12 @@ export const nullableTrimmedString = z.preprocess((value) => {
   return trimmed.length === 0 ? null : trimmed;
 }, z.string().trim().min(1).max(TRIMMED_STRING_MAX_LENGTH).nullable().optional());
 
+/** "name@bank". Empty clears it. */
+export const upiIdSchema = z.preprocess(
+  (value) => (typeof value === "string" ? value.trim() || null : value),
+  z.string().regex(/^[a-zA-Z0-9._-]{2,100}@[a-zA-Z][a-zA-Z0-9.-]{1,60}$/, "That doesn't look like a UPI ID. It looks like name@bank").nullable(),
+);
+
 // `z.coerce.boolean()` is a common Zod footgun for query params: it does `Boolean(value)`, so the
 // literal string "false" (any non-empty string) coerces to `true` instead of `false`. Use this for
 // any boolean query/body field where a caller might legitimately send an explicit `false`.

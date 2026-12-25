@@ -73,7 +73,7 @@ export async function deleteDriverAccount(driverId: string, password: string) {
         vehicleNumber: "", status: DriverStatus.SUSPENDED, isAvailableForAssignment: false,
         lastKnownLatitude: null, lastKnownLongitude: null, lastLocationAt: null,
         vehiclePhotoUrl: null, vehiclePlateNumber: null, vehiclePlateVerified: false, vehiclePhotoClarityOk: null,
-        licensePhotoUrl: null, licenseNumber: null, licenseHolderName: null, licenseDob: null, licenseExpiry: null,
+        upiId: null, licensePhotoUrl: null, licenseNumber: null, licenseHolderName: null, licenseDob: null, licenseExpiry: null,
         licenseVerified: false, licenseMatchScore: null,
         shopBranchId: null, shopJoinedAt: null,
       },

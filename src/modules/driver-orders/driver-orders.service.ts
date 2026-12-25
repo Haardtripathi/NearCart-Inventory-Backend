@@ -3,7 +3,7 @@ import { tellShopNoCash } from "../goods-payments/goods-payments.messages";
 import { assertGoodsPaid, currentGoodsPayment, goodsPaymentView, NOT_ENOUGH_CASH, sumOwedAtPickup } from "../goods-payments/goods-payments.rules";
 import { parseTripStops } from "../dispatch/dispatch.planner";
 import { parsePhotoItems } from "../../utils/photoItems";
-import { AuditAction, DriverDispatchMode, GoodsPaymentMode, GoodsRefundReason, NotificationLogType, PaymentStatus, Prisma, SalesOrderStatus } from "@prisma/client";
+import { AuditAction, DriverDispatchMode, type GoodsPaymentMethod, GoodsPaymentMode, GoodsRefundReason, NotificationLogType, PaymentStatus, Prisma, SalesOrderStatus } from "@prisma/client";
 
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
@@ -20,6 +20,7 @@ import { deleteCloudinaryImage, driverProofView, uploadImageToCloudinary } from 
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { buildOrderPaymentView, computeAmountToCollect, isSettledOnDelivery } from "../../utils/orderPayment";
 import { toDecimal } from "../../utils/decimal";
+import { distanceToDropM, formatClock, parseDelay, parsePickupProblem, unreachableFrom } from "../../utils/roadReports";
 import { runStockTransaction } from "../inventory/inventory.service";
 import { refreshTrip, releaseTripSiblings, runDispatch } from "../dispatch/dispatch.service";
 import {
@@ -30,14 +31,14 @@ import {
   returnOrderStock,
 } from "../sales-orders/sales-orders.service";
 
-const driverOrderInclude = { items: true, branch: true, customer: true, organization: true, goodsPayments: true } satisfies Prisma.SalesOrderInclude;
+export const driverOrderInclude = { items: true, branch: true, customer: true, organization: true, goodsPayments: true } satisfies Prisma.SalesOrderInclude;
 
 /** A payment for the assignment that runs now: earlier ones have a refund. */
 const OPEN_GOODS_PAYMENT = { refundStatus: null } satisfies Prisma.GoodsPaymentWhereInput;
 
 const DRIVER_VISIBLE_STATUSES: SalesOrderStatus[] = [SalesOrderStatus.READY, SalesOrderStatus.OUT_FOR_DELIVERY];
 
-function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder>>) {
+export function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder>>) {
   return {
     id: order.id,
     orderNumber: order.orderNumber,
@@ -88,6 +89,8 @@ function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder
       // regardless of whether a real photo existed. Nullable for branches that predate/skipped
       // verification.
       shopPhotoUrl: order.branch.shopPhotoUrl,
+      // Set = the driver can pay this shop by UPI with one tap.
+      upiId: order.branch.upiId,
     },
     customer: order.customer
       ? {
@@ -121,6 +124,13 @@ function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder
     assignedAt: order.assignedAt,
     readyAt: order.readyAt,
     arrivedForPickupAt: order.arrivedForPickupAt,
+    // What the driver reported on the road (driver-road.service.ts).
+    arrivedForDropAt: order.arrivedForDropAt,
+    // From here "customer not reachable" is accepted. Null = not at the door yet.
+    unreachableFrom: order.arrivedForDropAt ? unreachableFrom(order.arrivedForDropAt) : null,
+    deliveryDelay: parseDelay(order.deliveryDelay),
+    pickupProblem: parsePickupProblem(order.pickupProblem),
+    customerPaidBy: order.customerPaidBy,
     pickedUpAt: order.pickedUpAt,
     deliveredAt: order.deliveredAt,
     ...driverProofView(order),
@@ -141,7 +151,7 @@ function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssignedOrder
   };
 }
 
-async function findAssignedOrder(driverId: string, orderId: string) {
+export async function findAssignedOrder(driverId: string, orderId: string) {
   const order = await prisma.salesOrder.findFirst({
     where: {
       id: orderId,
@@ -665,6 +675,7 @@ export async function deliverDriverOrder(
   driverId: string,
   orderId: string,
   photos: DriverPhoto[] = [],
+  details: { paidBy?: GoodsPaymentMethod; at?: { latitude: number; longitude: number } } = {},
 ) {
   const order = await findAssignedOrder(driverId, orderId);
 
@@ -688,6 +699,8 @@ export async function deliverDriverOrder(
       data: {
         status: SalesOrderStatus.DELIVERED,
         deliveredAt: new Date(),
+        ...(details.at ? { deliveredDistanceM: distanceToDropM(order.deliveryAddress, details.at) } : {}),
+        ...(details.paidBy && computeAmountToCollect(order) > 0 ? { customerPaidBy: details.paidBy } : {}),
         // Cash on delivery: the driver just took the money — see isSettledOnDelivery.
         ...(isSettledOnDelivery(order) ? { paymentStatus: PaymentStatus.PAID } : {}),
         ...(order.goodsPaymentMode ? { driverCollectedAmount: toDecimal(computeAmountToCollect(order)) } : {}),
@@ -751,6 +764,7 @@ export const COULD_NOT_DELIVER_REASONS = {
   CUSTOMER_UNREACHABLE: "Customer not reachable",
   WRONG_ADDRESS: "Address is wrong or can't be found",
   CUSTOMER_REFUSED: "Customer refused the order",
+  VEHICLE_PROBLEM: "The delivery partner's vehicle broke down",
   OTHER: "Another problem at delivery",
 } as const;
 
@@ -772,6 +786,15 @@ export async function couldNotDeliverDriverOrder(driverId: string, orderId: stri
   }
   if (order.status !== SalesOrderStatus.OUT_FOR_DELIVERY) {
     throw ApiError.badRequest("Only an order you have picked up can be returned to the shop");
+  }
+  if (reasonCode === "CUSTOMER_UNREACHABLE" && order.arrivedForDropAt) {
+    const from = unreachableFrom(order.arrivedForDropAt);
+    if (from.getTime() > Date.now()) {
+      throw ApiError.badRequest(`The customer knows you're at the door. Call again and wait until ${formatClock(from)}`, {
+        code: "WAIT_FOR_CUSTOMER",
+        unreachableFrom: from.toISOString(),
+      });
+    }
   }
 
   const reason = COULD_NOT_DELIVER_REASONS[reasonCode];
@@ -840,6 +863,9 @@ export async function couldNotDeliverDriverOrder(driverId: string, orderId: stri
   }).catch((error) => console.warn(`[driver-orders] Failed to record returned-order alert for order ${order.id}`, error));
 
   void refreshTrip(updated.deliveryTripId).then(() => runDispatch("driver-returned"));
+  if (reasonCode === "VEHICLE_PROBLEM") {
+    void forceDriverOffline(driverId, "You won't get new orders while your vehicle is broken. Go online again when it runs.").catch(() => undefined);
+  }
 
   return serializeDriverOrder(updated);
 }
@@ -864,10 +890,14 @@ export async function couldNotDeliverDriverOrder(driverId: string, orderId: stri
  * persisted `declinedByDriverIds` (see schema.prisma) and excludes the FULL accumulated set on
  * every re-match attempt, not just the latest decliner.
  */
+export type DeclineReason = "TIMEOUT" | typeof NOT_ENOUGH_CASH | (typeof DECLINE_REASONS_FROM_ROAD)[number];
+/** Why a driver gives back an order that was already theirs. Only for the record: none counts against them. */
+export const DECLINE_REASONS_FROM_ROAD = ["SHOP_NOT_READY", "VEHICLE_PROBLEM"] as const;
+
 export async function declineDriverOrder(
   driverId: string,
   orderId: string,
-  options: { reason?: "TIMEOUT" | typeof NOT_ENOUGH_CASH } = {},
+  options: { reason?: DeclineReason } = {},
 ) {
   const order = await findAssignedOrder(driverId, orderId);
   // The app's offer countdown ran out (decline body `{ reason: "TIMEOUT" }`): a missed offer, not
@@ -895,6 +925,8 @@ export async function declineDriverOrder(
         // arrival was swallowed by markArrivedForPickup's already-arrived no-op (found on-device
         // 2026-09-20).
         arrivedForPickupAt: null,
+        pickupProblem: Prisma.DbNull,
+        deliveryDelay: Prisma.DbNull,
         deliveryTripId: null,
         declinedByDriverIds,
       },
@@ -929,6 +961,10 @@ export async function declineDriverOrder(
 
   if (missedOffer) {
     await enforceMissedOfferLimit(driverId);
+  }
+  if (options.reason === "VEHICLE_PROBLEM") {
+    // Before anything is dispatched again, or the next order would come to a broken bike.
+    await forceDriverOffline(driverId, "You won't get new orders while your vehicle is broken. Go online again when it runs.").catch(() => undefined);
   }
 
   // The shop chose its own driver for this order: never auto-reassign — the shop picks again.
@@ -1084,7 +1120,7 @@ export async function getDriverAvailability(driverId: string) {
  * Takes a driver offline on the server's initiative and tells them why. Only flips a driver who
  * is still online, so a repeat call (or a driver who already went offline) sends nothing.
  */
-async function forceDriverOffline(driverId: string, body: string): Promise<boolean> {
+export async function forceDriverOffline(driverId: string, body: string): Promise<boolean> {
   const { count } = await prisma.driver.updateMany({
     where: { id: driverId, isAvailableForAssignment: true },
     data: { isAvailableForAssignment: false },
@@ -1579,6 +1615,7 @@ export async function sweepStaleDriverAssignments(): Promise<{
     declinedByDriverIds: Prisma.JsonValue;
     externalOrderId: string | null;
     deliveryTripId: string | null;
+    deliveryDelay: Prisma.JsonValue;
     goodsPaymentMode: GoodsPaymentMode | null;
   }>;
   let acceptedAt = new Map<string, Date>();
@@ -1611,6 +1648,7 @@ export async function sweepStaleDriverAssignments(): Promise<{
         declinedByDriverIds: true,
         externalOrderId: true,
         deliveryTripId: true,
+        deliveryDelay: true,
       },
       // Longest-stale first: those are the customers who have been waiting on a no-show driver
       // the longest, so they are the ones to rematch first if a backlog ever forms.
@@ -1644,6 +1682,8 @@ export async function sweepStaleDriverAssignments(): Promise<{
     if (isAccepted && order.assignedAt && order.assignedAt.getTime() >= acceptedCutoff) {
       continue;
     }
+    // Said "running late" and that time isn't over.
+    if ((parseDelay(order.deliveryDelay)?.until.getTime() ?? 0) > Date.now()) continue;
 
     try {
       // Delivery batching: on a multi-stop trip the driver may be at (or past) another stop while
@@ -1752,6 +1792,8 @@ async function releaseUnansweredAssignment(
         assignedAt: null,
         // See declineDriverOrder — a timed-out driver's arrival must not outlive them.
         arrivedForPickupAt: null,
+        pickupProblem: Prisma.DbNull,
+        deliveryDelay: Prisma.DbNull,
         deliveryTripId: null,
         declinedByDriverIds,
       },

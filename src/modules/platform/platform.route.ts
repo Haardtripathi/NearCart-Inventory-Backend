@@ -3,6 +3,7 @@ import { UserRole } from "@prisma/client";
 
 import { authenticate, requireRoles } from "../../middlewares/auth.middleware";
 import { validateRequest } from "../../middlewares/validate.middleware";
+import { sendSuccess } from "../../utils/ApiResponse";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { idParamSchema } from "../../utils/validation";
 import {
@@ -18,8 +19,10 @@ import {
   createIndustrySchema,
   industriesQuerySchema,
   platformDriversQuerySchema,
+  resolveSosAlertSchema,
   updateIndustrySchema,
 } from "./platform.validation";
+import { listSosAlerts, resolveSosAlert } from "./sos-alerts.service";
 
 export const platformRouter = Router();
 
@@ -57,6 +60,16 @@ platformRouter.get(
   requireRoles(UserRole.SUPER_ADMIN),
   validateRequest({ query: platformDriversQuerySchema }),
   asyncHandler(getPlatformDriversController),
+);
+platformRouter.get("/sos-alerts", authenticate, requireRoles(UserRole.SUPER_ADMIN), asyncHandler(async (_req, res) =>
+  sendSuccess(res, 200, "SOS alerts fetched successfully", await listSosAlerts())));
+platformRouter.post(
+  "/sos-alerts/:id/resolve",
+  authenticate,
+  requireRoles(UserRole.SUPER_ADMIN),
+  validateRequest({ params: idParamSchema, body: resolveSosAlertSchema }),
+  asyncHandler(async (req, res) =>
+    sendSuccess(res, 200, "SOS alert closed", await resolveSosAlert(req.auth!.userId, req.params.id!, req.body.note))),
 );
 platformRouter.patch(
   "/drivers/:id/verify",

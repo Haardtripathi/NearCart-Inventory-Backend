@@ -1,4 +1,5 @@
-import { parseOrderPayment } from "../../utils/orderPayment";
+import { computeAmountToCollect, parseOrderPayment } from "../../utils/orderPayment";
+import { parseDelay, parsePickupProblem } from "../../utils/roadReports";
 import { parsePhotoItems, type PhotoItems } from "../../utils/photoItems";
 import { answerPhotoItems } from "../sales-orders/photo-items.service";
 import { addItemsToOrder, cancelAddingItems, startAddingItems } from "../sales-orders/add-items.service";
@@ -1576,7 +1577,7 @@ export async function getSalesOrderByExternalId(externalOrderId: string) {
     where: { externalOrderId },
     include: {
       assignedDriver: {
-        select: { fullName: true, phone: true, vehicleType: true, lastKnownLatitude: true, lastKnownLongitude: true, lastLocationAt: true },
+        select: { fullName: true, phone: true, vehicleType: true, upiId: true, lastKnownLatitude: true, lastKnownLongitude: true, lastLocationAt: true },
       },
       branch: { select: { latitude: true, longitude: true } },
       deliveryTrip: {
@@ -1599,14 +1600,38 @@ export async function getSalesOrderByExternalId(externalOrderId: string) {
   // webhook. Null with a driver = the offer is still waiting for an answer.
   const acceptance = await resolveDriverAcceptance([order]);
   const driverAcceptedAt = acceptance.get(order.id) ?? null;
+  const road = roadView(order);
+  const delayLeft = road?.delay ? Math.max(0, Math.ceil((road.delay.until.getTime() - Date.now()) / 60_000)) : 0;
+  const remainingMinutes = (driverAcceptedAt || order.status === SalesOrderStatus.OUT_FOR_DELIVERY)
+    ? estimateRemainingDeliveryMinutes(order) : null;
 
   return {
     ...summarizeSalesOrder(order),
     driverAcceptedAt: driverAcceptedAt?.toISOString() ?? null,
-    deliveryEtaMinutes: (driverAcceptedAt || order.status === SalesOrderStatus.OUT_FOR_DELIVERY)
-      ? estimateRemainingDeliveryMinutes(order) : null,
+    deliveryEtaMinutes: remainingMinutes === null ? null : remainingMinutes + delayLeft,
+    road,
     noDriverCancelAt: noDriverCancelAt(order)?.toISOString() ?? null,
     notPackedCancelAt: notPackedCancelAt(order)?.toISOString() ?? null,
+  };
+}
+
+/** What the driver reported, as far as it still matters to the customer. Null = nothing to say. */
+function roadView(order: Prisma.SalesOrderGetPayload<{ include: { assignedDriver: { select: { fullName: true; upiId: true } } } }>) {
+  const onTheWay = order.status === SalesOrderStatus.OUT_FOR_DELIVERY;
+  if (!onTheWay && order.status !== SalesOrderStatus.READY) return null;
+  const atDoorSince = onTheWay ? order.arrivedForDropAt : null;
+  const delay = atDoorSince ? null : parseDelay(order.deliveryDelay);
+  const amount = computeAmountToCollect(order);
+  return {
+    atDoorSince,
+    // A few minutes past the promised time it says nothing any more.
+    delay: order.assignedDriverId && delay && delay.until.getTime() > Date.now() - 10 * 60_000 ? delay : null,
+    late: onTheWay && !atDoorSince && order.lateAlertLevel > 0,
+    shopClosed: !order.assignedDriverId && parsePickupProblem(order.pickupProblem)?.reason === "CLOSED",
+    // Only at the door: money sent before the goods are there is hard to get back.
+    payByUpi: atDoorSince && amount > 0 && order.assignedDriver?.upiId
+      ? { upiId: order.assignedDriver.upiId, payeeName: order.assignedDriver.fullName, amount }
+      : null,
   };
 }
 
@@ -1682,9 +1707,12 @@ function noDriverCancelAt(order: {
   readyAt: Date | null;
   assignedDriverId: string | null;
   deliveryAddress: unknown;
+  pickupProblem?: unknown;
 }): Date | null {
   if (order.status !== SalesOrderStatus.READY || order.assignedDriverId || !order.readyAt) return null;
   if (parseOrderPayment(order.deliveryAddress)?.method === "PAY_ON_PICKUP") return null;
+  // The driver stood in front of a closed shop: no reason to make the customer wait.
+  if (parsePickupProblem(order.pickupProblem)?.reason === "CLOSED") return order.readyAt;
   return new Date(order.readyAt.getTime() + CUSTOMER_WAIT_MS);
 }
 

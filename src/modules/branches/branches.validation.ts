@@ -9,6 +9,7 @@ import {
   optionalTrimmedString,
   strictBooleanQueryParam,
   trimmedString,
+  upiIdSchema,
 } from "../../utils/validation";
 
 export const branchQuerySchema = paginationQuerySchema.extend({
@@ -37,6 +38,8 @@ export const createBranchSchema = z.object({
   isActive: z.boolean().optional(),
   // Off = this branch's own drivers don't pay for the goods at pickup (modules/goods-payments).
   ownDriverPaysAtPickup: z.boolean().optional(),
+  // Where drivers send the money for the goods when they pay by UPI.
+  upiId: upiIdSchema.optional(),
 });
 
 export const updateBranchSchema = createBranchSchema.partial();

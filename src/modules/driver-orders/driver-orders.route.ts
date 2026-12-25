@@ -22,10 +22,24 @@ import {
   pickupDriverOrderController,
   registerDriverDeviceTokenController,
   getDriverAvailabilityController,
+  getDriverUpiController,
+  raiseSosController,
+  reportAtDoorController,
+  reportDelayController,
+  reportPickupProblemController,
+  updateDriverUpiController,
   updateDriverAvailabilityController,
   updateDriverLocationController,
 } from "./driver-orders.controller";
-import { couldNotDeliverSchema, updateDriverAvailabilitySchema, updateDriverLocationSchema } from "./driver-orders.validation";
+import {
+  couldNotDeliverSchema,
+  driverUpiSchema,
+  pickupProblemSchema,
+  reportDelaySchema,
+  sosSchema,
+  updateDriverAvailabilitySchema,
+  updateDriverLocationSchema,
+} from "./driver-orders.validation";
 import {
   getDriverShopController,
   joinDriverShopController,
@@ -51,7 +65,7 @@ driverOrdersRouter.use(trackDriverClientCaps);
 const DRIVER_PHOTOS_MAX = 5;
 const driverPhotoUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: CAMERA_PHOTO_MAX_BYTES, files: DRIVER_PHOTOS_MAX, fields: 1, fieldSize: 8 * 1024 },
+  limits: { fileSize: CAMERA_PHOTO_MAX_BYTES, files: DRIVER_PHOTOS_MAX, fields: 4, fieldSize: 8 * 1024 },
   fileFilter: (_req, file, callback) => {
     if (!file.mimetype.startsWith("image/")) {
       callback(ApiError.badRequest("Only image uploads are supported"));
@@ -90,6 +104,12 @@ driverOrdersRouter.get("/orders/history", asyncHandler(listDriverOrderHistoryCon
 driverOrdersRouter.get("/orders/trip", asyncHandler(getCurrentDriverTripController));
 driverOrdersRouter.post("/orders/:id/accept", asyncHandler(acceptDriverOrderController));
 driverOrdersRouter.post("/orders/:id/arrived", asyncHandler(arriveDriverOrderController));
+driverOrdersRouter.post("/orders/:id/pickup-problem", validateRequest({ body: pickupProblemSchema }), asyncHandler(reportPickupProblemController));
+driverOrdersRouter.post("/orders/:id/at-door", asyncHandler(reportAtDoorController));
+driverOrdersRouter.post("/delay", validateRequest({ body: reportDelaySchema }), asyncHandler(reportDelayController));
+driverOrdersRouter.post("/sos", validateRequest({ body: sosSchema }), asyncHandler(raiseSosController));
+driverOrdersRouter.get("/upi", asyncHandler(getDriverUpiController));
+driverOrdersRouter.put("/upi", validateRequest({ body: driverUpiSchema }), asyncHandler(updateDriverUpiController));
 driverOrdersRouter.post("/orders/:id/pickup", handleDriverPhotoUpload, asyncHandler(pickupDriverOrderController));
 driverOrdersRouter.post("/orders/:id/decline", asyncHandler(declineDriverOrderController));
 driverOrdersRouter.post(

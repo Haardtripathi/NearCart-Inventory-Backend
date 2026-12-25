@@ -1793,7 +1793,7 @@ export async function dispatchSalesOrder(
 
   await prisma.salesOrder.updateMany({
     where: { id: orderId, organizationId, status: SalesOrderStatus.READY, assignedDriverId: null },
-    data: { driverDispatchMode: dispatch.mode },
+    data: { driverDispatchMode: dispatch.mode, pickupProblem: Prisma.DbNull },
   });
 
   if (dispatch.mode === DriverDispatchMode.OWN_DRIVER) {
@@ -1900,7 +1900,7 @@ export async function replaceSalesOrderDriver(
         assignedDriverId: driverId, assignedAt, deliveryTripId: order.deliveryTripId,
       },
       data: {
-        assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null,
+        assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null, pickupProblem: Prisma.DbNull, deliveryDelay: Prisma.DbNull,
         deliveryTripId: null,
         driverDispatchMode: ownDriverId ? DriverDispatchMode.OWN_DRIVER : DriverDispatchMode.NEARCART,
         declinedByDriverIds: [...new Set([...parseDeclinedDriverIds(order.declinedByDriverIds), driverId])],
@@ -1920,7 +1920,7 @@ export async function replaceSalesOrderDriver(
       const released = await tx.salesOrder.updateMany({
         where: { id: sibling.id, deliveryTripId: order.deliveryTripId, assignedDriverId: driverId, status: SalesOrderStatus.READY, pickedUpAt: null },
         data: {
-          assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null, deliveryTripId: null,
+          assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null, pickupProblem: Prisma.DbNull, deliveryDelay: Prisma.DbNull, deliveryTripId: null,
           declinedByDriverIds: [...new Set([...parseDeclinedDriverIds(sibling.declinedByDriverIds), driverId])],
         },
       });

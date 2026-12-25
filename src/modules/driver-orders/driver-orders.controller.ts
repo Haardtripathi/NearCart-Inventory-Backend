@@ -4,11 +4,13 @@ import { countUnreadChats } from "../order-chat/order-chat.service";
 import { sendSuccess } from "../../utils/ApiResponse";
 import { ApiError } from "../../utils/ApiError";
 import { NOT_ENOUGH_CASH } from "../goods-payments/goods-payments.rules";
-import { pickupPackageProofSchema } from "./driver-orders.validation";
+import { deliverDetailsSchema, pickupPackageProofSchema } from "./driver-orders.validation";
+import { getDriverUpi, raiseSos, reportAtDoor, reportDelay, reportPickupProblem, updateDriverUpi } from "./driver-road.service";
 import {
   acceptDriverOrder,
   arriveDriverOrder,
   couldNotDeliverDriverOrder,
+  DECLINE_REASONS_FROM_ROAD,
   declineDriverOrder,
   deliverDriverOrder,
   getDriverEarningsSummary,
@@ -72,7 +74,7 @@ export async function declineDriverOrderController(req: Request, res: Response) 
   // `{ reason: "TIMEOUT" }` = the app's offer countdown ran out (counts as a missed offer);
   // anything else is a decision the driver made. NOT_ENOUGH_CASH = can't pay the shop for the goods.
   const given = req.body?.reason;
-  const reason = given === "TIMEOUT" || given === NOT_ENOUGH_CASH ? given : undefined;
+  const reason = given === "TIMEOUT" || given === NOT_ENOUGH_CASH ? given : DECLINE_REASONS_FROM_ROAD.find((known) => known === given);
   const data = await declineDriverOrder(req.driverAuth!.driverId, req.params.id!, { reason });
   return sendSuccess(res, 200, "Order declined successfully", data);
 }
@@ -83,8 +85,36 @@ export async function couldNotDeliverDriverOrderController(req: Request, res: Re
 }
 
 export async function deliverDriverOrderController(req: Request, res: Response) {
-  const data = await deliverDriverOrder(req.driverAuth!.driverId, req.params.id!, uploadedPhotos(req));
+  // Extra facts, never a reason to refuse a delivery.
+  const details = deliverDetailsSchema.safeParse(req.body ?? {}).data ?? {};
+  const { paidBy, latitude, longitude } = details;
+  const at = latitude != null && longitude != null ? { latitude, longitude } : undefined;
+  const data = await deliverDriverOrder(req.driverAuth!.driverId, req.params.id!, uploadedPhotos(req), { paidBy, at });
   return sendSuccess(res, 200, "Order delivered successfully", data);
+}
+
+export async function reportAtDoorController(req: Request, res: Response) {
+  return sendSuccess(res, 200, "The customer knows you're there", await reportAtDoor(req.driverAuth!.driverId, req.params.id!));
+}
+
+export async function reportDelayController(req: Request, res: Response) {
+  return sendSuccess(res, 200, "The customer knows you're late", await reportDelay(req.driverAuth!.driverId, req.body));
+}
+
+export async function reportPickupProblemController(req: Request, res: Response) {
+  return sendSuccess(res, 200, "The shop was told", await reportPickupProblem(req.driverAuth!.driverId, req.params.id!, req.body.reason));
+}
+
+export async function raiseSosController(req: Request, res: Response) {
+  return sendSuccess(res, 201, "NearCart was told", await raiseSos(req.driverAuth!.driverId, req.body));
+}
+
+export async function getDriverUpiController(req: Request, res: Response) {
+  return sendSuccess(res, 200, "UPI ID fetched successfully", await getDriverUpi(req.driverAuth!.driverId));
+}
+
+export async function updateDriverUpiController(req: Request, res: Response) {
+  return sendSuccess(res, 200, "UPI ID saved", await updateDriverUpi(req.driverAuth!.driverId, req.body.upiId));
 }
 
 export async function listDriverOrderHistoryController(req: Request, res: Response) {

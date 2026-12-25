@@ -36,3 +36,16 @@ export async function askNearCart<T>(path: string, { method = "GET", query = {},
   console.warn(`[nearcart] ${method} ${path} answered ${response.status}`);
   throw ApiError.serviceUnavailable("Couldn't reach NearCart. Try again.");
 }
+
+/** One of NearCart's public pages, as HTML. */
+export async function fetchNearCartPage(page: "privacy" | "terms"): Promise<string> {
+  try {
+    if (!env.NEARCART_SERVICE_URL) throw new Error("NearCart URL not set");
+    const response = await fetch(new URL(`/api/public/${page}`, env.NEARCART_SERVICE_URL), { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!response.ok) throw new Error(`answered ${response.status}`);
+    return await response.text();
+  } catch (error) {
+    console.warn(`[nearcart] ${page} page failed`, error instanceof Error ? error.message : error);
+    throw ApiError.serviceUnavailable("This page can't be shown right now. Please try again.");
+  }
+}

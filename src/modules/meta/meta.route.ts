@@ -4,6 +4,7 @@ import { env } from "../../config/env";
 import { appUpdate } from "../../utils/app-version";
 import { sendSuccess } from "../../utils/ApiResponse";
 import { authenticate } from "../../middlewares/auth.middleware";
+import { fetchNearCartPage } from "../../services/nearcart-client";
 import { asyncHandler } from "../../utils/asyncHandler";
 import { getLocalizationContextController, getSupportedLanguagesController } from "./meta.controller";
 
@@ -17,5 +18,9 @@ metaRouter.get("/app-version", (req, res) => {
     url: env[`${app}_APP_URL`],
   }));
 });
+// The texts live in NearCart; the shop and driver apps only know this server.
+metaRouter.get("/legal/:page(privacy|terms)", asyncHandler(async (req, res) => {
+  res.type("html").send(await fetchNearCartPage(req.params.page === "terms" ? "terms" : "privacy"));
+}));
 metaRouter.get("/languages", asyncHandler(getSupportedLanguagesController));
 metaRouter.get("/localization-context", authenticate, asyncHandler(getLocalizationContextController));

@@ -101,7 +101,7 @@ export async function createNotice(adminId: string, input: CreateNoticeInput) {
       endsAt: new Date(Date.now() + input.minutes * 60_000),
       createdById: adminId,
       ...(input.area && branch
-        ? { areaName: `${input.area.radiusKm} km around ${branch.name}`, latitude: branch.latitude, longitude: branch.longitude, radiusKm: input.area.radiusKm }
+        ? { areaName: `within ${input.area.radiusKm} km of ${branch.name}`, latitude: branch.latitude, longitude: branch.longitude, radiusKm: input.area.radiusKm }
         : {}),
     },
   });

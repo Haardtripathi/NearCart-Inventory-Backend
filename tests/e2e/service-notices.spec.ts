@@ -35,7 +35,7 @@ describe("notices", () => {
     });
     expect(created.status, JSON.stringify(created.body)).toBe(201);
     const { id } = created.body.data;
-    expect(created.body.data).toMatchObject({ audience: "ALL", areaName: expect.stringMatching(/^3 km around /) });
+    expect(created.body.data).toMatchObject({ audience: "ALL", areaName: expect.stringMatching(/^within 3 km of /) });
 
     const shopSees = async (shop: typeof near) => ids((await asShop(shop).call("get", "/notices")).body.data.items);
     const driverSees = async (driver: typeof nearDriver) => ids((await asDriver(driver).call("get", "/notices")).body.data.items);

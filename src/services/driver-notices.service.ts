@@ -15,7 +15,7 @@ export async function tellAdminsAboutWaitingDriver(
   const title = `New driver waiting: ${driver.fullName}`;
   void sendPushToAdmins({
     title,
-    body: "Open Drivers on the NearCart Inventory website to approve them.",
+    body: "Tap to see their photos and papers.",
     data: { type: "DRIVER_WAITING", driverId: driver.id },
   }).catch(warn(`Could not push about waiting driver ${driver.id}`));
 
@@ -27,7 +27,7 @@ export async function tellAdminsAboutWaitingDriver(
     `Phone: ${driver.phone}`,
     `Vehicle: ${driver.vehicleType}, ${driver.vehicleNumber}`,
     ...(shopName ? [`Joined with a store code from ${shopName}.`] : []),
-    "Open Drivers on the NearCart Inventory website to decide.",
+    "Open Verify drivers in the NearCart Partner app, or Drivers on the shop website, to decide.",
   ];
   for (const admin of admins) {
     await sendMail({ to: admin.email, subject: title, ...renderNoticeEmail({ heading: title, lines }) }).catch(

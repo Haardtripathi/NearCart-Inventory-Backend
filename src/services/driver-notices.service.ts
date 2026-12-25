@@ -45,13 +45,22 @@ export async function tellAdminsAboutChangedDriver(before: { id: string; fullNam
   }).catch(warn(`Could not push about the new vehicle of driver ${before.id}`));
 }
 
+/** The photo reader is down, so only a person can look at this one. */
+export async function tellAdminsAboutUncheckedPhoto(driver: { id: string; fullName: string }, what: "vehicle" | "licence") {
+  await sendPushToAdmins({
+    title: `Look at a photo from ${driver.fullName}`,
+    body: `The automatic check is down. Open Drivers to see the new ${what} photo${what === "licence" ? " and set until when it is valid" : ""}.`,
+    data: { type: "DRIVER_WAITING", driverId: driver.id },
+  }).catch(warn(`Could not push about the ${what} photo of driver ${driver.id}`));
+}
+
 /** Tells a driver what the admin decided, on their phone and by email. */
 export async function tellDriverAboutDecision(
   driver: { id: string; email: string | null },
   decision: "APPROVED" | "ACTIVE_AGAIN" | "SUSPENDED",
 ) {
   const messages: Record<typeof decision, [title: string, body: string]> = {
-    APPROVED: ["You're approved", "Log in to NearCart Driver, add your vehicle and licence photos, and start delivering."],
+    APPROVED: ["You're approved", "Log in to NearCart Driver, add your photos, and start delivering."],
     ACTIVE_AGAIN: ["Your driver account works again", "Log in to NearCart Driver to start delivering."],
     SUSPENDED: ["Your driver account is suspended", "You can't log in or get orders for now. Contact NearCart support to find out why."],
   };

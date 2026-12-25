@@ -19,6 +19,7 @@ export async function verifyDriverVehiclePhotoController(req: Request, res: Resp
     originalname: req.file.originalname,
   });
 
+  if (!data) return res.status(503).json({ error: "verification_unavailable" });
   return sendSuccess(res, 200, "Vehicle photo verification completed", data);
 }
 
@@ -32,6 +33,7 @@ export async function ocrDriverLicenseController(req: Request, res: Response) {
     originalname: req.file.originalname,
   });
 
+  if (!data) return res.status(503).json({ error: "verification_unavailable" });
   return sendSuccess(res, 200, "License OCR completed", data);
 }
 

@@ -312,7 +312,7 @@ export async function listPlatformDrivers(query: { page: number; limit: number; 
 
   const [ratings, warnings] = await Promise.all([driverRatings(items.map((driver) => driver.id)), driverWarnings(items)]);
   return {
-    items: items.map((driver) => ({ ...serializeDriver(driver), rating: ratings.get(driver.id) ?? null, warnings: warnings.get(driver.id) ?? [] })),
+    items: items.map((driver) => ({ ...serializeDriver(driver), rating: ratings.get(driver.id) ?? null, warnings: [...new Set(warnings.get(driver.id))] })),
     pagination: buildPagination(page, limit, totalItems),
   };
 }

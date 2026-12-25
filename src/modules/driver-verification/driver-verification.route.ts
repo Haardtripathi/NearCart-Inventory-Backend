@@ -54,20 +54,18 @@ export const driverVerificationRouter = Router();
 // comment for the full fix.
 driverVerificationRouter.use(authenticateDriverForVerification);
 
-// Pure read of what's currently on file — not gated by requireReplicateConfigured (no Replicate
-// call involved) unlike the three verify/OCR routes below. Backs the driver app's Documents screen.
+// Pure read of what's currently on file — no Replicate call involved. Backs the driver app's Documents
+// screen. The two photo routes keep the photo even when Replicate is down; only confirming needs it.
 driverVerificationRouter.get("/verification/status", asyncHandler(getDriverVerificationStatusController));
 
 driverVerificationRouter.post(
   "/verification/vehicle-photo",
-  requireReplicateConfigured,
   handlePhotoUpload,
   asyncHandler(verifyDriverVehiclePhotoController),
 );
 
 driverVerificationRouter.post(
   "/verification/license",
-  requireReplicateConfigured,
   handlePhotoUpload,
   asyncHandler(ocrDriverLicenseController),
 );

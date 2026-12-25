@@ -7,7 +7,8 @@ import { createAuditLog } from "../audit/audit.service";
 import { uploadImageToCloudinary } from "../uploads/uploads.service";
 import { isoDate, isPedalCycle, licenceState, todayInIndia } from "./licence-validity";
 import { nameSimilarity } from "../../services/google-places.service";
-import { assessVehiclePhoto, extractLicenseFields, type LicenseOcrResult } from "../../services/replicate.service";
+import { tellAdminsAboutUncheckedPhoto } from "../../services/driver-notices.service";
+import { assessVehiclePhoto, extractLicenseFields, isReplicateConfigured, type LicenseOcrResult } from "../../services/replicate.service";
 
 /** The photo says 2031-05-20, the driver may type 20/05/2031. */
 const sameDate = (a: string | null, b: string | null) =>
@@ -138,11 +139,20 @@ export interface VehiclePhotoVerificationResult {
   reasons: string[];
 }
 
-/** POST /driver/verification/vehicle-photo — gated by requireReplicateConfigured upstream. */
+/** Null when the photo reader is down. */
+async function readPhoto<T>(read: () => Promise<T>): Promise<T | null> {
+  if (!isReplicateConfigured()) return null;
+  return read().catch((error: unknown) => {
+    if (error instanceof ApiError && error.statusCode === 503) return null;
+    throw error;
+  });
+}
+
+/** POST /driver/verification/vehicle-photo. Null: the photo is saved, and an admin looks at it because the reader is down. */
 export async function verifyDriverVehiclePhoto(
   driverId: string,
   file: { buffer: Buffer; originalname: string },
-): Promise<VehiclePhotoVerificationResult> {
+): Promise<VehiclePhotoVerificationResult | null> {
   const driver = await getDriverOrThrow(driverId);
 
   const upload = await uploadImageToCloudinary({
@@ -152,7 +162,22 @@ export async function verifyDriverVehiclePhoto(
     ownerId: `driver-${driverId}`,
   });
 
-  const assessment = await assessVehiclePhoto(upload.url);
+  const assessment = await readPhoto(() => assessVehiclePhoto(upload.url));
+  if (!assessment) {
+    await prisma.driver.update({
+      where: { id: driverId },
+      data: {
+        vehiclePhotoUrl: upload.url,
+        vehiclePlateNumber: null,
+        vehiclePlateVerified: false,
+        vehiclePhotoClarityOk: null,
+        onboardingVerificationStatus: DriverVerificationStatus.PENDING_VERIFICATION,
+      },
+    });
+    const askedBefore = driver.vehiclePhotoUrl && !driver.vehiclePlateVerified && driver.vehiclePhotoClarityOk === null;
+    if (!askedBefore) void tellAdminsAboutUncheckedPhoto(driver, "vehicle");
+    return null;
+  }
   const cycle = isPedalCycle(driver.vehicleType);
   // A bicycle has no number plate, and its rider needs no licence.
   const verified = assessment.clarityOk && (cycle || assessment.plateDetected);
@@ -206,16 +231,16 @@ export interface LicenseOcrResponse {
 }
 
 /**
- * POST /driver/verification/license — gated by requireReplicateConfigured upstream. Uploads the
- * photo and runs OCR only; deliberately does NOT persist licenseVerified/onboardingVerificationStatus
+ * POST /driver/verification/license. Null: the photo is saved, and an admin looks at it because the
+ * reader is down. Uploads the photo and runs OCR only; deliberately does NOT persist licenseVerified/onboardingVerificationStatus
  * here (see driver-verification.route.ts comment) — that only happens once the driver reviews/
  * corrects the autofilled form and calls /license/confirm below with the final values.
  */
 export async function ocrDriverLicense(
   driverId: string,
   file: { buffer: Buffer; originalname: string },
-): Promise<LicenseOcrResponse> {
-  await getDriverOrThrow(driverId);
+): Promise<LicenseOcrResponse | null> {
+  const driver = await getDriverOrThrow(driverId);
 
   const upload = await uploadImageToCloudinary({
     fileBuffer: file.buffer,
@@ -224,7 +249,16 @@ export async function ocrDriverLicense(
     ownerId: `driver-${driverId}`,
   });
 
-  const ocr = await extractLicenseFields(upload.url);
+  const ocr = await readPhoto(() => extractLicenseFields(upload.url));
+  if (!ocr) {
+    await prisma.driver.update({
+      where: { id: driverId },
+      data: { licensePhotoUrl: upload.url, licenseVerified: false, licenseMatchScore: null, onboardingVerificationStatus: DriverVerificationStatus.PENDING_VERIFICATION },
+    });
+    const askedBefore = driver.licensePhotoUrl && !driver.licenseVerified && driver.onboardingVerificationStatus === DriverVerificationStatus.PENDING_VERIFICATION;
+    if (!askedBefore) void tellAdminsAboutUncheckedPhoto(driver, "licence");
+    return null;
+  }
 
   // Store the photo URL immediately (so it survives even if the driver abandons the flow before
   // confirming) but leave licenseVerified/licenseNumber/etc. untouched until /license/confirm —

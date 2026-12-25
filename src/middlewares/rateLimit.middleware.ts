@@ -54,7 +54,7 @@ function personOf(req: Request): string | null {
 }
 
 const PER_PERSON = 3000;
-const PER_NETWORK = 600;
+export const PER_NETWORK = 600;
 
 export const rateLimitKey = (req: Request) => {
   const person = personOf(req);

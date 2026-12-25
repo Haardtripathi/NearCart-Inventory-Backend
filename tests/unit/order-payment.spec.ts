@@ -176,13 +176,15 @@ describe("isPrepaidOnline / buildOrderPaymentView", () => {
     expect(isPrepaidOnline(undefined)).toBe(false);
   });
 
-  it("exposes exactly { payment, amountToCollect }", () => {
+  it("exposes the payment, the cash to collect, the wishes and the change to bring", () => {
     expect(
       buildOrderPaymentView({ total: "360", paymentStatus: "UNPAID", deliveryAddress: { ...address, payment: codPayment } }),
     ).toMatchObject({ amountToCollect: 434, payment: { method: "COD", amountPayable: 434, deliveryFee: 74 } });
     expect(buildOrderPaymentView({ total: "360", paymentStatus: "UNPAID", deliveryAddress: address })).toEqual({
       payment: null,
       amountToCollect: 360,
+      wishes: null,
+      changeToBring: null,
     });
   });
 });

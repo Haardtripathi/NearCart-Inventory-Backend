@@ -9,7 +9,7 @@ import request from "supertest";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { env } from "../../src/config/env";
-import { apiRateLimiter } from "../../src/middlewares/rateLimit.middleware";
+import { apiRateLimiter, PER_NETWORK } from "../../src/middlewares/rateLimit.middleware";
 
 const TOKEN = "rate-limit-spec-internal-token";
 
@@ -34,7 +34,7 @@ describe("apiRateLimiter", () => {
   it("lets marketplace bridge calls (valid internal token) past the per-IP budget", async () => {
     const app = buildApp();
     const statuses: number[] = [];
-    for (let index = 0; index < 310; index += 1) {
+    for (let index = 0; index < PER_NETWORK + 10; index += 1) {
       statuses.push((await request(app).get("/ping").set("x-internal-service-token", TOKEN)).status);
     }
     expect(statuses).not.toContain(429);
@@ -43,10 +43,10 @@ describe("apiRateLimiter", () => {
   it("still limits callers without the token, or with a wrong one", async () => {
     const app = buildApp();
     let firstThrottled = -1;
-    for (let index = 0; index < 310 && firstThrottled < 0; index += 1) {
+    for (let index = 0; index < PER_NETWORK + 10 && firstThrottled < 0; index += 1) {
       const response = await request(app).get("/ping").set("x-internal-service-token", "wrong-token");
       if (response.status === 429) firstThrottled = index;
     }
-    expect(firstThrottled).toBe(300);
+    expect(firstThrottled).toBe(PER_NETWORK);
   });
 });

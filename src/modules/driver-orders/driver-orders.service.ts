@@ -162,6 +162,26 @@ export function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssign
   };
 }
 
+/** As long as their chat stays open: a forgotten bag, the wrong door. */
+const CUSTOMER_KNOWN_AFTER_MS = 60 * 60_000;
+
+/**
+ * A driver must not be able to look up later who lives where, or ring them. The delivery stays in
+ * the history without the customer's number, address, notes ("key under the mat") and door photo.
+ */
+function serializeFinishedOrder(order: Awaited<ReturnType<typeof findAssignedOrder>>) {
+  const view = serializeDriverOrder(order);
+  if (order.deliveredAt && Date.now() - order.deliveredAt.getTime() < CUSTOMER_KNOWN_AFTER_MS) return view;
+  return {
+    ...view,
+    notes: null,
+    customer: view.customer && { name: view.customer.name.trim().split(/\s+/)[0]!, phone: null },
+    deliveryAddress: "Address hidden after the delivery",
+    deliveryProofPhotoUrl: null,
+    deliveryProofPhotoUrls: [],
+  };
+}
+
 export async function findAssignedOrder(driverId: string, orderId: string) {
   const order = await prisma.salesOrder.findFirst({
     where: {
@@ -1315,7 +1335,7 @@ export async function listDriverOrderHistory(driverId: string, page: number) {
   ]);
 
   return {
-    orders: orders.map((order) => serializeDriverOrder(order)),
+    orders: orders.map(serializeFinishedOrder),
     page: safePage,
     pageSize: DRIVER_HISTORY_PAGE_SIZE,
     total,

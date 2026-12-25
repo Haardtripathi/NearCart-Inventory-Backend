@@ -153,6 +153,14 @@ describe("couldn't deliver", () => {
     expect(overview.body.data.salesTrend.at(-1)).toMatchObject({ orders: 1, sales: 0, revenue: "0.00" });
     const history = await driverGet(driver.token, "orders/history");
     expect(history.orders.map((order: { id: string }) => order.id)).toEqual([orderId]);
+
+    // For an hour the driver can still reach the customer. After that nobody can look up who lives where.
+    const [fresh] = history.orders;
+    expect(fresh.customer.phone).toBeTruthy();
+    await prisma.salesOrder.update({ where: { id: orderId }, data: { deliveredAt: new Date(Date.now() - 61 * 60_000), notes: "Key under the mat" } });
+    const [old] = (await driverGet(driver.token, "orders/history")).orders;
+    expect(old).toMatchObject({ customer: { phone: null }, notes: null, deliveryAddress: "Address hidden after the delivery", deliveryProofPhotoUrls: [] });
+    expect(JSON.stringify(old)).not.toContain(fresh.customer.phone);
     // The driver is free again, and the closed order can't be delivered or cancelled any more.
     expect(await driverGet(driver.token, "orders")).toEqual([]);
     expect((await driverPost(driver.token, orderId, "deliver")).status).toBe(400);

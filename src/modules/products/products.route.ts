@@ -6,6 +6,7 @@ import { requireOrganizationContext } from "../../middlewares/org.middleware";
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { asyncHandler } from "../../utils/asyncHandler";
 import {
+  changePricesController,
   createProductController,
   createVariantController,
   deleteProductController,
@@ -17,6 +18,7 @@ import {
   updateVariantController,
 } from "./products.controller";
 import {
+  changePricesSchema,
   createProductSchema,
   createVariantSchema,
   productQuerySchema,
@@ -30,6 +32,7 @@ productsRouter.use(authenticate, requireOrganizationContext);
 
 productsRouter.get("/", requireRoles(...READ_WRITE_STAFF_ROLES), validateRequest({ query: productQuerySchema }), asyncHandler(listProductsController));
 productsRouter.post("/", requireRoles(...MANAGER_ROLES), validateRequest({ body: createProductSchema }), asyncHandler(createProductController));
+productsRouter.patch("/prices", requireRoles(...MANAGER_ROLES), validateRequest({ body: changePricesSchema }), asyncHandler(changePricesController));
 productsRouter.get("/:id", requireRoles(...READ_WRITE_STAFF_ROLES), asyncHandler(getProductController));
 productsRouter.patch("/:id", requireRoles(...MANAGER_ROLES), validateRequest({ body: updateProductSchema }), asyncHandler(updateProductController));
 productsRouter.delete("/:id", requireRoles(...MANAGER_ROLES), asyncHandler(deleteProductController));

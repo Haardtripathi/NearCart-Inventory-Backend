@@ -92,6 +92,10 @@ export const createProductSchema = productBaseSchema.extend({
 
 const clearableText = clearable(optionalTrimmedString);
 
+export const changePricesSchema = z.object({
+  prices: z.array(z.object({ variantId: trimmedString, sellingPrice: decimalInputSchema.transform(Number) })).min(1).max(200),
+});
+
 export const updateProductSchema = productBaseSchema.partial().extend({
   categoryId: clearableText,
   brandId: clearableText,

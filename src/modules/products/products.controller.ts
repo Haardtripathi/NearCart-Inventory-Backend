@@ -13,6 +13,7 @@ import {
   updateProduct,
   updateVariant,
 } from "./products.service";
+import { changePrices } from "./prices.service";
 
 export async function listProductsController(req: Request, res: Response) {
   const localeContext = await resolveLocaleContext(req);
@@ -65,6 +66,10 @@ export async function createVariantController(req: Request, res: Response) {
     localeContext,
   );
   return sendSuccess(res, 201, "Variant created successfully", data);
+}
+
+export async function changePricesController(req: Request, res: Response) {
+  return sendSuccess(res, 200, "Prices saved", await changePrices(req.auth!.activeOrganizationId!, req.auth!.userId, req.body.prices));
 }
 
 export async function updateVariantController(req: Request, res: Response) {

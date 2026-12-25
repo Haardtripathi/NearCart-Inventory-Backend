@@ -16,6 +16,7 @@ import { createAuditLog } from "../audit/audit.service";
 import { currentGoodsPayment, owedAtPickup, rupees } from "../goods-payments/goods-payments.rules";
 import { applyStockMovement, runStockTransaction } from "../inventory/inventory.service";
 import { computeProposedAmountPayable, getSalesOrderById, recomputeLine, roundMoney, sumLines } from "./sales-orders.service";
+import { shopTitle, shopTitleSelect } from "../../utils/shopTitle";
 
 interface TakeOffInput {
   /** What is there after all, per item; items not named are complete. */
@@ -206,14 +207,14 @@ export async function takeOffItems(organizationId: string, orderId: string, acto
 }
 
 async function tellAboutTakenOff(organizationId: string, orderId: string, items: TakenOffItem[]) {
-  const order = await prisma.salesOrder.findFirst({ where: { id: orderId, organizationId }, include: { goodsPayments: true, branch: { select: { name: true } } } });
+  const order = await prisma.salesOrder.findFirst({ where: { id: orderId, organizationId }, include: { goodsPayments: true, branch: { select: shopTitleSelect } } });
   if (!order) return;
 
   if (order.assignedDriverId) {
     const owed = owedAtPickup(order, order.goodsPayments);
     void sendPushToDriver(order.assignedDriverId, {
       title: `Order #${order.orderNumber} got smaller`,
-      body: `${order.branch.name} doesn't have all of ${namesOf(items)}.${owed.isZero() ? "" : ` Pay the shop ${rupees(owed)} now.`}`,
+      body: `${shopTitle(order.branch)} doesn't have all of ${namesOf(items)}.${owed.isZero() ? "" : ` Pay the shop ${rupees(owed)} now.`}`,
       data: { salesOrderId: order.id },
       channelId: "order_alert",
     }).catch((error) => console.warn(`[sales-orders] Failed to tell the driver about missing items in ${order.id}`, error));

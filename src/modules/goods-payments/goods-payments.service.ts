@@ -43,6 +43,7 @@ import {
   paymentFields,
   rupees,
 } from "./goods-payments.rules";
+import { shopTitle, shopTitleSelect } from "../../utils/shopTitle";
 
 const TRANSACTION = { maxWait: 10_000, timeout: 20_000 } as const;
 const ANSWER_WAIT_MS = 24 * 60 * 60_000;
@@ -52,7 +53,7 @@ const numbers = (orders: Array<{ orderNumber: string }>) => orders.map((order) =
 
 // ───────────────────────────── driver ─────────────────────────────
 
-type PayableOrder = Prisma.SalesOrderGetPayload<{ include: { goodsPayments: true; branch: { select: { name: true } } } }>;
+type PayableOrder = Prisma.SalesOrderGetPayload<{ include: { goodsPayments: true; branch: { select: typeof shopTitleSelect } } }>;
 
 /** What this driver may pay for the order right now; null = nothing. */
 function amountToPay(order: PayableOrder, payment: GoodsPayment | null): Prisma.Decimal | null {
@@ -79,7 +80,7 @@ async function assertAccepted(orders: PayableOrder[]) {
 /** `POST /driver/orders/goods-payments`: "I paid the shop", for all orders of one shop in one go. */
 export async function payShop(driverId: string, input: { orderIds: string[]; method: GoodsPaymentMethod; amount: number }) {
   const orderIds = [...new Set(input.orderIds)];
-  const include = { goodsPayments: true, branch: { select: { name: true } } } as const;
+  const include = { goodsPayments: true, branch: { select: shopTitleSelect } } as const;
   const mine = { id: { in: orderIds }, assignedDriverId: driverId };
 
   const found = await prisma.salesOrder.findMany({ where: mine, include });
@@ -199,7 +200,7 @@ export async function answerRefund(driverId: string, input: { orderIds: string[]
   if (!input.received && answered.length > 0) {
     const rows = await prisma.goodsPayment.findMany({ where: { id: { in: answered } }, include: paymentPeople });
     for (const row of rows) {
-      const text = `Order #${row.salesOrder.orderNumber}: ${row.driver.fullName} did not get ${rupees(row.amount)} back from ${row.branch.name}.`;
+      const text = `Order #${row.salesOrder.orderNumber}: ${row.driver.fullName} did not get ${rupees(row.amount)} back from ${shopTitle(row.branch)}.`;
       tellShop(row, "GOODS_REFUND_DISPUTED", `${row.driver.fullName} did not get ${rupees(row.amount)} back`, `Order #${row.salesOrder.orderNumber}. NearCart will check it with you.`);
       tellAdmins(row, "Money was not given back", text);
     }
@@ -359,7 +360,7 @@ export async function giveRefund(actor: ShopActor, input: { paymentId?: string }
   }, TRANSACTION);
 
   if (given) {
-    tellDriver(given, "GOODS_REFUND_GIVEN", `Did you get ${rupees(given.amount)} back from ${given.branch.name}?`, `For order #${given.salesOrder.orderNumber}. Tap to answer.`);
+    tellDriver(given, "GOODS_REFUND_GIVEN", `Did you get ${rupees(given.amount)} back from ${shopTitle(given.branch)}?`, `For order #${given.salesOrder.orderNumber}. Tap to answer.`);
   }
 }
 
@@ -411,9 +412,10 @@ export async function allowPayAfterDelivery(actor: ShopActor): Promise<void> {
   }, TRANSACTION);
 
   if (order.assignedDriverId) {
+    const branch = await prisma.branch.findUniqueOrThrow({ where: { id: order.branchId }, select: shopTitleSelect });
     tellDriver(
       { salesOrderId: order.id, driverId: order.assignedDriverId }, "GOODS_PAY_LATER", "Pay the shop after delivery",
-      `${order.branch.name} lets you take order #${order.orderNumber} now. Pay ${rupees(goodsAmountOf(order))} after you delivered it.`,
+      `${shopTitle(branch)} lets you take order #${order.orderNumber} now. Pay ${rupees(goodsAmountOf(order))} after you delivered it.`,
     );
   } else if (order.driverDispatchMode !== DriverDispatchMode.OWN_DRIVER) {
     await runDispatch("pay-after-delivery", { orderIds: [order.id] });

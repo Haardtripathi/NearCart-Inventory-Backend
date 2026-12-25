@@ -3,6 +3,7 @@ import { OrganizationStatus, UserRole, type Branch } from "@prisma/client";
 import { env } from "../../config/env";
 import { prisma } from "../../config/prisma";
 import { ApiError } from "../../utils/ApiError";
+import { shopTitle } from "../../utils/shopTitle";
 
 /**
  * Puts a shop on NearCart without anyone setting it up by hand (owner's decision, 2026-12-19): the
@@ -105,12 +106,7 @@ export async function syncNearCartListings(
       continue;
     }
 
-    const name =
-      storeCount <= 1 || branch.name.toLowerCase().includes(organization.name.toLowerCase())
-        ? storeCount <= 1
-          ? organization.name
-          : branch.name
-        : `${organization.name} · ${branch.name}`;
+    const name = storeCount <= 1 ? organization.name : shopTitle({ name: branch.name, organization });
 
     const response = await fetch(new URL(LISTING_PATH, env.NEARCART_SERVICE_URL).toString(), {
       method: "PUT",

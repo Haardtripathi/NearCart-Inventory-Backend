@@ -1057,6 +1057,11 @@ export async function renameOrganization(organizationId: string, actorUserId: st
 
   return prisma.$transaction(async (tx) => {
     const after = await tx.organization.update({ where: { id: organizationId }, data: { name }, select: { id: true, name: true } });
+    // "Gokul Dairy - Satellite" becomes "Gokul Sweets - Satellite": drivers go by the branch's name.
+    const branches = await tx.branch.findMany({ where: { organizationId, name: { contains: before.name } }, select: { id: true, name: true } });
+    for (const branch of branches) {
+      await tx.branch.update({ where: { id: branch.id }, data: { name: branch.name.replace(before.name, () => name) } });
+    }
     await createAuditLog(tx, { organizationId, actorUserId, action: AuditAction.UPDATE, entityType: "Organization", entityId: organizationId, before, after });
     return after;
   });

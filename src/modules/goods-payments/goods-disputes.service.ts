@@ -18,6 +18,7 @@ import { createAuditLog } from "../audit/audit.service";
 import { addGoodsPaymentEvent } from "./goods-payments.ledger";
 import { tellDriver, tellShop } from "./goods-payments.messages";
 import { paymentFields, rupees } from "./goods-payments.rules";
+import { shopTitle } from "../../utils/shopTitle";
 
 const include = {
   branch: { select: { name: true, phone: true, organization: { select: { name: true } } } },
@@ -40,7 +41,7 @@ function view(row: Dispute) {
     since: row.disputedAt?.toISOString() ?? null,
     ...paymentFields(row),
     order: { id: row.salesOrder.id, orderNumber: row.salesOrder.orderNumber, status: row.salesOrder.status },
-    shop: { branchId: row.branchId, name: row.branch.name, organizationName: row.branch.organization.name, phone: row.branch.phone },
+    shop: { branchId: row.branchId, name: shopTitle(row.branch), organizationName: row.branch.organization.name, phone: row.branch.phone },
     driver: row.driver,
     outcomes: row.disputedAt ? outcomesFor(row) : [],
     resolution: row.resolution ? { outcome: row.resolution, note: row.resolutionNote, at: row.resolvedAt?.toISOString() ?? null } : null,
@@ -89,7 +90,7 @@ function applyOutcome(row: Dispute, outcome: GoodsResolution, now: Date): Prisma
 
 function describe(row: Dispute, outcome: GoodsResolution, after: GoodsPayment): { shop: string; driver: string } {
   const money = rupees(row.amount);
-  const shop = row.branch.name;
+  const shop = shopTitle(row.branch);
   const driver = row.driver.fullName;
   if (after.refundStatus === GoodsRefundStatus.DUE) return { shop: `Give ${money} back to ${driver}.`, driver: `${shop} must give you ${money} back.` };
   if (outcome === GoodsResolution.REFUNDED) return { shop: `${driver} got the ${money} back.`, driver: `You got the ${money} back from ${shop}.` };

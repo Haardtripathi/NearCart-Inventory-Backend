@@ -17,6 +17,7 @@ import { driverAssignmentKey } from "../../utils/driverAssignment";
 import { ApiError } from "../../utils/ApiError";
 import { assertBranchAccessOrThrow } from "../../utils/branchAccess";
 import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
+import { shopTitle, shopTitleSelect } from "../../utils/shopTitle";
 
 const HOUR = 60 * 60_000;
 const DRIVER_CHAT_OPEN_AFTER_MS = 1 * HOUR;
@@ -68,7 +69,7 @@ const orderSelect = {
   assignedAt: true,
   arrivedForPickupAt: true,
   pickedUpAt: true,
-  branch: { select: { name: true } },
+  branch: { select: shopTitleSelect },
   customer: { select: { name: true } },
   assignedDriver: { select: { fullName: true } },
 } satisfies Prisma.SalesOrderSelect;
@@ -188,7 +189,7 @@ async function buildViews(viewer: ChatViewer, order: ChatOrder, rooms: Room[]) {
     const last = row ? newest.find((message) => message.chatId === row.id) : undefined;
     const names = {
       CUSTOMER: order.customer?.name ?? "Customer",
-      SHOP: order.branch.name,
+      SHOP: shopTitle(order.branch),
       DRIVER: (current ? order.assignedDriver?.fullName : drivers.find((driver) => driver.id === driverId)?.fullName) ?? "Driver",
     };
     return {

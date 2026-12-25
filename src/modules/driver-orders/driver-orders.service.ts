@@ -35,6 +35,7 @@ import {
 } from "../sales-orders/sales-orders.service";
 import { licenceEndedMessage, licenceState } from "../driver-verification/licence-validity";
 import { ownDriverRating } from "../drivers/driver-ratings.service";
+import { shopTitle, shopTitleSelect } from "../../utils/shopTitle";
 
 export const driverOrderInclude = { items: true, branch: true, customer: true, organization: true, goodsPayments: true } satisfies Prisma.SalesOrderInclude;
 
@@ -77,7 +78,7 @@ export function serializeDriverOrder(order: Awaited<ReturnType<typeof findAssign
     },
     branch: {
       id: order.branch.id,
-      name: order.branch.name,
+      name: shopTitle({ name: order.branch.name, organization: order.organization }),
       phone: order.branch.phone,
       addressLine1: order.branch.addressLine1,
       addressLine2: order.branch.addressLine2,
@@ -282,7 +283,7 @@ export async function getCurrentDriverTrip(driverId: string) {
         longitude: stop.longitude,
         orderIds: orders.map((order) => order.id),
         orderNumbers: orders.map((order) => order.orderNumber),
-        title: stop.kind === "PICKUP" ? first.branch.name : first.customer?.name ?? "Customer",
+        title: stop.kind === "PICKUP" ? shopTitle({ name: first.branch.name, organization: first.organization }) : first.customer?.name ?? "Customer",
         phone: stop.kind === "PICKUP" ? first.branch.phone : first.customer?.phone ?? null,
         address:
           stop.kind === "PICKUP"
@@ -1400,7 +1401,7 @@ export async function getDriverEarningsSummary(driverId: string, range: DriverEa
       orderNumber: true,
       deliveredAt: true,
       driverDeliveryFee: true,
-      branch: { select: { name: true } },
+      branch: { select: shopTitleSelect },
     },
     orderBy: { deliveredAt: "desc" },
   });
@@ -1446,7 +1447,7 @@ export async function getDriverEarningsSummary(driverId: string, range: DriverEa
     recentDeliveries: deliveredOrders.slice(0, 10).map((order) => ({
       id: order.id,
       orderNumber: order.orderNumber,
-      branchName: order.branch.name,
+      branchName: shopTitle(order.branch),
       deliveredAt: order.deliveredAt,
       earning: resolveDeliveryEarning(order.driverDeliveryFee),
     })),

@@ -13,6 +13,7 @@ import { refreshTrip, runDispatch } from "../dispatch/dispatch.service";
 import { openGoodsRefunds, tellAboutRefunds } from "../goods-payments/goods-payments.ledger";
 import { recordNotificationLog } from "../notifications/notifications.service";
 import { driverOrderInclude, findAcceptedAssignments, findAssignedOrder, serializeDriverOrder } from "./driver-orders.service";
+import { shopTitle, shopTitleSelect } from "../../utils/shopTitle";
 
 /** Everything here is saved before anybody is told: a message that fails must not undo it. */
 const warn = (about: string) => (error: unknown) => console.warn(`[driver-road] ${about}`, error);
@@ -83,7 +84,7 @@ export async function reportAtDoor(driverId: string, orderId: string) {
 export async function reportDelay(driverId: string, input: { minutes: number; reason: DelayReason }) {
   const assigned = await prisma.salesOrder.findMany({
     where: { assignedDriverId: driverId, status: { in: [SalesOrderStatus.READY, SalesOrderStatus.OUT_FOR_DELIVERY] } },
-    include: { branch: { select: { name: true } } },
+    include: { branch: { select: shopTitleSelect } },
   });
   const accepted = await findAcceptedAssignments(assigned);
   const orders = assigned.filter(
@@ -185,7 +186,7 @@ export async function reportPickupProblem(driverId: string, orderId: string, rea
     "SHOP_CLOSED",
   );
   void sendPushToAdmins({
-    title: `Shop closed at pickup: ${order.branch.name}`,
+    title: `Shop closed at pickup: ${shopTitle({ name: order.branch.name, organization: order.organization })}`,
     body: `${name} could not collect order #${order.orderNumber}. Call the shop${order.branch.phone ? `: ${order.branch.phone}` : ""}.`,
     data: { type: "SHOP_CLOSED", salesOrderId: order.id },
   }).catch(warn(`Could not tell admins about the closed shop of order ${order.id}`));
@@ -273,7 +274,7 @@ export async function sweepLateDeliveries(now = Date.now()): Promise<{ warned: n
   const lateMs = env.DELIVERY_LATE_MINUTES * 60_000;
   const orders = await prisma.salesOrder.findMany({
     where: { status: SalesOrderStatus.OUT_FOR_DELIVERY, assignedDriverId: { not: null }, pickedUpAt: { lt: new Date(now - lateMs) }, lateAlertLevel: { lt: 2 } },
-    include: { assignedDriver: { select: { id: true, fullName: true, phone: true } }, branch: { select: { name: true } } },
+    include: { assignedDriver: { select: { id: true, fullName: true, phone: true } }, branch: { select: shopTitleSelect } },
     orderBy: { pickedUpAt: "asc" },
     take: LATE_SWEEP_BATCH,
   });
@@ -307,7 +308,7 @@ export async function sweepLateDeliveries(now = Date.now()): Promise<{ warned: n
     if (level === 2) {
       void sendPushToAdmins({
         title: `Order #${order.orderNumber} is ${minutes} min on the road`,
-        body: `${driver.fullName} (${driver.phone}) has it, from ${order.branch.name}.`,
+        body: `${driver.fullName} (${driver.phone}) has it, from ${shopTitle(order.branch)}.`,
         data: { type: "ORDER_LATE", salesOrderId: order.id },
       }).catch(warn(`Could not tell admins about late order ${order.id}`));
     }

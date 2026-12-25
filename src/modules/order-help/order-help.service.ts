@@ -25,6 +25,7 @@ import { createAuditLog } from "../audit/audit.service";
 import { resolveDriverAcceptance } from "../driver-orders/driver-orders.service";
 import { idleDriverPhotoCleanup } from "./evidence-retention";
 import { casePhotoViewUrl, driverPhotoViewUrls } from "../uploads/uploads.service";
+import { shopTitle, shopTitleSelect } from "../../utils/shopTitle";
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -83,7 +84,7 @@ type BagDetails = { received: number; seal: "INTACT" | "OPEN" | "DAMAGED" | "UNK
 
 const orderInclude = {
   items: true,
-  branch: { select: { name: true } },
+  branch: { select: shopTitleSelect },
   customer: { select: { name: true, phone: true } },
   assignedDriver: { select: { fullName: true, phone: true } },
 } satisfies Prisma.SalesOrderInclude;
@@ -175,10 +176,10 @@ function quickAnswers(order: HelpOrder, driverAccepted: boolean, eta: number | n
       } else where("Your order is packed. We are finding a driver.", "SHOP");
       break;
     case SalesOrderStatus.OUT_FOR_DELIVERY:
-      where(`Your order from ${order.branch.name} is out for delivery.` + timing, driverAccepted ? "DRIVER" : null);
+      where(`Your order from ${shopTitle(order.branch)} is out for delivery.` + timing, driverAccepted ? "DRIVER" : null);
       break;
     case SalesOrderStatus.DELIVERED:
-      where(`Your order from ${order.branch.name} is marked delivered. If it didn't arrive, choose the missing delivery option in Help.`, null);
+      where(`Your order from ${shopTitle(order.branch)} is marked delivered. If it didn't arrive, choose the missing delivery option in Help.`, null);
       break;
     case SalesOrderStatus.CANCELLED:
       where("This order was cancelled.", null);
@@ -330,7 +331,7 @@ function caseView(row: FullCase, side: "CUSTOMER" | "SHOP" | "ADMIN") {
     order: {
       id: order.id,
       orderNumber: orderNumberOf(order),
-      shopName: order.branch.name,
+      shopName: shopTitle(order.branch),
       ...(side === "CUSTOMER"
         ? {}
         : {

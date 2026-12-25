@@ -18,6 +18,7 @@ import { prisma } from "../../config/prisma";
 import { driverAssignmentKey } from "../../utils/driverAssignment";
 import { goodsAmountOf, rupees, type GoodsOrder } from "./goods-payments.rules";
 import { tellAdmins, tellDriver, tellShop } from "./goods-payments.messages";
+import { shopTitle, shopTitleSelect } from "../../utils/shopTitle";
 
 export interface EventInput {
   type: string;
@@ -110,7 +111,7 @@ export async function recordOwedAfterDelivery(
 }
 
 export const paymentPeople = {
-  branch: { select: { id: true, name: true } },
+  branch: { select: { id: true, ...shopTitleSelect } },
   driver: { select: { id: true, fullName: true, phone: true } },
   salesOrder: { select: { id: true, orderNumber: true, status: true } },
 } satisfies Prisma.GoodsPaymentInclude;
@@ -125,8 +126,8 @@ export async function tellAboutRefunds(paymentIds: string[]): Promise<void> {
       const money = rupees(payment.amount);
       const number = payment.salesOrder.orderNumber;
       if (payment.refundStatus === GoodsRefundStatus.DISPUTED) {
-        tellDriver(payment, "GOODS_REFUND_DUE", `${money} for order #${number}`, `${payment.branch.name} says it never got this money, so NearCart will check it.`);
-        tellAdmins(payment, "Money between a driver and a shop", `Order #${number}: ${payment.driver.fullName} says ${money} was paid, ${payment.branch.name} says no.`);
+        tellDriver(payment, "GOODS_REFUND_DUE", `${money} for order #${number}`, `${shopTitle(payment.branch)} says it never got this money, so NearCart will check it.`);
+        tellAdmins(payment, "Money between a driver and a shop", `Order #${number}: ${payment.driver.fullName} says ${money} was paid, ${shopTitle(payment.branch)} says no.`);
         continue;
       }
       tellShop(
@@ -140,7 +141,7 @@ export async function tellAboutRefunds(paymentIds: string[]): Promise<void> {
       tellDriver(
         payment,
         "GOODS_REFUND_DUE",
-        `${payment.branch.name} owes you ${money}`,
+        `${shopTitle(payment.branch)} owes you ${money}`,
         payment.refundReason === GoodsRefundReason.NOT_DELIVERED
           ? `Bring the items of order #${number} back and get your money.`
           : `You paid for order #${number}. Get your money back from the shop.`,

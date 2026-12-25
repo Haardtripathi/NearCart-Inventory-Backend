@@ -17,6 +17,7 @@ import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { createAuditLog } from "../audit/audit.service";
 import { FINISHED_BY_DRIVER_STATUSES } from "../sales-orders/sales-orders.service";
 import { goodsAmountOf, OPEN_REFUND_STATUSES } from "./goods-payments.rules";
+import { shopTitle, shopTitleSelect } from "../../utils/shopTitle";
 
 const DAY_MS = 24 * 60 * 60_000;
 const IST_MS = 5.5 * 60 * 60_000;
@@ -93,7 +94,7 @@ export async function getDriverCashSummary(driverId: string, now = new Date()) {
           { refundStatus: null, status: GoodsPaymentStatus.NOT_RECEIVED, resolution: null, salesOrder: { status: SalesOrderStatus.DELIVERED } },
         ],
       },
-      include: { branch: { select: { name: true } }, salesOrder: { select: { id: true, orderNumber: true } } },
+      include: { branch: { select: shopTitleSelect }, salesOrder: { select: { id: true, orderNumber: true } } },
       orderBy: { createdAt: "asc" },
     }),
     prisma.salesOrder.findMany({
@@ -108,7 +109,7 @@ export async function getDriverCashSummary(driverId: string, now = new Date()) {
     for (const row of rows) {
       const status = statusOf(row);
       const key = splitByStatus ? `${row.branchId}:${status}` : row.branchId;
-      const group = groups.get(key) ?? { branchId: row.branchId, shopName: row.branch.name, status, total: toDecimal(0), orders: [] };
+      const group = groups.get(key) ?? { branchId: row.branchId, shopName: shopTitle(row.branch), status, total: toDecimal(0), orders: [] };
       group.total = group.total.plus(row.amount);
       group.orders.push({ id: row.salesOrder.id, orderNumber: row.salesOrder.orderNumber, amount: toDecimal(row.amount).toNumber(), status });
       groups.set(key, group);

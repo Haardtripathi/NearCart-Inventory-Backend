@@ -1,3 +1,4 @@
+import { installDnsCache } from "./utils/dnsCache";
 import { app } from "./app";
 import { env } from "./config/env";
 import { prisma } from "./config/prisma";
@@ -9,6 +10,8 @@ import { registerDriverPhotoCleanup } from "./jobs/driver-photo-cleanup";
 import { registerOrderCaseSweep } from "./jobs/order-case-sweep";
 import { registerGoodsPaymentSweep } from "./jobs/goods-payment-sweep";
 import { registerLicenceSweep } from "./jobs/licence-sweep";
+
+installDnsCache();
 
 void connectRedis().catch((error) => {
   console.error("Redis connection failed, running without Redis", error);

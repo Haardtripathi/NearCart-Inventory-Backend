@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const dnsCache_1 = require("./utils/dnsCache");
 const app_1 = require("./app");
 const env_1 = require("./config/env");
 const prisma_1 = require("./config/prisma");
@@ -11,6 +12,7 @@ const driver_photo_cleanup_1 = require("./jobs/driver-photo-cleanup");
 const order_case_sweep_1 = require("./jobs/order-case-sweep");
 const goods_payment_sweep_1 = require("./jobs/goods-payment-sweep");
 const licence_sweep_1 = require("./jobs/licence-sweep");
+(0, dnsCache_1.installDnsCache)();
 void (0, redis_1.connectRedis)().catch((error) => {
     console.error("Redis connection failed, running without Redis", error);
 });

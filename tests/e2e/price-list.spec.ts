@@ -96,7 +96,7 @@ describe("price list from a file", () => {
     const code = `list-${Date.now()}`;
     const barcode = `88${String(Date.now()).slice(-11)}`;
     await prisma.masterCatalogItem.create({
-      data: { industryId: industry.id, code, slug: code, canonicalName: "Catalog Biscuit", productType: "SIMPLE", defaultTrackMethod: "PIECE", variantTemplates: { create: { code: "100G", name: "100 g", barcode } } },
+      data: { industryId: industry.id, code, slug: code, canonicalName: "Catalog Biscuit", productType: "SIMPLE", defaultTrackMethod: "PIECE", searchText: "catalog biscuit", variantTemplates: { create: { code: "100G", name: "100 g", barcode } } },
     });
     const { lines } = (await read(shop, `Item,Barcode,Rate\nBISC 100,${barcode},10`)).body.data;
     expect(lines[0]).toMatchObject({ match: null, catalogName: "Catalog Biscuit 100 g", problem: null });

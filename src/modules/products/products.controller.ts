@@ -13,7 +13,11 @@ import {
   updateProduct,
   updateVariant,
 } from "./products.service";
+import { ApiError } from "../../utils/ApiError";
+import { assertBranchAccessOrThrow } from "../../utils/branchAccess";
+import { applyPriceList, readPriceList } from "./price-list.service";
 import { changePrices } from "./prices.service";
+import { readPriceListSchema } from "./products.validation";
 
 export async function listProductsController(req: Request, res: Response) {
   const localeContext = await resolveLocaleContext(req);
@@ -70,6 +74,20 @@ export async function createVariantController(req: Request, res: Response) {
 
 export async function changePricesController(req: Request, res: Response) {
   return sendSuccess(res, 200, "Prices saved", await changePrices(req.auth!.activeOrganizationId!, req.auth!.userId, req.body.prices));
+}
+
+export async function readPriceListController(req: Request, res: Response) {
+  if (!req.file) throw ApiError.badRequest("Choose a file first.");
+  const { branchId, columns } = readPriceListSchema.parse(req.body);
+  assertBranchAccessOrThrow(req.membership?.branchAccess, branchId);
+  return sendSuccess(res, 200, "Price list read", await readPriceList(req.auth!.activeOrganizationId!, branchId, req.file.buffer, columns));
+}
+
+export async function applyPriceListController(req: Request, res: Response) {
+  const { branchId, lines } = req.body;
+  assertBranchAccessOrThrow(req.membership?.branchAccess, branchId);
+  const data = await applyPriceList(req.auth!.activeOrganizationId!, req.auth!.userId, branchId, lines, await resolveLocaleContext(req));
+  return sendSuccess(res, 200, "Price list saved", data);
 }
 
 export async function updateVariantController(req: Request, res: Response) {

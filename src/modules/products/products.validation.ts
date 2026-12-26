@@ -99,6 +99,48 @@ export const createProductSchema = productBaseSchema.extend({
 
 const clearableText = clearable(optionalTrimmedString);
 
+const columnNumber = z.number().int().min(0).max(59).optional();
+/** `columns` arrives as text beside the file: which column the shop says holds what. */
+export const readPriceListSchema = z.object({
+  branchId: trimmedString,
+  columns: z
+    .string()
+    .max(500)
+    .optional()
+    .transform((text, context) => {
+      if (!text) return undefined;
+      try {
+        return JSON.parse(text) as unknown;
+      } catch {
+        context.addIssue({ code: z.ZodIssueCode.custom, message: "Choose the columns again" });
+        return z.NEVER;
+      }
+    })
+    .pipe(z.object({ name: columnNumber, size: columnNumber, barcode: columnNumber, code: columnNumber, price: columnNumber, mrp: columnNumber, cost: columnNumber, stock: columnNumber }).optional()),
+});
+
+const amount = z.number().finite().min(0).max(10_000_000).nullable().optional();
+export const applyPriceListSchema = z.object({
+  branchId: trimmedString,
+  lines: z
+    .array(
+      z.object({
+        line: z.number().int(),
+        /** Missing: a product the shop doesn't have yet, made from the name (or the catalog, by barcode). */
+        variantId: optionalTrimmedString,
+        name: z.string().trim().max(200).default(""),
+        size: z.string().trim().max(100).default(""),
+        barcode: z.string().regex(/^\d{8,14}$/).nullable().optional(),
+        price: amount,
+        mrp: amount,
+        cost: amount,
+        stock: amount,
+      }),
+    )
+    .min(1)
+    .max(100),
+});
+
 export const changePricesSchema = z.object({
   prices: z.array(z.object({ variantId: trimmedString, sellingPrice: decimalInputSchema.transform(Number) })).min(1).max(200),
 });

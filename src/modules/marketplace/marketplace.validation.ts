@@ -22,6 +22,7 @@ export const marketplaceCatalogQuerySchema = paginationQuerySchema.extend({
   // "false" as truthy (Boolean("false") === true), which would silently invert an explicit
   // `inStockOnly=false` from a caller instead of respecting it.
   inStockOnly: strictBooleanQueryParam,
+  vegOnly: strictBooleanQueryParam,
   sort: z.enum(["featured", "name-asc", "price-asc", "price-desc", "newest"]).default("featured"),
   lang: optionalTrimmedString,
 });
@@ -31,6 +32,7 @@ export const marketplaceSearchSchema = z.object({
   search: z.string().trim().min(1).max(200),
   limitPerShop: z.number().int().min(1).max(50).default(8),
   inStockOnly: z.boolean().default(true),
+  vegOnly: z.boolean().default(false),
 });
 
 export const marketplaceScopedQuerySchema = z.object({

@@ -699,6 +699,10 @@ model Product {
   shopOnly             Boolean               @default(false)
   /// Offers: how many of each size one NearCart order may take. Null = no limit.
   maxPerOrder          Int?
+  /// "VEG" or "NON_VEG" (eggs too), as on the pack. Null = not food, or nobody said.
+  foodType             String?
+  /// More photos after `imageUrl`: the back, the ingredients. A list of links.
+  morePhotos           Json?
   trackMethod          TrackMethod           @default(PIECE)
   primaryUnitId        String?
   imageUrl             String?

@@ -22,6 +22,7 @@ import { PrismaLibSql } from "@prisma/adapter-libsql";
 import { LanguageCode, Prisma, PrismaClient, ProductType, TrackMethod } from "@prisma/client";
 
 import { buildMasterItemSearchText, normalizeMasterCatalogAliasValues } from "../src/utils/masterCatalog";
+import { certainFoodType, type FoodType } from "../src/utils/foodType";
 import { slugify } from "../src/utils/slug";
 
 const IMPORTER = "master-data";
@@ -111,6 +112,9 @@ const problems: string[] = [];
 function readJson<T>(file: string): T {
   return JSON.parse(readFileSync(file, "utf8")) as T;
 }
+
+const foodTypesFile = path.join(dataDir, "food-types.json");
+const foodTypes = existsSync(foodTypesFile) ? readJson<Record<string, FoodType>>(foodTypesFile) : {};
 
 function barcodeIsValid(code: string) {
   if (!/^(\d{8}|\d{12,14})$/.test(code)) {
@@ -438,7 +442,7 @@ async function importCategories(prisma: PrismaClient, industryId: string, data: 
   return idByCode;
 }
 
-function itemFields(industryId: string, categoryId: string | null, item: ItemFile, brand: BrandFile | null) {
+function itemFields(industryId: string, categoryId: string | null, item: ItemFile, brand: BrandFile | null, categorySlug?: string) {
   const aliases = normalizeMasterCatalogAliasValues(
     (item.aliases ?? []).map((alias) => ({ language: alias.language as LanguageCode, value: alias.value.trim() })),
   );
@@ -479,6 +483,8 @@ function itemFields(industryId: string, categoryId: string | null, item: ItemFil
           brand: brand ? { code: brand.code, names: brand.names, logo: brand.logo ?? null } : undefined,
           photo: item.photo ?? undefined,
           source: item.source ?? undefined,
+          // The mark on the pack (scripts/master-data/food_types.py), else what is certain anyway.
+          foodType: foodTypes[item.code] ?? certainFoodType(item.names.EN!, categorySlug) ?? undefined,
         }),
       ) as Prisma.InputJsonValue,
       searchText: buildMasterItemSearchText(searchInput),
@@ -507,6 +513,7 @@ function variantFields(variant: VariantFile) {
 }
 
 async function importItems(prisma: PrismaClient, industryId: string, data: IndustryData, categoryIds: Map<string, string>) {
+  const categorySlugs = new Map(data.categories.map((category) => [category.code, category.slug]));
   const codes = data.items.map((item) => item.code);
   const existing = await readIn(codes, (part) => prisma.masterCatalogItem.findMany({ where: { code: { in: part } } }));
   const bySlug = await readIn(codes.map(slugify), (part) =>
@@ -526,7 +533,7 @@ async function importItems(prisma: PrismaClient, industryId: string, data: Indus
   const byCode = new Map(existing.map((row) => [row.code, row]));
   const prepared = data.items.map((item) => ({
     item,
-    ...itemFields(industryId, categoryIds.get(item.categoryCode) ?? null, item, item.brandCode ? data.brands.get(item.brandCode)! : null),
+    ...itemFields(industryId, categoryIds.get(item.categoryCode) ?? null, item, item.brandCode ? data.brands.get(item.brandCode)! : null, categorySlugs.get(item.categoryCode)),
   }));
 
   // New items: one bulk insert per table instead of a query per row.

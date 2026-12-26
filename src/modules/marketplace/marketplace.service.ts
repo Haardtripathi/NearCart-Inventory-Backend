@@ -194,6 +194,8 @@ interface MarketplaceProductRecord {
   imageUrl: string | null;
   hasVariants: boolean;
   maxPerOrder: number | null;
+  foodType: string | null;
+  morePhotos: Prisma.JsonValue;
   categoryId: string | null;
   brandId: string | null;
   primaryUnitId: string | null;
@@ -248,6 +250,8 @@ async function hydrateMarketplaceProducts(
         imageUrl: true,
         hasVariants: true,
         maxPerOrder: true,
+        foodType: true,
+        morePhotos: true,
         trackInventory: true,
         categoryId: true,
         brandId: true,
@@ -374,6 +378,8 @@ async function hydrateMarketplaceProducts(
     imageUrl: product.imageUrl,
     hasVariants: product.hasVariants,
     maxPerOrder: product.maxPerOrder,
+    foodType: product.foodType,
+    morePhotos: product.morePhotos,
     categoryId: product.categoryId,
     brandId: product.brandId,
     primaryUnitId: product.primaryUnitId,
@@ -509,6 +515,13 @@ function serializeMarketplaceVariant(
   };
 }
 
+function listProductPhotos(product: MarketplaceProductRecord, sizePhoto: string | null): string[] {
+  const more = Array.isArray(product.morePhotos) ? product.morePhotos.filter((url): url is string => typeof url === "string") : [];
+  if (more.length === 0) return [];
+  const main = sizePhoto ?? product.imageUrl;
+  return [...new Set(main ? [main, ...more] : more)];
+}
+
 function serializeMarketplaceProduct(
   product: MarketplaceProductRecord,
   localeContext: LocaleContext,
@@ -544,6 +557,9 @@ function serializeMarketplaceProduct(
     stockStatus: primaryVariant.stock.stockStatus,
     availableQty: primaryVariant.stock.availableQty,
     maxPerOrder: product.maxPerOrder,
+    foodType: product.foodType,
+    // All of them, the one on the card first; empty when there is only that one.
+    photos: listProductPhotos(product, primaryVariant.imageUrl),
     isAvailable: primaryVariant.stock.isAvailable,
     category: localizedCategory
       ? {
@@ -677,6 +693,7 @@ export async function listMarketplaceCatalog(
     category?: string;
     brand?: string;
     inStockOnly?: boolean;
+    vegOnly?: boolean;
     sort: CatalogSort;
   },
   options: RequestedLocaleOptions = {},
@@ -755,21 +772,21 @@ export async function listMarketplaceCatalog(
  * `correctedSearch` says what was searched for instead.
  */
 export async function searchMarketplace(
-  input: { shops: SearchedShop[]; search: string; limitPerShop: number; inStockOnly: boolean },
+  input: { shops: SearchedShop[]; search: string; limitPerShop: number; inStockOnly: boolean; vegOnly?: boolean },
   options: RequestedLocaleOptions = {},
 ) {
   // Two storefronts can point at one branch; it is searched once.
   const asked = [...new Map(input.shops.map((shop) => [shop.branchId, shop])).values()];
   let search = input.search;
   let correctedSearch: string | null = null;
-  const [liveShops, firstHits] = await Promise.all([findLiveShops(asked), searchShops(asked, search, input.inStockOnly)]);
+  const [liveShops, firstHits] = await Promise.all([findLiveShops(asked), searchShops(asked, search, input)]);
   const live = new Map(liveShops.map((shop) => [shop.branchId, shop]));
   let hits = firstHits.filter((hit) => live.has(hit.branchId));
 
   if (hits.length === 0 && liveShops.length > 0) {
     const corrected = correctSearch(search, await listShopWords(liveShops));
     if (corrected) {
-      hits = await searchShops(liveShops, corrected, input.inStockOnly);
+      hits = await searchShops(liveShops, corrected, input);
       if (hits.length > 0) search = correctedSearch = corrected;
     }
   }

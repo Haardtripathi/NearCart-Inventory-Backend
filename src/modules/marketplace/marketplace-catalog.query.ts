@@ -39,6 +39,8 @@ export interface CatalogCandidateQuery {
   category?: string;
   brand?: string;
   inStockOnly?: boolean;
+  /** Only what is marked vegetarian: food nobody marked is left out too. */
+  vegOnly?: boolean;
   sort: CatalogSort;
 }
 
@@ -170,6 +172,10 @@ function buildWhere(organizationId: string, query: CatalogCandidateQuery): SqlFr
       `(p."brandId" = ? OR EXISTS (SELECT 1 FROM "Brand" b WHERE b."id" = p."brandId" AND b."slug" = ?))`,
     );
     params.push(query.brand, query.brand);
+  }
+
+  if (query.vegOnly) {
+    clauses.push(`p."foodType" = 'VEG'`);
   }
 
   if (query.inStockOnly) {
@@ -310,7 +316,7 @@ const shopParams = (shops: SearchedShop[]) => shops.flatMap((shop) => [shop.orga
  * One search over many shops, in one query. NearCart used to ask for each nearby shop's catalog on
  * its own: about 11 queries a shop, so 90 for one search with eight shops around.
  */
-export async function searchShops(shops: SearchedShop[], search: string, inStockOnly: boolean): Promise<SearchHit[]> {
+export async function searchShops(shops: SearchedShop[], search: string, only: { inStockOnly: boolean; vegOnly?: boolean }): Promise<SearchHit[]> {
   const terms = parseSearch(search);
   if (shops.length === 0 || terms.length === 0) return [];
   const match = buildSearchMatch(terms, `st."text"`);
@@ -321,7 +327,7 @@ export async function searchShops(shops: SearchedShop[], search: string, inStock
   search_text AS MATERIALIZED (
     SELECT p."id" AS "productId", ${SEARCH_TEXT_SQL} AS "text"
     FROM "Product" p
-    WHERE p."organizationId" IN (SELECT "organizationId" FROM shop) AND p."deletedAt" IS NULL AND p."status" = 'ACTIVE' AND p."shopOnly" = 0
+    WHERE p."organizationId" IN (SELECT "organizationId" FROM shop) AND p."deletedAt" IS NULL AND p."status" = 'ACTIVE' AND p."shopOnly" = 0${only.vegOnly ? ` AND p."foodType" = 'VEG'` : ""}
   ),
   hit AS MATERIALIZED (SELECT st."productId" FROM search_text st WHERE ${match.text}),
   dv AS (
@@ -340,7 +346,7 @@ export async function searchShops(shops: SearchedShop[], search: string, inStock
     JOIN shop ON shop."organizationId" = p."organizationId"
     JOIN dv ON dv."productId" = p."id" AND dv.rn = 1
     LEFT JOIN "InventoryBalance" ib ON ib."variantId" = dv."variantId" AND ib."branchId" = shop."branchId"
-    ${inStockOnly ? `WHERE ${AVAILABLE_QTY_SQL} > 0` : ""}
+    ${only.inStockOnly ? `WHERE ${AVAILABLE_QTY_SQL} > 0` : ""}
   )
   SELECT "id", "name", "organizationId", "branchId", "categoryName", "totalItems" FROM ranked
   WHERE "place" <= ${HITS_READ_PER_SHOP} ORDER BY "branchId", "place"`,

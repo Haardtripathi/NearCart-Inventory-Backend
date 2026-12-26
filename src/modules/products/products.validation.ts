@@ -47,6 +47,10 @@ const variantInputSchema = z.object({
   skipAutoTranslate: z.boolean().optional(),
 });
 
+/** The mark on the pack. Eggs count as non-veg, as on Indian packs. */
+export const FOOD_TYPES = ["VEG", "NON_VEG"] as const;
+export const MAX_MORE_PHOTOS = 5;
+
 const productBaseSchema = z.object({
   categoryId: optionalTrimmedString,
   brandId: optionalTrimmedString,
@@ -63,6 +67,8 @@ const productBaseSchema = z.object({
   allowNegativeStock: z.boolean().optional(),
   shopOnly: z.boolean().optional(),
   maxPerOrder: z.number().int().min(1).max(999).nullable().optional(),
+  foodType: z.enum(FOOD_TYPES).nullable().optional(),
+  morePhotos: z.array(z.string().trim().url()).max(MAX_MORE_PHOTOS).optional(),
   trackMethod: z.nativeEnum(TrackMethod).optional(),
   primaryUnitId: optionalTrimmedString,
   imageUrl: optionalTrimmedString,

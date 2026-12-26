@@ -99,6 +99,12 @@ function nonEmptyText(value: unknown): string | null {
   return typeof value === "string" && value.trim().length > 0 ? value.trim() : null;
 }
 
+/** "VEG" or "NON_VEG" when the catalog is sure, else null. */
+export function getMasterFoodType(metadata: unknown): string | null {
+  const foodType = asRecord(metadata).foodType;
+  return foodType === "VEG" || foodType === "NON_VEG" ? foodType : null;
+}
+
 /** The item's or size's own photo, from `metadata.photo`. */
 export function getMasterPhotoUrl(metadata: unknown): string | null {
   return nonEmptyText(asRecord(asRecord(metadata).photo).url);

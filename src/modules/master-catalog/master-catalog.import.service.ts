@@ -13,7 +13,7 @@ import { assertCategoryInOrg, assertOrganizationExists } from "../../utils/guard
 import type { LocaleContext } from "../../utils/localization";
 import { toDecimal } from "../../utils/decimal";
 import { toNullableJsonValue } from "../../utils/json";
-import { categoryNameKey, getMasterPhotoUrl, parseJsonColumn } from "../../utils/masterCatalog";
+import { categoryNameKey, getMasterFoodType, getMasterPhotoUrl, parseJsonColumn } from "../../utils/masterCatalog";
 import { slugify } from "../../utils/slug";
 import type { DbClient } from "../../types/prisma";
 import { createAuditLog } from "../audit/audit.service";
@@ -769,6 +769,7 @@ export async function importMasterCatalogItem(
         allowBackorder: masterItem.allowBackorder,
         allowNegativeStock: masterItem.allowNegativeStock,
         shopOnly: notSoldOnline(productName) !== null,
+        foodType: getMasterFoodType(masterItem.metadata),
         trackMethod: masterItem.defaultTrackMethod,
         primaryUnitId: primaryUnit?.id ?? null,
         imageUrl: masterItem.defaultImageUrl,

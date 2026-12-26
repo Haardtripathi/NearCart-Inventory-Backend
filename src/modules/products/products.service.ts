@@ -9,6 +9,7 @@ import {
 } from "@prisma/client";
 
 import { prisma } from "../../config/prisma";
+import { certainFoodType } from "../../utils/foodType";
 import { notSoldOnline } from "../../utils/notSoldOnline";
 import { toDecimal } from "../../utils/decimal";
 import { ApiError } from "../../utils/ApiError";
@@ -635,6 +636,8 @@ export async function createProduct(
     allowNegativeStock?: boolean;
     shopOnly?: boolean;
     maxPerOrder?: number | null;
+    foodType?: string | null;
+    morePhotos?: string[];
     trackMethod?: TrackMethod;
     primaryUnitId?: string;
     imageUrl?: string;
@@ -694,6 +697,9 @@ export async function createProduct(
     input.skipAutoTranslate,
   );
   const slug = slugify(input.slug ?? input.name);
+  const categorySlug = input.categoryId && input.foodType === undefined
+    ? (await prisma.category.findUnique({ where: { id: input.categoryId }, select: { slug: true } }))?.slug
+    : null;
 
   const productId = await prisma.$transaction(
     async (tx) => {
@@ -716,6 +722,8 @@ export async function createProduct(
           allowNegativeStock: input.allowNegativeStock ?? false,
           shopOnly: Boolean(input.shopOnly || notSoldOnline(input.name)),
           maxPerOrder: input.maxPerOrder ?? null,
+          foodType: input.foodType === undefined ? certainFoodType(input.name, categorySlug) : input.foodType,
+          morePhotos: toNullableJsonValue(input.morePhotos),
           trackMethod: input.trackMethod ?? TrackMethod.PIECE,
           primaryUnitId: input.primaryUnitId ?? null,
           imageUrl: input.imageUrl ?? null,
@@ -780,6 +788,8 @@ export async function updateProduct(
     allowNegativeStock: boolean;
     shopOnly: boolean;
     maxPerOrder: number | null;
+    foodType: string | null;
+    morePhotos: string[];
     trackMethod: TrackMethod;
     primaryUnitId: string;
     imageUrl: string;
@@ -832,6 +842,11 @@ export async function updateProduct(
             ? { shopOnly: true }
             : input.shopOnly !== undefined ? { shopOnly: input.shopOnly } : {}),
           ...(input.maxPerOrder !== undefined ? { maxPerOrder: input.maxPerOrder } : {}),
+          // Renamed to something with meat or egg in it: the old green dot must not stay.
+          ...(input.foodType !== undefined
+            ? { foodType: input.foodType }
+            : input.name && certainFoodType(input.name) === "NON_VEG" ? { foodType: "NON_VEG" } : {}),
+          ...(input.morePhotos !== undefined ? { morePhotos: toNullableJsonValue(input.morePhotos) } : {}),
           ...(input.trackMethod ? { trackMethod: input.trackMethod } : {}),
           ...(input.primaryUnitId !== undefined ? { primaryUnitId: input.primaryUnitId || null } : {}),
           ...(input.imageUrl !== undefined ? { imageUrl: input.imageUrl || null } : {}),

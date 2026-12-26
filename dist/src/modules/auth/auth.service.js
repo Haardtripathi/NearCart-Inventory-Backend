@@ -8,6 +8,8 @@ exports.login = login;
 exports.registerOrganizationOwner = registerOrganizationOwner;
 exports.completeAccountSetup = completeAccountSetup;
 exports.resetPasswordWithToken = resetPasswordWithToken;
+exports.requestPasswordCode = requestPasswordCode;
+exports.resetPasswordWithCode = resetPasswordWithCode;
 exports.changePassword = changePassword;
 exports.updateMyPreferences = updateMyPreferences;
 exports.getMe = getMe;
@@ -27,6 +29,7 @@ const otp_1 = require("../../utils/otp");
 const userActionTokens_1 = require("../../utils/userActionTokens");
 const guards_1 = require("../../utils/guards");
 const organizations_service_1 = require("../organizations/organizations.service");
+const device_tokens_service_1 = require("../../services/device-tokens.service");
 const audit_service_1 = require("../audit/audit.service");
 const INTERACTIVE_TRANSACTION_OPTIONS = {
     maxWait: 10_000,
@@ -343,14 +346,18 @@ async function registerOrganizationOwner(input, meta, localeContext) {
     //
     // The account is already saved, so a mail or Redis hiccup must not report the sign-up as failed
     // (trying again only said the email was taken). The verify screen can send another code.
+    let codeSent = true;
     try {
         await sendEmailVerificationOtp({ email });
     }
     catch (error) {
+        codeSent = false;
         console.error("[auth] Could not send the first verification code after sign-up", error);
     }
     return {
         requiresEmailVerification: true,
+        /** false: the account exists but no code is on its way, so the client offers to send one. */
+        codeSent,
         email,
         fullName: input.fullName.trim(),
         organizationId: created.organizationId,
@@ -414,6 +421,56 @@ async function completeAccountSetup(input, meta, localeContext) {
 async function resetPasswordWithToken(input, meta, localeContext) {
     return completeCredentialFlow(input.token, client_1.UserActionTokenPurpose.PASSWORD_RESET, input.password, meta, localeContext);
 }
+const PASSWORD_OTP_PURPOSE = "password-reset";
+/** "Forgot password?": emails a code. The answer is the same whether or not the account exists. */
+async function requestPasswordCode(input) {
+    const email = normalizeEmail(input.email);
+    const user = await prisma_1.prisma.user.findUnique({ where: { email }, select: { id: true, isActive: true } });
+    if (user?.isActive) {
+        await (0, otp_1.sendPasswordCode)(PASSWORD_OTP_PURPOSE, user.id, email);
+    }
+    return { sent: true };
+}
+/**
+ * Sets a new password with the emailed code. The code proves who owns the inbox, so it also counts
+ * as verifying the email, and as accepting an invitation whose link was lost. Every login from
+ * before ends (see isOlderThanPassword).
+ */
+async function resetPasswordWithCode(input, meta) {
+    const user = await prisma_1.prisma.user.findUnique({
+        where: { email: normalizeEmail(input.email) },
+        select: { id: true, isActive: true, passwordSetupRequired: true },
+    });
+    if (!user?.isActive) {
+        throw ApiError_1.ApiError.badRequest("This code has expired or was not requested. Please request a new one.");
+    }
+    await (0, otp_1.verifyOtp)(PASSWORD_OTP_PURPOSE, user.id, input.code);
+    const passwordHash = await bcrypt_1.default.hash(input.password, 12);
+    const now = new Date();
+    await prisma_1.prisma.$transaction(async (tx) => {
+        await tx.user.update({
+            where: { id: user.id },
+            data: { passwordHash, passwordSetupRequired: false, passwordChangedAt: now, emailVerified: true },
+        });
+        if (user.passwordSetupRequired) {
+            await tx.organizationMembership.updateMany({
+                where: { userId: user.id, status: client_1.MembershipStatus.INVITED },
+                data: { status: client_1.MembershipStatus.ACTIVE, acceptedAt: now },
+            });
+        }
+        await (0, audit_service_1.createAuditLog)(tx, {
+            actorUserId: user.id,
+            action: client_1.AuditAction.UPDATE,
+            entityType: "User",
+            entityId: user.id,
+            after: { purpose: "PASSWORD_RESET_CODE", completedAt: now },
+            ipAddress: meta.ipAddress,
+            userAgent: meta.userAgent,
+        });
+    }, INTERACTIVE_TRANSACTION_OPTIONS);
+    await (0, device_tokens_service_1.keepOnlyDeviceToken)("USER", user.id);
+    return { success: true };
+}
 async function changePassword(userId, input) {
     const user = await prisma_1.prisma.user.findUnique({
         where: {
@@ -429,7 +486,8 @@ async function changePassword(userId, input) {
     }
     const passwordMatches = await bcrypt_1.default.compare(input.currentPassword, user.passwordHash);
     if (!passwordMatches) {
-        throw ApiError_1.ApiError.unauthorized("Current password is incorrect");
+        // Not 401: the website and the app read that as "signed out".
+        throw ApiError_1.ApiError.forbidden("Current password is incorrect");
     }
     const passwordHash = await bcrypt_1.default.hash(input.newPassword, 12);
     await prisma_1.prisma.user.update({
@@ -442,6 +500,7 @@ async function changePassword(userId, input) {
             passwordChangedAt: new Date(),
         },
     });
+    await (0, device_tokens_service_1.keepOnlyDeviceToken)("USER", userId, input.expoPushToken);
     return {
         success: true,
     };
@@ -466,7 +525,12 @@ async function updateMyPreferences(userId, input) {
     });
     return user;
 }
-async function getMe(userId, activeOrganizationId, role, localeContext) {
+/**
+ * `requestedOrganizationId` is the shop the app or website shows now. The login itself remembers the
+ * shop and the role of the day it was made, so a promotion, a removal or a second shop would only
+ * show after logging out and in again: answer with what the memberships say today.
+ */
+async function getMe(userId, requestedOrganizationId, role, localeContext) {
     const user = await prisma_1.prisma.user.findUnique({
         where: { id: userId },
         include: {
@@ -515,6 +579,10 @@ async function getMe(userId, activeOrganizationId, role, localeContext) {
         (0, localization_1.createLocaleContext)({
             userPreferredLanguage: user.preferredLanguage,
         });
+    const current = user.memberships.find((membership) => membership.organizationId === requestedOrganizationId) ??
+        user.memberships.find((membership) => membership.isDefault) ??
+        user.memberships[0];
+    const isAdmin = role === client_1.UserRole.SUPER_ADMIN;
     return {
         id: user.id,
         fullName: user.fullName,
@@ -523,8 +591,8 @@ async function getMe(userId, activeOrganizationId, role, localeContext) {
         platformRole: user.platformRole,
         preferredLanguage: user.preferredLanguage,
         emailVerified: user.emailVerified,
-        activeOrganizationId,
-        role,
+        activeOrganizationId: isAdmin ? requestedOrganizationId : (current?.organizationId ?? null),
+        role: isAdmin ? role : (current?.role ?? role),
         memberships: serializeMemberships(user.memberships, resolvedLocaleContext),
         lastLoginAt: user.lastLoginAt,
     };
@@ -543,14 +611,11 @@ async function sendEmailVerificationOtp(input) {
     if (!user || !user.isActive || user.emailVerified) {
         return { sent: true };
     }
-    const code = await (0, otp_1.issueOtp)(EMAIL_VERIFY_OTP_PURPOSE, user.id);
-    const { html, text } = (0, mailer_1.renderOtpEmail)({ code, ttlMinutes: env_1.env.OTP_TTL_MINUTES });
-    await (0, mailer_1.sendMail)({
+    await (0, otp_1.sendOtp)(EMAIL_VERIFY_OTP_PURPOSE, user.id, (code) => (0, mailer_1.sendMail)({
         to: email,
-        subject: "Verify your NearCart Inventory email",
-        html,
-        text,
-    });
+        subject: "Verify your NearCart Partner email",
+        ...(0, mailer_1.renderOtpEmail)({ code, ttlMinutes: env_1.env.OTP_TTL_MINUTES }),
+    }));
     return { sent: true };
 }
 async function verifyEmailVerificationOtp(input) {

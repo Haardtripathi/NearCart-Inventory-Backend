@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.upsertDeviceToken = upsertDeviceToken;
+exports.keepOnlyDeviceToken = keepOnlyDeviceToken;
 exports.removeDeviceToken = removeDeviceToken;
 const prisma_1 = require("../config/prisma");
 /**
@@ -39,6 +40,10 @@ async function upsertDeviceToken(ownerType, ownerId, input) {
             platform: input.platform ?? null,
         },
     });
+}
+/** A changed password logs every other phone out, so none of them may go on showing the alerts. */
+async function keepOnlyDeviceToken(ownerType, ownerId, expoPushToken) {
+    await prisma_1.prisma.deviceToken.deleteMany({ where: { ownerType, ownerId, ...(expoPushToken ? { expoPushToken: { not: expoPushToken } } : {}) } });
 }
 /**
  * Drops this owner's registration of one device token — the Partner app calls it on sign-out.

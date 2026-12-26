@@ -6,6 +6,7 @@ exports.returnOrderStock = returnOrderStock;
 exports.listSalesOrders = listSalesOrders;
 exports.createSalesOrder = createSalesOrder;
 exports.getSalesOrderById = getSalesOrderById;
+exports.withStockLeft = withStockLeft;
 exports.updateSalesOrder = updateSalesOrder;
 exports.confirmSalesOrder = confirmSalesOrder;
 exports.rejectSalesOrder = rejectSalesOrder;
@@ -25,6 +26,10 @@ exports.dispatchSalesOrder = dispatchSalesOrder;
 exports.getDriverReplacement = getDriverReplacement;
 exports.replaceSalesOrderDriver = replaceSalesOrderDriver;
 exports.assignDriverToSalesOrder = assignDriverToSalesOrder;
+exports.roundMoney = roundMoney;
+exports.recomputeLine = recomputeLine;
+exports.sumLines = sumLines;
+exports.computeProposedAmountPayable = computeProposedAmountPayable;
 exports.proposePartialFulfilment = proposePartialFulfilment;
 exports.acceptPartialFulfilment = acceptPartialFulfilment;
 exports.declinePartialFulfilment = declinePartialFulfilment;
@@ -43,9 +48,11 @@ const numbering_1 = require("../../utils/numbering");
 const pagination_1 = require("../../utils/pagination");
 const orderPayment_1 = require("../../utils/orderPayment");
 const partialFulfilment_1 = require("../../utils/partialFulfilment");
+const orderWishes_1 = require("../../utils/orderWishes");
 const photoItems_1 = require("../../utils/photoItems");
 const audit_service_1 = require("../audit/audit.service");
 const add_items_service_1 = require("./add-items.service");
+const replacements_service_1 = require("./replacements.service");
 const inventory_service_1 = require("../inventory/inventory.service");
 const order_event_webhook_service_1 = require("../../services/order-event-webhook.service");
 const push_notification_service_1 = require("../../services/push-notification.service");
@@ -53,6 +60,8 @@ const notifications_service_1 = require("../notifications/notifications.service"
 const dispatch_service_1 = require("../dispatch/dispatch.service");
 const goods_payments_ledger_1 = require("../goods-payments/goods-payments.ledger");
 const goods_payments_rules_1 = require("../goods-payments/goods-payments.rules");
+const driver_ratings_service_1 = require("../drivers/driver-ratings.service");
+const deliveryWindow_1 = require("../../utils/deliveryWindow");
 /**
  * Automatic dispatch (the dispatch tick, a driver coming online, a decline/timeout re-match) only
  * tries READY orders packed within this window — measured from readyAt, falling back to createdAt
@@ -88,7 +97,8 @@ async function prepareSalesOrderItems(organizationId, items) {
         if (unitPrice.isNegative()) {
             throw ApiError_1.ApiError.badRequest("Unit price cannot be negative");
         }
-        const lineBase = quantity.mul(unitPrice);
+        // Loose goods are sold as 0.4167 kg: keep the money in whole paise.
+        const lineBase = quantity.mul(unitPrice).toDecimalPlaces(2);
         if (taxRate.isNegative() || taxRate.greaterThan(100)) {
             throw ApiError_1.ApiError.badRequest("Tax rate must be between 0 and 100");
         }
@@ -287,11 +297,8 @@ async function createSalesOrder(organizationId, actorUserId, input) {
             status: input.status ?? client_1.SalesOrderStatus.PENDING,
             paymentStatus: input.paymentStatus ?? client_1.PaymentStatus.UNPAID,
             notes: input.notes ?? null,
-            // Only PENDING orders are ever auto-cancelled by the confirmation sweep (see
-            // jobs/order-confirmation-sweep.ts) — a DRAFT/CONFIRMED/etc. created directly via this
-            // staff-facing endpoint with an explicit status still gets a deadline set for consistency,
-            // but the sweep's own WHERE clause only ever matches status = PENDING rows.
-            confirmationDeadlineAt: new Date(Date.now() + env_1.env.ORDER_CONFIRMATION_TIMEOUT_MINUTES * 60_000),
+            // No confirmationDeadlineAt: the shop typed this order itself, so nobody is waiting for its
+            // answer. It used to be rejected by the sweep after ten minutes, also when it was paid.
             createdById: actorUserId,
             subtotal: prepared.totals.subtotal,
             taxTotal: prepared.totals.taxTotal,
@@ -334,7 +341,21 @@ async function createSalesOrder(organizationId, actorUserId, input) {
         entityId: order.id,
         after: order,
     });
-    return order;
+    if (!input.handedOver)
+        return order;
+    try {
+        await confirmSalesOrder(organizationId, order.id, actorUserId);
+    }
+    catch (error) {
+        // Not enough stock, most likely. No order may stay behind, or trying again makes two.
+        await prisma_1.prisma.$transaction([
+            prisma_1.prisma.salesOrderItem.deleteMany({ where: { salesOrderId: order.id } }),
+            prisma_1.prisma.salesOrder.deleteMany({ where: { id: order.id, status: { in: EDITABLE_ORDER_STATUSES } } }),
+        ]);
+        throw error;
+    }
+    await deliverSalesOrder(organizationId, order.id, actorUserId);
+    return getSalesOrderById(organizationId, order.id);
 }
 async function getSalesOrderById(organizationId, orderId) {
     const order = await prisma_1.prisma.salesOrder.findFirst({
@@ -360,6 +381,27 @@ async function getSalesOrderById(organizationId, orderId) {
         throw ApiError_1.ApiError.notFound("Sales order not found");
     }
     return order;
+}
+/**
+ * How much of each item the branch has left, while the shop still has to answer the order: it sees
+ * what is short before it taps "Confirm". Null when that can't stop it (stock isn't counted, or may
+ * go below zero), and left out once the customer has been asked about a shorter order.
+ */
+async function withStockLeft(order) {
+    if (!EDITABLE_ORDER_STATUSES.includes(order.status) || (0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress))
+        return order;
+    const balances = await prisma_1.prisma.inventoryBalance.findMany({
+        where: { organizationId: order.organizationId, branchId: order.branchId, variantId: { in: order.items.map((item) => item.variantId) } },
+        select: { variantId: true, onHand: true, reserved: true },
+    });
+    const left = new Map(balances.map((balance) => [balance.variantId, Math.max(0, Number(balance.onHand) - Number(balance.reserved))]));
+    return {
+        ...order,
+        items: order.items.map((item) => ({
+            ...item,
+            stockLeft: item.product.trackInventory && !item.product.allowNegativeStock && !item.product.deletedAt ? (left.get(item.variantId) ?? 0) : null,
+        })),
+    };
 }
 async function updateSalesOrder(organizationId, orderId, actorUserId, input) {
     const existing = await getSalesOrderById(organizationId, orderId);
@@ -406,7 +448,7 @@ async function updateSalesOrder(organizationId, orderId, actorUserId, input) {
             },
         });
         if (count === 0) {
-            throw ApiError_1.ApiError.conflict("Order is no longer draft/pending — it may have changed status concurrently and can no longer be edited");
+            throw ApiError_1.ApiError.conflict("This order has just changed and can't be edited any more");
         }
         if (prepared) {
             await tx.salesOrderItem.deleteMany({
@@ -574,7 +616,7 @@ async function rejectSalesOrder(organizationId, orderId, actorUserId, rejectionR
         },
     });
     if (count === 0) {
-        throw ApiError_1.ApiError.conflict("Order is no longer draft/pending — it may have already been confirmed or rejected");
+        throw ApiError_1.ApiError.conflict("This order has just changed. It may already be confirmed or rejected");
     }
     // A rejected order's open partial-fulfilment question is moot — clear it so NearCart stops
     // showing the customer "waiting for your approval" (audit 2026-12-09).
@@ -657,7 +699,11 @@ options = {}) {
                     organizationId,
                     OR: [
                         { status: client_1.SalesOrderStatus.READY, assignedDriverId: null, readyAt: { lte: options.waitingSince } },
-                        { status: client_1.SalesOrderStatus.CONFIRMED, confirmedAt: { lte: options.waitingSince } },
+                        {
+                            status: client_1.SalesOrderStatus.CONFIRMED,
+                            confirmedAt: { lte: options.waitingSince },
+                            AND: [{ OR: [{ deliverFrom: null }, { deliverFrom: { lte: new Date() } }] }],
+                        },
                     ],
                 }
                 : { id: orderId, organizationId, status: { in: options.beforePickupOnly
@@ -675,7 +721,7 @@ options = {}) {
                 data: { status: client_1.SalesOrderStatus.CANCELLED },
             });
             if (undeductedClaim.count === 0) {
-                throw ApiError_1.ApiError.conflict("Order can no longer be cancelled — its status changed concurrently");
+                throw ApiError_1.ApiError.conflict("This order can't be cancelled any more. It has just changed");
             }
         }
         // Same as reject: a cancelled order's open partial-fulfilment question is moot.
@@ -718,8 +764,8 @@ options = {}) {
         void (0, push_notification_service_1.sendPushToDriver)(order.assignedDriverId, {
             title: "Order cancelled",
             body: order.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY
-                ? `Order #${order.orderNumber} was cancelled by the shop. Please return it to the shop.`
-                : `Order #${order.orderNumber} was cancelled by the shop — skip that pickup.`,
+                ? `Order #${order.orderNumber} was cancelled by the ${actorUserId ? "shop" : "customer"}. Please return it to the shop.`
+                : `Order #${order.orderNumber} was cancelled by the ${actorUserId ? "shop" : "customer"}. Skip that pickup.`,
             data: { salesOrderId: order.id },
             channelId: "order_alert",
         }).catch((error) => {
@@ -766,7 +812,7 @@ async function deliverSalesOrder(organizationId, orderId, actorUserId) {
             },
         });
         if (count === 0) {
-            throw ApiError_1.ApiError.conflict("Order is no longer in a deliverable state — it may have already been delivered or cancelled");
+            throw ApiError_1.ApiError.conflict("This order has just changed. It may already be delivered or cancelled");
         }
         const delivered = await tx.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
         if (!delivered.goodsPaymentMode)
@@ -1022,7 +1068,7 @@ async function findNearestUnassignedOrderForDriver(driverId, driverLocation) {
             // was pushed to whichever driver next came online — on-device 2026-09-20 a driver going
             // online was handed a 5-week-old order. Older ones need a human (shop cancels/reassigns).
             // Counted from packing, not checkout — see isWithinAutoDispatchWindow.
-            AND: [{ OR: [{ readyAt: { gte: freshSince } }, { readyAt: null, createdAt: { gte: freshSince } }] }],
+            AND: [{ OR: [{ readyAt: { gte: freshSince, lte: new Date() } }, { readyAt: null, createdAt: { gte: freshSince } }] }],
             branch: {
                 latitude: { not: null },
                 longitude: { not: null },
@@ -1210,7 +1256,9 @@ async function notifyStaffOwnDriverNeeded(organizationId, order, reason, driverN
             ? `${who} declined order #${order.orderNumber}. Pick another of your drivers or let NearCart choose.`
             : reason === "TIMED_OUT"
                 ? `${who} didn't respond to order #${order.orderNumber}. Pick another of your drivers or let NearCart choose.`
-                : `Order #${order.orderNumber} is packed but your driver couldn't take it. Pick another driver or let NearCart choose.`;
+                : reason === "TIME_TO_GO"
+                    ? `It's time for order #${order.orderNumber} to leave. Pick one of your drivers or let NearCart choose.`
+                    : `Order #${order.orderNumber} is packed but your driver couldn't take it. Pick another driver or let NearCart choose.`;
         const data = { salesOrderId: order.id, reason: `OWN_DRIVER_${reason}` };
         void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => {
             console.warn(`[sales-orders] Failed to push own-driver alert for order ${order.id}`, error);
@@ -1307,6 +1355,10 @@ async function dispatchAndReport(organizationId, orderId, reason) {
         held: (0, dispatch_service_1.getDispatchHold)(orderId) !== null,
     };
 }
+/** When to look at an order that was packed early: to ask for an own driver, or to say none was found. */
+function driverCheckAt(readyAt, mode) {
+    return mode === client_1.DriverDispatchMode.OWN_DRIVER ? readyAt : new Date(readyAt.getTime() + 5 * 60_000);
+}
 /**
  * Transitions CONFIRMED -> READY, the first of the two previously-dead SalesOrderStatus
  * transitions to get wired up. Separate step from assign-driver (below) since the shop may mark
@@ -1317,17 +1369,22 @@ async function dispatchAndReport(organizationId, orderId, reason) {
 async function markSalesOrderReady(organizationId, orderId, actorUserId, dispatch = {}) {
     const order = await getSalesOrderById(organizationId, orderId);
     if (order.status !== client_1.SalesOrderStatus.CONFIRMED) {
-        throw ApiError_1.ApiError.badRequest("Only confirmed orders can be marked ready");
+        throw ApiError_1.ApiError.badRequest(order.status === client_1.SalesOrderStatus.READY ? "This order is already marked ready" : "Only confirmed orders can be marked ready");
     }
     // "Let NearCart choose" is the default, so callers that send no choice (the web dashboard, older
     // app builds) keep today's behaviour exactly.
     const dispatchMode = dispatch.mode ?? client_1.DriverDispatchMode.NEARCART;
+    // Packed long before the hour the customer chose: nobody is sent yet, only the choice is kept.
+    const readyAt = (0, deliveryWindow_1.collectableFrom)(order.deliverFrom);
+    const early = readyAt.getTime() > Date.now();
     if (dispatchMode === client_1.DriverDispatchMode.OWN_DRIVER) {
-        if (!dispatch.driverId) {
-            throw ApiError_1.ApiError.badRequest("Pick one of your drivers.");
-        }
         await assertNotCombinedDelivery(order);
-        await assertOwnDriverAvailable(order.branchId, dispatch.driverId);
+        if (!early) {
+            if (!dispatch.driverId) {
+                throw ApiError_1.ApiError.badRequest("Pick one of your drivers.");
+            }
+            await assertOwnDriverAvailable(order.branchId, dispatch.driverId);
+        }
     }
     // Distance-based driver fare (branch pickup-point <-> delivery address), computed here — before
     // entering the transaction — so it can be written as literal data in the same atomic
@@ -1350,15 +1407,18 @@ async function markSalesOrderReady(organizationId, orderId, actorUserId, dispatc
             where: { id: orderId, organizationId, status: client_1.SalesOrderStatus.CONFIRMED },
             data: {
                 status: client_1.SalesOrderStatus.READY,
-                readyAt: new Date(),
+                readyAt,
+                shopCallAt: early ? driverCheckAt(readyAt, dispatchMode) : null,
                 readyById: actorUserId,
                 estimatedDistanceKm,
                 driverDeliveryFee: driverDeliveryFee != null ? (0, decimal_1.toDecimal)(driverDeliveryFee) : null,
                 driverDispatchMode: dispatchMode,
+                // "Needs more time to pack" is over; from here on it is the driver's.
+                deliveryDelay: client_1.Prisma.DbNull,
             },
         });
         if (count === 0) {
-            throw ApiError_1.ApiError.conflict("Order is no longer confirmed — it may have already been marked ready");
+            throw ApiError_1.ApiError.conflict("This order has just changed. It may already be marked ready");
         }
         const result = await tx.salesOrder.findUniqueOrThrow({ where: { id: orderId } });
         await (0, audit_service_1.createAuditLog)(tx, {
@@ -1379,6 +1439,8 @@ async function markSalesOrderReady(organizationId, orderId, actorUserId, dispatc
             eventType: "READY",
         });
     }
+    if (early)
+        return updated;
     if (dispatchMode === client_1.DriverDispatchMode.OWN_DRIVER) {
         try {
             return await assignDriverToSalesOrder(organizationId, updated.id, actorUserId, dispatch.driverId);
@@ -1429,6 +1491,15 @@ async function dispatchSalesOrder(organizationId, orderId, actorUserId, dispatch
     if (order.assignedDriverId) {
         throw ApiError_1.ApiError.conflict("This order already has a driver");
     }
+    if (order.readyAt && order.readyAt.getTime() > Date.now()) {
+        if (dispatch.mode === client_1.DriverDispatchMode.OWN_DRIVER)
+            await assertNotCombinedDelivery(order);
+        await prisma_1.prisma.salesOrder.updateMany({
+            where: { id: orderId, organizationId, status: client_1.SalesOrderStatus.READY, assignedDriverId: null },
+            data: { driverDispatchMode: dispatch.mode, shopCallAt: driverCheckAt(order.readyAt, dispatch.mode) },
+        });
+        return getSalesOrderById(organizationId, orderId);
+    }
     if (dispatch.mode === client_1.DriverDispatchMode.OWN_DRIVER) {
         if (!dispatch.driverId) {
             throw ApiError_1.ApiError.badRequest("Pick one of your drivers.");
@@ -1438,11 +1509,27 @@ async function dispatchSalesOrder(organizationId, orderId, actorUserId, dispatch
     }
     await prisma_1.prisma.salesOrder.updateMany({
         where: { id: orderId, organizationId, status: client_1.SalesOrderStatus.READY, assignedDriverId: null },
-        data: { driverDispatchMode: dispatch.mode },
+        data: { driverDispatchMode: dispatch.mode, pickupProblem: client_1.Prisma.DbNull },
     });
     if (dispatch.mode === client_1.DriverDispatchMode.OWN_DRIVER) {
         return assignDriverToSalesOrder(organizationId, orderId, actorUserId, dispatch.driverId);
     }
+    // A person asks again, so drivers who missed or declined it may be asked again. With one driver
+    // around, a single missed ring otherwise left the order without a driver for good. A combined
+    // basket needs one driver for all its orders, so the ones still waiting start over together.
+    await prisma_1.prisma.salesOrder.updateMany({
+        where: {
+            status: client_1.SalesOrderStatus.READY,
+            assignedDriverId: null,
+            OR: [
+                { id: orderId },
+                ...(order.combinedDelivery && order.checkoutGroupId
+                    ? [{ checkoutGroupId: order.checkoutGroupId, combinedDelivery: true, driverDispatchMode: client_1.DriverDispatchMode.NEARCART }]
+                    : []),
+            ],
+        },
+        data: { declinedByDriverIds: await (0, driver_ratings_service_1.avoidedDriversOf)(prisma_1.prisma, order.customerKey) },
+    });
     try {
         const outcome = await dispatchAndReport(organizationId, orderId, "re-dispatch");
         if ((outcome.assigned || outcome.held) && outcome.order)
@@ -1514,7 +1601,7 @@ async function replaceSalesOrderDriver(organizationId, orderId, actorUserId, exp
                 assignedDriverId: driverId, assignedAt, deliveryTripId: order.deliveryTripId,
             },
             data: {
-                assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null,
+                assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null, pickupProblem: client_1.Prisma.DbNull, deliveryDelay: client_1.Prisma.DbNull,
                 deliveryTripId: null,
                 driverDispatchMode: ownDriverId ? client_1.DriverDispatchMode.OWN_DRIVER : client_1.DriverDispatchMode.NEARCART,
                 declinedByDriverIds: [...new Set([...parseDeclinedDriverIds(order.declinedByDriverIds), driverId])],
@@ -1535,7 +1622,7 @@ async function replaceSalesOrderDriver(organizationId, orderId, actorUserId, exp
             const released = await tx.salesOrder.updateMany({
                 where: { id: sibling.id, deliveryTripId: order.deliveryTripId, assignedDriverId: driverId, status: client_1.SalesOrderStatus.READY, pickedUpAt: null },
                 data: {
-                    assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null, deliveryTripId: null,
+                    assignedDriverId: null, assignedById: null, assignedAt: null, arrivedForPickupAt: null, pickupProblem: client_1.Prisma.DbNull, deliveryDelay: client_1.Prisma.DbNull, deliveryTripId: null,
                     declinedByDriverIds: [...new Set([...parseDeclinedDriverIds(sibling.declinedByDriverIds), driverId])],
                 },
             });
@@ -1602,7 +1689,7 @@ async function replaceSalesOrderDriver(organizationId, orderId, actorUserId, exp
 async function assignDriverToSalesOrder(organizationId, orderId, actorUserId, driverId) {
     const order = await getSalesOrderById(organizationId, orderId);
     if (order.status !== client_1.SalesOrderStatus.READY) {
-        throw ApiError_1.ApiError.badRequest("Only orders that are READY can be assigned to a driver");
+        throw ApiError_1.ApiError.badRequest("Mark the order ready first, then choose a driver");
     }
     // A person hand-picking a driver for one part of a combined basket would split a trip the
     // customer was charged as one; only the dispatcher (actorUserId null) assigns those.
@@ -1687,7 +1774,7 @@ async function assignDriverToSalesOrder(organizationId, orderId, actorUserId, dr
                 select: { id: true, assignedDriverId: true },
             });
             if (!stillReady) {
-                throw ApiError_1.ApiError.conflict("Order is no longer READY — it may have already been assigned or its state changed");
+                throw ApiError_1.ApiError.conflict("This order has just changed. It may already have a driver");
             }
             if (stillReady.assignedDriverId) {
                 throw ApiError_1.ApiError.conflict("This order already has a driver");
@@ -1839,7 +1926,7 @@ function computeProposedAmountPayable(payment, proposedItemTotal) {
  * Builds the proposal payload from a shop's `{ salesOrderItemId, availableQuantity }` list.
  * Validation-only — it writes nothing.
  */
-function buildPartialFulfilmentProposal(order, input) {
+function buildPartialFulfilmentProposal(order, input, replacements) {
     const itemsById = new Map(order.items.map((item) => [item.id, item]));
     const requestedById = new Map();
     for (const requested of input.items) {
@@ -1863,8 +1950,9 @@ function buildPartialFulfilmentProposal(order, input) {
     // is changing.
     const lines = order.items.map((item) => recomputeLine(item, requestedById.get(item.id) ?? (0, decimal_1.toDecimal)(item.quantity)));
     const keptLines = lines.filter((line) => line.toQuantity.greaterThan(0));
-    // Photo items the customer already accepted still make an order on their own.
-    if (keptLines.length === 0 && (0, photoItems_1.acceptedPhotoTotal)(order.photoItems) === 0) {
+    // Photo items the customer already accepted still make an order on their own, and so does
+    // something offered instead (if the customer refuses that too, they cancel the order).
+    if (keptLines.length === 0 && (0, photoItems_1.acceptedPhotoTotal)(order.photoItems) === 0 && replacements.length === 0) {
         throw ApiError_1.ApiError.badRequest("You cannot supply any of this order — reject the order instead of proposing a partial fulfilment");
     }
     const changedLines = lines.filter((line) => !line.toQuantity.equals((0, decimal_1.toDecimal)(line.item.quantity)));
@@ -1907,6 +1995,7 @@ function buildPartialFulfilmentProposal(order, input) {
         note: input.note?.trim() || null,
         removedItems,
         reducedItems,
+        replacements,
         originalTotal: roundMoney(decimalToNumber(order.total)),
         proposedTotal,
         proposedAmountPayable: computeProposedAmountPayable((0, orderPayment_1.parseOrderPayment)(order.deliveryAddress), proposedTotal),
@@ -1944,7 +2033,8 @@ async function proposePartialFulfilment(organizationId, orderId, actorUserId, in
     if (existing?.state === "CUSTOMER_ACCEPTED" || existing?.state === "ACCEPTED") {
         throw ApiError_1.ApiError.conflict("The customer already approved the revised order. Confirm it or reject the order if you can no longer supply it.");
     }
-    const { partialFulfilment, expiresAt } = buildPartialFulfilmentProposal(order, input);
+    const replacements = await (0, replacements_service_1.resolveReplacements)(order, input.items);
+    const { partialFulfilment, expiresAt } = buildPartialFulfilmentProposal(order, input, replacements);
     if (order.confirmationDeadlineAt) {
         partialFulfilment.shopTimeLeftMs = Math.max(0, order.confirmationDeadlineAt.getTime() - Date.now());
     }
@@ -1963,7 +2053,7 @@ async function proposePartialFulfilment(organizationId, orderId, actorUserId, in
         },
     });
     if (count === 0) {
-        throw ApiError_1.ApiError.conflict("Order is no longer draft/pending — it may have been confirmed or rejected concurrently");
+        throw ApiError_1.ApiError.conflict("This order has just changed. It may already be confirmed or rejected");
     }
     const updated = await getSalesOrderById(organizationId, orderId);
     await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
@@ -1977,6 +2067,7 @@ async function proposePartialFulfilment(organizationId, orderId, actorUserId, in
         meta: {
             removedItemCount: partialFulfilment.removedItems.length,
             reducedItemCount: partialFulfilment.reducedItems.length,
+            replacementCount: replacements.length,
             originalTotal: partialFulfilment.originalTotal,
             proposedTotal: partialFulfilment.proposedTotal,
         },
@@ -2000,13 +2091,19 @@ async function proposePartialFulfilment(organizationId, orderId, actorUserId, in
  */
 async function notifyStaffOfPartialResponse(organizationId, order, outcome) {
     try {
+        const named = (accepted) => ((0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress)?.replacements ?? [])
+            .filter((replacement) => replacement.accepted === accepted)
+            .map((replacement) => replacement.name)
+            .join(", ");
+        const [taken, refused] = [named(true), named(false)];
+        const instead = `${taken ? ` They take ${taken} instead.` : ""}${refused ? ` They don't want ${refused}.` : ""}`;
         const copy = {
             // NOT "confirmed", and stock has NOT moved: the customer's yes hands the order back to this
             // shop, which still has to confirm it. This push is the shop's cue to act, so it has to say
             // so — the old wording told staff the job was done and nothing needed doing.
             ACCEPTED: {
                 title: "Customer accepted — confirm to start packing",
-                body: `Order #${order.orderNumber}: the customer agreed to the items you can supply. Confirm the order to commit it and update stock.`,
+                body: `Order #${order.orderNumber}: the customer agreed to the items you can supply.${instead} Confirm the order to commit it and update stock.`,
             },
             DECLINED: {
                 title: "Customer declined — order cancelled",
@@ -2101,6 +2198,26 @@ async function applyAcceptedPartialFulfilment(tx, orderId, proposal) {
             });
         }
     }
+    for (const replacement of (0, partialFulfilment_1.takenReplacements)(proposal)) {
+        const variant = await tx.productVariant.findUniqueOrThrow({ where: { id: replacement.variantId }, select: { sku: true } });
+        const quantity = (0, decimal_1.toDecimal)(replacement.quantity);
+        // The price the customer said yes to, even if the shop changed it since.
+        const unitPrice = (0, decimal_1.toDecimal)(replacement.unitPrice);
+        const item = await tx.salesOrderItem.create({
+            data: {
+                salesOrderId: orderId,
+                productId: replacement.productId,
+                variantId: replacement.variantId,
+                productNameSnapshot: replacement.name,
+                variantNameSnapshot: replacement.variantName ?? replacement.name,
+                skuSnapshot: variant.sku,
+                quantity,
+                unitPrice,
+                lineTotal: quantity.mul(unitPrice),
+            },
+        });
+        keptLines.push(recomputeLine(item, quantity));
+    }
     const totals = sumLines(keptLines);
     const settledProposal = {
         ...proposal,
@@ -2135,14 +2252,29 @@ async function applyAcceptedPartialFulfilment(tx, orderId, proposal) {
  * `revisedPayment` is stashed on the proposal rather than applied, for the same reason: the bill
  * only becomes fact when the shop confirms.
  */
-async function acceptPartialFulfilment(organizationId, orderId, revisedPayment) {
+async function acceptPartialFulfilment(organizationId, orderId, revisedPayment, 
+/** `replacementIds`: the items (by the id of what they replace) the customer takes instead. */
+options = {}) {
     const order = await getSalesOrderById(organizationId, orderId);
     const proposal = (0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress);
     if (!proposal || proposal.state !== "AWAITING_CUSTOMER") {
         throw ApiError_1.ApiError.conflict("This order is not waiting for a customer response");
     }
+    const replacements = proposal.replacements.map((replacement) => ({
+        ...replacement,
+        accepted: options.replacementIds?.includes(replacement.itemId) ?? false,
+    }));
+    const taken = replacements.filter((replacement) => replacement.accepted);
+    const nothingKept = proposal.removedItems.length === order.items.length && (0, photoItems_1.acceptedPhotoTotal)(order.photoItems) === 0;
+    if (nothingKept && taken.length === 0) {
+        throw ApiError_1.ApiError.badRequest("Nothing is left in this order. It can only be cancelled");
+    }
+    const proposedTotal = roundMoney(taken.reduce((sum, replacement) => sum + replacement.lineTotal, proposal.proposedTotal));
     const acceptedProposal = {
         ...proposal,
+        replacements,
+        proposedTotal,
+        proposedAmountPayable: computeProposedAmountPayable((0, orderPayment_1.parseOrderPayment)(order.deliveryAddress), proposedTotal),
         state: "CUSTOMER_ACCEPTED",
         respondedAt: new Date().toISOString(),
         customerPayment: revisedPayment ?? null,
@@ -2161,7 +2293,7 @@ async function acceptPartialFulfilment(organizationId, orderId, revisedPayment) 
         },
     });
     if (count === 0) {
-        throw ApiError_1.ApiError.conflict("Order is no longer draft/pending — it may have been confirmed or cancelled concurrently");
+        throw ApiError_1.ApiError.conflict("This order has just changed. It may already be confirmed or cancelled");
     }
     const accepted = await getSalesOrderById(organizationId, orderId);
     await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
@@ -2174,8 +2306,15 @@ async function acceptPartialFulfilment(organizationId, orderId, revisedPayment) 
         meta: {
             source: "marketplace_bridge",
             note: "Customer accepted the revised order — awaiting the shop's confirmation",
+            agreedInAdvance: options.agreedInAdvance ?? false,
         },
     });
+    if (options.agreedInAdvance) {
+        // No time passed since the shop said what it has, so its proposal is its confirmation.
+        const confirmed = await confirmAsProposer(organizationId, orderId);
+        if (confirmed)
+            return confirmed;
+    }
     void notifyStaffOfPartialResponse(organizationId, accepted, "ACCEPTED");
     if (accepted.externalOrderId) {
         void (0, order_event_webhook_service_1.notifyOrderEvent)({
@@ -2186,6 +2325,21 @@ async function acceptPartialFulfilment(organizationId, orderId, revisedPayment) 
         });
     }
     return accepted;
+}
+/** Null when it can't be confirmed right now (stock sold meanwhile): the shop is then asked as usual. */
+async function confirmAsProposer(organizationId, orderId) {
+    try {
+        const proposed = await prisma_1.prisma.auditLog.findFirst({
+            where: { entityType: "SalesOrder", entityId: orderId, action: client_1.AuditAction.ORDER_PARTIAL_PROPOSE },
+            orderBy: { createdAt: "desc" },
+            select: { actorUserId: true },
+        });
+        return proposed?.actorUserId ? await confirmSalesOrder(organizationId, orderId, proposed.actorUserId) : null;
+    }
+    catch (error) {
+        console.warn(`[sales-orders] Could not confirm order ${orderId} right after its customer's advance yes`, error);
+        return null;
+    }
 }
 /**
  * The customer said no, or never answered. Shared by the bridge's decline path and the sweep's
@@ -2219,7 +2373,7 @@ async function closePartialFulfilment(organizationId, orderId, outcome) {
         },
     });
     if (count === 0) {
-        throw ApiError_1.ApiError.conflict("Order is no longer draft/pending — it may have been confirmed or cancelled concurrently");
+        throw ApiError_1.ApiError.conflict("This order has just changed. It may already be confirmed or cancelled");
     }
     const cancelled = await cancelSalesOrder(organizationId, orderId, null);
     await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
@@ -2250,5 +2404,17 @@ async function declinePartialFulfilment(organizationId, orderId) {
  * be able to hang an order forever.
  */
 async function expirePartialFulfilment(organizationId, orderId) {
+    const order = await getSalesOrderById(organizationId, orderId);
+    const proposal = (0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress);
+    // "If something is missing, send the rest": the customer was only asked because the shop offered
+    // something else. No answer means no to that, not to the whole order (NearCart applies the same
+    // rule of one half to a proposal without replacements).
+    if (proposal?.state === "AWAITING_CUSTOMER" &&
+        proposal.replacements.length > 0 &&
+        (0, orderWishes_1.parseOrderWishes)(order.deliveryAddress)?.ifMissing === "SEND_REST" &&
+        proposal.proposedTotal > 0 &&
+        proposal.proposedTotal * 2 >= proposal.originalTotal) {
+        return acceptPartialFulfilment(organizationId, orderId, null, { agreedInAdvance: true });
+    }
     return closePartialFulfilment(organizationId, orderId, "EXPIRED");
 }

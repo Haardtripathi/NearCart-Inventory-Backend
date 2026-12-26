@@ -12,6 +12,7 @@ const push_notification_service_1 = require("../../services/push-notification.se
 const addItems_1 = require("../../utils/addItems");
 const ApiError_1 = require("../../utils/ApiError");
 const decimal_1 = require("../../utils/decimal");
+const deliveryWindow_1 = require("../../utils/deliveryWindow");
 const json_1 = require("../../utils/json");
 const orderPayment_1 = require("../../utils/orderPayment");
 const partialFulfilment_1 = require("../../utils/partialFulfilment");
@@ -33,6 +34,8 @@ function closed(code, order) {
     return ApiError_1.ApiError.conflict("Items can no longer be added to this order", { code, status: order.status });
 }
 function tellStaff(order, title, body) {
+    if ((0, deliveryWindow_1.shopNotToldYet)(order))
+        return;
     const data = { salesOrderId: order.id };
     void (0, push_notification_service_1.sendPushToOrgStaff)(order.organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => console.warn(`[add-items] Failed to notify staff about order ${order.id}`, error));
 }

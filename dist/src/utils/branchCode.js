@@ -10,7 +10,7 @@ exports.generateBranchCode = generateBranchCode;
 exports.generateUniqueBranchCode = generateUniqueBranchCode;
 function generateBranchCode() {
     const now = new Date();
-    const dateStr = now.toISOString().slice(0, 10).replace(/-/g, ''); // YYYYMMDD
+    const dateStr = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }).replace(/-/g, ''); // YYYYMMDD
     const randomStr = Math.random().toString(36).substring(2, 6).toUpperCase(); // 4 random alphanumeric chars
     return `BRANCH_${dateStr}_${randomStr}`;
 }

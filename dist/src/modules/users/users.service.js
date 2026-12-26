@@ -46,6 +46,9 @@ function serializeAccessLink(link) {
         sentTo: link.sentTo,
     };
 }
+async function shopNameOf(organizationId) {
+    return (await prisma_1.prisma.organization.findUnique({ where: { id: organizationId }, select: { name: true } }))?.name;
+}
 async function getMembershipRecord(organizationId, userId) {
     const membership = await prisma_1.prisma.organizationMembership.findFirst({
         where: {
@@ -96,7 +99,9 @@ async function assertNotRemovingLastActiveOrgAdmin(organizationId, membershipId,
                 // warning whenever the platform super-admin also happened to have a membership row in
                 // that org, silently leaving the organization with no practical admin. Exclude
                 // SUPER_ADMIN-held memberships so this only counts real org-level admins.
-                platformRole: { not: client_1.UserRole.SUPER_ADMIN },
+                // `null`, not `{ not: SUPER_ADMIN }`: SQL skips empty values there, so no owner was ever
+                // counted and a shop with two owners could never remove one.
+                platformRole: null,
             },
         },
     });
@@ -389,6 +394,7 @@ async function createOrganizationUser(actorUserId, actorRole, organizationId, in
             purpose: result.accessLink.purpose,
             rawToken: result.accessLink.rawToken,
             expiresAt: result.accessLink.expiresAt,
+            shopName: await shopNameOf(organizationId),
         });
         sentAccessLink = {
             purpose: result.accessLink.purpose,
@@ -519,6 +525,7 @@ async function generateOrganizationUserAccessLink(actorUserId, organizationId, u
         purpose,
         rawToken: token.rawToken,
         expiresAt: token.record.expiresAt,
+        shopName: await shopNameOf(organizationId),
     });
     return serializeAccessLink({
         purpose,

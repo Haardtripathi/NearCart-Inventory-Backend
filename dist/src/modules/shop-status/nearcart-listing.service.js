@@ -1,21 +1,33 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.listingGaps = listingGaps;
 exports.syncNearCartListings = syncNearCartListings;
 exports.listingMissingError = listingMissingError;
 const client_1 = require("@prisma/client");
 const env_1 = require("../../config/env");
 const prisma_1 = require("../../config/prisma");
 const ApiError_1 = require("../../utils/ApiError");
+const shopTitle_1 = require("../../utils/shopTitle");
 /**
  * Puts a shop on NearCart without anyone setting it up by hand (owner's decision, 2026-12-19): the
  * listing waits there, hidden from customers, until the NearCart admin approves it.
  *
  * Driven by GET /shop-status, which the Partner app's Home and the website both poll, rather than
  * by sign-up: reaching Home takes a verified email, and a listing missed because NearCart was down
- * is simply sent on the next look.
+ * is simply sent on the next look. Later changes of the shop go the same way; NearCart asks its
+ * admin first about a new name or a move.
  */
 const LISTING_PATH = "/api/internal/shops/listing";
 const TIMEOUT_MS = 8000;
+/** What a branch still needs before NearCart can list it, in plain words. */
+function listingGaps(branch, organizationPhone) {
+    return [
+        branch.phone ?? organizationPhone ? null : "phone number",
+        branch.addressLine1 && branch.city ? null : "address",
+        branch.postalCode ? null : "pincode",
+        branch.latitude !== null && branch.longitude !== null ? null : "location on the map",
+    ].filter((gap) => gap !== null);
+}
 async function syncNearCartListings(organizationId, branchFilter, existing) {
     const result = { changed: false, missing: [] };
     // One listing for the whole business covers every branch.
@@ -30,12 +42,20 @@ async function syncNearCartListings(organizationId, branchFilter, existing) {
             organization: { status: client_1.OrganizationStatus.ACTIVE, deletedAt: null },
             ...(branchFilter ? { id: Array.isArray(branchFilter) ? { in: branchFilter } : branchFilter } : {}),
         },
+        include: { organization: { select: { updatedAt: true } } },
         orderBy: { createdAt: "asc" },
     });
     const toSend = branches.filter((branch) => {
         const item = existing.find((candidate) => candidate.inventoryBranchId === branch.id);
         if (!item)
             return true;
+        if (item.approvalStatus === "REJECTED")
+            return false;
+        // With one shop the name customers see is the business's.
+        const changedAt = branch.updatedAt > branch.organization.updatedAt ? branch.updatedAt : branch.organization.updatedAt;
+        if (item.listingSyncedAt !== undefined)
+            return item.listingSyncedAt === null || new Date(item.listingSyncedAt) < changedAt;
+        // An older NearCart leaves an approved shop as it is: sending again would never end.
         return item.approvalStatus === "PENDING" && item.updatedAt !== undefined && new Date(item.updatedAt) < branch.updatedAt;
     });
     if (toSend.length === 0)
@@ -56,24 +76,16 @@ async function syncNearCartListings(organizationId, branchFilter, existing) {
         prisma_1.prisma.branch.count({ where: { organizationId, deletedAt: null, isActive: true, type: { in: ["STORE", "DARK_STORE"] } } }),
     ]);
     const owner = organization.memberships[0]?.user;
+    const isListed = (branchId) => existing.some((item) => item.inventoryBranchId === branchId && item.approvalStatus === "APPROVED");
     const missing = new Set();
     for (const branch of toSend) {
         const phone = branch.phone ?? organization.phone;
-        const gaps = [
-            phone ? null : "phone number",
-            branch.addressLine1 && branch.city ? null : "address",
-            branch.postalCode ? null : "pincode",
-            branch.latitude !== null && branch.longitude !== null ? null : "location on the map",
-        ].filter((gap) => gap !== null);
+        const gaps = listingGaps(branch, organization.phone);
         if (gaps.length > 0) {
             gaps.forEach((gap) => missing.add(gap));
             continue;
         }
-        const name = storeCount <= 1 || branch.name.toLowerCase().includes(organization.name.toLowerCase())
-            ? storeCount <= 1
-                ? organization.name
-                : branch.name
-            : `${organization.name} · ${branch.name}`;
+        const name = storeCount <= 1 ? organization.name : (0, shopTitle_1.shopTitle)({ name: branch.name, organization });
         const response = await fetch(new URL(LISTING_PATH, env_1.env.NEARCART_SERVICE_URL).toString(), {
             method: "PUT",
             headers: {
@@ -95,7 +107,10 @@ async function syncNearCartListings(organizationId, branchFilter, existing) {
                 pincode: branch.postalCode,
                 latitude: branch.latitude,
                 longitude: branch.longitude,
-                logoImageUrl: branch.shopPhotoUrl,
+                // Customers of a listed shop keep the old photo while the new one is too blurry.
+                logoImageUrl: isListed(branch.id) && branch.shopPhotoClarityOk === false ? null : branch.shopPhotoUrl,
+                fssaiNumber: branch.fssaiNumber,
+                gstin: branch.gstin,
             }),
             signal: AbortSignal.timeout(TIMEOUT_MS),
         });

@@ -6,6 +6,7 @@ exports.updateIndustryController = updateIndustryController;
 exports.getPlatformOrganizationsController = getPlatformOrganizationsController;
 exports.getPlatformDriversController = getPlatformDriversController;
 exports.verifyPlatformDriverController = verifyPlatformDriverController;
+exports.setDriverLicenceDateController = setDriverLicenceDateController;
 exports.suspendPlatformDriverController = suspendPlatformDriverController;
 const ApiResponse_1 = require("../../utils/ApiResponse");
 const localization_1 = require("../../utils/localization");
@@ -36,6 +37,9 @@ async function getPlatformDriversController(req, res) {
 async function verifyPlatformDriverController(req, res) {
     const data = await (0, platform_service_1.verifyPlatformDriver)(req.auth.userId, req.params.id);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Driver verified successfully", data);
+}
+async function setDriverLicenceDateController(req, res) {
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Licence saved", await (0, platform_service_1.setDriverLicenceDate)(req.auth.userId, req.params.id, req.body.validUntil));
 }
 async function suspendPlatformDriverController(req, res) {
     const data = await (0, platform_service_1.suspendPlatformDriver)(req.auth.userId, req.params.id);

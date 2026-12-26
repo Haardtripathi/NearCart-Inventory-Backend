@@ -6,6 +6,7 @@ const client_1 = require("@prisma/client");
 const prisma_1 = require("../../config/prisma");
 const decimal_1 = require("../../utils/decimal");
 const stock_1 = require("../../utils/stock");
+const analytics_shared_1 = require("./analytics.shared");
 // Shop-owner-facing analytics for the mobile dashboard/analytics screens. Deliberately composed
 // from existing SalesOrder/SalesOrderItem/InventoryBalance rows in plain JS (mirrors the mobile
 // dashboard.api.ts's existing "no dedicated backend endpoint, compose client-side" approach, just
@@ -17,38 +18,6 @@ const stock_1 = require("../../utils/stock");
 const TREND_DAYS = 7;
 const TOP_PRODUCTS_WINDOW_DAYS = 30;
 const TOP_PRODUCTS_LIMIT = 5;
-// Orders that actually represent a completed/in-flight sale — PENDING/DRAFT haven't had stock
-// deducted yet (see sales-orders.service.ts confirmSalesOrder) and REJECTED/CANCELLED/RETURNED
-// never will, so none of those should count toward revenue.
-const REVENUE_STATUSES = [
-    client_1.SalesOrderStatus.CONFIRMED,
-    client_1.SalesOrderStatus.READY,
-    client_1.SalesOrderStatus.OUT_FOR_DELIVERY,
-    client_1.SalesOrderStatus.DELIVERED,
-];
-function startOfDay(date) {
-    const copy = new Date(date);
-    copy.setHours(0, 0, 0, 0);
-    return copy;
-}
-// Deliberately NOT `startOfDay(date).toISOString().slice(0, 10)` — toISOString() always renders
-// in UTC, while startOfDay()'s setHours(0,0,0,0) zeroes out the *local* clock, so for any
-// positive-UTC-offset timezone (Asia/Kolkata — this app's own default org timezone — included)
-// local midnight is still the *previous* UTC calendar day, silently shifting every trend/report
-// date label back by one day (confirmed 2026-08-05: an order created at 21:13 IST today was
-// labelled "yesterday"). Building the key from the local getFullYear/getMonth/getDate instead
-// keeps label generation and order-classification in the same (local) calendar, matching what a
-// shop owner actually means by "today".
-function dayKey(date) {
-    const local = startOfDay(date);
-    const year = local.getFullYear();
-    const month = String(local.getMonth() + 1).padStart(2, "0");
-    const day = String(local.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-}
-function addDays(date, days) {
-    return new Date(date.getTime() + days * 86_400_000);
-}
 /**
  * How many of this organization's stock balances are at or below their reorder threshold.
  *
@@ -63,26 +32,27 @@ function addDays(date, days) {
  * read-only COUNT; it moves no stock and writes nothing. The comparison mirrors
  * utils/stock.ts's isLowStock exactly, including decimalMax's floor at 0 for null thresholds.
  */
-async function countLowStockBalances(organizationId, branchId) {
+async function countLowStockBalances(organizationId, branch) {
     const rows = await prisma_1.prisma.$queryRawUnsafe(`SELECT COUNT(*) AS "lowStockCount"
        FROM "InventoryBalance" ib
        JOIN "ProductVariant" v ON v."id" = ib."variantId"
        JOIN "Product" p ON p."id" = ib."productId"
       WHERE ib."organizationId" = ?
-        ${branchId ? `AND ib."branchId" = ?` : ""}
+        ${branch === undefined ? "" : `AND ib."branchId" IN (SELECT value FROM json_each(?))`}
         -- Same soft-delete guard the Prisma version carried: an archived product's stale balance
         -- row must not keep inflating this count forever (confirmed live 2026-08-08).
         AND p."deletedAt" IS NULL
         AND v."deletedAt" IS NULL
-        AND ib."onHand" <= MAX(COALESCE(v."reorderLevel", 0), COALESCE(v."minStockLevel", 0), 0)`, ...(branchId ? [organizationId, branchId] : [organizationId]));
+        AND v."stockVariantId" IS NULL
+        AND ib."onHand" <= MAX(COALESCE(v."reorderLevel", 0), COALESCE(v."minStockLevel", 0), 0)`, ...(branch === undefined ? [organizationId] : [organizationId, JSON.stringify([branch].flat())]));
     return Number(rows[0]?.lowStockCount ?? 0);
 }
-async function getAnalyticsOverview(organizationId, branchId) {
+async function getAnalyticsOverview(organizationId, branch) {
     const now = new Date();
-    const trendStart = startOfDay(addDays(now, -(TREND_DAYS - 1)));
-    const topProductsStart = startOfDay(addDays(now, -(TOP_PRODUCTS_WINDOW_DAYS - 1)));
+    const trendStart = (0, analytics_shared_1.startOfDay)((0, analytics_shared_1.addDays)(now, -(TREND_DAYS - 1)));
+    const topProductsStart = (0, analytics_shared_1.startOfDay)((0, analytics_shared_1.addDays)(now, -(TOP_PRODUCTS_WINDOW_DAYS - 1)));
     const rangeStart = trendStart < topProductsStart ? trendStart : topProductsStart;
-    const branchFilter = branchId ? { branchId } : {};
+    const branchFilter = (0, analytics_shared_1.branchWhere)(branch);
     // `totalOrders`/`orderStatusCounts` used to come from separate, unscoped (all-time) queries
     // while everything else on this endpoint — and the mobile/web screens that render it — is
     // explicitly framed as a 30-day window (`SummaryCard label="Orders (30d)"`, the Analytics
@@ -116,18 +86,18 @@ async function getAnalyticsOverview(organizationId, branchId) {
                 },
             },
         }),
-        countLowStockBalances(organizationId, branchId),
+        countLowStockBalances(organizationId, branch),
     ]);
     const trendBuckets = new Map();
     for (let i = 0; i < TREND_DAYS; i += 1) {
-        trendBuckets.set(dayKey(addDays(trendStart, i)), { orders: 0, sales: 0, revenue: (0, decimal_1.toDecimal)(0) });
+        trendBuckets.set((0, analytics_shared_1.dayKey)((0, analytics_shared_1.addDays)(trendStart, i)), { orders: 0, sales: 0, revenue: (0, decimal_1.toDecimal)(0) });
     }
     const topProducts = new Map();
     let revenue7d = (0, decimal_1.toDecimal)(0);
     let revenue30d = (0, decimal_1.toDecimal)(0);
     for (const order of recentOrders) {
-        const isRevenue = REVENUE_STATUSES.includes(order.status);
-        const key = dayKey(order.createdAt);
+        const isRevenue = analytics_shared_1.REVENUE_STATUSES.includes(order.status);
+        const key = (0, analytics_shared_1.dayKey)(order.createdAt);
         const bucket = trendBuckets.get(key);
         if (bucket) {
             bucket.orders += 1;
@@ -208,16 +178,19 @@ const REORDER_VELOCITY_WINDOW_DAYS = 30;
 // sales in the window is excluded rather than reported as "infinite days left" or "0 days left".
 const REORDER_URGENT_DAYS_THRESHOLD = 7;
 const REORDER_SUGGESTIONS_LIMIT = 30;
-async function getReorderSuggestions(organizationId, branchId) {
-    const windowStart = startOfDay(addDays(new Date(), -(REORDER_VELOCITY_WINDOW_DAYS - 1)));
-    const branchFilter = branchId ? { branchId } : {};
+async function getReorderSuggestions(organizationId, branch) {
+    const windowStart = (0, analytics_shared_1.startOfDay)((0, analytics_shared_1.addDays)(new Date(), -(REORDER_VELOCITY_WINDOW_DAYS - 1)));
+    const branchFilter = (0, analytics_shared_1.branchWhere)(branch);
+    const soldInWindow = {
+        some: { salesOrder: { organizationId, ...branchFilter, status: { in: analytics_shared_1.REVENUE_STATUSES }, createdAt: { gte: windowStart } } },
+    };
     const [recentItems, balances] = await Promise.all([
         prisma_1.prisma.salesOrderItem.findMany({
             where: {
                 salesOrder: {
                     organizationId,
                     ...branchFilter,
-                    status: { in: REVENUE_STATUSES },
+                    status: { in: analytics_shared_1.REVENUE_STATUSES },
                     createdAt: { gte: windowStart },
                 },
             },
@@ -228,6 +201,7 @@ async function getReorderSuggestions(organizationId, branchId) {
                 productNameSnapshot: true,
                 variantNameSnapshot: true,
                 skuSnapshot: true,
+                variant: { select: { stockVariantId: true, stockFactor: true } },
             },
         }),
         prisma_1.prisma.inventoryBalance.findMany({
@@ -246,16 +220,9 @@ async function getReorderSuggestions(organizationId, branchId) {
                     // branch count. Expressing "sold in the window" as a relation filter keeps the result
                     // set proportional to what actually sold, and keeps this query parallel with the
                     // velocity query above instead of having to wait for its variant ids.
-                    salesOrderItems: {
-                        some: {
-                            salesOrder: {
-                                organizationId,
-                                ...branchFilter,
-                                status: { in: REVENUE_STATUSES },
-                                createdAt: { gte: windowStart },
-                            },
-                        },
-                    },
+                    // Loose goods: 250 g sold is 1 kg's stock used.
+                    stockVariantId: null,
+                    OR: [{ salesOrderItems: soldInWindow }, { product: { variants: { some: { stockVariantId: { not: null }, salesOrderItems: soldInWindow } } } }],
                 },
             },
             select: {
@@ -266,19 +233,20 @@ async function getReorderSuggestions(organizationId, branchId) {
                 onHand: true,
                 reserved: true,
                 branch: { select: { id: true, name: true } },
-                variant: { select: { reorderLevel: true, minStockLevel: true } },
+                variant: { select: { name: true, sku: true, reorderLevel: true, minStockLevel: true } },
             },
         }),
     ]);
     const velocityByVariant = new Map();
     for (const item of recentItems) {
-        const existing = velocityByVariant.get(item.variantId);
-        const quantity = (0, decimal_1.toDecimal)(item.quantity);
+        const variantId = item.variant.stockVariantId ?? item.variantId;
+        const existing = velocityByVariant.get(variantId);
+        const quantity = (0, decimal_1.toDecimal)(item.quantity).times(item.variant.stockFactor ?? 1);
         if (existing) {
             existing.quantitySold = existing.quantitySold.plus(quantity);
         }
         else {
-            velocityByVariant.set(item.variantId, {
+            velocityByVariant.set(variantId, {
                 quantitySold: quantity,
                 productName: item.productNameSnapshot,
                 variantName: item.variantNameSnapshot,
@@ -304,8 +272,8 @@ async function getReorderSuggestions(organizationId, branchId) {
             variantId: balance.variantId,
             productId: balance.productId,
             productName: sales.productName,
-            variantName: sales.variantName,
-            sku: sales.sku,
+            variantName: balance.variant.name,
+            sku: balance.variant.sku,
             branch: balance.branch,
             onHand: balance.onHand.toString(),
             available: available.toString(),

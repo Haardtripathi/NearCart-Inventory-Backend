@@ -15,6 +15,7 @@ const prisma_1 = require("../../config/prisma");
 const driverAssignment_1 = require("../../utils/driverAssignment");
 const goods_payments_rules_1 = require("./goods-payments.rules");
 const goods_payments_messages_1 = require("./goods-payments.messages");
+const shopTitle_1 = require("../../utils/shopTitle");
 /** The history is append-only: this is its only writer, and nothing updates or deletes a row. */
 async function addGoodsPaymentEvent(tx, payment, event) {
     await tx.goodsPaymentEvent.create({
@@ -85,7 +86,7 @@ async function recordOwedAfterDelivery(tx, order) {
     await addGoodsPaymentEvent(tx, payment, { type: "OWED", side: client_1.GoodsPaymentSide.SYSTEM, note: "Pay the shop after delivery" });
 }
 exports.paymentPeople = {
-    branch: { select: { id: true, name: true } },
+    branch: { select: { id: true, ...shopTitle_1.shopTitleSelect } },
     driver: { select: { id: true, fullName: true, phone: true } },
     salesOrder: { select: { id: true, orderNumber: true, status: true } },
 };
@@ -99,14 +100,14 @@ async function tellAboutRefunds(paymentIds) {
             const money = (0, goods_payments_rules_1.rupees)(payment.amount);
             const number = payment.salesOrder.orderNumber;
             if (payment.refundStatus === client_1.GoodsRefundStatus.DISPUTED) {
-                (0, goods_payments_messages_1.tellDriver)(payment, "GOODS_REFUND_DUE", `${money} for order #${number}`, `${payment.branch.name} says it never got this money, so NearCart will check it.`);
-                (0, goods_payments_messages_1.tellAdmins)(payment, "Money between a driver and a shop", `Order #${number}: ${payment.driver.fullName} says ${money} was paid, ${payment.branch.name} says no.`);
+                (0, goods_payments_messages_1.tellDriver)(payment, "GOODS_REFUND_DUE", `${money} for order #${number}`, `${(0, shopTitle_1.shopTitle)(payment.branch)} says it never got this money, so NearCart will check it.`);
+                (0, goods_payments_messages_1.tellAdmins)(payment, "Money between a driver and a shop", `Order #${number}: ${payment.driver.fullName} says ${money} was paid, ${(0, shopTitle_1.shopTitle)(payment.branch)} says no.`);
                 continue;
             }
             (0, goods_payments_messages_1.tellShop)(payment, "GOODS_REFUND_DUE", `Give ${money} back to ${payment.driver.fullName}`, payment.refundReason === client_1.GoodsRefundReason.NOT_DELIVERED
                 ? `Order #${number} was not delivered. Give the money back when you get the items.`
                 : `${payment.driver.fullName} paid for order #${number} but will not deliver it.`);
-            (0, goods_payments_messages_1.tellDriver)(payment, "GOODS_REFUND_DUE", `${payment.branch.name} owes you ${money}`, payment.refundReason === client_1.GoodsRefundReason.NOT_DELIVERED
+            (0, goods_payments_messages_1.tellDriver)(payment, "GOODS_REFUND_DUE", `${(0, shopTitle_1.shopTitle)(payment.branch)} owes you ${money}`, payment.refundReason === client_1.GoodsRefundReason.NOT_DELIVERED
                 ? `Bring the items of order #${number} back and get your money.`
                 : `You paid for order #${number}. Get your money back from the shop.`);
         }

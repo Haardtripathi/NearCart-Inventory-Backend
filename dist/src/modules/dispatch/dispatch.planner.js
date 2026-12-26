@@ -35,6 +35,7 @@ exports.parseTripStops = parseTripStops;
 exports.remainingTripStops = remainingTripStops;
 exports.haversineKm = haversineKm;
 exports.vehicleCapacity = vehicleCapacity;
+exports.vehicleLoadKg = vehicleLoadKg;
 exports.buildStops = buildStops;
 exports.bestRoute = bestRoute;
 exports.evaluateRoute = evaluateRoute;
@@ -98,6 +99,24 @@ function vehicleCapacity(vehicleType) {
     if (/car|auto|rickshaw|van|tempo|truck|three|3/.test(type))
         return 4;
     return 3; // bike / scooter / motorcycle / unknown
+}
+/** Above this an order is not for a bicycle or somebody on foot. */
+const LIGHT_LOAD_KG = 10;
+/** Kilos a vehicle carries at once. */
+function vehicleLoadKg(vehicleType) {
+    const orders = vehicleCapacity(vehicleType);
+    return orders === 2 ? LIGHT_LOAD_KG : orders === 4 ? 150 : 30;
+}
+/**
+ * One heavy order alone still goes on a scooter (a sack of rice does every day); it only isn't
+ * combined with others. A bicycle never gets more than it can carry.
+ */
+function canLift(driver, orders) {
+    if (driver.maxLoadKg === undefined)
+        return true;
+    const load = [...(driver.trip?.orders ?? []), ...orders];
+    const kg = load.reduce((sum, order) => sum + (order.weightKg ?? 0), 0);
+    return kg <= driver.maxLoadKg || (load.length === 1 && driver.maxLoadKg > LIGHT_LOAD_KG);
 }
 // ───────────────────────────── stops ─────────────────────────────
 /** Collapses orders into stops: one pickup per branch (skipped once picked up), one drop per customer. */
@@ -358,7 +377,7 @@ function mergeJobs(a, b, maxOrders, config) {
 }
 // ───────────────────────────── eligibility ─────────────────────────────
 function driverMayCarry(driver, orders) {
-    return orders.every((order) => !order.declinedBy.includes(driver.id) &&
+    return canLift(driver, orders) && orders.every((order) => !order.declinedBy.includes(driver.id) &&
         (driver.shopBranchId === null || driver.shopBranchId === order.branchId));
 }
 function idleOption(driver, job, config) {

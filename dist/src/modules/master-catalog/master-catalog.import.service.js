@@ -4,6 +4,7 @@ exports.importMasterCatalogItem = importMasterCatalogItem;
 exports.importManyMasterCatalogItems = importManyMasterCatalogItems;
 const client_1 = require("@prisma/client");
 const prisma_1 = require("../../config/prisma");
+const notSoldOnline_1 = require("../../utils/notSoldOnline");
 const ApiError_1 = require("../../utils/ApiError");
 const guards_1 = require("../../utils/guards");
 const decimal_1 = require("../../utils/decimal");
@@ -574,6 +575,8 @@ async function importMasterCatalogItem(masterItemId, actorUserId, activeOrganiza
                 trackInventory: masterItem.trackInventory,
                 allowBackorder: masterItem.allowBackorder,
                 allowNegativeStock: masterItem.allowNegativeStock,
+                shopOnly: (0, notSoldOnline_1.notSoldOnline)(productName) !== null,
+                foodType: (0, masterCatalog_1.getMasterFoodType)(masterItem.metadata),
                 trackMethod: masterItem.defaultTrackMethod,
                 primaryUnitId: primaryUnit?.id ?? null,
                 imageUrl: masterItem.defaultImageUrl,

@@ -56,6 +56,15 @@ const errorMiddleware = (error, _req, res, _next) => {
             errors: error.flatten().fieldErrors,
         });
     }
+    // A request body that is cut off or too big (express.json) is the sender's problem, not a crash.
+    if (error?.type === "entity.parse.failed" || error?.type === "entity.too.large") {
+        const tooLarge = error.type === "entity.too.large";
+        return res.status(tooLarge ? 413 : 400).json({
+            success: false,
+            message: tooLarge ? "That is too much to send at once." : "The request could not be read. Please try again.",
+            errors: [],
+        });
+    }
     // See utils/prismaErrors.ts: the libSQL/Turso driver adapter doesn't map raw SQLite
     // constraint violations to the standard P2002/P2003 codes, and on the live database does not
     // even wrap them in a Prisma error class.

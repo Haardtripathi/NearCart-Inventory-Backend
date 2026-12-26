@@ -8,6 +8,7 @@ exports.deleteBranchController = deleteBranchController;
 const branchAccess_1 = require("../../utils/branchAccess");
 const ApiResponse_1 = require("../../utils/ApiResponse");
 const localization_1 = require("../../utils/localization");
+const shop_status_service_1 = require("../shop-status/shop-status.service");
 const branches_service_1 = require("./branches.service");
 // Independent-verification fix (2026-08-10): the branch record itself carries phone, email,
 // full postal address, and pickup-point GPS lat/long (see branches.service.ts) — not just a
@@ -42,6 +43,7 @@ async function updateBranchController(req, res) {
     (0, branchAccess_1.assertBranchAccessOrThrow)(req.membership?.branchAccess, req.params.id);
     const localeContext = await (0, localization_1.resolveLocaleContext)(req);
     const data = await (0, branches_service_1.updateBranch)(req.auth.activeOrganizationId, req.params.id, req.body, localeContext);
+    (0, shop_status_service_1.sendDetailsToNearCart)(req.auth.activeOrganizationId);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Branch updated successfully", data);
 }
 async function deleteBranchController(req, res) {

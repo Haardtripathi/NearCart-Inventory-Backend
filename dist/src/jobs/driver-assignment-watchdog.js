@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.registerDriverAssignmentWatchdog = registerDriverAssignmentWatchdog;
 const node_cron_1 = require("node-cron");
+const driver_road_service_1 = require("../modules/driver-orders/driver-road.service");
 const driver_orders_service_1 = require("../modules/driver-orders/driver-orders.service");
 /**
  * Registers the driver-assignment watchdog — see `sweepStaleDriverAssignments`'s doc comment in
@@ -21,6 +22,7 @@ const driver_orders_service_1 = require("../modules/driver-orders/driver-orders.
 let staleSweepInFlight = false;
 let reminderSweepInFlight = false;
 let offlineSweepInFlight = false;
+let lateSweepInFlight = false;
 function registerDriverAssignmentWatchdog() {
     (0, node_cron_1.schedule)("*/2 * * * *", () => {
         // Defense in depth on top of each function's own internal try/catch blocks — a scheduled job
@@ -52,6 +54,16 @@ function registerDriverAssignmentWatchdog() {
             })
                 .finally(() => {
                 offlineSweepInFlight = false;
+            });
+        }
+        if (!lateSweepInFlight) {
+            lateSweepInFlight = true;
+            (0, driver_road_service_1.sweepLateDeliveries)()
+                .catch((error) => {
+                console.warn("[driver-assignment-watchdog] Unexpected error during late-delivery tick", error);
+            })
+                .finally(() => {
+                lateSweepInFlight = false;
             });
         }
         if (reminderSweepInFlight) {

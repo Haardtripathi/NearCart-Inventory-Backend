@@ -25,4 +25,7 @@ exports.createCategorySchema = zod_1.z.object({
     customFields: zod_1.z.unknown().optional(),
     translations: (0, validation_1.uniqueLanguageArraySchema)(categoryTranslationSchema).optional(),
 });
-exports.updateCategorySchema = exports.createCategorySchema.partial();
+exports.updateCategorySchema = exports.createCategorySchema.partial().extend({
+    parentId: (0, validation_1.clearable)(validation_1.optionalTrimmedString),
+    description: (0, validation_1.clearable)(validation_1.optionalTrimmedString),
+});

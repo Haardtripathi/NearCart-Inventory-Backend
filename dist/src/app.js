@@ -39,7 +39,7 @@ exports.app.use((0, cors_1.default)({
         callback(new Error(`Origin ${origin} is not allowed by CORS`));
     },
     credentials: true,
-    exposedHeaders: [jwt_1.RENEWED_TOKEN_HEADER],
+    exposedHeaders: [jwt_1.RENEWED_TOKEN_HEADER, "Date"],
 }));
 // Only log API traffic. The server is on a public IP, so internet-wide scanners (e.g. bots
 // brute-forcing Synology NAS logins at /webapi/entry.cgi) flood the log with 404s.

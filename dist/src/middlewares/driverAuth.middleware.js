@@ -5,7 +5,10 @@ exports.authenticateDriverForVerification = authenticateDriverForVerification;
 const client_1 = require("@prisma/client");
 const prisma_1 = require("../config/prisma");
 const ApiError_1 = require("../utils/ApiError");
+const jwt_1 = require("../utils/jwt");
 const driverJwt_1 = require("../utils/driverJwt");
+/** The Driver app shows this on its login screen (its lib/axios.ts looks for the start of it). */
+const LOGIN_ENDED = "You were logged out because this account was opened on another phone, or the password was changed.";
 /**
  * Mirrors middlewares/auth.middleware.ts's `authenticate`, but for the driver-app JWT flow
  * (a Driver is not a User — see prisma schema + modules/driver-auth). Only VERIFIED drivers may
@@ -22,10 +25,13 @@ async function authenticateDriver(req, _res, next) {
         const payload = (0, driverJwt_1.verifyDriverAuthToken)(token);
         const driver = await prisma_1.prisma.driver.findUnique({
             where: { id: payload.driverId },
-            select: { id: true, status: true },
+            select: { id: true, status: true, loginsValidFrom: true },
         });
         if (!driver) {
             throw ApiError_1.ApiError.unauthorized("Driver account not found");
+        }
+        if ((0, jwt_1.isOlderThanPassword)(payload, driver.loginsValidFrom)) {
+            throw ApiError_1.ApiError.unauthorized(LOGIN_ENDED);
         }
         if (driver.status !== client_1.DriverStatus.VERIFIED) {
             throw ApiError_1.ApiError.forbidden("Driver account is not currently verified");
@@ -63,10 +69,13 @@ async function authenticateDriverForVerification(req, _res, next) {
         const payload = (0, driverJwt_1.verifyDriverAuthToken)(token);
         const driver = await prisma_1.prisma.driver.findUnique({
             where: { id: payload.driverId },
-            select: { id: true, status: true },
+            select: { id: true, status: true, loginsValidFrom: true },
         });
         if (!driver) {
             return next(ApiError_1.ApiError.unauthorized("Driver account not found"));
+        }
+        if ((0, jwt_1.isOlderThanPassword)(payload, driver.loginsValidFrom)) {
+            return next(ApiError_1.ApiError.unauthorized(LOGIN_ENDED));
         }
         if (driver.status !== client_1.DriverStatus.VERIFIED) {
             // A structurally valid full-driver token for a non-VERIFIED driver is a real error, not a

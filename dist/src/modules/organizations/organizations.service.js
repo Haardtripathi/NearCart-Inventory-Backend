@@ -7,6 +7,7 @@ exports.getOrganizationById = getOrganizationById;
 exports.addIndustryToOrganization = addIndustryToOrganization;
 exports.backfillOrganizationIndustryCatalogDefaults = backfillOrganizationIndustryCatalogDefaults;
 exports.getEnabledPages = getEnabledPages;
+exports.renameOrganization = renameOrganization;
 exports.updateEnabledPages = updateEnabledPages;
 const client_1 = require("@prisma/client");
 const prisma_1 = require("../../config/prisma");
@@ -817,6 +818,23 @@ async function getEnabledPages(organizationId) {
         enabledPages: mergeEnabledPages(organization.enabledPages),
         modules: pageVisibility_1.SIDEBAR_MODULE_CATALOG,
     };
+}
+async function renameOrganization(organizationId, actorUserId, name) {
+    const before = await prisma_1.prisma.organization.findUnique({ where: { id: organizationId }, select: { id: true, name: true } });
+    if (!before)
+        throw ApiError_1.ApiError.notFound("Organization not found");
+    if (before.name === name)
+        return before;
+    return prisma_1.prisma.$transaction(async (tx) => {
+        const after = await tx.organization.update({ where: { id: organizationId }, data: { name }, select: { id: true, name: true } });
+        // "Gokul Dairy - Satellite" becomes "Gokul Sweets - Satellite": drivers go by the branch's name.
+        const branches = await tx.branch.findMany({ where: { organizationId, name: { contains: before.name } }, select: { id: true, name: true } });
+        for (const branch of branches) {
+            await tx.branch.update({ where: { id: branch.id }, data: { name: branch.name.replace(before.name, () => name) } });
+        }
+        await (0, audit_service_1.createAuditLog)(tx, { organizationId, actorUserId, action: client_1.AuditAction.UPDATE, entityType: "Organization", entityId: organizationId, before, after });
+        return after;
+    });
 }
 async function updateEnabledPages(organizationId, actorUserId, patch) {
     const organization = await prisma_1.prisma.organization.findFirst({

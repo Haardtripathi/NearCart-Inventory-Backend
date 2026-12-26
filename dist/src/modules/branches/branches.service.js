@@ -90,6 +90,9 @@ async function createBranch(organizationId, input, localeContext) {
             longitude: input.longitude ?? null,
             isActive: input.isActive ?? true,
             ownDriverPaysAtPickup: input.ownDriverPaysAtPickup,
+            upiId: input.upiId ?? null,
+            fssaiNumber: input.fssaiNumber ?? null,
+            gstin: input.gstin ?? null,
         },
     });
     await (0, entityFieldTranslations_1.syncEntityFieldTranslations)(prisma_1.prisma, {
@@ -145,6 +148,9 @@ async function updateBranch(organizationId, branchId, input, localeContext) {
             ...(input.longitude !== undefined ? { longitude: input.longitude } : {}),
             ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
             ...(input.ownDriverPaysAtPickup !== undefined ? { ownDriverPaysAtPickup: input.ownDriverPaysAtPickup } : {}),
+            ...(input.upiId !== undefined ? { upiId: input.upiId } : {}),
+            ...(input.fssaiNumber !== undefined ? { fssaiNumber: input.fssaiNumber } : {}),
+            ...(input.gstin !== undefined ? { gstin: input.gstin } : {}),
         },
     });
     await (0, entityFieldTranslations_1.syncEntityFieldTranslations)(prisma_1.prisma, {

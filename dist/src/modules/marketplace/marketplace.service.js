@@ -2,19 +2,23 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.listMarketplaceOrganizations = listMarketplaceOrganizations;
 exports.listMarketplaceCatalog = listMarketplaceCatalog;
+exports.searchMarketplace = searchMarketplace;
 exports.getMarketplaceCatalogProduct = getMarketplaceCatalogProduct;
 exports.checkMarketplaceAvailability = checkMarketplaceAvailability;
 exports.listMarketplaceCategories = listMarketplaceCategories;
 exports.listMarketplaceBrands = listMarketplaceBrands;
+exports.findOrCreateBridgeCustomer = findOrCreateBridgeCustomer;
 exports.createBridgedSalesOrder = createBridgedSalesOrder;
 exports.getSalesOrderByExternalId = getSalesOrderByExternalId;
 exports.cancelBridgedSalesOrder = cancelBridgedSalesOrder;
 exports.getBranchActiveOrderCount = getBranchActiveOrderCount;
 exports.respondToPartialFulfilment = respondToPartialFulfilment;
 exports.sendShopOpenReminder = sendShopOpenReminder;
+exports.announceListingDecision = announceListingDecision;
 exports.changeAddedItems = changeAddedItems;
 exports.respondToPhotoItems = respondToPhotoItems;
 const orderPayment_1 = require("../../utils/orderPayment");
+const roadReports_1 = require("../../utils/roadReports");
 const photoItems_1 = require("../../utils/photoItems");
 const photo_items_service_1 = require("../sales-orders/photo-items.service");
 const add_items_service_1 = require("../sales-orders/add-items.service");
@@ -27,7 +31,9 @@ const guards_1 = require("../../utils/guards");
 const decimal_1 = require("../../utils/decimal");
 const json_1 = require("../../utils/json");
 const orderPayment_2 = require("../../utils/orderPayment");
+const customer_trust_service_1 = require("../sales-orders/customer-trust.service");
 const partialFulfilment_1 = require("../../utils/partialFulfilment");
+const takenOff_1 = require("../../utils/takenOff");
 const localization_1 = require("../../utils/localization");
 const numbering_1 = require("../../utils/numbering");
 const pagination_1 = require("../../utils/pagination");
@@ -40,11 +46,15 @@ const driver_orders_service_1 = require("../driver-orders/driver-orders.service"
 const dispatch_service_1 = require("../dispatch/dispatch.service");
 const dispatch_planner_1 = require("../dispatch/dispatch.planner");
 const notifications_service_1 = require("../notifications/notifications.service");
+const mailer_1 = require("../../utils/mailer");
 const push_notification_service_1 = require("../../services/push-notification.service");
 const roles_1 = require("../../constants/roles");
 const branchAccess_1 = require("../../utils/branchAccess");
 const marketplace_catalog_query_1 = require("./marketplace-catalog.query");
+const searchWords_1 = require("../../utils/searchWords");
 const marketplace_metadata_cache_1 = require("./marketplace-metadata.cache");
+const driver_ratings_service_1 = require("../drivers/driver-ratings.service");
+const deliveryWindow_1 = require("../../utils/deliveryWindow");
 function toNumber(value) {
     return Number(new client_1.Prisma.Decimal(value ?? 0).toString());
 }
@@ -128,7 +138,10 @@ async function getMarketplaceBranch(organizationId, branchId, localeContext) {
  * from the cached per-organization snapshot (marketplace-metadata.cache.ts). Stock is deliberately
  * present: `balances` is read live, on every request, and is never cached anywhere.
  */
-async function hydrateMarketplaceProducts(productWhere, branchId) {
+async function hydrateMarketplaceProducts(onlineWhere, 
+// Several only when each belongs to another organization: stock is then still one row per variant.
+branchId) {
+    const productWhere = { ...onlineWhere, shopOnly: false };
     const activeVariantWhere = {
         product: productWhere,
         deletedAt: null,
@@ -147,6 +160,9 @@ async function hydrateMarketplaceProducts(productWhere, branchId) {
                 description: true,
                 imageUrl: true,
                 hasVariants: true,
+                maxPerOrder: true,
+                foodType: true,
+                morePhotos: true,
                 trackInventory: true,
                 categoryId: true,
                 brandId: true,
@@ -173,6 +189,8 @@ async function hydrateMarketplaceProducts(productWhere, branchId) {
                 minStockLevel: true,
                 isDefault: true,
                 unitId: true,
+                stockVariantId: true,
+                stockFactor: true,
             },
             // Same ordering the nested `variants` selection used, so getDefaultVariant still picks the
             // flagged default and otherwise the oldest active variant.
@@ -184,7 +202,7 @@ async function hydrateMarketplaceProducts(productWhere, branchId) {
             orderBy: { language: "asc" },
         }),
         prisma_1.prisma.inventoryBalance.findMany({
-            where: { branchId, variant: activeVariantWhere },
+            where: { branchId: Array.isArray(branchId) ? { in: branchId } : branchId, variant: activeVariantWhere },
             select: { variantId: true, onHand: true, reserved: true },
         }),
     ]);
@@ -244,6 +262,8 @@ async function hydrateMarketplaceProducts(productWhere, branchId) {
             minStockLevel: variant.minStockLevel,
             isDefault: variant.isDefault,
             unitId: variant.unitId,
+            stockVariantId: variant.stockVariantId,
+            stockFactor: variant.stockFactor,
             translations: translationsByVariantId.get(variant.id) ?? [],
             balances: balancesByVariantId.get(variant.id) ?? [],
         };
@@ -255,6 +275,11 @@ async function hydrateMarketplaceProducts(productWhere, branchId) {
             variantsByProductId.set(variant.productId, [entry]);
         }
     }
+    // Loose goods: 250 g, 500 g, 1 kg, 2 kg, although the full size was there first.
+    for (const sizes of variantsByProductId.values()) {
+        if (sizes.some((size) => size.stockFactor))
+            sizes.sort((a, b) => toNumber(a.stockFactor ?? 1) - toNumber(b.stockFactor ?? 1));
+    }
     return products.map((product) => ({
         id: product.id,
         slug: product.slug,
@@ -262,6 +287,9 @@ async function hydrateMarketplaceProducts(productWhere, branchId) {
         description: product.description,
         imageUrl: product.imageUrl,
         hasVariants: product.hasVariants,
+        maxPerOrder: product.maxPerOrder,
+        foodType: product.foodType,
+        morePhotos: product.morePhotos,
         categoryId: product.categoryId,
         brandId: product.brandId,
         primaryUnitId: product.primaryUnitId,
@@ -317,10 +345,12 @@ async function getMarketplaceProductRecord(organizationId, branchId, productId) 
 function getDefaultVariant(product) {
     return product.variants.find((variant) => variant.isDefault) ?? product.variants[0] ?? null;
 }
-function resolveVariantStockSummary(variant) {
+function resolveVariantStockSummary(variant, maxPerOrder) {
+    // Every cart and checkout already stops at `availableQty`, so the shop's limit needs nothing more.
+    const cap = maxPerOrder ?? Infinity;
     // "Track stock" switched off means the shop keeps no count, not that it has none.
     if (!variant.trackInventory) {
-        return { availableQty: marketplace_catalog_query_1.UNTRACKED_AVAILABLE_QTY, stockStatus: "IN_STOCK", isAvailable: true };
+        return { availableQty: Math.min(cap, marketplace_catalog_query_1.UNTRACKED_AVAILABLE_QTY), stockStatus: "IN_STOCK", isAvailable: true };
     }
     const balance = variant.balances[0] ?? null;
     const onHand = balance?.onHand ?? 0;
@@ -329,16 +359,16 @@ function resolveVariantStockSummary(variant) {
     const availableQty = Math.max(0, Math.floor(toNumber(available)));
     const lowStock = availableQty > 0 && (0, stock_1.isLowStock)(onHand, variant.reorderLevel, variant.minStockLevel);
     return {
-        availableQty,
+        availableQty: Math.min(cap, availableQty),
         stockStatus: availableQty <= 0 ? "OUT_OF_STOCK" : lowStock ? "LOW_STOCK" : "IN_STOCK",
         isAvailable: availableQty > 0,
     };
 }
-function serializeMarketplaceVariant(variant, localeContext, metadata) {
+function serializeMarketplaceVariant(variant, maxPerOrder, localeContext, metadata) {
     const localizedVariant = (0, localization_1.serializeLocalizedEntity)(variant, localeContext);
     const unit = variant.unitId ? metadata.unitById.get(variant.unitId) ?? null : null;
     const localizedUnit = unit ? (0, localization_1.serializeLocalizedEntity)(unit, localeContext) : null;
-    const stock = resolveVariantStockSummary(variant);
+    const stock = resolveVariantStockSummary(variant, maxPerOrder);
     return {
         id: variant.id,
         sku: variant.sku,
@@ -356,6 +386,13 @@ function serializeMarketplaceVariant(variant, localeContext, metadata) {
         stock,
     };
 }
+function listProductPhotos(product, sizePhoto) {
+    const more = Array.isArray(product.morePhotos) ? product.morePhotos.filter((url) => typeof url === "string") : [];
+    if (more.length === 0)
+        return [];
+    const main = sizePhoto ?? product.imageUrl;
+    return [...new Set(main ? [main, ...more] : more)];
+}
 function serializeMarketplaceProduct(product, localeContext, metadata) {
     const localizedProduct = (0, localization_1.serializeLocalizedEntity)(product, localeContext);
     const category = product.categoryId ? metadata.categoryById.get(product.categoryId) ?? null : null;
@@ -365,7 +402,7 @@ function serializeMarketplaceProduct(product, localeContext, metadata) {
     const localizedBrand = brand ? (0, localization_1.serializeLocalizedEntity)(brand, localeContext) : null;
     const localizedPrimaryUnit = primaryUnit ? (0, localization_1.serializeLocalizedEntity)(primaryUnit, localeContext) : null;
     const defaultVariant = getDefaultVariant(product);
-    const serializedVariants = product.variants.map((variant) => serializeMarketplaceVariant(variant, localeContext, metadata));
+    const serializedVariants = product.variants.map((variant) => serializeMarketplaceVariant(variant, product.maxPerOrder, localeContext, metadata));
     const primaryVariant = defaultVariant
         ? serializedVariants.find((variant) => variant.id === defaultVariant.id) ?? null
         : null;
@@ -382,6 +419,10 @@ function serializeMarketplaceProduct(product, localeContext, metadata) {
         mrp: primaryVariant.mrp,
         stockStatus: primaryVariant.stock.stockStatus,
         availableQty: primaryVariant.stock.availableQty,
+        maxPerOrder: product.maxPerOrder,
+        foodType: product.foodType,
+        // All of them, the one on the card first; empty when there is only that one.
+        photos: listProductPhotos(product, primaryVariant.imageUrl),
         isAvailable: primaryVariant.stock.isAvailable,
         category: localizedCategory
             ? {
@@ -503,7 +544,7 @@ async function listMarketplaceCatalog(organizationId, query, options = {}) {
         // parent category, so a new shop's rail was mostly "No products here" dead ends.
         prisma_1.prisma.product.groupBy({
             by: ["categoryId"],
-            where: { organizationId, deletedAt: null, status: client_1.ProductStatus.ACTIVE, categoryId: { not: null } },
+            where: { organizationId, deletedAt: null, status: client_1.ProductStatus.ACTIVE, shopOnly: false, categoryId: { not: null } },
             _count: { _all: true },
         }),
     ]);
@@ -543,6 +584,89 @@ async function listMarketplaceCatalog(organizationId, query, options = {}) {
             },
             branch,
         },
+    };
+}
+/**
+ * One search over the shops near a customer (NearCart sends them). Best matches first, at most
+ * `limitPerShop` from each shop, with live prices and stock. A shop missing from `shops` in the
+ * answer is not open for business here.
+ *
+ * When nothing matches, typing slips are put right from the words these shops use, and
+ * `correctedSearch` says what was searched for instead.
+ */
+async function searchMarketplace(input, options = {}) {
+    // Two storefronts can point at one branch; it is searched once.
+    const asked = [...new Map(input.shops.map((shop) => [shop.branchId, shop])).values()];
+    let search = input.search;
+    let correctedSearch = null;
+    const [liveShops, firstHits] = await Promise.all([(0, marketplace_catalog_query_1.findLiveShops)(asked), (0, marketplace_catalog_query_1.searchShops)(asked, search, input)]);
+    const live = new Map(liveShops.map((shop) => [shop.branchId, shop]));
+    let hits = firstHits.filter((hit) => live.has(hit.branchId));
+    if (hits.length === 0 && liveShops.length > 0) {
+        const corrected = (0, searchWords_1.correctSearch)(search, await (0, marketplace_catalog_query_1.listShopWords)(liveShops));
+        if (corrected) {
+            hits = await (0, marketplace_catalog_query_1.searchShops)(liveShops, corrected, input);
+            if (hits.length > 0)
+                search = correctedSearch = corrected;
+        }
+    }
+    const terms = (0, searchWords_1.parseSearch)(search);
+    const best = liveShops.map((shop) => {
+        const found = hits.filter((hit) => hit.branchId === shop.branchId);
+        return {
+            shop,
+            totalItems: found[0]?.totalItems ?? 0,
+            hits: found
+                .map((hit) => ({ id: hit.id, relevance: (0, searchWords_1.searchRelevance)({ name: hit.name, category: hit.categoryName }, terms) }))
+                .sort((a, b) => b.relevance - a.relevance)
+                .slice(0, input.limitPerShop),
+        };
+    });
+    // Normally one group. Two branches of one organization go in different groups, because the same
+    // product has its own stock in each.
+    const groups = [];
+    for (const entry of best) {
+        if (entry.hits.length === 0)
+            continue;
+        const group = groups.find((others) => others.every((other) => other.shop.organizationId !== entry.shop.organizationId));
+        if (group)
+            group.push(entry);
+        else
+            groups.push([entry]);
+    }
+    const productIds = [...new Set(best.flatMap((entry) => entry.hits.map((hit) => hit.id)))];
+    const metadata = {
+        metadata: { categories: [], brands: [], units: [] },
+        categoryById: new Map(),
+        brandById: new Map(),
+        unitById: new Map(),
+    };
+    const [productsByGroup] = await Promise.all([
+        Promise.all(groups.map((group) => hydrateMarketplaceProducts({ id: { in: [...new Set(group.flatMap((entry) => entry.hits.map((hit) => hit.id)))] } }, group.map((entry) => entry.shop.branchId)))),
+        (0, marketplace_metadata_cache_1.loadMetadataOfProducts)(metadata, productIds),
+    ]);
+    const productsByBranch = new Map(groups.flatMap((group, index) => {
+        const byId = new Map(productsByGroup[index].map((product) => [product.id, product]));
+        return group.map((entry) => [entry.shop.branchId, byId]);
+    }));
+    return {
+        correctedSearch,
+        shops: best.map(({ shop, totalItems, hits: shopHits }) => {
+            const localeContext = (0, localization_1.createLocaleContext)({
+                requestedLanguage: options.requestedLanguage ?? null,
+                orgDefaultLanguage: shop.defaultLanguage,
+            });
+            return {
+                organizationId: shop.organizationId,
+                branchId: shop.branchId,
+                totalItems,
+                items: shopHits.flatMap(({ id, relevance }) => {
+                    const product = productsByBranch.get(shop.branchId)?.get(id);
+                    const item = product && serializeMarketplaceProduct(product, localeContext, metadata);
+                    return item ? [{ ...item, relevance }] : [];
+                }),
+            };
+        }),
     };
 }
 async function getMarketplaceCatalogProduct(organizationId, branchId, productId, options = {}) {
@@ -589,6 +713,8 @@ async function checkMarketplaceAvailability(organizationId, input, options = {})
     // A cart can list the same product twice (two variants of it); serializing the product once per
     // distinct id keeps that from redoing the same localization work per line.
     const serializedProductCache = new Map();
+    // Loose goods: two lines (1 kg and 500 g) come from one heap, so the second gets what the first left.
+    const heapLeft = new Map();
     const items = input.items.map((item) => {
         const product = productMap.get(item.productId);
         if (!product) {
@@ -654,9 +780,20 @@ async function checkMarketplaceAvailability(organizationId, input, options = {})
             serializedProduct = serializeMarketplaceProduct(product, localeContext, metadata);
             serializedProductCache.set(product.id, serializedProduct);
         }
-        const serializedVariant = serializeMarketplaceVariant(resolvedVariant, localeContext, metadata);
-        const availableQuantity = serializedVariant.stock.availableQty;
+        const serializedVariant = serializeMarketplaceVariant(resolvedVariant, product.maxPerOrder, localeContext, metadata);
+        let availableQuantity = serializedVariant.stock.availableQty;
+        const heapId = resolvedVariant.stockVariantId ?? resolvedVariant.id;
+        const heap = resolvedVariant.trackInventory && product.variants.some((variant) => variant.stockVariantId === heapId)
+            ? product.variants.find((variant) => variant.id === heapId)?.balances[0]
+            : undefined;
+        const share = toNumber(resolvedVariant.stockFactor ?? 1);
+        const left = heap ? heapLeft.get(heapId) ?? toNumber((0, stock_1.getAvailableStock)(heap.onHand, heap.reserved)) : 0;
+        // The small extra: 0.3 / 0.1 is 2.9999999999999996.
+        if (heap)
+            availableQuantity = Math.max(0, Math.min(availableQuantity, Math.floor(left / share + 1e-6)));
         const quantityAccepted = Math.min(item.quantity, availableQuantity);
+        if (heap)
+            heapLeft.set(heapId, left - quantityAccepted * share);
         const status = availableQuantity <= 0
             ? "OUT_OF_STOCK"
             : quantityAccepted < item.quantity
@@ -675,7 +812,7 @@ async function checkMarketplaceAvailability(organizationId, input, options = {})
             reason: status === "OUT_OF_STOCK"
                 ? "Item is currently out of stock"
                 : status === "INSUFFICIENT_STOCK"
-                    ? "Requested quantity exceeds current stock"
+                    ? availableQuantity === product.maxPerOrder ? `At most ${availableQuantity} per order` : "Requested quantity exceeds current stock"
                     : null,
             product: serializedProduct,
         };
@@ -770,6 +907,7 @@ function summarizeSalesOrder(order) {
         // bridge deployment is too old to know about partial fulfilment" and an explicit null as
         // "there is genuinely nothing to review", which are meaningfully different on its side.
         partialFulfilment: visiblePartialFulfilment(order.status, order.deliveryAddress),
+        takenOff: (0, takenOff_1.takenOffView)(order),
     };
 }
 const PROPOSAL_ANSWERABLE_STATUSES = [client_1.SalesOrderStatus.DRAFT, client_1.SalesOrderStatus.PENDING];
@@ -822,6 +960,8 @@ async function findOrCreateBridgeCustomer(organizationId, customerInput) {
  * already been bridged before — returns the existing SalesOrder untouched. Callers should return
  * HTTP 201 on `created: true` and 200 otherwise, per the documented bridge contract.
  */
+/** How long a shop has after opening to answer what came in overnight. */
+const OPENING_ANSWER_MINUTES = 30;
 async function createBridgedSalesOrder(organizationId, input) {
     const existing = await prisma_1.prisma.salesOrder.findUnique({
         where: { externalOrderId: input.externalOrderId },
@@ -841,6 +981,9 @@ async function createBridgedSalesOrder(organizationId, input) {
     // write path should too — otherwise a deactivated branch could still receive bridged orders.
     if (!branch.isActive) {
         throw ApiError_1.ApiError.badRequest("This branch is not currently accepting orders");
+    }
+    if (await (0, customer_trust_service_1.isCustomerBlocked)(organizationId, input.customer)) {
+        throw ApiError_1.ApiError.conflict("This shop doesn't take orders from this customer", { code: "CUSTOMER_BLOCKED" });
     }
     const customer = await findOrCreateBridgeCustomer(organizationId, input.customer);
     let subtotal = (0, decimal_1.toDecimal)(0);
@@ -941,7 +1084,7 @@ async function createBridgedSalesOrder(organizationId, input) {
     // amount the customer actually owes) — `subtotal/total` below stay "goods value" only (stock/
     // sales analytics read them), so without this the driver app asked for the goods total instead
     // of what the customer owes. See utils/orderPayment.ts.
-    const deliveryAddress = (0, orderPayment_2.buildBridgedDeliveryAddress)(input.customer, input.payment);
+    const deliveryAddress = (0, orderPayment_2.buildBridgedDeliveryAddress)(input.customer, input.payment, input.wishes);
     // PAID only when NearCart says an ONLINE payment has actually been received; COD, pay-at-shop
     // and unconfirmed online payments all start UNPAID exactly as before.
     const paymentStatus = (0, orderPayment_2.isPrepaidOnline)(input.payment) ? client_1.PaymentStatus.PAID : client_1.PaymentStatus.UNPAID;
@@ -959,6 +1102,14 @@ async function createBridgedSalesOrder(organizationId, input) {
             })),
         }
         : null;
+    const { deliverFrom, deliverUntil, shopAnswersAt } = input.delivery ?? {};
+    const slot = deliverFrom && deliverUntil
+        ? { deliverFrom: new Date(deliverFrom), deliverUntil: new Date(deliverUntil) }
+        : { deliverFrom: null, deliverUntil: null };
+    // Ordered for later while the shop is closed: nobody is woken up. The shop hears about it when it
+    // opens, and its time to answer starts there.
+    const opensAt = slot.deliverFrom && shopAnswersAt && Date.parse(shopAnswersAt) > Date.now() + 60_000 ? new Date(shopAnswersAt) : null;
+    const answerMinutes = photoItems ? env_1.env.PHOTO_PRICING_TIMEOUT_MINUTES : env_1.env.ORDER_CONFIRMATION_TIMEOUT_MINUTES;
     try {
         const { order: created, wasCreated } = await prisma_1.prisma.$transaction(async (tx) => {
             const replay = await tx.salesOrder.findUnique({
@@ -990,6 +1141,8 @@ async function createBridgedSalesOrder(organizationId, input) {
                     organizationId,
                     branchId: input.branchId,
                     customerId: customer.id,
+                    customerKey: input.customer.key ?? null,
+                    declinedByDriverIds: await (0, driver_ratings_service_1.avoidedDriversOf)(tx, input.customer.key),
                     orderNumber: numberTaken ? (0, numbering_1.generateDocumentNumber)("SO") : customerNumber,
                     source: client_1.OrderSource.APP,
                     status: client_1.SalesOrderStatus.PENDING,
@@ -1001,8 +1154,11 @@ async function createBridgedSalesOrder(organizationId, input) {
                     // staff-facing createSalesOrder path sets the same field for consistency, but the
                     // sweep's WHERE clause only ever matches PENDING rows, which is what this always starts
                     // as (see status above).
-                    confirmationDeadlineAt: new Date(Date.now() +
-                        (photoItems ? env_1.env.PHOTO_PRICING_TIMEOUT_MINUTES : env_1.env.ORDER_CONFIRMATION_TIMEOUT_MINUTES) * 60_000),
+                    confirmationDeadlineAt: opensAt
+                        ? new Date(opensAt.getTime() + Math.max(answerMinutes, OPENING_ANSWER_MINUTES) * 60_000)
+                        : new Date(Date.now() + answerMinutes * 60_000),
+                    ...slot,
+                    shopCallAt: opensAt ?? (slot.deliverFrom && (0, deliveryWindow_1.nextPackCall)(slot.deliverFrom)),
                     deliveryAddress: (0, json_1.toNullableJsonValue)(deliveryAddress),
                     photoItems: photoItems ? (0, json_1.toNullableJsonValue)(photoItems) : undefined,
                     checkoutGroupId: input.delivery?.checkoutGroupId ?? null,
@@ -1043,7 +1199,10 @@ async function createBridgedSalesOrder(organizationId, input) {
         // leading `organizationMembership`/`deviceToken` lookups are not guarded, so a transient DB
         // error there would otherwise become an unhandled promise rejection on this fire-and-forget
         // call and crash the process (same bug class documented elsewhere this session).
-        const pushTitle = photoItems ? "New order — photo items to price" : "New order received";
+        const when = (0, deliveryWindow_1.windowText)(slot);
+        const pushTitle = when
+            ? `New order for ${when}`
+            : photoItems ? "New order — photo items to price" : "New order received";
         // When NearCart sent the customer's bill, quote what the customer actually pays + how (the
         // goods-only `total` next to nothing else is what made a 434 COD order read as "360").
         const paymentMethodLabel = { COD: "cash on delivery", ONLINE: "online payment", PAY_ON_PICKUP: "pay at shop" };
@@ -1053,9 +1212,11 @@ async function createBridgedSalesOrder(organizationId, input) {
                 ? `Order #${created.orderNumber} — ${preparedItems.length} item(s), customer pays ${input.payment.amountPayable} (${paymentMethodLabel[input.payment.method]}).`
                 : `Order #${created.orderNumber} — ${preparedItems.length} item(s), ${created.total.toString()} total.`;
         const pushData = { salesOrderId: created.id };
-        void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, { title: pushTitle, body: pushBody, data: pushData, channelId: "order_alert" }, { branchId: input.branchId }).catch((error) => {
-            console.warn(`[marketplace] Failed to notify org staff of new order ${created.id}`, error);
-        });
+        if (!opensAt) {
+            void (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, { title: pushTitle, body: pushBody, data: pushData, channelId: "order_alert" }, { branchId: input.branchId }).catch((error) => {
+                console.warn(`[marketplace] Failed to notify org staff of new order ${created.id}`, error);
+            });
+        }
         // Persisted alongside the push above so the mobile app's alerts-history screen has something
         // to show beyond a transient OS notification — see notifications.service.ts. Runs after the
         // creating transaction has already committed (this whole block is outside the
@@ -1097,7 +1258,7 @@ async function getSalesOrderByExternalId(externalOrderId) {
         where: { externalOrderId },
         include: {
             assignedDriver: {
-                select: { fullName: true, phone: true, vehicleType: true, lastKnownLatitude: true, lastKnownLongitude: true, lastLocationAt: true },
+                select: { fullName: true, phone: true, vehicleType: true, upiId: true, lastKnownLatitude: true, lastKnownLongitude: true, lastLocationAt: true },
             },
             branch: { select: { latitude: true, longitude: true } },
             deliveryTrip: {
@@ -1118,13 +1279,39 @@ async function getSalesOrderByExternalId(externalOrderId) {
     // webhook. Null with a driver = the offer is still waiting for an answer.
     const acceptance = await (0, driver_orders_service_1.resolveDriverAcceptance)([order]);
     const driverAcceptedAt = acceptance.get(order.id) ?? null;
+    const road = roadView(order);
+    const delayLeft = road?.delay ? Math.max(0, Math.ceil((road.delay.until.getTime() - Date.now()) / 60_000)) : 0;
+    const remainingMinutes = (driverAcceptedAt || order.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY)
+        ? estimateRemainingDeliveryMinutes(order) : null;
     return {
         ...summarizeSalesOrder(order),
         driverAcceptedAt: driverAcceptedAt?.toISOString() ?? null,
-        deliveryEtaMinutes: (driverAcceptedAt || order.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY)
-            ? estimateRemainingDeliveryMinutes(order) : null,
+        deliveryEtaMinutes: remainingMinutes === null ? null : remainingMinutes + delayLeft,
+        road,
         noDriverCancelAt: noDriverCancelAt(order)?.toISOString() ?? null,
         notPackedCancelAt: notPackedCancelAt(order)?.toISOString() ?? null,
+    };
+}
+/** What the driver reported, as far as it still matters to the customer. Null = nothing to say. */
+function roadView(order) {
+    const onTheWay = order.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY;
+    // Before a driver has it, only the shop can be late (sales-orders/more-time.service.ts).
+    const packing = order.status === client_1.SalesOrderStatus.CONFIRMED && order.deliveryDelay !== null;
+    if (!onTheWay && !packing && order.status !== client_1.SalesOrderStatus.READY)
+        return null;
+    const atDoorSince = onTheWay ? order.arrivedForDropAt : null;
+    const delay = atDoorSince ? null : (0, roadReports_1.parseDelay)(order.deliveryDelay);
+    const amount = (0, orderPayment_1.computeAmountToCollect)(order);
+    return {
+        atDoorSince,
+        // A few minutes past the promised time it says nothing any more.
+        delay: (order.assignedDriverId || packing) && delay && delay.until.getTime() > Date.now() - 10 * 60_000 ? delay : null,
+        late: onTheWay && !atDoorSince && order.lateAlertLevel > 0,
+        shopClosed: !order.assignedDriverId && (0, roadReports_1.parsePickupProblem)(order.pickupProblem)?.reason === "CLOSED",
+        // Only at the door: money sent before the goods are there is hard to get back.
+        payByUpi: atDoorSince && amount > 0 && order.assignedDriver?.upiId
+            ? { upiId: order.assignedDriver.upiId, payeeName: order.assignedDriver.fullName, amount }
+            : null,
     };
 }
 function estimateRemainingDeliveryMinutes(order) {
@@ -1176,13 +1363,16 @@ function noDriverCancelAt(order) {
         return null;
     if ((0, orderPayment_1.parseOrderPayment)(order.deliveryAddress)?.method === "PAY_ON_PICKUP")
         return null;
+    // The driver stood in front of a closed shop: no reason to make the customer wait.
+    if ((0, roadReports_1.parsePickupProblem)(order.pickupProblem)?.reason === "CLOSED")
+        return order.readyAt;
     return new Date(order.readyAt.getTime() + CUSTOMER_WAIT_MS);
 }
 /** When the customer may cancel because the shop said yes and then never packed the order. */
 function notPackedCancelAt(order) {
     if (order.status !== client_1.SalesOrderStatus.CONFIRMED || !order.confirmedAt)
         return null;
-    return new Date(order.confirmedAt.getTime() + CUSTOMER_WAIT_MS);
+    return new Date(Math.max(order.confirmedAt.getTime() + CUSTOMER_WAIT_MS, order.deliverFrom?.getTime() ?? 0));
 }
 function cancelConflict(message, order) {
     // `errors` carries the real current status so NearCart can show the customer what actually
@@ -1212,9 +1402,11 @@ function notifyStaffOfCustomerCancel(order, waitedFor) {
     const title = "Order cancelled by customer";
     const body = waitedFor === "PACKING"
         ? `Order #${order.orderNumber} was not packed in time, so the customer cancelled it. Stock is already restored.`
-        : waitedFor === "DRIVER"
-            ? `No driver came for order #${order.orderNumber}, so the customer cancelled it. Put the items back on the shelf — stock is already restored.`
-            : `Order #${order.orderNumber} was cancelled by the customer — don't pack it.`;
+        : waitedFor === "MISSING_ITEMS"
+            ? `Order #${order.orderNumber}: the customer didn't want the rest without the missing items. Put it back on the shelf. Stock is already restored.`
+            : waitedFor === "DRIVER"
+                ? `No driver came for order #${order.orderNumber}, so the customer cancelled it. Put the items back on the shelf — stock is already restored.`
+                : `Order #${order.orderNumber} was cancelled by the customer — don't pack it.`;
     const data = { salesOrderId: order.id };
     void (0, push_notification_service_1.sendPushToOrgStaff)(order.organizationId, { title, body, data, channelId: "order_alert" }, { branchId: order.branchId }).catch((error) => {
         console.warn(`[marketplace] Failed to notify org staff of customer cancel on ${order.id}`, error);
@@ -1229,6 +1421,21 @@ function notifyStaffOfCustomerCancel(order, waitedFor) {
     }).catch((error) => {
         console.warn(`[marketplace] Failed to record customer-cancel alert for ${order.id}`, error);
     });
+}
+async function cancelBeforePickup(order) {
+    try {
+        return await (0, sales_orders_service_2.cancelSalesOrder)(order.organizationId, order.id, null, { beforePickupOnly: true });
+    }
+    catch (error) {
+        // cancelSalesOrder throws ApiError.badRequest (400) for its two "already closed" /
+        // "delivered or returned" guards — appropriate for a staff UI, but this bridge endpoint's
+        // contract is 409 for a blocked cancel (a state conflict, not a malformed request).
+        if (error instanceof ApiError_1.ApiError && (error.statusCode === 400 || error.statusCode === 409)) {
+            const current = await prisma_1.prisma.salesOrder.findUnique({ where: { id: order.id } });
+            throw cancelConflict(error.message, current ?? order);
+        }
+        throw error;
+    }
 }
 async function cancelBridgedSalesOrder(organizationId, externalOrderId, options = {}) {
     const where = { externalOrderId };
@@ -1292,6 +1499,10 @@ async function cancelBridgedSalesOrder(organizationId, externalOrderId, options 
         }
         notifyStaffOfCustomerCancel(cancelled, existingOrder.status === client_1.SalesOrderStatus.CONFIRMED ? "PACKING" : "DRIVER");
     }
+    else if ((options.reason ?? "CUSTOMER") === "CUSTOMER" && (0, takenOff_1.takenOffView)(existingOrder)?.customerMayCancel) {
+        cancelled = await cancelBeforePickup(existingOrder);
+        notifyStaffOfCustomerCancel(cancelled, "MISSING_ITEMS");
+    }
     else if ((options.reason ?? "CUSTOMER") === "CUSTOMER") {
         if (!CUSTOMER_CANCELLABLE_STATUSES.includes(existingOrder.status)) {
             throw cancelConflict(`Order can no longer be cancelled by the customer — it is ${existingOrder.status}`, existingOrder);
@@ -1326,19 +1537,7 @@ async function cancelBridgedSalesOrder(organizationId, externalOrderId, options 
         notifyStaffOfCustomerCancel(cancelled);
     }
     else {
-        try {
-            cancelled = await (0, sales_orders_service_2.cancelSalesOrder)(order.organizationId, order.id, null, { beforePickupOnly: true });
-        }
-        catch (error) {
-            // cancelSalesOrder throws ApiError.badRequest (400) for its two "already closed" /
-            // "delivered or returned" guards — appropriate for a staff UI, but this bridge endpoint's
-            // contract is 409 for a blocked cancel (a state conflict, not a malformed request).
-            if (error instanceof ApiError_1.ApiError && (error.statusCode === 400 || error.statusCode === 409)) {
-                const current = await prisma_1.prisma.salesOrder.findUnique({ where: { id: order.id } });
-                throw cancelConflict(error.message, current ?? order);
-            }
-            throw error;
-        }
+        cancelled = await cancelBeforePickup(order);
         // A customer cancel that only reached us now (NearCart's retry sweep) — the shop may well
         // have confirmed and started packing in the meantime, so it needs telling even more.
         notifyStaffOfCustomerCancel(cancelled);
@@ -1417,7 +1616,10 @@ async function respondToPartialFulfilment(organizationId, externalOrderId, input
     let updated;
     try {
         updated = input.accepted
-            ? await (0, sales_orders_service_1.acceptPartialFulfilment)(organizationId, order.id, input.revisedPayment)
+            ? await (0, sales_orders_service_1.acceptPartialFulfilment)(organizationId, order.id, input.revisedPayment, {
+                agreedInAdvance: input.agreedInAdvance,
+                replacementIds: input.replacementIds,
+            })
             : await (0, sales_orders_service_1.declinePartialFulfilment)(organizationId, order.id);
     }
     catch (error) {
@@ -1508,6 +1710,47 @@ async function sendShopOpenReminder(organizationId, input = {}) {
         });
     }
     return { organizationId, notified: true, recipients };
+}
+const listingNews = (shopName) => ({
+    APPROVED: ["Your shop is on NearCart", `${shopName} is approved. Open it for today in the app so customers near you can order.`],
+    REJECTED: ["Your shop wasn't approved for NearCart", `Customers can't see ${shopName}. Contact NearCart support to find out why.`],
+    DETAILS_APPROVED: ["Your new shop details are live", `Customers now see the new name or address of ${shopName}.`],
+    DETAILS_REJECTED: ["Your new shop details weren't approved", `Customers still see the old name and address of ${shopName}. Contact NearCart support to find out why.`],
+});
+/**
+ * NearCart's admin approved a shop's listing, or turned it down: tells the people who run the shop,
+ * who until now only found out by opening the app. An alert in the Partner app, a push, and an
+ * email to the owner.
+ */
+async function announceListingDecision(organizationId, input) {
+    const branch = await prisma_1.prisma.branch.findFirst({
+        where: { id: input.branchId, organizationId, deletedAt: null, organization: { status: "ACTIVE", deletedAt: null } },
+        select: { id: true, name: true, organization: { select: { name: true, _count: { select: { branches: { where: { deletedAt: null } } } } } } },
+    });
+    if (!branch) {
+        throw ApiError_1.ApiError.notFound("No active shop found for this branch");
+    }
+    const shopName = branch.organization._count.branches > 1 ? `${branch.organization.name} (${branch.name})` : branch.organization.name;
+    const [title, body] = listingNews(shopName)[input.decision];
+    const data = { type: "SHOP_LISTING", organizationId };
+    const managers = (await prisma_1.prisma.organizationMembership.findMany({
+        where: { organizationId, status: "ACTIVE", role: { in: [...roles_1.MANAGER_ROLES] } },
+        select: { userId: true, role: true, branchAccess: true, user: { select: { email: true, isActive: true } } },
+        orderBy: { createdAt: "asc" },
+    })).filter((membership) => membership.user.isActive && (0, branchAccess_1.hasBranchAccess)(membership.branchAccess, branch.id));
+    await (0, notifications_service_1.recordNotificationLog)(prisma_1.prisma, { organizationId, type: "SHOP_LISTING", title, body, data, branchId: branch.id });
+    const tokens = await prisma_1.prisma.deviceToken.findMany({
+        where: { ownerType: "USER", ownerId: { in: managers.map((membership) => membership.userId) } },
+        select: { expoPushToken: true },
+    });
+    if (tokens.length > 0) {
+        void (0, push_notification_service_1.sendPushToTokens)({ tokens: tokens.map((row) => row.expoPushToken), title, body, data, channelId: "order_alert" });
+    }
+    const owner = managers.find((membership) => membership.role === "ORG_ADMIN");
+    if (owner) {
+        void (0, mailer_1.sendMail)({ to: owner.user.email, subject: title, ...(0, mailer_1.renderNoticeEmail)({ heading: title, lines: [body] }) }).catch((error) => console.warn(`[marketplace] Could not email the listing decision for branch ${branch.id}`, error));
+    }
+    return { organizationId, branchId: branch.id, decision: input.decision };
 }
 /** "Add more items" after checkout, relayed by NearCart — see sales-orders/add-items.service.ts. */
 async function changeAddedItems(organizationId, externalOrderId, input) {

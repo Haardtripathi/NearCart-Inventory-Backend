@@ -246,12 +246,8 @@ async function updateCategory(organizationId, categoryId, actorUserId, input, lo
     const translations = await (0, autoTranslate_1.enrichWithAutoTranslations)({
         organizationId,
         baseName: input.name ?? existing.name,
-        baseDescription: input.description ?? existing.description ?? undefined,
-        existingTranslations: (0, translations_1.mergeTranslationsForUpdate)(existing.translations.map((translation) => ({
-            language: translation.language,
-            name: translation.name,
-            description: translation.description ?? undefined,
-        })), input.translations),
+        baseDescription: (input.description ?? existing.description) || undefined,
+        existingTranslations: (0, translations_1.translationsAfterEdit)(existing, input),
     });
     if (input.parentId !== undefined) {
         if (input.parentId === categoryId) {

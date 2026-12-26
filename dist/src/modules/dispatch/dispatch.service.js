@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.plannerConfig = plannerConfig;
 exports.getDispatchHold = getDispatchHold;
+exports.extraPayForAdded = extraPayForAdded;
 exports.refreshTrip = refreshTrip;
 exports.releaseTripSiblings = releaseTripSiblings;
 exports.runDispatch = runDispatch;
@@ -22,12 +23,14 @@ exports.runDispatch = runDispatch;
 const client_1 = require("@prisma/client");
 const env_1 = require("../../config/env");
 const prisma_1 = require("../../config/prisma");
+const orderWeight_1 = require("../../utils/orderWeight");
 const decimal_1 = require("../../utils/decimal");
 const audit_service_1 = require("../audit/audit.service");
 const goods_payments_ledger_1 = require("../goods-payments/goods-payments.ledger");
 const goods_payments_rules_1 = require("../goods-payments/goods-payments.rules");
 const order_event_webhook_service_1 = require("../../services/order-event-webhook.service");
 const push_notification_service_1 = require("../../services/push-notification.service");
+const driver_client_caps_1 = require("../driver-orders/driver-client-caps");
 const sales_orders_service_1 = require("../sales-orders/sales-orders.service");
 const dispatch_planner_1 = require("./dispatch.planner");
 const TRANSACTION_OPTIONS = { maxWait: 10_000, timeout: 30_000 };
@@ -80,6 +83,7 @@ const orderSelect = {
     estimatedDistanceKm: true,
     driverDeliveryFee: true,
     branch: { select: { latitude: true, longitude: true } },
+    items: { select: { productNameSnapshot: true, variantNameSnapshot: true, quantity: true } },
 };
 function customerKeyOf(order) {
     // Keep known checkout siblings together. With older independent orders there is no verified
@@ -103,6 +107,7 @@ function toPlannerOrder(order, now) {
         speed: order.deliverySpeed === client_1.DeliverySpeed.SAVER ? "SAVER" : "STANDARD",
         readyAgoMin: Math.max(0, (now - readyAt) / 60_000),
         declinedBy: (0, sales_orders_service_1.parseDeclinedDriverIds)(order.declinedByDriverIds),
+        weightKg: (0, orderWeight_1.estimateWeightKg)(order.items),
         pickedUp: order.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY,
     };
 }
@@ -130,17 +135,21 @@ function takeRequestedOrderIds() {
  */
 async function loadWaitingOrders(includeOrderIds = []) {
     const freshSince = new Date(Date.now() - sales_orders_service_1.STALE_READY_ORDER_MAX_AGE_MS);
+    // Packed early for a later hour: `readyAt` is still ahead, and no driver is called yet.
+    const now = new Date();
     return prisma_1.prisma.salesOrder.findMany({
         where: {
             status: client_1.SalesOrderStatus.READY,
             assignedDriverId: null,
+            // A driver found this shop closed: nobody else rides there until the shop asks again.
+            pickupProblem: { equals: client_1.Prisma.DbNull },
             OR: [{ driverDispatchMode: null }, { driverDispatchMode: client_1.DriverDispatchMode.NEARCART }],
             AND: [
                 {
                     OR: [
-                        { readyAt: { gte: freshSince } },
+                        { readyAt: { gte: freshSince, lte: now } },
                         { readyAt: null, createdAt: { gte: freshSince } },
-                        ...(includeOrderIds.length > 0 ? [{ id: { in: includeOrderIds } }] : []),
+                        ...(includeOrderIds.length > 0 ? [{ id: { in: includeOrderIds }, OR: [{ readyAt: null }, { readyAt: { lte: now } }] }] : []),
                     ],
                 },
             ],
@@ -181,6 +190,7 @@ async function loadDrivers(now) {
             location: { latitude: driver.lastKnownLatitude, longitude: driver.lastKnownLongitude },
             shopBranchId: driver.shopBranchId,
             capacity: (0, dispatch_planner_1.vehicleCapacity)(driver.vehicleType),
+            maxLoadKg: (0, dispatch_planner_1.vehicleLoadKg)(driver.vehicleType),
             hasUntrackedActiveOrders: untracked || tripUnmappable,
             trip: active.length > 0 && !untracked && !tripUnmappable
                 ? {
@@ -199,15 +209,43 @@ async function loadDrivers(now) {
  * they were already credited; the rest of the fare is split across the undelivered ones.
  */
 async function recomputeTripMoney(tx, tripId, now) {
-    const orders = await tx.salesOrder.findMany({
+    const orders = await loadPaidTripOrders(tx, tripId);
+    if (orders.length === 0)
+        return null;
+    const { routeKm, fare, standalone } = tripPay(orders, now);
+    const delivered = orders.filter((order) => sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES.includes(order.status));
+    const deliveredSum = delivered.reduce((sum, order) => sum + Number(order.driverDeliveryFee ?? 0), 0);
+    const open = orders
+        .map((order, index) => ({ order, weight: standalone[index] }))
+        .filter(({ order }) => !sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES.includes(order.status));
+    const split = (0, dispatch_planner_1.allocateFare)(Math.max(0, fare - deliveredSum), open.map(({ order, weight }) => ({ id: order.id, weight })));
+    for (const { order } of open) {
+        await tx.salesOrder.update({
+            where: { id: order.id },
+            data: { driverDeliveryFee: (0, decimal_1.toDecimal)(split[order.id] ?? 0) },
+        });
+    }
+    return { routeKm, fare };
+}
+/** What a trip still pays more for the orders in `addedIds`, compared with going without them. */
+async function extraPayForAdded(tripId, addedIds) {
+    const orders = await loadPaidTripOrders(prisma_1.prisma, tripId);
+    const without = orders.filter((order) => !addedIds.has(order.id));
+    if (without.length === 0 || without.length === orders.length)
+        return null;
+    const now = Date.now();
+    return Math.max(0, Math.round((tripPay(orders, now).fare - tripPay(without, now).fare) * 100) / 100);
+}
+function loadPaidTripOrders(tx, tripId) {
+    return tx.salesOrder.findMany({
         where: {
             deliveryTripId: tripId,
             status: { in: [...sales_orders_service_1.ACTIVE_DRIVER_ORDER_STATUSES, ...sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES] },
         },
         select: orderSelect,
     });
-    if (orders.length === 0)
-        return null;
+}
+function tripPay(orders, now) {
     const planned = orders.map((order) => toPlannerOrder(order, now));
     const mappable = planned.filter((order) => order !== null).map((order) => ({ ...order, pickedUp: false }));
     const config = plannerConfig();
@@ -224,19 +262,7 @@ async function recomputeTripMoney(tx, tripId, now) {
         min: env_1.env.DRIVER_FARE_MIN,
         max: env_1.env.DRIVER_FARE_MAX,
     });
-    const delivered = orders.filter((order) => sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES.includes(order.status));
-    const deliveredSum = delivered.reduce((sum, order) => sum + Number(order.driverDeliveryFee ?? 0), 0);
-    const open = orders
-        .map((order, index) => ({ order, weight: standalone[index] }))
-        .filter(({ order }) => !sales_orders_service_1.FINISHED_BY_DRIVER_STATUSES.includes(order.status));
-    const split = (0, dispatch_planner_1.allocateFare)(Math.max(0, fare - deliveredSum), open.map(({ order, weight }) => ({ id: order.id, weight })));
-    for (const { order } of open) {
-        await tx.salesOrder.update({
-            where: { id: order.id },
-            data: { driverDeliveryFee: (0, decimal_1.toDecimal)(split[order.id] ?? 0) },
-        });
-    }
-    return { routeKm, fare };
+    return { routeKm, fare, standalone };
 }
 // ───────────────────────────── applying one assignment ─────────────────────────────
 function describeTrip(stops) {
@@ -350,7 +376,11 @@ async function applyAssignment(assignment, now) {
     }
     const numbers = result.assigned.map((order) => `#${order.orderNumber}`).join(", ");
     const push = assignment.kind === "INSERTED"
-        ? { title: "Order added to your trip", body: `${numbers} is on your way. Your trip: ${describeTrip(assignment.stops)}.` }
+        ? {
+            // An app that can answer is asked; an older one can only be told.
+            title: (await (0, driver_client_caps_1.driverSupportsAccept)(assignment.driverId)) ? "One more order for your trip?" : "Order added to your trip",
+            body: `${numbers} is on your way. Your trip: ${describeTrip(assignment.stops)}.`,
+        }
         : assignment.kind === "SINGLE"
             ? { title: "New delivery assigned", body: `You've been assigned order ${numbers}.` }
             : { title: "New multi-stop trip", body: `${describeTrip(assignment.stops)} — orders ${numbers}.` };
@@ -425,15 +455,19 @@ async function refreshTrip(tripId) {
  * A driver gave up an order before pickup (declined, timed out, or the shop asked for another). If nothing on the trip has
  * been collected or paid for yet, the whole trip is given up — a basket must not end up half with this
  * driver and half with someone else. Returns every order id that was released.
+ *
+ * `keep`: orders that stay with the driver whatever happens to the others (see keptOnTrip in
+ * driver-orders.service.ts) — saying no to an order added on the way must not cost them the one
+ * they accepted and are riding to.
  */
-async function releaseTripSiblings(tripId, driverId, reason) {
+async function releaseTripSiblings(tripId, driverId, reason, keep = new Set()) {
     if (!tripId)
         return [];
-    const siblings = await prisma_1.prisma.salesOrder.findMany({
+    const siblings = (await prisma_1.prisma.salesOrder.findMany({
         where: { deliveryTripId: tripId, assignedDriverId: driverId, status: { in: sales_orders_service_1.ACTIVE_DRIVER_ORDER_STATUSES } },
         select: { id: true, organizationId: true, status: true, declinedByDriverIds: true, externalOrderId: true, pickedUpAt: true, goodsPaymentMode: true,
             goodsPayments: { where: { driverId, refundStatus: null }, select: { id: true } } },
-    });
+    })).filter((order) => !keep.has(order.id));
     if (siblings.some((order) => order.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY || order.pickedUpAt || order.goodsPayments.length > 0)) {
         await refreshTrip(tripId);
         return [];
@@ -449,6 +483,8 @@ async function releaseTripSiblings(tripId, driverId, reason) {
                     assignedById: null,
                     assignedAt: null,
                     arrivedForPickupAt: null,
+                    pickupProblem: client_1.Prisma.DbNull,
+                    deliveryDelay: client_1.Prisma.DbNull,
                     deliveryTripId: null,
                     declinedByDriverIds,
                 },

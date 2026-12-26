@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.createAdjustmentSchema = exports.inventoryLedgerQuerySchema = exports.inventoryBalanceQuerySchema = void 0;
+exports.dateShelfSchema = exports.clearExpiringSchema = exports.expiringQuerySchema = exports.createAdjustmentSchema = exports.inventoryLedgerQuerySchema = exports.inventoryBalanceQuerySchema = void 0;
 const client_1 = require("@prisma/client");
 const zod_1 = require("zod");
 const validation_1 = require("../../utils/validation");
@@ -36,3 +36,9 @@ exports.createAdjustmentSchema = zod_1.z.object({
     expiryDate: validation_1.optionalDateInputSchema,
     manufactureDate: validation_1.optionalDateInputSchema,
 });
+exports.expiringQuerySchema = zod_1.z.object({
+    branchId: validation_1.optionalTrimmedString,
+    days: zod_1.z.coerce.number().int().min(0).max(365).default(30),
+});
+exports.clearExpiringSchema = zod_1.z.object({ removed: zod_1.z.number().min(0).max(100_000) });
+exports.dateShelfSchema = zod_1.z.object({ branchId: validation_1.trimmedString, variantId: validation_1.trimmedString, expiryDate: zod_1.z.coerce.date() });

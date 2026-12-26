@@ -4,11 +4,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DriverStatusError = void 0;
+exports.serializeDriver = serializeDriver;
 exports.registerDriver = registerDriver;
 exports.loginDriver = loginDriver;
 exports.refreshDriverSession = refreshDriverSession;
 exports.logoutDriver = logoutDriver;
 exports.sendDriverEmailVerificationOtp = sendDriverEmailVerificationOtp;
+exports.requestDriverPasswordCode = requestDriverPasswordCode;
+exports.resetDriverPasswordWithCode = resetDriverPasswordWithCode;
+exports.changeDriverPassword = changeDriverPassword;
 exports.verifyDriverEmailVerificationOtp = verifyDriverEmailVerificationOtp;
 const client_1 = require("@prisma/client");
 const bcrypt_1 = __importDefault(require("bcrypt"));
@@ -22,7 +26,9 @@ const otp_1 = require("../../utils/otp");
 const phone_1 = require("../../utils/phone");
 const prismaErrors_1 = require("../../utils/prismaErrors");
 const device_tokens_service_1 = require("../../services/device-tokens.service");
+const driver_notices_service_1 = require("../../services/driver-notices.service");
 const audit_service_1 = require("../audit/audit.service");
+const licence_validity_1 = require("../driver-verification/licence-validity");
 const driver_shop_service_1 = require("../drivers/driver-shop.service");
 /**
  * Thrown when a driver's credentials are correct but their account status blocks login. The
@@ -102,7 +108,7 @@ async function registerDriver(input) {
                     email: email ?? null,
                     passwordHash,
                     vehicleType: input.vehicleType.trim(),
-                    vehicleNumber: input.vehicleNumber.trim(),
+                    vehicleNumber: (0, licence_validity_1.isPedalCycle)(input.vehicleType) ? licence_validity_1.NO_PLATE : input.vehicleNumber.trim(),
                     status: client_1.DriverStatus.PENDING_VERIFICATION,
                 },
             });
@@ -130,6 +136,7 @@ async function registerDriver(input) {
         entityId: driver.id,
         after: serializeDriver(driver),
     });
+    void (0, driver_notices_service_1.tellAdminsAboutWaitingDriver)(driver, shop?.shopName ?? null);
     // See driverJwt.ts's signDriverVerificationPendingToken doc comment: a freshly-registered driver
     // is PENDING_VERIFICATION and `loginDriver` won't issue a real session until a SUPER_ADMIN
     // approves them, so without this they'd have no way to reach the vehicle-photo/license
@@ -162,6 +169,16 @@ async function loginDriver(input) {
         const verificationToken = (0, driverJwt_1.signDriverVerificationPendingToken)({ driverId: driver.id });
         throw new DriverStatusError("DRIVER_NOT_VERIFIED", "Your driver account is still pending verification. We'll notify you once it's approved.", verificationToken);
     }
+    // One phone at a time: with two, offers ring on both and the driver seems to jump between them.
+    const otherPhones = await prisma_1.prisma.deviceToken.findMany({ where: { ownerType: "DRIVER", ownerId: driver.id }, select: { expoPushToken: true } });
+    await prisma_1.prisma.$transaction([
+        prisma_1.prisma.driver.update({ where: { id: driver.id }, data: { loginsValidFrom: new Date() } }),
+        prisma_1.prisma.driverRefreshToken.deleteMany({ where: { driverId: driver.id } }),
+        prisma_1.prisma.deviceToken.deleteMany({ where: { ownerType: "DRIVER", ownerId: driver.id } }),
+    ]);
+    // On the very first login the only phone known is this one, from the sign-up.
+    if (driver.loginsValidFrom)
+        (0, driver_notices_service_1.tellOtherPhones)(otherPhones.map((phone) => phone.expoPushToken));
     const token = (0, driverJwt_1.signDriverAuthToken)({ driverId: driver.id });
     const refreshToken = await (0, driverRefreshToken_1.createDriverRefreshSession)(driver.id);
     return {
@@ -249,15 +266,59 @@ async function sendDriverEmailVerificationOtp(input) {
     if (!driver || driver.emailVerified) {
         return { sent: true };
     }
-    const code = await (0, otp_1.issueOtp)(DRIVER_EMAIL_VERIFY_OTP_PURPOSE, driver.id);
-    const { html, text } = (0, mailer_1.renderOtpEmail)({ code, ttlMinutes: env_1.env.OTP_TTL_MINUTES });
-    await (0, mailer_1.sendMail)({
+    await (0, otp_1.sendOtp)(DRIVER_EMAIL_VERIFY_OTP_PURPOSE, driver.id, (code) => (0, mailer_1.sendMail)({
         to: email,
         subject: "Verify your NearCart Driver email",
-        html,
-        text,
-    });
+        ...(0, mailer_1.renderOtpEmail)({ code, ttlMinutes: env_1.env.OTP_TTL_MINUTES }),
+    }));
     return { sent: true };
+}
+const DRIVER_PASSWORD_OTP_PURPOSE = "driver-password-reset";
+/** "Forgot password?" for a driver. The answer is the same whether or not the account exists. */
+async function requestDriverPasswordCode(input) {
+    const email = normalizeEmail(input.email);
+    const driver = email ? await prisma_1.prisma.driver.findUnique({ where: { email }, select: { id: true } }) : null;
+    if (driver && email) {
+        await (0, otp_1.sendPasswordCode)(DRIVER_PASSWORD_OTP_PURPOSE, driver.id, email);
+    }
+    return { sent: true };
+}
+/** Sets a new password with the emailed code, and signs the driver out everywhere else. */
+async function resetDriverPasswordWithCode(input) {
+    const email = normalizeEmail(input.email);
+    const driver = email ? await prisma_1.prisma.driver.findUnique({ where: { email }, select: { id: true } }) : null;
+    if (!driver) {
+        throw ApiError_1.ApiError.badRequest("This code has expired or was not requested. Please request a new one.");
+    }
+    await (0, otp_1.verifyOtp)(DRIVER_PASSWORD_OTP_PURPOSE, driver.id, input.code);
+    const passwordHash = await bcrypt_1.default.hash(input.password, 12);
+    await prisma_1.prisma.$transaction([
+        prisma_1.prisma.driver.update({ where: { id: driver.id }, data: { passwordHash, loginsValidFrom: new Date(), emailVerified: true } }),
+        prisma_1.prisma.driverRefreshToken.deleteMany({ where: { driverId: driver.id } }),
+    ]);
+    await (0, device_tokens_service_1.keepOnlyDeviceToken)("DRIVER", driver.id);
+    await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
+        action: client_1.AuditAction.UPDATE,
+        entityType: "Driver",
+        entityId: driver.id,
+        after: { purpose: "PASSWORD_RESET_CODE" },
+    });
+    return { success: true };
+}
+/** Every other phone is logged out; this one goes on with the new login. */
+async function changeDriverPassword(driverId, input) {
+    const driver = await prisma_1.prisma.driver.findUniqueOrThrow({ where: { id: driverId }, select: { passwordHash: true } });
+    // Not 401: the app reads that as "signed out".
+    if (!(await bcrypt_1.default.compare(input.currentPassword, driver.passwordHash)))
+        throw ApiError_1.ApiError.forbidden("Your password is wrong. Type the one you use now.");
+    const passwordHash = await bcrypt_1.default.hash(input.newPassword, 12);
+    await prisma_1.prisma.$transaction([
+        prisma_1.prisma.driver.update({ where: { id: driverId }, data: { passwordHash, loginsValidFrom: new Date() } }),
+        prisma_1.prisma.driverRefreshToken.deleteMany({ where: { driverId } }),
+    ]);
+    await (0, device_tokens_service_1.keepOnlyDeviceToken)("DRIVER", driverId, input.expoPushToken);
+    await (0, audit_service_1.createAuditLog)(prisma_1.prisma, { action: client_1.AuditAction.UPDATE, entityType: "Driver", entityId: driverId, after: { purpose: "PASSWORD_CHANGED" } });
+    return { token: (0, driverJwt_1.signDriverAuthToken)({ driverId }), refreshToken: await (0, driverRefreshToken_1.createDriverRefreshSession)(driverId) };
 }
 async function verifyDriverEmailVerificationOtp(input) {
     const email = normalizeEmail(input.email);

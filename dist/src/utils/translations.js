@@ -2,7 +2,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getUniqueLanguages = getUniqueLanguages;
 exports.mergeTranslationsForUpdate = mergeTranslationsForUpdate;
+exports.translationsAfterEdit = translationsAfterEdit;
 exports.upsertTranslations = upsertTranslations;
+const client_1 = require("@prisma/client");
 function getUniqueLanguages(entries) {
     return Array.from(new Set(entries.map((entry) => entry.language)));
 }
@@ -34,6 +36,40 @@ function mergeTranslationsForUpdate(existingTranslations, inputTranslations) {
         merged.set(translation.language, translation);
     }
     return Array.from(merged.values());
+}
+/**
+ * The translations to store after an edit.
+ *
+ * Customers and shop staff read the translation, not the base column, so English has to follow the
+ * name and description that were just typed or a rename changes nothing on screen. The shop's own
+ * English text wins only when it was retyped: forms send back the translations they loaded.
+ * A description that was emptied is emptied in every language.
+ */
+function translationsAfterEdit(existing, input) {
+    const stored = new Map(existing.translations.map((row) => [row.language, row]));
+    const sent = new Map((input.translations ?? []).map((row) => [row.language, row]));
+    const loaded = existing.translations.map(({ language, name, description }) => ({ language, name, ...(description ? { description } : {}) }));
+    return mergeTranslationsForUpdate(loaded, input.translations).map((row) => {
+        const before = stored.get(row.language);
+        const given = sent.get(row.language);
+        const next = { ...row };
+        // Without a translator the other languages hold a copy of the English text: that follows as well.
+        if (input.name?.trim() && (row.language === client_1.LanguageCode.EN || before?.name === existing.name)) {
+            const retyped = given && given.name.trim() !== before?.name;
+            if (!retyped && (!given || input.name.trim() !== existing.name))
+                next.name = input.name.trim();
+        }
+        if (input.description !== undefined) {
+            const text = input.description?.trim() ?? "";
+            const changed = text !== (existing.description ?? "");
+            const retyped = given && (given.description ?? "") !== (before?.description ?? "");
+            const copied = Boolean(existing.description) && before?.description === existing.description;
+            const follows = row.language === client_1.LanguageCode.EN || copied || text === "";
+            if (follows && !retyped && (!given || changed))
+                next.description = text || undefined;
+        }
+        return next;
+    });
 }
 async function upsertTranslations(options) {
     if (options.entries.length === 0) {

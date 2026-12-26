@@ -19,11 +19,15 @@ const marketplace_validation_1 = require("./marketplace.validation");
 // address on SalesOrder.deliveryAddress). The two endpoints below it (cancel, active-order-count)
 // ARE org-scoped in their path, unlike the read-by-external endpoint above — see each route's own
 // comment for why.
+const ApiResponse_1 = require("../../utils/ApiResponse");
+const notices_service_1 = require("../notices/notices.service");
 const order_chat_route_1 = require("../order-chat/order-chat.route");
 const order_help_route_1 = require("../order-help/order-help.route");
 exports.marketplaceRouter = (0, express_1.Router)();
 exports.marketplaceRouter.use(internalService_middleware_1.requireInternalServiceAuth);
 exports.marketplaceRouter.get("/organizations", (0, validate_middleware_1.validateRequest)({ query: marketplace_validation_1.marketplaceOrganizationsQuerySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.listMarketplaceOrganizationsController));
+exports.marketplaceRouter.get("/notices", (0, asyncHandler_1.asyncHandler)(async (_req, res) => (0, ApiResponse_1.sendSuccess)(res, 200, "Notices fetched", { items: await (0, notices_service_1.noticesForCustomers)() })));
+exports.marketplaceRouter.post("/search", (0, validate_middleware_1.validateRequest)({ body: marketplace_validation_1.marketplaceSearchSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.searchMarketplaceController));
 exports.marketplaceRouter.get("/organizations/:organizationId/catalog", (0, validate_middleware_1.validateRequest)({ query: marketplace_validation_1.marketplaceCatalogQuerySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.listMarketplaceCatalogController));
 exports.marketplaceRouter.get("/organizations/:organizationId/catalog/:productId", (0, validate_middleware_1.validateRequest)({ query: marketplace_validation_1.marketplaceScopedQuerySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.getMarketplaceCatalogProductController));
 exports.marketplaceRouter.post("/organizations/:organizationId/availability-check", (0, validate_middleware_1.validateRequest)({ body: marketplace_validation_1.marketplaceAvailabilitySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.checkMarketplaceAvailabilityController));
@@ -41,6 +45,8 @@ exports.marketplaceRouter.get("/organizations/:organizationId/branches/:branchId
 // above. Accepting applies the reduced item set AND confirms the order (moving stock for the
 // final quantities only); declining cancels it. Idempotent — see respondToPartialFulfilment.
 exports.marketplaceRouter.post("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/partial-response", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationExternalOrderIdParamSchema, body: marketplace_validation_1.partialFulfilmentResponseSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.respondToPartialFulfilmentController));
+exports.marketplaceRouter.patch("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/delivery-details", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationExternalOrderIdParamSchema, body: marketplace_validation_1.deliveryDetailsSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.updateDeliveryDetailsController));
+exports.marketplaceRouter.post("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/feedback", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationExternalOrderIdParamSchema, body: marketplace_validation_1.orderFeedbackSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.receiveOrderFeedbackController));
 // The customer's answer to the shop's prices for their photo items.
 exports.marketplaceRouter.post("/organizations/:organizationId/sales-orders/by-external/:externalOrderId/photo-items/respond", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationExternalOrderIdParamSchema, body: marketplace_validation_1.photoItemsResponseSchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.respondToPhotoItemsController));
 // The customer adding forgotten items right after checkout: start (the shop waits), add, or cancel.
@@ -59,4 +65,5 @@ exports.marketplaceRouter.use("/organizations/:organizationId/sales-orders/by-ex
     organizationId: req.params.organizationId,
     externalOrderId: req.params.externalOrderId,
 })));
+exports.marketplaceRouter.post("/organizations/:organizationId/listing-decision", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationParamSchema, body: marketplace_validation_1.listingDecisionBodySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.listingDecisionController));
 exports.marketplaceRouter.post("/organizations/:organizationId/shop-open-reminder", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationParamSchema, body: marketplace_validation_1.shopOpenReminderBodySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.sendShopOpenReminderController));

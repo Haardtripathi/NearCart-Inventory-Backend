@@ -10,6 +10,7 @@ const dispatch_tick_1 = require("./jobs/dispatch-tick");
 const driver_photo_cleanup_1 = require("./jobs/driver-photo-cleanup");
 const order_case_sweep_1 = require("./jobs/order-case-sweep");
 const goods_payment_sweep_1 = require("./jobs/goods-payment-sweep");
+const licence_sweep_1 = require("./jobs/licence-sweep");
 void (0, redis_1.connectRedis)().catch((error) => {
     console.error("Redis connection failed, running without Redis", error);
 });
@@ -21,6 +22,7 @@ const server = app_1.app.listen(env_1.env.PORT, () => {
     (0, driver_photo_cleanup_1.registerDriverPhotoCleanup)();
     (0, order_case_sweep_1.registerOrderCaseSweep)();
     (0, goods_payment_sweep_1.registerGoodsPaymentSweep)();
+    (0, licence_sweep_1.registerLicenceSweep)();
 });
 // The phone apps keep a connection open and send on it every 10 to 15 seconds. Node closes an idle
 // one after 5 seconds, sometimes just as a request arrives: a driver's photo then failed with "Can't

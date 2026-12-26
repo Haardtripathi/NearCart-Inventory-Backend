@@ -17,6 +17,7 @@ const ApiError_1 = require("../../utils/ApiError");
 const guards_1 = require("../../utils/guards");
 const prismaErrors_1 = require("../../utils/prismaErrors");
 const audit_service_1 = require("../audit/audit.service");
+const driver_ratings_service_1 = require("./driver-ratings.service");
 /**
  * SHOP-OWNED DRIVERS (2026-09-24).
  *
@@ -99,6 +100,7 @@ async function listShopDrivers(organizationId, branchIds) {
         orderBy: [{ shopJoinedAt: "desc" }],
     });
     const freshSince = Date.now() - env_1.env.DRIVER_LOCATION_STALE_MINUTES * 60_000;
+    const ratings = await (0, driver_ratings_service_1.driverRatings)(drivers.map((driver) => driver.id));
     return drivers.map((driver) => ({
         id: driver.id,
         fullName: driver.fullName,
@@ -110,6 +112,7 @@ async function listShopDrivers(organizationId, branchIds) {
         branch: driver.shopBranch,
         isOnline: driver.isAvailableForAssignment && driver.lastLocationAt != null && driver.lastLocationAt.getTime() >= freshSince,
         isBusy: driver._count.assignedOrders > 0,
+        rating: ratings.get(driver.id) ?? null,
     }));
 }
 /** The shop ends the link; the driver becomes a general NearCart driver. An order they are already

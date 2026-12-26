@@ -4,16 +4,23 @@ exports.sweepExpiredPendingOrders = sweepExpiredPendingOrders;
 exports.sendConfirmationDeadlineWarnings = sendConfirmationDeadlineWarnings;
 exports.resetConfirmationDeadlineWarnings = resetConfirmationDeadlineWarnings;
 exports.remindUnpackedOrders = remindUnpackedOrders;
+exports.callShopsForLaterOrders = callShopsForLaterOrders;
 exports.registerOrderConfirmationSweep = registerOrderConfirmationSweep;
 const node_cron_1 = require("node-cron");
 const client_1 = require("@prisma/client");
+const env_1 = require("../config/env");
 const prisma_1 = require("../config/prisma");
 const roles_1 = require("../constants/roles");
 const add_items_service_1 = require("../modules/sales-orders/add-items.service");
+const shop_status_service_1 = require("../modules/shop-status/shop-status.service");
+const dispatch_service_1 = require("../modules/dispatch/dispatch.service");
 const sales_orders_service_1 = require("../modules/sales-orders/sales-orders.service");
+const notifications_service_1 = require("../modules/notifications/notifications.service");
 const push_notification_service_1 = require("../services/push-notification.service");
+const deliveryWindow_1 = require("../utils/deliveryWindow");
 const partialFulfilment_1 = require("../utils/partialFulfilment");
 const photoItems_1 = require("../utils/photoItems");
+const roadReports_1 = require("../utils/roadReports");
 const AUTO_CANCEL_REASON = "Shop did not confirm in time (auto-cancelled)";
 const PHOTO_PRICES_EXPIRED_REASON = "Customer did not answer the prices in time (auto-cancelled)";
 /**
@@ -75,7 +82,7 @@ async function sweepExpiredPendingOrders() {
                 status: client_1.SalesOrderStatus.PENDING,
                 confirmationDeadlineAt: { lt: new Date() },
             },
-            select: { id: true, organizationId: true, deliveryAddress: true, photoItems: true },
+            select: { id: true, organizationId: true, branchId: true, deliveryAddress: true, photoItems: true },
             // Oldest deadline first, so a backlog drains in the order customers have been waiting
             // rather than in whatever order the storage engine happens to return.
             orderBy: { confirmationDeadlineAt: "asc" },
@@ -89,6 +96,7 @@ async function sweepExpiredPendingOrders() {
     let processed = 0;
     let failed = 0;
     const now = Date.now();
+    const unansweredBranches = new Map();
     for (const order of overdue) {
         try {
             const proposal = (0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress);
@@ -112,6 +120,7 @@ async function sweepExpiredPendingOrders() {
                 continue;
             }
             await (0, sales_orders_service_1.rejectSalesOrder)(order.organizationId, order.id, null, AUTO_CANCEL_REASON, { autoCancelled: true });
+            unansweredBranches.set(order.branchId, order.organizationId);
             processed += 1;
         }
         catch (error) {
@@ -121,10 +130,35 @@ async function sweepExpiredPendingOrders() {
             console.warn(`[order-confirmation-sweep] Failed to auto-cancel order ${order.id}`, error);
         }
     }
+    for (const [branchId, organizationId] of unansweredBranches) {
+        await closeIfNotAnswering(organizationId, branchId).catch((error) => console.warn(`[order-confirmation-sweep] Could not close branch ${branchId} after unanswered orders`, error));
+    }
     if (processed > 0 || failed > 0) {
         console.log(`[order-confirmation-sweep] Processed ${processed} auto-cancellation(s), ${failed} failure(s).`);
     }
     return { processed, failed };
+}
+const UNANSWERED_WITHIN_MS = 3 * 60 * 60_000;
+/** The branch's newest customer orders all ran out unanswered: close it for the day and say so. */
+async function closeIfNotAnswering(organizationId, branchId) {
+    const limit = env_1.env.SHOP_AUTO_CLOSE_AFTER_MISSED;
+    if (limit === 0)
+        return;
+    const latest = await prisma_1.prisma.salesOrder.findMany({
+        where: { branchId, externalOrderId: { not: null }, createdAt: { gt: new Date(Date.now() - UNANSWERED_WITHIN_MS) } },
+        orderBy: { createdAt: "desc" },
+        take: limit,
+        select: { status: true, rejectionReason: true },
+    });
+    const unanswered = latest.filter((order) => order.status === client_1.SalesOrderStatus.REJECTED && order.rejectionReason === AUTO_CANCEL_REASON);
+    if (unanswered.length < limit || !(await (0, shop_status_service_1.closeShopNotAnswering)(organizationId, branchId)))
+        return;
+    const branch = await prisma_1.prisma.branch.findUnique({ where: { id: branchId }, select: { name: true } });
+    const title = "We closed your shop for now";
+    const body = `${limit === 1 ? "An order" : `The last ${limit} orders`} at ${branch?.name ?? "your shop"} got no answer, so customers can't order. Open again when you're back.`;
+    const data = { type: "SHOP_AUTO_CLOSED", organizationId };
+    await (0, notifications_service_1.recordNotificationLog)(prisma_1.prisma, { organizationId, type: "SHOP_AUTO_CLOSED", title, body, data, branchId });
+    await (0, push_notification_service_1.sendPushToOrgStaff)(organizationId, { title, body, data, channelId: "order_alert" }, { branchId, roles: roles_1.MANAGER_ROLES });
 }
 /**
  * How long before the confirmation deadline the branch's managers get a "confirm or it will be
@@ -237,13 +271,18 @@ async function remindUnpackedOrders(nowMs = Date.now()) {
             where: {
                 status: client_1.SalesOrderStatus.CONFIRMED,
                 externalOrderId: { not: null },
+                // Orders for later have their own reminders (callShopsForLaterOrders).
+                deliverFrom: null,
                 confirmedAt: { gt: new Date(due - DEADLINE_WARNING_WINDOW_MS), lte: new Date(due) },
             },
-            select: { id: true, organizationId: true, branchId: true, orderNumber: true },
+            select: { id: true, organizationId: true, branchId: true, orderNumber: true, deliveryDelay: true },
             take: DEADLINE_WARNING_BATCH_SIZE,
         });
         for (const order of orders) {
             if (unpackedReminded.has(order.id))
+                continue;
+            // They said themselves that it takes longer.
+            if (((0, roadReports_1.parseDelay)(order.deliveryDelay)?.until.getTime() ?? 0) > nowMs)
                 continue;
             unpackedReminded.set(order.id, nowMs);
             await (0, push_notification_service_1.sendPushToOrgStaff)(order.organizationId, {
@@ -260,6 +299,86 @@ async function remindUnpackedOrders(nowMs = Date.now()) {
     }
     return { reminded };
 }
+const LATER_STATUSES = [client_1.SalesOrderStatus.PENDING, client_1.SalesOrderStatus.CONFIRMED, client_1.SalesOrderStatus.READY];
+/**
+ * "Order for later": tells the shop at the right moments. When it opens (the order came in while it
+ * was closed), when it's time to pack, once more if it still isn't packed, and when a driver is due.
+ * `shopCallAt` is moved on in the same statement that claims the call, so nothing is sent twice.
+ */
+async function callShopsForLaterOrders(now = Date.now()) {
+    let called = 0;
+    try {
+        const due = await prisma_1.prisma.salesOrder.findMany({
+            where: { shopCallAt: { lte: new Date(now) }, status: { in: LATER_STATUSES } },
+            orderBy: { shopCallAt: "asc" },
+            take: CONFIRMATION_SWEEP_BATCH_SIZE,
+        });
+        for (const order of due) {
+            try {
+                if (await callShop(order, now))
+                    called += 1;
+            }
+            catch (error) {
+                console.warn(`[order-confirmation-sweep] Failed to call the shop for order ${order.id}`, error);
+            }
+        }
+    }
+    catch (error) {
+        console.warn("[order-confirmation-sweep] Failed to query orders for later", error);
+    }
+    return { called };
+}
+async function callShop(order, now) {
+    const { deliverFrom, status } = order;
+    const pending = status === client_1.SalesOrderStatus.PENDING;
+    const answerBy = now + env_1.env.ORDER_CONFIRMATION_TIMEOUT_MINUTES * 60_000;
+    const { count } = await prisma_1.prisma.salesOrder.updateMany({
+        where: { id: order.id, status, shopCallAt: order.shopCallAt },
+        data: {
+            shopCallAt: deliverFrom && status !== client_1.SalesOrderStatus.READY ? (0, deliveryWindow_1.nextPackCall)(deliverFrom, now) : null,
+            // The server may have been down at opening time: the shop still gets its time to answer.
+            ...(pending && order.confirmationDeadlineAt && order.confirmationDeadlineAt.getTime() < answerBy
+                ? { confirmationDeadlineAt: new Date(answerBy) }
+                : {}),
+        },
+    });
+    if (count === 0 || !deliverFrom)
+        return false;
+    if (status === client_1.SalesOrderStatus.READY) {
+        if (order.assignedDriverId || (0, dispatch_service_1.getDispatchHold)(order.id))
+            return false;
+        if (order.driverDispatchMode === client_1.DriverDispatchMode.OWN_DRIVER) {
+            await (0, sales_orders_service_1.notifyStaffOwnDriverNeeded)(order.organizationId, order, "TIME_TO_GO");
+        }
+        else {
+            await (0, sales_orders_service_1.notifyStaffOfAutoAssignFailure)(order.organizationId, order);
+        }
+        return true;
+    }
+    if (pending) {
+        // The customer has to answer first: nothing for the shop to do.
+        const photos = (0, photoItems_1.parsePhotoItems)(order.photoItems)?.state;
+        if (photos === "AWAITING_CUSTOMER" || (0, partialFulfilment_1.parsePartialFulfilment)(order.deliveryAddress)?.state === "AWAITING_CUSTOMER")
+            return false;
+    }
+    else if (!(0, deliveryWindow_1.isPackTime)(deliverFrom, now)) {
+        // Accepted before the shop opened: this was the opening call. The next one says "pack".
+        return false;
+    }
+    const when = (0, deliveryWindow_1.windowText)(order, now);
+    const late = !pending && (0, deliveryWindow_1.nextPackCall)(deliverFrom, now) === null;
+    await (0, push_notification_service_1.sendPushToOrgStaff)(order.organizationId, {
+        title: pending ? `New order for ${when}` : late ? "Is this order packed?" : "Time to pack an order",
+        body: pending
+            ? `Order #${order.orderNumber} is waiting for your answer. Please accept it now.`
+            : late
+                ? `The customer wants order #${order.orderNumber} ${when}. Mark it ready as soon as it's packed.`
+                : `The customer wants order #${order.orderNumber} ${when}. Please pack it now.`,
+        data: { salesOrderId: order.id },
+        channelId: "order_alert",
+    }, { branchId: order.branchId });
+    return true;
+}
 /** Registers the every-minute sweep. Called once at server startup (see server.ts). */
 function registerOrderConfirmationSweep() {
     (0, node_cron_1.schedule)("* * * * *", () => {
@@ -274,6 +393,7 @@ function registerOrderConfirmationSweep() {
         // Defense in depth on top of the internal try/catch above — a scheduled job must never be
         // able to produce an unhandled rejection that takes the whole process down with it.
         (0, add_items_service_1.releaseExpiredAddItems)()
+            .then(() => callShopsForLaterOrders())
             .then(() => sweepExpiredPendingOrders())
             .then(() => sendConfirmationDeadlineWarnings())
             .then(() => remindUnpackedOrders())

@@ -5,6 +5,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.sendMail = sendMail;
 exports.renderActionLinkEmail = renderActionLinkEmail;
+exports.renderNoticeEmail = renderNoticeEmail;
+exports.renderPasswordCodeEmail = renderPasswordCodeEmail;
 exports.renderOtpEmail = renderOtpEmail;
 const nodemailer_1 = __importDefault(require("nodemailer"));
 const env_1 = require("../config/env");
@@ -183,6 +185,30 @@ function renderActionLinkEmail(input) {
     </div>
   `;
     const text = `${input.heading}\n\n${input.intro}\n\n${input.actionLabel}: ${input.url}\n\nThis link expires on ${expires}. If you did not expect this email, you can safely ignore it.`;
+    return { html, text };
+}
+/** A plain message: a heading and a few paragraphs. */
+function renderNoticeEmail(input) {
+    const safe = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const html = `
+    <div style="font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 0 auto;">
+      <h2>${safe(input.heading)}</h2>
+      ${input.lines.map((line) => `<p>${safe(line)}</p>`).join("\n      ")}
+    </div>
+  `;
+    return { html, text: [input.heading, ...input.lines].join("\n\n") };
+}
+/** The emailed code of "Forgot password?". */
+function renderPasswordCodeEmail(input) {
+    const html = `
+    <div style="font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 0 auto;">
+      <h2>Choose a new password</h2>
+      <p>Enter this code in the app to choose a new password. It expires in ${input.ttlMinutes} minutes.</p>
+      <p style="font-size:32px;font-weight:700;letter-spacing:6px;">${input.code}</p>
+      <p>Never share this code: NearCart will not ask you for it. If you did not ask for a new password, ignore this email and your password stays as it is.</p>
+    </div>
+  `;
+    const text = `Your code to choose a new password is ${input.code}. It expires in ${input.ttlMinutes} minutes.\n\nNever share this code: NearCart will not ask you for it. If you did not ask for a new password, ignore this email and your password stays as it is.`;
     return { html, text };
 }
 function renderOtpEmail(input) {

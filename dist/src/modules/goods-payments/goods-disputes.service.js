@@ -12,6 +12,7 @@ const audit_service_1 = require("../audit/audit.service");
 const goods_payments_ledger_1 = require("./goods-payments.ledger");
 const goods_payments_messages_1 = require("./goods-payments.messages");
 const goods_payments_rules_1 = require("./goods-payments.rules");
+const shopTitle_1 = require("../../utils/shopTitle");
 const include = {
     branch: { select: { name: true, phone: true, organization: { select: { name: true } } } },
     driver: { select: { id: true, fullName: true, phone: true } },
@@ -30,7 +31,7 @@ function view(row) {
         since: row.disputedAt?.toISOString() ?? null,
         ...(0, goods_payments_rules_1.paymentFields)(row),
         order: { id: row.salesOrder.id, orderNumber: row.salesOrder.orderNumber, status: row.salesOrder.status },
-        shop: { branchId: row.branchId, name: row.branch.name, organizationName: row.branch.organization.name, phone: row.branch.phone },
+        shop: { branchId: row.branchId, name: (0, shopTitle_1.shopTitle)(row.branch), organizationName: row.branch.organization.name, phone: row.branch.phone },
         driver: row.driver,
         outcomes: row.disputedAt ? outcomesFor(row) : [],
         resolution: row.resolution ? { outcome: row.resolution, note: row.resolutionNote, at: row.resolvedAt?.toISOString() ?? null } : null,
@@ -75,7 +76,7 @@ function applyOutcome(row, outcome, now) {
 }
 function describe(row, outcome, after) {
     const money = (0, goods_payments_rules_1.rupees)(row.amount);
-    const shop = row.branch.name;
+    const shop = (0, shopTitle_1.shopTitle)(row.branch);
     const driver = row.driver.fullName;
     if (after.refundStatus === client_1.GoodsRefundStatus.DUE)
         return { shop: `Give ${money} back to ${driver}.`, driver: `${shop} must give you ${money} back.` };

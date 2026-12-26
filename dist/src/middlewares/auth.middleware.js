@@ -42,6 +42,9 @@ async function authenticate(req, res, next) {
         if (!user || !user.isActive) {
             throw ApiError_1.ApiError.unauthorized("User is inactive or does not exist");
         }
+        if ((0, jwt_1.isOlderThanPassword)(payload, user.passwordChangedAt)) {
+            throw ApiError_1.ApiError.unauthorized("Your password was changed. Please log in again.");
+        }
         req.auth = {
             userId: payload.userId,
             activeOrganizationId: payload.activeOrganizationId,

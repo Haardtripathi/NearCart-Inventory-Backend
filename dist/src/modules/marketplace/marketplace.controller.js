@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.listMarketplaceOrganizationsController = listMarketplaceOrganizationsController;
 exports.listMarketplaceCatalogController = listMarketplaceCatalogController;
+exports.searchMarketplaceController = searchMarketplaceController;
 exports.getMarketplaceCatalogProductController = getMarketplaceCatalogProductController;
 exports.checkMarketplaceAvailabilityController = checkMarketplaceAvailabilityController;
 exports.listMarketplaceCategoriesController = listMarketplaceCategoriesController;
@@ -11,9 +12,14 @@ exports.getSalesOrderByExternalIdController = getSalesOrderByExternalIdControlle
 exports.cancelBridgedSalesOrderController = cancelBridgedSalesOrderController;
 exports.getBranchActiveOrderCountController = getBranchActiveOrderCountController;
 exports.sendShopOpenReminderController = sendShopOpenReminderController;
+exports.listingDecisionController = listingDecisionController;
 exports.respondToPartialFulfilmentController = respondToPartialFulfilmentController;
 exports.changeAddedItemsController = changeAddedItemsController;
 exports.respondToPhotoItemsController = respondToPhotoItemsController;
+exports.updateDeliveryDetailsController = updateDeliveryDetailsController;
+exports.receiveOrderFeedbackController = receiveOrderFeedbackController;
+const driver_ratings_service_1 = require("../drivers/driver-ratings.service");
+const delivery_details_service_1 = require("../sales-orders/delivery-details.service");
 const ApiResponse_1 = require("../../utils/ApiResponse");
 const localization_1 = require("../../utils/localization");
 const marketplace_service_1 = require("./marketplace.service");
@@ -30,6 +36,10 @@ async function listMarketplaceCatalogController(req, res) {
     const requestedLanguage = resolveRequestedLanguage(req);
     const data = await (0, marketplace_service_1.listMarketplaceCatalog)(req.params.organizationId, req.query, { requestedLanguage });
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Marketplace catalog fetched successfully", data);
+}
+async function searchMarketplaceController(req, res) {
+    const data = await (0, marketplace_service_1.searchMarketplace)(req.body, { requestedLanguage: resolveRequestedLanguage(req) });
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Marketplace search completed successfully", data);
 }
 async function getMarketplaceCatalogProductController(req, res) {
     const requestedLanguage = resolveRequestedLanguage(req);
@@ -79,6 +89,10 @@ async function sendShopOpenReminderController(req, res) {
     const data = await (0, marketplace_service_1.sendShopOpenReminder)(req.params.organizationId, req.body ?? {});
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Shop-open reminder sent", data);
 }
+async function listingDecisionController(req, res) {
+    const data = await (0, marketplace_service_1.announceListingDecision)(req.params.organizationId, req.body);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Listing decision sent", data);
+}
 async function respondToPartialFulfilmentController(req, res) {
     const data = await (0, marketplace_service_1.respondToPartialFulfilment)(req.params.organizationId, req.params.externalOrderId, req.body);
     return (0, ApiResponse_1.sendSuccess)(res, 200, data.applied
@@ -94,4 +108,12 @@ async function changeAddedItemsController(req, res) {
 async function respondToPhotoItemsController(req, res) {
     const data = await (0, marketplace_service_1.respondToPhotoItems)(req.params.organizationId, req.params.externalOrderId, req.body);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Photo items answer recorded", data);
+}
+async function updateDeliveryDetailsController(req, res) {
+    await (0, delivery_details_service_1.updateDeliveryDetails)(req.params.organizationId, req.params.externalOrderId, req.body);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Delivery details updated");
+}
+async function receiveOrderFeedbackController(req, res) {
+    await (0, driver_ratings_service_1.receiveOrderFeedback)(req.params.organizationId, req.params.externalOrderId, req.body);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Thanks for the feedback");
 }

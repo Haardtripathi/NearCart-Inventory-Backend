@@ -16,4 +16,8 @@ exports.createCustomerSchema = zod_1.z.object({
     notes: validation_1.optionalTrimmedString,
     isActive: zod_1.z.boolean().optional(),
 });
-exports.updateCustomerSchema = exports.createCustomerSchema.partial();
+exports.updateCustomerSchema = exports.createCustomerSchema.partial().extend({
+    phone: (0, validation_1.clearable)(validation_1.optionalTrimmedString),
+    email: (0, validation_1.clearable)(validation_1.optionalEmailSchema),
+    notes: (0, validation_1.clearable)(validation_1.optionalTrimmedString),
+});

@@ -15,6 +15,8 @@ async function verifyDriverVehiclePhotoController(req, res) {
         buffer: req.file.buffer,
         originalname: req.file.originalname,
     });
+    if (!data)
+        return res.status(503).json({ error: "verification_unavailable" });
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Vehicle photo verification completed", data);
 }
 async function ocrDriverLicenseController(req, res) {
@@ -25,6 +27,8 @@ async function ocrDriverLicenseController(req, res) {
         buffer: req.file.buffer,
         originalname: req.file.originalname,
     });
+    if (!data)
+        return res.status(503).json({ error: "verification_unavailable" });
     return (0, ApiResponse_1.sendSuccess)(res, 200, "License OCR completed", data);
 }
 async function confirmDriverLicenseController(req, res) {

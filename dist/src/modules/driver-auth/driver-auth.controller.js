@@ -3,10 +3,14 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.registerDriverController = registerDriverController;
 exports.loginDriverController = loginDriverController;
 exports.refreshDriverTokenController = refreshDriverTokenController;
+exports.deleteDriverAccountController = deleteDriverAccountController;
 exports.logoutDriverController = logoutDriverController;
 exports.sendDriverEmailOtpController = sendDriverEmailOtpController;
+exports.forgotDriverPasswordController = forgotDriverPasswordController;
+exports.resetDriverPasswordController = resetDriverPasswordController;
 exports.verifyDriverEmailOtpController = verifyDriverEmailOtpController;
 const ApiResponse_1 = require("../../utils/ApiResponse");
+const driver_account_deletion_service_1 = require("./driver-account-deletion.service");
 const driver_auth_service_1 = require("./driver-auth.service");
 /**
  * Deliberately NOT using sendSuccess()'s `{success,message,data}` envelope here — the driver API
@@ -53,6 +57,10 @@ async function refreshDriverTokenController(req, res) {
         throw error;
     }
 }
+async function deleteDriverAccountController(req, res) {
+    await (0, driver_account_deletion_service_1.deleteDriverAccount)(req.driverAuth.driverId, req.body.password);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Your account is deleted", { deleted: true });
+}
 async function logoutDriverController(req, res) {
     await (0, driver_auth_service_1.logoutDriver)(req.body.refreshToken, req.body.expoPushToken);
     return res.status(200).json({ success: true });
@@ -66,6 +74,14 @@ async function logoutDriverController(req, res) {
 async function sendDriverEmailOtpController(req, res) {
     const data = await (0, driver_auth_service_1.sendDriverEmailVerificationOtp)(req.body);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "If this email exists, a verification code has been sent", data);
+}
+async function forgotDriverPasswordController(req, res) {
+    const data = await (0, driver_auth_service_1.requestDriverPasswordCode)(req.body);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "If this email has an account, a code is on its way", data);
+}
+async function resetDriverPasswordController(req, res) {
+    const data = await (0, driver_auth_service_1.resetDriverPasswordWithCode)(req.body);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Password changed", data);
 }
 async function verifyDriverEmailOtpController(req, res) {
     const data = await (0, driver_auth_service_1.verifyDriverEmailVerificationOtp)(req.body);

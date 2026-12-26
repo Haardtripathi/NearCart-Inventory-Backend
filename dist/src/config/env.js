@@ -102,6 +102,24 @@ const envSchema = zod_1.z
     // How long a bridged/created PENDING SalesOrder waits for shop confirmation before the
     // order-confirmation-sweep cron auto-rejects it (see jobs/order-confirmation-sweep.ts).
     ORDER_CONFIRMATION_TIMEOUT_MINUTES: zod_1.z.coerce.number().int().positive().default(10),
+    // So many customer orders in a row without an answer, and the shop is closed on NearCart for the
+    // day (the owner is told and can open again). 0 = never.
+    SHOP_AUTO_CLOSE_AFTER_MISSED: zod_1.z.coerce.number().int().min(0).default(2),
+    // Apps older than ..._MIN_VERSION are asked to update before they go on; older than
+    // ..._LATEST_VERSION see a hint. Empty = nothing.
+    PARTNER_APP_MIN_VERSION: zod_1.z.string().trim().default(""),
+    PARTNER_APP_LATEST_VERSION: zod_1.z.string().trim().default(""),
+    PARTNER_APP_URL: zod_1.z.string().trim().default("https://play.google.com/store/apps/details?id=com.nearcart.inventory"),
+    DRIVER_APP_MIN_VERSION: zod_1.z.string().trim().default(""),
+    DRIVER_APP_LATEST_VERSION: zod_1.z.string().trim().default(""),
+    DRIVER_APP_URL: zod_1.z.string().trim().default("https://play.google.com/store/apps/details?id=com.nearcart.driver"),
+    // "Order for later": a driver is called this long before the hour the customer chose.
+    SCHEDULED_DRIVER_LEAD_MINUTES: zod_1.z.coerce.number().min(0).max(120).default(20),
+    // Minutes between "I'm at the door" and "customer not reachable": time to come down or call back.
+    DROP_WAIT_MINUTES: zod_1.z.coerce.number().min(0).default(5),
+    // An order still on the road this long after pickup is late: the driver and the shop hear about
+    // it, and 30 minutes later the NearCart admins too.
+    DELIVERY_LATE_MINUTES: zod_1.z.coerce.number().positive().default(45),
     // How long a partial-fulfilment proposal (shop: "I can only supply 3 of your 5 items") waits
     // for the customer to accept or refuse before the order-confirmation sweep expires it and
     // cancels the order — see utils/partialFulfilment.ts and jobs/order-confirmation-sweep.ts.

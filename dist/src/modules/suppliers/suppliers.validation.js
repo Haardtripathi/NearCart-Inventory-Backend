@@ -23,4 +23,10 @@ exports.createSupplierSchema = zod_1.z.object({
     isActive: zod_1.z.boolean().optional(),
     translations: (0, validation_1.uniqueLanguageArraySchema)(supplierTranslationSchema).optional(),
 });
-exports.updateSupplierSchema = exports.createSupplierSchema.partial();
+exports.updateSupplierSchema = exports.createSupplierSchema.partial().extend({
+    code: (0, validation_1.clearable)(validation_1.optionalTrimmedString),
+    phone: (0, validation_1.clearable)(validation_1.optionalTrimmedString),
+    email: (0, validation_1.clearable)(validation_1.optionalEmailSchema),
+    taxNumber: (0, validation_1.clearable)(validation_1.optionalTrimmedString),
+    notes: (0, validation_1.clearable)(validation_1.optionalTrimmedString),
+});

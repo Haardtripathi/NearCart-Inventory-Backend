@@ -22,6 +22,7 @@ const prismaErrors_1 = require("../../utils/prismaErrors");
 const audit_service_1 = require("../audit/audit.service");
 const sales_orders_service_1 = require("../sales-orders/sales-orders.service");
 const goods_payments_rules_1 = require("./goods-payments.rules");
+const shopTitle_1 = require("../../utils/shopTitle");
 const DAY_MS = 24 * 60 * 60_000;
 const IST_MS = 5.5 * 60 * 60_000;
 const PREVIOUS_WEEKS = 8;
@@ -88,7 +89,7 @@ async function getDriverCashSummary(driverId, now = new Date()) {
                     { refundStatus: null, status: client_1.GoodsPaymentStatus.NOT_RECEIVED, resolution: null, salesOrder: { status: client_1.SalesOrderStatus.DELIVERED } },
                 ],
             },
-            include: { branch: { select: { name: true } }, salesOrder: { select: { id: true, orderNumber: true } } },
+            include: { branch: { select: shopTitle_1.shopTitleSelect }, salesOrder: { select: { id: true, orderNumber: true } } },
             orderBy: { createdAt: "asc" },
         }),
         prisma_1.prisma.salesOrder.findMany({
@@ -102,7 +103,7 @@ async function getDriverCashSummary(driverId, now = new Date()) {
         for (const row of rows) {
             const status = statusOf(row);
             const key = splitByStatus ? `${row.branchId}:${status}` : row.branchId;
-            const group = groups.get(key) ?? { branchId: row.branchId, shopName: row.branch.name, status, total: (0, decimal_1.toDecimal)(0), orders: [] };
+            const group = groups.get(key) ?? { branchId: row.branchId, shopName: (0, shopTitle_1.shopTitle)(row.branch), status, total: (0, decimal_1.toDecimal)(0), orders: [] };
             group.total = group.total.plus(row.amount);
             group.orders.push({ id: row.salesOrder.id, orderNumber: row.salesOrder.orderNumber, amount: (0, decimal_1.toDecimal)(row.amount).toNumber(), status });
             groups.set(key, group);

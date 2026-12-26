@@ -26,6 +26,7 @@ const driverAssignment_1 = require("../../utils/driverAssignment");
 const ApiError_1 = require("../../utils/ApiError");
 const branchAccess_1 = require("../../utils/branchAccess");
 const driver_orders_service_1 = require("../driver-orders/driver-orders.service");
+const shopTitle_1 = require("../../utils/shopTitle");
 const HOUR = 60 * 60_000;
 const DRIVER_CHAT_OPEN_AFTER_MS = 1 * HOUR;
 const SHOP_CHAT_OPEN_AFTER_MS = 48 * HOUR;
@@ -66,7 +67,7 @@ const orderSelect = {
     assignedAt: true,
     arrivedForPickupAt: true,
     pickedUpAt: true,
-    branch: { select: { name: true } },
+    branch: { select: shopTitle_1.shopTitleSelect },
     customer: { select: { name: true } },
     assignedDriver: { select: { fullName: true } },
 };
@@ -161,7 +162,7 @@ async function buildViews(viewer, order, rooms) {
         const last = row ? newest.find((message) => message.chatId === row.id) : undefined;
         const names = {
             CUSTOMER: order.customer?.name ?? "Customer",
-            SHOP: order.branch.name,
+            SHOP: (0, shopTitle_1.shopTitle)(order.branch),
             DRIVER: (current ? order.assignedDriver?.fullName : drivers.find((driver) => driver.id === driverId)?.fullName) ?? "Driver",
         };
         return {

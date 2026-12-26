@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.updateEnabledPagesSchema = exports.addOrganizationIndustrySchema = exports.createOrganizationSchema = void 0;
+exports.updateEnabledPagesSchema = exports.renameOrganizationSchema = exports.addOrganizationIndustrySchema = exports.createOrganizationSchema = void 0;
 const client_1 = require("@prisma/client");
 const zod_1 = require("zod");
 const pageVisibility_1 = require("../../constants/pageVisibility");
@@ -55,6 +55,9 @@ exports.addOrganizationIndustrySchema = zod_1.z.object({
     isPrimary: zod_1.z.boolean().optional(),
     enabledFeatures: zod_1.z.record(zod_1.z.any()).optional(),
     customSettings: zod_1.z.unknown().optional(),
+});
+exports.renameOrganizationSchema = zod_1.z.object({
+    name: zod_1.z.string().trim().min(2, "Type the name of your shop").max(80, "Use at most 80 letters"),
 });
 const sidebarModuleKeyEnum = zod_1.z.enum(pageVisibility_1.SIDEBAR_MODULE_KEYS);
 exports.updateEnabledPagesSchema = zod_1.z.object({

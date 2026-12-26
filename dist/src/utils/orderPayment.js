@@ -1,4 +1,13 @@
 "use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ORDER_PAYMENT_STATUSES = exports.ORDER_PAYMENT_METHODS = void 0;
+exports.parseOrderPayment = parseOrderPayment;
+exports.isPrepaidOnline = isPrepaidOnline;
+exports.computeAmountToCollect = computeAmountToCollect;
+exports.isSettledOnDelivery = isSettledOnDelivery;
+exports.buildOrderPaymentView = buildOrderPaymentView;
+exports.buildBridgedDeliveryAddress = buildBridgedDeliveryAddress;
+const orderWishes_1 = require("./orderWishes");
 /**
  * Money facts for a marketplace (NearCart) order, carried inside `SalesOrder.deliveryAddress`
  * under a `payment` key — see createBridgedSalesOrder in marketplace.service.ts.
@@ -14,14 +23,6 @@
  * Clients must NOT parse the Json blob themselves — both serializers (driver-orders +
  * sales-orders) expose the parsed `payment` object and the derived `amountToCollect` instead.
  */
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ORDER_PAYMENT_STATUSES = exports.ORDER_PAYMENT_METHODS = void 0;
-exports.parseOrderPayment = parseOrderPayment;
-exports.isPrepaidOnline = isPrepaidOnline;
-exports.computeAmountToCollect = computeAmountToCollect;
-exports.isSettledOnDelivery = isSettledOnDelivery;
-exports.buildOrderPaymentView = buildOrderPaymentView;
-exports.buildBridgedDeliveryAddress = buildBridgedDeliveryAddress;
 exports.ORDER_PAYMENT_METHODS = ["COD", "ONLINE", "PAY_ON_PICKUP"];
 // Mirrors NearCart's own `PaymentStatus` enum verbatim (NOT this repo's UNPAID/PARTIAL/PAID).
 exports.ORDER_PAYMENT_STATUSES = ["PENDING", "PAID", "FAILED", "REFUNDED"];
@@ -131,9 +132,13 @@ function isSettledOnDelivery(order) {
  * no client ever has to dig through the `deliveryAddress` Json blob.
  */
 function buildOrderPaymentView(order) {
+    const amountToCollect = computeAmountToCollect(order);
+    const wishes = (0, orderWishes_1.parseOrderWishes)(order.deliveryAddress);
     return {
         payment: parseOrderPayment(order.deliveryAddress),
-        amountToCollect: computeAmountToCollect(order),
+        amountToCollect,
+        wishes,
+        changeToBring: (0, orderWishes_1.changeToBring)(amountToCollect, wishes?.paysWith),
     };
 }
 /**
@@ -143,10 +148,10 @@ function buildOrderPaymentView(order) {
  * when the caller actually sent one, so orders from an older NearCart store exactly what they
  * always did (including `null` when there is neither an address nor a payment block).
  */
-function buildBridgedDeliveryAddress(customer, payment) {
+function buildBridgedDeliveryAddress(customer, payment, wishes) {
     const hasAddress = Boolean(customer.addressLine) || customer.latitude != null || customer.longitude != null;
     const hasPayment = payment != null && Object.values(payment).some((entry) => entry !== undefined);
-    if (!hasAddress && !hasPayment) {
+    if (!hasAddress && !hasPayment && !wishes) {
         return null;
     }
     return {
@@ -154,5 +159,6 @@ function buildBridgedDeliveryAddress(customer, payment) {
         latitude: customer.latitude ?? null,
         longitude: customer.longitude ?? null,
         ...(hasPayment ? { payment } : {}),
+        ...(wishes ? { wishes } : {}),
     };
 }

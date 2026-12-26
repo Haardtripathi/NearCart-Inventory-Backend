@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.platformDriversQuerySchema = exports.updateIndustrySchema = exports.createIndustrySchema = exports.industriesQuerySchema = void 0;
+exports.resolveSosAlertSchema = exports.driverLicenceSchema = exports.platformDriversQuerySchema = exports.updateIndustrySchema = exports.createIndustrySchema = exports.industriesQuerySchema = void 0;
 const client_1 = require("@prisma/client");
 const zod_1 = require("zod");
 const validation_1 = require("../../utils/validation");
@@ -25,4 +25,7 @@ exports.createIndustrySchema = zod_1.z.object({
 exports.updateIndustrySchema = exports.createIndustrySchema.partial();
 exports.platformDriversQuerySchema = validation_1.paginationQuerySchema.extend({
     status: zod_1.z.nativeEnum(client_1.DriverStatus).optional(),
+    licence: zod_1.z.literal("ENDED").optional(),
 });
+exports.driverLicenceSchema = zod_1.z.object({ validUntil: validation_1.trimmedString });
+exports.resolveSosAlertSchema = zod_1.z.object({ note: validation_1.optionalTrimmedString }).default({});

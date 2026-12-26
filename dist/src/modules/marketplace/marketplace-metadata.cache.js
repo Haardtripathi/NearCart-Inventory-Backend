@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.readThroughJsonCache = readThroughJsonCache;
 exports.getOrgCatalogMetadata = getOrgCatalogMetadata;
 exports.ensureCatalogMetadataCoverage = ensureCatalogMetadataCoverage;
+exports.loadMetadataOfProducts = loadMetadataOfProducts;
 exports.invalidateOrgCatalogMetadata = invalidateOrgCatalogMetadata;
 const prisma_1 = require("../../config/prisma");
 const redis_1 = require("../../config/redis");
@@ -250,6 +251,31 @@ async function getOrgCatalogMetadata(organizationId) {
     }
     return buildIndex(metadata);
 }
+const CATEGORY_SELECT = {
+    id: true,
+    slug: true,
+    name: true,
+    description: true,
+    isActive: true,
+    deletedAt: true,
+    sortOrder: true,
+    translations: { select: { language: true, name: true, description: true }, orderBy: { language: "asc" } },
+};
+const BRAND_SELECT = {
+    id: true,
+    slug: true,
+    name: true,
+    isActive: true,
+    deletedAt: true,
+    translations: { select: { language: true, name: true }, orderBy: { language: "asc" } },
+};
+const UNIT_SELECT = {
+    id: true,
+    code: true,
+    name: true,
+    symbol: true,
+    translations: { select: { language: true, name: true }, orderBy: { language: "asc" } },
+};
 /**
  * Fills in any category/brand/unit a product actually references but the snapshot does not know
  * about. This is the cache's correctness backstop: a shop that creates a new category and a
@@ -268,44 +294,43 @@ async function ensureCatalogMetadataCoverage(index, references) {
         missingCategoryIds.length
             ? prisma_1.prisma.category.findMany({
                 where: { id: { in: missingCategoryIds } },
-                select: {
-                    id: true,
-                    slug: true,
-                    name: true,
-                    description: true,
-                    isActive: true,
-                    deletedAt: true,
-                    sortOrder: true,
-                    translations: { select: { language: true, name: true, description: true }, orderBy: { language: "asc" } },
-                },
+                select: CATEGORY_SELECT,
             })
             : Promise.resolve([]),
         missingBrandIds.length
             ? prisma_1.prisma.brand.findMany({
                 where: { id: { in: missingBrandIds } },
-                select: {
-                    id: true,
-                    slug: true,
-                    name: true,
-                    isActive: true,
-                    deletedAt: true,
-                    translations: { select: { language: true, name: true }, orderBy: { language: "asc" } },
-                },
+                select: BRAND_SELECT,
             })
             : Promise.resolve([]),
         missingUnitIds.length
             ? prisma_1.prisma.unit.findMany({
                 where: { id: { in: missingUnitIds } },
-                select: {
-                    id: true,
-                    code: true,
-                    name: true,
-                    symbol: true,
-                    translations: { select: { language: true, name: true }, orderBy: { language: "asc" } },
-                },
+                select: UNIT_SELECT,
             })
             : Promise.resolve([]),
     ]);
+    addToIndex(index, categories, brands, units);
+}
+/**
+ * The categories, brands and units of these products, whichever shops they belong to, read together
+ * with the products themselves (by relation, so their ids need not be known first).
+ */
+async function loadMetadataOfProducts(index, productIds) {
+    if (productIds.length === 0)
+        return;
+    const id = { in: productIds };
+    const [categories, brands, units] = await Promise.all([
+        prisma_1.prisma.category.findMany({ where: { products: { some: { id } } }, select: CATEGORY_SELECT }),
+        prisma_1.prisma.brand.findMany({ where: { products: { some: { id } } }, select: BRAND_SELECT }),
+        prisma_1.prisma.unit.findMany({
+            where: { OR: [{ primaryProducts: { some: { id } } }, { variants: { some: { productId: id } } }] },
+            select: UNIT_SELECT,
+        }),
+    ]);
+    addToIndex(index, categories, brands, units);
+}
+function addToIndex(index, categories, brands, units) {
     for (const category of categories) {
         index.categoryById.set(category.id, {
             id: category.id,

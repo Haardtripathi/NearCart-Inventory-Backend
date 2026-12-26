@@ -10,8 +10,12 @@ const redis_1 = require("../../config/redis");
 const ApiError_1 = require("../../utils/ApiError");
 const audit_service_1 = require("../audit/audit.service");
 const uploads_service_1 = require("../uploads/uploads.service");
+const licence_validity_1 = require("./licence-validity");
 const google_places_service_1 = require("../../services/google-places.service");
+const driver_notices_service_1 = require("../../services/driver-notices.service");
 const replicate_service_1 = require("../../services/replicate.service");
+/** The photo says 2031-05-20, the driver may type 20/05/2031. */
+const sameDate = (a, b) => ((0, licence_validity_1.isoDate)(a) ?? normalizeForCompare(a)) === ((0, licence_validity_1.isoDate)(b) ?? normalizeForCompare(b));
 function normalizeForCompare(value) {
     return (value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
 }
@@ -86,10 +90,23 @@ async function getDriverVerificationStatus(driverId) {
         licenseExpiry: driver.licenseExpiry,
         licenseVerified: driver.licenseVerified,
         licenseMatchScore: driver.licenseMatchScore,
+        licence: (0, licence_validity_1.licenceState)(driver),
         onboardingVerificationStatus: driver.onboardingVerificationStatus,
+        needsLicence: !(0, licence_validity_1.isPedalCycle)(driver.vehicleType),
+        documentsOnFile: Boolean(driver.vehiclePhotoUrl && (driver.licensePhotoUrl || (0, licence_validity_1.isPedalCycle)(driver.vehicleType))),
     };
 }
-/** POST /driver/verification/vehicle-photo — gated by requireReplicateConfigured upstream. */
+/** Null when the photo reader is down. */
+async function readPhoto(read) {
+    if (!(0, replicate_service_1.isReplicateConfigured)())
+        return null;
+    return read().catch((error) => {
+        if (error instanceof ApiError_1.ApiError && error.statusCode === 503)
+            return null;
+        throw error;
+    });
+}
+/** POST /driver/verification/vehicle-photo. Null: the photo is saved, and an admin looks at it because the reader is down. */
 async function verifyDriverVehiclePhoto(driverId, file) {
     const driver = await getDriverOrThrow(driverId);
     const upload = await (0, uploads_service_1.uploadImageToCloudinary)({
@@ -98,9 +115,27 @@ async function verifyDriverVehiclePhoto(driverId, file) {
         scope: "general",
         ownerId: `driver-${driverId}`,
     });
-    const assessment = await (0, replicate_service_1.assessVehiclePhoto)(upload.url);
-    const verified = assessment.clarityOk && assessment.plateDetected;
-    const onboardingVerificationStatus = verified && driver.licenseVerified
+    const assessment = await readPhoto(() => (0, replicate_service_1.assessVehiclePhoto)(upload.url));
+    if (!assessment) {
+        await prisma_1.prisma.driver.update({
+            where: { id: driverId },
+            data: {
+                vehiclePhotoUrl: upload.url,
+                vehiclePlateNumber: null,
+                vehiclePlateVerified: false,
+                vehiclePhotoClarityOk: null,
+                onboardingVerificationStatus: client_1.DriverVerificationStatus.PENDING_VERIFICATION,
+            },
+        });
+        const askedBefore = driver.vehiclePhotoUrl && !driver.vehiclePlateVerified && driver.vehiclePhotoClarityOk === null;
+        if (!askedBefore)
+            void (0, driver_notices_service_1.tellAdminsAboutUncheckedPhoto)(driver, "vehicle");
+        return null;
+    }
+    const cycle = (0, licence_validity_1.isPedalCycle)(driver.vehicleType);
+    // A bicycle has no number plate, and its rider needs no licence.
+    const verified = assessment.clarityOk && (cycle || assessment.plateDetected);
+    const onboardingVerificationStatus = verified && (cycle || driver.licenseVerified)
         ? client_1.DriverVerificationStatus.VERIFIED
         : verified
             ? client_1.DriverVerificationStatus.PENDING_VERIFICATION
@@ -132,20 +167,30 @@ async function verifyDriverVehiclePhoto(driverId, file) {
     };
 }
 /**
- * POST /driver/verification/license — gated by requireReplicateConfigured upstream. Uploads the
- * photo and runs OCR only; deliberately does NOT persist licenseVerified/onboardingVerificationStatus
+ * POST /driver/verification/license. Null: the photo is saved, and an admin looks at it because the
+ * reader is down. Uploads the photo and runs OCR only; deliberately does NOT persist licenseVerified/onboardingVerificationStatus
  * here (see driver-verification.route.ts comment) — that only happens once the driver reviews/
  * corrects the autofilled form and calls /license/confirm below with the final values.
  */
 async function ocrDriverLicense(driverId, file) {
-    await getDriverOrThrow(driverId);
+    const driver = await getDriverOrThrow(driverId);
     const upload = await (0, uploads_service_1.uploadImageToCloudinary)({
         fileBuffer: file.buffer,
         originalFilename: file.originalname,
         scope: "general",
         ownerId: `driver-${driverId}`,
     });
-    const ocr = await (0, replicate_service_1.extractLicenseFields)(upload.url);
+    const ocr = await readPhoto(() => (0, replicate_service_1.extractLicenseFields)(upload.url));
+    if (!ocr) {
+        await prisma_1.prisma.driver.update({
+            where: { id: driverId },
+            data: { licensePhotoUrl: upload.url, licenseVerified: false, licenseMatchScore: null, onboardingVerificationStatus: client_1.DriverVerificationStatus.PENDING_VERIFICATION },
+        });
+        const askedBefore = driver.licensePhotoUrl && !driver.licenseVerified && driver.onboardingVerificationStatus === client_1.DriverVerificationStatus.PENDING_VERIFICATION;
+        if (!askedBefore)
+            void (0, driver_notices_service_1.tellAdminsAboutUncheckedPhoto)(driver, "licence");
+        return null;
+    }
     // Store the photo URL immediately (so it survives even if the driver abandons the flow before
     // confirming) but leave licenseVerified/licenseNumber/etc. untouched until /license/confirm —
     // those are the "possibly user-edited" final values, not this raw OCR read.
@@ -197,17 +242,24 @@ async function confirmDriverLicense(driverId, input) {
         },
         {
             field: "dob",
-            matches: normalizeForCompare(input.dob) === normalizeForCompare(ocr.extracted.dob),
+            matches: sameDate(input.dob, ocr.extracted.dob),
         },
         {
             field: "expiry",
-            matches: normalizeForCompare(input.expiry) === normalizeForCompare(ocr.extracted.expiry),
+            matches: sameDate(input.expiry, ocr.extracted.expiry),
         },
     ];
     const mismatches = fieldChecks.filter((check) => !check.matches).map((check) => check.field);
     const matchScore = (fieldChecks.length - mismatches.length) / fieldChecks.length;
     const requiredFieldsMatch = REQUIRED_MATCH_FIELDS.every((field) => !mismatches.includes(field));
-    const verified = ocr.clarityOk && requiredFieldsMatch && matchScore >= MATCH_SCORE_VERIFIED_THRESHOLD;
+    // A licence that has ended doesn't count, and typing a later day than the photo shows doesn't
+    // make it valid. When the photo was misread, an admin puts the day right (setDriverLicenceDate).
+    const today = (0, licence_validity_1.todayInIndia)();
+    const typed = (0, licence_validity_1.isoDate)(input.expiry);
+    const read = (0, licence_validity_1.isoDate)(ocr.extracted.expiry);
+    const expiry = typed && read && read < today && typed > read ? read : (typed ?? input.expiry);
+    const endedOn = (0, licence_validity_1.isoDate)(expiry) && expiry < today ? expiry : null;
+    const verified = ocr.clarityOk && requiredFieldsMatch && matchScore >= MATCH_SCORE_VERIFIED_THRESHOLD && !endedOn;
     const onboardingVerificationStatus = verified && driver.vehiclePlateVerified
         ? client_1.DriverVerificationStatus.VERIFIED
         : verified
@@ -220,7 +272,7 @@ async function confirmDriverLicense(driverId, input) {
             licenseNumber: input.licenseNumber,
             licenseHolderName: input.name,
             licenseDob: input.dob,
-            licenseExpiry: input.expiry,
+            licenseExpiry: expiry,
             licenseVerified: verified,
             licenseMatchScore: matchScore,
             onboardingVerificationStatus,
@@ -230,8 +282,8 @@ async function confirmDriverLicense(driverId, input) {
         action: client_1.AuditAction.DRIVER_LICENSE_VERIFY,
         entityType: "Driver",
         entityId: driverId,
-        after: { verified, matchScore, mismatches, onboardingVerificationStatus },
+        after: { verified, matchScore, mismatches, endedOn, onboardingVerificationStatus },
         meta: { driverId },
     });
-    return { verified, matchScore, mismatches };
+    return { verified, matchScore, mismatches, endedOn };
 }

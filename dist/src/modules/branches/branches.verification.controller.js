@@ -4,6 +4,7 @@ exports.verifyShopPhotoController = verifyShopPhotoController;
 const branchAccess_1 = require("../../utils/branchAccess");
 const ApiResponse_1 = require("../../utils/ApiResponse");
 const ApiError_1 = require("../../utils/ApiError");
+const shop_status_service_1 = require("../shop-status/shop-status.service");
 const branches_verification_service_1 = require("./branches.verification.service");
 // Bug fixed (this sweep): this route was the one place in the branches module the 2026-08-10
 // branch-scoping fix (see branches.controller.ts's header comment) missed — list/get/patch/delete
@@ -18,5 +19,6 @@ async function verifyShopPhotoController(req, res) {
         throw ApiError_1.ApiError.badRequest("Photo file is required");
     }
     const data = await (0, branches_verification_service_1.verifyShopPhoto)(req.auth.activeOrganizationId, req.params.id, req.auth.userId, { buffer: req.file.buffer, originalname: req.file.originalname });
+    (0, shop_status_service_1.sendDetailsToNearCart)(req.auth.activeOrganizationId);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Shop photo verification completed", data);
 }

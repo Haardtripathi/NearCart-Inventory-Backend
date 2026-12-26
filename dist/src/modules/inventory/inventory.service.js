@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.runStockTransaction = runStockTransaction;
+exports.settleDatedBatches = settleDatedBatches;
 exports.applyStockMovement = applyStockMovement;
 exports.listBalances = listBalances;
 exports.listLedger = listLedger;
@@ -14,10 +15,17 @@ const entityFieldTranslations_1 = require("../../utils/entityFieldTranslations")
 const guards_1 = require("../../utils/guards");
 const numbering_1 = require("../../utils/numbering");
 const pagination_1 = require("../../utils/pagination");
+const looseSizes_1 = require("../../utils/looseSizes");
 const stock_1 = require("../../utils/stock");
+const marketplace_catalog_query_1 = require("../marketplace/marketplace-catalog.query");
 const audit_service_1 = require("../audit/audit.service");
 const notifications_service_1 = require("../notifications/notifications.service");
 const push_notification_service_1 = require("../../services/push-notification.service");
+/** Prisma sends longer id lists as separate queries, which breaks sorting and paging. */
+const MAX_FOUND_PRODUCTS = 900;
+async function findProductIds(organizationId, search) {
+    return search?.trim() ? (await (0, marketplace_catalog_query_1.searchOwnProducts)(organizationId, { search, limit: MAX_FOUND_PRODUCTS })).ids : [];
+}
 const INTERACTIVE_TRANSACTION_OPTIONS = {
     maxWait: 10_000,
     timeout: 30_000,
@@ -105,6 +113,26 @@ async function upsertBatch(db, input) {
         },
     });
 }
+/**
+ * Sales don't reduce a dated delivery (nobody says which packet went). Before new stock arrives, write
+ * down what the deliveries still had, as if the oldest was sold first: otherwise a delivery that was
+ * sold out long ago would look like it is back on the shelf (see expiring.service.ts).
+ */
+async function settleDatedBatches(db, input, onHand) {
+    const batches = await db.inventoryBatch.findMany({
+        where: { organizationId: input.organizationId, branchId: input.branchId, variantId: input.variantId, expiryDate: { not: null }, quantityOnHand: { gt: 0 } },
+        orderBy: [{ expiryDate: "desc" }, { id: "desc" }],
+        select: { id: true, quantityOnHand: true },
+    });
+    let shelf = onHand.isNegative() ? (0, decimal_1.toDecimal)(0) : onHand;
+    for (const batch of batches) {
+        const left = shelf.lessThan(batch.quantityOnHand) ? shelf : (0, decimal_1.toDecimal)(batch.quantityOnHand);
+        shelf = shelf.minus(left);
+        if (left.equals(batch.quantityOnHand))
+            continue;
+        await db.inventoryBatch.update({ where: { id: batch.id }, data: { quantityOnHand: left, ...(left.isZero() ? { status: client_1.BatchStatus.CONSUMED } : {}) } });
+    }
+}
 // Two concurrent applyStockMovement calls against the SAME organizationId+branchId+variantId
 // (e.g. two staff members confirming two different sales orders for the same product at the same
 // branch, or a sale confirm racing a manual adjustment) previously read `InventoryBalance` once,
@@ -123,7 +151,19 @@ async function upsertBatch(db, input) {
 const BALANCE_CAS_MAX_ATTEMPTS = 5;
 async function applyStockMovement(db, input) {
     await (0, guards_1.assertBranchInOrg)(db, input.organizationId, input.branchId);
-    const variant = await (0, guards_1.assertVariantInOrg)(db, input.organizationId, input.variantId);
+    let variant = await (0, guards_1.assertVariantInOrg)(db, input.organizationId, input.variantId);
+    // 3 bags of 250 g leave the heap as 0.75 kg.
+    if ((0, looseSizes_1.isLooseSize)(variant)) {
+        const factor = variant.stockFactor;
+        variant = await (0, guards_1.assertVariantInOrg)(db, input.organizationId, variant.stockVariantId);
+        input = {
+            ...input,
+            variantId: variant.id,
+            quantityDelta: (0, decimal_1.toDecimal)(input.quantityDelta).times(factor),
+            reservedDelta: (0, decimal_1.toDecimal)(input.reservedDelta).times(factor),
+            ...(input.unitCost !== undefined ? { unitCost: (0, decimal_1.toDecimal)(input.unitCost).dividedBy(factor).toDecimalPlaces(2) } : {}),
+        };
+    }
     if (!variant.product.trackInventory && !input.allowUntracked) {
         throw ApiError_1.ApiError.badRequest("Inventory tracking is disabled for this product");
     }
@@ -205,13 +245,19 @@ async function applyStockMovement(db, input) {
     if (!updatedBalance) {
         throw ApiError_1.ApiError.conflict("Stock balance is being updated concurrently — please retry this movement");
     }
-    const batch = input.batchNumber
+    if (variant.product.hasVariants)
+        await (0, looseSizes_1.copyStockToSizes)(db, updatedBalance);
+    if (quantityDelta.greaterThan(0))
+        await settleDatedBatches(db, input, beforeOnHand);
+    // Few shops type a batch number. The date alone is enough to say later what expires (expiring.service.ts).
+    const batchNumber = input.batchNumber ?? (input.expiryDate && quantityDelta.isPositive() && !quantityDelta.isZero() ? `EXP-${input.expiryDate.toISOString().slice(0, 10)}` : undefined);
+    const batch = batchNumber
         ? await upsertBatch(db, {
             organizationId: input.organizationId,
             branchId: input.branchId,
             variantId: input.variantId,
             allowNegativeStock: variant.product.allowNegativeStock,
-            batchNumber: input.batchNumber,
+            batchNumber,
             quantityDelta,
             expiryDate: input.expiryDate,
             manufactureDate: input.manufactureDate,
@@ -283,6 +329,7 @@ async function applyStockMovement(db, input) {
 }
 async function listBalances(organizationId, query) {
     const { page, limit, skip } = (0, pagination_1.getPagination)(query.page, query.limit);
+    const foundProductIds = await findProductIds(organizationId, query.search);
     const where = {
         organizationId,
         // Unlike every other product-facing list in this codebase (see products.service.ts's
@@ -291,7 +338,9 @@ async function listBalances(organizationId, query) {
         // `/api/inventory/balances` (and, via `?lowStock=true`, in the dashboard's low-stock
         // preview/count and the mobile app's low-stock badges) forever. Confirmed live 2026-08-08.
         product: { deletedAt: null },
-        variant: { deletedAt: null },
+        // The sizes of loose goods only repeat the stock of the full size; `sort=id` (the Partner app's
+        // stock map) wants every size.
+        variant: { deletedAt: null, ...(query.sort === "id" || query.variantId ? {} : { stockVariantId: null }) },
         // branchId may be a single id (explicit ?branchId= filter) or an array (a branch-scoped
         // caller with no explicit filter — see resolveBranchFilter in utils/branchAccess.ts, wired in
         // from the controller) — narrow to `{ in: [...] }` for the latter so the response only ever
@@ -304,7 +353,7 @@ async function listBalances(organizationId, query) {
         ...(query.search
             ? {
                 OR: [
-                    { product: { name: { contains: query.search } } },
+                    { productId: { in: foundProductIds } },
                     { variant: { name: { contains: query.search } } },
                     { variant: { sku: { contains: query.search } } },
                     { variant: { barcode: { contains: query.search } } },
@@ -358,6 +407,7 @@ async function listBalances(organizationId, query) {
 }
 async function listLedger(organizationId, query) {
     const { page, limit, skip } = (0, pagination_1.getPagination)(query.page, query.limit);
+    const foundProductIds = await findProductIds(organizationId, query.search);
     const where = {
         organizationId,
         // See listBalances above — branchId may be a single explicit filter or a branch-scoped
@@ -381,7 +431,7 @@ async function listLedger(organizationId, query) {
                 OR: [
                     { note: { contains: query.search } },
                     { referenceId: { contains: query.search } },
-                    { product: { name: { contains: query.search } } },
+                    { productId: { in: foundProductIds } },
                     { variant: { name: { contains: query.search } } },
                     { variant: { sku: { contains: query.search } } },
                     { variant: { barcode: { contains: query.search } } },

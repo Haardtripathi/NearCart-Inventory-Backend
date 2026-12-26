@@ -7,6 +7,12 @@ exports.arriveDriverOrderController = arriveDriverOrderController;
 exports.declineDriverOrderController = declineDriverOrderController;
 exports.couldNotDeliverDriverOrderController = couldNotDeliverDriverOrderController;
 exports.deliverDriverOrderController = deliverDriverOrderController;
+exports.reportAtDoorController = reportAtDoorController;
+exports.reportDelayController = reportDelayController;
+exports.reportPickupProblemController = reportPickupProblemController;
+exports.raiseSosController = raiseSosController;
+exports.getDriverUpiController = getDriverUpiController;
+exports.updateDriverUpiController = updateDriverUpiController;
 exports.listDriverOrderHistoryController = listDriverOrderHistoryController;
 exports.getDriverEarningsSummaryController = getDriverEarningsSummaryController;
 exports.getDriverPerformanceSummaryController = getDriverPerformanceSummaryController;
@@ -20,6 +26,7 @@ const ApiResponse_1 = require("../../utils/ApiResponse");
 const ApiError_1 = require("../../utils/ApiError");
 const goods_payments_rules_1 = require("../goods-payments/goods-payments.rules");
 const driver_orders_validation_1 = require("./driver-orders.validation");
+const driver_road_service_1 = require("./driver-road.service");
 const driver_orders_service_1 = require("./driver-orders.service");
 const uploadedPhotos = (req) => (Array.isArray(req.files) ? req.files : []);
 const EARNINGS_RANGES = ["today", "week", "month", "all"];
@@ -65,7 +72,7 @@ async function declineDriverOrderController(req, res) {
     // `{ reason: "TIMEOUT" }` = the app's offer countdown ran out (counts as a missed offer);
     // anything else is a decision the driver made. NOT_ENOUGH_CASH = can't pay the shop for the goods.
     const given = req.body?.reason;
-    const reason = given === "TIMEOUT" || given === goods_payments_rules_1.NOT_ENOUGH_CASH ? given : undefined;
+    const reason = given === "TIMEOUT" || given === goods_payments_rules_1.NOT_ENOUGH_CASH ? given : driver_orders_service_1.DECLINE_REASONS_FROM_ROAD.find((known) => known === given);
     const data = await (0, driver_orders_service_1.declineDriverOrder)(req.driverAuth.driverId, req.params.id, { reason });
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Order declined successfully", data);
 }
@@ -74,8 +81,30 @@ async function couldNotDeliverDriverOrderController(req, res) {
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Order marked as not delivered", data);
 }
 async function deliverDriverOrderController(req, res) {
-    const data = await (0, driver_orders_service_1.deliverDriverOrder)(req.driverAuth.driverId, req.params.id, uploadedPhotos(req));
+    // Extra facts, never a reason to refuse a delivery.
+    const details = driver_orders_validation_1.deliverDetailsSchema.safeParse(req.body ?? {}).data ?? {};
+    const { paidBy, latitude, longitude } = details;
+    const at = latitude != null && longitude != null ? { latitude, longitude } : undefined;
+    const data = await (0, driver_orders_service_1.deliverDriverOrder)(req.driverAuth.driverId, req.params.id, uploadedPhotos(req), { paidBy, at });
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Order delivered successfully", data);
+}
+async function reportAtDoorController(req, res) {
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "The customer knows you're there", await (0, driver_road_service_1.reportAtDoor)(req.driverAuth.driverId, req.params.id));
+}
+async function reportDelayController(req, res) {
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "The customer knows you're late", await (0, driver_road_service_1.reportDelay)(req.driverAuth.driverId, req.body));
+}
+async function reportPickupProblemController(req, res) {
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "The shop was told", await (0, driver_road_service_1.reportPickupProblem)(req.driverAuth.driverId, req.params.id, req.body.reason));
+}
+async function raiseSosController(req, res) {
+    return (0, ApiResponse_1.sendSuccess)(res, 201, "NearCart was told", await (0, driver_road_service_1.raiseSos)(req.driverAuth.driverId, req.body));
+}
+async function getDriverUpiController(req, res) {
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "UPI ID fetched successfully", await (0, driver_road_service_1.getDriverUpi)(req.driverAuth.driverId));
+}
+async function updateDriverUpiController(req, res) {
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "UPI ID saved", await (0, driver_road_service_1.updateDriverUpi)(req.driverAuth.driverId, req.body.upiId));
 }
 async function listDriverOrderHistoryController(req, res) {
     const page = Number.parseInt(String(req.query.page ?? "1"), 10) || 1;

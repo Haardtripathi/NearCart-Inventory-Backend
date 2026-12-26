@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.normalizeMasterCatalogAliasValues = normalizeMasterCatalogAliasValues;
 exports.buildMasterItemSearchText = buildMasterItemSearchText;
 exports.parseJsonColumn = parseJsonColumn;
+exports.getMasterFoodType = getMasterFoodType;
 exports.getMasterPhotoUrl = getMasterPhotoUrl;
 exports.readMasterBrand = readMasterBrand;
 exports.getMasterBrand = getMasterBrand;
@@ -77,6 +78,11 @@ function asRecord(value) {
 }
 function nonEmptyText(value) {
     return typeof value === "string" && value.trim().length > 0 ? value.trim() : null;
+}
+/** "VEG" or "NON_VEG" when the catalog is sure, else null. */
+function getMasterFoodType(metadata) {
+    const foodType = asRecord(metadata).foodType;
+    return foodType === "VEG" || foodType === "NON_VEG" ? foodType : null;
 }
 /** The item's or size's own photo, from `metadata.photo`. */
 function getMasterPhotoUrl(metadata) {

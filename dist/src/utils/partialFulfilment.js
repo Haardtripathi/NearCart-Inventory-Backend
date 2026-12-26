@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PARTIAL_FULFILMENT_STATES = void 0;
 exports.parseDeliveryAddressObject = parseDeliveryAddressObject;
+exports.takenReplacements = takenReplacements;
 exports.parsePartialFulfilment = parsePartialFulfilment;
 exports.isAwaitingCustomer = isAwaitingCustomer;
 exports.isAwaitingShopConfirmation = isAwaitingShopConfirmation;
@@ -161,6 +162,41 @@ function parseReducedItems(value) {
         ];
     });
 }
+function parseReplacements(value) {
+    if (!Array.isArray(value)) {
+        return [];
+    }
+    return value.flatMap((entry) => {
+        const record = (typeof entry === "object" && entry !== null ? entry : {});
+        const [itemId, productId, variantId] = [toText(record.itemId), toText(record.productId), toText(record.variantId)];
+        const [quantity, unitPrice] = [toAmount(record.quantity), toAmount(record.unitPrice)];
+        if (!itemId || !productId || !variantId || !quantity || unitPrice == null) {
+            return [];
+        }
+        return [
+            {
+                itemId,
+                forName: toText(record.forName) ?? "Item",
+                productId,
+                variantId,
+                name: toText(record.name) ?? "Item",
+                variantName: toText(record.variantName),
+                size: toText(record.size),
+                brand: toText(record.brand),
+                imageUrl: toText(record.imageUrl),
+                quantity,
+                unitPrice,
+                mrp: toAmount(record.mrp),
+                lineTotal: toAmount(record.lineTotal) ?? quantity * unitPrice,
+                accepted: typeof record.accepted === "boolean" ? record.accepted : null,
+            },
+        ];
+    });
+}
+/** The replacements the customer said yes to. */
+function takenReplacements(proposal) {
+    return proposal.replacements.filter((replacement) => replacement.accepted === true);
+}
 /**
  * Reads `deliveryAddress.partialFulfilment` back out. Returns null (never throws) when there is
  * no proposal, or when the stored value is unrecognizable — same posture as parseOrderPayment.
@@ -192,6 +228,7 @@ function parsePartialFulfilment(deliveryAddress) {
         note: toText(record.note),
         removedItems: parseRemovedItems(record.removedItems),
         reducedItems: parseReducedItems(record.reducedItems),
+        replacements: parseReplacements(record.replacements),
         originalTotal: toAmount(record.originalTotal) ?? 0,
         proposedTotal: toAmount(record.proposedTotal) ?? 0,
         proposedAmountPayable: toAmount(record.proposedAmountPayable),

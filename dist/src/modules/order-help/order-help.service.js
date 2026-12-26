@@ -43,6 +43,7 @@ const audit_service_1 = require("../audit/audit.service");
 const driver_orders_service_1 = require("../driver-orders/driver-orders.service");
 const evidence_retention_1 = require("./evidence-retention");
 const uploads_service_1 = require("../uploads/uploads.service");
+const shopTitle_1 = require("../../utils/shopTitle");
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
@@ -80,7 +81,7 @@ const ASK = {
 const TEXT_OPTIONAL = ["LATE", "MISSING_ITEMS"];
 const orderInclude = {
     items: true,
-    branch: { select: { name: true } },
+    branch: { select: shopTitle_1.shopTitleSelect },
     customer: { select: { name: true, phone: true } },
     assignedDriver: { select: { fullName: true, phone: true } },
 };
@@ -162,10 +163,10 @@ function quickAnswers(order, driverAccepted, eta) {
                 where("Your order is packed. We are finding a driver.", "SHOP");
             break;
         case client_1.SalesOrderStatus.OUT_FOR_DELIVERY:
-            where(`Your order from ${order.branch.name} is out for delivery.` + timing, driverAccepted ? "DRIVER" : null);
+            where(`Your order from ${(0, shopTitle_1.shopTitle)(order.branch)} is out for delivery.` + timing, driverAccepted ? "DRIVER" : null);
             break;
         case client_1.SalesOrderStatus.DELIVERED:
-            where(`Your order from ${order.branch.name} is marked delivered. If it didn't arrive, choose the missing delivery option in Help.`, null);
+            where(`Your order from ${(0, shopTitle_1.shopTitle)(order.branch)} is marked delivered. If it didn't arrive, choose the missing delivery option in Help.`, null);
             break;
         case client_1.SalesOrderStatus.CANCELLED:
             where("This order was cancelled.", null);
@@ -311,7 +312,7 @@ function caseView(row, side) {
         order: {
             id: order.id,
             orderNumber: orderNumberOf(order),
-            shopName: order.branch.name,
+            shopName: (0, shopTitle_1.shopTitle)(order.branch),
             ...(side === "CUSTOMER"
                 ? {}
                 : {

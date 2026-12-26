@@ -5,9 +5,11 @@ exports.getMyOrganizationsController = getMyOrganizationsController;
 exports.getOrganizationByIdController = getOrganizationByIdController;
 exports.addIndustryToOrganizationController = addIndustryToOrganizationController;
 exports.getEnabledPagesController = getEnabledPagesController;
+exports.renameOrganizationController = renameOrganizationController;
 exports.updateEnabledPagesController = updateEnabledPagesController;
 const ApiResponse_1 = require("../../utils/ApiResponse");
 const localization_1 = require("../../utils/localization");
+const shop_status_service_1 = require("../shop-status/shop-status.service");
 const organizations_service_1 = require("./organizations.service");
 async function createOrganizationController(req, res) {
     const data = await (0, organizations_service_1.createOrganization)(req.auth.userId, req.auth.role, req.body);
@@ -30,6 +32,11 @@ async function addIndustryToOrganizationController(req, res) {
 async function getEnabledPagesController(req, res) {
     const data = await (0, organizations_service_1.getEnabledPages)(req.auth.activeOrganizationId);
     return (0, ApiResponse_1.sendSuccess)(res, 200, "Sidebar page visibility fetched successfully", data);
+}
+async function renameOrganizationController(req, res) {
+    const data = await (0, organizations_service_1.renameOrganization)(req.auth.activeOrganizationId, req.auth.userId, req.body.name);
+    (0, shop_status_service_1.sendDetailsToNearCart)(req.auth.activeOrganizationId);
+    return (0, ApiResponse_1.sendSuccess)(res, 200, "Shop name changed", data);
 }
 async function updateEnabledPagesController(req, res) {
     const data = await (0, organizations_service_1.updateEnabledPages)(req.auth.activeOrganizationId, req.auth.userId, req.body.enabledPages);

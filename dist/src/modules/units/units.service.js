@@ -157,10 +157,7 @@ async function updateUnit(organizationId, unitId, actorUserId, input, localeCont
     const translations = await (0, autoTranslate_1.enrichWithAutoTranslations)({
         organizationId: existing.organizationId ?? organizationId,
         baseName: input.name ?? existing.name,
-        existingTranslations: (0, translations_1.mergeTranslationsForUpdate)(existing.translations.map((translation) => ({
-            language: translation.language,
-            name: translation.name,
-        })), input.translations),
+        existingTranslations: (0, translations_1.translationsAfterEdit)(existing, input),
     });
     await prisma_1.prisma.$transaction(async (tx) => {
         if (!existing.isSystem) {

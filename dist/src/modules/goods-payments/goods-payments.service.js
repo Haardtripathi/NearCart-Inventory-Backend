@@ -29,6 +29,7 @@ const sales_orders_service_1 = require("../sales-orders/sales-orders.service");
 const goods_payments_ledger_1 = require("./goods-payments.ledger");
 const goods_payments_messages_1 = require("./goods-payments.messages");
 const goods_payments_rules_1 = require("./goods-payments.rules");
+const shopTitle_1 = require("../../utils/shopTitle");
 const TRANSACTION = { maxWait: 10_000, timeout: 20_000 };
 const ANSWER_WAIT_MS = 24 * 60 * 60_000;
 const conflict = (code, message, extra = {}) => ApiError_1.ApiError.conflict(message, { code, ...extra });
@@ -59,7 +60,7 @@ async function assertAccepted(orders) {
 /** `POST /driver/orders/goods-payments`: "I paid the shop", for all orders of one shop in one go. */
 async function payShop(driverId, input) {
     const orderIds = [...new Set(input.orderIds)];
-    const include = { goodsPayments: true, branch: { select: { name: true } } };
+    const include = { goodsPayments: true, branch: { select: shopTitle_1.shopTitleSelect } };
     const mine = { id: { in: orderIds }, assignedDriverId: driverId };
     const found = await prisma_1.prisma.salesOrder.findMany({ where: mine, include });
     if (found.length !== orderIds.length)
@@ -174,7 +175,7 @@ async function answerRefund(driverId, input) {
     if (!input.received && answered.length > 0) {
         const rows = await prisma_1.prisma.goodsPayment.findMany({ where: { id: { in: answered } }, include: goods_payments_ledger_1.paymentPeople });
         for (const row of rows) {
-            const text = `Order #${row.salesOrder.orderNumber}: ${row.driver.fullName} did not get ${(0, goods_payments_rules_1.rupees)(row.amount)} back from ${row.branch.name}.`;
+            const text = `Order #${row.salesOrder.orderNumber}: ${row.driver.fullName} did not get ${(0, goods_payments_rules_1.rupees)(row.amount)} back from ${(0, shopTitle_1.shopTitle)(row.branch)}.`;
             (0, goods_payments_messages_1.tellShop)(row, "GOODS_REFUND_DISPUTED", `${row.driver.fullName} did not get ${(0, goods_payments_rules_1.rupees)(row.amount)} back`, `Order #${row.salesOrder.orderNumber}. NearCart will check it with you.`);
             (0, goods_payments_messages_1.tellAdmins)(row, "Money was not given back", text);
         }
@@ -323,7 +324,7 @@ async function giveRefund(actor, input) {
         return payment;
     }, TRANSACTION);
     if (given) {
-        (0, goods_payments_messages_1.tellDriver)(given, "GOODS_REFUND_GIVEN", `Did you get ${(0, goods_payments_rules_1.rupees)(given.amount)} back from ${given.branch.name}?`, `For order #${given.salesOrder.orderNumber}. Tap to answer.`);
+        (0, goods_payments_messages_1.tellDriver)(given, "GOODS_REFUND_GIVEN", `Did you get ${(0, goods_payments_rules_1.rupees)(given.amount)} back from ${(0, shopTitle_1.shopTitle)(given.branch)}?`, `For order #${given.salesOrder.orderNumber}. Tap to answer.`);
     }
 }
 /** Drivers who turned this order down only because they had too little cash. */
@@ -375,7 +376,8 @@ async function allowPayAfterDelivery(actor) {
         });
     }, TRANSACTION);
     if (order.assignedDriverId) {
-        (0, goods_payments_messages_1.tellDriver)({ salesOrderId: order.id, driverId: order.assignedDriverId }, "GOODS_PAY_LATER", "Pay the shop after delivery", `${order.branch.name} lets you take order #${order.orderNumber} now. Pay ${(0, goods_payments_rules_1.rupees)((0, goods_payments_rules_1.goodsAmountOf)(order))} after you delivered it.`);
+        const branch = await prisma_1.prisma.branch.findUniqueOrThrow({ where: { id: order.branchId }, select: shopTitle_1.shopTitleSelect });
+        (0, goods_payments_messages_1.tellDriver)({ salesOrderId: order.id, driverId: order.assignedDriverId }, "GOODS_PAY_LATER", "Pay the shop after delivery", `${(0, shopTitle_1.shopTitle)(branch)} lets you take order #${order.orderNumber} now. Pay ${(0, goods_payments_rules_1.rupees)((0, goods_payments_rules_1.goodsAmountOf)(order))} after you delivered it.`);
     }
     else if (order.driverDispatchMode !== client_1.DriverDispatchMode.OWN_DRIVER) {
         await (0, dispatch_service_1.runDispatch)("pay-after-delivery", { orderIds: [order.id] });

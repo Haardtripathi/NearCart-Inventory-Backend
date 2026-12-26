@@ -5,6 +5,7 @@ exports.createIndustry = createIndustry;
 exports.updateIndustry = updateIndustry;
 exports.listPlatformDrivers = listPlatformDrivers;
 exports.verifyPlatformDriver = verifyPlatformDriver;
+exports.setDriverLicenceDate = setDriverLicenceDate;
 exports.listPlatformOrganizations = listPlatformOrganizations;
 exports.suspendPlatformDriver = suspendPlatformDriver;
 const client_1 = require("@prisma/client");
@@ -17,7 +18,12 @@ const autoTranslate_1 = require("../../utils/autoTranslate");
 const ApiError_1 = require("../../utils/ApiError");
 const pagination_1 = require("../../utils/pagination");
 const audit_service_1 = require("../audit/audit.service");
+const driver_notices_service_1 = require("../../services/driver-notices.service");
+const driver_account_deletion_service_1 = require("../driver-auth/driver-account-deletion.service");
 const driver_orders_service_1 = require("../driver-orders/driver-orders.service");
+const driver_ratings_service_1 = require("../drivers/driver-ratings.service");
+const licence_validity_1 = require("../driver-verification/licence-validity");
+const push_notification_service_1 = require("../../services/push-notification.service");
 function serializeIndustry(industry, localeContext) {
     return (0, localization_1.serializeLocalizedEntity)(industry, localeContext);
 }
@@ -163,28 +169,68 @@ function serializeDriver(driver) {
         licenseHolderName: driver.licenseHolderName,
         licenseDob: driver.licenseDob,
         licenseExpiry: driver.licenseExpiry,
+        licence: (0, licence_validity_1.licenceState)(driver),
         licenseVerified: driver.licenseVerified,
         licenseMatchScore: driver.licenseMatchScore,
         onboardingVerificationStatus: driver.onboardingVerificationStatus,
     };
 }
+const plain = (text) => text?.replace(/[^a-z0-9]/gi, "").toUpperCase() ?? "";
+/** What an admin should know before approving: a suspended driver who signed up again, or somebody too young. */
+async function driverWarnings(drivers) {
+    const others = await prisma_1.prisma.driver.findMany({ select: { id: true, fullName: true, status: true, vehicleNumber: true, licenseNumber: true } });
+    return new Map(drivers.map((driver) => {
+        const same = (what, words) => 
+        // A few letters are a typing test, not a number plate.
+        plain(driver[what]).length < 6
+            ? []
+            : others
+                .filter((other) => other.id !== driver.id && plain(other[what]) === plain(driver[what]))
+                .map((other) => `${words} as ${other.fullName}${other.status === client_1.DriverStatus.SUSPENDED ? ", who is suspended" : ""}`);
+        const born = (0, licence_validity_1.isoDate)(driver.licenseDob);
+        const birthday18 = born ? `${Number(born.slice(0, 4)) + 18}${born.slice(4)}` : null;
+        return [
+            driver.id,
+            [
+                ...same("licenseNumber", "Same licence number"),
+                ...((0, licence_validity_1.isPedalCycle)(driver.vehicleType) ? [] : same("vehicleNumber", "Same vehicle number")),
+                ...(birthday18 && birthday18 > (0, licence_validity_1.todayInIndia)() ? ["Under 18, by the licence"] : []),
+            ],
+        ];
+    }));
+}
+/** Drivers who can't go online because their licence has ended. The day is stored as text. */
+async function driversWithEndedLicence() {
+    const drivers = await prisma_1.prisma.driver.findMany({
+        where: { status: { not: client_1.DriverStatus.SUSPENDED }, licenseExpiry: { not: null } },
+        select: { id: true, vehicleType: true, licenseExpiry: true },
+    });
+    return drivers.filter((driver) => (0, licence_validity_1.licenceState)(driver)?.ended).map((driver) => driver.id);
+}
 async function listPlatformDrivers(query) {
     const { page, limit, skip } = (0, pagination_1.getPagination)(query.page, query.limit);
-    const where = query.status ? { status: query.status } : {};
+    const where = {
+        ...(query.status ? { status: query.status } : {}),
+        ...(query.licence ? { id: { in: await driversWithEndedLicence() } } : {}),
+        // A driver who deleted the account is only a placeholder for past deliveries.
+        NOT: { phone: { startsWith: driver_account_deletion_service_1.DELETED_DRIVER_PHONE_PREFIX } },
+    };
     const [items, totalItems] = await prisma_1.prisma.$transaction([
         prisma_1.prisma.driver.findMany({
             where,
+            // Waiting drivers first: the status is stored as text, and PENDING_VERIFICATION sorts first.
             // `id` tie-breaker: seeded/bulk drivers share a createdAt, and offset paging over ties skips
             // or repeats rows between pages.
-            orderBy: [{ createdAt: "desc" }, { id: "asc" }],
+            orderBy: [{ status: "asc" }, { createdAt: "desc" }, { id: "asc" }],
             skip,
             take: limit,
             include: { shopBranch: { select: { name: true, organization: { select: { name: true } } } } },
         }),
         prisma_1.prisma.driver.count({ where }),
     ]);
+    const [ratings, warnings] = await Promise.all([(0, driver_ratings_service_1.driverRatings)(items.map((driver) => driver.id)), driverWarnings(items)]);
     return {
-        items: items.map(serializeDriver),
+        items: items.map((driver) => ({ ...serializeDriver(driver), rating: ratings.get(driver.id) ?? null, warnings: [...new Set(warnings.get(driver.id))] })),
         pagination: (0, pagination_1.buildPagination)(page, limit, totalItems),
     };
 }
@@ -209,6 +255,47 @@ async function verifyPlatformDriver(actorUserId, driverId) {
         before: { status: driver.status },
         after: { status: updated.status },
     });
+    if (driver.status !== client_1.DriverStatus.VERIFIED) {
+        void (0, driver_notices_service_1.tellDriverAboutDecision)(updated, driver.status === client_1.DriverStatus.SUSPENDED ? "ACTIVE_AGAIN" : "APPROVED");
+    }
+    return serializeDriver(updated);
+}
+/** An admin looked at the licence and types until when it is valid: the reader sometimes gets it wrong. */
+async function setDriverLicenceDate(actorUserId, driverId, validUntil) {
+    const driver = await getDriverOrThrow(driverId);
+    const endsOn = (0, licence_validity_1.isoDate)(validUntil);
+    if (!endsOn)
+        throw ApiError_1.ApiError.badRequest("Type the day like 20/05/2031.");
+    const wasEnded = (0, licence_validity_1.licenceState)(driver)?.ended ?? false;
+    const valid = endsOn >= (0, licence_validity_1.todayInIndia)();
+    const updated = await prisma_1.prisma.driver.update({
+        where: { id: driverId },
+        data: {
+            licenseExpiry: endsOn,
+            ...(valid
+                ? {
+                    licenseVerified: true,
+                    onboardingVerificationStatus: driver.vehiclePlateVerified ? client_1.DriverVerificationStatus.VERIFIED : client_1.DriverVerificationStatus.PENDING_VERIFICATION,
+                }
+                : { licenseVerified: false }),
+        },
+    });
+    await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
+        actorUserId,
+        action: client_1.AuditAction.DRIVER_LICENSE_VERIFY,
+        entityType: "Driver",
+        entityId: driverId,
+        before: { licenseExpiry: driver.licenseExpiry },
+        after: { licenseExpiry: endsOn },
+    });
+    if (wasEnded && valid) {
+        void (0, push_notification_service_1.sendPushToDriver)(driverId, {
+            title: "Your driving licence is fine",
+            body: `Valid until ${(0, licence_validity_1.dayText)(endsOn)}. You can go online again.`,
+            data: { type: "LICENCE_OK" },
+            channelId: "order_alert",
+        }).catch(() => undefined);
+    }
     return serializeDriver(updated);
 }
 // Contract fixed by the frontend/mobile clients ahead of this endpoint existing — see
@@ -269,5 +356,7 @@ async function suspendPlatformDriver(actorUserId, driverId) {
         before: { status: driver.status },
         after: { status: updated.status },
     });
+    if (driver.status !== client_1.DriverStatus.SUSPENDED)
+        void (0, driver_notices_service_1.tellDriverAboutDecision)(updated, "SUSPENDED");
     return serializeDriver(updated);
 }

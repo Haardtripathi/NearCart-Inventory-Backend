@@ -3,12 +3,17 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.verifyEmailChangeCode = void 0;
 exports.issueOtp = issueOtp;
+exports.sendOtp = sendOtp;
+exports.sendPasswordCode = sendPasswordCode;
+exports.sendEmailChangeCode = sendEmailChangeCode;
 exports.verifyOtp = verifyOtp;
 const node_crypto_1 = __importDefault(require("node:crypto"));
 const env_1 = require("../config/env");
 const redis_1 = require("../config/redis");
 const ApiError_1 = require("./ApiError");
+const mailer_1 = require("./mailer");
 function otpKey(purpose, subjectId) {
     return `otp:${purpose}:${subjectId}`;
 }
@@ -61,6 +66,56 @@ async function issueOtp(purpose, subjectId) {
     await redis.set(otpKey(purpose, subjectId), JSON.stringify(record), "EX", env_1.env.OTP_TTL_MINUTES * 60);
     return code;
 }
+/**
+ * Issues a code and hands it to `send`. When sending fails the code and its cooldown are taken back,
+ * so asking again works at once instead of answering "please wait" for a code that never arrived.
+ */
+async function sendOtp(purpose, subjectId, send) {
+    const code = await issueOtp(purpose, subjectId);
+    try {
+        await send(code);
+    }
+    catch (error) {
+        const redis = requireRedis();
+        await Promise.all([redis.del(otpKey(purpose, subjectId)), redis.del(cooldownKey(purpose, subjectId))]).catch(() => undefined);
+        throw error;
+    }
+}
+/** Codes of one kind one account can ask for in a day. Each allows OTP_MAX_ATTEMPTS guesses. */
+const CODES_PER_DAY = 10;
+/**
+ * "Forgot password?": emails a code for a new password. A second request within the cooldown is
+ * answered like the first (the code that went out still works), so the reply never tells a stranger
+ * whether the address has an account.
+ */
+async function sendPasswordCode(purpose, subjectId, email) {
+    await withDailyLimit(purpose, subjectId, () => sendOtp(purpose, subjectId, (code) => (0, mailer_1.sendMail)({ to: email, subject: "Your code for a new NearCart password", ...(0, mailer_1.renderPasswordCodeEmail)({ code, ttlMinutes: env_1.env.OTP_TTL_MINUTES }) })));
+}
+/** Asking again within the cooldown changes nothing: the code that went out still works. */
+async function withDailyLimit(purpose, accountId, send) {
+    const redis = requireRedis();
+    const countKey = `otp:${purpose}:today:${accountId}`;
+    const sent = Number(await redis.get(countKey)) || 0;
+    if (sent >= CODES_PER_DAY) {
+        throw new ApiError_1.ApiError(429, "You've asked for too many codes today. Try again tomorrow, or contact support.");
+    }
+    try {
+        await send();
+    }
+    catch (error) {
+        if (error instanceof ApiError_1.ApiError && error.statusCode === 409)
+            return;
+        throw error;
+    }
+    await redis.set(countKey, String(sent + 1), "EX", 24 * 60 * 60);
+}
+const EMAIL_CHANGE = "email-change";
+/** To the new address. The code belongs to that address, so another typing mistake can be put right at once. */
+async function sendEmailChangeCode(accountId, email) {
+    await withDailyLimit(EMAIL_CHANGE, accountId, () => sendOtp(EMAIL_CHANGE, `${accountId}:${email}`, (code) => (0, mailer_1.sendMail)({ to: email, subject: "Your code for your new NearCart email", ...(0, mailer_1.renderOtpEmail)({ code, ttlMinutes: env_1.env.OTP_TTL_MINUTES }) })));
+}
+const verifyEmailChangeCode = (accountId, email, code) => verifyOtp(EMAIL_CHANGE, `${accountId}:${email}`, code);
+exports.verifyEmailChangeCode = verifyEmailChangeCode;
 // Runs the whole "read record, check attempt limit, compare hash, then delete-on-match or
 // increment-on-mismatch" sequence as a single atomic Redis operation via EVAL, instead of the
 // separate get/set/del round-trips the previous implementation used. Two concurrent verify calls

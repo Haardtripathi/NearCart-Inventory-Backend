@@ -29,5 +29,13 @@ exports.createBranchSchema = zod_1.z.object({
     isActive: zod_1.z.boolean().optional(),
     // Off = this branch's own drivers don't pay for the goods at pickup (modules/goods-payments).
     ownDriverPaysAtPickup: zod_1.z.boolean().optional(),
+    // Where drivers send the money for the goods when they pay by UPI.
+    upiId: validation_1.upiIdSchema.optional(),
+    fssaiNumber: validation_1.fssaiSchema.optional(),
+    gstin: validation_1.gstinSchema.optional(),
 });
-exports.updateBranchSchema = exports.createBranchSchema.partial();
+// The rest of the address and the phone stay as they are when left empty: NearCart needs them.
+exports.updateBranchSchema = exports.createBranchSchema.partial().extend({
+    email: (0, validation_1.clearable)(validation_1.optionalEmailSchema),
+    addressLine2: (0, validation_1.clearable)(validation_1.optionalTrimmedString),
+});

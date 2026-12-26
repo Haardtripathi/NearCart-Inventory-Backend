@@ -19,5 +19,8 @@ exports.organizationsRouter.get("/my", (0, asyncHandler_1.asyncHandler)(organiza
 // meant a 403 for them and every page the owner had hidden still showed); only admins change it.
 exports.organizationsRouter.get("/page-visibility", org_middleware_1.requireOrganizationContext, (0, auth_middleware_1.requireRoles)(...roles_1.READ_WRITE_STAFF_ROLES), (0, asyncHandler_1.asyncHandler)(organizations_controller_1.getEnabledPagesController));
 exports.organizationsRouter.patch("/page-visibility", org_middleware_1.requireOrganizationContext, (0, auth_middleware_1.requireRoles)(...roles_1.ADMIN_ROLES), (0, validate_middleware_1.validateRequest)({ body: organizations_validation_1.updateEnabledPagesSchema }), (0, asyncHandler_1.asyncHandler)(organizations_controller_1.updateEnabledPagesController));
+// A name typed wrong at sign-up, or a shop with a new sign. NearCart's admin still agrees to it
+// before customers see it.
+exports.organizationsRouter.patch("/name", org_middleware_1.requireOrganizationContext, (0, auth_middleware_1.requireRoles)(...roles_1.ADMIN_ROLES), (0, validate_middleware_1.validateRequest)({ body: organizations_validation_1.renameOrganizationSchema }), (0, asyncHandler_1.asyncHandler)(organizations_controller_1.renameOrganizationController));
 exports.organizationsRouter.post("/:id/industries", (0, validate_middleware_1.validateRequest)({ body: organizations_validation_1.addOrganizationIndustrySchema }), (0, asyncHandler_1.asyncHandler)(organizations_controller_1.addIndustryToOrganizationController));
 exports.organizationsRouter.get("/:id", (0, asyncHandler_1.asyncHandler)(organizations_controller_1.getOrganizationByIdController));

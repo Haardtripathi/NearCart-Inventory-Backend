@@ -132,10 +132,7 @@ async function updateBrand(organizationId, brandId, actorUserId, input, localeCo
     const translations = await (0, autoTranslate_1.enrichWithAutoTranslations)({
         organizationId,
         baseName: input.name ?? existing.name,
-        existingTranslations: (0, translations_1.mergeTranslationsForUpdate)(existing.translations.map((translation) => ({
-            language: translation.language,
-            name: translation.name,
-        })), input.translations),
+        existingTranslations: (0, translations_1.translationsAfterEdit)(existing, input),
     });
     await prisma_1.prisma.$transaction(async (tx) => {
         await tx.brand.update({

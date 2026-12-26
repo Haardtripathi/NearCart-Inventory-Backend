@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.deviceTokenSchema = exports.optionalLongitudeSchema = exports.optionalLatitudeSchema = exports.languageCodeSchema = exports.idParamSchema = exports.optionalDateInputSchema = exports.dateInputSchema = exports.optionalDecimalInputSchema = exports.decimalInputSchema = exports.paginationQuerySchema = exports.optionalJsonSchema = exports.jsonValueSchema = exports.optionalEmailSchema = exports.strictBooleanQueryParam = exports.nullableTrimmedString = exports.optionalTrimmedString = exports.trimmedString = void 0;
+exports.deviceTokenSchema = exports.optionalLongitudeSchema = exports.optionalLatitudeSchema = exports.languageCodeSchema = exports.idParamSchema = exports.optionalDateInputSchema = exports.dateInputSchema = exports.clearableDecimalSchema = exports.optionalDecimalInputSchema = exports.decimalInputSchema = exports.paginationQuerySchema = exports.optionalJsonSchema = exports.jsonValueSchema = exports.clearable = exports.optionalEmailSchema = exports.strictBooleanQueryParam = exports.gstinSchema = exports.fssaiSchema = exports.upiIdSchema = exports.nullableTrimmedString = exports.optionalTrimmedString = exports.trimmedString = void 0;
 exports.uniqueLanguageArraySchema = uniqueLanguageArraySchema;
 const client_1 = require("@prisma/client");
 const zod_1 = require("zod");
@@ -34,6 +34,12 @@ exports.nullableTrimmedString = zod_1.z.preprocess((value) => {
     const trimmed = value.trim();
     return trimmed.length === 0 ? null : trimmed;
 }, zod_1.z.string().trim().min(1).max(TRIMMED_STRING_MAX_LENGTH).nullable().optional());
+/** "name@bank". Empty clears it. */
+exports.upiIdSchema = zod_1.z.preprocess((value) => (typeof value === "string" ? value.trim() || null : value), zod_1.z.string().regex(/^[a-zA-Z0-9._-]{2,100}@[a-zA-Z][a-zA-Z0-9.-]{1,60}$/, "That doesn't look like a UPI ID. It looks like name@bank").nullable());
+/** Food licence: 14 digits. Empty clears it. */
+exports.fssaiSchema = zod_1.z.preprocess((value) => (typeof value === "string" ? value.replace(/\s/g, "") || null : value), zod_1.z.string().regex(/^\d{14}$/, "A food licence (FSSAI) number has 14 digits").nullable());
+/** GST number, e.g. 24ABCDE1234F1Z5. Empty clears it. */
+exports.gstinSchema = zod_1.z.preprocess((value) => (typeof value === "string" ? value.replace(/\s/g, "").toUpperCase() || null : value), zod_1.z.string().regex(/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/, "That doesn't look like a GST number. It looks like 24ABCDE1234F1Z5").nullable());
 // `z.coerce.boolean()` is a common Zod footgun for query params: it does `Boolean(value)`, so the
 // literal string "false" (any non-empty string) coerces to `true` instead of `false`. Use this for
 // any boolean query/body field where a caller might legitimately send an explicit `false`.
@@ -56,6 +62,26 @@ exports.optionalEmailSchema = zod_1.z.preprocess((value) => {
     const trimmed = value.trim();
     return trimmed.length === 0 ? undefined : trimmed.toLowerCase();
 }, zod_1.z.string().email().optional());
+const isEmptied = (value) => value === null || (typeof value === "string" && value.trim() === "");
+function orCleared(schema, cleared) {
+    return zod_1.z.unknown().transform((value, context) => {
+        if (isEmptied(value))
+            return cleared;
+        const parsed = schema.safeParse(value);
+        if (parsed.success)
+            return parsed.data;
+        parsed.error.issues.forEach((issue) => context.addIssue(issue));
+        return zod_1.z.NEVER;
+    });
+}
+/**
+ * For edits: a field the person emptied (null or blank) becomes "", which the services store as
+ * null. The plain optional schemas read blank as "leave it as it is", so a wrong phone number or
+ * note could never be removed, and null was refused (the shop app sends it: saving a product
+ * without a description, brand or tax rate failed from 2026-08-15 to 2026-12-26).
+ */
+const clearable = (schema) => orCleared(schema, "");
+exports.clearable = clearable;
 exports.jsonValueSchema = zod_1.z.record(zod_1.z.any()).or(zod_1.z.array(zod_1.z.any())).or(zod_1.z.string()).or(zod_1.z.number()).or(zod_1.z.boolean()).or(zod_1.z.null());
 exports.optionalJsonSchema = zod_1.z.unknown().optional();
 exports.paginationQuerySchema = zod_1.z.object({
@@ -74,6 +100,8 @@ exports.decimalInputSchema = zod_1.z
     message: "That number is too large. Check the quantity and price.",
 });
 exports.optionalDecimalInputSchema = exports.decimalInputSchema.optional();
+/** As `clearable`, for amounts: an emptied one becomes null. */
+exports.clearableDecimalSchema = orCleared(exports.optionalDecimalInputSchema, null);
 exports.dateInputSchema = zod_1.z.coerce.date();
 exports.optionalDateInputSchema = zod_1.z.coerce.date().optional();
 exports.idParamSchema = zod_1.z.object({

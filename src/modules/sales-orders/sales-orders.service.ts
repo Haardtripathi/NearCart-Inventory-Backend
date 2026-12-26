@@ -108,7 +108,8 @@ async function prepareSalesOrderItems(organizationId: string, items: SalesOrderI
       throw ApiError.badRequest("Unit price cannot be negative");
     }
 
-    const lineBase = quantity.mul(unitPrice);
+    // Loose goods are sold as 0.4167 kg: keep the money in whole paise.
+    const lineBase = quantity.mul(unitPrice).toDecimalPlaces(2);
 
     if (taxRate.isNegative() || taxRate.greaterThan(100)) {
       throw ApiError.badRequest("Tax rate must be between 0 and 100");

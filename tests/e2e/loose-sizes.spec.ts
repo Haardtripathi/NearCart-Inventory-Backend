@@ -65,6 +65,17 @@ describe("loose goods", () => {
     expect(await stock()).toEqual({ "250 g": 7, "500 g": 3, "1 kg": 1.75, "2 kg": 0 });
   });
 
+  it("the counter sells any weight, also as so many rupees' worth", async () => {
+    const sale = await asShop(shop).call("post", "/sales-orders", {
+      branchId: shop.branchId, source: "WALK_IN", handedOver: true, paymentStatus: "PAID",
+      items: [{ productId, variantId: ids["1 kg"], quantity: 0.4762 }],
+    });
+    expect(sale.status, JSON.stringify(sale.body)).toBe(201);
+    expect(Number(sale.body.data.total)).toBe(20);
+    expect((await stock())["1 kg"]).toBeCloseTo(4.5238, 6);
+    expect((await stock())["500 g"]).toBe(9);
+  });
+
   it("never sells more than the heap, whichever sizes are asked for", async () => {
     const tooMuch = await sell([["2 kg", 2], ["500 g", 3]]);
     expect(tooMuch.status).toBe(400);

@@ -18,9 +18,14 @@ with open(RAW) as lines:
         if row.get('labels_tags'):
             labels[row['code'].lstrip('0')] = set(row['labels_tags'].split(','))
 
+# "Vegan" on a face cream is no food mark.
+NOT_FOOD = {'oral-care', 'face-care', 'skin-care', 'hair-oil', 'shampoo', 'soap'}
 found = {}
 for path in sorted(glob.glob(os.path.join(DATA, '*', 'items', '*.json'))):
+    slugs = {row['code']: row['slug'] for row in json.load(open(os.path.join(os.path.dirname(path), '..', 'categories.json')))}
     for item in json.load(open(path)):
+        if slugs[item['categoryCode']] in NOT_FOOD:
+            continue
         marks = set()
         for variant in item['variants']:
             marks |= labels.get((variant.get('barcode') or 'none').lstrip('0'), set())

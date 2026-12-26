@@ -16,6 +16,7 @@ const VEG_CATEGORIES = new Set([
   "vegetables", "leafy-vegetables", "fruits", "fruits-vegetables",
   "atta", "rice", "dal", "poha-sooji-millets", "staples", "salt", "sugar", "whole-spices", "spices",
   "edible-oil", "cooking-oil", "vanaspati", "ghee", "milk", "curd", "paneer", "dry-fruits", "seeds", "tea", "coffee", "water", "papad",
+  "masala", "flavoured-milk", "juices", "soft-drinks", "sharbat", "popcorn", "honey",
 ]);
 
 export function certainFoodType(name: string, categorySlug?: string | null): FoodType | null {

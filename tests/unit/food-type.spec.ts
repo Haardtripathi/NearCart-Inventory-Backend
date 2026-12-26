@@ -8,6 +8,8 @@ describe("the veg mark nobody had to type", () => {
     ["Brown Egg Tray", "eggs", null],
     ["Chicken Nuggets", "frozen", "NON_VEG"],
     ["Everest Chicken Masala", "masala", null],
+    ["Prawn Pickle", "pickles", "NON_VEG"],
+    ["Mango Drink", "juices", "VEG"],
     ["Eggless Cake", "cakes", null],
     ["Veg Hakka Noodles", "noodles", null],
     ["ઈંડા", null, "NON_VEG"],

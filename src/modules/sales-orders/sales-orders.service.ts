@@ -359,6 +359,8 @@ export async function createSalesOrder(
     paymentStatus?: PaymentStatus;
     notes?: string;
     items: SalesOrderItemInput[];
+    /** A sale at the counter: the customer already has the goods, so it is finished at once. */
+    handedOver?: boolean;
   },
 ) {
   await assertBranchInOrg(prisma, organizationId, input.branchId);
@@ -379,11 +381,8 @@ export async function createSalesOrder(
       status: input.status ?? SalesOrderStatus.PENDING,
       paymentStatus: input.paymentStatus ?? PaymentStatus.UNPAID,
       notes: input.notes ?? null,
-      // Only PENDING orders are ever auto-cancelled by the confirmation sweep (see
-      // jobs/order-confirmation-sweep.ts) — a DRAFT/CONFIRMED/etc. created directly via this
-      // staff-facing endpoint with an explicit status still gets a deadline set for consistency,
-      // but the sweep's own WHERE clause only ever matches status = PENDING rows.
-      confirmationDeadlineAt: new Date(Date.now() + env.ORDER_CONFIRMATION_TIMEOUT_MINUTES * 60_000),
+      // No confirmationDeadlineAt: the shop typed this order itself, so nobody is waiting for its
+      // answer. It used to be rejected by the sweep after ten minutes, also when it was paid.
       createdById: actorUserId,
       subtotal: prepared.totals.subtotal,
       taxTotal: prepared.totals.taxTotal,
@@ -430,7 +429,20 @@ export async function createSalesOrder(
     after: order,
   });
 
-  return order;
+  if (!input.handedOver) return order;
+
+  try {
+    await confirmSalesOrder(organizationId, order.id, actorUserId);
+  } catch (error) {
+    // Not enough stock, most likely. No order may stay behind, or trying again makes two.
+    await prisma.$transaction([
+      prisma.salesOrderItem.deleteMany({ where: { salesOrderId: order.id } }),
+      prisma.salesOrder.deleteMany({ where: { id: order.id, status: { in: EDITABLE_ORDER_STATUSES } } }),
+    ]);
+    throw error;
+  }
+  await deliverSalesOrder(organizationId, order.id, actorUserId);
+  return getSalesOrderById(organizationId, order.id);
 }
 
 export async function getSalesOrderById(organizationId: string, orderId: string) {

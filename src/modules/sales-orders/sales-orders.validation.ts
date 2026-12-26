@@ -35,6 +35,7 @@ export const createSalesOrderSchema = z.object({
   paymentStatus: z.nativeEnum(PaymentStatus).optional(),
   notes: optionalTrimmedString,
   items: z.array(salesOrderItemSchema).min(1),
+  handedOver: z.boolean().optional(),
 });
 
 export const updateSalesOrderSchema = z.object({

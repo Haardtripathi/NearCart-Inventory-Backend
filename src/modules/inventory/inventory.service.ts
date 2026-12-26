@@ -16,6 +16,7 @@ import { syncEntityFieldTranslations } from "../../utils/entityFieldTranslations
 import { assertBranchInOrg, assertVariantInOrg } from "../../utils/guards";
 import { generateDocumentNumber } from "../../utils/numbering";
 import { buildPagination, getPagination } from "../../utils/pagination";
+import { copyStockToSizes, isLooseSize } from "../../utils/looseSizes";
 import { getAvailableStock, isLowStock } from "../../utils/stock";
 import { searchOwnProducts } from "../marketplace/marketplace-catalog.query";
 import { createAuditLog } from "../audit/audit.service";
@@ -205,7 +206,20 @@ const BALANCE_CAS_MAX_ATTEMPTS = 5;
 
 export async function applyStockMovement(db: DbClient, input: ApplyStockMovementInput) {
   await assertBranchInOrg(db, input.organizationId, input.branchId);
-  const variant = await assertVariantInOrg(db, input.organizationId, input.variantId);
+  let variant = await assertVariantInOrg(db, input.organizationId, input.variantId);
+
+  // 3 bags of 250 g leave the heap as 0.75 kg.
+  if (isLooseSize(variant)) {
+    const factor = variant.stockFactor!;
+    variant = await assertVariantInOrg(db, input.organizationId, variant.stockVariantId!);
+    input = {
+      ...input,
+      variantId: variant.id,
+      quantityDelta: toDecimal(input.quantityDelta).times(factor),
+      reservedDelta: toDecimal(input.reservedDelta).times(factor),
+      ...(input.unitCost !== undefined ? { unitCost: toDecimal(input.unitCost).dividedBy(factor).toDecimalPlaces(2) } : {}),
+    };
+  }
 
   if (!variant.product.trackInventory && !input.allowUntracked) {
     throw ApiError.badRequest("Inventory tracking is disabled for this product");
@@ -301,6 +315,8 @@ export async function applyStockMovement(db: DbClient, input: ApplyStockMovement
       "Stock balance is being updated concurrently — please retry this movement",
     );
   }
+
+  if (variant.product.hasVariants) await copyStockToSizes(db, updatedBalance);
 
   if (quantityDelta.greaterThan(0)) await settleDatedBatches(db, input, beforeOnHand);
   // Few shops type a batch number. The date alone is enough to say later what expires (expiring.service.ts).
@@ -416,7 +432,9 @@ export async function listBalances(
     // `/api/inventory/balances` (and, via `?lowStock=true`, in the dashboard's low-stock
     // preview/count and the mobile app's low-stock badges) forever. Confirmed live 2026-08-08.
     product: { deletedAt: null },
-    variant: { deletedAt: null },
+    // The sizes of loose goods only repeat the stock of the full size; `sort=id` (the Partner app's
+    // stock map) wants every size.
+    variant: { deletedAt: null, ...(query.sort === "id" || query.variantId ? {} : { stockVariantId: null }) },
     // branchId may be a single id (explicit ?branchId= filter) or an array (a branch-scoped
     // caller with no explicit filter — see resolveBranchFilter in utils/branchAccess.ts, wired in
     // from the controller) — narrow to `{ in: [...] }` for the latter so the response only ever

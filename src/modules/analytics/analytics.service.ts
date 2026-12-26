@@ -43,6 +43,7 @@ async function countLowStockBalances(organizationId: string, branch: BranchFilte
         -- row must not keep inflating this count forever (confirmed live 2026-08-08).
         AND p."deletedAt" IS NULL
         AND v."deletedAt" IS NULL
+        AND v."stockVariantId" IS NULL
         AND ib."onHand" <= MAX(COALESCE(v."reorderLevel", 0), COALESCE(v."minStockLevel", 0), 0)`,
     ...(branch === undefined ? [organizationId] : [organizationId, JSON.stringify([branch].flat())]),
   );
@@ -201,6 +202,9 @@ export async function getReorderSuggestions(organizationId: string, branch?: Bra
   const windowStart = startOfDay(addDays(new Date(), -(REORDER_VELOCITY_WINDOW_DAYS - 1)));
   const branchFilter = branchWhere(branch);
 
+  const soldInWindow = {
+    some: { salesOrder: { organizationId, ...branchFilter, status: { in: REVENUE_STATUSES }, createdAt: { gte: windowStart } } },
+  };
   const [recentItems, balances] = await Promise.all([
     prisma.salesOrderItem.findMany({
       where: {
@@ -218,6 +222,7 @@ export async function getReorderSuggestions(organizationId: string, branch?: Bra
         productNameSnapshot: true,
         variantNameSnapshot: true,
         skuSnapshot: true,
+        variant: { select: { stockVariantId: true, stockFactor: true } },
       },
     }),
     prisma.inventoryBalance.findMany({
@@ -236,16 +241,9 @@ export async function getReorderSuggestions(organizationId: string, branch?: Bra
           // branch count. Expressing "sold in the window" as a relation filter keeps the result
           // set proportional to what actually sold, and keeps this query parallel with the
           // velocity query above instead of having to wait for its variant ids.
-          salesOrderItems: {
-            some: {
-              salesOrder: {
-                organizationId,
-                ...branchFilter,
-                status: { in: REVENUE_STATUSES },
-                createdAt: { gte: windowStart },
-              },
-            },
-          },
+          // Loose goods: 250 g sold is 1 kg's stock used.
+          stockVariantId: null,
+          OR: [{ salesOrderItems: soldInWindow }, { product: { variants: { some: { stockVariantId: { not: null }, salesOrderItems: soldInWindow } } } }],
         },
       },
       select: {
@@ -256,7 +254,7 @@ export async function getReorderSuggestions(organizationId: string, branch?: Bra
         onHand: true,
         reserved: true,
         branch: { select: { id: true, name: true } },
-        variant: { select: { reorderLevel: true, minStockLevel: true } },
+        variant: { select: { name: true, sku: true, reorderLevel: true, minStockLevel: true } },
       },
     }),
   ]);
@@ -267,12 +265,13 @@ export async function getReorderSuggestions(organizationId: string, branch?: Bra
   >();
 
   for (const item of recentItems) {
-    const existing = velocityByVariant.get(item.variantId);
-    const quantity = toDecimal(item.quantity);
+    const variantId = item.variant.stockVariantId ?? item.variantId;
+    const existing = velocityByVariant.get(variantId);
+    const quantity = toDecimal(item.quantity).times(item.variant.stockFactor ?? 1);
     if (existing) {
       existing.quantitySold = existing.quantitySold.plus(quantity);
     } else {
-      velocityByVariant.set(item.variantId, {
+      velocityByVariant.set(variantId, {
         quantitySold: quantity,
         productName: item.productNameSnapshot,
         variantName: item.variantNameSnapshot,
@@ -301,8 +300,8 @@ export async function getReorderSuggestions(organizationId: string, branch?: Bra
         variantId: balance.variantId,
         productId: balance.productId,
         productName: sales.productName,
-        variantName: sales.variantName,
-        sku: sales.sku,
+        variantName: balance.variant.name,
+        sku: balance.variant.sku,
         branch: balance.branch,
         onHand: balance.onHand.toString(),
         available: available.toString(),

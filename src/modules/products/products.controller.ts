@@ -15,6 +15,7 @@ import {
 } from "./products.service";
 import { ApiError } from "../../utils/ApiError";
 import { assertBranchAccessOrThrow } from "../../utils/branchAccess";
+import { setLooseSizes } from "./loose-sizes.service";
 import { applyPriceList, readPriceList } from "./price-list.service";
 import { changePrices } from "./prices.service";
 import { readPriceListSchema } from "./products.validation";
@@ -74,6 +75,11 @@ export async function createVariantController(req: Request, res: Response) {
 
 export async function changePricesController(req: Request, res: Response) {
   return sendSuccess(res, 200, "Prices saved", await changePrices(req.auth!.activeOrganizationId!, req.auth!.userId, req.body.prices));
+}
+
+export async function setLooseSizesController(req: Request, res: Response) {
+  const data = await setLooseSizes(req.auth!.activeOrganizationId!, req.params.id!, req.auth!.userId, req.body, await resolveLocaleContext(req));
+  return sendSuccess(res, 200, "Sizes saved", data);
 }
 
 export async function readPriceListController(req: Request, res: Response) {

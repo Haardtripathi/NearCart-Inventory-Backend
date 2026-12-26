@@ -6,6 +6,7 @@ import { toDecimal } from "../../utils/decimal";
 import { assertBranchInOrg } from "../../utils/guards";
 import { toJsonValue } from "../../utils/json";
 import type { LocaleContext } from "../../utils/localization";
+import { copyPricesToSizes, SIZE_PRICE_MESSAGE } from "../../utils/looseSizes";
 import { readSpreadsheet } from "../../utils/spreadsheet";
 import { createAdjustment } from "../inventory/inventory.service";
 import { importMasterCatalogCart } from "../master-catalog/master-catalog.cart.service";
@@ -22,6 +23,8 @@ interface ShopItem {
   price: number;
   mrp: number | null;
   cost: number;
+  /** A size of loose goods: its price and stock come from the full size. */
+  follows: boolean;
   /** null = this product's stock isn't counted. */
   stock: number | null;
 }
@@ -31,7 +34,7 @@ async function loadShopItems(organizationId: string, branchId: string) {
   const variants = await prisma.productVariant.findMany({
     where: { organizationId, deletedAt: null, isActive: true, product: { deletedAt: null, status: { not: ProductStatus.ARCHIVED } } },
     select: {
-      id: true, name: true, sku: true, barcode: true, sellingPrice: true, mrp: true, costPrice: true, productId: true,
+      id: true, name: true, sku: true, barcode: true, sellingPrice: true, mrp: true, costPrice: true, productId: true, stockVariantId: true,
       product: { select: { name: true, trackInventory: true } },
       balances: { where: { branchId }, select: { onHand: true } },
     },
@@ -53,6 +56,7 @@ async function loadShopItems(organizationId: string, branchId: string) {
     const item: ShopItem = {
       variantId: variant.id, name: variant.product.name, size,
       price: variant.sellingPrice.toNumber(), mrp: variant.mrp?.toNumber() ?? null, cost: variant.costPrice.toNumber(),
+      follows: Boolean(variant.stockVariantId),
       stock: variant.product.trackInventory ? (variant.balances[0]?.onHand.toNumber() ?? 0) : null,
     };
     byId.set(variant.id, item);
@@ -123,6 +127,7 @@ export async function readPriceList(organizationId: string, branchId: string, fi
     const limit = mrp ?? match?.mrp ?? null;
     if (price !== null && limit !== null && price > limit) problem = `The price ₹${price} is above the MRP ₹${limit}.`;
     if (!match && byName === "SEVERAL") problem ??= "You have more than one product with this name.";
+    if (match?.follows) problem ??= SIZE_PRICE_MESSAGE;
     if (!match && !name) problem ??= "You don't have this product, and the list has no name for it.";
     if (!match && price === null) problem ??= "No price for this new product.";
     if (amounts.stock !== null && amounts.stock < 0) notes.push("The stock is below 0 in the file, so it is left as it is.");
@@ -198,6 +203,10 @@ export async function applyPriceList(organizationId: string, actorUserId: string
   }
 
   const changes = known.flatMap(({ line, item }) => {
+    if (item.follows) {
+      fail(line, ApiError.badRequest(SIZE_PRICE_MESSAGE));
+      return [];
+    }
     const price = line.price ?? item.price;
     const mrp = line.mrp ?? item.mrp;
     if (line.price !== null && line.price !== undefined && line.price < 1) {
@@ -219,6 +228,7 @@ export async function applyPriceList(organizationId: string, actorUserId: string
         for (const { item, after } of priced) {
           await tx.productVariant.updateMany({ where: { id: item.variantId, organizationId, deletedAt: null }, data: after });
         }
+        await copyPricesToSizes(tx, priced.map(({ item }) => item.variantId));
         await tx.auditLog.createMany({
           data: priced.map(({ item, before, after }) => ({
             organizationId, actorUserId, action: AuditAction.UPDATE, entityType: "ProductVariant", entityId: item.variantId,

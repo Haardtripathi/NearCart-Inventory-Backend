@@ -18,6 +18,7 @@ import {
   listProductsController,
   listVariantsController,
   readPriceListController,
+  setLooseSizesController,
   updateProductController,
   updateVariantController,
 } from "./products.controller";
@@ -26,6 +27,7 @@ import {
   changePricesSchema,
   createProductSchema,
   createVariantSchema,
+  looseSizesSchema,
   productQuerySchema,
   updateProductSchema,
   updateVariantSchema,
@@ -53,6 +55,7 @@ productsRouter.post("/price-list/apply", requireRoles(...MANAGER_ROLES), validat
 productsRouter.get("/:id", requireRoles(...READ_WRITE_STAFF_ROLES), asyncHandler(getProductController));
 productsRouter.patch("/:id", requireRoles(...MANAGER_ROLES), validateRequest({ body: updateProductSchema }), asyncHandler(updateProductController));
 productsRouter.delete("/:id", requireRoles(...MANAGER_ROLES), asyncHandler(deleteProductController));
+productsRouter.put("/:id/loose-sizes", requireRoles(...MANAGER_ROLES), validateRequest({ body: looseSizesSchema }), asyncHandler(setLooseSizesController));
 productsRouter.get("/:id/variants", requireRoles(...READ_WRITE_STAFF_ROLES), asyncHandler(listVariantsController));
 productsRouter.post("/:id/variants", requireRoles(...MANAGER_ROLES), validateRequest({ body: createVariantSchema }), asyncHandler(createVariantController));
 productsRouter.patch("/:id/variants/:variantId", requireRoles(...MANAGER_ROLES), validateRequest({ body: updateVariantSchema }), asyncHandler(updateVariantController));

@@ -55,16 +55,17 @@ async function correctStock(
       organizationId: order.organizationId, branchId: order.branchId, variantId: item.variantId,
       allowUntracked: true, createdById: input.actorUserId,
     };
+    const { stockVariantId, stockFactor } = (await tx.productVariant.findUnique({ where: { id: item.variantId }, select: { stockVariantId: true, stockFactor: true } })) ?? {};
     const sold = await tx.inventoryLedger.aggregate({
       where: {
-        organizationId: order.organizationId, referenceType: ReferenceType.SALES_ORDER, referenceId: order.id, variantId: item.variantId,
+        organizationId: order.organizationId, referenceType: ReferenceType.SALES_ORDER, referenceId: order.id, variantId: stockVariantId ?? item.variantId,
         variant: { deletedAt: null, product: { deletedAt: null } },
       },
       _sum: { quantityDelta: true },
     });
     const missing = toDecimal(item.fromQuantity).minus(item.toQuantity);
     // Not counted when it was sold, or deleted since.
-    if (toDecimal(sold._sum.quantityDelta).negated().lessThan(missing)) continue;
+    if (toDecimal(sold._sum.quantityDelta).negated().lessThan(missing.times(stockFactor ?? 1))) continue;
 
     await applyStockMovement(tx, {
       ...base, movementType: StockMovementType.SALE_CANCEL, referenceType: ReferenceType.SALES_ORDER, referenceId: order.id,

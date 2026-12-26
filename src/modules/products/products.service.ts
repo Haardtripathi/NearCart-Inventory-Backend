@@ -10,6 +10,7 @@ import {
 
 import { prisma } from "../../config/prisma";
 import { certainFoodType } from "../../utils/foodType";
+import { copyPricesToSizes, SIZE_PRICE_MESSAGE } from "../../utils/looseSizes";
 import { notSoldOnline } from "../../utils/notSoldOnline";
 import { toDecimal } from "../../utils/decimal";
 import { ApiError } from "../../utils/ApiError";
@@ -1038,6 +1039,13 @@ export async function updateVariant(
     await assertUnitAvailable(prisma, organizationId, input.unitId);
   }
 
+  // A form sends the old price back unchanged; only a new one is refused.
+  if (existing.stockVariantId) {
+    if (input.sellingPrice !== undefined && !toDecimal(input.sellingPrice).equals(existing.sellingPrice)) throw ApiError.badRequest(SIZE_PRICE_MESSAGE);
+    const { sellingPrice: _price, mrp: _mrp, costPrice: _cost, isDefault: _default, ...rest } = input;
+    input = rest;
+  }
+
   // Same guard as normalizeVariantPayload (create path) — see assertNonNegativeVariantFields.
   assertNonNegativeVariantFields({
     costPrice: input.costPrice !== undefined ? toDecimal(input.costPrice) : existing.costPrice,
@@ -1131,6 +1139,7 @@ export async function updateVariant(
         },
       });
 
+      if (product.hasVariants) await copyPricesToSizes(tx, [variantId]);
       if (renamed) await tx.productVariantTranslation.deleteMany({ where: { variantId } });
       await upsertVariantTranslations(tx, variantId, translations);
 
@@ -1179,6 +1188,9 @@ export async function deleteVariant(
   }
 
   const activeVariants = product.variants;
+  if (activeVariants.some((variant) => variant.stockVariantId === variantId)) {
+    throw ApiError.badRequest("The other sizes are taken from this one. Stop selling it loose first.");
+  }
 
   if (!product.hasVariants || activeVariants.length <= 1) {
     throw ApiError.badRequest("Simple products must keep exactly one active default variant");

@@ -97,7 +97,8 @@ describe("reviews of the shop", () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async (url, init) => {
       const target = new URL(String(url));
       if (target.host !== "nearcart.test") return realFetch(url, init);
-      asked.push({ url: target, method: init?.method ?? "GET", body: init?.body ? JSON.parse(String(init.body)) : null });
+      // A new shop also sends its listing in the background.
+      if (target.pathname.includes("review")) asked.push({ url: target, method: init?.method ?? "GET", body: init?.body ? JSON.parse(String(init.body)) : null });
       return new Response(JSON.stringify(answer.body), { status: answer.status });
     });
   });

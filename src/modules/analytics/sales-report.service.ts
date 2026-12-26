@@ -35,19 +35,22 @@ async function getNotSelling(organizationId: string, branch: BranchFilter, soldV
   const rows = await prisma.$queryRawUnsafe<
     Array<{ productId: string; variantId: string; productName: string; variantName: string; onHand: number | string; value: number | string; total: number | bigint }>
   >(
-    `SELECT p."id" AS "productId", v."id" AS "variantId", p."name" AS "productName", v."name" AS "variantName",
+    `WITH sold AS (SELECT value FROM json_each(?))
+     SELECT p."id" AS "productId", v."id" AS "variantId", p."name" AS "productName", v."name" AS "variantName",
             SUM(ib."onHand") AS "onHand", SUM(ib."onHand") * v."sellingPrice" AS "value", COUNT(*) OVER () AS "total"
        FROM "InventoryBalance" ib
        JOIN "ProductVariant" v ON v."id" = ib."variantId" AND v."deletedAt" IS NULL AND v."isActive" = 1
        JOIN "Product" p ON p."id" = ib."productId" AND p."deletedAt" IS NULL AND p."status" = 'ACTIVE'
       WHERE ib."organizationId" = ?
         ${branchIds ? `AND ib."branchId" IN (SELECT value FROM json_each(?))` : ""}
-        AND v."id" NOT IN (SELECT value FROM json_each(?))
+        AND v."stockVariantId" IS NULL
+        AND v."id" NOT IN (SELECT value FROM sold)
+        AND NOT EXISTS (SELECT 1 FROM "ProductVariant" size WHERE size."stockVariantId" = v."id" AND size."id" IN (SELECT value FROM sold))
       GROUP BY v."id"
      HAVING SUM(ib."onHand") > 0
       ORDER BY "value" DESC, p."name"
       LIMIT ${MAX_NOT_SELLING}`,
-    ...[organizationId, ...(branchIds ? [branchIds] : []), JSON.stringify(soldVariantIds)],
+    ...[JSON.stringify(soldVariantIds), organizationId, ...(branchIds ? [branchIds] : [])],
   );
 
   return {

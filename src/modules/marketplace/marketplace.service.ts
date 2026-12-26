@@ -181,6 +181,8 @@ interface MarketplaceVariantRecord {
   minStockLevel: Prisma.Decimal;
   isDefault: boolean;
   unitId: string | null;
+  stockVariantId: string | null;
+  stockFactor: Prisma.Decimal | null;
   translations: Array<{ language: LanguageCode; name: string }>;
   trackInventory: boolean;
   balances: Array<{ onHand: Prisma.Decimal; reserved: Prisma.Decimal }>;
@@ -278,6 +280,8 @@ async function hydrateMarketplaceProducts(
         minStockLevel: true,
         isDefault: true,
         unitId: true,
+        stockVariantId: true,
+        stockFactor: true,
       },
       // Same ordering the nested `variants` selection used, so getDefaultVariant still picks the
       // flagged default and otherwise the oldest active variant.
@@ -357,6 +361,8 @@ async function hydrateMarketplaceProducts(
       minStockLevel: variant.minStockLevel,
       isDefault: variant.isDefault,
       unitId: variant.unitId,
+      stockVariantId: variant.stockVariantId,
+      stockFactor: variant.stockFactor,
       translations: translationsByVariantId.get(variant.id) ?? [],
       balances: balancesByVariantId.get(variant.id) ?? [],
     };
@@ -368,6 +374,11 @@ async function hydrateMarketplaceProducts(
     } else {
       variantsByProductId.set(variant.productId, [entry]);
     }
+  }
+
+  // Loose goods: 250 g, 500 g, 1 kg, 2 kg, although the full size was there first.
+  for (const sizes of variantsByProductId.values()) {
+    if (sizes.some((size) => size.stockFactor)) sizes.sort((a, b) => toNumber(a.stockFactor ?? 1) - toNumber(b.stockFactor ?? 1));
   }
 
   return products.map((product) => ({
@@ -928,6 +939,9 @@ export async function checkMarketplaceAvailability(
   // distinct id keeps that from redoing the same localization work per line.
   const serializedProductCache = new Map<string, ReturnType<typeof serializeMarketplaceProduct>>();
 
+  // Loose goods: two lines (1 kg and 500 g) come from one heap, so the second gets what the first left.
+  const heapLeft = new Map<string, number>();
+
   const items = input.items.map((item) => {
     const product = productMap.get(item.productId);
 
@@ -1004,8 +1018,17 @@ export async function checkMarketplaceAvailability(
     }
 
     const serializedVariant = serializeMarketplaceVariant(resolvedVariant, product.maxPerOrder, localeContext, metadata);
-    const availableQuantity = serializedVariant.stock.availableQty;
+    let availableQuantity = serializedVariant.stock.availableQty;
+    const heapId = resolvedVariant.stockVariantId ?? resolvedVariant.id;
+    const heap = resolvedVariant.trackInventory && product.variants.some((variant) => variant.stockVariantId === heapId)
+      ? product.variants.find((variant) => variant.id === heapId)?.balances[0]
+      : undefined;
+    const share = toNumber(resolvedVariant.stockFactor ?? 1);
+    const left = heap ? heapLeft.get(heapId) ?? toNumber(getAvailableStock(heap.onHand, heap.reserved)) : 0;
+    // The small extra: 0.3 / 0.1 is 2.9999999999999996.
+    if (heap) availableQuantity = Math.max(0, Math.min(availableQuantity, Math.floor(left / share + 1e-6)));
     const quantityAccepted = Math.min(item.quantity, availableQuantity);
+    if (heap) heapLeft.set(heapId, left - quantityAccepted * share);
     const status =
       availableQuantity <= 0
         ? "OUT_OF_STOCK"

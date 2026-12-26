@@ -141,6 +141,12 @@ export const applyPriceListSchema = z.object({
     .max(100),
 });
 
+/** `sizes` in kg or litres next to the full 1; none = not sold loose any more. */
+export const looseSizesSchema = z.object({
+  unit: z.enum(["KG", "L"]).default("KG"),
+  sizes: z.array(z.number().min(0.05).max(50).multipleOf(0.001)).max(8),
+});
+
 export const changePricesSchema = z.object({
   prices: z.array(z.object({ variantId: trimmedString, sellingPrice: decimalInputSchema.transform(Number) })).min(1).max(200),
 });

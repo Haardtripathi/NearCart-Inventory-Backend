@@ -757,6 +757,9 @@ model ProductVariant {
   minStockLevel        Decimal                     @default(0)
   maxStockLevel        Decimal?
   weight               Decimal?
+  /// Loose goods (utils/looseSizes.ts): the size that holds the stock and the price, and how much of it this one is (250 g = 0.25).
+  stockVariantId       String?
+  stockFactor          Decimal?
   unitId               String?
   isDefault            Boolean                     @default(false)
   isActive             Boolean                     @default(true)
@@ -780,6 +783,7 @@ model ProductVariant {
 
   @@unique([organizationId, sku])
   @@unique([organizationId, barcode])
+  @@index([stockVariantId])
   @@index([productId, deletedAt])
   @@index([organizationId, deletedAt])
 }

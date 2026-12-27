@@ -1379,6 +1379,16 @@ export async function updateMasterCatalogItem(
         await upsertMasterVariantTemplates(tx, itemId, variantTemplates);
       }
 
+      // A size that showed the old main photo follows the new one instead of keeping the old.
+      const oldPhoto = existing.defaultImageUrl;
+      if (input.defaultImageUrl !== undefined && oldPhoto && (input.defaultImageUrl || null) !== oldPhoto) {
+        for (const template of await tx.masterCatalogVariantTemplate.findMany({ where: { masterItemId: itemId } })) {
+          if (getMasterPhotoUrl(template.metadata) !== oldPhoto) continue;
+          const { photo: _old, ...metadata } = parseJsonColumn(template.metadata) as Record<string, unknown>;
+          await tx.masterCatalogVariantTemplate.update({ where: { id: template.id }, data: { metadata: toNullableJsonValue(metadata) } });
+        }
+      }
+
       await rebuildMasterItemSearchText(tx, itemId);
     },
     { timeout: 20000, maxWait: 10000 },

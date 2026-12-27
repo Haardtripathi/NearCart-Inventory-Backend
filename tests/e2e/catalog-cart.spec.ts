@@ -551,6 +551,18 @@ describe("adding a catalog cart to a shop", () => {
     expect([plain.imageUrl, plain.morePhotos]).toEqual([url("front"), [url("back"), url("label")]]);
     expect((await add({ morePhotos: [url("mine")] })).morePhotos).toEqual([url("mine")]);
     expect((await add({ morePhotos: [] })).morePhotos ?? []).toEqual([]);
+
+    // A new main photo also replaces the old one on the sizes that showed it.
+    const sizeId = item.variantTemplates[0]!.id;
+    await prisma.masterCatalogVariantTemplate.update({ where: { id: sizeId }, data: { metadata: { photo: { url: url("front") }, kept: true } } });
+    const changed = await request(app)
+      .patch(`/api/master-catalog/items/${item.id}`)
+      .set("Authorization", `Bearer ${await getSuperAdminToken()}`)
+      .send({ defaultImageUrl: url("new"), morePhotos: [url("front")] });
+    expect(changed.status, JSON.stringify(changed.body)).toBe(200);
+    expect(changed.body.data).toMatchObject({ defaultImageUrl: url("new"), morePhotos: [url("front")] });
+    expect((await prisma.masterCatalogVariantTemplate.findUniqueOrThrow({ where: { id: sizeId } })).metadata).toEqual({ kept: true });
+    expect(await prisma.masterCatalogItem.findUniqueOrThrow({ where: { id: item.id } })).toMatchObject({ defaultImageUrl: url("new"), morePhotos: [url("front")] });
   });
 
   it("doesn't add goods the shop already sells under the same barcode", async () => {

@@ -312,6 +312,78 @@ model AdminAlert {
   @@index([readAt])
 }
 
+enum AppFeedbackSource {
+  CUSTOMER
+  SHOP
+  DRIVER
+}
+
+enum AppFeedbackKind {
+  BUG
+  IDEA
+}
+
+enum AppFeedbackStatus {
+  NEW
+  LOOKING
+  PLANNED
+  DONE
+  NOT_NOW
+}
+
+// "App problem or idea" from one of the three apps (modules/app-feedback). reporterId is a User, a
+// Driver or a NearCart customer, depending on the source.
+model AppFeedback {
+  id              String             @id @default(cuid())
+  source          AppFeedbackSource
+  reporterId      String
+  reporterName    String
+  reporterPhone   String?
+  organizationId  String?
+  kind            AppFeedbackKind
+  text            String
+  status          AppFeedbackStatus  @default(NEW)
+  // Since when it is DONE or NOT_NOW; its photos go 90 days later.
+  closedAt        DateTime?
+  answer          String?
+  answeredAt      DateTime?
+  answerSeenAt    DateTime?
+  // Only NearCart's admins see it.
+  privateNote     String?
+  appVersion      String?
+  device          String?
+  screen          String?
+  // Chosen by the app: sending the same report again after a lost reply adds nothing.
+  clientRequestId String
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  photos          AppFeedbackPhoto[]
+
+  @@unique([source, reporterId, clientRequestId])
+  @@index([source, reporterId, createdAt])
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+model AppFeedbackPhoto {
+  id          String            @id @default(cuid())
+  source      AppFeedbackSource
+  // Empty once discarded: the row is then only there to delete the stored image.
+  reporterId  String
+  // Empty until the report is sent.
+  feedbackId  String?
+  position    Int               @default(0)
+  // Stored privately; the apps get a link that works for a short time.
+  photoUrl    String
+  discardedAt DateTime?
+  createdAt   DateTime          @default(now())
+  feedback    AppFeedback?      @relation(fields: [feedbackId], references: [id], onDelete: SetNull)
+
+  @@index([feedbackId, position])
+  @@index([source, reporterId, createdAt])
+  @@index([discardedAt])
+}
+
 model NotificationLog {
   id             String              @id @default(cuid())
   organizationId String

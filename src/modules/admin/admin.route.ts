@@ -1,4 +1,4 @@
-import { AuditAction, DriverStatus, OrderCaseStatus, Prisma, SalesOrderStatus, UserRole } from "@prisma/client";
+import { AppFeedbackKind, AppFeedbackSource, AppFeedbackStatus, AuditAction, DriverStatus, OrderCaseStatus, Prisma, SalesOrderStatus, UserRole } from "@prisma/client";
 import { Router, type Request, type Response } from "express";
 import { z } from "zod";
 
@@ -18,6 +18,7 @@ import { DELETED_DRIVER_PHONE_PREFIX } from "../driver-auth/driver-account-delet
 import { assignDriverToSalesOrder, cancelSalesOrder, dispatchSalesOrder } from "../sales-orders/sales-orders.service";
 import { declineDriverOrder } from "../driver-orders/driver-orders.service";
 import { decideAdminDriver, getAdminDriver, updateAdminDriver, type DriverDecision } from "./admin.drivers";
+import { deleteAdminFeedback, getAdminFeedback, listAdminFeedback, updateAdminFeedback } from "./admin.feedback";
 import { activityOf, decideAdminShop, decideAdminShopDetails, getAdminShop, listShopNow, listUnfinishedShops, updateAdminShop, updateShopPerson, type ShopDecision } from "./admin.shops";
 
 /** Everything behind the NearCart Admin app that wasn't there before it. Mounted for SUPER_ADMIN only. */
@@ -39,7 +40,7 @@ const reasoned = <T extends [string, ...string[]]>(decisions: T, free: Array<T[n
 adminRouter.get("/overview", route("Overview fetched", async () => {
   const notDeleted: Prisma.DriverWhereInput = { NOT: { phone: { startsWith: DELETED_DRIVER_PHONE_PREFIX } } };
   const waits: Prisma.DriverWhereInput = { status: DriverStatus.PENDING_VERIFICATION, ...notDeleted, OR: [{ reviewAskedAt: null }, { reviewAnsweredAt: { not: null } }] };
-  const [nearcart, driversWaiting, driversFixing, drivers, driversOnline, sos, reports, chatReports, disputes, unread, noDriver] = await Promise.all([
+  const [nearcart, driversWaiting, driversFixing, drivers, driversOnline, sos, reports, chatReports, disputes, unread, noDriver, feedbackNew] = await Promise.all([
     // The driver side still works while NearCart is away.
     askNearCart<Record<string, unknown>>(nearCart("overview")).catch(() => null),
     prisma.driver.count({ where: waits }),
@@ -52,8 +53,9 @@ adminRouter.get("/overview", route("Overview fetched", async () => {
     prisma.goodsPayment.count({ where: { disputedAt: { not: null } } }),
     prisma.adminAlert.count({ where: { readAt: null } }),
     prisma.salesOrder.count({ where: { status: SalesOrderStatus.READY, assignedDriverId: null, readyAt: { lte: new Date(Date.now() - 5 * 60_000) } } }),
+    prisma.appFeedback.count({ where: { status: AppFeedbackStatus.NEW } }),
   ]);
-  return { nearcart, driversWaiting, driversFixing, drivers, driversOnline, sos, reports, chatReports, disputes, unread, ordersWithoutDriver: noDriver };
+  return { nearcart, driversWaiting, driversFixing, drivers, driversOnline, sos, reports, chatReports, disputes, unread, ordersWithoutDriver: noDriver, feedbackNew };
 }));
 
 // --- alerts ---
@@ -177,6 +179,20 @@ adminRouter.post("/orders/:id/driver/remove", route("Driver removed", async (req
   }).catch(() => undefined);
   return getAdminOrder(req.params.id!);
 }));
+
+// --- bugs and ideas ---
+adminRouter.get("/feedback", validateRequest({
+  query: paginationQuerySchema.extend({ kind: z.nativeEnum(AppFeedbackKind).optional(), source: z.nativeEnum(AppFeedbackSource).optional(), status: z.nativeEnum(AppFeedbackStatus).optional() }),
+}), route("Reports fetched", (req) => listAdminFeedback(req.query as never)));
+adminRouter.get("/feedback/:id", route("Report fetched", (req) => getAdminFeedback(req.params.id!)));
+adminRouter.patch("/feedback/:id", validateRequest({
+  body: z.object({
+    status: z.nativeEnum(AppFeedbackStatus),
+    answer: z.string().trim().min(1, "Write an answer first").max(1000, "An answer can have up to 1000 letters"),
+    privateNote: z.string().trim().max(1000, "A note can have up to 1000 letters"),
+  }).partial().strict(),
+}), route("Report saved", (req) => updateAdminFeedback(adminOf(req), req.params.id!, req.body)));
+adminRouter.delete("/feedback/:id", route("Report deleted", (req) => deleteAdminFeedback(adminOf(req), req.params.id!)));
 
 // --- what the admins did ---
 adminRouter.get("/activity", validateRequest({ query: paginationQuerySchema }), route("Activity fetched", async (req) => {

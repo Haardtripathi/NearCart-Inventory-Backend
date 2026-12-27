@@ -62,6 +62,7 @@ import {
 
 import { sendSuccess } from "../../utils/ApiResponse";
 import { noticesForCustomers } from "../notices/notices.service";
+import { customerFeedbackRouter } from "../app-feedback/app-feedback.route";
 import { createOrderChatRouter } from "../order-chat/order-chat.route";
 import { createOrderHelpRouter } from "../order-help/order-help.route";
 
@@ -197,6 +198,9 @@ marketplaceRouter.use(
     externalOrderId: req.params.externalOrderId!,
   })),
 );
+
+// What customers say about the app itself.
+marketplaceRouter.use("/feedback", customerFeedbackRouter);
 
 // Something in NearCart that its admins should look at.
 marketplaceRouter.post(

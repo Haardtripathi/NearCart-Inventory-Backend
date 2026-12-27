@@ -34,6 +34,7 @@ import { noticesRouter, platformNoticesRouter } from "../modules/notices/notices
 import { reviewsRouter } from "../modules/reviews/reviews.route";
 import { shopStatusRouter } from "../modules/shop-status/shop-status.route";
 import { locationRouter } from "../modules/location/location.route";
+import { driverFeedbackRouter, shopFeedbackRouter } from "../modules/app-feedback/app-feedback.route";
 import { createCasesRouter } from "../modules/order-help/order-help.route";
 import { areaRequestsRouter } from "../modules/platform/area-requests.route";
 import { reviewReportsRouter } from "../modules/reviews/review-reports.route";
@@ -102,6 +103,9 @@ apiRouter.use("/users", usersRouter);
 apiRouter.use("/translate-item", translationRouter);
 apiRouter.use("/uploads", uploadsRouter);
 apiRouter.use("/internal/marketplace", marketplaceRouter);
+apiRouter.use("/feedback/shop", shopFeedbackRouter);
+// Not under "/driver": that prefix turns drivers away who still wait for approval.
+apiRouter.use("/feedback/driver", driverFeedbackRouter);
 apiRouter.use("/driver-auth", driverAuthRouter);
 // Bug fix: driverVerificationRouter must mount BEFORE driverOrdersRouter. Both share the "/driver"
 // prefix and each does a path-less `router.use(<authMiddleware>)` — that runs unconditionally for

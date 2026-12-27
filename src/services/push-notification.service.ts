@@ -194,7 +194,7 @@ async function sendPushToDriver(
 const ADMIN_ALERT_DAYS = 90;
 
 /** Tells NearCart's own admins: a line in the Admin app's alerts, and a push to their phones. */
-async function sendPushToAdmins(payload: Omit<SendPushInput, "tokens">): Promise<void> {
+async function sendPushToAdmins({ quiet, ...payload }: Omit<SendPushInput, "tokens"> & { /** Can wait: no loud sound. */ quiet?: boolean }): Promise<void> {
   // A list that can't be written must not keep an SOS off the phones.
   const alert = await prisma.adminAlert
     .create({ data: { type: payload.data?.type ?? "OTHER", title: payload.title, body: payload.body, data: toNullableJsonValue(payload.data) } })
@@ -213,7 +213,7 @@ async function sendPushToAdmins(payload: Omit<SendPushInput, "tokens">): Promise
   });
   await sendPushToTokens({
     ...payload,
-    channelId: "order_alert",
+    channelId: quiet ? "default" : "order_alert",
     data: { ...payload.data, ...(alert ? { adminAlertId: alert.id } : {}) },
     tokens: devices.map((row) => row.expoPushToken),
   });

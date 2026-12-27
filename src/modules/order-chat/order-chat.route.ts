@@ -39,7 +39,8 @@ const photoUpload = multer({
   limits: { fileSize: CAMERA_PHOTO_MAX_BYTES, files: 1, fields: 2, fieldSize: 1024 },
 }).single("photo");
 
-function handlePhotoUpload(req: Request, res: Response, next: NextFunction) {
+/** One camera photo in the field `photo`. */
+export function handlePhotoUpload(req: Request, res: Response, next: NextFunction) {
   photoUpload(req, res, (error: unknown) => {
     if (error instanceof multer.MulterError) {
       next(ApiError.badRequest(error.code === "LIMIT_FILE_SIZE" ? CAMERA_PHOTO_TOO_BIG : "Send one photo at a time"));

@@ -3,6 +3,7 @@ import { schedule } from "node-cron";
 
 import { env } from "../config/env";
 import { prisma } from "../config/prisma";
+import { deleteOldFeedbackPhotos } from "../modules/app-feedback/app-feedback.service";
 import { deleteCloudinaryImage } from "../modules/uploads/uploads.service";
 import { CUSTOMER_REACT_MS } from "../modules/order-help/order-help.service";
 import { idleDriverPhotoCleanup } from "../modules/order-help/evidence-retention";
@@ -119,6 +120,7 @@ export function registerDriverPhotoCleanup(): void {
     inFlight = true;
     deleteOldDriverPhotos()
       .then(async (count) => count + (await deleteOldChatPhotos()))
+      .then(async (count) => count + (await deleteOldFeedbackPhotos()))
       .then((count) => count > 0 && console.log(`[driver-photo-cleanup] Deleted ${count} old photos`))
       .catch((error) => console.warn("[driver-photo-cleanup] Unexpected error", error))
       .finally(() => {

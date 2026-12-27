@@ -8,6 +8,7 @@ import { prisma } from "../../config/prisma";
 import { askNearCart } from "../../services/nearcart-client";
 import { sendPushToTokens } from "../../services/push-notification.service";
 import { ApiError } from "../../utils/ApiError";
+import { clearDiscardedPhotos, deleteFeedbackOf } from "../app-feedback/app-feedback.service";
 import { createAuditLog } from "../audit/audit.service";
 import { OPEN_REFUND_STATUSES } from "../goods-payments/goods-payments.rules";
 import { deleteCloudinaryImage } from "../uploads/uploads.service";
@@ -131,6 +132,7 @@ export async function deleteUserAccount(userId: string, password: string) {
       await tx.organizationMembership.updateMany({ where: { userId }, data: { status: MembershipStatus.SUSPENDED } });
       await tx.userActionToken.deleteMany({ where: { userId } });
       await tx.deviceToken.deleteMany({ where: { ownerType: "USER", ownerId: userId } });
+      await deleteFeedbackOf(tx, "SHOP", userId);
       await tx.user.update({
         where: { id: userId },
         data: { fullName: "Deleted user", email: `deleted-${userId}@deleted.nearcart.local`, passwordHash, isActive: false, emailVerified: false, passwordChangedAt: new Date() },
@@ -156,6 +158,7 @@ export async function deleteUserAccount(userId: string, password: string) {
   for (const url of photos) {
     if (!(await deleteCloudinaryImage(url).catch(() => false))) console.warn(`[account-deletion] A photo of a closed shop is still stored: ${url}`);
   }
+  void clearDiscardedPhotos();
   if (driverTokens.length > 0) {
     void sendPushToTokens({ tokens: driverTokens, title: "Your shop left NearCart", body: "You now get orders from all shops near you.", data: { type: "SHOP_CLOSED" } });
   }

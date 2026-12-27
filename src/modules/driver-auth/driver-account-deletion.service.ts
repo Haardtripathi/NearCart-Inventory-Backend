@@ -5,6 +5,7 @@ import bcrypt from "bcrypt";
 
 import { prisma } from "../../config/prisma";
 import { ApiError } from "../../utils/ApiError";
+import { clearDiscardedPhotos, deleteFeedbackOf } from "../app-feedback/app-feedback.service";
 import { createAuditLog } from "../audit/audit.service";
 import { getDriverCashSummary } from "../goods-payments/driver-weeks.service";
 import { OPEN_REFUND_STATUSES } from "../goods-payments/goods-payments.rules";
@@ -81,6 +82,7 @@ export async function deleteDriverAccount(driverId: string, password: string) {
     if (!count) throw ApiError.conflict("You have an order right now. Finish it first, then delete your account.", { code: "ORDER_IN_HAND" });
     await tx.driverRefreshToken.deleteMany({ where: { driverId } });
     await tx.deviceToken.deleteMany({ where: { ownerType: "DRIVER", ownerId: driverId } });
+    await deleteFeedbackOf(tx, "DRIVER", driverId);
     await tx.auditLog.updateMany({
       where: { action: { in: PERSONAL_LOG_ACTIONS }, entityType: "Driver", entityId: driverId },
       data: { before: Prisma.DbNull, after: Prisma.DbNull, meta: Prisma.DbNull },
@@ -94,4 +96,5 @@ export async function deleteDriverAccount(driverId: string, password: string) {
     const gone = await deleteCloudinaryImage(url).catch(() => false);
     if (!gone) console.warn(`[driver-account] A photo of deleted driver ${driverId} is still stored: ${url}`);
   }
+  void clearDiscardedPhotos();
 }

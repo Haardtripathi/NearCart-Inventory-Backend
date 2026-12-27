@@ -25,6 +25,8 @@ interface UploadImageOptions {
   driverProof?: "pickup" | "delivery";
   /** A photo in an order chat: private, like the driver's photos. */
   chatPhoto?: boolean;
+  /** A photo with an app problem or idea: private too. */
+  feedbackPhoto?: boolean;
 }
 
 let configured = false;
@@ -45,7 +47,7 @@ function ensureCloudinaryConfigured() {
   }
 }
 
-function evidencePhotoViewUrl(reference: string, purpose: "issue-photos" | "driver-pickup" | "driver-delivery" | "chat-photos"): string | null {
+function evidencePhotoViewUrl(reference: string, purpose: "issue-photos" | "driver-pickup" | "driver-delivery" | "chat-photos" | "feedback-photos"): string | null {
   try {
     const url = new URL(reference);
     const [, cloud, resource, delivery, ...parts] = url.pathname.split("/");
@@ -73,6 +75,10 @@ export function casePhotoViewUrl(reference: string): string | null {
 
 export function chatPhotoViewUrl(reference: string): string | null {
   return evidencePhotoViewUrl(reference, "chat-photos");
+}
+
+export function feedbackPhotoViewUrl(reference: string): string | null {
+  return evidencePhotoViewUrl(reference, "feedback-photos");
 }
 
 export function driverPhotoViewUrls(raw: unknown, kind: "pickup" | "delivery", first?: string | null): string[] {
@@ -160,14 +166,15 @@ export async function uploadImageToCloudinary({
   ownerId,
   driverProof,
   chatPhoto,
+  feedbackPhoto,
 }: UploadImageOptions) {
   ensureCloudinaryConfigured();
-  const isPrivate = Boolean(driverProof || chatPhoto);
+  const isPrivate = Boolean(driverProof || chatPhoto || feedbackPhoto);
 
   const folder = [
     env.CLOUDINARY_UPLOAD_FOLDER,
     sanitizePathSegment(ownerId),
-    driverProof ? `driver-${driverProof}` : chatPhoto ? "chat-photos" : sanitizePathSegment(scope),
+    driverProof ? `driver-${driverProof}` : chatPhoto ? "chat-photos" : feedbackPhoto ? "feedback-photos" : sanitizePathSegment(scope),
   ].join("/");
 
   const result = await storePhoto(fileBuffer, {

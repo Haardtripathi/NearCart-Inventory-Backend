@@ -649,6 +649,10 @@ async function pickupDriverOrder(driverId, orderId, photos = [], proof) {
     });
     if (!updated) {
         await Promise.allSettled(pickupPhotoUrls.map((url) => (0, uploads_service_1.deleteCloudinaryImage)(url)));
+        // The app sent it again while the first call was still storing the photos, and that one won.
+        const now = await findAssignedOrder(driverId, orderId);
+        if (now.status === client_1.SalesOrderStatus.OUT_FOR_DELIVERY && now.assignedAt?.getTime() === order.assignedAt?.getTime())
+            return serializeDriverOrder(now);
         throw ApiError_1.ApiError.conflict("Order or assignment changed while the pickup photos were uploading");
     }
     if (updated.externalOrderId) {
@@ -713,6 +717,9 @@ async function deliverDriverOrder(driverId, orderId, photos = [], details = {}) 
     });
     if (!updated) {
         await Promise.allSettled(deliveryProofPhotoUrls.map((url) => (0, uploads_service_1.deleteCloudinaryImage)(url)));
+        const now = await findAssignedOrder(driverId, orderId);
+        if (now.status === client_1.SalesOrderStatus.DELIVERED && now.assignedAt?.getTime() === order.assignedAt?.getTime())
+            return serializeDriverOrder(now);
         throw ApiError_1.ApiError.conflict("Order or assignment changed while the delivery photos were uploading");
     }
     if (updated.externalOrderId) {

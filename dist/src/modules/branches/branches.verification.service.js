@@ -27,10 +27,8 @@ async function getBranchOrThrow(organizationId, branchId) {
  * hard requirement is "a photo was uploaded", not "the photo was AI-verified" (see task spec —
  * don't hard-block onboarding forever just because Replicate isn't configured yet). The Google
  * Places placeLocationMatch check runs independently of Replicate (it only needs
- * GOOGLE_MAPS_API_KEY), so it still executes even in Replicate stub mode. When Replicate later
- * gets a real token, this same endpoint starts returning real clarity/name-match results with zero
- * code changes — the branch is simply left in PENDING_VERIFICATION until an owner re-submits (or a
- * future re-check job calls this again) after that.
+ * GOOGLE_MAPS_API_KEY), so it still executes while Replicate is off. The branch then stays in
+ * PENDING_VERIFICATION and an admin looks at the photo.
  */
 async function verifyShopPhoto(organizationId, branchId, actorUserId, file) {
     const branch = await getBranchOrThrow(organizationId, branchId);
@@ -55,7 +53,7 @@ async function verifyShopPhoto(organizationId, branchId, actorUserId, file) {
         reasons.push(...assessment.reasons);
     }
     else {
-        reasons.push("Automatic photo clarity/name check is not configured yet (REPLICATE_API_TOKEN unset) — photo saved, verification will run automatically once configured");
+        reasons.push("Photo saved. NearCart checks it before your shop opens for customers.");
     }
     let placeLocationMatch = false;
     let matchedPlaceCandidates = [];

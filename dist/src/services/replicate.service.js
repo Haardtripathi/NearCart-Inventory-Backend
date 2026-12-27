@@ -1,103 +1,75 @@
 "use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.isReplicateConfigured = isReplicateConfigured;
 exports.assessShopPhoto = assessShopPhoto;
 exports.assessVehiclePhoto = assessVehiclePhoto;
 exports.extractLicenseFields = extractLicenseFields;
-const replicate_1 = __importDefault(require("replicate"));
-const env_1 = require("../config/env");
 const ApiError_1 = require("../utils/ApiError");
+/**
+ * Switched off by the owner, 2026-12-27: nothing is sent to Replicate, even when a token is set. Shop,
+ * vehicle and licence photos are saved and an admin checks them. To switch it on again, bring back the
+ * commented lines here and in `runVisionPrompt`.
+ */
 function isReplicateConfigured() {
-    return Boolean(env_1.env.REPLICATE_API_TOKEN);
+    return false;
+    // return Boolean(env.REPLICATE_API_TOKEN);
 }
-let client = null;
-function getClient() {
-    if (!client) {
-        client = new replicate_1.default({ auth: env_1.env.REPLICATE_API_TOKEN });
-    }
-    return client;
-}
-// Single general-purpose vision-instruct model used for every prompt below (clarity check, shop
-// signboard OCR, vehicle plate OCR, license field extraction) — asking it to always answer in
-// strict JSON keeps one small parsing helper (parseJsonFromModelOutput) reusable across all three
-// verification endpoints instead of needing a different model/parser per task.
-//
-// Live-tested 2026-08-02. yorickvp/llava-13b is a community (non-"official") model, so
-// Replicate's versionless `/models/{owner}/{name}/predictions` endpoint 404s on it — community
-// models must be pinned to a specific version hash. Pulled from
-// `GET /v1/models/yorickvp/llava-13b` -> `latest_version.id` at test time; if this model is ever
-// updated upstream, re-fetch that id rather than assuming this hash stays current.
-const VISION_MODEL = "yorickvp/llava-13b:80537f9eead1a5bfa72d5ac6ea6414379be41d4d4f6679fd776e9535d1eb58bb";
 // Replicate's `run()` resolves to whatever the model's output schema declares — often a string
 // for LLM-shaped models, sometimes an array of string chunks that need joining (matches Replicate
 // LLM streaming-style outputs). Normalize to one string, then pull the first {...} block out of
 // it since instruct models frequently wrap JSON in prose or a ```json fence despite being asked
 // not to.
-function coerceToText(output) {
-    if (typeof output === "string")
-        return output;
-    if (Array.isArray(output))
-        return output.join("");
-    return JSON.stringify(output);
-}
-function parseJsonFromModelOutput(output) {
-    const text = coerceToText(output);
-    const match = text.match(/\{[\s\S]*\}/);
-    if (!match)
-        return null;
-    try {
-        return JSON.parse(match[0]);
-    }
-    catch {
-        return null;
-    }
-}
+// function coerceToText(output: unknown): string {
+//   if (typeof output === "string") return output;
+//   if (Array.isArray(output)) return output.join("");
+//   return JSON.stringify(output);
+// }
+//
+// function parseJsonFromModelOutput(output: unknown): ModelJsonResponse | null {
+//   const text = coerceToText(output);
+//   const match = text.match(/\{[\s\S]*\}/);
+//   if (!match) return null;
+//
+//   try {
+//     return JSON.parse(match[0]) as ModelJsonResponse;
+//   } catch {
+//     return null;
+//   }
+// }
 // Cloudinary's secure_url points at the full-resolution original (a phone camera photo, often
 // 3000x4000+ and several MB) — feeding that straight into a 13B vision model measurably slows
 // inference on top of this community model's own cold-start latency. Downsize+compress on the fly
 // via a Cloudinary URL transform before handing the image to Replicate; the stored original
 // (used elsewhere for driver-profile/back-office display) is untouched.
-function toVisionModelUrl(imageUrl) {
-    const marker = "/upload/";
-    const index = imageUrl.indexOf(marker);
-    if (index === -1)
-        return imageUrl;
-    const insertAt = index + marker.length;
-    return `${imageUrl.slice(0, insertAt)}w_1024,c_limit,q_auto:good,f_auto/${imageUrl.slice(insertAt)}`;
-}
+// function toVisionModelUrl(imageUrl: string): string {
+//   const marker = "/upload/";
+//   const index = imageUrl.indexOf(marker);
+//   if (index === -1) return imageUrl;
+//
+//   const insertAt = index + marker.length;
+//   return `${imageUrl.slice(0, insertAt)}w_1024,c_limit,q_auto:good,f_auto/${imageUrl.slice(insertAt)}`;
+// }
 // yorickvp/llava-13b is a community model with no dedicated/warm hardware — a cold start plus
 // inference can take minutes with no built-in ceiling from the Replicate SDK's `run()`, which
 // previously just hung until *something else* gave up: the mobile client's 60s axios timeout, or
 // (more often, and sooner) Render's own gateway, which severs the still-in-flight connection and
 // hands the client a bare 502 with no useful body. Bounding the call ourselves means we always
 // resolve first, on our terms, with the clean 503 below instead of an opaque gateway error.
-const VISION_MODEL_TIMEOUT_MS = 45_000;
-async function runVisionPrompt(imageUrl, prompt) {
-    let output;
-    try {
-        output = await getClient().run(VISION_MODEL, {
-            input: {
-                image: toVisionModelUrl(imageUrl),
-                prompt,
-                max_tokens: 512,
-            },
-            signal: AbortSignal.timeout(VISION_MODEL_TIMEOUT_MS),
-        });
-    }
-    catch (error) {
-        // A raw Replicate/model failure (rate limit, model-side error, transient outage, or our own
-        // timeout above) previously bubbled up as an uncaught 500 with the third-party error string
-        // forwarded straight to the client (e.g. "Prediction failed: mean must have 1 elements...") —
-        // the wrong status code (this isn't our bug) and a message no driver/shop-owner could act on.
-        // Log the real cause server-side, surface a clean 503 instead.
-        const isTimeout = error instanceof Error && error.name === "TimeoutError";
-        console.error(isTimeout ? `[replicate] Vision prediction timed out after ${VISION_MODEL_TIMEOUT_MS}ms` : "[replicate] Vision prediction failed:", isTimeout ? undefined : error);
-        throw ApiError_1.ApiError.serviceUnavailable("Photo verification service is temporarily unavailable. Please try again in a moment.");
-    }
-    return parseJsonFromModelOutput(output);
+// const VISION_MODEL_TIMEOUT_MS = 45_000;
+async function runVisionPrompt(_imageUrl, _prompt) {
+    throw ApiError_1.ApiError.serviceUnavailable("Photos are checked by NearCart, not automatically.");
+    // let output: unknown;
+    // try {
+    //   output = await getClient().run(VISION_MODEL, {
+    //     input: { image: toVisionModelUrl(_imageUrl), prompt: _prompt, max_tokens: 512 },
+    //     signal: AbortSignal.timeout(VISION_MODEL_TIMEOUT_MS),
+    //   });
+    // } catch (error) {
+    //   // Only the message: the error object holds the request, with our secret token in its headers.
+    //   console.error("[replicate] Vision prediction failed:", error instanceof Error ? error.message.slice(0, 300) : "unknown");
+    //   throw ApiError.serviceUnavailable("Photo verification service is temporarily unavailable. Please try again in a moment.");
+    // }
+    // return parseJsonFromModelOutput(output);
 }
 /**
  * Assesses shop-photo clarity and reads any visible shop-name text (e.g. a signboard) in the

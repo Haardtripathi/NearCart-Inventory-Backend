@@ -100,6 +100,48 @@ async function deleteCloudinaryImage(url) {
     const { result } = await cloudinary_1.v2.uploader.destroy(decodeURIComponent(match[3]), { type, invalidate: true });
     return result === "ok" || result === "not found";
 }
+const STORE_TRIES = 3;
+/** Nothing moved on the connection for this long: it is dead. */
+const STORE_IDLE_MS = 8_000;
+const STORE_TOTAL_MS = 20_000;
+function storeOnce(fileBuffer, options) {
+    return new Promise((resolve, reject) => {
+        // The library's own timeout starts only once it is connected.
+        const timer = setTimeout(() => reject(new Error(`no answer in ${STORE_TOTAL_MS} ms`)), STORE_TOTAL_MS);
+        const fail = (error) => {
+            clearTimeout(timer);
+            reject(error);
+        };
+        const stream = cloudinary_1.v2.uploader.upload_stream({ ...options, timeout: STORE_IDLE_MS }, (error, result) => {
+            if (error || !result?.secure_url || !result.public_id)
+                return fail(error ?? new Error("empty answer"));
+            clearTimeout(timer);
+            resolve(result);
+        });
+        stream.on("error", fail);
+        stream.end(fileBuffer);
+    });
+}
+/** A connection that stalls is given up early and the photo is sent again; a photo Cloudinary refuses is not. */
+async function storePhoto(fileBuffer, options) {
+    const size = `${Math.round(fileBuffer.length / 1024)} KB`;
+    for (let attempt = 1;; attempt += 1) {
+        const startedAt = Date.now();
+        try {
+            const result = await storeOnce(fileBuffer, options);
+            console.info(`[photo] stored ${size} in ${Date.now() - startedAt} ms, try ${attempt}`);
+            return result;
+        }
+        catch (error) {
+            const { message, http_code: code } = (error ?? {});
+            // Only the message: the error object can hold request details that don't belong in a log.
+            console.warn(`[photo] storing ${size} failed after ${Date.now() - startedAt} ms, try ${attempt}: ${message ?? "unknown"}`);
+            const refused = code !== undefined && code < 500 && code !== 499 && code !== 429;
+            if (refused || attempt >= STORE_TRIES)
+                throw ApiError_1.ApiError.badRequest("Image upload failed");
+        }
+    }
+}
 async function uploadImageToCloudinary({ fileBuffer, originalFilename, scope, ownerId, driverProof, chatPhoto, }) {
     ensureCloudinaryConfigured();
     const isPrivate = Boolean(driverProof || chatPhoto);
@@ -108,32 +150,23 @@ async function uploadImageToCloudinary({ fileBuffer, originalFilename, scope, ow
         sanitizePathSegment(ownerId),
         driverProof ? `driver-${driverProof}` : chatPhoto ? "chat-photos" : sanitizePathSegment(scope),
     ].join("/");
-    return new Promise((resolve, reject) => {
-        const stream = cloudinary_1.v2.uploader.upload_stream({
-            folder,
-            resource_type: "image",
-            ...(isPrivate ? { type: "authenticated", format: "jpg" } : {}),
-            unique_filename: true,
-            use_filename: true,
-            overwrite: false,
-        }, (error, result) => {
-            if (error || !result?.secure_url || !result.public_id) {
-                reject(ApiError_1.ApiError.badRequest("Image upload failed", error));
-                return;
-            }
-            resolve({
-                publicId: result.public_id,
-                url: isPrivate
-                    ? `https://res.cloudinary.com/${env_1.env.CLOUDINARY_CLOUD_NAME}/image/authenticated/${result.public_id}.jpg`
-                    : result.secure_url,
-                width: result.width,
-                height: result.height,
-                format: result.format,
-                bytes: result.bytes,
-                originalFilename,
-            });
-        });
-        stream.on("error", (error) => reject(ApiError_1.ApiError.badRequest("Image upload failed", error)));
-        stream.end(fileBuffer);
+    const result = await storePhoto(fileBuffer, {
+        folder,
+        resource_type: "image",
+        ...(isPrivate ? { type: "authenticated", format: "jpg" } : {}),
+        unique_filename: true,
+        use_filename: true,
+        overwrite: false,
     });
+    return {
+        publicId: result.public_id,
+        url: isPrivate
+            ? `https://res.cloudinary.com/${env_1.env.CLOUDINARY_CLOUD_NAME}/image/authenticated/${result.public_id}.jpg`
+            : result.secure_url,
+        width: result.width,
+        height: result.height,
+        format: result.format,
+        bytes: result.bytes,
+        originalFilename,
+    };
 }

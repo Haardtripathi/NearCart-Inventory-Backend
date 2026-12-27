@@ -7,6 +7,7 @@ exports.listOrderChats = listOrderChats;
 exports.readOrderChat = readOrderChat;
 exports.markOrderChatRead = markOrderChatRead;
 exports.sendOrderChatMessage = sendOrderChatMessage;
+exports.sendOrderChatPhoto = sendOrderChatPhoto;
 exports.countUnreadChats = countUnreadChats;
 /**
  * Chat about an order: customer–shop, customer–driver and shop–driver (owner's decisions
@@ -26,7 +27,9 @@ const driverAssignment_1 = require("../../utils/driverAssignment");
 const ApiError_1 = require("../../utils/ApiError");
 const branchAccess_1 = require("../../utils/branchAccess");
 const driver_orders_service_1 = require("../driver-orders/driver-orders.service");
+const evidenceImage_1 = require("../../utils/evidenceImage");
 const shopTitle_1 = require("../../utils/shopTitle");
+const uploads_service_1 = require("../uploads/uploads.service");
 const HOUR = 60 * 60_000;
 const DRIVER_CHAT_OPEN_AFTER_MS = 1 * HOUR;
 const SHOP_CHAT_OPEN_AFTER_MS = 48 * HOUR;
@@ -34,6 +37,8 @@ const PAGE_SIZE = 50;
 const MAX_MESSAGES_PER_MINUTE = 20;
 /** No second alert for someone who still hasn't read the one from a moment ago. */
 const QUIET_AFTER_PUSH_MS = 60_000;
+/** What apps from before photos show for one. */
+const PHOTO_TEXT = "Photo";
 const KINDS = {
     CUSTOMER: [client_1.OrderChatKind.CUSTOMER_SHOP, client_1.OrderChatKind.CUSTOMER_DRIVER],
     SHOP: [client_1.OrderChatKind.CUSTOMER_SHOP, client_1.OrderChatKind.SHOP_DRIVER],
@@ -191,6 +196,7 @@ function messageView(message, viewer) {
         // Only colleagues see which of them wrote.
         authorName: viewer.side === "SHOP" && message.side === "SHOP" ? message.authorName : null,
         body: message.body,
+        photoUrl: message.photoUrl ? (0, uploads_service_1.chatPhotoViewUrl)(message.photoUrl) : null,
         clientMessageId: message.side === viewer.side ? message.clientMessageId : null,
         createdAt: message.createdAt.toISOString(),
     };
@@ -242,12 +248,17 @@ async function listOrderChatReports() {
         select: {
             id: true, side: true, reason: true, createdAt: true,
             message: { select: {
-                    id: true, body: true, side: true, createdAt: true,
+                    id: true, body: true, photoUrl: true, side: true, createdAt: true,
                     chat: { select: { kind: true, salesOrderId: true, salesOrder: { select: { orderNumber: true } } } },
                 } },
         },
     });
-    return { items };
+    return {
+        items: items.map((item) => ({
+            ...item,
+            message: { ...item.message, photoUrl: item.message.photoUrl ? (0, uploads_service_1.chatPhotoViewUrl)(item.message.photoUrl) : null },
+        })),
+    };
 }
 async function reviewOrderChatReport(id, userId) {
     await prisma_1.prisma.orderChatReport.updateMany({ where: { id, reviewedAt: null }, data: { reviewedAt: new Date(), reviewedBy: userId } });
@@ -295,7 +306,13 @@ async function markOrderChatRead(viewer, name, seq) {
     }
     return { readSeq: Math.max(upTo, row?.[field] ?? 0) };
 }
-async function sendOrderChatMessage(viewer, name, input) {
+function sendOrderChatMessage(viewer, name, input) {
+    return send(viewer, name, input);
+}
+function sendOrderChatPhoto(viewer, name, input) {
+    return send(viewer, name, { ...input, text: PHOTO_TEXT });
+}
+async function send(viewer, name, input) {
     const order = await loadOrder(viewer);
     const room = await findRoom(viewer, order, name);
     const { side } = viewer;
@@ -303,7 +320,7 @@ async function sendOrderChatMessage(viewer, name, input) {
         where: { chatId_side_clientMessageId: { chatId, side, clientMessageId: input.clientMessageId } },
     });
     const replay = (message) => {
-        if (message.body !== input.text) {
+        if (input.image ? !message.photoUrl : message.photoUrl || message.body !== input.text) {
             throw ApiError_1.ApiError.conflict("This message ID was already used for different text", { code: "CHAT_MESSAGE_ID_REUSED" });
         }
         return messageView(message, viewer);
@@ -317,11 +334,15 @@ async function sendOrderChatMessage(viewer, name, input) {
     if (!room.current || (end && end.getTime() <= Date.now())) {
         throw ApiError_1.ApiError.conflict("This chat is closed", { code: "CHAT_CLOSED" });
     }
+    if (input.image)
+        await assertNotTooMany(prisma_1.prisma, room.row?.id, side);
     const author = viewer.side === "SHOP"
         ? await prisma_1.prisma.user.findUnique({ where: { id: viewer.userId }, select: { id: true, fullName: true } })
         : null;
     const key = { salesOrderId: order.id, kind: room.kind, driverId: room.driverId, assignmentKey: room.assignmentKey };
     const readField = READ_FIELD[side];
+    const photoUrl = input.image ? await storePhoto(order.id, input.image) : null;
+    let photoUsed = false;
     try {
         const { message, shouldNotify } = await prisma_1.prisma.$transaction(async (tx) => {
             const chat = await tx.orderChat.upsert({ where: { salesOrderId_kind_driverId_assignmentKey: key }, create: key, update: {} });
@@ -343,12 +364,7 @@ async function sendOrderChatMessage(viewer, name, input) {
             if (assignmentChanged || (currentEnd && currentEnd.getTime() <= Date.now())) {
                 throw ApiError_1.ApiError.conflict("This chat is closed", { code: "CHAT_CLOSED" });
             }
-            const recent = await tx.orderChatMessage.count({
-                where: { chatId: chat.id, side, createdAt: { gt: new Date(Date.now() - 60_000) } },
-            });
-            if (recent >= MAX_MESSAGES_PER_MINUTE) {
-                throw new ApiError_1.ApiError(429, "Too many messages at once. Please wait a moment.", { code: "TOO_MANY_MESSAGES" });
-            }
+            await assertNotTooMany(tx, chat.id, side);
             const seq = locked.lastSeq + 1;
             // Writing is reading what came before.
             await tx.orderChat.update({ where: { id: chat.id }, data: { lastSeq: seq, [readField]: seq } });
@@ -361,6 +377,7 @@ async function sendOrderChatMessage(viewer, name, input) {
                     authorUserId: author?.id ?? null,
                     authorName: author?.fullName ?? null,
                     body: input.text,
+                    photoUrl,
                     clientMessageId: input.clientMessageId,
                 },
             });
@@ -370,6 +387,7 @@ async function sendOrderChatMessage(viewer, name, input) {
                     Date.now() - (previous?.createdAt.getTime() ?? 0) > QUIET_AFTER_PUSH_MS,
             };
         });
+        photoUsed = message.photoUrl === photoUrl;
         if (shouldNotify)
             tellOtherSide(order, room, side);
         return messageView(message, viewer);
@@ -384,6 +402,36 @@ async function sendOrderChatMessage(viewer, name, input) {
         }
         throw error;
     }
+    finally {
+        // Not sent after all (closed meanwhile), or a second try that arrived first.
+        if (photoUrl && !photoUsed) {
+            void dropUnsentPhoto(photoUrl).catch((error) => console.warn(`[order-chat] Could not remove an unsent photo of order ${order.id}`, error));
+        }
+    }
+}
+async function assertNotTooMany(db, chatId, side) {
+    if (!chatId)
+        return;
+    const recent = await db.orderChatMessage.count({ where: { chatId, side, createdAt: { gt: new Date(Date.now() - 60_000) } } });
+    if (recent >= MAX_MESSAGES_PER_MINUTE) {
+        throw new ApiError_1.ApiError(429, "Too many messages at once. Please wait a moment.", { code: "TOO_MANY_MESSAGES" });
+    }
+}
+/** Looks first: a save whose answer got lost did happen. */
+async function dropUnsentPhoto(photoUrl) {
+    if (await prisma_1.prisma.orderChatMessage.findFirst({ where: { photoUrl }, select: { id: true } }))
+        return;
+    await (0, uploads_service_1.deleteCloudinaryImage)(photoUrl);
+}
+async function storePhoto(orderId, image) {
+    const { url } = await (0, uploads_service_1.uploadImageToCloudinary)({
+        fileBuffer: await (0, evidenceImage_1.normalizeEvidenceImage)(image),
+        originalFilename: "chat-photo.jpg",
+        scope: "general",
+        ownerId: orderId,
+        chatPhoto: true,
+    });
+    return url;
 }
 /** Says that there is a message, not what it says: it shows on a locked phone. */
 function tellOtherSide(order, { kind, room }, from) {

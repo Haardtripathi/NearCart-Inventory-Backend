@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.deleteOldDriverPhotos = deleteOldDriverPhotos;
+exports.deleteOldChatPhotos = deleteOldChatPhotos;
 exports.registerDriverPhotoCleanup = registerDriverPhotoCleanup;
 const client_1 = require("@prisma/client");
 const node_cron_1 = require("node-cron");
@@ -87,12 +88,44 @@ async function deleteOldDriverPhotos(now = new Date()) {
     }
     return deleted;
 }
+/** Photos in order chats are kept as long as the driver's, and longer while someone still needs them. */
+async function deleteOldChatPhotos(now = new Date()) {
+    const photos = await prisma_1.prisma.orderChatMessage.findMany({
+        where: {
+            photoUrl: { not: null },
+            createdAt: { lt: new Date(now.getTime() - env_1.env.DRIVER_PHOTO_RETENTION_DAYS * 24 * 60 * 60_000) },
+            reports: { none: { reviewedAt: null } },
+            chat: { salesOrder: {
+                    evidenceHoldReason: null,
+                    status: { in: ["DELIVERED", "RETURNED", "CANCELLED", "REJECTED"] },
+                    cases: { none: { OR: [{ status: { not: "CLOSED" } }, { closedAt: { gt: new Date(now.getTime() - order_help_service_1.CUSTOMER_REACT_MS) } }] } },
+                } },
+        },
+        select: { id: true, photoUrl: true },
+        orderBy: { createdAt: "asc" },
+        take: BATCH,
+    });
+    let deleted = 0;
+    for (const { id, photoUrl } of photos) {
+        try {
+            if (!(await (0, uploads_service_1.deleteCloudinaryImage)(photoUrl)))
+                continue;
+            await prisma_1.prisma.orderChatMessage.update({ where: { id }, data: { photoUrl: null, body: "Photo (no longer kept)" } });
+            deleted += 1;
+        }
+        catch (error) {
+            console.warn(`[driver-photo-cleanup] Could not delete the photo of chat message ${id}`, error);
+        }
+    }
+    return deleted;
+}
 function registerDriverPhotoCleanup() {
     (0, node_cron_1.schedule)("30 * * * *", () => {
         if (inFlight)
             return;
         inFlight = true;
         deleteOldDriverPhotos()
+            .then(async (count) => count + (await deleteOldChatPhotos()))
             .then((count) => count > 0 && console.log(`[driver-photo-cleanup] Deleted ${count} old photos`))
             .catch((error) => console.warn("[driver-photo-cleanup] Unexpected error", error))
             .finally(() => {

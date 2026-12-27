@@ -580,6 +580,7 @@ async function importMasterCatalogItem(masterItemId, actorUserId, activeOrganiza
                 trackMethod: masterItem.defaultTrackMethod,
                 primaryUnitId: primaryUnit?.id ?? null,
                 imageUrl: masterItem.defaultImageUrl,
+                morePhotos: (0, masterCatalog_1.photoLinks)(masterItem.morePhotos),
                 tags: (0, json_1.toNullableJsonValue)(masterItem.tags),
                 customFields: (0, json_1.toNullableJsonValue)(masterItem.customFieldsTemplate),
                 metadata: (0, json_1.toNullableJsonValue)({

@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.normalizeMasterCatalogAliasValues = normalizeMasterCatalogAliasValues;
 exports.buildMasterItemSearchText = buildMasterItemSearchText;
 exports.parseJsonColumn = parseJsonColumn;
+exports.photoLinks = photoLinks;
 exports.getMasterFoodType = getMasterFoodType;
 exports.getMasterPhotoUrl = getMasterPhotoUrl;
 exports.readMasterBrand = readMasterBrand;
@@ -71,6 +72,11 @@ function parseJsonColumn(value) {
         }
     }
     return parsed;
+}
+/** A photo list from a JSON column. */
+function photoLinks(value) {
+    const parsed = parseJsonColumn(value);
+    return Array.isArray(parsed) ? parsed.filter((url) => typeof url === "string") : [];
 }
 function asRecord(value) {
     const parsed = parseJsonColumn(value);

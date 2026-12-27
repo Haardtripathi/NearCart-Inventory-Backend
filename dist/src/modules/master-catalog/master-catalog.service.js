@@ -140,6 +140,7 @@ function serializeMasterCatalogItem(item, localeContext, options) {
         tags: (0, masterCatalog_1.parseJsonColumn)(item.tags),
         customFieldsTemplate: (0, masterCatalog_1.parseJsonColumn)(item.customFieldsTemplate),
         metadata: (0, masterCatalog_1.parseJsonColumn)(item.metadata),
+        morePhotos: (0, masterCatalog_1.photoLinks)(item.morePhotos),
         category: item.category ? serializeMasterCatalogCategory(item.category, localeContext) : null,
         variantTemplates: variantTemplates.map((variantTemplate) => serializeMasterCatalogVariantTemplate(variantTemplate, localeContext)),
         alreadyImportedProductId: match.product?.productId ?? null,
@@ -871,6 +872,7 @@ async function createMasterCatalogItem(actorUserId, input, localeContext) {
                 allowBackorder: input.allowBackorder ?? false,
                 allowNegativeStock: input.allowNegativeStock ?? false,
                 defaultImageUrl: input.defaultImageUrl?.trim() ?? null,
+                morePhotos: (0, json_1.toNullableJsonValue)(input.morePhotos),
                 tags: (0, json_1.toNullableJsonValue)(input.tags),
                 customFieldsTemplate: (0, json_1.toNullableJsonValue)(input.customFieldsTemplate),
                 metadata: (0, json_1.toNullableJsonValue)(input.metadata),
@@ -931,6 +933,7 @@ async function updateMasterCatalogItem(itemId, actorUserId, input, localeContext
                 ...(input.allowBackorder !== undefined ? { allowBackorder: input.allowBackorder } : {}),
                 ...(input.allowNegativeStock !== undefined ? { allowNegativeStock: input.allowNegativeStock } : {}),
                 ...(input.defaultImageUrl !== undefined ? { defaultImageUrl: input.defaultImageUrl || null } : {}),
+                ...(input.morePhotos !== undefined ? { morePhotos: (0, json_1.toNullableJsonValue)(input.morePhotos) } : {}),
                 ...(input.tags !== undefined ? { tags: (0, json_1.toNullableJsonValue)(input.tags) } : {}),
                 ...(input.customFieldsTemplate !== undefined
                     ? { customFieldsTemplate: (0, json_1.toNullableJsonValue)(input.customFieldsTemplate) }
@@ -945,6 +948,16 @@ async function updateMasterCatalogItem(itemId, actorUserId, input, localeContext
         }
         if (variantTemplates !== undefined) {
             await upsertMasterVariantTemplates(tx, itemId, variantTemplates);
+        }
+        // A size that showed the old main photo follows the new one instead of keeping the old.
+        const oldPhoto = existing.defaultImageUrl;
+        if (input.defaultImageUrl !== undefined && oldPhoto && (input.defaultImageUrl || null) !== oldPhoto) {
+            for (const template of await tx.masterCatalogVariantTemplate.findMany({ where: { masterItemId: itemId } })) {
+                if ((0, masterCatalog_1.getMasterPhotoUrl)(template.metadata) !== oldPhoto)
+                    continue;
+                const { photo: _old, ...metadata } = (0, masterCatalog_1.parseJsonColumn)(template.metadata);
+                await tx.masterCatalogVariantTemplate.update({ where: { id: template.id }, data: { metadata: (0, json_1.toNullableJsonValue)(metadata) } });
+            }
         }
         await rebuildMasterItemSearchText(tx, itemId);
     }, { timeout: 20000, maxWait: 10000 });

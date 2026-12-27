@@ -134,7 +134,7 @@ function sortLines(lines, itemById, shopRows) {
                     twin.item.id === item.id ? "This is in your cart twice" : `It has the same barcode as "${twin.item.canonicalName}"`;
                 return;
             }
-            const line_ = { index, item, template, amounts, variantId: (0, master_catalog_bulk_insert_1.newRowId)(), photo: line.imageUrl ?? null, morePhotos: line.morePhotos ?? [] };
+            const line_ = { index, item, template, amounts, variantId: (0, master_catalog_bulk_insert_1.newRowId)(), photo: line.imageUrl ?? null, morePhotos: line.morePhotos ?? null };
             accepted.push(line_);
             acceptedByKey.set(key, line_);
             if (barcode && !sameBarcode) {
@@ -357,7 +357,9 @@ async function planCart(organizationId, actorUserId, input) {
             ? null
             : ordered.find((line) => line.template?.isDefault) ?? ordered[0];
         // Sizes keep their own main photo; the other photos belong to the product.
-        const morePhotos = Array.from(new Set(ordered.flatMap((line) => line.morePhotos))).slice(0, products_validation_1.MAX_MORE_PHOTOS);
+        const chosen = ordered.flatMap((line) => line.morePhotos ?? []);
+        const useCatalogs = !existing && ordered.every((line) => line.morePhotos === null);
+        const morePhotos = Array.from(new Set(useCatalogs ? (0, masterCatalog_1.photoLinks)(item.morePhotos) : chosen)).slice(0, products_validation_1.MAX_MORE_PHOTOS);
         if (existing && morePhotos.length > 0) {
             morePhotosByExistingId.set(productId, morePhotos);
         }

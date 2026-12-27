@@ -48,6 +48,8 @@ function adminWeb(folder) {
             useDefaults: false,
             directives: {
                 defaultSrc: ["'self'"],
+                // A photo chosen on the computer is read back from the page before it is sent.
+                connectSrc: ["'self'", "blob:"],
                 // React Native's web build writes its styles into the page.
                 styleSrc: ["'self'", "'unsafe-inline'"],
                 imgSrc: ["'self'", "data:", "blob:", "https:"],

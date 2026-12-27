@@ -107,7 +107,9 @@ exports.createMasterCatalogItemSchema = zod_1.z.object({
     trackInventory: zod_1.z.boolean().optional(),
     allowBackorder: zod_1.z.boolean().optional(),
     allowNegativeStock: zod_1.z.boolean().optional(),
-    defaultImageUrl: validation_1.optionalTrimmedString,
+    /** null takes the photo away. */
+    defaultImageUrl: zod_1.z.union([zod_1.z.null(), validation_1.optionalTrimmedString]),
+    morePhotos: zod_1.z.array(zod_1.z.string().trim().url()).max(products_validation_1.MAX_MORE_PHOTOS).optional(),
     tags: zod_1.z.unknown().optional(),
     customFieldsTemplate: zod_1.z.unknown().optional(),
     metadata: zod_1.z.unknown().optional(),

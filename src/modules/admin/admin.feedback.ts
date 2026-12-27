@@ -129,8 +129,13 @@ export async function updateAdminFeedback(adminId: string, id: string, edit: { s
     return newAnswer ? before : null;
   });
   // The answer is saved and stands in the app, whether or not the phone rings.
-  if (answered) void tellSender(answered).catch((error: unknown) => console.warn(`[app-feedback] Could not tell the sender of report ${id} about the answer`, error));
-  return getAdminFeedback(id);
+  const senderTold = answered
+    ? await tellSender(answered).then(() => true, (error: unknown) => {
+        console.warn(`[app-feedback] Could not tell the sender of report ${id} about the answer`, error);
+        return false;
+      })
+    : null;
+  return { ...(await getAdminFeedback(id)), senderTold };
 }
 
 /** Says that there is an answer, not what it says: it shows on a locked phone. */

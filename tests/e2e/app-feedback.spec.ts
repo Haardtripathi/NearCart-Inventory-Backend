@@ -337,11 +337,12 @@ describe("the admin", () => {
 
     const customer = asCustomer();
     const { id } = (await customer.send(report())).body.data;
-    await byAdmin("patch", `/feedback/${id}`, { status: "LOOKING" });
-    await byAdmin("patch", `/feedback/${id}`, { answer: "Thank you!" });
+    expect((await byAdmin("patch", `/feedback/${id}`, { status: "LOOKING" })).body.data.senderTold).toBeNull();
+    expect((await byAdmin("patch", `/feedback/${id}`, { answer: "Thank you!" })).body.data.senderTold).toBe(true);
     await vi.waitFor(() => expect(nearcart.calls).toEqual([{ path: "/api/internal/admin/feedback-answered", body: { customerId: customer.id, feedbackId: id } }]));
     nearcart.down = true;
-    expect((await byAdmin("patch", `/feedback/${id}`, { answer: "Fixed today." })).status).toBe(200);
+    // The admin is told that the phone did not ring.
+    expect(await byAdmin("patch", `/feedback/${id}`, { answer: "Fixed today." })).toMatchObject({ status: 200, body: { data: { senderTold: false } } });
     expect((await customer.mine())[0]!.answer).toBe("Fixed today.");
     expect(answers()).toHaveLength(1);
   });

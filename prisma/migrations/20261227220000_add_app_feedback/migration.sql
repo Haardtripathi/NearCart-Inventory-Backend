@@ -1,5 +1,5 @@
--- Problems and ideas sent from the apps. Only adds two tables, so it can run while the old code is live.
-CREATE TABLE "AppFeedback" (
+-- Problems and ideas sent from the apps. Only adds two tables, so it can run while the old code is live. Safe to run again.
+CREATE TABLE IF NOT EXISTS "AppFeedback" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "source" TEXT NOT NULL,
     "reporterId" TEXT NOT NULL,
@@ -22,7 +22,7 @@ CREATE TABLE "AppFeedback" (
     "updatedAt" DATETIME NOT NULL
 );
 
-CREATE TABLE "AppFeedbackPhoto" (
+CREATE TABLE IF NOT EXISTS "AppFeedbackPhoto" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "source" TEXT NOT NULL,
     "reporterId" TEXT NOT NULL,
@@ -33,10 +33,10 @@ CREATE TABLE "AppFeedbackPhoto" (
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT "AppFeedbackPhoto_feedbackId_fkey" FOREIGN KEY ("feedbackId") REFERENCES "AppFeedback" ("id") ON DELETE SET NULL ON UPDATE CASCADE
 );
-CREATE INDEX "AppFeedback_source_reporterId_createdAt_idx" ON "AppFeedback"("source", "reporterId", "createdAt");
-CREATE INDEX "AppFeedback_status_createdAt_idx" ON "AppFeedback"("status", "createdAt");
-CREATE INDEX "AppFeedback_createdAt_idx" ON "AppFeedback"("createdAt");
-CREATE UNIQUE INDEX "AppFeedback_source_reporterId_clientRequestId_key" ON "AppFeedback"("source", "reporterId", "clientRequestId");
-CREATE INDEX "AppFeedbackPhoto_feedbackId_position_idx" ON "AppFeedbackPhoto"("feedbackId", "position");
-CREATE INDEX "AppFeedbackPhoto_source_reporterId_createdAt_idx" ON "AppFeedbackPhoto"("source", "reporterId", "createdAt");
-CREATE INDEX "AppFeedbackPhoto_discardedAt_idx" ON "AppFeedbackPhoto"("discardedAt");
+CREATE INDEX IF NOT EXISTS "AppFeedback_source_reporterId_createdAt_idx" ON "AppFeedback"("source", "reporterId", "createdAt");
+CREATE INDEX IF NOT EXISTS "AppFeedback_status_createdAt_idx" ON "AppFeedback"("status", "createdAt");
+CREATE INDEX IF NOT EXISTS "AppFeedback_createdAt_idx" ON "AppFeedback"("createdAt");
+CREATE UNIQUE INDEX IF NOT EXISTS "AppFeedback_source_reporterId_clientRequestId_key" ON "AppFeedback"("source", "reporterId", "clientRequestId");
+CREATE INDEX IF NOT EXISTS "AppFeedbackPhoto_feedbackId_position_idx" ON "AppFeedbackPhoto"("feedbackId", "position");
+CREATE INDEX IF NOT EXISTS "AppFeedbackPhoto_source_reporterId_createdAt_idx" ON "AppFeedbackPhoto"("source", "reporterId", "createdAt");
+CREATE INDEX IF NOT EXISTS "AppFeedbackPhoto_discardedAt_idx" ON "AppFeedbackPhoto"("discardedAt");

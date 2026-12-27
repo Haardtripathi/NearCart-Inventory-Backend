@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.deviceTokenSchema = exports.optionalLongitudeSchema = exports.optionalLatitudeSchema = exports.languageCodeSchema = exports.idParamSchema = exports.optionalDateInputSchema = exports.dateInputSchema = exports.clearableDecimalSchema = exports.optionalDecimalInputSchema = exports.decimalInputSchema = exports.paginationQuerySchema = exports.optionalJsonSchema = exports.jsonValueSchema = exports.clearable = exports.optionalEmailSchema = exports.strictBooleanQueryParam = exports.gstinSchema = exports.fssaiSchema = exports.upiIdSchema = exports.nullableTrimmedString = exports.optionalTrimmedString = exports.trimmedString = void 0;
+exports.deviceTokenSchema = exports.optionalLongitudeSchema = exports.optionalLatitudeSchema = exports.languageCodeSchema = exports.idParamSchema = exports.optionalDateInputSchema = exports.optionalShopPhoneSchema = exports.dateInputSchema = exports.clearableDecimalSchema = exports.optionalDecimalInputSchema = exports.clearablePriceSchema = exports.optionalPriceInputSchema = exports.priceInputSchema = exports.decimalInputSchema = exports.paginationQuerySchema = exports.optionalJsonSchema = exports.jsonValueSchema = exports.clearable = exports.optionalEmailSchema = exports.strictBooleanQueryParam = exports.gstinSchema = exports.fssaiSchema = exports.upiIdSchema = exports.nullableTrimmedString = exports.optionalTrimmedString = exports.trimmedString = void 0;
 exports.uniqueLanguageArraySchema = uniqueLanguageArraySchema;
 const client_1 = require("@prisma/client");
 const zod_1 = require("zod");
@@ -99,10 +99,16 @@ exports.decimalInputSchema = zod_1.z
     .refine((value) => !(Math.abs(Number(value)) > MAX_DECIMAL_INPUT), {
     message: "That number is too large. Check the quantity and price.",
 });
+/** Money on a price tag: whole paise, so a bill never carries a fraction of one. */
+exports.priceInputSchema = exports.decimalInputSchema.transform((value) => Math.round(Number(value) * 100 + 1e-6) / 100);
+exports.optionalPriceInputSchema = exports.priceInputSchema.optional();
+exports.clearablePriceSchema = orCleared(exports.optionalPriceInputSchema, null);
 exports.optionalDecimalInputSchema = exports.decimalInputSchema.optional();
 /** As `clearable`, for amounts: an emptied one becomes null. */
 exports.clearableDecimalSchema = orCleared(exports.optionalDecimalInputSchema, null);
 exports.dateInputSchema = zod_1.z.coerce.date();
+/** A shop's own number: customers and drivers call it, so a landline is fine but a note is not. */
+exports.optionalShopPhoneSchema = exports.optionalTrimmedString.refine((value) => value === undefined || (/^\+?[\d\s\-().]+$/.test(value) && /^\d{10,13}$/.test(value.replace(/\D/g, ""))), { message: "Enter a valid phone number with 10 digits" });
 exports.optionalDateInputSchema = zod_1.z.coerce.date().optional();
 exports.idParamSchema = zod_1.z.object({
     id: zod_1.z.string().trim().min(1),

@@ -10,6 +10,7 @@ const prisma_1 = require("../../config/prisma");
 const ApiError_1 = require("../../utils/ApiError");
 const localization_1 = require("../../utils/localization");
 const pagination_1 = require("../../utils/pagination");
+const freeSlug_1 = require("../../utils/freeSlug");
 const slug_1 = require("../../utils/slug");
 const translations_1 = require("../../utils/translations");
 const autoTranslate_1 = require("../../utils/autoTranslate");
@@ -88,12 +89,18 @@ async function createBrand(organizationId, actorUserId, input, localeContext) {
         baseName: input.name,
         existingTranslations: input.translations,
     });
+    const slug = await (0, freeSlug_1.freeSlug)({
+        kind: "brand",
+        name: input.name,
+        slug: input.slug,
+        findOwners: (base) => prisma_1.prisma.brand.findMany({ where: (0, freeSlug_1.slugOwnersWhere)(organizationId, base), select: freeSlug_1.slugOwnerSelect }),
+    });
     const brand = await prisma_1.prisma.$transaction(async (tx) => {
         const created = await tx.brand.create({
             data: {
                 organizationId,
                 name: input.name.trim(),
-                slug: (0, slug_1.slugify)(input.slug ?? input.name),
+                slug,
                 isActive: input.isActive ?? true,
             },
         });

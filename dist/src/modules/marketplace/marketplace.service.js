@@ -715,6 +715,8 @@ async function checkMarketplaceAvailability(organizationId, input, options = {})
     const serializedProductCache = new Map();
     // Loose goods: two lines (1 kg and 500 g) come from one heap, so the second gets what the first left.
     const heapLeft = new Map();
+    /** The same size can come in more than one line: together they must fit the stock and the limit. */
+    const takenAbove = new Map();
     const items = input.items.map((item) => {
         const product = productMap.get(item.productId);
         if (!product) {
@@ -781,7 +783,8 @@ async function checkMarketplaceAvailability(organizationId, input, options = {})
             serializedProductCache.set(product.id, serializedProduct);
         }
         const serializedVariant = serializeMarketplaceVariant(resolvedVariant, product.maxPerOrder, localeContext, metadata);
-        let availableQuantity = serializedVariant.stock.availableQty;
+        const takenBefore = takenAbove.get(resolvedVariant.id) ?? 0;
+        let availableQuantity = Math.max(0, serializedVariant.stock.availableQty - takenBefore);
         const heapId = resolvedVariant.stockVariantId ?? resolvedVariant.id;
         const heap = resolvedVariant.trackInventory && product.variants.some((variant) => variant.stockVariantId === heapId)
             ? product.variants.find((variant) => variant.id === heapId)?.balances[0]
@@ -794,6 +797,7 @@ async function checkMarketplaceAvailability(organizationId, input, options = {})
         const quantityAccepted = Math.min(item.quantity, availableQuantity);
         if (heap)
             heapLeft.set(heapId, left - quantityAccepted * share);
+        takenAbove.set(resolvedVariant.id, takenBefore + quantityAccepted);
         const status = availableQuantity <= 0
             ? "OUT_OF_STOCK"
             : quantityAccepted < item.quantity
@@ -812,7 +816,7 @@ async function checkMarketplaceAvailability(organizationId, input, options = {})
             reason: status === "OUT_OF_STOCK"
                 ? "Item is currently out of stock"
                 : status === "INSUFFICIENT_STOCK"
-                    ? availableQuantity === product.maxPerOrder ? `At most ${availableQuantity} per order` : "Requested quantity exceeds current stock"
+                    ? availableQuantity + takenBefore === product.maxPerOrder ? `At most ${product.maxPerOrder} per order` : "Requested quantity exceeds current stock"
                     : null,
             product: serializedProduct,
         };

@@ -19,8 +19,8 @@ const variantInputSchema = zod_1.z.object({
     barcode: validation_1.optionalTrimmedString,
     attributes: zod_1.z.unknown().optional(),
     costPrice: validation_1.decimalInputSchema,
-    sellingPrice: validation_1.decimalInputSchema,
-    mrp: validation_1.optionalDecimalInputSchema,
+    sellingPrice: validation_1.priceInputSchema,
+    mrp: validation_1.optionalPriceInputSchema,
     reorderLevel: validation_1.optionalDecimalInputSchema,
     minStockLevel: validation_1.optionalDecimalInputSchema,
     maxStockLevel: validation_1.optionalDecimalInputSchema,
@@ -127,7 +127,7 @@ exports.looseSizesSchema = zod_1.z.object({
     sizes: zod_1.z.array(zod_1.z.number().min(0.05).max(50).multipleOf(0.001)).max(8),
 });
 exports.changePricesSchema = zod_1.z.object({
-    prices: zod_1.z.array(zod_1.z.object({ variantId: validation_1.trimmedString, sellingPrice: validation_1.decimalInputSchema.transform(Number) })).min(1).max(200),
+    prices: zod_1.z.array(zod_1.z.object({ variantId: validation_1.trimmedString, sellingPrice: validation_1.priceInputSchema })).min(1).max(200),
 });
 exports.updateProductSchema = productBaseSchema.partial().extend({
     categoryId: clearableText,
@@ -144,7 +144,7 @@ exports.updateVariantSchema = variantInputSchema.partial().extend({
     barcode: clearableText,
     unitId: clearableText,
     imageUrl: clearableText,
-    mrp: validation_1.clearableDecimalSchema,
+    mrp: validation_1.clearablePriceSchema,
     reorderLevel: validation_1.clearableDecimalSchema,
     minStockLevel: validation_1.clearableDecimalSchema,
     maxStockLevel: validation_1.clearableDecimalSchema,

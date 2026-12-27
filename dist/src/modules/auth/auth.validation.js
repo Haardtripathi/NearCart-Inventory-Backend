@@ -8,7 +8,7 @@ const branchInputSchema = zod_1.z.object({
     code: validation_1.optionalTrimmedString, // Optional - not all small stores have branch codes
     name: validation_1.trimmedString,
     type: zod_1.z.nativeEnum(client_1.BranchType),
-    phone: validation_1.optionalTrimmedString,
+    phone: validation_1.optionalShopPhoneSchema,
     email: validation_1.optionalEmailSchema,
     addressLine1: validation_1.optionalTrimmedString,
     addressLine2: validation_1.optionalTrimmedString,
@@ -40,7 +40,7 @@ exports.registerOrganizationOwnerSchema = zod_1.z.object({
     name: validation_1.trimmedString,
     slug: validation_1.optionalTrimmedString,
     legalName: validation_1.optionalTrimmedString,
-    phone: validation_1.optionalTrimmedString,
+    phone: validation_1.optionalShopPhoneSchema,
     organizationEmail: validation_1.optionalEmailSchema,
     currencyCode: validation_1.optionalTrimmedString,
     timezone: validation_1.optionalTrimmedString,

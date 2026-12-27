@@ -11,6 +11,7 @@ const prisma_1 = require("../../config/prisma");
 const ApiError_1 = require("../../utils/ApiError");
 const localization_1 = require("../../utils/localization");
 const pagination_1 = require("../../utils/pagination");
+const freeSlug_1 = require("../../utils/freeSlug");
 const slug_1 = require("../../utils/slug");
 const guards_1 = require("../../utils/guards");
 const json_1 = require("../../utils/json");
@@ -197,13 +198,19 @@ async function createCategory(organizationId, actorUserId, input, localeContext)
         baseDescription: input.description,
         existingTranslations: input.translations,
     });
+    const slug = await (0, freeSlug_1.freeSlug)({
+        kind: "category",
+        name: input.name,
+        slug: input.slug,
+        findOwners: (base) => prisma_1.prisma.category.findMany({ where: (0, freeSlug_1.slugOwnersWhere)(organizationId, base), select: freeSlug_1.slugOwnerSelect }),
+    });
     const category = await prisma_1.prisma.$transaction(async (tx) => {
         const created = await tx.category.create({
             data: {
                 organizationId,
                 parentId: input.parentId ?? null,
                 name: input.name.trim(),
-                slug: (0, slug_1.slugify)(input.slug ?? input.name),
+                slug,
                 description: input.description ?? null,
                 isActive: input.isActive ?? true,
                 sortOrder: input.sortOrder ?? 0,

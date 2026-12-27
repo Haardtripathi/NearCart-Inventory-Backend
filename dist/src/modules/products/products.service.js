@@ -19,6 +19,7 @@ const ApiError_1 = require("../../utils/ApiError");
 const guards_1 = require("../../utils/guards");
 const localization_1 = require("../../utils/localization");
 const pagination_1 = require("../../utils/pagination");
+const freeSlug_1 = require("../../utils/freeSlug");
 const slug_1 = require("../../utils/slug");
 const translations_1 = require("../../utils/translations");
 const json_1 = require("../../utils/json");
@@ -475,7 +476,12 @@ async function createProduct(organizationId, actorUserId, input, localeContext) 
         skipAutoTranslate: input.skipAutoTranslate,
     });
     const normalizedVariants = await enrichVariantPayloadTranslations(organizationId, normalizeVariantPayload(input.name, computedHasVariants, rawVariants), input.skipAutoTranslate);
-    const slug = (0, slug_1.slugify)(input.slug ?? input.name);
+    const slug = await (0, freeSlug_1.freeSlug)({
+        kind: "product",
+        name: input.name,
+        slug: input.slug,
+        findOwners: (base) => prisma_1.prisma.product.findMany({ where: (0, freeSlug_1.slugOwnersWhere)(organizationId, base), select: freeSlug_1.slugOwnerSelect }),
+    });
     const categorySlug = input.categoryId && input.foodType === undefined
         ? (await prisma_1.prisma.category.findUnique({ where: { id: input.categoryId }, select: { slug: true } }))?.slug
         : null;

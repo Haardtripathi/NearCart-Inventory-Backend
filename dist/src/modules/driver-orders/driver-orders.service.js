@@ -479,7 +479,7 @@ async function resolveDriverAcceptance(orders) {
 async function acceptDriverOrder(driverId, orderId) {
     const order = await findAssignedOrder(driverId, orderId);
     if (order.status !== client_1.SalesOrderStatus.READY) {
-        throw ApiError_1.ApiError.badRequest("Only orders waiting for pickup can be accepted");
+        throw ApiError_1.ApiError.badRequest(order.status === client_1.SalesOrderStatus.CANCELLED ? "This order was cancelled. You don't need to go." : "Only orders waiting for pickup can be accepted");
     }
     const orders = order.deliveryTripId
         ? await prisma_1.prisma.salesOrder.findMany({

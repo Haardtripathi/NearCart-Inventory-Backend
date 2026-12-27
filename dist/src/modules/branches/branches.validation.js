@@ -13,7 +13,7 @@ exports.createBranchSchema = zod_1.z.object({
     code: validation_1.optionalTrimmedString, // Auto-generated if not provided
     name: validation_1.trimmedString,
     type: zod_1.z.nativeEnum(client_1.BranchType),
-    phone: validation_1.optionalTrimmedString,
+    phone: validation_1.optionalShopPhoneSchema,
     email: validation_1.optionalEmailSchema,
     addressLine1: validation_1.optionalTrimmedString,
     addressLine2: validation_1.optionalTrimmedString,

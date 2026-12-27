@@ -106,7 +106,7 @@ async function assertNotRemovingLastActiveOrgAdmin(organizationId, membershipId,
         },
     });
     if (remainingActiveOrgAdmins === 0) {
-        throw ApiError_1.ApiError.conflict("Each organization needs at least one active org admin");
+        throw ApiError_1.ApiError.conflict("A shop needs at least one owner. Make someone else an owner first.");
     }
 }
 async function resolveBranchMap(organizationId, memberships) {

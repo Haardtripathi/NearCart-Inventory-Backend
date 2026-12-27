@@ -4,6 +4,7 @@ exports.importMasterCatalogCartSchema = exports.masterCatalogBarcodeParamsSchema
 const client_1 = require("@prisma/client");
 const zod_1 = require("zod");
 const validation_1 = require("../../utils/validation");
+const products_validation_1 = require("../products/products.validation");
 const localizedNameSchema = zod_1.z.object({
     language: validation_1.languageCodeSchema,
     name: validation_1.trimmedString,
@@ -197,6 +198,9 @@ exports.importMasterCatalogCartSchema = zod_1.z.object({
         mrp: cartAmountSchema,
         costPrice: cartAmountSchema,
         openingStock: cartAmountSchema,
+        // The shop's own photos, instead of and next to the catalog's one.
+        imageUrl: zod_1.z.string().trim().url().nullable().optional(),
+        morePhotos: zod_1.z.array(zod_1.z.string().trim().url()).max(products_validation_1.MAX_MORE_PHOTOS).optional(),
     }))
         .min(1, "Your cart is empty")
         .max(200, "Add up to 200 products at a time"),

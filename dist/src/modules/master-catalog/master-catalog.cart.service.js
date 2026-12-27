@@ -11,6 +11,7 @@ const prismaErrors_1 = require("../../utils/prismaErrors");
 const slug_1 = require("../../utils/slug");
 const audit_service_1 = require("../audit/audit.service");
 const marketplace_metadata_cache_1 = require("../marketplace/marketplace-metadata.cache");
+const products_validation_1 = require("../products/products.validation");
 const master_catalog_bulk_insert_1 = require("./master-catalog.bulk-insert");
 const master_catalog_shop_products_1 = require("./master-catalog.shop-products");
 const MAX_ATTEMPTS = 5;
@@ -133,7 +134,7 @@ function sortLines(lines, itemById, shopRows) {
                     twin.item.id === item.id ? "This is in your cart twice" : `It has the same barcode as "${twin.item.canonicalName}"`;
                 return;
             }
-            const line_ = { index, item, template, amounts, variantId: (0, master_catalog_bulk_insert_1.newRowId)() };
+            const line_ = { index, item, template, amounts, variantId: (0, master_catalog_bulk_insert_1.newRowId)(), photo: line.imageUrl ?? null, morePhotos: line.morePhotos ?? [] };
             accepted.push(line_);
             acceptedByKey.set(key, line_);
             if (barcode && !sameBarcode) {
@@ -342,6 +343,7 @@ async function planCart(organizationId, actorUserId, input) {
     const ledger = [];
     const freedBarcodeVariantIds = [];
     const productIdsGettingSizes = [];
+    const morePhotosByExistingId = new Map();
     const usedBarcodes = new Set();
     const referenceId = (0, numbering_1.generateDocumentNumber)("OPEN");
     for (const [item, itemLines] of linesByItem) {
@@ -354,6 +356,11 @@ async function planCart(organizationId, actorUserId, input) {
         const defaultLine = productRows.some((row) => row.variantId && row.isDefault)
             ? null
             : ordered.find((line) => line.template?.isDefault) ?? ordered[0];
+        // Sizes keep their own main photo; the other photos belong to the product.
+        const morePhotos = Array.from(new Set(ordered.flatMap((line) => line.morePhotos))).slice(0, products_validation_1.MAX_MORE_PHOTOS);
+        if (existing && morePhotos.length > 0) {
+            morePhotosByExistingId.set(productId, morePhotos);
+        }
         if (!existing) {
             products.push({
                 id: productId,
@@ -374,7 +381,8 @@ async function planCart(organizationId, actorUserId, input) {
                 allowNegativeStock: item.allowNegativeStock,
                 trackMethod: item.defaultTrackMethod,
                 primaryUnitId,
-                imageUrl: item.defaultImageUrl ?? (0, masterCatalog_1.getMasterPhotoUrl)(defaultLine?.template?.metadata),
+                imageUrl: defaultLine?.photo ?? item.defaultImageUrl ?? (0, masterCatalog_1.getMasterPhotoUrl)(defaultLine?.template?.metadata),
+                morePhotos: morePhotos.length > 0 ? morePhotos : undefined,
                 tags: (0, masterCatalog_1.parseJsonColumn)(item.tags),
                 customFields: (0, masterCatalog_1.parseJsonColumn)(item.customFieldsTemplate),
                 metadata: { importedFromMasterCatalog: true, masterCatalogItemId: item.id },
@@ -418,7 +426,7 @@ async function planCart(organizationId, actorUserId, input) {
                 unitId: unitId(template?.unitCode) ?? primaryUnitId,
                 isDefault: line === defaultLine,
                 isActive: true,
-                imageUrl: (0, masterCatalog_1.getMasterPhotoUrl)(template?.metadata) ?? item.defaultImageUrl,
+                imageUrl: line.photo ?? (0, masterCatalog_1.getMasterPhotoUrl)(template?.metadata) ?? item.defaultImageUrl,
                 metadata: template ? { masterCatalogVariantTemplateId: template.id } : undefined,
                 // Sizes are listed oldest first.
                 createdAt: new Date(now.getTime() + position),
@@ -493,6 +501,12 @@ async function planCart(organizationId, actorUserId, input) {
                 where: { id: { in: productIdsGettingSizes } },
                 data: { hasVariants: true, productType: client_1.ProductType.VARIABLE, updatedById: actorUserId },
             });
+        }
+        for (const [id, photos] of morePhotosByExistingId) {
+            const product = await tx.product.findUniqueOrThrow({ where: { id }, select: { morePhotos: true } });
+            const before = Array.isArray(product.morePhotos) ? product.morePhotos.filter((url) => typeof url === "string") : [];
+            const all = Array.from(new Set([...before, ...photos])).slice(0, products_validation_1.MAX_MORE_PHOTOS);
+            await tx.product.update({ where: { id }, data: { morePhotos: all, updatedById: actorUserId } });
         }
         await (0, master_catalog_bulk_insert_1.insertRows)(tx, "Category", refs.categories);
         await (0, master_catalog_bulk_insert_1.insertRows)(tx, "CategoryTranslation", refs.categoryTranslations);

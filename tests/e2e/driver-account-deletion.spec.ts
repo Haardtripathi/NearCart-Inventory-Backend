@@ -16,8 +16,8 @@ import { weekStartOf } from "../../src/modules/goods-payments/driver-weeks.servi
 import type { TestDriver } from "../helpers/driver";
 import { areaMaker, asDriver, asShop, createShop, newDriver, readyOrder, row } from "../helpers/goods-payment";
 
-// Madurai — dedicated to this file (every geo spec has its own far-apart city).
-const nextArea = areaMaker({ lat: 9.9252, lng: 78.1198 });
+// In the sea south of India, this file only: areas run 40 km east each, and those of goods-payment.spec.ts reach Madurai.
+const nextArea = areaMaker({ lat: 5.5, lng: 78.1198 });
 // What setupVerifiedDriver registers with.
 const PASSWORD = "DriverPass123!";
 

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.licenceEndedMessage = exports.isPedalCycle = exports.NO_PLATE = exports.dayText = exports.todayInIndia = void 0;
+exports.licenceEndedMessage = exports.hasAllPapers = exports.isPedalCycle = exports.NO_PLATE = exports.dayText = exports.todayInIndia = void 0;
 exports.isoDate = isoDate;
 exports.licenceState = licenceState;
 /** Until when a driving licence counts. The date is text: read from a photo, or typed by the driver. */
@@ -26,6 +26,9 @@ exports.dayText = dayText;
 exports.NO_PLATE = "No number plate";
 const isPedalCycle = (vehicleType) => /cycle/i.test(vehicleType) && !/motor/i.test(vehicleType);
 exports.isPedalCycle = isPedalCycle;
+/** Every photo this driver has to give is here. */
+const hasAllPapers = (driver) => Boolean(driver.vehiclePhotoUrl && (driver.licensePhotoUrl || (0, exports.isPedalCycle)(driver.vehicleType)));
+exports.hasAllPapers = hasAllPapers;
 /** null: no date we can read (nobody is stopped for that), or a vehicle without a licence. */
 function licenceState(driver, now = new Date()) {
     const endsOn = isoDate(driver.licenseExpiry);

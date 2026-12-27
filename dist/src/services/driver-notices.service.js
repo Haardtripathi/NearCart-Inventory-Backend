@@ -4,6 +4,7 @@ exports.tellAdminsAboutWaitingDriver = tellAdminsAboutWaitingDriver;
 exports.tellAdminsAboutChangedDriver = tellAdminsAboutChangedDriver;
 exports.tellAdminsAboutUncheckedPhoto = tellAdminsAboutUncheckedPhoto;
 exports.tellOtherPhones = tellOtherPhones;
+exports.tellAdminsAboutPapers = tellAdminsAboutPapers;
 exports.tellDriverAboutDecision = tellDriverAboutDecision;
 const prisma_1 = require("../config/prisma");
 const mailer_1 = require("../utils/mailer");
@@ -28,7 +29,7 @@ async function tellAdminsAboutWaitingDriver(driver, shopName) {
         `Phone: ${driver.phone}`,
         `Vehicle: ${driver.vehicleType}, ${driver.vehicleNumber}`,
         ...(shopName ? [`Joined with a store code from ${shopName}.`] : []),
-        "Open Verify drivers in the NearCart Partner app, or Drivers on the shop website, to decide.",
+        "Open NearCart Admin to decide.",
     ];
     for (const admin of admins) {
         await (0, mailer_1.sendMail)({ to: admin.email, subject: title, ...(0, mailer_1.renderNoticeEmail)({ heading: title, lines }) }).catch(warn(`Could not email an admin about waiting driver ${driver.id}`));
@@ -38,15 +39,18 @@ async function tellAdminsAboutWaitingDriver(driver, shopName) {
 async function tellAdminsAboutChangedDriver(before, vehicle) {
     await (0, push_notification_service_1.sendPushToAdmins)({
         title: `${before.fullName} has a new vehicle`,
-        body: `${vehicle}. Before: ${before.vehicleType} ${before.vehicleNumber}. A new photo comes under Drivers.`,
+        body: `${vehicle}. Before: ${before.vehicleType} ${before.vehicleNumber}. A new photo comes soon.`,
         data: { type: "DRIVER_WAITING", driverId: before.id },
     }).catch(warn(`Could not push about the new vehicle of driver ${before.id}`));
 }
-/** The photo reader is down, so only a person can look at this one. */
+/** The photo reader is down, so only a person can look at this one. Nobody new: they get one alert when all their papers are there. */
 async function tellAdminsAboutUncheckedPhoto(driver, what) {
+    const current = await prisma_1.prisma.driver.findUnique({ where: { id: driver.id }, select: { status: true } }).catch(() => null);
+    if (current?.status === "PENDING_VERIFICATION")
+        return;
     await (0, push_notification_service_1.sendPushToAdmins)({
         title: `Look at a photo from ${driver.fullName}`,
-        body: `The automatic check is down. Open Drivers to see the new ${what} photo${what === "licence" ? " and set until when it is valid" : ""}.`,
+        body: `The automatic check is down. Look at the new ${what} photo${what === "licence" ? " and type until when it is valid" : ""}.`,
         data: { type: "DRIVER_WAITING", driverId: driver.id },
     }).catch(warn(`Could not push about the ${what} photo of driver ${driver.id}`));
 }
@@ -62,12 +66,25 @@ function tellOtherPhones(tokens) {
         channelId: "order_alert",
     }).catch(warn("Could not push about a login on another phone"));
 }
+/** A waiting driver sent papers: all of them for the first time, or a new one after "please fix this". */
+async function tellAdminsAboutPapers(driver, asked) {
+    await (0, push_notification_service_1.sendPushToAdmins)({
+        title: asked ? `${driver.fullName} sent new papers` : `${driver.fullName} added their photos`,
+        body: asked ? `You asked: ${asked}` : "Everything is there. Tap to check it and approve.",
+        data: { type: asked ? "DRIVER_FIXED" : "DRIVER_PAPERS", driverId: driver.id },
+    }).catch(warn(`Could not push about the papers of driver ${driver.id}`));
+}
 /** Tells a driver what the admin decided, on their phone and by email. */
-async function tellDriverAboutDecision(driver, decision) {
+async function tellDriverAboutDecision(driver, decision, reason) {
     const messages = {
-        APPROVED: ["You're approved", "Log in to NearCart Driver, add your photos, and start delivering."],
+        ASK_FIX: ["Fix one thing in your sign-up", `${reason ?? ""} Log in to NearCart Driver to send it again.`.trim()],
+        REJECTED: ["Your driver sign-up wasn't approved", reason ? `Reason: ${reason}` : "Contact NearCart support to find out why."],
+        APPROVED: ["You're approved", "Log in to NearCart Driver and start delivering."],
         ACTIVE_AGAIN: ["Your driver account works again", "Log in to NearCart Driver to start delivering."],
-        SUSPENDED: ["Your driver account is suspended", "You can't log in or get orders for now. Contact NearCart support to find out why."],
+        SUSPENDED: [
+            "Your driver account is suspended",
+            `You can't log in or get orders for now. ${reason ? `Reason: ${reason}` : "Contact NearCart support to find out why."}`,
+        ],
     };
     const [title, body] = messages[decision];
     void (0, push_notification_service_1.sendPushToDriver)(driver.id, { title, body, data: { type: "DRIVER_ACCOUNT" }, channelId: "order_alert" }).catch(warn(`Could not push the decision to driver ${driver.id}`));

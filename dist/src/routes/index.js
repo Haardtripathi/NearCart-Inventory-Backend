@@ -4,6 +4,7 @@ exports.apiRouter = void 0;
 const express_1 = require("express");
 const ApiResponse_1 = require("../utils/ApiResponse");
 const auth_route_1 = require("../modules/auth/auth.route");
+const admin_route_1 = require("../modules/admin/admin.route");
 const meta_route_1 = require("../modules/meta/meta.route");
 const platform_route_1 = require("../modules/platform/platform.route");
 const organizations_route_1 = require("../modules/organizations/organizations.route");
@@ -53,6 +54,7 @@ exports.apiRouter.get("/health", (_req, res) => {
 });
 exports.apiRouter.use("/auth", auth_route_1.authRouter);
 exports.apiRouter.use("/meta", meta_route_1.metaRouter);
+exports.apiRouter.use("/admin", auth_middleware_1.authenticate, (0, auth_middleware_1.requireRoles)(client_1.UserRole.SUPER_ADMIN), admin_route_1.adminRouter);
 exports.apiRouter.use("/platform/area-requests", auth_middleware_1.authenticate, (0, auth_middleware_1.requireRoles)(client_1.UserRole.SUPER_ADMIN), area_requests_route_1.areaRequestsRouter);
 exports.apiRouter.use("/platform/review-reports", auth_middleware_1.authenticate, (0, auth_middleware_1.requireRoles)(client_1.UserRole.SUPER_ADMIN), review_reports_route_1.reviewReportsRouter);
 exports.apiRouter.use("/platform/chat-reports", auth_middleware_1.authenticate, (0, auth_middleware_1.requireRoles)(client_1.UserRole.SUPER_ADMIN), order_chat_route_1.orderChatReportsRouter);

@@ -9,6 +9,7 @@ const cors_1 = __importDefault(require("cors"));
 const express_1 = __importDefault(require("express"));
 const helmet_1 = __importDefault(require("helmet"));
 const morgan_1 = __importDefault(require("morgan"));
+const adminWeb_1 = require("./adminWeb");
 const env_1 = require("./config/env");
 const error_middleware_1 = require("./middlewares/error.middleware");
 const notFound_middleware_1 = require("./middlewares/notFound.middleware");
@@ -28,18 +29,19 @@ const configuredCorsOrigins = env_1.env.CORS_ORIGIN.split(",")
 // CORS-blocked anything not on that exact list even though this only ever runs in development.
 // Mirrors NearCart/backend's src/config/cors.ts, which already solved this the same way.
 const localOriginPattern = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+if (env_1.env.ADMIN_WEB_DIR)
+    exports.app.use("/admin", (0, adminWeb_1.adminWeb)(env_1.env.ADMIN_WEB_DIR));
 exports.app.use((0, helmet_1.default)());
-exports.app.use((0, cors_1.default)({
-    origin(origin, callback) {
-        const isAllowedLocalOrigin = env_1.env.NODE_ENV !== "production" && localOriginPattern.test(origin ?? "");
-        if (!origin || configuredCorsOrigins.includes(origin) || isAllowedLocalOrigin) {
-            callback(null, true);
-            return;
-        }
-        callback(new Error(`Origin ${origin} is not allowed by CORS`));
-    },
-    credentials: true,
-    exposedHeaders: [jwt_1.RENEWED_TOKEN_HEADER, "Date"],
+exports.app.use((0, cors_1.default)((request, done) => {
+    const origin = request.headers.origin;
+    const isAllowedLocalOrigin = env_1.env.NODE_ENV !== "production" && localOriginPattern.test(origin ?? "");
+    // The Admin website is served from here, and a browser names the origin on its POSTs too.
+    const isOwnPage = Boolean(env_1.env.ADMIN_WEB_DIR) && origin?.replace(/^https?:\/\//, "") === request.headers.host;
+    if (!origin || configuredCorsOrigins.includes(origin) || isAllowedLocalOrigin || isOwnPage) {
+        done(null, { origin: true, credentials: true, exposedHeaders: [jwt_1.RENEWED_TOKEN_HEADER, "Date"] });
+        return;
+    }
+    done(new Error(`Origin ${origin} is not allowed by CORS`));
 }));
 // Only log API traffic. The server is on a public IP, so internet-wide scanners (e.g. bots
 // brute-forcing Synology NAS logins at /webapi/entry.cgi) flood the log with 404s.

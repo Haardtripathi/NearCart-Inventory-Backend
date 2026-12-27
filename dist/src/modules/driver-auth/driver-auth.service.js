@@ -46,13 +46,26 @@ class DriverStatusError extends Error {
     // driver-auth.controller.ts) — an older client that doesn't know this field exists just ignores
     // it, same login-rejected UX as before.
     verificationToken;
-    constructor(code, message, verificationToken) {
+    /** For the "waiting" screen: what the admin asked to fix, and what is still missing. */
+    waiting;
+    constructor(code, message, verificationToken, waiting) {
         super(message);
         this.code = code;
         this.verificationToken = verificationToken;
+        this.waiting = waiting;
     }
 }
 exports.DriverStatusError = DriverStatusError;
+/** The clients know two codes; a refused sign-up is told apart by its words. */
+function lockedOut(driver) {
+    if (driver.status === client_1.DriverStatus.REJECTED) {
+        return new DriverStatusError("DRIVER_SUSPENDED", `NearCart didn't approve your sign-up.${driver.reviewNote ? ` Reason: ${driver.reviewNote}` : ""}`);
+    }
+    if (driver.status === client_1.DriverStatus.SUSPENDED) {
+        return new DriverStatusError("DRIVER_SUSPENDED", `Your driver account has been suspended.${driver.reviewNote ? ` Reason: ${driver.reviewNote}` : ""}`);
+    }
+    return null;
+}
 function normalizeEmail(email) {
     return email ? email.trim().toLowerCase() : undefined;
 }
@@ -157,9 +170,9 @@ async function loginDriver(input) {
     if (!passwordMatches) {
         throw ApiError_1.ApiError.unauthorized("Invalid phone/email or password");
     }
-    if (driver.status === client_1.DriverStatus.SUSPENDED) {
-        throw new DriverStatusError("DRIVER_SUSPENDED", "Your driver account has been suspended.");
-    }
+    const locked = lockedOut(driver);
+    if (locked)
+        throw locked;
     if (driver.status !== client_1.DriverStatus.VERIFIED) {
         // Reissue a fresh evidence-submission token on every pending login attempt (cheap — just a
         // JWT sign, no DB write) rather than only at registration: covers a driver who registered
@@ -167,7 +180,10 @@ async function loginDriver(input) {
         // endpoint. Gated behind the bcrypt password check above, so this isn't a new enumeration
         // surface — only the actual account owner can pull a token this way.
         const verificationToken = (0, driverJwt_1.signDriverVerificationPendingToken)({ driverId: driver.id });
-        throw new DriverStatusError("DRIVER_NOT_VERIFIED", "Your driver account is still pending verification. We'll notify you once it's approved.", verificationToken);
+        const reviewNote = driver.reviewAskedAt && !driver.reviewAnsweredAt ? driver.reviewNote : null;
+        throw new DriverStatusError("DRIVER_NOT_VERIFIED", reviewNote
+            ? `NearCart asks you to fix this: ${reviewNote}`
+            : "Your driver account is still pending verification. We'll notify you once it's approved.", verificationToken, { fullName: driver.fullName, vehicleType: driver.vehicleType, reviewNote, documentsOnFile: (0, licence_validity_1.hasAllPapers)(driver) });
     }
     // One phone at a time: with two, offers ring on both and the driver seems to jump between them.
     const otherPhones = await prisma_1.prisma.deviceToken.findMany({ where: { ownerType: "DRIVER", ownerId: driver.id }, select: { expoPushToken: true } });
@@ -200,9 +216,9 @@ async function refreshDriverSession(rawRefreshToken) {
     if (!driver) {
         throw ApiError_1.ApiError.unauthorized("Driver account not found");
     }
-    if (driver.status === client_1.DriverStatus.SUSPENDED) {
-        throw new DriverStatusError("DRIVER_SUSPENDED", "Your driver account has been suspended.");
-    }
+    const locked = lockedOut(driver);
+    if (locked)
+        throw locked;
     if (driver.status !== client_1.DriverStatus.VERIFIED) {
         throw new DriverStatusError("DRIVER_NOT_VERIFIED", "Your driver account is still pending verification. We'll notify you once it's approved.");
     }

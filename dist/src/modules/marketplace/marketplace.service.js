@@ -55,6 +55,7 @@ const searchWords_1 = require("../../utils/searchWords");
 const marketplace_metadata_cache_1 = require("./marketplace-metadata.cache");
 const driver_ratings_service_1 = require("../drivers/driver-ratings.service");
 const deliveryWindow_1 = require("../../utils/deliveryWindow");
+const shopTitle_1 = require("../../utils/shopTitle");
 function toNumber(value) {
     return Number(new client_1.Prisma.Decimal(value ?? 0).toString());
 }
@@ -1715,9 +1716,13 @@ async function sendShopOpenReminder(organizationId, input = {}) {
     }
     return { organizationId, notified: true, recipients };
 }
-const listingNews = (shopName) => ({
+const listingNews = (shopName, reason) => ({
+    ASK_FIX: ["Fix one thing to get on NearCart", `${reason ?? "Check your shop's details."} Change it in the app and NearCart looks at ${shopName} again.`],
+    HIDDEN: ["NearCart has hidden your shop", `Customers can't see ${shopName} for now.${reason ? ` Reason: ${reason}` : ""}`],
+    SHOWN: ["Your shop is back on NearCart", `Customers can see ${shopName} again.`],
+    CHANGED: ["NearCart changed your shop's details", `${shopName}: ${reason ?? "see them in the app"}.`],
     APPROVED: ["Your shop is on NearCart", `${shopName} is approved. Open it for today in the app so customers near you can order.`],
-    REJECTED: ["Your shop wasn't approved for NearCart", `Customers can't see ${shopName}. Contact NearCart support to find out why.`],
+    REJECTED: ["Your shop wasn't approved for NearCart", reason ? `Customers can't see ${shopName}. Reason: ${reason}` : `Customers can't see ${shopName}. Contact NearCart support to find out why.`],
     DETAILS_APPROVED: ["Your new shop details are live", `Customers now see the new name or address of ${shopName}.`],
     DETAILS_REJECTED: ["Your new shop details weren't approved", `Customers still see the old name and address of ${shopName}. Contact NearCart support to find out why.`],
 });
@@ -1734,8 +1739,8 @@ async function announceListingDecision(organizationId, input) {
     if (!branch) {
         throw ApiError_1.ApiError.notFound("No active shop found for this branch");
     }
-    const shopName = branch.organization._count.branches > 1 ? `${branch.organization.name} (${branch.name})` : branch.organization.name;
-    const [title, body] = listingNews(shopName)[input.decision];
+    const shopName = branch.organization._count.branches > 1 ? (0, shopTitle_1.shopTitle)(branch) : branch.organization.name;
+    const [title, body] = listingNews(shopName, input.reason)[input.decision];
     const data = { type: "SHOP_LISTING", organizationId };
     const managers = (await prisma_1.prisma.organizationMembership.findMany({
         where: { organizationId, status: "ACTIVE", role: { in: [...roles_1.MANAGER_ROLES] } },

@@ -4,6 +4,7 @@ exports.marketplaceRouter = void 0;
 const express_1 = require("express");
 const internalService_middleware_1 = require("../../middlewares/internalService.middleware");
 const validate_middleware_1 = require("../../middlewares/validate.middleware");
+const push_notification_service_1 = require("../../services/push-notification.service");
 const asyncHandler_1 = require("../../utils/asyncHandler");
 const marketplace_controller_1 = require("./marketplace.controller");
 const marketplace_validation_1 = require("./marketplace.validation");
@@ -65,5 +66,11 @@ exports.marketplaceRouter.use("/organizations/:organizationId/sales-orders/by-ex
     organizationId: req.params.organizationId,
     externalOrderId: req.params.externalOrderId,
 })));
+// Something in NearCart that its admins should look at.
+exports.marketplaceRouter.post("/admin-alerts", (0, validate_middleware_1.validateRequest)({ body: marketplace_validation_1.adminAlertBodySchema }), (0, asyncHandler_1.asyncHandler)(async (req, res) => {
+    const { type, title, body, data } = req.body;
+    await (0, push_notification_service_1.sendPushToAdmins)({ title, body, data: { ...data, type } });
+    return (0, ApiResponse_1.sendSuccess)(res, 201, "Admins told", { ok: true });
+}));
 exports.marketplaceRouter.post("/organizations/:organizationId/listing-decision", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationParamSchema, body: marketplace_validation_1.listingDecisionBodySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.listingDecisionController));
 exports.marketplaceRouter.post("/organizations/:organizationId/shop-open-reminder", (0, validate_middleware_1.validateRequest)({ params: marketplace_validation_1.organizationParamSchema, body: marketplace_validation_1.shopOpenReminderBodySchema }), (0, asyncHandler_1.asyncHandler)(marketplace_controller_1.sendShopOpenReminderController));

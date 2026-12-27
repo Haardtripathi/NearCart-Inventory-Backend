@@ -50,6 +50,8 @@ const envSchema = zod_1.z
     JWT_SECRET: zod_1.z.string().min(1, "JWT_SECRET is required"),
     JWT_EXPIRES_IN: zod_1.z.string().min(1).default("7d"),
     ADMIN_BOOTSTRAP_SECRET: zod_1.z.string().min(1, "ADMIN_BOOTSTRAP_SECRET is required"),
+    /** Folder with the built Admin website; served under /admin when set. */
+    ADMIN_WEB_DIR: optionalNonEmptyString,
     CORS_ORIGIN: zod_1.z.string().min(1).default("http://localhost:5173"),
     REDIS_URL: zod_1.z.string().trim().optional(),
     UPSTASH_REDIS_REST_URL: optionalUrlString,

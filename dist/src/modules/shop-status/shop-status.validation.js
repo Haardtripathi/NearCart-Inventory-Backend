@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.updateShopScheduleSchema = exports.updateShopStatusSchema = exports.shopStatusQuerySchema = void 0;
+exports.shopFixedSchema = exports.updateShopScheduleSchema = exports.updateShopStatusSchema = exports.shopStatusQuerySchema = void 0;
 const zod_1 = require("zod");
 const validation_1 = require("../../utils/validation");
 exports.shopStatusQuerySchema = zod_1.z.object({
@@ -35,3 +35,5 @@ exports.updateShopScheduleSchema = zod_1.z.object({
         .optional(),
     pauseMinutes: zod_1.z.number().int().min(0).max(240).nullish(),
 });
+/** "I fixed it": this branch goes back to NearCart's admin. */
+exports.shopFixedSchema = zod_1.z.object({ branchId: validation_1.trimmedString });

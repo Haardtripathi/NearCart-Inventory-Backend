@@ -39,7 +39,7 @@ async function loginDriverController(req, res) {
             // that doesn't know this field exists just ignores it, same "login rejected" UX as before.
             return res.status(403).json({
                 error: { code: error.code, message: error.message },
-                ...(error.verificationToken ? { verificationToken: error.verificationToken } : {}),
+                ...(error.verificationToken ? { verificationToken: error.verificationToken, waiting: error.waiting } : {}),
             });
         }
         throw error;

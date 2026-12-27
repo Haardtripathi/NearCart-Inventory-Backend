@@ -15,6 +15,9 @@ const LOGIN_ENDED = "You were logged out because this account was opened on anot
  * pass; PENDING_VERIFICATION/SUSPENDED drivers are rejected even with a technically-valid token
  * (e.g. a driver suspended after logging in should be cut off immediately on their next call).
  */
+const notDriving = (driver) => driver.status === client_1.DriverStatus.SUSPENDED
+    ? `Your driver account is suspended. ${driver.reviewNote ? `Reason: ${driver.reviewNote}` : "Contact NearCart support to find out why."}`
+    : "NearCart is still checking your driver account.";
 async function authenticateDriver(req, _res, next) {
     const authorization = req.headers.authorization;
     if (!authorization?.startsWith("Bearer ")) {
@@ -25,7 +28,7 @@ async function authenticateDriver(req, _res, next) {
         const payload = (0, driverJwt_1.verifyDriverAuthToken)(token);
         const driver = await prisma_1.prisma.driver.findUnique({
             where: { id: payload.driverId },
-            select: { id: true, status: true, loginsValidFrom: true },
+            select: { id: true, status: true, loginsValidFrom: true, reviewNote: true },
         });
         if (!driver) {
             throw ApiError_1.ApiError.unauthorized("Driver account not found");
@@ -34,7 +37,7 @@ async function authenticateDriver(req, _res, next) {
             throw ApiError_1.ApiError.unauthorized(LOGIN_ENDED);
         }
         if (driver.status !== client_1.DriverStatus.VERIFIED) {
-            throw ApiError_1.ApiError.forbidden("Driver account is not currently verified");
+            throw ApiError_1.ApiError.forbidden(notDriving(driver));
         }
         req.driverAuth = { driverId: driver.id };
         next();
@@ -69,7 +72,7 @@ async function authenticateDriverForVerification(req, _res, next) {
         const payload = (0, driverJwt_1.verifyDriverAuthToken)(token);
         const driver = await prisma_1.prisma.driver.findUnique({
             where: { id: payload.driverId },
-            select: { id: true, status: true, loginsValidFrom: true },
+            select: { id: true, status: true, loginsValidFrom: true, reviewNote: true },
         });
         if (!driver) {
             return next(ApiError_1.ApiError.unauthorized("Driver account not found"));
@@ -82,7 +85,7 @@ async function authenticateDriverForVerification(req, _res, next) {
             // signal to fall through to the pending-token branch below (that branch decodes the SAME
             // token string, which would just fail signature/type checks again there too) — surface it
             // directly with the accurate reason.
-            return next(ApiError_1.ApiError.forbidden("Driver account is not currently verified"));
+            return next(ApiError_1.ApiError.forbidden(notDriving(driver)));
         }
         req.driverAuth = { driverId: driver.id };
         return next();

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.cancelBridgedSalesOrderBodySchema = exports.listingDecisionBodySchema = exports.shopOpenReminderBodySchema = exports.partialFulfilmentResponseSchema = exports.organizationParamSchema = exports.organizationBranchParamSchema = exports.organizationExternalOrderIdParamSchema = exports.externalOrderIdParamSchema = exports.orderFeedbackSchema = exports.deliveryDetailsSchema = exports.createBridgedSalesOrderSchema = exports.addItemsSchema = exports.photoItemsResponseSchema = exports.marketplaceAvailabilitySchema = exports.marketplaceScopedQuerySchema = exports.marketplaceSearchSchema = exports.marketplaceCatalogQuerySchema = exports.marketplaceOrganizationsQuerySchema = void 0;
+exports.cancelBridgedSalesOrderBodySchema = exports.listingDecisionBodySchema = exports.adminAlertBodySchema = exports.shopOpenReminderBodySchema = exports.partialFulfilmentResponseSchema = exports.organizationParamSchema = exports.organizationBranchParamSchema = exports.organizationExternalOrderIdParamSchema = exports.externalOrderIdParamSchema = exports.orderFeedbackSchema = exports.deliveryDetailsSchema = exports.createBridgedSalesOrderSchema = exports.addItemsSchema = exports.photoItemsResponseSchema = exports.marketplaceAvailabilitySchema = exports.marketplaceScopedQuerySchema = exports.marketplaceSearchSchema = exports.marketplaceCatalogQuerySchema = exports.marketplaceOrganizationsQuerySchema = void 0;
 const zod_1 = require("zod");
 const validation_1 = require("../../utils/validation");
 exports.marketplaceOrganizationsQuerySchema = zod_1.z.object({
@@ -214,6 +214,12 @@ exports.shopOpenReminderBodySchema = zod_1.z
 })
     .optional()
     .default({});
+exports.adminAlertBodySchema = zod_1.z.object({
+    type: validation_1.trimmedString,
+    title: validation_1.trimmedString,
+    body: zod_1.z.string().trim().max(1000),
+    data: zod_1.z.record(zod_1.z.string()).default({}),
+});
 /** NearCart's admin decided on a shop's listing. Only ids and the answer: the wording is ours. */
 exports.listingDecisionBodySchema = zod_1.z.object({
     branchId: validation_1.trimmedString,

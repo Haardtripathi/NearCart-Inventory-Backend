@@ -127,7 +127,8 @@ exports.optionalLongitudeSchema = zod_1.z.preprocess((value) => (value === "" ? 
 // before calling Expo's API) but rejecting junk at registration gives the client immediate,
 // actionable feedback instead of a silent no-op days later when a push never arrives.
 exports.deviceTokenSchema = zod_1.z.object({
-    expoPushToken: exports.trimmedString.regex(/^ExponentPushToken\[.+\]$/, "expoPushToken must be a valid Expo push token (ExponentPushToken[...])"),
+    // "fcm:…" is a phone that gets its pushes straight from Firebase: the Admin app.
+    expoPushToken: exports.trimmedString.regex(/^(ExponentPushToken\[.+\]|fcm:[\w:.-]{20,})$/, "expoPushToken must be a valid Expo push token (ExponentPushToken[...])"),
     platform: zod_1.z.enum(["android", "ios"]).optional(),
 });
 function uniqueLanguageArraySchema(itemSchema) {

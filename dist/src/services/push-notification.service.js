@@ -7,6 +7,8 @@ exports.sendPushToOrgStaff = sendPushToOrgStaff;
 exports.sendPushToTokens = sendPushToTokens;
 const prisma_1 = require("../config/prisma");
 const branchAccess_1 = require("../utils/branchAccess");
+const json_1 = require("../utils/json");
+const fcm_push_service_1 = require("./fcm-push.service");
 const EXPO_PUSH_API_URL = "https://exp.host/--/api/v2/push/send";
 // Expo's documented max messages per request — see
 // https://docs.expo.dev/push-notifications/sending-notifications/#push-tickets-request
@@ -39,7 +41,12 @@ async function sendPushToTokens(input) {
     if (input.tokens.length === 0) {
         return;
     }
+    const fcmTokens = input.tokens.filter((token) => token.startsWith("fcm:"));
+    if (fcmTokens.length > 0)
+        await (0, fcm_push_service_1.sendFcmPush)({ ...input, tokens: fcmTokens });
     const validTokens = input.tokens.filter((token) => token.startsWith("ExponentPushToken["));
+    if (validTokens.length === 0 && fcmTokens.length > 0)
+        return;
     if (validTokens.length === 0) {
         console.warn(`[push-notification] No valid Expo push tokens among ${input.tokens.length} token(s) for "${input.title}" — skipping.`);
         return;
@@ -128,12 +135,28 @@ async function sendPushToDriver(driverId, payload) {
     });
     await sendPushToTokens({ ...payload, tokens: deviceTokens.map((row) => row.expoPushToken) });
 }
-/** Sends to NearCart's own admins. */
+const ADMIN_ALERT_DAYS = 90;
+/** Tells NearCart's own admins: a line in the Admin app's alerts, and a push to their phones. */
 async function sendPushToAdmins(payload) {
+    // A list that can't be written must not keep an SOS off the phones.
+    const alert = await prisma_1.prisma.adminAlert
+        .create({ data: { type: payload.data?.type ?? "OTHER", title: payload.title, body: payload.body, data: (0, json_1.toNullableJsonValue)(payload.data) } })
+        .catch((error) => {
+        console.warn(`[push-notification] Could not save the admin alert "${payload.title}"`, error);
+        return null;
+    });
+    void prisma_1.prisma.adminAlert
+        .deleteMany({ where: { createdAt: { lt: new Date(Date.now() - ADMIN_ALERT_DAYS * 86_400_000) } } })
+        .catch(() => undefined);
     const admins = await prisma_1.prisma.user.findMany({ where: { platformRole: "SUPER_ADMIN", isActive: true }, select: { id: true } });
     const devices = await prisma_1.prisma.deviceToken.findMany({
         where: { ownerType: "USER", ownerId: { in: admins.map((admin) => admin.id) } },
         select: { expoPushToken: true },
     });
-    await sendPushToTokens({ ...payload, tokens: devices.map((row) => row.expoPushToken) });
+    await sendPushToTokens({
+        ...payload,
+        channelId: "order_alert",
+        data: { ...payload.data, ...(alert ? { adminAlertId: alert.id } : {}) },
+        tokens: devices.map((row) => row.expoPushToken),
+    });
 }

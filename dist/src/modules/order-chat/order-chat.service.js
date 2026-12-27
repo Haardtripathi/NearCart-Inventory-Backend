@@ -202,7 +202,7 @@ async function reportOrderChatMessage(viewer, name, messageId, reason) {
         throw ApiError_1.ApiError.notFound("Message not found");
     const chatId = room.row.id;
     const reporterKey = viewer.side === "SHOP" ? `SHOP:${viewer.userId}` : viewer.side === "DRIVER" ? `DRIVER:${viewer.driverId}` : "CUSTOMER";
-    return prisma_1.prisma.$transaction(async (tx) => {
+    const { report, isNew } = await prisma_1.prisma.$transaction(async (tx) => {
         await tx.orderChat.update({ where: { id: chatId }, data: { lastSeq: { increment: 0 } } });
         if (viewer.side === "DRIVER") {
             const current = await tx.salesOrder.findUniqueOrThrow({ where: { id: order.id }, select: orderSelect });
@@ -216,13 +216,23 @@ async function reportOrderChatMessage(viewer, name, messageId, reason) {
         });
         if (!message)
             throw ApiError_1.ApiError.notFound("Message not found");
-        return tx.orderChatReport.upsert({
+        const isNew = (await tx.orderChatReport.count({ where: { messageId, reporterKey } })) === 0;
+        const report = await tx.orderChatReport.upsert({
             where: { messageId_reporterKey: { messageId, reporterKey } },
             create: { messageId, reporterKey, side: viewer.side, reason },
             update: {},
             select: { id: true },
         });
+        return { report, isNew };
     });
+    if (isNew) {
+        void (0, push_notification_service_1.sendPushToAdmins)({
+            title: `A chat message was reported, order #${order.orderNumber}`,
+            body: reason,
+            data: { type: "CHAT_REPORT", reportId: report.id },
+        }).catch((error) => console.warn(`[order-chat] Could not tell the admins about report ${report.id}`, error));
+    }
+    return report;
 }
 async function listOrderChatReports() {
     const items = await prisma_1.prisma.orderChatReport.findMany({

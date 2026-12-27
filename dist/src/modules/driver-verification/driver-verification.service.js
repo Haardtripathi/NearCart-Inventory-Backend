@@ -66,6 +66,24 @@ async function getDriverOrThrow(driverId) {
     }
     return driver;
 }
+/** After a waiting driver sent something: tells the admins once it answers them, or once everything is there. */
+async function noteNewPapers(before, isLicence) {
+    if (before.status !== client_1.DriverStatus.PENDING_VERIFICATION)
+        return;
+    const { count } = await prisma_1.prisma.driver.updateMany({
+        where: { id: before.id, reviewAskedAt: { not: null }, reviewAnsweredAt: null },
+        data: { reviewAnsweredAt: new Date() },
+    });
+    if (count > 0) {
+        void (0, driver_notices_service_1.tellAdminsAboutPapers)(before, before.reviewNote ?? "");
+        return;
+    }
+    // The licence photo itself was saved a step earlier: `licenseNumber` tells whether it was ever finished.
+    const wasComplete = (0, licence_validity_1.hasAllPapers)(before) && ((0, licence_validity_1.isPedalCycle)(before.vehicleType) || !isLicence || before.licenseNumber !== null);
+    const now = await prisma_1.prisma.driver.findUnique({ where: { id: before.id } });
+    if (!wasComplete && now && (0, licence_validity_1.hasAllPapers)(now))
+        void (0, driver_notices_service_1.tellAdminsAboutPapers)(now, null);
+}
 /**
  * GET /driver/verification/status — read-only snapshot of everything the onboarding vehicle/
  * license steps (VehiclePhotoStep/LicenseVerificationStep) have written to this driver's record so
@@ -93,7 +111,8 @@ async function getDriverVerificationStatus(driverId) {
         licence: (0, licence_validity_1.licenceState)(driver),
         onboardingVerificationStatus: driver.onboardingVerificationStatus,
         needsLicence: !(0, licence_validity_1.isPedalCycle)(driver.vehicleType),
-        documentsOnFile: Boolean(driver.vehiclePhotoUrl && (driver.licensePhotoUrl || (0, licence_validity_1.isPedalCycle)(driver.vehicleType))),
+        documentsOnFile: (0, licence_validity_1.hasAllPapers)(driver),
+        reviewNote: driver.reviewAskedAt && !driver.reviewAnsweredAt ? driver.reviewNote : null,
     };
 }
 /** Null when the photo reader is down. */
@@ -130,6 +149,7 @@ async function verifyDriverVehiclePhoto(driverId, file) {
         const askedBefore = driver.vehiclePhotoUrl && !driver.vehiclePlateVerified && driver.vehiclePhotoClarityOk === null;
         if (!askedBefore)
             void (0, driver_notices_service_1.tellAdminsAboutUncheckedPhoto)(driver, "vehicle");
+        await noteNewPapers(driver, false);
         return null;
     }
     const cycle = (0, licence_validity_1.isPedalCycle)(driver.vehicleType);
@@ -150,6 +170,7 @@ async function verifyDriverVehiclePhoto(driverId, file) {
             onboardingVerificationStatus,
         },
     });
+    await noteNewPapers(driver, false);
     await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
         action: client_1.AuditAction.DRIVER_VEHICLE_VERIFY,
         entityType: "Driver",
@@ -189,6 +210,7 @@ async function ocrDriverLicense(driverId, file) {
         const askedBefore = driver.licensePhotoUrl && !driver.licenseVerified && driver.onboardingVerificationStatus === client_1.DriverVerificationStatus.PENDING_VERIFICATION;
         if (!askedBefore)
             void (0, driver_notices_service_1.tellAdminsAboutUncheckedPhoto)(driver, "licence");
+        await noteNewPapers(driver, true);
         return null;
     }
     // Store the photo URL immediately (so it survives even if the driver abandons the flow before
@@ -278,6 +300,7 @@ async function confirmDriverLicense(driverId, input) {
             onboardingVerificationStatus,
         },
     });
+    await noteNewPapers(driver, true);
     await (0, audit_service_1.createAuditLog)(prisma_1.prisma, {
         action: client_1.AuditAction.DRIVER_LICENSE_VERIFY,
         entityType: "Driver",

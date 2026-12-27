@@ -510,6 +510,33 @@ describe("adding a catalog cart to a shop", () => {
     }
   });
 
+  it("keeps the shop's own photos, and adds more to a product it already has", async () => {
+    const shop = await createShop();
+    const item = await createItem({ name: `Photo Rice ${tag}`, sizes: [{ code: "1", name: "1 kg" }, { code: "5", name: "5 kg" }] });
+    const [small, big] = item.variantTemplates;
+    const url = (name: string) => `https://res.cloudinary.com/demo/${name}.jpg`;
+    const line = (template: typeof small, photos: object) => ({ masterItemId: item.id, variantTemplateId: template!.id, sellingPrice: 50, ...photos });
+
+    const first = await addToShop(shop, [line(small, { imageUrl: url("front"), morePhotos: [url("back"), url("label")] })]);
+    expect(first.body.data.results[0].status, JSON.stringify(first.body)).toBe("ADDED");
+    const { productId, variantId } = first.body.data.results[0];
+    const read = () => prisma.product.findUniqueOrThrow({ where: { id: productId }, include: { variants: true } });
+    let product = await read();
+    expect(product.imageUrl).toBe(url("front"));
+    expect(product.morePhotos).toEqual([url("back"), url("label")]);
+    expect(product.variants.find((variant) => variant.id === variantId)!.imageUrl).toBe(url("front"));
+
+    const second = await addToShop(shop, [line(big, { imageUrl: url("big"), morePhotos: [url("label"), url("inside")] })]);
+    expect(second.body.data.results[0].status).toBe("ADDED");
+    product = await read();
+    expect(product.imageUrl).toBe(url("front"));
+    expect(product.morePhotos).toEqual([url("back"), url("label"), url("inside")]);
+    expect(product.variants.find((variant) => variant.id !== variantId)!.imageUrl).toBe(url("big"));
+
+    const tooMany = await addToShop(shop, [line(big, { morePhotos: ["1", "2", "3", "4", "5", "6"].map(url) })]);
+    expect(tooMany.status).toBe(400);
+  });
+
   it("doesn't add goods the shop already sells under the same barcode", async () => {
     const shop = await createShop();
     const barcode = nextBarcode();

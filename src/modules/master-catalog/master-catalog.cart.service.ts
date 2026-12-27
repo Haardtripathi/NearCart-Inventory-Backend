@@ -19,6 +19,7 @@ import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { slugify } from "../../utils/slug";
 import { createAuditLog } from "../audit/audit.service";
 import { invalidateOrgCatalogMetadata } from "../marketplace/marketplace-metadata.cache";
+import { MAX_MORE_PHOTOS } from "../products/products.validation";
 import { insertRows, newRowId } from "./master-catalog.bulk-insert";
 import {
   collectBarcodes,
@@ -43,6 +44,8 @@ interface CartLineInput {
   mrp?: number | string | null;
   costPrice?: number | string | null;
   openingStock?: number | string | null;
+  imageUrl?: string | null;
+  morePhotos?: string[];
 }
 
 interface CartInput {
@@ -90,6 +93,9 @@ interface AcceptedLine {
   template: CartTemplate | null;
   amounts: LineAmounts;
   variantId: string;
+  /** The shop's own photo of this size; null keeps the catalog's. */
+  photo: string | null;
+  morePhotos: string[];
 }
 
 /** The shop changed between looking and saving: look again. */
@@ -225,7 +231,7 @@ function sortLines(lines: CartLineInput[], itemById: Map<string, CartItem>, shop
         return;
       }
 
-      const line_ = { index, item, template, amounts, variantId: newRowId() };
+      const line_ = { index, item, template, amounts, variantId: newRowId(), photo: line.imageUrl ?? null, morePhotos: line.morePhotos ?? [] };
       accepted.push(line_);
       acceptedByKey.set(key, line_);
 
@@ -508,6 +514,7 @@ async function planCart(organizationId: string, actorUserId: string, input: Cart
   const ledger: Prisma.InventoryLedgerCreateManyInput[] = [];
   const freedBarcodeVariantIds: string[] = [];
   const productIdsGettingSizes: string[] = [];
+  const morePhotosByExistingId = new Map<string, string[]>();
   const usedBarcodes = new Set<string>();
   const referenceId = generateDocumentNumber("OPEN");
 
@@ -524,6 +531,12 @@ async function planCart(organizationId: string, actorUserId: string, input: Cart
     const defaultLine = productRows.some((row) => row.variantId && row.isDefault)
       ? null
       : ordered.find((line) => line.template?.isDefault) ?? ordered[0]!;
+    // Sizes keep their own main photo; the other photos belong to the product.
+    const morePhotos = Array.from(new Set(ordered.flatMap((line) => line.morePhotos))).slice(0, MAX_MORE_PHOTOS);
+
+    if (existing && morePhotos.length > 0) {
+      morePhotosByExistingId.set(productId, morePhotos);
+    }
 
     if (!existing) {
       products.push({
@@ -545,7 +558,8 @@ async function planCart(organizationId: string, actorUserId: string, input: Cart
         allowNegativeStock: item.allowNegativeStock,
         trackMethod: item.defaultTrackMethod,
         primaryUnitId,
-        imageUrl: item.defaultImageUrl ?? getMasterPhotoUrl(defaultLine?.template?.metadata),
+        imageUrl: defaultLine?.photo ?? item.defaultImageUrl ?? getMasterPhotoUrl(defaultLine?.template?.metadata),
+        morePhotos: morePhotos.length > 0 ? morePhotos : undefined,
         tags: parseJsonColumn(item.tags) as Prisma.InputJsonValue,
         customFields: parseJsonColumn(item.customFieldsTemplate) as Prisma.InputJsonValue,
         metadata: { importedFromMasterCatalog: true, masterCatalogItemId: item.id },
@@ -593,7 +607,7 @@ async function planCart(organizationId: string, actorUserId: string, input: Cart
         unitId: unitId(template?.unitCode) ?? primaryUnitId,
         isDefault: line === defaultLine,
         isActive: true,
-        imageUrl: getMasterPhotoUrl(template?.metadata) ?? item.defaultImageUrl,
+        imageUrl: line.photo ?? getMasterPhotoUrl(template?.metadata) ?? item.defaultImageUrl,
         metadata: template ? { masterCatalogVariantTemplateId: template.id } : undefined,
         // Sizes are listed oldest first.
         createdAt: new Date(now.getTime() + position),
@@ -679,6 +693,13 @@ async function planCart(organizationId: string, actorUserId: string, input: Cart
         where: { id: { in: productIdsGettingSizes } },
         data: { hasVariants: true, productType: ProductType.VARIABLE, updatedById: actorUserId },
       });
+    }
+
+    for (const [id, photos] of morePhotosByExistingId) {
+      const product = await tx.product.findUniqueOrThrow({ where: { id }, select: { morePhotos: true } });
+      const before = Array.isArray(product.morePhotos) ? product.morePhotos.filter((url): url is string => typeof url === "string") : [];
+      const all = Array.from(new Set([...before, ...photos])).slice(0, MAX_MORE_PHOTOS);
+      await tx.product.update({ where: { id }, data: { morePhotos: all, updatedById: actorUserId } });
     }
 
     await insertRows(tx, "Category", refs.categories);

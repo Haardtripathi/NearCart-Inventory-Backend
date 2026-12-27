@@ -10,6 +10,7 @@ import {
   trimmedString,
   uniqueLanguageArraySchema,
 } from "../../utils/validation";
+import { MAX_MORE_PHOTOS } from "../products/products.validation";
 
 const localizedNameSchema = z.object({
   language: languageCodeSchema,
@@ -233,6 +234,9 @@ export const importMasterCatalogCartSchema = z.object({
         mrp: cartAmountSchema,
         costPrice: cartAmountSchema,
         openingStock: cartAmountSchema,
+        // The shop's own photos, instead of and next to the catalog's one.
+        imageUrl: z.string().trim().url().nullable().optional(),
+        morePhotos: z.array(z.string().trim().url()).max(MAX_MORE_PHOTOS).optional(),
       }),
     )
     .min(1, "Your cart is empty")

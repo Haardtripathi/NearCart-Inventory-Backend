@@ -1437,6 +1437,8 @@ model OrderChatMessage {
   authorUserId    String?
   authorName      String?
   body            String
+  // Stored privately; the apps get a link that works for a short time. Deleted with the driver's photos.
+  photoUrl        String?
   // Chosen by the app: sending the same message again after a lost reply adds nothing.
   clientMessageId String
   createdAt       DateTime      @default(now())

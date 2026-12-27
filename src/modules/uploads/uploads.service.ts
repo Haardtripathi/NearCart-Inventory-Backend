@@ -23,6 +23,8 @@ interface UploadImageOptions {
   scope: ImageUploadScope;
   ownerId: string;
   driverProof?: "pickup" | "delivery";
+  /** A photo in an order chat: private, like the driver's photos. */
+  chatPhoto?: boolean;
 }
 
 let configured = false;
@@ -43,7 +45,7 @@ function ensureCloudinaryConfigured() {
   }
 }
 
-function evidencePhotoViewUrl(reference: string, purpose: "issue-photos" | "driver-pickup" | "driver-delivery"): string | null {
+function evidencePhotoViewUrl(reference: string, purpose: "issue-photos" | "driver-pickup" | "driver-delivery" | "chat-photos"): string | null {
   try {
     const url = new URL(reference);
     const [, cloud, resource, delivery, ...parts] = url.pathname.split("/");
@@ -67,6 +69,10 @@ function evidencePhotoViewUrl(reference: string, purpose: "issue-photos" | "driv
 
 export function casePhotoViewUrl(reference: string): string | null {
   return evidencePhotoViewUrl(reference, "issue-photos");
+}
+
+export function chatPhotoViewUrl(reference: string): string | null {
+  return evidencePhotoViewUrl(reference, "chat-photos");
 }
 
 export function driverPhotoViewUrls(raw: unknown, kind: "pickup" | "delivery", first?: string | null): string[] {
@@ -111,13 +117,15 @@ export async function uploadImageToCloudinary({
   scope,
   ownerId,
   driverProof,
+  chatPhoto,
 }: UploadImageOptions) {
   ensureCloudinaryConfigured();
+  const isPrivate = Boolean(driverProof || chatPhoto);
 
   const folder = [
     env.CLOUDINARY_UPLOAD_FOLDER,
     sanitizePathSegment(ownerId),
-    driverProof ? `driver-${driverProof}` : sanitizePathSegment(scope),
+    driverProof ? `driver-${driverProof}` : chatPhoto ? "chat-photos" : sanitizePathSegment(scope),
   ].join("/");
 
   return new Promise<{
@@ -133,7 +141,7 @@ export async function uploadImageToCloudinary({
       {
         folder,
         resource_type: "image",
-        ...(driverProof ? { type: "authenticated", format: "jpg" } : {}),
+        ...(isPrivate ? { type: "authenticated", format: "jpg" } : {}),
         unique_filename: true,
         use_filename: true,
         overwrite: false,
@@ -146,7 +154,7 @@ export async function uploadImageToCloudinary({
 
         resolve({
           publicId: result.public_id,
-          url: driverProof
+          url: isPrivate
             ? `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/image/authenticated/${result.public_id}.jpg`
             : result.secure_url,
           width: result.width,

@@ -83,11 +83,42 @@ export async function deleteOldDriverPhotos(now = new Date()): Promise<number> {
   return deleted;
 }
 
+/** Photos in order chats are kept as long as the driver's, and longer while someone still needs them. */
+export async function deleteOldChatPhotos(now = new Date()): Promise<number> {
+  const photos = await prisma.orderChatMessage.findMany({
+    where: {
+      photoUrl: { not: null },
+      createdAt: { lt: new Date(now.getTime() - env.DRIVER_PHOTO_RETENTION_DAYS * 24 * 60 * 60_000) },
+      reports: { none: { reviewedAt: null } },
+      chat: { salesOrder: {
+        evidenceHoldReason: null,
+        status: { in: ["DELIVERED", "RETURNED", "CANCELLED", "REJECTED"] },
+        cases: { none: { OR: [{ status: { not: "CLOSED" } }, { closedAt: { gt: new Date(now.getTime() - CUSTOMER_REACT_MS) } }] } },
+      } },
+    },
+    select: { id: true, photoUrl: true },
+    orderBy: { createdAt: "asc" },
+    take: BATCH,
+  });
+  let deleted = 0;
+  for (const { id, photoUrl } of photos) {
+    try {
+      if (!(await deleteCloudinaryImage(photoUrl!))) continue;
+      await prisma.orderChatMessage.update({ where: { id }, data: { photoUrl: null, body: "Photo (no longer kept)" } });
+      deleted += 1;
+    } catch (error) {
+      console.warn(`[driver-photo-cleanup] Could not delete the photo of chat message ${id}`, error);
+    }
+  }
+  return deleted;
+}
+
 export function registerDriverPhotoCleanup(): void {
   schedule("30 * * * *", () => {
     if (inFlight) return;
     inFlight = true;
     deleteOldDriverPhotos()
+      .then(async (count) => count + (await deleteOldChatPhotos()))
       .then((count) => count > 0 && console.log(`[driver-photo-cleanup] Deleted ${count} old photos`))
       .catch((error) => console.warn("[driver-photo-cleanup] Unexpected error", error))
       .finally(() => {

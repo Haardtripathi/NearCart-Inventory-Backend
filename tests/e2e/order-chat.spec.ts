@@ -4,6 +4,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import request from "supertest";
+import sharp from "sharp";
 
 const push = vi.hoisted(() => ({ staff: vi.fn(), driver: vi.fn(), event: vi.fn() }));
 vi.mock("../../src/services/push-notification.service", async (original) => ({
@@ -16,8 +17,16 @@ vi.mock("../../src/services/order-event-webhook.service", async (original) => ({
   notifyOrderEvent: push.event,
 }));
 
+const cloud = vi.hoisted(() => ({ upload: vi.fn(), remove: vi.fn() }));
+vi.mock("../../src/modules/uploads/uploads.service", async (original) => ({
+  ...(await original<object>()),
+  uploadImageToCloudinary: cloud.upload,
+  deleteCloudinaryImage: cloud.remove,
+}));
+
 import { app } from "../../src/app";
 import { prisma } from "../../src/config/prisma";
+import { deleteOldChatPhotos } from "../../src/jobs/driver-photo-cleanup";
 import { getSuperAdminToken } from "../helpers/auth";
 import { createOrgWithGeoBranch, createTestVariant } from "../helpers/catalog";
 import { setupVerifiedDriver } from "../helpers/driver";
@@ -60,6 +69,10 @@ async function setup({ withDriver = true } = {}) {
     list: async () => (await request(app).get(path).set(headers)).body.data?.items as Array<Record<string, any>>,
     read: (room: string, query = "") => request(app).get(`${path}/${room}/messages${query}`).set(headers),
     send: (room: string, body: object) => request(app).post(`${path}/${room}/messages`).set(headers).send(body),
+    photo: (room: string, clientMessageId: string, file: Buffer) =>
+      request(app).post(`${path}/${room}/photos`).set(headers).field("clientMessageId", clientMessageId).attach("photo", file, { filename: "p.jpg", contentType: "image/jpeg" }),
+    photoJson: (room: string, clientMessageId: string, file: Buffer) =>
+      request(app).post(`${path}/${room}/photos`).set(headers).send({ clientMessageId, photo: file.toString("base64") }),
     seen: (room: string, seq: number) => request(app).post(`${path}/${room}/read`).set(headers).send({ seq }),
     report: (room: string, id: string, reason: string) =>
       request(app).post(`${path}/${room}/messages/${id}/report`).set(headers).send({ reason }),
@@ -362,5 +375,77 @@ describe("order chat", () => {
     await s.customer.seen("CUSTOMER_SHOP", 60);
     await s.customer.seen("CUSTOMER_SHOP", 5);
     expect((await s.customer.list())[0]!.unread).toBe(0);
+  });
+});
+
+describe("photos in the chat", () => {
+  let jpeg: Buffer;
+  beforeEach(async () => {
+    jpeg ??= await sharp({ create: { width: 24, height: 24, channels: 3, background: "white" } }).jpeg().toBuffer();
+    let count = 0;
+    cloud.upload.mockReset().mockImplementation(async () => ({ url: `https://photos.test/chat-${uniqueSuffix()}-${(count += 1)}.jpg` }));
+    cloud.remove.mockReset().mockResolvedValue(true);
+  });
+
+  it("goes from any side to the other, once, also when sent again", async () => {
+    const s = await setup();
+    const driver = s.asDriver(s.driver!.token);
+    const room = (await s.customer.list()).find((chat) => chat.kind === "CUSTOMER_DRIVER")!.room;
+
+    const sent = await driver.photo(room, "photo-message-1", jpeg);
+    expect([sent.status, sent.body.data.body, Boolean(sent.body.data.photoUrl)]).toEqual([201, "Photo", true]);
+    const again = await driver.photo(room, "photo-message-1", jpeg);
+    expect([again.status, again.body.data.id]).toEqual([201, sent.body.data.id]);
+    expect(cloud.upload).toHaveBeenCalledTimes(1);
+    expect(cloud.upload.mock.calls[0]![0]).toMatchObject({ chatPhoto: true, ownerId: s.id });
+
+    expect((await s.customer.photoJson("CUSTOMER_SHOP", "photo-message-2", jpeg)).status).toBe(201);
+    expect((await s.shop.photo("SHOP_DRIVER", "photo-message-3", jpeg)).status).toBe(201);
+    const read = await s.customer.read(room);
+    expect(read.body.data.messages).toEqual([expect.objectContaining({ body: "Photo", mine: false, photoUrl: sent.body.data.photoUrl })]);
+  });
+
+  it("keeps one message and one photo when both tries arrive together", async () => {
+    const s = await setup({ withDriver: false });
+    const both = await Promise.all([s.shop.photo("CUSTOMER_SHOP", "photo-together", jpeg), s.shop.photo("CUSTOMER_SHOP", "photo-together", jpeg)]);
+    expect(both.map((answer) => answer.status)).toEqual([201, 201]);
+    expect(both[0]!.body.data.id).toBe(both[1]!.body.data.id);
+    expect((await s.shop.read("CUSTOMER_SHOP")).body.data.messages).toHaveLength(1);
+    await vi.waitFor(() => expect(cloud.remove).toHaveBeenCalledTimes(cloud.upload.mock.calls.length - 1));
+  });
+
+  it("refuses what is no photo, a closed chat and people from outside, before storing anything", async () => {
+    const s = await setup();
+    const stranger = await setup();
+    expect((await s.shop.photo("CUSTOMER_SHOP", "photo-refused-1", Buffer.from("not a photo"))).status).toBe(400);
+    expect((await s.shop.photoJson("CUSTOMER_SHOP", "photo-refused-2", Buffer.alloc(0))).status).toBe(400);
+    expect((await s.asDriver(stranger.driver!.token).photo("SHOP_DRIVER", "photo-refused-3", jpeg)).status).toBe(404);
+    await s.shop.send("CUSTOMER_SHOP", { clientMessageId: "words-not-photo", text: "Photo" });
+    expect((await s.shop.photo("CUSTOMER_SHOP", "words-not-photo", jpeg)).status).toBe(409);
+    await prisma.salesOrder.update({ where: { id: s.id }, data: { status: "CANCELLED" } });
+    const closed = await s.shop.photo("CUSTOMER_SHOP", "photo-refused-4", jpeg);
+    expect([closed.status, closed.body.errors?.code]).toEqual([409, "CHAT_CLOSED"]);
+    expect(cloud.upload).not.toHaveBeenCalled();
+  });
+
+  it("shows a reported photo to NearCart, and deletes old photos unless a report or a case is open", async () => {
+    const s = await setup({ withDriver: false });
+    const { id, photoUrl } = (await s.shop.photo("CUSTOMER_SHOP", "photo-reported", jpeg)).body.data;
+    expect((await s.customer.report("CUSTOMER_SHOP", id, "Rude picture")).status).toBe(201);
+    const admin = { Authorization: `Bearer ${s.token}` };
+    const inbox = await request(app).get("/api/platform/chat-reports").set(admin);
+    const report = inbox.body.data.items.find((item: { message: { id: string } }) => item.message.id === id);
+    expect(report.message.photoUrl).toBe(photoUrl);
+
+    await prisma.salesOrder.update({ where: { id: s.id }, data: { status: "DELIVERED", deliveredAt: new Date() } });
+    const later = new Date(Date.now() + 91 * 24 * HOUR);
+    const row = () => prisma.orderChatMessage.findUniqueOrThrow({ where: { id } });
+    await deleteOldChatPhotos(later);
+    expect((await row()).photoUrl).toBeTruthy();
+    await request(app).post(`/api/platform/chat-reports/${report.id}/review`).set(admin);
+    await deleteOldChatPhotos();
+    expect((await row()).photoUrl).toBeTruthy();
+    await deleteOldChatPhotos(later);
+    expect(await row()).toMatchObject({ photoUrl: null, body: "Photo (no longer kept)" });
   });
 });

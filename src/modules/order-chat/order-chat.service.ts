@@ -12,7 +12,7 @@ import { OrderChatKind, OrderChatSide, Prisma, SalesOrderStatus } from "@prisma/
 
 import { prisma } from "../../config/prisma";
 import { notifyOrderEvent } from "../../services/order-event-webhook.service";
-import { sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
+import { sendPushToAdmins, sendPushToDriver, sendPushToOrgStaff } from "../../services/push-notification.service";
 import { driverAssignmentKey } from "../../utils/driverAssignment";
 import { ApiError } from "../../utils/ApiError";
 import { assertBranchAccessOrThrow } from "../../utils/branchAccess";
@@ -231,7 +231,7 @@ export async function reportOrderChatMessage(viewer: ChatViewer, name: string, m
   const chatId = room.row.id;
   const reporterKey = viewer.side === "SHOP" ? `SHOP:${viewer.userId}` : viewer.side === "DRIVER" ? `DRIVER:${viewer.driverId}` : "CUSTOMER";
 
-  return prisma.$transaction(async (tx) => {
+  const { report, isNew } = await prisma.$transaction(async (tx) => {
     await tx.orderChat.update({ where: { id: chatId }, data: { lastSeq: { increment: 0 } } });
     if (viewer.side === "DRIVER") {
       const current = await tx.salesOrder.findUniqueOrThrow({ where: { id: order.id }, select: orderSelect });
@@ -244,13 +244,23 @@ export async function reportOrderChatMessage(viewer: ChatViewer, name: string, m
       select: { id: true },
     });
     if (!message) throw ApiError.notFound("Message not found");
-    return tx.orderChatReport.upsert({
+    const isNew = (await tx.orderChatReport.count({ where: { messageId, reporterKey } })) === 0;
+    const report = await tx.orderChatReport.upsert({
       where: { messageId_reporterKey: { messageId, reporterKey } },
       create: { messageId, reporterKey, side: viewer.side, reason },
       update: {},
       select: { id: true },
     });
+    return { report, isNew };
   });
+  if (isNew) {
+    void sendPushToAdmins({
+      title: `A chat message was reported, order #${order.orderNumber}`,
+      body: reason,
+      data: { type: "CHAT_REPORT", reportId: report.id },
+    }).catch((error: unknown) => console.warn(`[order-chat] Could not tell the admins about report ${report.id}`, error));
+  }
+  return report;
 }
 
 export async function listOrderChatReports() {

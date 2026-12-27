@@ -93,8 +93,13 @@ describe("order chat", () => {
     expect(reports.map((response) => response.status)).toEqual([201, 201]);
     const { id } = reports[0]!.body.data;
     expect(reports[1]!.body.data.id).toBe(id);
+    // The admins hear about it once, however often it is sent.
+    const rang = () => prisma.adminAlert.findMany({ where: { type: "CHAT_REPORT", data: { path: "$.reportId", equals: id } } });
+    await vi.waitFor(async () => expect(await rang()).toHaveLength(1));
     expect((await request(app).get("/api/platform/chat-reports").set("Authorization", `Bearer ${s.driver!.token}`)).status).toBe(401);
     const admin = { Authorization: `Bearer ${s.token}` };
+    const waiting = async () => (await request(app).get("/api/admin/overview").set(admin)).body.data.chatReports as number;
+    const before = await waiting();
     const inbox = await request(app).get("/api/platform/chat-reports").set(admin);
     expect(inbox.status).toBe(200);
     expect(inbox.body.data.items).toEqual([expect.objectContaining({
@@ -103,6 +108,7 @@ describe("order chat", () => {
     const review = await request(app).post(`/api/platform/chat-reports/${id}/review`).set(admin);
     expect(review.status).toBe(200);
     expect(review.body.data.reviewedAt).toBeTruthy();
+    expect(await waiting()).toBe(before - 1);
     expect((await request(app).get("/api/platform/chat-reports").set(admin)).body.data.items).toEqual([]);
 
     const receivedByShop = (await s.customer.send("CUSTOMER_SHOP", message("Message for the shop"))).body.data.id;

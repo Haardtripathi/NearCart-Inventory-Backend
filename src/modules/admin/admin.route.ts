@@ -5,7 +5,7 @@ import { z } from "zod";
 import { prisma } from "../../config/prisma";
 import { validateRequest } from "../../middlewares/validate.middleware";
 import { askNearCart } from "../../services/nearcart-client";
-import { sendPushToOrgStaff, sendPushToTokens } from "../../services/push-notification.service";
+import { sendPushToDriver, sendPushToOrgStaff, sendPushToTokens } from "../../services/push-notification.service";
 import { sendSuccess } from "../../utils/ApiResponse";
 import { ApiError } from "../../utils/ApiError";
 import { asyncHandler } from "../../utils/asyncHandler";
@@ -16,6 +16,7 @@ import { recordNotificationLog } from "../notifications/notifications.service";
 import { listPlatformDrivers } from "../platform/platform.service";
 import { DELETED_DRIVER_PHONE_PREFIX } from "../driver-auth/driver-account-deletion.service";
 import { assignDriverToSalesOrder, cancelSalesOrder, dispatchSalesOrder } from "../sales-orders/sales-orders.service";
+import { declineDriverOrder } from "../driver-orders/driver-orders.service";
 import { decideAdminDriver, getAdminDriver, updateAdminDriver, type DriverDecision } from "./admin.drivers";
 import { activityOf, decideAdminShop, decideAdminShopDetails, getAdminShop, listShopNow, listUnfinishedShops, updateAdminShop, updateShopPerson, type ShopDecision } from "./admin.shops";
 
@@ -47,7 +48,7 @@ adminRouter.get("/overview", route("Overview fetched", async () => {
     prisma.driver.count({ where: { status: DriverStatus.VERIFIED, isAvailableForAssignment: true } }),
     prisma.driverSosAlert.count({ where: { resolvedAt: null } }),
     prisma.orderCase.count({ where: { status: OrderCaseStatus.WAITING_ADMIN } }),
-    prisma.orderChatReport.count(),
+    prisma.orderChatReport.count({ where: { reviewedAt: null } }),
     prisma.goodsPayment.count({ where: { disputedAt: { not: null } } }),
     prisma.adminAlert.count({ where: { readAt: null } }),
     prisma.salesOrder.count({ where: { status: SalesOrderStatus.READY, assignedDriverId: null, readyAt: { lte: new Date(Date.now() - 5 * 60_000) } } }),
@@ -160,6 +161,20 @@ adminRouter.post("/orders/:id/driver", validateRequest({ body: z.object({ driver
   if (req.body.driverId) await assignDriverToSalesOrder(order.organizationId, order.id, adminOf(req), req.body.driverId);
   else await dispatchSalesOrder(order.organizationId, order.id, adminOf(req), { mode: "NEARCART" });
   await noteOrder(req, order, req.body.driverId ? "Picked a driver for" : "Looked for a driver for");
+  return getAdminOrder(req.params.id!);
+}));
+
+/** The driver doesn't move: as if they had said no, so the next one is looked for at once. */
+adminRouter.post("/orders/:id/driver/remove", route("Driver removed", async (req) => {
+  const { id } = await shopOrderOf(req.params.id!);
+  const order = await prisma.salesOrder.findUniqueOrThrow({ where: { id }, select: { id: true, organizationId: true, orderNumber: true, assignedDriverId: true, status: true } });
+  if (!order.assignedDriverId) throw ApiError.conflict("This order has no driver.");
+  if (order.status !== SalesOrderStatus.READY) throw ApiError.conflict("The driver already has the goods. Call them, or cancel the order.");
+  await declineDriverOrder(order.assignedDriverId, order.id);
+  await noteOrder(req, order, "Took the driver off");
+  void sendPushToDriver(order.assignedDriverId, {
+    title: `Order #${order.orderNumber} went to another driver`, body: "NearCart changed it. Don't go to the shop for it.", data: { type: "ORDER_REMOVED" }, channelId: "order_alert",
+  }).catch(() => undefined);
   return getAdminOrder(req.params.id!);
 }));
 

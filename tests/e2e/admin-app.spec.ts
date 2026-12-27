@@ -251,6 +251,23 @@ describe("orders and customers", () => {
     expect((await admin("post", "/orders/never-arrived/cancel", { reason: "whatever" })).status).toBe(409);
   });
 
+  it("takes a driver who doesn't move off an order, before the goods are picked up", async () => {
+    const shop = await createShop(nextArea());
+    const id = await readyOrder(shop);
+    const externalOrderId = (await row(id)).externalOrderId!;
+    nearcart.answer = () => ({ id: externalOrderId });
+    const remove = () => admin("post", `/orders/${externalOrderId}/driver/remove`);
+    expect((await remove()).status).toBe(409);
+    const driver = await newDriver(shop);
+    await vi.waitFor(async () => expect((await row(id)).assignedDriverId).toBe(driver.driverId));
+    expect((await remove()).status).toBe(200);
+    expect((await row(id)).assignedDriverId).toBeNull();
+    // The only driver near was just taken off, so looking again must not hand it straight back.
+    expect((await admin("get", "/activity?limit=5")).body.data.items.some((item: { meta?: { summary?: string } }) => item.meta?.summary?.startsWith("Took the driver off"))).toBe(true);
+    await prisma.salesOrder.update({ where: { id }, data: { assignedDriverId: driver.driverId, status: "OUT_FOR_DELIVERY" } });
+    expect((await remove()).status).toBe(409);
+  });
+
   it("looks for the nearest driver again", async () => {
     const shop = await createShop(nextArea());
     const id = await readyOrder(shop);

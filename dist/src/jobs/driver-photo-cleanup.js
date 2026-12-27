@@ -7,6 +7,7 @@ const client_1 = require("@prisma/client");
 const node_cron_1 = require("node-cron");
 const env_1 = require("../config/env");
 const prisma_1 = require("../config/prisma");
+const app_feedback_service_1 = require("../modules/app-feedback/app-feedback.service");
 const uploads_service_1 = require("../modules/uploads/uploads.service");
 const order_help_service_1 = require("../modules/order-help/order-help.service");
 const evidence_retention_1 = require("../modules/order-help/evidence-retention");
@@ -126,6 +127,7 @@ function registerDriverPhotoCleanup() {
         inFlight = true;
         deleteOldDriverPhotos()
             .then(async (count) => count + (await deleteOldChatPhotos()))
+            .then(async (count) => count + (await (0, app_feedback_service_1.deleteOldFeedbackPhotos)()))
             .then((count) => count > 0 && console.log(`[driver-photo-cleanup] Deleted ${count} old photos`))
             .catch((error) => console.warn("[driver-photo-cleanup] Unexpected error", error))
             .finally(() => {

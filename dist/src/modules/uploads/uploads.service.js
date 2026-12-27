@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.IMAGE_UPLOAD_SCOPES = void 0;
 exports.casePhotoViewUrl = casePhotoViewUrl;
 exports.chatPhotoViewUrl = chatPhotoViewUrl;
+exports.feedbackPhotoViewUrl = feedbackPhotoViewUrl;
 exports.driverPhotoViewUrls = driverPhotoViewUrls;
 exports.driverProofView = driverProofView;
 exports.deleteCloudinaryImage = deleteCloudinaryImage;
@@ -68,6 +69,9 @@ function casePhotoViewUrl(reference) {
 }
 function chatPhotoViewUrl(reference) {
     return evidencePhotoViewUrl(reference, "chat-photos");
+}
+function feedbackPhotoViewUrl(reference) {
+    return evidencePhotoViewUrl(reference, "feedback-photos");
 }
 function driverPhotoViewUrls(raw, kind, first) {
     const references = Array.isArray(raw) && raw.length ? raw : (first ? [first] : []);
@@ -142,13 +146,13 @@ async function storePhoto(fileBuffer, options) {
         }
     }
 }
-async function uploadImageToCloudinary({ fileBuffer, originalFilename, scope, ownerId, driverProof, chatPhoto, }) {
+async function uploadImageToCloudinary({ fileBuffer, originalFilename, scope, ownerId, driverProof, chatPhoto, feedbackPhoto, }) {
     ensureCloudinaryConfigured();
-    const isPrivate = Boolean(driverProof || chatPhoto);
+    const isPrivate = Boolean(driverProof || chatPhoto || feedbackPhoto);
     const folder = [
         env_1.env.CLOUDINARY_UPLOAD_FOLDER,
         sanitizePathSegment(ownerId),
-        driverProof ? `driver-${driverProof}` : chatPhoto ? "chat-photos" : sanitizePathSegment(scope),
+        driverProof ? `driver-${driverProof}` : chatPhoto ? "chat-photos" : feedbackPhoto ? "feedback-photos" : sanitizePathSegment(scope),
     ].join("/");
     const result = await storePhoto(fileBuffer, {
         folder,

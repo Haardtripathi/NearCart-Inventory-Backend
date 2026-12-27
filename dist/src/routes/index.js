@@ -36,6 +36,7 @@ const notices_route_1 = require("../modules/notices/notices.route");
 const reviews_route_1 = require("../modules/reviews/reviews.route");
 const shop_status_route_1 = require("../modules/shop-status/shop-status.route");
 const location_route_1 = require("../modules/location/location.route");
+const app_feedback_route_1 = require("../modules/app-feedback/app-feedback.route");
 const order_help_route_1 = require("../modules/order-help/order-help.route");
 const area_requests_route_1 = require("../modules/platform/area-requests.route");
 const review_reports_route_1 = require("../modules/reviews/review-reports.route");
@@ -89,6 +90,9 @@ exports.apiRouter.use("/users", users_route_1.usersRouter);
 exports.apiRouter.use("/translate-item", translation_route_1.translationRouter);
 exports.apiRouter.use("/uploads", uploads_route_1.uploadsRouter);
 exports.apiRouter.use("/internal/marketplace", marketplace_route_1.marketplaceRouter);
+exports.apiRouter.use("/feedback/shop", app_feedback_route_1.shopFeedbackRouter);
+// Not under "/driver": that prefix turns drivers away who still wait for approval.
+exports.apiRouter.use("/feedback/driver", app_feedback_route_1.driverFeedbackRouter);
 exports.apiRouter.use("/driver-auth", driver_auth_route_1.driverAuthRouter);
 // Bug fix: driverVerificationRouter must mount BEFORE driverOrdersRouter. Both share the "/driver"
 // prefix and each does a path-less `router.use(<authMiddleware>)` — that runs unconditionally for

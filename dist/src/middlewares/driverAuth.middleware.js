@@ -47,7 +47,8 @@ async function authenticateDriver(req, _res, next) {
     }
 }
 /**
- * Mounted on driver-verification.route.ts ONLY — accepts EITHER a normal full driver session
+ * Mounted on driver-verification.route.ts and on `/feedback/driver` (app-feedback.route.ts, so that
+ * a waiting driver can tell NearCart about a problem with the app) — accepts EITHER a normal full driver session
  * token (same as `authenticateDriver` above, for a VERIFIED driver re-visiting Documents/re-
  * verifying post-onboarding, per that router's own doc comments) OR the narrower
  * `driver-verification-pending` token (see driverJwt.ts's signDriverVerificationPendingToken) for
@@ -58,8 +59,8 @@ async function authenticateDriver(req, _res, next) {
  * — like `loginDriver` — flatly refuses any PENDING_VERIFICATION driver, so the vehicle-photo/
  * license evidence this router exists to collect could structurally never be submitted before a
  * SUPER_ADMIN had already approved the driver blind. This does NOT widen what a driver can do
- * beyond evidence submission: it's mounted nowhere else, and nothing reachable through it (see
- * driver-verification.service.ts) writes `Driver.status` — only `platform.service.ts`'s
+ * beyond evidence submission and app feedback: it's mounted nowhere else, and nothing reachable
+ * through it (see driver-verification.service.ts, app-feedback.service.ts) writes `Driver.status` — only `platform.service.ts`'s
  * SUPER_ADMIN-gated `verifyPlatformDriver` does — so a pending token can never self-approve.
  */
 async function authenticateDriverForVerification(req, _res, next) {

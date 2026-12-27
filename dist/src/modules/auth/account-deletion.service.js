@@ -13,6 +13,7 @@ const prisma_1 = require("../../config/prisma");
 const nearcart_client_1 = require("../../services/nearcart-client");
 const push_notification_service_1 = require("../../services/push-notification.service");
 const ApiError_1 = require("../../utils/ApiError");
+const app_feedback_service_1 = require("../app-feedback/app-feedback.service");
 const audit_service_1 = require("../audit/audit.service");
 const goods_payments_rules_1 = require("../goods-payments/goods-payments.rules");
 const uploads_service_1 = require("../uploads/uploads.service");
@@ -128,6 +129,7 @@ async function deleteUserAccount(userId, password) {
             await tx.organizationMembership.updateMany({ where: { userId }, data: { status: client_1.MembershipStatus.SUSPENDED } });
             await tx.userActionToken.deleteMany({ where: { userId } });
             await tx.deviceToken.deleteMany({ where: { ownerType: "USER", ownerId: userId } });
+            await (0, app_feedback_service_1.deleteFeedbackOf)(tx, "SHOP", userId);
             await tx.user.update({
                 where: { id: userId },
                 data: { fullName: "Deleted user", email: `deleted-${userId}@deleted.nearcart.local`, passwordHash, isActive: false, emailVerified: false, passwordChangedAt: new Date() },
@@ -154,6 +156,7 @@ async function deleteUserAccount(userId, password) {
         if (!(await (0, uploads_service_1.deleteCloudinaryImage)(url).catch(() => false)))
             console.warn(`[account-deletion] A photo of a closed shop is still stored: ${url}`);
     }
+    void (0, app_feedback_service_1.clearDiscardedPhotos)();
     if (driverTokens.length > 0) {
         void (0, push_notification_service_1.sendPushToTokens)({ tokens: driverTokens, title: "Your shop left NearCart", body: "You now get orders from all shops near you.", data: { type: "SHOP_CLOSED" } });
     }

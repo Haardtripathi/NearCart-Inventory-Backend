@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.orderChatReportsRouter = void 0;
+exports.handlePhotoUpload = handlePhotoUpload;
 exports.createOrderChatRouter = createOrderChatRouter;
 const express_1 = require("express");
 const multer_1 = __importDefault(require("multer"));
@@ -31,6 +32,7 @@ const photoUpload = (0, multer_1.default)({
     storage: multer_1.default.memoryStorage(),
     limits: { fileSize: cameraPhoto_1.CAMERA_PHOTO_MAX_BYTES, files: 1, fields: 2, fieldSize: 1024 },
 }).single("photo");
+/** One camera photo in the field `photo`. */
 function handlePhotoUpload(req, res, next) {
     photoUpload(req, res, (error) => {
         if (error instanceof multer_1.default.MulterError) {

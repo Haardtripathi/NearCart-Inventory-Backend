@@ -22,6 +22,7 @@ const marketplace_validation_1 = require("./marketplace.validation");
 // comment for why.
 const ApiResponse_1 = require("../../utils/ApiResponse");
 const notices_service_1 = require("../notices/notices.service");
+const app_feedback_route_1 = require("../app-feedback/app-feedback.route");
 const order_chat_route_1 = require("../order-chat/order-chat.route");
 const order_help_route_1 = require("../order-help/order-help.route");
 exports.marketplaceRouter = (0, express_1.Router)();
@@ -66,6 +67,8 @@ exports.marketplaceRouter.use("/organizations/:organizationId/sales-orders/by-ex
     organizationId: req.params.organizationId,
     externalOrderId: req.params.externalOrderId,
 })));
+// What customers say about the app itself.
+exports.marketplaceRouter.use("/feedback", app_feedback_route_1.customerFeedbackRouter);
 // Something in NearCart that its admins should look at.
 exports.marketplaceRouter.post("/admin-alerts", (0, validate_middleware_1.validateRequest)({ body: marketplace_validation_1.adminAlertBodySchema }), (0, asyncHandler_1.asyncHandler)(async (req, res) => {
     const { type, title, body, data } = req.body;

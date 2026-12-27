@@ -10,6 +10,7 @@ const client_1 = require("@prisma/client");
 const bcrypt_1 = __importDefault(require("bcrypt"));
 const prisma_1 = require("../../config/prisma");
 const ApiError_1 = require("../../utils/ApiError");
+const app_feedback_service_1 = require("../app-feedback/app-feedback.service");
 const audit_service_1 = require("../audit/audit.service");
 const driver_weeks_service_1 = require("../goods-payments/driver-weeks.service");
 const goods_payments_rules_1 = require("../goods-payments/goods-payments.rules");
@@ -80,6 +81,7 @@ async function deleteDriverAccount(driverId, password) {
             throw ApiError_1.ApiError.conflict("You have an order right now. Finish it first, then delete your account.", { code: "ORDER_IN_HAND" });
         await tx.driverRefreshToken.deleteMany({ where: { driverId } });
         await tx.deviceToken.deleteMany({ where: { ownerType: "DRIVER", ownerId: driverId } });
+        await (0, app_feedback_service_1.deleteFeedbackOf)(tx, "DRIVER", driverId);
         await tx.auditLog.updateMany({
             where: { action: { in: PERSONAL_LOG_ACTIONS }, entityType: "Driver", entityId: driverId },
             data: { before: client_1.Prisma.DbNull, after: client_1.Prisma.DbNull, meta: client_1.Prisma.DbNull },
@@ -94,4 +96,5 @@ async function deleteDriverAccount(driverId, password) {
         if (!gone)
             console.warn(`[driver-account] A photo of deleted driver ${driverId} is still stored: ${url}`);
     }
+    void (0, app_feedback_service_1.clearDiscardedPhotos)();
 }

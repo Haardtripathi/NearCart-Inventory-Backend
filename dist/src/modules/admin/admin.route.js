@@ -20,6 +20,7 @@ const driver_account_deletion_service_1 = require("../driver-auth/driver-account
 const sales_orders_service_1 = require("../sales-orders/sales-orders.service");
 const driver_orders_service_1 = require("../driver-orders/driver-orders.service");
 const admin_drivers_1 = require("./admin.drivers");
+const admin_feedback_1 = require("./admin.feedback");
 const admin_shops_1 = require("./admin.shops");
 /** Everything behind the NearCart Admin app that wasn't there before it. Mounted for SUPER_ADMIN only. */
 exports.adminRouter = (0, express_1.Router)();
@@ -37,7 +38,7 @@ const reasoned = (decisions, free) => zod_1.z
 exports.adminRouter.get("/overview", route("Overview fetched", async () => {
     const notDeleted = { NOT: { phone: { startsWith: driver_account_deletion_service_1.DELETED_DRIVER_PHONE_PREFIX } } };
     const waits = { status: client_1.DriverStatus.PENDING_VERIFICATION, ...notDeleted, OR: [{ reviewAskedAt: null }, { reviewAnsweredAt: { not: null } }] };
-    const [nearcart, driversWaiting, driversFixing, drivers, driversOnline, sos, reports, chatReports, disputes, unread, noDriver] = await Promise.all([
+    const [nearcart, driversWaiting, driversFixing, drivers, driversOnline, sos, reports, chatReports, disputes, unread, noDriver, feedbackNew] = await Promise.all([
         // The driver side still works while NearCart is away.
         (0, nearcart_client_1.askNearCart)(nearCart("overview")).catch(() => null),
         prisma_1.prisma.driver.count({ where: waits }),
@@ -50,8 +51,9 @@ exports.adminRouter.get("/overview", route("Overview fetched", async () => {
         prisma_1.prisma.goodsPayment.count({ where: { disputedAt: { not: null } } }),
         prisma_1.prisma.adminAlert.count({ where: { readAt: null } }),
         prisma_1.prisma.salesOrder.count({ where: { status: client_1.SalesOrderStatus.READY, assignedDriverId: null, readyAt: { lte: new Date(Date.now() - 5 * 60_000) } } }),
+        prisma_1.prisma.appFeedback.count({ where: { status: client_1.AppFeedbackStatus.NEW } }),
     ]);
-    return { nearcart, driversWaiting, driversFixing, drivers, driversOnline, sos, reports, chatReports, disputes, unread, ordersWithoutDriver: noDriver };
+    return { nearcart, driversWaiting, driversFixing, drivers, driversOnline, sos, reports, chatReports, disputes, unread, ordersWithoutDriver: noDriver, feedbackNew };
 }));
 // --- alerts ---
 exports.adminRouter.get("/alerts", (0, validate_middleware_1.validateRequest)({ query: validation_1.paginationQuerySchema.extend({ unreadOnly: validation_1.strictBooleanQueryParam }) }), route("Alerts fetched", async (req) => {
@@ -167,6 +169,19 @@ exports.adminRouter.post("/orders/:id/driver/remove", route("Driver removed", as
     }).catch(() => undefined);
     return getAdminOrder(req.params.id);
 }));
+// --- bugs and ideas ---
+exports.adminRouter.get("/feedback", (0, validate_middleware_1.validateRequest)({
+    query: validation_1.paginationQuerySchema.extend({ kind: zod_1.z.nativeEnum(client_1.AppFeedbackKind).optional(), source: zod_1.z.nativeEnum(client_1.AppFeedbackSource).optional(), status: zod_1.z.nativeEnum(client_1.AppFeedbackStatus).optional() }),
+}), route("Reports fetched", (req) => (0, admin_feedback_1.listAdminFeedback)(req.query)));
+exports.adminRouter.get("/feedback/:id", route("Report fetched", (req) => (0, admin_feedback_1.getAdminFeedback)(req.params.id)));
+exports.adminRouter.patch("/feedback/:id", (0, validate_middleware_1.validateRequest)({
+    body: zod_1.z.object({
+        status: zod_1.z.nativeEnum(client_1.AppFeedbackStatus),
+        answer: zod_1.z.string().trim().min(1, "Write an answer first").max(1000, "An answer can have up to 1000 letters"),
+        privateNote: zod_1.z.string().trim().max(1000, "A note can have up to 1000 letters"),
+    }).partial().strict(),
+}), route("Report saved", (req) => (0, admin_feedback_1.updateAdminFeedback)(adminOf(req), req.params.id, req.body)));
+exports.adminRouter.delete("/feedback/:id", route("Report deleted", (req) => (0, admin_feedback_1.deleteAdminFeedback)(adminOf(req), req.params.id)));
 // --- what the admins did ---
 exports.adminRouter.get("/activity", (0, validate_middleware_1.validateRequest)({ query: validation_1.paginationQuerySchema }), route("Activity fetched", async (req) => {
     const query = req.query;

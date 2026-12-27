@@ -231,6 +231,8 @@ enum DriverStatus {
   PENDING_VERIFICATION
   VERIFIED
   SUSPENDED
+  // The admin turned the sign-up down. TEXT column, so no DDL.
+  REJECTED
 }
 
 // How a READY order gets its driver (2026-09-24). NEARCART: nearest free driver, general pool or
@@ -294,6 +296,20 @@ enum NotificationLogType {
   // Something on the road the shop should know: the driver can't get the order, or is very late.
   // TEXT column, so no DDL.
   DELIVERY_PROBLEM
+}
+
+/// What NearCart's admins were told: the list in the Admin app. The push and the email go out next to it.
+model AdminAlert {
+  id        String    @id @default(cuid())
+  type      String
+  title     String
+  body      String
+  data      Json?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([createdAt])
+  @@index([readAt])
 }
 
 model NotificationLog {
@@ -1643,6 +1659,11 @@ model Driver {
   // (DriverShopCode). A shop driver only ever gets that branch's orders; null = general NearCart
   // driver. Cleared when the manager removes them or they leave — they become general again.
   shopBranchId                 String?
+  // What the admin told the driver: what to fix, or why the account was refused or suspended.
+  // `reviewAnsweredAt` = the driver sent new papers after "please fix this".
+  reviewNote                   String?
+  reviewAskedAt                DateTime?
+  reviewAnsweredAt             DateTime?
   // For the QR the customer can pay with at the door.
   upiId                        String?
   shopJoinedAt                 DateTime?

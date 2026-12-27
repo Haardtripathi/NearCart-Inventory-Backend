@@ -4,6 +4,8 @@ import express from "express";
 import helmet from "helmet";
 import morgan from "morgan";
 
+import { adminWeb } from "./adminWeb";
+
 import { env } from "./config/env";
 import { errorMiddleware } from "./middlewares/error.middleware";
 import { notFoundMiddleware } from "./middlewares/notFound.middleware";
@@ -29,22 +31,20 @@ const configuredCorsOrigins = env.CORS_ORIGIN.split(",")
 // Mirrors NearCart/backend's src/config/cors.ts, which already solved this the same way.
 const localOriginPattern = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
+if (env.ADMIN_WEB_DIR) app.use("/admin", adminWeb(env.ADMIN_WEB_DIR));
 app.use(helmet());
 app.use(
-  cors({
-    origin(origin, callback) {
-      const isAllowedLocalOrigin =
-        env.NODE_ENV !== "production" && localOriginPattern.test(origin ?? "");
+  cors((request, done) => {
+    const origin = request.headers.origin;
+    const isAllowedLocalOrigin = env.NODE_ENV !== "production" && localOriginPattern.test(origin ?? "");
+    // The Admin website is served from here, and a browser names the origin on its POSTs too.
+    const isOwnPage = Boolean(env.ADMIN_WEB_DIR) && origin?.replace(/^https?:\/\//, "") === request.headers.host;
 
-      if (!origin || configuredCorsOrigins.includes(origin) || isAllowedLocalOrigin) {
-        callback(null, true);
-        return;
-      }
-
-      callback(new Error(`Origin ${origin} is not allowed by CORS`));
-    },
-    credentials: true,
-    exposedHeaders: [RENEWED_TOKEN_HEADER, "Date"],
+    if (!origin || configuredCorsOrigins.includes(origin) || isAllowedLocalOrigin || isOwnPage) {
+      done(null, { origin: true, credentials: true, exposedHeaders: [RENEWED_TOKEN_HEADER, "Date"] });
+      return;
+    }
+    done(new Error(`Origin ${origin} is not allowed by CORS`));
   }),
 );
 // Only log API traffic. The server is on a public IP, so internet-wide scanners (e.g. bots

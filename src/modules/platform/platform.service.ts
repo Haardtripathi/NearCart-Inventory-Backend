@@ -17,7 +17,7 @@ import {
   releaseDriverPrePickupOrders,
 } from "../driver-orders/driver-orders.service";
 import { driverRatings } from "../drivers/driver-ratings.service";
-import { dayText, isoDate, isPedalCycle, licenceState, todayInIndia } from "../driver-verification/licence-validity";
+import { dayText, hasAllPapers, isoDate, isPedalCycle, licenceState, todayInIndia } from "../driver-verification/licence-validity";
 import { sendPushToDriver } from "../../services/push-notification.service";
 
 interface IndustryTranslationInput {
@@ -192,7 +192,7 @@ export async function updateIndustry(
   return serializeIndustry(await getIndustryWithTranslations(industryId), localeContext);
 }
 
-function serializeDriver(driver: {
+export function serializeDriver(driver: {
   id: string;
   fullName: string;
   phone: string;
@@ -218,6 +218,9 @@ function serializeDriver(driver: {
   licenseVerified: boolean;
   licenseMatchScore: number | null;
   onboardingVerificationStatus: string;
+  reviewNote: string | null;
+  reviewAskedAt: Date | null;
+  reviewAnsweredAt: Date | null;
   // Shop-owned drivers (2026-09-24): only the list query includes it.
   shopBranch?: { name: string; organization: { name: string } } | null;
 }) {
@@ -247,13 +250,19 @@ function serializeDriver(driver: {
     licenseVerified: driver.licenseVerified,
     licenseMatchScore: driver.licenseMatchScore,
     onboardingVerificationStatus: driver.onboardingVerificationStatus,
+    papersComplete: hasAllPapers(driver),
+    // Whose turn it is while the sign-up waits: the driver's, until they send something new.
+    fixing: driver.status === DriverStatus.PENDING_VERIFICATION && driver.reviewAskedAt !== null && driver.reviewAnsweredAt === null,
+    reviewNote: driver.reviewNote,
+    reviewAskedAt: driver.reviewAskedAt,
+    reviewAnsweredAt: driver.reviewAnsweredAt,
   };
 }
 
 const plain = (text: string | null) => text?.replace(/[^a-z0-9]/gi, "").toUpperCase() ?? "";
 
 /** What an admin should know before approving: a suspended driver who signed up again, or somebody too young. */
-async function driverWarnings(drivers: Array<{ id: string; vehicleType: string; vehicleNumber: string; licenseNumber: string | null; licenseDob: string | null }>) {
+export async function driverWarnings(drivers: Array<{ id: string; vehicleType: string; vehicleNumber: string; licenseNumber: string | null; licenseDob: string | null }>) {
   const others = await prisma.driver.findMany({ select: { id: true, fullName: true, status: true, vehicleNumber: true, licenseNumber: true } });
   return new Map(
     drivers.map((driver) => {
@@ -287,11 +296,20 @@ async function driversWithEndedLicence() {
   return drivers.filter((driver) => licenceState(driver)?.ended).map((driver) => driver.id);
 }
 
-export async function listPlatformDrivers(query: { page: number; limit: number; status?: DriverStatus; licence?: "ENDED" }) {
+export async function listPlatformDrivers(query: { page: number; limit: number; search?: string; status?: DriverStatus; licence?: "ENDED"; fixing?: boolean; online?: boolean }) {
   const { page, limit, skip } = getPagination(query.page, query.limit);
   const where: Prisma.DriverWhereInput = {
     ...(query.status ? { status: query.status } : {}),
     ...(query.licence ? { id: { in: await driversWithEndedLicence() } } : {}),
+    ...(query.online ? { isAvailableForAssignment: true, status: DriverStatus.VERIFIED } : {}),
+    ...(query.fixing === undefined
+      ? {}
+      : query.fixing
+        ? { reviewAskedAt: { not: null }, reviewAnsweredAt: null }
+        : { OR: [{ reviewAskedAt: null }, { reviewAnsweredAt: { not: null } }] }),
+    ...(query.search
+      ? { AND: [{ OR: (["fullName", "phone", "email", "vehicleNumber", "licenseNumber"] as const).map((field) => ({ [field]: { contains: query.search } })) }] }
+      : {}),
     // A driver who deleted the account is only a placeholder for past deliveries.
     NOT: { phone: { startsWith: DELETED_DRIVER_PHONE_PREFIX } },
   };
@@ -317,7 +335,7 @@ export async function listPlatformDrivers(query: { page: number; limit: number; 
   };
 }
 
-async function getDriverOrThrow(driverId: string) {
+export async function getDriverOrThrow(driverId: string) {
   const driver = await prisma.driver.findUnique({ where: { id: driverId } });
 
   if (!driver) {
@@ -332,7 +350,16 @@ export async function verifyPlatformDriver(actorUserId: string, driverId: string
 
   const updated = await prisma.driver.update({
     where: { id: driverId },
-    data: { status: DriverStatus.VERIFIED },
+    data: {
+      status: DriverStatus.VERIFIED,
+      reviewNote: null,
+      reviewAskedAt: null,
+      reviewAnsweredAt: null,
+      // The admin looked at the photos: a reader that couldn't make them out no longer counts.
+      ...(driver.vehiclePhotoUrl ? { vehiclePlateVerified: true } : {}),
+      ...(driver.licensePhotoUrl && !licenceState(driver)?.ended ? { licenseVerified: true } : {}),
+      ...(hasAllPapers(driver) && !licenceState(driver)?.ended ? { onboardingVerificationStatus: DriverVerificationStatus.VERIFIED } : {}),
+    },
   });
 
   await createAuditLog(prisma, {
@@ -342,6 +369,7 @@ export async function verifyPlatformDriver(actorUserId: string, driverId: string
     entityId: driver.id,
     before: { status: driver.status },
     after: { status: updated.status },
+    meta: { summary: `Approved driver ${driver.fullName}` },
   });
 
   if (driver.status !== DriverStatus.VERIFIED) {
@@ -431,12 +459,12 @@ export async function listPlatformOrganizations() {
   }));
 }
 
-export async function suspendPlatformDriver(actorUserId: string, driverId: string) {
+export async function suspendPlatformDriver(actorUserId: string, driverId: string, reason?: string) {
   const driver = await getDriverOrThrow(driverId);
 
   const updated = await prisma.driver.update({
     where: { id: driverId },
-    data: { status: DriverStatus.SUSPENDED, isAvailableForAssignment: false },
+    data: { status: DriverStatus.SUSPENDED, isAvailableForAssignment: false, reviewNote: reason ?? null, reviewAskedAt: new Date(), reviewAnsweredAt: null },
   });
 
   // Their app is locked out from here on, so orders they haven't collected go back to dispatch.
@@ -451,9 +479,39 @@ export async function suspendPlatformDriver(actorUserId: string, driverId: strin
     entityId: driver.id,
     before: { status: driver.status },
     after: { status: updated.status },
+    meta: { summary: `Suspended driver ${driver.fullName}`, reason },
   });
 
-  if (driver.status !== DriverStatus.SUSPENDED) void tellDriverAboutDecision(updated, "SUSPENDED");
+  if (driver.status !== DriverStatus.SUSPENDED) void tellDriverAboutDecision(updated, "SUSPENDED", reason);
 
+  return serializeDriver(updated);
+}
+
+/** "Please fix this" sends the sign-up back to the driver; a refusal is final until an admin changes it. */
+export async function askOrRejectDriver(actorUserId: string, driverId: string, decision: "ASK_FIX" | "REJECT", reason: string) {
+  const driver = await getDriverOrThrow(driverId);
+  if (driver.status === DriverStatus.VERIFIED || driver.status === DriverStatus.SUSPENDED) {
+    throw ApiError.conflict("This driver is already approved. Suspend them instead, or change the details yourself.");
+  }
+  const asks = decision === "ASK_FIX";
+  const updated = await prisma.driver.update({
+    where: { id: driverId },
+    data: {
+      status: asks ? DriverStatus.PENDING_VERIFICATION : DriverStatus.REJECTED,
+      reviewNote: reason,
+      reviewAskedAt: new Date(),
+      reviewAnsweredAt: null,
+    },
+  });
+  await createAuditLog(prisma, {
+    actorUserId,
+    action: AuditAction.UPDATE,
+    entityType: "Driver",
+    entityId: driverId,
+    before: { status: driver.status },
+    after: { status: updated.status },
+    meta: { summary: asks ? `Asked driver ${driver.fullName} to fix something` : `Turned down driver ${driver.fullName}`, reason },
+  });
+  void tellDriverAboutDecision(updated, asks ? "ASK_FIX" : "REJECTED", reason);
   return serializeDriver(updated);
 }

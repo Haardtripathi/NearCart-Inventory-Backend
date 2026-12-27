@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 
 import { sendSuccess } from "../../utils/ApiResponse";
-import { getShopSetup, getShopStatus, updateShopSchedule, updateShopStatus } from "./shop-status.service";
+import { sayShopIsFixed, getShopSetup, getShopStatus, updateShopSchedule, updateShopStatus } from "./shop-status.service";
 
 export async function getShopStatusController(req: Request, res: Response) {
   const data = await getShopStatus(
@@ -29,6 +29,11 @@ export async function updateShopStatusController(req: Request, res: Response) {
     req.body,
   );
   return sendSuccess(res, 200, req.body.isOpen ? "Shop marked open for today" : "Shop marked closed for today", data);
+}
+
+export async function shopFixedController(req: Request, res: Response) {
+  const data = await sayShopIsFixed(req.auth!.activeOrganizationId!, req.membership?.branchAccess, req.body.branchId);
+  return sendSuccess(res, 200, "Sent to NearCart", data);
 }
 
 export async function updateShopScheduleController(req: Request, res: Response) {

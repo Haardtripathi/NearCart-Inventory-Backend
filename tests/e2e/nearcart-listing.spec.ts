@@ -64,6 +64,20 @@ describe("NearCart listing for a new shop", () => {
     vi.restoreAllMocks();
   });
 
+  it("goes to NearCart again when the shop says it fixed what was asked", async () => {
+    const { organizationId, branchId } = await newShop();
+    const { listings, puts } = fakeNearCart();
+    await getShopStatus(organizationId, ALL);
+    const token = await getSuperAdminToken();
+    const fixed = (id: string) => request(app).post("/api/shop-status/fixed").set("Authorization", `Bearer ${token}`).set("x-organization-id", organizationId).send({ branchId: id });
+    expect((await fixed(branchId)).status).toBe(200);
+    expect(puts).toHaveLength(2);
+    expect((await fixed("someone-elses")).status).toBe(404);
+    listings.get(branchId)!.approvalStatus = "APPROVED";
+    expect((await fixed(branchId)).status).toBe(409);
+    expect(puts).toHaveLength(2);
+  });
+
   it("is sent once, and again only after an edit, also once it is approved", async () => {
     const { organizationId, branchId } = await newShop();
     const { listings, puts } = fakeNearCart();

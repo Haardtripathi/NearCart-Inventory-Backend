@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import { sendSuccess } from "../utils/ApiResponse";
 import { authRouter } from "../modules/auth/auth.route";
+import { adminRouter } from "../modules/admin/admin.route";
 import { metaRouter } from "../modules/meta/meta.route";
 import { platformRouter } from "../modules/platform/platform.route";
 import { organizationsRouter } from "../modules/organizations/organizations.route";
@@ -55,6 +56,7 @@ apiRouter.get("/health", (_req, res) => {
 
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/meta", metaRouter);
+apiRouter.use("/admin", authenticate, requireRoles(UserRole.SUPER_ADMIN), adminRouter);
 apiRouter.use("/platform/area-requests", authenticate, requireRoles(UserRole.SUPER_ADMIN), areaRequestsRouter);
 apiRouter.use("/platform/review-reports", authenticate, requireRoles(UserRole.SUPER_ADMIN), reviewReportsRouter);
 apiRouter.use("/platform/chat-reports", authenticate, requireRoles(UserRole.SUPER_ADMIN), orderChatReportsRouter);

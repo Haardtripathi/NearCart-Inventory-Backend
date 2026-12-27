@@ -248,6 +248,13 @@ export const shopOpenReminderBodySchema = z
   .optional()
   .default({});
 
+export const adminAlertBodySchema = z.object({
+  type: trimmedString,
+  title: trimmedString,
+  body: z.string().trim().max(1000),
+  data: z.record(z.string()).default({}),
+});
+
 /** NearCart's admin decided on a shop's listing. Only ids and the answer: the wording is ours. */
 export const listingDecisionBodySchema = z.object({
   branchId: trimmedString,

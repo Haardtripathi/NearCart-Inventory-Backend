@@ -2,6 +2,8 @@ import type { UserRole } from "@prisma/client";
 
 import { prisma } from "../config/prisma";
 import { hasBranchAccess } from "../utils/branchAccess";
+import { toNullableJsonValue } from "../utils/json";
+import { sendFcmPush } from "./fcm-push.service";
 
 const EXPO_PUSH_API_URL = "https://exp.host/--/api/v2/push/send";
 // Expo's documented max messages per request — see
@@ -58,7 +60,11 @@ async function sendPushToTokens(input: SendPushInput): Promise<void> {
     return;
   }
 
+  const fcmTokens = input.tokens.filter((token) => token.startsWith("fcm:"));
+  if (fcmTokens.length > 0) await sendFcmPush({ ...input, tokens: fcmTokens });
+
   const validTokens = input.tokens.filter((token) => token.startsWith("ExponentPushToken["));
+  if (validTokens.length === 0 && fcmTokens.length > 0) return;
 
   if (validTokens.length === 0) {
     console.warn(
@@ -185,14 +191,32 @@ async function sendPushToDriver(
   await sendPushToTokens({ ...payload, tokens: deviceTokens.map((row) => row.expoPushToken) });
 }
 
-/** Sends to NearCart's own admins. */
+const ADMIN_ALERT_DAYS = 90;
+
+/** Tells NearCart's own admins: a line in the Admin app's alerts, and a push to their phones. */
 async function sendPushToAdmins(payload: Omit<SendPushInput, "tokens">): Promise<void> {
+  // A list that can't be written must not keep an SOS off the phones.
+  const alert = await prisma.adminAlert
+    .create({ data: { type: payload.data?.type ?? "OTHER", title: payload.title, body: payload.body, data: toNullableJsonValue(payload.data) } })
+    .catch((error: unknown) => {
+      console.warn(`[push-notification] Could not save the admin alert "${payload.title}"`, error);
+      return null;
+    });
+  void prisma.adminAlert
+    .deleteMany({ where: { createdAt: { lt: new Date(Date.now() - ADMIN_ALERT_DAYS * 86_400_000) } } })
+    .catch(() => undefined);
+
   const admins = await prisma.user.findMany({ where: { platformRole: "SUPER_ADMIN", isActive: true }, select: { id: true } });
   const devices = await prisma.deviceToken.findMany({
     where: { ownerType: "USER", ownerId: { in: admins.map((admin) => admin.id) } },
     select: { expoPushToken: true },
   });
-  await sendPushToTokens({ ...payload, tokens: devices.map((row) => row.expoPushToken) });
+  await sendPushToTokens({
+    ...payload,
+    channelId: "order_alert",
+    data: { ...payload.data, ...(alert ? { adminAlertId: alert.id } : {}) },
+    tokens: devices.map((row) => row.expoPushToken),
+  });
 }
 
 export { sendPushToAdmins, sendPushToDriver, sendPushToOrgStaff, sendPushToTokens };

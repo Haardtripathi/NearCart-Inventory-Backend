@@ -2205,10 +2205,14 @@ export async function sendShopOpenReminder(organizationId: string, input: { bran
   return { organizationId, notified: true as const, recipients };
 }
 
-const listingNews = (shopName: string) =>
+const listingNews = (shopName: string, reason?: string) =>
   ({
+    ASK_FIX: ["Fix one thing to get on NearCart", `${reason ?? "Check your shop's details."} Change it in the app and NearCart looks at ${shopName} again.`],
+    HIDDEN: ["NearCart has hidden your shop", `Customers can't see ${shopName} for now.${reason ? ` Reason: ${reason}` : ""}`],
+    SHOWN: ["Your shop is back on NearCart", `Customers can see ${shopName} again.`],
+    CHANGED: ["NearCart changed your shop's details", `${shopName}: ${reason ?? "see them in the app"}.`],
     APPROVED: ["Your shop is on NearCart", `${shopName} is approved. Open it for today in the app so customers near you can order.`],
-    REJECTED: ["Your shop wasn't approved for NearCart", `Customers can't see ${shopName}. Contact NearCart support to find out why.`],
+    REJECTED: ["Your shop wasn't approved for NearCart", reason ? `Customers can't see ${shopName}. Reason: ${reason}` : `Customers can't see ${shopName}. Contact NearCart support to find out why.`],
     DETAILS_APPROVED: ["Your new shop details are live", `Customers now see the new name or address of ${shopName}.`],
     DETAILS_REJECTED: ["Your new shop details weren't approved", `Customers still see the old name and address of ${shopName}. Contact NearCart support to find out why.`],
   }) as const;
@@ -2218,7 +2222,7 @@ const listingNews = (shopName: string) =>
  * who until now only found out by opening the app. An alert in the Partner app, a push, and an
  * email to the owner.
  */
-export async function announceListingDecision(organizationId: string, input: { branchId: string; decision: keyof ReturnType<typeof listingNews> }) {
+export async function announceListingDecision(organizationId: string, input: { branchId: string; decision: keyof ReturnType<typeof listingNews>; reason?: string }) {
   const branch = await prisma.branch.findFirst({
     where: { id: input.branchId, organizationId, deletedAt: null, organization: { status: "ACTIVE", deletedAt: null } },
     select: { id: true, name: true, organization: { select: { name: true, _count: { select: { branches: { where: { deletedAt: null } } } } } } },
@@ -2228,7 +2232,7 @@ export async function announceListingDecision(organizationId: string, input: { b
   }
 
   const shopName = branch.organization._count.branches > 1 ? `${branch.organization.name} (${branch.name})` : branch.organization.name;
-  const [title, body] = listingNews(shopName)[input.decision];
+  const [title, body] = listingNews(shopName, input.reason)[input.decision];
   const data = { type: "SHOP_LISTING", organizationId };
 
   const managers = (

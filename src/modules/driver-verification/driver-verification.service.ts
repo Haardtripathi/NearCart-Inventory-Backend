@@ -1,13 +1,13 @@
-import { AuditAction, DriverVerificationStatus } from "@prisma/client";
+import { AuditAction, DriverStatus, DriverVerificationStatus, type Driver } from "@prisma/client";
 
 import { prisma } from "../../config/prisma";
 import { getRedisClient } from "../../config/redis";
 import { ApiError } from "../../utils/ApiError";
 import { createAuditLog } from "../audit/audit.service";
 import { uploadImageToCloudinary } from "../uploads/uploads.service";
-import { isoDate, isPedalCycle, licenceState, todayInIndia } from "./licence-validity";
+import { hasAllPapers, isoDate, isPedalCycle, licenceState, todayInIndia } from "./licence-validity";
 import { nameSimilarity } from "../../services/google-places.service";
-import { tellAdminsAboutUncheckedPhoto } from "../../services/driver-notices.service";
+import { tellAdminsAboutPapers, tellAdminsAboutUncheckedPhoto } from "../../services/driver-notices.service";
 import { assessVehiclePhoto, extractLicenseFields, isReplicateConfigured, type LicenseOcrResult } from "../../services/replicate.service";
 
 /** The photo says 2031-05-20, the driver may type 20/05/2031. */
@@ -76,6 +76,23 @@ async function getDriverOrThrow(driverId: string) {
   return driver;
 }
 
+/** After a waiting driver sent something: tells the admins once it answers them, or once everything is there. */
+async function noteNewPapers(before: Driver, isLicence: boolean) {
+  if (before.status !== DriverStatus.PENDING_VERIFICATION) return;
+  const { count } = await prisma.driver.updateMany({
+    where: { id: before.id, reviewAskedAt: { not: null }, reviewAnsweredAt: null },
+    data: { reviewAnsweredAt: new Date() },
+  });
+  if (count > 0) {
+    void tellAdminsAboutPapers(before, before.reviewNote ?? "");
+    return;
+  }
+  // The licence photo itself was saved a step earlier: `licenseNumber` tells whether it was ever finished.
+  const wasComplete = hasAllPapers(before) && (isPedalCycle(before.vehicleType) || !isLicence || before.licenseNumber !== null);
+  const now = await prisma.driver.findUnique({ where: { id: before.id } });
+  if (!wasComplete && now && hasAllPapers(now)) void tellAdminsAboutPapers(now, null);
+}
+
 export interface DriverVerificationStatusResult {
   vehicleType: string;
   vehicleNumber: string;
@@ -94,6 +111,8 @@ export interface DriverVerificationStatusResult {
   licence: ReturnType<typeof licenceState>;
   onboardingVerificationStatus: DriverVerificationStatus;
   needsLicence: boolean;
+  /** What the admin asked a waiting driver to fix. */
+  reviewNote: string | null;
   /** Every photo this driver has to give is here: a new phone need not ask again. */
   documentsOnFile: boolean;
 }
@@ -126,7 +145,8 @@ export async function getDriverVerificationStatus(driverId: string): Promise<Dri
     licence: licenceState(driver),
     onboardingVerificationStatus: driver.onboardingVerificationStatus,
     needsLicence: !isPedalCycle(driver.vehicleType),
-    documentsOnFile: Boolean(driver.vehiclePhotoUrl && (driver.licensePhotoUrl || isPedalCycle(driver.vehicleType))),
+    documentsOnFile: hasAllPapers(driver),
+    reviewNote: driver.reviewAskedAt && !driver.reviewAnsweredAt ? driver.reviewNote : null,
   };
 }
 
@@ -176,6 +196,7 @@ export async function verifyDriverVehiclePhoto(
     });
     const askedBefore = driver.vehiclePhotoUrl && !driver.vehiclePlateVerified && driver.vehiclePhotoClarityOk === null;
     if (!askedBefore) void tellAdminsAboutUncheckedPhoto(driver, "vehicle");
+    await noteNewPapers(driver, false);
     return null;
   }
   const cycle = isPedalCycle(driver.vehicleType);
@@ -199,6 +220,8 @@ export async function verifyDriverVehiclePhoto(
       onboardingVerificationStatus,
     },
   });
+
+  await noteNewPapers(driver, false);
 
   await createAuditLog(prisma, {
     action: AuditAction.DRIVER_VEHICLE_VERIFY,
@@ -257,6 +280,7 @@ export async function ocrDriverLicense(
     });
     const askedBefore = driver.licensePhotoUrl && !driver.licenseVerified && driver.onboardingVerificationStatus === DriverVerificationStatus.PENDING_VERIFICATION;
     if (!askedBefore) void tellAdminsAboutUncheckedPhoto(driver, "licence");
+    await noteNewPapers(driver, true);
     return null;
   }
 
@@ -370,6 +394,8 @@ export async function confirmDriverLicense(
       onboardingVerificationStatus,
     },
   });
+
+  await noteNewPapers(driver, true);
 
   await createAuditLog(prisma, {
     action: AuditAction.DRIVER_LICENSE_VERIFY,

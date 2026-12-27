@@ -1,7 +1,9 @@
 import { Router } from "express";
+import type { z } from "zod";
 
 import { requireInternalServiceAuth } from "../../middlewares/internalService.middleware";
 import { validateRequest } from "../../middlewares/validate.middleware";
+import { sendPushToAdmins } from "../../services/push-notification.service";
 import { asyncHandler } from "../../utils/asyncHandler";
 import {
   changeAddedItemsController,
@@ -37,6 +39,7 @@ import {
   marketplaceSearchSchema,
   organizationBranchParamSchema,
   organizationParamSchema,
+  adminAlertBodySchema,
   listingDecisionBodySchema,
   shopOpenReminderBodySchema,
   organizationExternalOrderIdParamSchema,
@@ -193,6 +196,17 @@ marketplaceRouter.use(
     organizationId: req.params.organizationId!,
     externalOrderId: req.params.externalOrderId!,
   })),
+);
+
+// Something in NearCart that its admins should look at.
+marketplaceRouter.post(
+  "/admin-alerts",
+  validateRequest({ body: adminAlertBodySchema }),
+  asyncHandler(async (req, res) => {
+    const { type, title, body, data } = req.body as z.infer<typeof adminAlertBodySchema>;
+    await sendPushToAdmins({ title, body, data: { ...data, type } });
+    return sendSuccess(res, 201, "Admins told", { ok: true });
+  }),
 );
 
 marketplaceRouter.post(

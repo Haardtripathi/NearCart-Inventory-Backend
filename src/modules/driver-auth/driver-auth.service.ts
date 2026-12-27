@@ -17,7 +17,7 @@ import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { keepOnlyDeviceToken, removeDeviceToken } from "../../services/device-tokens.service";
 import { tellAdminsAboutWaitingDriver, tellOtherPhones } from "../../services/driver-notices.service";
 import { createAuditLog } from "../audit/audit.service";
-import { isPedalCycle, NO_PLATE } from "../driver-verification/licence-validity";
+import { hasAllPapers, isPedalCycle, NO_PLATE } from "../driver-verification/licence-validity";
 import { redeemDriverShopCode } from "../drivers/driver-shop.service";
 
 interface RegisterDriverInput {
@@ -52,12 +52,26 @@ export class DriverStatusError extends Error {
   // driver-auth.controller.ts) — an older client that doesn't know this field exists just ignores
   // it, same login-rejected UX as before.
   verificationToken?: string;
+  /** For the "waiting" screen: what the admin asked to fix, and what is still missing. */
+  waiting?: { fullName: string; vehicleType: string; reviewNote: string | null; documentsOnFile: boolean };
 
-  constructor(code: "DRIVER_NOT_VERIFIED" | "DRIVER_SUSPENDED", message: string, verificationToken?: string) {
+  constructor(code: "DRIVER_NOT_VERIFIED" | "DRIVER_SUSPENDED", message: string, verificationToken?: string, waiting?: DriverStatusError["waiting"]) {
     super(message);
     this.code = code;
     this.verificationToken = verificationToken;
+    this.waiting = waiting;
   }
+}
+
+/** The clients know two codes; a refused sign-up is told apart by its words. */
+function lockedOut(driver: { status: DriverStatus; reviewNote: string | null }): DriverStatusError | null {
+  if (driver.status === DriverStatus.REJECTED) {
+    return new DriverStatusError("DRIVER_SUSPENDED", `NearCart didn't approve your sign-up.${driver.reviewNote ? ` Reason: ${driver.reviewNote}` : ""}`);
+  }
+  if (driver.status === DriverStatus.SUSPENDED) {
+    return new DriverStatusError("DRIVER_SUSPENDED", `Your driver account has been suspended.${driver.reviewNote ? ` Reason: ${driver.reviewNote}` : ""}`);
+  }
+  return null;
 }
 
 function normalizeEmail(email?: string) {
@@ -198,9 +212,8 @@ export async function loginDriver(input: LoginDriverInput) {
     throw ApiError.unauthorized("Invalid phone/email or password");
   }
 
-  if (driver.status === DriverStatus.SUSPENDED) {
-    throw new DriverStatusError("DRIVER_SUSPENDED", "Your driver account has been suspended.");
-  }
+  const locked = lockedOut(driver);
+  if (locked) throw locked;
 
   if (driver.status !== DriverStatus.VERIFIED) {
     // Reissue a fresh evidence-submission token on every pending login attempt (cheap — just a
@@ -210,10 +223,14 @@ export async function loginDriver(input: LoginDriverInput) {
     // surface — only the actual account owner can pull a token this way.
     const verificationToken = signDriverVerificationPendingToken({ driverId: driver.id });
 
+    const reviewNote = driver.reviewAskedAt && !driver.reviewAnsweredAt ? driver.reviewNote : null;
     throw new DriverStatusError(
       "DRIVER_NOT_VERIFIED",
-      "Your driver account is still pending verification. We'll notify you once it's approved.",
+      reviewNote
+        ? `NearCart asks you to fix this: ${reviewNote}`
+        : "Your driver account is still pending verification. We'll notify you once it's approved.",
       verificationToken,
+      { fullName: driver.fullName, vehicleType: driver.vehicleType, reviewNote, documentsOnFile: hasAllPapers(driver) },
     );
   }
 
@@ -252,9 +269,8 @@ export async function refreshDriverSession(rawRefreshToken: string) {
     throw ApiError.unauthorized("Driver account not found");
   }
 
-  if (driver.status === DriverStatus.SUSPENDED) {
-    throw new DriverStatusError("DRIVER_SUSPENDED", "Your driver account has been suspended.");
-  }
+  const locked = lockedOut(driver);
+  if (locked) throw locked;
 
   if (driver.status !== DriverStatus.VERIFIED) {
     throw new DriverStatusError(

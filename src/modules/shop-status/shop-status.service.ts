@@ -405,6 +405,18 @@ export async function updateShopSchedule(
   }));
 }
 
+/** The shop did what NearCart asked. Its details go over again, which puts it back on the admin's list. */
+export async function sayShopIsFixed(organizationId: string, membershipBranchAccess: unknown | undefined, branchId: string) {
+  resolveScope(membershipBranchAccess, branchId);
+  const { items } = await callNearCart("GET", { organizationId, branchId });
+  const item = items.find((candidate) => candidate.inventoryBranchId === branchId);
+  if (!item) throw ApiError.notFound("This shop isn't on NearCart yet");
+  if (item.approvalStatus !== "PENDING") throw ApiError.conflict("NearCart isn't waiting for anything from this shop");
+  const { missing } = await syncNearCartListings(organizationId, branchId, []);
+  if (missing.length > 0) throw listingMissingError(missing);
+  return { sent: true };
+}
+
 export const NOT_ANSWERING_REASON = "The shop isn't answering orders right now";
 
 /**

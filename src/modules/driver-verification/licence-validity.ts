@@ -23,6 +23,10 @@ export const NO_PLATE = "No number plate";
 
 export const isPedalCycle = (vehicleType: string) => /cycle/i.test(vehicleType) && !/motor/i.test(vehicleType);
 
+/** Every photo this driver has to give is here. */
+export const hasAllPapers = (driver: { vehicleType: string; vehiclePhotoUrl: string | null; licensePhotoUrl: string | null }) =>
+  Boolean(driver.vehiclePhotoUrl && (driver.licensePhotoUrl || isPedalCycle(driver.vehicleType)));
+
 /** null: no date we can read (nobody is stopped for that), or a vehicle without a licence. */
 export function licenceState(driver: { vehicleType: string; licenseExpiry: string | null }, now = new Date()) {
   const endsOn = isoDate(driver.licenseExpiry);

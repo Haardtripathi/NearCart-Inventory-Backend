@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { optionalTrimmedString } from "../../utils/validation";
+import { optionalTrimmedString, trimmedString } from "../../utils/validation";
 
 export const shopStatusQuerySchema = z.object({
   branchId: optionalTrimmedString,
@@ -40,6 +40,9 @@ export const updateShopScheduleSchema = z.object({
     .optional(),
   pauseMinutes: z.number().int().min(0).max(240).nullish(),
 });
+
+/** "I fixed it": this branch goes back to NearCart's admin. */
+export const shopFixedSchema = z.object({ branchId: trimmedString });
 
 export type UpdateShopScheduleInput = z.infer<typeof updateShopScheduleSchema>;
 export type UpdateShopStatusInput = z.infer<typeof updateShopStatusSchema>;

@@ -27,7 +27,7 @@ export async function tellAdminsAboutWaitingDriver(
     `Phone: ${driver.phone}`,
     `Vehicle: ${driver.vehicleType}, ${driver.vehicleNumber}`,
     ...(shopName ? [`Joined with a store code from ${shopName}.`] : []),
-    "Open Verify drivers in the NearCart Partner app, or Drivers on the shop website, to decide.",
+    "Open NearCart Admin to decide.",
   ];
   for (const admin of admins) {
     await sendMail({ to: admin.email, subject: title, ...renderNoticeEmail({ heading: title, lines }) }).catch(
@@ -66,15 +66,30 @@ export function tellOtherPhones(tokens: string[]) {
   }).catch(warn("Could not push about a login on another phone"));
 }
 
+/** A waiting driver sent papers: all of them for the first time, or a new one after "please fix this". */
+export async function tellAdminsAboutPapers(driver: { id: string; fullName: string }, asked: string | null) {
+  await sendPushToAdmins({
+    title: asked ? `${driver.fullName} sent new papers` : `${driver.fullName} added their photos`,
+    body: asked ? `You asked: ${asked}` : "Everything is there. Tap to check it and approve.",
+    data: { type: asked ? "DRIVER_FIXED" : "DRIVER_PAPERS", driverId: driver.id },
+  }).catch(warn(`Could not push about the papers of driver ${driver.id}`));
+}
+
 /** Tells a driver what the admin decided, on their phone and by email. */
 export async function tellDriverAboutDecision(
   driver: { id: string; email: string | null },
-  decision: "APPROVED" | "ACTIVE_AGAIN" | "SUSPENDED",
+  decision: "APPROVED" | "ACTIVE_AGAIN" | "SUSPENDED" | "ASK_FIX" | "REJECTED",
+  reason?: string | null,
 ) {
   const messages: Record<typeof decision, [title: string, body: string]> = {
-    APPROVED: ["You're approved", "Log in to NearCart Driver, add your photos, and start delivering."],
+    ASK_FIX: ["Fix one thing in your sign-up", `${reason ?? ""} Log in to NearCart Driver to send it again.`.trim()],
+    REJECTED: ["Your driver sign-up wasn't approved", reason ? `Reason: ${reason}` : "Contact NearCart support to find out why."],
+    APPROVED: ["You're approved", "Log in to NearCart Driver and start delivering."],
     ACTIVE_AGAIN: ["Your driver account works again", "Log in to NearCart Driver to start delivering."],
-    SUSPENDED: ["Your driver account is suspended", "You can't log in or get orders for now. Contact NearCart support to find out why."],
+    SUSPENDED: [
+      "Your driver account is suspended",
+      `You can't log in or get orders for now. ${reason ? `Reason: ${reason}` : "Contact NearCart support to find out why."}`,
+    ],
   };
   const [title, body] = messages[decision];
 

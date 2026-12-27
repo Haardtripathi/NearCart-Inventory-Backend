@@ -188,6 +188,14 @@ describe("a shop", () => {
     expect((await admin("get", "/activity?limit=5")).body.data.items[0].meta).toMatchObject({ summary: "Asked for a fix: Asha", reason: "Shop photo is dark" });
   });
 
+  it("stays away once its owner deleted the account", async () => {
+    const shop = await createShop(nextArea());
+    nearcart.answer = () => listed(shop, { state: "HIDDEN" });
+    await prisma.organization.update({ where: { id: shop.organizationId }, data: { deletedAt: new Date() } });
+    for (const decision of ["SHOW", "APPROVE", "ASK_FIX"]) expect((await admin("post", "/shops/nc-shop/decision", { decision, reason: "x" })).status, decision).toBe(409);
+    expect(nearcart.calls.some((call) => call.path.endsWith("/decision"))).toBe(false);
+  });
+
   it("is changed in its own app first, then for customers", async () => {
     const shop = await createShop(nextArea());
     nearcart.answer = () => listed(shop);

@@ -170,6 +170,11 @@ const NEWS: Record<ShopDecision, [ShopNews, string]> = {
 };
 
 export async function decideAdminShop(adminId: string, shopId: string, decision: ShopDecision, reason?: string) {
+  if (decision !== "REJECT" && decision !== "HIDE") {
+    const { inventoryOrganizationId } = await askNearCart<AdminShop>(`${SHOPS}/${encodeURIComponent(shopId)}`);
+    const organization = inventoryOrganizationId ? await prisma.organization.findUnique({ where: { id: inventoryOrganizationId }, select: { deletedAt: true } }) : null;
+    if (organization?.deletedAt) throw ApiError.conflict("The owner deleted this shop's account, so nobody would answer its orders.");
+  }
   const { shop, before } = await askNearCart<{ shop: AdminShop; before: { approvalStatus: string; isActive: boolean } }>(
     `${SHOPS}/${encodeURIComponent(shopId)}/decision`,
     { method: "POST", body: { decision, ...(reason ? { reason } : {}) } },

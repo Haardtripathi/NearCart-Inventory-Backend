@@ -48,5 +48,5 @@ it.each([true, false])("keeps both photos and tells the admins once (reader conf
   expect(await onFile()).toMatchObject({ licensePhotoUrl: `https://example.com/photo-${outside.uploads}.jpg`, licenseVerified: false });
   await send("license");
   await vi.waitFor(() => expect(asked()).toHaveLength(2));
-  expect(asked()[1]).toContain("set until when it is valid");
+  expect(asked()[1]).toContain("type until when it is valid");
 });

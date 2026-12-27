@@ -15,6 +15,11 @@ const LOGIN_ENDED = "You were logged out because this account was opened on anot
  * pass; PENDING_VERIFICATION/SUSPENDED drivers are rejected even with a technically-valid token
  * (e.g. a driver suspended after logging in should be cut off immediately on their next call).
  */
+const notDriving = (driver: { status: DriverStatus; reviewNote: string | null }) =>
+  driver.status === DriverStatus.SUSPENDED
+    ? `Your driver account is suspended. ${driver.reviewNote ? `Reason: ${driver.reviewNote}` : "Contact NearCart support to find out why."}`
+    : "NearCart is still checking your driver account.";
+
 export async function authenticateDriver(req: Request, _res: Response, next: NextFunction) {
   const authorization = req.headers.authorization;
 
@@ -28,7 +33,7 @@ export async function authenticateDriver(req: Request, _res: Response, next: Nex
 
     const driver = await prisma.driver.findUnique({
       where: { id: payload.driverId },
-      select: { id: true, status: true, loginsValidFrom: true },
+      select: { id: true, status: true, loginsValidFrom: true, reviewNote: true },
     });
 
     if (!driver) {
@@ -39,7 +44,7 @@ export async function authenticateDriver(req: Request, _res: Response, next: Nex
     }
 
     if (driver.status !== DriverStatus.VERIFIED) {
-      throw ApiError.forbidden("Driver account is not currently verified");
+      throw ApiError.forbidden(notDriving(driver));
     }
 
     req.driverAuth = { driverId: driver.id };
@@ -79,7 +84,7 @@ export async function authenticateDriverForVerification(req: Request, _res: Resp
     const payload = verifyDriverAuthToken(token);
     const driver = await prisma.driver.findUnique({
       where: { id: payload.driverId },
-      select: { id: true, status: true, loginsValidFrom: true },
+      select: { id: true, status: true, loginsValidFrom: true, reviewNote: true },
     });
 
     if (!driver) {
@@ -94,7 +99,7 @@ export async function authenticateDriverForVerification(req: Request, _res: Resp
       // signal to fall through to the pending-token branch below (that branch decodes the SAME
       // token string, which would just fail signature/type checks again there too) — surface it
       // directly with the accurate reason.
-      return next(ApiError.forbidden("Driver account is not currently verified"));
+      return next(ApiError.forbidden(notDriving(driver)));
     }
 
     req.driverAuth = { driverId: driver.id };

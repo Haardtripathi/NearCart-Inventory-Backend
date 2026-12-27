@@ -40,16 +40,18 @@ export async function tellAdminsAboutWaitingDriver(
 export async function tellAdminsAboutChangedDriver(before: { id: string; fullName: string; vehicleType: string; vehicleNumber: string }, vehicle: string) {
   await sendPushToAdmins({
     title: `${before.fullName} has a new vehicle`,
-    body: `${vehicle}. Before: ${before.vehicleType} ${before.vehicleNumber}. A new photo comes under Drivers.`,
+    body: `${vehicle}. Before: ${before.vehicleType} ${before.vehicleNumber}. A new photo comes soon.`,
     data: { type: "DRIVER_WAITING", driverId: before.id },
   }).catch(warn(`Could not push about the new vehicle of driver ${before.id}`));
 }
 
-/** The photo reader is down, so only a person can look at this one. */
+/** The photo reader is down, so only a person can look at this one. Nobody new: they get one alert when all their papers are there. */
 export async function tellAdminsAboutUncheckedPhoto(driver: { id: string; fullName: string }, what: "vehicle" | "licence") {
+  const current = await prisma.driver.findUnique({ where: { id: driver.id }, select: { status: true } }).catch(() => null);
+  if (current?.status === "PENDING_VERIFICATION") return;
   await sendPushToAdmins({
     title: `Look at a photo from ${driver.fullName}`,
-    body: `The automatic check is down. Open Drivers to see the new ${what} photo${what === "licence" ? " and set until when it is valid" : ""}.`,
+    body: `The automatic check is down. Look at the new ${what} photo${what === "licence" ? " and type until when it is valid" : ""}.`,
     data: { type: "DRIVER_WAITING", driverId: driver.id },
   }).catch(warn(`Could not push about the ${what} photo of driver ${driver.id}`));
 }

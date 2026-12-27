@@ -76,6 +76,7 @@ import {
 } from "./marketplace-metadata.cache";
 import { avoidedDriversOf } from "../drivers/driver-ratings.service";
 import { nextPackCall, windowText } from "../../utils/deliveryWindow";
+import { shopTitle } from "../../utils/shopTitle";
 
 type RequestedLocaleOptions = {
   requestedLanguage?: LanguageCode | null;
@@ -2231,7 +2232,7 @@ export async function announceListingDecision(organizationId: string, input: { b
     throw ApiError.notFound("No active shop found for this branch");
   }
 
-  const shopName = branch.organization._count.branches > 1 ? `${branch.organization.name} (${branch.name})` : branch.organization.name;
+  const shopName = branch.organization._count.branches > 1 ? shopTitle(branch) : branch.organization.name;
   const [title, body] = listingNews(shopName, input.reason)[input.decision];
   const data = { type: "SHOP_LISTING", organizationId };
 

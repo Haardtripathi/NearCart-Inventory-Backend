@@ -26,6 +26,7 @@ import {
 import type { LocaleContext } from "../../utils/localization";
 import { serializeLocalizedEntity } from "../../utils/localization";
 import { buildPagination, getPagination } from "../../utils/pagination";
+import { freeSlug, slugOwnerSelect, slugOwnersWhere } from "../../utils/freeSlug";
 import { slugify } from "../../utils/slug";
 import { mergeTranslationsForUpdate, translationsAfterEdit, upsertTranslations } from "../../utils/translations";
 import { toNullableJsonValue } from "../../utils/json";
@@ -697,7 +698,12 @@ export async function createProduct(
     normalizeVariantPayload(input.name, computedHasVariants, rawVariants),
     input.skipAutoTranslate,
   );
-  const slug = slugify(input.slug ?? input.name);
+  const slug = await freeSlug({
+    kind: "product",
+    name: input.name,
+    slug: input.slug,
+    findOwners: (base) => prisma.product.findMany({ where: slugOwnersWhere(organizationId, base), select: slugOwnerSelect }),
+  });
   const categorySlug = input.categoryId && input.foodType === undefined
     ? (await prisma.category.findUnique({ where: { id: input.categoryId }, select: { slug: true } }))?.slug
     : null;

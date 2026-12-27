@@ -9,6 +9,7 @@ import {
   optionalLatitudeSchema,
   optionalLongitudeSchema,
   paginationQuerySchema,
+  optionalShopPhoneSchema,
   optionalTrimmedString,
   strictBooleanQueryParam,
   trimmedString,
@@ -25,7 +26,7 @@ export const createBranchSchema = z.object({
   code: optionalTrimmedString, // Auto-generated if not provided
   name: trimmedString,
   type: z.nativeEnum(BranchType),
-  phone: optionalTrimmedString,
+  phone: optionalShopPhoneSchema,
   email: optionalEmailSchema,
   addressLine1: optionalTrimmedString,
   addressLine2: optionalTrimmedString,

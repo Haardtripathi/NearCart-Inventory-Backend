@@ -510,7 +510,9 @@ export async function acceptDriverOrder(driverId: string, orderId: string) {
   const order = await findAssignedOrder(driverId, orderId);
 
   if (order.status !== SalesOrderStatus.READY) {
-    throw ApiError.badRequest("Only orders waiting for pickup can be accepted");
+    throw ApiError.badRequest(
+      order.status === SalesOrderStatus.CANCELLED ? "This order was cancelled. You don't need to go." : "Only orders waiting for pickup can be accepted",
+    );
   }
 
   const orders = order.deliveryTripId

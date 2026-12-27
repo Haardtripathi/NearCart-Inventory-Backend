@@ -124,11 +124,22 @@ export const decimalInputSchema = z
     message: "That number is too large. Check the quantity and price.",
   });
 
+/** Money on a price tag: whole paise, so a bill never carries a fraction of one. */
+export const priceInputSchema = decimalInputSchema.transform((value) => Math.round(Number(value) * 100 + 1e-6) / 100);
+export const optionalPriceInputSchema = priceInputSchema.optional();
+export const clearablePriceSchema = orCleared(optionalPriceInputSchema, null);
+
 export const optionalDecimalInputSchema = decimalInputSchema.optional();
 /** As `clearable`, for amounts: an emptied one becomes null. */
 export const clearableDecimalSchema = orCleared(optionalDecimalInputSchema, null);
 
 export const dateInputSchema = z.coerce.date();
+
+/** A shop's own number: customers and drivers call it, so a landline is fine but a note is not. */
+export const optionalShopPhoneSchema = optionalTrimmedString.refine(
+  (value) => value === undefined || (/^\+?[\d\s\-().]+$/.test(value) && /^\d{10,13}$/.test(value.replace(/\D/g, ""))),
+  { message: "Enter a valid phone number with 10 digits" },
+);
 
 export const optionalDateInputSchema = z.coerce.date().optional();
 

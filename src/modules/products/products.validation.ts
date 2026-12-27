@@ -4,9 +4,12 @@ import { z } from "zod";
 import {
   clearable,
   clearableDecimalSchema,
+  clearablePriceSchema,
   decimalInputSchema,
   languageCodeSchema,
   optionalDecimalInputSchema,
+  optionalPriceInputSchema,
+  priceInputSchema,
   optionalTrimmedString,
   paginationQuerySchema,
   strictBooleanQueryParam,
@@ -31,8 +34,8 @@ const variantInputSchema = z.object({
   barcode: optionalTrimmedString,
   attributes: z.unknown().optional(),
   costPrice: decimalInputSchema,
-  sellingPrice: decimalInputSchema,
-  mrp: optionalDecimalInputSchema,
+  sellingPrice: priceInputSchema,
+  mrp: optionalPriceInputSchema,
   reorderLevel: optionalDecimalInputSchema,
   minStockLevel: optionalDecimalInputSchema,
   maxStockLevel: optionalDecimalInputSchema,
@@ -148,7 +151,7 @@ export const looseSizesSchema = z.object({
 });
 
 export const changePricesSchema = z.object({
-  prices: z.array(z.object({ variantId: trimmedString, sellingPrice: decimalInputSchema.transform(Number) })).min(1).max(200),
+  prices: z.array(z.object({ variantId: trimmedString, sellingPrice: priceInputSchema })).min(1).max(200),
 });
 
 export const updateProductSchema = productBaseSchema.partial().extend({
@@ -167,7 +170,7 @@ export const updateVariantSchema = variantInputSchema.partial().extend({
   barcode: clearableText,
   unitId: clearableText,
   imageUrl: clearableText,
-  mrp: clearableDecimalSchema,
+  mrp: clearablePriceSchema,
   reorderLevel: clearableDecimalSchema,
   minStockLevel: clearableDecimalSchema,
   maxStockLevel: clearableDecimalSchema,

@@ -132,7 +132,7 @@ async function assertNotRemovingLastActiveOrgAdmin(
   });
 
   if (remainingActiveOrgAdmins === 0) {
-    throw ApiError.conflict("Each organization needs at least one active org admin");
+    throw ApiError.conflict("A shop needs at least one owner. Make someone else an owner first.");
   }
 }
 

@@ -81,7 +81,7 @@ export const errorMiddleware: ErrorRequestHandler = (error, _req, res, _next) =>
     console.warn("[errorMiddleware] Unique constraint violation", error.meta ?? error.message);
     return res.status(409).json({
       success: false,
-      message: "A record with the same unique field already exists",
+      message: "This already exists. Please use another name or number.",
       errors: sanitizeConstraintMeta(error.meta),
     });
   }

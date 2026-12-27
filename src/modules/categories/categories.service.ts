@@ -5,6 +5,7 @@ import { ApiError } from "../../utils/ApiError";
 import type { LocaleContext } from "../../utils/localization";
 import { serializeLocalizedEntity } from "../../utils/localization";
 import { buildPagination, getPagination } from "../../utils/pagination";
+import { freeSlug, slugOwnerSelect, slugOwnersWhere } from "../../utils/freeSlug";
 import { slugify } from "../../utils/slug";
 import { assertCategoryInOrg } from "../../utils/guards";
 import { toNullableJsonValue } from "../../utils/json";
@@ -246,13 +247,20 @@ export async function createCategory(
     existingTranslations: input.translations,
   });
 
+  const slug = await freeSlug({
+    kind: "category",
+    name: input.name,
+    slug: input.slug,
+    findOwners: (base) => prisma.category.findMany({ where: slugOwnersWhere(organizationId, base), select: slugOwnerSelect }),
+  });
+
   const category = await prisma.$transaction(async (tx) => {
     const created = await tx.category.create({
       data: {
         organizationId,
         parentId: input.parentId ?? null,
         name: input.name.trim(),
-        slug: slugify(input.slug ?? input.name),
+        slug,
         description: input.description ?? null,
         isActive: input.isActive ?? true,
         sortOrder: input.sortOrder ?? 0,

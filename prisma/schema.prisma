@@ -970,6 +970,8 @@ model MasterCatalogItem {
   allowBackorder       Boolean                        @default(false)
   allowNegativeStock   Boolean                        @default(false)
   defaultImageUrl      String?
+  /// More photos after `defaultImageUrl`: the back, the ingredients. A list of links; a shop's new product starts with them.
+  morePhotos           Json?
   tags                 Json?
   customFieldsTemplate Json?
   metadata             Json?

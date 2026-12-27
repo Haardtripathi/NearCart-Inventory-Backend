@@ -13,7 +13,7 @@ import { prisma } from "../../config/prisma";
 import type { DbClient } from "../../types/prisma";
 import { ApiError } from "../../utils/ApiError";
 import { assertBranchInOrg } from "../../utils/guards";
-import { categoryNameKey, getMasterBrand, getMasterPhotoUrl, parseJsonColumn } from "../../utils/masterCatalog";
+import { categoryNameKey, getMasterBrand, getMasterPhotoUrl, parseJsonColumn, photoLinks } from "../../utils/masterCatalog";
 import { generateDocumentNumber } from "../../utils/numbering";
 import { isUniqueConstraintError } from "../../utils/prismaErrors";
 import { slugify } from "../../utils/slug";
@@ -95,7 +95,8 @@ interface AcceptedLine {
   variantId: string;
   /** The shop's own photo of this size; null keeps the catalog's. */
   photo: string | null;
-  morePhotos: string[];
+  /** Null: nothing chosen, so a new product starts with the catalog's. */
+  morePhotos: string[] | null;
 }
 
 /** The shop changed between looking and saving: look again. */
@@ -231,7 +232,7 @@ function sortLines(lines: CartLineInput[], itemById: Map<string, CartItem>, shop
         return;
       }
 
-      const line_ = { index, item, template, amounts, variantId: newRowId(), photo: line.imageUrl ?? null, morePhotos: line.morePhotos ?? [] };
+      const line_ = { index, item, template, amounts, variantId: newRowId(), photo: line.imageUrl ?? null, morePhotos: line.morePhotos ?? null };
       accepted.push(line_);
       acceptedByKey.set(key, line_);
 
@@ -532,7 +533,9 @@ async function planCart(organizationId: string, actorUserId: string, input: Cart
       ? null
       : ordered.find((line) => line.template?.isDefault) ?? ordered[0]!;
     // Sizes keep their own main photo; the other photos belong to the product.
-    const morePhotos = Array.from(new Set(ordered.flatMap((line) => line.morePhotos))).slice(0, MAX_MORE_PHOTOS);
+    const chosen = ordered.flatMap((line) => line.morePhotos ?? []);
+    const useCatalogs = !existing && ordered.every((line) => line.morePhotos === null);
+    const morePhotos = Array.from(new Set(useCatalogs ? photoLinks(item.morePhotos) : chosen)).slice(0, MAX_MORE_PHOTOS);
 
     if (existing && morePhotos.length > 0) {
       morePhotosByExistingId.set(productId, morePhotos);

@@ -132,7 +132,9 @@ export const createMasterCatalogItemSchema = z.object({
   trackInventory: z.boolean().optional(),
   allowBackorder: z.boolean().optional(),
   allowNegativeStock: z.boolean().optional(),
-  defaultImageUrl: optionalTrimmedString,
+  /** null takes the photo away. */
+  defaultImageUrl: z.union([z.null(), optionalTrimmedString]),
+  morePhotos: z.array(z.string().trim().url()).max(MAX_MORE_PHOTOS).optional(),
   tags: z.unknown().optional(),
   customFieldsTemplate: z.unknown().optional(),
   metadata: z.unknown().optional(),

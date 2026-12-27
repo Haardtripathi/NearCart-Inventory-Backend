@@ -14,6 +14,7 @@ import { serializeLocalizedEntity } from "../../utils/localization";
 import {
   buildMasterItemSearchText,
   getMasterPhotoUrl,
+  photoLinks,
   normalizeMasterCatalogAliasValues,
   parseJsonColumn,
   masterItemSearchRank,
@@ -239,6 +240,7 @@ export function serializeMasterCatalogItem(
     tags: parseJsonColumn(item.tags),
     customFieldsTemplate: parseJsonColumn(item.customFieldsTemplate),
     metadata: parseJsonColumn(item.metadata),
+    morePhotos: photoLinks(item.morePhotos),
     category: item.category ? serializeMasterCatalogCategory(item.category as MasterCatalogCategoryRecord, localeContext) : null,
     variantTemplates: variantTemplates.map((variantTemplate) =>
       serializeMasterCatalogVariantTemplate(variantTemplate, localeContext),
@@ -1213,7 +1215,8 @@ export async function createMasterCatalogItem(
     trackInventory?: boolean;
     allowBackorder?: boolean;
     allowNegativeStock?: boolean;
-    defaultImageUrl?: string;
+    defaultImageUrl?: string | null;
+    morePhotos?: string[];
     tags?: unknown;
     customFieldsTemplate?: unknown;
     metadata?: unknown;
@@ -1251,6 +1254,7 @@ export async function createMasterCatalogItem(
           allowBackorder: input.allowBackorder ?? false,
           allowNegativeStock: input.allowNegativeStock ?? false,
           defaultImageUrl: input.defaultImageUrl?.trim() ?? null,
+          morePhotos: toNullableJsonValue(input.morePhotos),
           tags: toNullableJsonValue(input.tags),
           customFieldsTemplate: toNullableJsonValue(input.customFieldsTemplate),
           metadata: toNullableJsonValue(input.metadata),
@@ -1301,7 +1305,8 @@ export async function updateMasterCatalogItem(
     trackInventory: boolean;
     allowBackorder: boolean;
     allowNegativeStock: boolean;
-    defaultImageUrl: string;
+    defaultImageUrl: string | null;
+    morePhotos: string[];
     tags: unknown;
     customFieldsTemplate: unknown;
     metadata: unknown;
@@ -1354,6 +1359,7 @@ export async function updateMasterCatalogItem(
         ...(input.allowBackorder !== undefined ? { allowBackorder: input.allowBackorder } : {}),
         ...(input.allowNegativeStock !== undefined ? { allowNegativeStock: input.allowNegativeStock } : {}),
         ...(input.defaultImageUrl !== undefined ? { defaultImageUrl: input.defaultImageUrl || null } : {}),
+        ...(input.morePhotos !== undefined ? { morePhotos: toNullableJsonValue(input.morePhotos) } : {}),
         ...(input.tags !== undefined ? { tags: toNullableJsonValue(input.tags) } : {}),
         ...(input.customFieldsTemplate !== undefined
           ? { customFieldsTemplate: toNullableJsonValue(input.customFieldsTemplate) }

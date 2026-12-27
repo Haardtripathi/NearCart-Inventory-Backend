@@ -90,6 +90,12 @@ export function parseJsonColumn(value: unknown): unknown {
   return parsed;
 }
 
+/** A photo list from a JSON column. */
+export function photoLinks(value: unknown): string[] {
+  const parsed = parseJsonColumn(value);
+  return Array.isArray(parsed) ? parsed.filter((url): url is string => typeof url === "string") : [];
+}
+
 function asRecord(value: unknown): Record<string, unknown> {
   const parsed = parseJsonColumn(value);
   return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {};

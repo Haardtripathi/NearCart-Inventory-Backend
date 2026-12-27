@@ -537,6 +537,22 @@ describe("adding a catalog cart to a shop", () => {
     expect(tooMany.status).toBe(400);
   });
 
+  it("gives a new product all photos of the catalog, unless the shop chose its own", async () => {
+    const url = (name: string) => `https://res.cloudinary.com/demo/${name}.jpg`;
+    const item = await createItem({ name: `Many Photos ${tag}`, sizes: [{ code: "1", name: "1 kg" }] });
+    await prisma.masterCatalogItem.update({ where: { id: item.id }, data: { defaultImageUrl: url("front"), morePhotos: [url("back"), url("label")] } });
+    const add = async (photos: object) => {
+      const response = await addToShop(await createShop(), [{ masterItemId: item.id, variantTemplateId: item.variantTemplates[0]!.id, sellingPrice: 50, ...photos }]);
+      expect(response.body.data.results[0].status, JSON.stringify(response.body)).toBe("ADDED");
+      return prisma.product.findUniqueOrThrow({ where: { id: response.body.data.results[0].productId } });
+    };
+
+    const plain = await add({});
+    expect([plain.imageUrl, plain.morePhotos]).toEqual([url("front"), [url("back"), url("label")]]);
+    expect((await add({ morePhotos: [url("mine")] })).morePhotos).toEqual([url("mine")]);
+    expect((await add({ morePhotos: [] })).morePhotos ?? []).toEqual([]);
+  });
+
   it("doesn't add goods the shop already sells under the same barcode", async () => {
     const shop = await createShop();
     const barcode = nextBarcode();

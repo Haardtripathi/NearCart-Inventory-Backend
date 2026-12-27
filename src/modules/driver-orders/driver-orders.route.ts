@@ -83,8 +83,15 @@ const driverPhotoUpload = multer({
 });
 
 function handleDriverPhotoUpload(req: Request, res: Response, next: NextFunction) {
+  const startedAt = Date.now();
   // Several files under the same field name: an order can be more bags than fit in one picture.
   driverPhotoUpload.array("photo", DRIVER_PHOTOS_MAX)(req, res, (error: unknown) => {
+    const files = Array.isArray(req.files) ? req.files : [];
+    if (error || files.length > 0) {
+      const size = Math.round(files.reduce((sum, file) => sum + file.size, 0) / 1024);
+      const what = error ? `failed (${error instanceof Error ? error.message : "unknown"})` : `${files.length} photos, ${size} KB`;
+      console.info(`[photo] from the driver's phone, ${req.path}: ${what} in ${Date.now() - startedAt} ms`);
+    }
     if (error instanceof multer.MulterError) {
       if (error.code === "LIMIT_FILE_SIZE") {
         next(ApiError.badRequest(CAMERA_PHOTO_TOO_BIG));

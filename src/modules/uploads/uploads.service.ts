@@ -1,4 +1,4 @@
-import { v2 as cloudinary } from "cloudinary";
+import { v2 as cloudinary, type UploadApiOptions, type UploadApiResponse } from "cloudinary";
 
 import { env } from "../../config/env";
 import { ApiError } from "../../utils/ApiError";
@@ -111,6 +111,48 @@ export async function deleteCloudinaryImage(url: string): Promise<boolean> {
   return result === "ok" || result === "not found";
 }
 
+const STORE_TRIES = 3;
+/** Nothing moved on the connection for this long: it is dead. */
+const STORE_IDLE_MS = 8_000;
+const STORE_TOTAL_MS = 20_000;
+
+function storeOnce(fileBuffer: Buffer, options: UploadApiOptions) {
+  return new Promise<UploadApiResponse>((resolve, reject) => {
+    // The library's own timeout starts only once it is connected.
+    const timer = setTimeout(() => reject(new Error(`no answer in ${STORE_TOTAL_MS} ms`)), STORE_TOTAL_MS);
+    const fail = (error: unknown) => {
+      clearTimeout(timer);
+      reject(error);
+    };
+    const stream = cloudinary.uploader.upload_stream({ ...options, timeout: STORE_IDLE_MS }, (error, result) => {
+      if (error || !result?.secure_url || !result.public_id) return fail(error ?? new Error("empty answer"));
+      clearTimeout(timer);
+      resolve(result);
+    });
+    stream.on("error", fail);
+    stream.end(fileBuffer);
+  });
+}
+
+/** A connection that stalls is given up early and the photo is sent again; a photo Cloudinary refuses is not. */
+async function storePhoto(fileBuffer: Buffer, options: UploadApiOptions): Promise<UploadApiResponse> {
+  const size = `${Math.round(fileBuffer.length / 1024)} KB`;
+  for (let attempt = 1; ; attempt += 1) {
+    const startedAt = Date.now();
+    try {
+      const result = await storeOnce(fileBuffer, options);
+      console.info(`[photo] stored ${size} in ${Date.now() - startedAt} ms, try ${attempt}`);
+      return result;
+    } catch (error) {
+      const { message, http_code: code } = (error ?? {}) as { message?: string; http_code?: number };
+      // Only the message: the error object can hold request details that don't belong in a log.
+      console.warn(`[photo] storing ${size} failed after ${Date.now() - startedAt} ms, try ${attempt}: ${message ?? "unknown"}`);
+      const refused = code !== undefined && code < 500 && code !== 499 && code !== 429;
+      if (refused || attempt >= STORE_TRIES) throw ApiError.badRequest("Image upload failed");
+    }
+  }
+}
+
 export async function uploadImageToCloudinary({
   fileBuffer,
   originalFilename,
@@ -128,45 +170,23 @@ export async function uploadImageToCloudinary({
     driverProof ? `driver-${driverProof}` : chatPhoto ? "chat-photos" : sanitizePathSegment(scope),
   ].join("/");
 
-  return new Promise<{
-    publicId: string;
-    url: string;
-    width?: number;
-    height?: number;
-    format?: string;
-    bytes?: number;
-    originalFilename: string;
-  }>((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream(
-      {
-        folder,
-        resource_type: "image",
-        ...(isPrivate ? { type: "authenticated", format: "jpg" } : {}),
-        unique_filename: true,
-        use_filename: true,
-        overwrite: false,
-      },
-      (error, result) => {
-        if (error || !result?.secure_url || !result.public_id) {
-          reject(ApiError.badRequest("Image upload failed", error));
-          return;
-        }
-
-        resolve({
-          publicId: result.public_id,
-          url: isPrivate
-            ? `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/image/authenticated/${result.public_id}.jpg`
-            : result.secure_url,
-          width: result.width,
-          height: result.height,
-          format: result.format,
-          bytes: result.bytes,
-          originalFilename,
-        });
-      },
-    );
-
-    stream.on("error", (error) => reject(ApiError.badRequest("Image upload failed", error)));
-    stream.end(fileBuffer);
+  const result = await storePhoto(fileBuffer, {
+    folder,
+    resource_type: "image",
+    ...(isPrivate ? { type: "authenticated", format: "jpg" } : {}),
+    unique_filename: true,
+    use_filename: true,
+    overwrite: false,
   });
+  return {
+    publicId: result.public_id,
+    url: isPrivate
+      ? `https://res.cloudinary.com/${env.CLOUDINARY_CLOUD_NAME}/image/authenticated/${result.public_id}.jpg`
+      : result.secure_url,
+    width: result.width as number | undefined,
+    height: result.height as number | undefined,
+    format: result.format as string | undefined,
+    bytes: result.bytes as number | undefined,
+    originalFilename,
+  };
 }

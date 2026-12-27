@@ -181,6 +181,26 @@ describe("driver photos", () => {
     expect((await step("pickup", JPEG)).status).toBe(200);
   });
 
+  it("answers both calls when the phone sends again while the first one is still storing", async () => {
+    const { step, row } = await assignedOrder();
+    for (const [name, status] of [["pickup", "OUT_FOR_DELIVERY"], ["deliver", "DELIVERED"]] as const) {
+      cloud.remove.mockClear();
+      let release = () => {};
+      const held = new Promise<void>((resolve) => { release = resolve; });
+      const started = new Promise<void>((resolve) => {
+        cloud.upload.mockImplementationOnce(async () => { resolve(); await held; return { url: `https://photos.test/slow-${name}.jpg` }; });
+      });
+      const slow = step(name, JPEG).then((answer) => answer);
+      await started;
+      expect((await step(name, JPEG)).status).toBe(200);
+      release();
+      const late = await slow;
+      expect([late.status, late.body.data?.status]).toEqual([200, status]);
+      expect((await row()).status).toBe(status);
+      expect(cloud.remove).toHaveBeenCalledExactlyOnceWith(`https://photos.test/slow-${name}.jpg`);
+    }
+  });
+
   it("discards an upload from an older assignment even if the same driver is assigned again", async () => {
     const { id, step, row } = await assignedOrder();
     const original = await row();
